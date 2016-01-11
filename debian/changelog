@@ -5,6 +5,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - Mystery House: game release into the public domain [adetiste]
     - Police Quest IV [adetiste]
     - Space Quest 6 [adetiste]
+    - Unreal Tournament (1999) [smcv]
   * Support for new languages and versions:
     - Document unsupported Doom v0.3 [nyav] (Closes: #857881)
     - Support for new GoG package of 'Icewind Dale 2' [Edward Allcutt]

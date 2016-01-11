@@ -8,8 +8,10 @@ usr/share/games/game-data-packager-runtime/gdp_launcher_version.py
 usr/share/games/game-data-packager-runtime/gdp-openurl
 usr/share/games/game-data-packager-runtime/launch-unreal-gold.json
 usr/share/games/game-data-packager-runtime/launch-unreal.json
+usr/share/games/game-data-packager-runtime/launch-ut99.json
 usr/share/games/game-data-packager-runtime/missing-data.txt
 usr/share/games/game-data-packager-runtime/unreal-gold.desktop
 usr/share/games/game-data-packager-runtime/unreal.desktop
+usr/share/games/game-data-packager-runtime/ut99.desktop
 usr/share/man/man6/doom2-masterlevels.6
 usr/share/pixmaps/doom2-masterlevels.png

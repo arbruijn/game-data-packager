@@ -26,6 +26,7 @@ launcher_json := $(patsubst ./runtime/launch-%.yaml.in,./out/launch-%.json,$(wil
 launcher_desktops := \
 	out/unreal.desktop \
 	out/unreal-gold.desktop \
+	out/ut99.desktop \
 	$(NULL)
 
 quake_layer_sizes = 16 22 32 48 256
