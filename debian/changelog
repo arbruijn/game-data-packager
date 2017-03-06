@@ -6,7 +6,7 @@ game-data-packager (49) UNRELEASED; urgency=medium
     - Update man page [smcv]
     - Refresh French translation of man page [adetiste]
     - XCom-UFO: fix swapped file definitions,
-                add GOG url. (Closes: #856253) [René den Ouden]
+                add GOG url. (Closes: #856253) [R1dO]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 22 Dec 2016 16:43:05 +0000
 
