@@ -2,7 +2,7 @@ longname: string
 franchise: string
 copyright: string
 fanmade: bool
-compress_deb: string/bool
+compress_deb: bool/list of strings (=argv)
 aliases: list
 engine: string
 plugin: string
@@ -93,6 +93,8 @@ files:
       other_parts: list (cat, unshield, arj, innoextract, unpatched file for xdelta)
       unpack: list
     provides: list
+
+groups:
 
 size_and_md5: list
 
