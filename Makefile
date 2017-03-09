@@ -324,6 +324,8 @@ clean:
 	rm -fr out
 	rm -rf game_data_packager/__pycache__
 	rm -rf game_data_packager/games/__pycache__
+	rm -rf game_data_packager/packaging/__pycache__
+	rm -rf game_data_packager/unpack/__pycache__
 	rm -rf tools/__pycache__
 
 distclean: clean
