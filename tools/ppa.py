@@ -62,8 +62,11 @@ for release in sorted(releases):
     if BACKPORT:
         with open('debian/compat', 'w') as compat:
             compat.write('%d\n' % supported_debhelper)
+        build_dep = 'debhelper  (>= %d~)' %  supported_debhelper
+        if supported_debhelper == 9:
+            build_dep = build_dep + ',' + 'dh-systemd'
         subprocess.check_call(['sed', '-i',
-                               's/\ *debhelper.*/ debhelper (>= %d~),/' % supported_debhelper,
+                               's/\ *debhelper.*/ ' + build_dep + ',/',
                                'debian/control'],
                               cwd = GDP)
 
