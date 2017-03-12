@@ -50,7 +50,9 @@ for release in releases:
                            '-v', snapshot,
                            "Git snapshot"],
                           cwd = GDP)
-    subprocess.check_call(['debuild', '-S', '-i'],cwd = GDP)
+    # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=853795
+    # "Ubuntu ppa's (launchpad) do not support .buildinfo files and reject them"
+    subprocess.check_call(['debuild', '-S', '-i', '--buildinfo-option=-O'],cwd = GDP)
     subprocess.check_call(['dput', 'my-ppa',
                            'game-data-packager_%s_source.changes' % snapshot],
                            cwd = BASE)
