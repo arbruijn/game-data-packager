@@ -26,6 +26,10 @@ GDP = os.path.join(BASE, 'game-data-packager')
 
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                        cwd = GDP)
+subprocess.check_call(['git', 'checkout', 'debian/compat'],
+                       cwd = GDP)
+subprocess.check_call(['git', 'checkout', 'debian/control'],
+                       cwd = GDP)
 
 with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
     for line in data.readlines():
@@ -43,21 +47,46 @@ version = subprocess.check_output(['dpkg-parsechangelog',
                                   universal_newlines = True).strip()
 releases = sorted(set([lts, current]))
 
+with open('debian/compat', 'r') as compat:
+    current_debhelper =  int(compat.readline().strip())
+
 for release in releases:
+
+    supported_debhelper = {
+            'xenial': 9,
+            }.get(release, current_debhelper)
+    BACKPORT = supported_debhelper < current_debhelper
+
+    if BACKPORT:
+        with open('debian/compat', 'w') as compat:
+            compat.write('%d\n' % supported_debhelper)
+        subprocess.check_call(['sed', '-i',
+                               's/\ *debhelper.*/ debhelper (>= %d~),/' % supported_debhelper,
+                               'debian/control'],
+                              cwd = GDP)
+
     snapshot = version + '~git' + today + '+' + release
     subprocess.check_call(['dch', '-b',
                            '-D', release,
                            '-v', snapshot,
                            "Git snapshot"],
                           cwd = GDP)
+
     # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=853795
     # "Ubuntu ppa's (launchpad) do not support .buildinfo files and reject them"
     subprocess.check_call(['debuild', '-S', '-i', '--buildinfo-option=-O'],cwd = GDP)
     subprocess.check_call(['dput', 'my-ppa',
                            'game-data-packager_%s_source.changes' % snapshot],
                            cwd = BASE)
+
     subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                           cwd = GDP)
+    if BACKPORT:
+        subprocess.check_call(['git', 'checkout', 'debian/compat'],
+                               cwd = GDP)
+        subprocess.check_call(['git', 'checkout', 'debian/control'],
+                               cwd = GDP)
+
     for file in ('.tar.xz',
                  '.dsc',
                  '_source.build',
