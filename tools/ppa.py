@@ -24,6 +24,8 @@ today = time.strftime('%Y%m%d')
 BASE = '/home/tchet/git'
 GDP = os.path.join(BASE, 'game-data-packager')
 
+subprocess.check_call(['rm', '-rvf', 'ref.zip'],
+                       cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                        cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/compat'],
@@ -50,7 +52,7 @@ releases = sorted(set([lts, current]))
 with open('debian/compat', 'r') as compat:
     current_debhelper =  int(compat.readline().strip())
 
-for release in releases:
+for release in sorted(releases):
 
     supported_debhelper = {
             'xenial': 9,
