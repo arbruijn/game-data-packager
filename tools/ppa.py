@@ -17,6 +17,7 @@
 
 import os
 import subprocess
+import sys
 import time
 
 today = time.strftime('%Y%m%d')
@@ -38,6 +39,10 @@ with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
        version, _, release, _, date, _ = line.split(',', 5)
        if version == 'version':
           continue
+       if len(sys.argv) > 1 and sys.argv[1] == release:
+          current = release
+          lts = release
+          break
        if time.strptime(date, '%Y-%m-%d') > time.localtime():
           continue
        current = release
