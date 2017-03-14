@@ -11,7 +11,7 @@ wikibase: http://wolfenstein.wikia.com/wiki/
 wiki: Return_to_Castle_Wolfenstein
 
 # Like Jedi Academy, there isn't much point in compressing this .deb.
-compress_deb: false
+compress_pkg: false
 
 help_text: |
   Install Return to Castle Wolfenstein from CD-ROM using Windows or Wine,

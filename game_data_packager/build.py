@@ -2025,7 +2025,7 @@ class PackagingTask(object):
             # (Vorbis is already compressed)
             compress_pkg = compress and not package.rip_cd
             if compress_pkg:
-                compress_pkg = self.game.compress_deb
+                compress_pkg = self.game.compress_pkg
 
             pkg = self.packaging.build_package(per_package_dir, self.game,
                     package, destination, compress=compress_pkg,

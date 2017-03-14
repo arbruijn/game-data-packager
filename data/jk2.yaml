@@ -6,7 +6,7 @@ engine: openjk-outcast
 genre: Action
 
 # Like Jedi Academy, there isn't much point in compressing this .deb.
-compress_deb: false
+compress_pkg: false
 
 steam:
   id: 6030

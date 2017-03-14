@@ -4,7 +4,7 @@ longname: "Baldur's Gate 2"
 copyright: © 2000 Bioware
 genre: Role Playing
 engine: gemrb-baldurs-gate-2
-compress_deb: [-Zgzip, -z1]
+compress_pkg: [-Zgzip, -z1]
 missing_langs: [fr,de,pl,ru]
 gog:
   path:

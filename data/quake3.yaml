@@ -9,7 +9,7 @@ genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake_III_Arena
 
-compress_deb: false
+compress_pkg: false
 try_repack_from:
 # Older versions of g-d-p used this directory
 - /usr/share/games/quake3
