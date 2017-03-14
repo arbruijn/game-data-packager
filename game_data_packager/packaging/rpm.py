@@ -207,7 +207,7 @@ class RpmPackaging(PackagingSystem):
 
             # FIXME: replaces?
 
-            if not compress or package.rip_cd:
+            if not compress:
                 spec.write('%define _binary_payload w0.gzdio\n')
             elif compress == ['-Zgzip', '-z1']:
                 spec.write('%define _binary_payload w1.gzdio\n')
@@ -258,9 +258,6 @@ class RpmPackaging(PackagingSystem):
 
         if self.distro is not None:
             release = release + '.' + self.distro
-
-        if compress:
-            compress = game.compress_deb
 
         specfile = self.__fill_dest_dir_rpm(game, package,
                 per_package_dir, destdir, compress, arch, release)

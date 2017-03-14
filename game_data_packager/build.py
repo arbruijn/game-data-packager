@@ -2019,8 +2019,16 @@ class PackagingTask(object):
             destdir = os.path.join(per_package_dir, 'DESTDIR')
             self.fill_dest_dir(package, destdir)
 
+
+            # only compress if the caller says we should, the YAML
+            # says it's worthwhile, and this isn't a ripped CD
+            # (Vorbis is already compressed)
+            compress_pkg = compress and not package.rip_cd
+            if compress_pkg:
+                compress_pkg = self.game.compress_deb
+
             pkg = self.packaging.build_package(per_package_dir, self.game,
-                    package, destination, compress=compress,
+                    package, destination, compress=compress_pkg,
                     md5sums=self.package_md5sums.get(package.name),
                     component=self.package_components[package.name])
             assert pkg is not None

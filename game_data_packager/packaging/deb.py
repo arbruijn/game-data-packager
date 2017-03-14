@@ -396,17 +396,14 @@ class DebPackaging(PackagingSystem):
 
         outfile = os.path.join(os.path.abspath(destination), deb_basename)
 
-        # only compress if the caller says we should, the YAML
-        # says it's worthwhile, and this isn't a ripped CD (Vorbis
-        # is already compressed)
-        if not compress or not game.compress_deb or package.rip_cd:
+        if not compress:
             dpkg_deb_args = ['-Znone']
-        elif game.compress_deb is True:
+        elif compress is True:
             dpkg_deb_args = []
-        elif isinstance(game.compress_deb, str):
-            dpkg_deb_args = ['-Z' + game.compress_deb]
-        elif isinstance(game.compress_deb, list):
-            dpkg_deb_args = game.compress_deb
+        elif isinstance(compress, str):
+            dpkg_deb_args = ['-Z' + compress]
+        elif isinstance(compress, list):
+            dpkg_deb_args = compress
 
         try:
             logger.info('generating package %s', package.name)
