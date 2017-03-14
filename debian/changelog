@@ -1,3 +1,10 @@
+game-data-packager (48+deb8u1) UNRELEASED; urgency=medium
+
+  * d/gbp.conf: Switch git branch to debian/stretch for updates
+    during freeze
+
+ -- Simon McVittie <smcv@debian.org>  Tue, 14 Mar 2017 10:31:25 +0000
+
 game-data-packager (48) unstable; urgency=medium
 
   * Enhancements and bug fixes:
