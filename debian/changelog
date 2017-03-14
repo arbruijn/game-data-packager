@@ -2,6 +2,14 @@ game-data-packager (48+deb8u1) UNRELEASED; urgency=medium
 
   * d/gbp.conf: Switch git branch to debian/stretch for updates
     during freeze
+  * quake3: Symlink ioquake3 native game and UI code into ~/.q3a,
+    and run with vm_cgame, vm_game, vm_ui set to 0 by default.
+    This resolves bugs in the proprietary Quake III Arena releases by
+    swapping in ioquake3's updated (and Free Software) versions, and
+    mitigates security issues in ioquake3 by letting
+    ioquake3_1.36+u20161101+dfsg1-2 put a confirmation prompt in
+    front of the option to enable auto-downloading.
+    This regressed in v46.
 
  -- Simon McVittie <smcv@debian.org>  Tue, 14 Mar 2017 10:31:25 +0000
 
