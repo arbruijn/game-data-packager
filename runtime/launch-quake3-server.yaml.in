@@ -5,8 +5,12 @@ engines:
   - ioq3ded
 argv: >
   +set fs_basepath $assets/quake3
+  +set vm_game 0
 base_directories:
   - $assets/quake3-data
+  - $prefix/lib/ioquake3
+symlink_into_dot_directory:
+  - baseq3
 required_files:
   - baseq3/pak0.pk3
   - baseq3/pak1.pk3
