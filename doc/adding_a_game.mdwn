@@ -30,8 +30,9 @@ which should get you easily started.
   This should match the title screen of the game, if any.
 * `engine`: string: package name that contain the program needed to run the game.
 * `genre`: the game genre
-* `compress_deb`: boolean, default true: If false, the `.deb` will never be
-  compressed. Use this if it contains non-compressible files (e.g. `*.pk3`
+* `compress_deb`: boolean, default true: If false, the `.deb` or `.rpm`
+  will never be compressed.
+  Use this if it contains non-compressible files (e.g. `*.pk3`
   which are zip files) for which `xz` will waste a lot of time and
   produce poor results.
 * `try_repack_from`: string or list of strings: extra locations to search

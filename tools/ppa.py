@@ -17,6 +17,7 @@
 
 import os
 import subprocess
+import sys
 import time
 
 today = time.strftime('%Y%m%d')
@@ -24,7 +25,13 @@ today = time.strftime('%Y%m%d')
 BASE = '/home/tchet/git'
 GDP = os.path.join(BASE, 'game-data-packager')
 
+subprocess.check_call(['rm', '-rvf', 'ref.zip'],
+                       cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
+                       cwd = GDP)
+subprocess.check_call(['git', 'checkout', 'debian/compat'],
+                       cwd = GDP)
+subprocess.check_call(['git', 'checkout', 'debian/control'],
                        cwd = GDP)
 
 with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
@@ -32,6 +39,10 @@ with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
        version, _, release, _, date, _ = line.split(',', 5)
        if version == 'version':
           continue
+       if len(sys.argv) > 1 and sys.argv[1] == release:
+          current = release
+          lts = release
+          break
        if time.strptime(date, '%Y-%m-%d') > time.localtime():
           continue
        current = release
@@ -43,19 +54,49 @@ version = subprocess.check_output(['dpkg-parsechangelog',
                                   universal_newlines = True).strip()
 releases = sorted(set([lts, current]))
 
-for release in releases:
+with open('debian/compat', 'r') as compat:
+    current_debhelper =  int(compat.readline().strip())
+
+for release in sorted(releases):
+
+    supported_debhelper = {
+            'xenial': 9,
+            }.get(release, current_debhelper)
+    BACKPORT = supported_debhelper < current_debhelper
+
+    if BACKPORT:
+        with open('debian/compat', 'w') as compat:
+            compat.write('%d\n' % supported_debhelper)
+        build_dep = 'debhelper  (>= %d~)' %  supported_debhelper
+        if supported_debhelper == 9:
+            build_dep = build_dep + ',' + 'dh-systemd'
+        subprocess.check_call(['sed', '-i',
+                               's/\ *debhelper.*/ ' + build_dep + ',/',
+                               'debian/control'],
+                              cwd = GDP)
+
     snapshot = version + '~git' + today + '+' + release
     subprocess.check_call(['dch', '-b',
                            '-D', release,
                            '-v', snapshot,
                            "Git snapshot"],
                           cwd = GDP)
-    subprocess.check_call(['debuild', '-S', '-i'],cwd = GDP)
+
+    # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=853795
+    # "Ubuntu ppa's (launchpad) do not support .buildinfo files and reject them"
+    subprocess.check_call(['debuild', '-S', '-i', '--buildinfo-option=-O'],cwd = GDP)
     subprocess.check_call(['dput', 'my-ppa',
                            'game-data-packager_%s_source.changes' % snapshot],
                            cwd = BASE)
+
     subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                           cwd = GDP)
+    if BACKPORT:
+        subprocess.check_call(['git', 'checkout', 'debian/compat'],
+                               cwd = GDP)
+        subprocess.check_call(['git', 'checkout', 'debian/control'],
+                               cwd = GDP)
+
     for file in ('.tar.xz',
                  '.dsc',
                  '_source.build',
