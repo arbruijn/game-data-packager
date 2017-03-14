@@ -1,4 +1,4 @@
-game-data-packager (48+deb8u1) UNRELEASED; urgency=medium
+game-data-packager (49) unstable; urgency=medium
 
   * d/gbp.conf: Switch git branch to debian/stretch for updates
     during freeze
@@ -11,7 +11,7 @@ game-data-packager (48+deb8u1) UNRELEASED; urgency=medium
     front of the option to enable auto-downloading.
     This regressed in v46.
 
- -- Simon McVittie <smcv@debian.org>  Tue, 14 Mar 2017 10:31:25 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 14 Mar 2017 11:12:53 +0000
 
 game-data-packager (48) unstable; urgency=medium
 
