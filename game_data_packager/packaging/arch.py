@@ -35,7 +35,7 @@ class ArchPackaging(PackagingSystem):
     LICENSEDIR = '$datadir/licenses'
     CHECK_CMD = 'namcap'
     INSTALL_CMD = ['pacman', '-S']
-    BUILD_DEP = {'bsdtar'}
+    BUILD_DEP = {'bsdtar', 'fakeroot'}
     PACKAGE_MAP = {
                   'id-shr-extract': None,
                   '7z': 'p7zip',
