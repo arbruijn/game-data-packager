@@ -180,14 +180,14 @@ def run_steam_meta_mode(args, games):
        logger.info('Please specify --all or --new to create desired packages.')
        return
 
-    preserve_debs = (getattr(args, 'destination', None) is not None)
-    install_debs = getattr(args, 'install', True)
+    preserve_pkgs = (getattr(args, 'destination', None) is not None)
+    install_pkgs = getattr(args, 'install', True)
     if getattr(args, 'compress', None) is None:
         # default to not compressing if we aren't going to install it
         # anyway
-        args.compress = preserve_debs
+        args.compress = preserve_pkgs
 
-    all_debs = set()
+    all_pkgs = set()
 
     for shortname in sorted(found_games):
         task = tasks[shortname]
@@ -230,18 +230,18 @@ def run_steam_meta_mode(args, games):
                 destination=destination)
         rm_rf(os.path.join(task.get_workdir(), 'tmp'))
 
-        if preserve_debs:
+        if preserve_pkgs:
             for deb in debs:
                 print('generated "%s"' % os.path.abspath(deb))
-        all_debs = all_debs.union(debs)
+        all_pkgs = all_pkgs.union(debs)
 
-    if not all_debs:
+    if not all_pkgs:
         logger.error('Unable to package any game.')
         if workdir:
            rm_rf(workdir)
         raise SystemExit(1)
 
-    if install_debs:
-        packaging.install_packages(all_debs, args.install_method, args.gain_root_command)
+    if install_pkgs:
+        packaging.install_packages(all_pkgs, args.install_method, args.gain_root_command)
     if workdir:
         rm_rf(workdir)

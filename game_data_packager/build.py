@@ -1547,11 +1547,11 @@ class PackagingTask(object):
         self.verbose = getattr(args, 'verbose', False)
 
         if self.packaging.__class__ is self.builder_packaging.__class__:
-            preserve_debs = (getattr(args, 'destination', None) is not None)
-            install_debs = getattr(args, 'install', True)
+            preserve_pkgs = (getattr(args, 'destination', None) is not None)
+            install_pkgs = getattr(args, 'install', True)
         else:
-            preserve_debs = True
-            install_debs = False
+            preserve_pkgs = True
+            install_pkgs = False
             if args.destination is None:
                 raise SystemExit('Must specify a destination when '
                         'building packages for a different packaging '
@@ -1567,7 +1567,7 @@ class PackagingTask(object):
         if getattr(args, 'compress', None) is None:
             # default to not compressing if we aren't going to install it
             # anyway
-            args.compress = preserve_debs
+            args.compress = preserve_pkgs
 
         self.save_downloads = args.save_downloads
 
@@ -1652,11 +1652,11 @@ class PackagingTask(object):
 
         rm_rf(os.path.join(self.get_workdir(), 'tmp'))
 
-        if preserve_debs:
+        if preserve_pkgs:
             for deb in debs:
                 print('generated "%s"' % os.path.abspath(deb))
 
-        if install_debs:
+        if install_pkgs:
             self.packaging.install_packages(debs, method=args.install_method,
                     gain_root=args.gain_root_command)
 
