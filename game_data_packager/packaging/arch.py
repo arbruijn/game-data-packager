@@ -168,13 +168,13 @@ class ArchPackaging(PackagingSystem):
         assert os.path.isfile(os.path.join(destdir, '.MTREE')), destdir
 
         if not compress:
-            flags = []
+            bsdtar_args = []
             ext = ''
         elif compress == ['-Zgzip', '-z1']:
-            flags = ['--gzip', '--options=compression-level=1']
+            bsdtar_args = ['--gzip', '--options=compression-level=1']
             ext = '.gz'
         else:
-            flags = ['--xz']
+            bsdtar_args = ['--xz']
             ext = '.xz'
 
         pkg_basename = '%s-%s-1-%s.pkg.tar%s' % (package.name, package.version, arch, ext)
@@ -189,7 +189,7 @@ class ArchPackaging(PackagingSystem):
                     full = full[len(destdir)+1:]
                     files.add(full)
             check_output(['fakeroot', 'bsdtar', '--create']
-                                               + flags
+                                               + bsdtar_args
                                                + ['--file', outfile]
                                                + sorted(files),
                          cwd=destdir, env={'LANG':'C'})
