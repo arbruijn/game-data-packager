@@ -166,7 +166,17 @@ class ArchPackaging(PackagingSystem):
         assert os.path.isfile(os.path.join(destdir, '.PKGINFO')), destdir
         assert os.path.isfile(os.path.join(destdir, '.MTREE')), destdir
 
-        pkg_basename = '%s-%s-1-%s.pkg.tar.xz' % (package.name, package.version, arch)
+        if not compress:
+            flags = []
+            ext = ''
+        elif compress == ['-Zgzip', '-z1']:
+            flags = ['--gzip', '--options=compression-level=1']
+            ext = '.gz'
+        else:
+            flags = ['--xz']
+            ext = '.xz'
+
+        pkg_basename = '%s-%s-1-%s.pkg.tar%s' % (package.name, package.version, arch, ext)
         outfile = os.path.join(os.path.abspath(destination), pkg_basename)
 
         try:
@@ -177,7 +187,10 @@ class ArchPackaging(PackagingSystem):
                     full = os.path.join(dirpath, fn)
                     full = full[len(destdir)+1:]
                     files.add(full)
-            check_output(['fakeroot', 'bsdtar', 'cfJ', outfile] + sorted(files),
+            check_output(['fakeroot', 'bsdtar', '--create']
+                                               + flags
+                                               + ['--file', outfile]
+                                               + sorted(files),
                          cwd=destdir, env={'LANG':'C'})
         except subprocess.CalledProcessError as cpe:
             print(cpe.output)
