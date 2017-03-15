@@ -34,6 +34,7 @@ logger = logging.getLogger(__name__)
 class RpmPackaging(PackagingSystem):
     INSTALL_CMD = ['rpm', '-U']
     CHECK_CMD = 'rpmlint'
+    BUILD_DEP = {'rpmbuild'}
     ARCH_DECODE = {
                   'all': 'noarch',
                   'i386': 'i686',

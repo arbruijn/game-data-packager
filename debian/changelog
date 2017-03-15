@@ -7,6 +7,8 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - Refresh French translation of man page [adetiste]
     - XCom-UFO: fix swapped file definitions,
                 add GOG url. (Closes: #856253) [R1dO]
+    - Ensure that bsdtar/rpmbuild are present
+      before attempting to build Arch/RPM packages [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 22 Dec 2016 16:43:05 +0000
 

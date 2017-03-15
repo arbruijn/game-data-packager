@@ -36,6 +36,9 @@ class PackagingSystem(metaclass=ABCMeta):
     CHECK_CMD = None
     INSTALL_CMD = None
 
+    # Generic tools needed to build packages
+    BUILD_DEP = {}
+
     # Exceptions to our normal heuristic for mapping a tool to a package:
     # the executable tool 'unzip' is in the unzip package, etc.
     #

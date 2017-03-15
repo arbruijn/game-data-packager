@@ -1556,6 +1556,13 @@ class PackagingTask(object):
                 raise SystemExit('Must specify a destination when '
                         'building packages for a different packaging '
                         'system')
+            for tool in self.packaging.BUILD_DEP:
+                if not which(tool):
+                    logger.error('tool "%s" is needed to cross-build packages', tool)
+                    self.missing_tools.add(tool)
+            if self.missing_tools:
+                self.log_missing_tools()
+                raise SystemExit(1)
 
         if getattr(args, 'compress', None) is None:
             # default to not compressing if we aren't going to install it
