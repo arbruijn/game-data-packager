@@ -46,7 +46,7 @@ class DebPackaging(PackagingSystem):
     ASSETS = '$datadir/games'
     CHECK_CMD = 'lintian'
     INSTALL_CMD = ['apt-get', 'install']
-    BUILD_DEP = {'dpkg', 'fakeroot'}
+    BUILD_DEP = {'dpkg', 'fakeroot', 'python3-debian'}
     PACKAGE_MAP = {
                   'id-shr-extract': 'dynamite',
                   'lha': 'lhasa',

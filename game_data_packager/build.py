@@ -1557,7 +1557,7 @@ class PackagingTask(object):
                         'building packages for a different packaging '
                         'system')
             for tool in self.packaging.BUILD_DEP:
-                if not which(tool):
+                if not which(tool) and not(self.packaging.is_installed(tool)):
                     logger.error('tool "%s" is needed to cross-build packages', tool)
                     self.missing_tools.add(tool)
             if self.missing_tools:
