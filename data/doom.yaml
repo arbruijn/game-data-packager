@@ -122,6 +122,12 @@ files:
     sha1: 89d934616c57fe974b06c2b37a9837853a89dbbc
     look_for: [doom1.wad]
     unsuitable: Doom 1.9 or The Ultimate Doom is required
+  doom.wad?0.3:
+    size: 1901322
+    md5: dae9b1eea1a8e090fdfa5707187f4a43
+    sha1: df8ffe821a212d130ae48cf2c23721bd0ee6543b
+    look_for: [doom1.wad]
+    unsuitable: Doom 1.9 or The Ultimate Doom is required
   doom.wad?0.4:
     size: 2675669
     md5: b6afa12a8b22e2726a8ff5bd249223de
