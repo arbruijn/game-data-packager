@@ -13,6 +13,8 @@ game-data-packager (50) UNRELEASED; urgency=medium
       before attempting to build Arch/RPM packages [adetiste]
   * Internal changes:
     - Fix typo in TODO [nyav] (Closes: #857880)
+    - Use locale 'C.UTF-8' instead of 'C' in Makefile,
+      CPython will coerce it anyway (see PEP 538)
 
  -- Simon McVittie <smcv@debian.org>  Thu, 22 Dec 2016 16:43:05 +0000
 
