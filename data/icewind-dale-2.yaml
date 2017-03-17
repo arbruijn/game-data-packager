@@ -23,10 +23,8 @@ packages:
     install_to: usr/share/gemrb/icewind-dale-2-en
     install:
     - default group
-    optional:
-    - support.ico
     doc:
-    - ddrawfix/readme.html
+    - patch.txt
     license:
     - readme.htm
 
@@ -36,8 +34,6 @@ files:
       format: innoextract
     provides:
     - default group
-    - support.ico
-    - ddrawfix/readme.html
     - readme.htm
 
   setup_icewind_dale2_2.1.0.13.exe:
@@ -45,8 +41,6 @@ files:
       format: innoextract
     provides:
     - default group
-    - support.ico
-    - ddrawfix/readme.html
     - readme.htm
 
 groups:
@@ -254,10 +248,8 @@ groups:
   545368    067b8399267f9132d67b82d5ea9dc82d data/splspl.bif
   95608     caaa288b2238405c14f781e63a2c63a7 data/sto.bif
   1287036   7e2f93daa51e1f5945c7dc2a0e901187 data/wotc.mve
-  17914     452d67436287d39771cd82bc668f88dc ddrawfix/ddrawfix.tp2
   5306001   1cea01902d453189123179a31082bfeb dialog.tlk
   1640      3f1150c0337f5637e0095acbe8964f7d icewind2.ini
-  72        4b55697795a09424fbd9b332574a6eb3 ie-ddraw-fix-iwd.cmd
   1181      91dc35692dbe1e59048d2f959ff7e094 keymap.ini
   17132     1a0d8a8f506659e7462bbf139103f9b0 language.ini
   1841      deaa3976af9c0076b407ca1b4569b9f3 music/b1.mus
@@ -2579,9 +2571,7 @@ groups:
   30931     79e4dfebb5f2aac1691f912154e25418 sounds/male_wizard_5/hamf_40.wav
   42334     356ddd2edaa555445115dbf0e20123f0 sounds/male_wizard_5/hamf_43.wav
   2252      03082d8526f2c029c5a1258dfc49ecd0 sounds/sndlist.txt
-  62895     650bee8a9ef04c41760502a1c3b89c76 support.ico
  documentation: |
-  2623      d1994009c495d31e9de9b765b35ce674 ddrawfix/readme.html
   43083     bb4b2a11b0fb92297daf419692af6374 readme.htm
  archives: |
   1365685272 40df734de7f050433fabb91a9f75bde8 setup_icewind_dale2_2.0.0.11.exe
@@ -2729,7 +2719,6 @@ sha1sums: |
   f742f57066b4da2051d02e2851fafe4ba6467deb  data/splspl.bif
   e0cc8875158fc2e3704748fe5d690f4d3e3f932f  data/sto.bif
   804ea167063c7186ff3caa5a6b1d677bd176a6ff  data/wotc.mve
-  e49547d8576ab70e7fa67c0f2998eac4094acea0  ddrawfix/ddrawfix.tp2
   da068afc00abacfd7099ecf79b36a83c75d506a3  dialog.tlk
   73bc3adee0babea45fdac13f6db6c00d6e98ac08  language.ini
   359a11aaa17974630d7232d6f44d035cf8aaf164  music/b1/b1a1.acm
@@ -4847,7 +4836,6 @@ sha1sums: |
   5394e6429bff650fcf49d735a294e2d2684cefa7  sounds/male_wizard_5/hamf_39.wav
   302291a34c1c4d7d12d1d447b03fa522b5995a29  sounds/male_wizard_5/hamf_40.wav
   1e6523cfe7deabfeebd86542f41e3739fc6a1d2b  sounds/male_wizard_5/hamf_43.wav
-  c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a  support.ico
   98fb8771ef45f9f9f8794c410765ed86b8f7f846  readme.htm
   f2cef2f340f7949fb2b960f39a458fbcae579122  setup_icewind_dale2_2.0.0.11.exe
   990721995c7b9640efc4bc97bff30fba17fc3b5c  setup_icewind_dale2_2.1.0.13.exe
