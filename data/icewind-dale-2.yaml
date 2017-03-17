@@ -40,6 +40,15 @@ files:
     - ddrawfix/readme.html
     - readme.htm
 
+  setup_icewind_dale2_2.1.0.13.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - default group
+    - support.ico
+    - ddrawfix/readme.html
+    - readme.htm
+
 groups:
  default group: |
   7927106   f65059e109226d0dd13e1335c2f249cb cd2/data/anmbarb.bif
@@ -2576,6 +2585,7 @@ groups:
   43083     bb4b2a11b0fb92297daf419692af6374 readme.htm
  archives: |
   1365685272 40df734de7f050433fabb91a9f75bde8 setup_icewind_dale2_2.0.0.11.exe
+  1370678024 9a68fdabdaff58bebc67092d47d4174e setup_icewind_dale2_2.1.0.13.exe
 
 sha1sums: |
   18d3b565313373be4777f3a2c643599aef7cd365  cd2/data/anmbarb.bif
@@ -4840,6 +4850,7 @@ sha1sums: |
   c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a  support.ico
   98fb8771ef45f9f9f8794c410765ed86b8f7f846  readme.htm
   f2cef2f340f7949fb2b960f39a458fbcae579122  setup_icewind_dale2_2.0.0.11.exe
+  990721995c7b9640efc4bc97bff30fba17fc3b5c  setup_icewind_dale2_2.1.0.13.exe
 ...
 # vim:set sw=2 sts=2 et:
 
