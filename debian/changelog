@@ -19,6 +19,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
       CPython will coerce it anyway (see PEP 538)
     - Use ImageMagick as a fallback when XCFTools are missing [adetiste]
     - Add a tool to detect outdated GoG packages [adetiste]
+    - fix gdp-launcher for older pygobject [Ferdinand Thiessen]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 22 Dec 2016 16:43:05 +0000
 
