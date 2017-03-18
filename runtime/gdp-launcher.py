@@ -249,10 +249,10 @@ class FullLauncher(Launcher):
             hexpand=True, vexpand=True, wrap_mode=Gtk.WrapMode.WORD,
             left_margin=6, right_margin=6)
         try:
-                self.text_view.set_bottom_margin(6)
-                self.text_view.set_top_margin(6)
+            self.text_view.set_bottom_margin(6)
+            self.text_view.set_top_margin(6)
         except:
-                logger.warn('You are using an old version of pygobject')
+            logger.warn('You are using an old version of pygobject')
         self.grid.attach(self.text_view, 1, 0, 1, 1)
 
         subgrid = Gtk.Grid(column_spacing=6, column_homogeneous=True,
