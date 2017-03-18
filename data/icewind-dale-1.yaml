@@ -25,10 +25,7 @@ packages:
     install_to: usr/share/gemrb/icewind-dale-1-en
     install:
     - default group
-    optional:
-    - support.ico
     doc:
-    - ddrawfix/readme.html
     - manual.pdf
     - readme.txt
     - readme_addon.txt
@@ -45,7 +42,6 @@ files:
     - default group
     - manual.pdf
     - readmes
-    - support.ico
 
 groups:
  default group: |
@@ -2190,14 +2186,12 @@ groups:
   0         d41d8cd98f00b204e9800998ecf8427e temp/default.toh
   0         d41d8cd98f00b204e9800998ecf8427e temp/default.tot
  readmes: |
-  2623      d1994009c495d31e9de9b765b35ce674 ddrawfix/readme.html
   44439     db3ed2b9a9f78ae8aece93fb993527e8 readme.txt
   49612     d4dd9c6fc47e1b714b6f30a70a800c79 readme_addon.txt
   52147     8a226baabfbc955565c76ef39d0443e5 readme_addon2.txt
   44871     365931b0130f4008fb01065207c5b392 readme_eng.txt
  gog stuff: |
   1568690   d39aa3a3d05273f06f830ffd11672cb7 manual.pdf
-  62895     650bee8a9ef04c41760502a1c3b89c76 support.ico
  archives: |
   1636444688 b1395109232aac8d7f8455dad418b084 setup_icewind_dale_complete_2.0.0.11.exe
 
@@ -3972,7 +3966,6 @@ sha1sums: |
   89f3d3930b40a4dfca0e3a9c6618f395987469e5  sounds/male_thief_2/hemt_38.wav
   a743d3a820c8c4a6e430eb33e20b456e71c0164a  sounds/male_thief_2/hemt_39.wav
   77e5306c96ae445d3247e81b180ca2d573314328  sounds/male_thief_2/hemt_40.wav
-  c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a  support.ico
   62163c7f99382335c7e3a846c4633b7c300a8426  manual.pdf
   70d5fda7aba197f22b3afd2b1cf0fb0d8a2e776e  readme.txt
   36ee29f148384dd0822fe70a4f1cf7aea062a8a8  readme_addon.txt
