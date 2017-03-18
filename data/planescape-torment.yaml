@@ -750,7 +750,6 @@ packages:
     - override/ar0700.ini
     - override/ar0901.ini
     - quests.ini
-    - support.ico
     - torment.ini
     license:
     - readme.txt
@@ -770,7 +769,6 @@ files:
     - override/ar0700.ini
     - override/ar0901.ini
     - quests.ini
-    - support.ico
     - torment.ini
     - 2dafiles.bif
     - ar13en.bif
@@ -2218,7 +2216,6 @@ size_and_md5: |
   112396125 71683d10dd82ce90448cec449c52ec11 spells.bif
   58784     af48bb1d0e80f2f99cab210642db04bf startup.bif
   67112     77dd5d902a9455fe6346d3b12551c3e5 store.bif
-  62895     650bee8a9ef04c41760502a1c3b89c76 support.ico
   1258      cd862c6c101328c8ea88486ee13e6c5a torment.ini
   671918    d02cfaff2543668cc62dab7e747adc21 traps.bif
   123200    684204db285389397f67ac50633f0acf var.var
@@ -2774,7 +2771,6 @@ sha1sums: |
   3c8e119454592880a561c7975a66b53e876b5587  spells.bif
   12e8b04b9e199d03712146de54359711823774e7  startup.bif
   997664071300f3de57ad35ac4fa46ddbe58002be  store.bif
-  c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a  support.ico
   4bdd1f4b2cdbce390ff6c2ff89ee6810a50bc3fc  traps.bif
   29eb911e93d726f24b1de301dc2e729430c146d1  var.var
   41b5920a07f67e3bdc97c6a835b235301e6efa5f  voice.bif
