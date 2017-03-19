@@ -2,7 +2,7 @@
 longname: Freespace 2
 genre: Flight simulator
 engine: freespace2
-compress_pkg: false
+compression: false
 disks: 3
 
 # FS2.bmp & mod.ini

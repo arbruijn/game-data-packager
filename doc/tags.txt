@@ -2,7 +2,7 @@ longname: string
 franchise: string
 copyright: string
 fanmade: bool
-compress_pkg: bool/list of strings (=argv)
+compression: bool/list of strings (=argv)
 aliases: list
 engine: string
 plugin: string

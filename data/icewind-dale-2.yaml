@@ -4,7 +4,7 @@ longname: "Icewind Dale 2"
 copyright: © 2002 Interplay Entertainment Corp.
 genre: Role Playing
 engine: gemrb-icewind-dale-2
-compress_pkg: [-Zgzip, -z1]
+compression: [-Zgzip, -z1]
 missing_langs: [de,fr,pl,ru]
 help_text: |
   Data for Icewind Dale 2 can be downloaded from gog.com automatically.

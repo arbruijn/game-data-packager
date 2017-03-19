@@ -7,7 +7,7 @@ try_repack_from:
 - ~/.local/share/openmw/data
 # A lot of the content is compressed, but not all of it.
 # TODO: benchmark time vs. size and find a good compromise
-compress_pkg: [-Zgzip, -z1]
+compression: [-Zgzip, -z1]
 
 missing_langs: [de,es,it,pl,ru]
 

@@ -4,7 +4,7 @@ longname: "Baldur's Gate -  The Original Saga"
 copyright: © 1998 Bioware
 genre: Role Playing
 engine: gemrb-baldurs-gate
-compress_pkg: [-Zgzip, -z1]
+compression: [-Zgzip, -z1]
 missing_langs: [fr,de,pl,ru]
 gog:
   path:

@@ -3,7 +3,7 @@ longname: "Planescape Torment"
 copyright: © 1999 Interplay Productions
 genre: Role Playing
 engine: gemrb-planescape-torment
-compress_pkg: [-Zgzip, -z1]
+compression: [-Zgzip, -z1]
 missing_langs: [de,fr,pl]
 help_text: |
   Data for Planescape Torment can be downloaded from gog.com automatically.

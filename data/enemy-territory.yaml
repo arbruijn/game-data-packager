@@ -6,7 +6,7 @@ engine: etlegacy
 wikibase: http://wolfenstein.wikia.com/wiki/
 wiki: "Wolfenstein:_Enemy_Territory"
 genre: First-person shooter
-compress_pkg: false
+compression: false
 help_text: |
   Data from Wolfenstein Enemy Territory can be downloaded automatically.
   You can skip the download by providing et260b.x86_full.zip.

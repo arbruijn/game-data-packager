@@ -10,7 +10,7 @@ disks: 2
 # from 71MB to 51MB... but it takes 10 minutes to do it (on a Core i7),
 # which is going to make people think game-data-packager has crashed.
 # gzip compression is only fractionally smaller than uncompressed.
-compress_pkg: false
+compression: false
 # for upgrade from versions where it was not multilingual
 try_repack_from:
   - /usr/share/games/grimfandango

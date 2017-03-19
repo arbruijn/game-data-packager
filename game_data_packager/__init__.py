@@ -127,9 +127,9 @@ class GameData(object):
         # False: -Znone
         # str: -Zstr (gzip, xz or none)
         # list: arbitrary options (e.g. -z9 -Zgz -Sfixed)
-        self.compress_pkg = True
+        self.compression = True
 
-        for k in ('longname', 'copyright', 'compress_pkg', 'help_text', 'disks', 'fanmade',
+        for k in ('longname', 'copyright', 'compression', 'help_text', 'disks', 'fanmade',
                   'engine', 'genre', 'missing_langs', 'franchise', 'wiki', 'wikibase',
                   'steam', 'gog', 'dotemu', 'origin', 'url_misc', 'wikipedia',
                   'binary_executables', 'copyright_notice'):
