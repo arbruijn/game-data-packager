@@ -98,8 +98,8 @@ class ArchPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def install_packages(self, pkgs, method=None, gain_root='su'):
-        run_as_root(['pacman', '-U'] + list(pkgs), gain_root)
+    def install_packages(self, packages, method=None, gain_root='su'):
+        run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
     def format_relation(self, pr):
         assert not pr.contextual
