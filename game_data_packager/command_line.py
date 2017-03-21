@@ -126,14 +126,14 @@ def run_command_line():
             dest='install',
             help='do not install the generated package (requires -d, default)')
     base_parser.add_argument('-d', '--destination', metavar='OUTDIR',
-            help='write the generated .deb(s) to OUTDIR')
+            help='write the generated .%s(s) to OUTDIR' % FORMAT)
 
     group = base_parser.add_mutually_exclusive_group()
     group.add_argument('-z', '--compress', action='store_true',
-            help='compress generated .deb (default if -d is used)')
+            help='compress generated .%s (default if -d is used)' % FORMAT)
     group.add_argument('--no-compress', action='store_false',
             dest='compress',
-            help='do not compress generated .deb (default without -d)')
+            help='do not compress generated .%s (default without -d)' % FORMAT)
 
     group = base_parser.add_mutually_exclusive_group()
     group.add_argument('--download', action='store_true',
