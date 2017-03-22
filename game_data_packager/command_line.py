@@ -285,7 +285,7 @@ def run_command_line():
             try:
                 os.getcwd()
             except FileNotFoundError:
-                logger.error('argument "%s" to %s has been delete', path, arg)
+                logger.error('argument "%s" to %s has been deleted', path, arg)
                 sys.exit(2)
 
     if parsed.shortname == 'steam':
