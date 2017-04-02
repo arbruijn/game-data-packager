@@ -56,6 +56,13 @@ files:
     - vga assets
     - Leisure Suit Larry 6 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+  setup_leisure_suit_larry6_vga_2.2.0.19.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - vga assets
+    - Leisure Suit Larry 6 - Manual.pdf
+    - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
 groups:
  vga assets: |
@@ -140,6 +147,7 @@ groups:
   964895    bcf41711544685c9b5365311f839619f Leisure Suit Larry 6 - Manual.pdf
   8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   404934784 373cc731980938602a79bd9220a56040 setup_leisure_suit_larry6_vga_2.2.0.18.exe
+  407138320 2acfe2b839162036710b6759e66da9ac setup_leisure_suit_larry6_vga_2.2.0.19.exe
   415305696 49b574db89248fa813505bc1aee216a3 setup_leisure_suit_larry6_2.2.0.18.exe
 
 sha1sums: |
@@ -214,6 +222,7 @@ sha1sums: |
   72f39aa29c220db4bd53a4a2833ef8e0db08d7de  version
 
   d0f08649e3f890550b62476f1c7ca39557f22745  setup_leisure_suit_larry6_vga_2.2.0.18.exe
+  53739296cee3bc44ccb489cfdbf5830eae9939b4  setup_leisure_suit_larry6_vga_2.2.0.19.exe
   f007409ce463da8a1355850570becc2a1761c24e  Leisure Suit Larry 6 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
