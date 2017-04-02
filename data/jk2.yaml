@@ -32,6 +32,13 @@ packages:
     install:
       - required files
 
+files:
+  setup_sw_jedi_outcast_2.0.0.3.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - required files
+
 groups:
   required files: |
     # Jedi Outcast CD-ROM or installation
@@ -41,18 +48,22 @@ groups:
     # programatically)
     3764210   88369ad9f959cbe64a6d948f08305d20  base/assets2.pk3
     550829    b7c34a06029798e178c075216ea37a9d  base/assets5.pk3
+  archives: |
+    728458328 62ba89d547a9457e1f5800e234916331  setup_sw_jedi_outcast_2.0.0.3.exe
 
 sha1sums: |
   a8729608364c0ef9fa54173c947f070ecb1fae61  base/assets0.pk3
   a424a76549379a118a1ecb6ea28c111abb1dc351  base/assets1.pk3
   34925afdfddd1c69763ba5ccc404c9cfeb2d224c  base/assets2.pk3
   17d9233a04201ca3edb4afd7f50a6a77e48910f3  base/assets5.pk3
+  230492794fdaa2cae4944d65cea562ac1f00005c  setup_sw_jedi_outcast_2.0.0.3.exe
 
 sha256sums: |
   e8e466f219bb2faed536021bb0d10aa6b7f5cd687302aa43080da2debdae307c  base/assets0.pk3
   c3a9aeaf09c93e57847290e7e5cd6c1a071a560045fa8c5e8c6df3688df841c1  base/assets1.pk3
   aa5bf361f7623f0210473021d73fa1e6c6997f7a5cceb6af19fce951edd43368  base/assets2.pk3
   7dc6bc7e599a32cc882fb2a9b741065f792ef39a129302fbd04d72ef77ee7a07  base/assets5.pk3
+  b7e56004ae16ea19c6953d5ea688807bb463175961a41be26e90cd38b6270971  setup_sw_jedi_outcast_2.0.0.3.exe
 
 # Not used yet
 sha512sums: |
