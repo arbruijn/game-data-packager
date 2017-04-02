@@ -41,6 +41,14 @@ files:
     - Leisure Suit Larry 3 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
     - lsl3 answers.txt
+  setup_leisure_suit_larry3_2.2.0.20.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets english
+    - Leisure Suit Larry 3 - Manual.pdf
+    - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+    - lsl3 answers.txt
 
 groups:
  assets english: |
@@ -51,6 +59,7 @@ groups:
   5916      b7a2fb642614dd76d10d1ad5e0625044 resource.map
  gog archive: |
   31554032  50cf0a52dfa9b78d033ac67b90a16ef3 setup_leisure_suit_larry3_2.2.0.19.exe
+  33732200  991e91595db3a16c89ece2b8155abb76 setup_leisure_suit_larry3_2.2.0.20.exe
   3982554   609d5c0936321757058e2c5593218c7d Leisure Suit Larry 3 - Manual.pdf
   8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   20580     014441a515d58fd2d527716412993a82 lsl3 answers.txt
@@ -63,6 +72,7 @@ sha1sums: |
   0fa62170cd442ccbb131b8b4e33f8f6eb155fd5b  resource.map
 
   71b21dd8913695acd616208b49a23c0f24f07e46  setup_leisure_suit_larry3_2.2.0.19.exe
+  33e43bde85ea95d0bafd2c274afd090b8878d8a2  setup_leisure_suit_larry3_2.2.0.20.exe
   b51b526633c4c0759fa6893ba576af58bd0a5383  Leisure Suit Larry 3 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   b4f7ca8b25d3f25ff761e3b4f7ffd04096ac2ef9  lsl3 answers.txt
