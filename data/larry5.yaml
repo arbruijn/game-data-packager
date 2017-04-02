@@ -59,6 +59,13 @@ files:
     - assets english
     - Leisure Suit Larry 5 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+  setup_leisure_suit_larry5_2.2.0.21.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets english
+    - Leisure Suit Larry 5 - Manual.pdf
+    - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
 groups:
  assets english: |
@@ -103,6 +110,7 @@ groups:
   47        46193f01af607c4ae9fed96054f8c3c2 version?fr
  default group: |
   33177424  601f55e4904852acbc0c7292f8969231 setup_leisure_suit_larry5_2.2.0.20.exe
+  35337288  8ec88e4cc5ce340fb873ff52000c3c3c setup_leisure_suit_larry5_2.2.0.21.exe
   3549212   a0c5b6ddca5b8a4a1f38cef21d45913c Leisure Suit Larry 5 - Manual.pdf
   8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   1514      56462f66091cc0da0fed8074603a8824 readme?fr
@@ -137,6 +145,7 @@ sha1sums: |
   0610b81f0dbce0496ff9fcf8edb115a54696f34a  version
 
   bbeac2d5ca5de991fa90efb8b1d2635b48e048cc  setup_leisure_suit_larry5_2.2.0.20.exe
+  3a40a1d5fb5329fdbd25e8c782c9a4f714780d31  setup_leisure_suit_larry5_2.2.0.21.exe
   369fc95e873d1ac9edf9e2cf5877b34d932f0d13  Leisure Suit Larry 5 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 ...
