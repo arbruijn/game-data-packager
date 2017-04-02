@@ -39,6 +39,14 @@ files:
     - LSL2 phone numbers.pdf
     - Leisure Suit Larry 2 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+  setup_leisure_suit_larry2_2.2.0.19.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - english assets
+    - LSL2 phone numbers.pdf
+    - Leisure Suit Larry 2 - Manual.pdf
+    - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
 groups:
  english assets: |
@@ -48,6 +56,7 @@ groups:
   4758      2c9c3b0923e3764f5ab999bcb71c2d47 resource.map
  gog archive: |
   25312072  383cd5482b83c97cdb51abf610fa34b9 setup_leisure_suit_larry2_2.2.0.18.exe
+  27424392  4a512171d5d7480adbd3125d2a09fda7 setup_leisure_suit_larry2_2.2.0.19.exe
   1229890   d2b3be2c462d969d88c646c52a573a61 Leisure Suit Larry 2 - Manual.pdf
   8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   247730    d441f643c2cfe2732e48fe27c32814a5 LSL2 phone numbers.pdf
@@ -59,6 +68,7 @@ sha1sums: |
   e840e7db8c06f815529638d3206b1e8424110a05  resource.map
 
   d5165ab2bc57e80e883ea257af31bfe8d2f70a89  setup_leisure_suit_larry2_2.2.0.18.exe
+  fd95f4861bde2b64661a5126e43682a7e31b40da  setup_leisure_suit_larry2_2.2.0.19.exe
   33bffd02156c73b9b55684fc3eb230ebd55f93bd  Leisure Suit Larry 2 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   d3c6e816511379b96d51489b8c81f8f3eb36bdda  LSL2 phone numbers.pdf
