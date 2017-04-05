@@ -14,6 +14,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
                 add GOG url. (Closes: #856253) [R1dO]
     - Ensure that bsdtar/rpmbuild are present
       before attempting to build Arch/RPM packages [adetiste]
+    - Bash completion: add --target-format & --target-distro [adetiste]
   * Internal changes:
     - Fix typo in TODO [nyav] (Closes: #857880)
     - Use locale 'C.UTF-8' instead of 'C' in Makefile,

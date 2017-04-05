@@ -16,7 +16,7 @@ _game_data_packager()
     if [ "${cur:0:1}" == "-" ]
     then
       local longopts
-      longopts='--compress --destination --help --install --no-compress --no-download --no-search --package --save-downloads --install-method --gain-root-command'
+      longopts='--compress --destination --help --install --no-compress --no-download --no-search --package --save-downloads --install-method --gain-root-command --target-format --target-distro'
       COMPREPLY=( $( compgen -W "$longopts" -- $cur ) )
     elif [ "$prev" == '--install-method' ]
     then
@@ -24,6 +24,9 @@ _game_data_packager()
     elif [ "$prev" == '--gain-root-command' ]
     then
       COMPREPLY=( $( compgen -W "su sudo pkexec" -- $cur ) )
+    elif [ "$prev" == '--target-format' ]
+    then
+      COMPREPLY=( $( compgen -W "arch deb rpm" -- $cur ) )
     elif [ "$prev" == '--package' ]
     then
       [ -e "$pkgdatadir"/bash_completion ] || return
