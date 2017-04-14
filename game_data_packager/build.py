@@ -1646,18 +1646,18 @@ class PackagingTask(object):
         else:
             destination = args.destination
 
-        debs = self.build_packages(ready,
+        pkgs = self.build_packages(ready,
                 compress=getattr(args, 'compress', True),
                 destination=destination)
 
         rm_rf(os.path.join(self.get_workdir(), 'tmp'))
 
         if preserve:
-            for deb in debs:
-                print('generated "%s"' % os.path.abspath(deb))
+            for pkg in pkgs:
+                print('generated "%s"' % os.path.abspath(pkg))
 
         if install:
-            self.packaging.install_packages(debs, method=args.install_method,
+            self.packaging.install_packages(pkgs, method=args.install_method,
                     gain_root=args.gain_root_command)
 
 
@@ -1683,8 +1683,8 @@ class PackagingTask(object):
 
         if logger.isEnabledFor(logging.DEBUG) and which(self.packaging.CHECK_CMD):
             print('Now running %s...' % self.packaging.CHECK_CMD.title())
-            for deb in debs:
-                subprocess.call([self.packaging.CHECK_CMD, deb])
+            for pkg in pkgs:
+                subprocess.call([self.packaging.CHECK_CMD, pkg])
 
     def rip_cd(self, package):
         cd_device = self.cd_device
