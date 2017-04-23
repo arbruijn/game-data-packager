@@ -1732,7 +1732,7 @@ class PackagingTask(object):
         possible_with_steamcmd = set()
 
         if self.cd_device is not None:
-            rip_cd_packages = self.rip_cd_packages & packages
+            rip_cd_packages = self.game.rip_cd_packages & packages
             if rip_cd_packages:
                 if len(rip_cd_packages) > 1:
                     logger.error('cannot rip the same CD for more than one ' +
