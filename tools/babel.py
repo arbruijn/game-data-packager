@@ -44,12 +44,14 @@ for name, game in load_games().items():
     fullfree = True
     somefree = False
     if game.copyright:
-        year = game.copyright[2:6]
+        year = int(game.copyright[2:6])
     else:
         year = None
     for package in game.packages.values():
-        if not year and package.copyright:
-            year = package.copyright[2:6]
+        if not year:
+            year = int(package.copyright[2:6])
+        elif package.copyright:
+            year = min(year, int(package.copyright[2:6]))
         if not package.demo_for:
             for m_lang in package.langs:
                 if m_lang not in stats:
@@ -65,7 +67,7 @@ for name, game in load_games().items():
     genres[genre] = genres.get(genre, 0) + 1
     stats['genre'] = genre
     if game.franchise:
-        stats['sort_key'] = game.franchise.lower() + ' ' + year
+        stats['sort_key'] = game.franchise.lower() + ' ' + '%d' % year + game.shortname
     else:
         stats['sort_key'] = game.shortname
     stats['shortname'] = name
