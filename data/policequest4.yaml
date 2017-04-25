@@ -4,122 +4,16 @@ copyright: © 1993 Sierra Entertainment
 plugin: scummvm_common
 wiki: Police_Quest_IV
 gameid: pq4
-
-help_text: |
-  GAME NOT YET SUPPORTED BY SCUMMVM
+engine: scummvm (>= 1.10.0)
 
 packages:
   policequest4-data:
+    version: 1.100.000
     gog:
       url: police_quest_1_2_3_4
       game: police_quest_4_open_season
     install:
-    - aud/0.map
-    - aud/100.map
-    - aud/11.map
-    - aud/110.map
-    - aud/115.map
-    - aud/130.map
-    - aud/140.map
-    - aud/150.map
-    - aud/170.map
-    - aud/180.map
-    - aud/190.map
-    - aud/20.map
-    - aud/210.map
-    - aud/220.map
-    - aud/225.map
-    - aud/230.map
-    - aud/240.map
-    - aud/250.map
-    - aud/270.map
-    - aud/275.map
-    - aud/28.map
-    - aud/290.map
-    - aud/31.map
-    - aud/310.map
-    - aud/315.map
-    - aud/335.map
-    - aud/340.map
-    - aud/355.map
-    - aud/360.map
-    - aud/385.map
-    - aud/390.map
-    - aud/395.map
-    - aud/405.map
-    - aud/410.map
-    - aud/415.map
-    - aud/417.map
-    - aud/420.map
-    - aud/440.map
-    - aud/505.map
-    - aud/510.map
-    - aud/512.map
-    - aud/515.map
-    - aud/520.map
-    - aud/525.map
-    - aud/530.map
-    - aud/533.map
-    - aud/534.map
-    - aud/535.map
-    - aud/540.map
-    - aud/545.map
-    - aud/560.map
-    - aud/570.map
-    - aud/580.map
-    - aud/600.map
-    - aud/605.map
-    - aud/610.map
-    - aud/620.map
-    - aud/625.map
-    - aud/640.map
-    - aud/670.map
-    - aud/675.map
-    - aud/680.map
-    - aud/690.map
-    - aud/7.map
-    - aud/700.map
-    - aud/710.map
-    - aud/715.map
-    - aud/725.map
-    - aud/735.map
-    - aud/740.map
-    - aud/745.map
-    - aud/750.map
-    - aud/755.map
-    - aud/775.map
-    - aud/779.map
-    - aud/780.map
-    - aud/785.map
-    - aud/790.map
-    - aud/800.map
-    - aud/810.map
-    - aud/850.map
-    - aud/860.map
-    - aud/880.map
-    - aud/885.map
-    - aud/9.map
-    - aud/905.map
-    - aud/910.map
-    - aud/resource.aud
-    - patches/0.hep
-    - patches/0.scr
-    - patches/170.hep
-    - patches/170.scr
-    - patches/1937.v56
-    - patches/1938.v56
-    - patches/23.msg
-    - patches/230.hep
-    - patches/230.scr
-    - patches/4.hep
-    - patches/4.scr
-    - patches/779.hep
-    - patches/779.scr
-    - patches/8.msg
-    - resource.000
-    - resource.map
-    - sfx/resource.sfx
-    - version
+    - assets
     doc:
     - manual.pdf
 
@@ -134,116 +28,16 @@ files:
   pq4.gog:
     unpack:
       format: unar
+      unpack: ['*']
     provides:
-    - aud/0.map
-    - aud/100.map
-    - aud/11.map
-    - aud/110.map
-    - aud/115.map
-    - aud/130.map
-    - aud/140.map
-    - aud/150.map
-    - aud/170.map
-    - aud/180.map
-    - aud/190.map
-    - aud/20.map
-    - aud/210.map
-    - aud/220.map
-    - aud/225.map
-    - aud/230.map
-    - aud/240.map
-    - aud/250.map
-    - aud/270.map
-    - aud/275.map
-    - aud/28.map
-    - aud/290.map
-    - aud/31.map
-    - aud/310.map
-    - aud/315.map
-    - aud/335.map
-    - aud/340.map
-    - aud/355.map
-    - aud/360.map
-    - aud/385.map
-    - aud/390.map
-    - aud/395.map
-    - aud/405.map
-    - aud/410.map
-    - aud/415.map
-    - aud/417.map
-    - aud/420.map
-    - aud/440.map
-    - aud/505.map
-    - aud/510.map
-    - aud/512.map
-    - aud/515.map
-    - aud/520.map
-    - aud/525.map
-    - aud/530.map
-    - aud/533.map
-    - aud/534.map
-    - aud/535.map
-    - aud/540.map
-    - aud/545.map
-    - aud/560.map
-    - aud/570.map
-    - aud/580.map
-    - aud/600.map
-    - aud/605.map
-    - aud/610.map
-    - aud/620.map
-    - aud/625.map
-    - aud/640.map
-    - aud/670.map
-    - aud/675.map
-    - aud/680.map
-    - aud/690.map
-    - aud/7.map
-    - aud/700.map
-    - aud/710.map
-    - aud/715.map
-    - aud/725.map
-    - aud/735.map
-    - aud/740.map
-    - aud/745.map
-    - aud/750.map
-    - aud/755.map
-    - aud/775.map
-    - aud/779.map
-    - aud/780.map
-    - aud/785.map
-    - aud/790.map
-    - aud/800.map
-    - aud/810.map
-    - aud/850.map
-    - aud/860.map
-    - aud/880.map
-    - aud/885.map
-    - aud/9.map
-    - aud/905.map
-    - aud/910.map
-    - aud/resource.aud
-    - patches/0.hep
-    - patches/0.scr
-    - patches/170.hep
-    - patches/170.scr
-    - patches/1937.v56
-    - patches/1938.v56
-    - patches/23.msg
-    - patches/230.hep
-    - patches/230.scr
-    - patches/4.hep
-    - patches/4.scr
-    - patches/779.hep
-    - patches/779.scr
-    - patches/8.msg
-    - resource.000
-    - resource.map
-    - sfx/resource.sfx
-    - version
+    - assets
 
+  # unar weirdness
+  version:
+    look_for: [version,version.]
 
-size_and_md5: |
+groups:
+ assets: |
   598       0c670e104ecc4efe79a70d51d8d55ae3 aud/0.map
   3041      ccb469b3adbfdb777b5e972492e5171c aud/100.map
   1403      742caca73161ee7d25f8bbd3cacbb696 aud/11.map
@@ -350,9 +144,10 @@ size_and_md5: |
   11374     069123b257f9e7655f13eb768397c345 resource.map
   6063964   6df636978de94d6fcf776262c58999c1 sfx/resource.sfx
   13        f3eebba3721df54ef7144b67d751494c version
-
-  462778368 503a706b6643fdbb606afdf76c637ba9 pq4.gog
+ doc: |
   879188    f50a54d6fe7d5d11868f2eae6e7a11d6 manual.pdf
+ archives: | 
+  462778368 503a706b6643fdbb606afdf76c637ba9 pq4.gog
   373511920 238ccf106559e2ecc70c6c05348be820 setup_police_quest4_2.1.0.10.exe
 
 sha1sums: |
