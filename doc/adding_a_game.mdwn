@@ -160,15 +160,6 @@ with these keys:
 Use the `url_misc` top-level key for Origin download URLs: see
 `data/syndicate.yaml` and `data/theme-hospital.yaml` for examples.
 
-#### dotemu games
-
-Similar to Steam, games sold on dotemu can have a mapping named `dotemu`
-with these keys:
-
-* `id`: the numeric identifier of the game
-* `pp`: an affiliate ID, typically used to donate to a relevant game engine
-  (if not specified, g-d-p will use ScummVM's affiliate ID)
-
 ### Step 2: required files for the `.deb`
 
 #### things to include in the template package

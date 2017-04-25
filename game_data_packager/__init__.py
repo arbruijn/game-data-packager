@@ -109,13 +109,11 @@ class GameData(object):
         # online stores metadata
         self.steam = {}
         self.gog = {}
-        self.dotemu = {}
         self.origin = {}
 
         # full url of online game shops
         self.url_steam = None
         self.url_gog = None
-        self.url_dotemu = None
         self.url_misc = None
 
         self.data = data
@@ -131,7 +129,7 @@ class GameData(object):
 
         for k in ('longname', 'copyright', 'compression', 'help_text', 'disks', 'fanmade',
                   'engine', 'genre', 'missing_langs', 'franchise', 'wiki', 'wikibase',
-                  'steam', 'gog', 'dotemu', 'origin', 'url_misc', 'wikipedia',
+                  'steam', 'gog', 'origin', 'url_misc', 'wikipedia',
                   'binary_executables', 'copyright_notice'):
             if k in self.data:
                 setattr(self, k, self.data[k])
@@ -262,16 +260,12 @@ class GameData(object):
         gog_url = self.gog.get('url')
         gog_pp = '22d200f8670dbdb3e253a90eee5098477c95c23d' # ScummVM
         steam_id = {self.steam.get('id')}
-        dotemu_id = self.dotemu.get('id')
-        dotemu_pp = '32202' # ScummVM
         for p in sorted(self.packages.keys(), reverse=True):
             package = self.packages[p]
             if package.gog:
                 gog_url = package.gog.get('url', gog_url)
                 gog_pp = package.gog.get('pp', gog_pp)
             steam_id.add(package.steam.get('id'))
-            dotemu_id = package.dotemu.get('id', dotemu_id)
-            dotemu_pp = package.dotemu.get('pp', dotemu_pp)
             if package.url_misc:
                 self.url_misc = package.url_misc
         steam_id.discard(None)
@@ -279,9 +273,6 @@ class GameData(object):
             self.url_steam = 'http://store.steampowered.com/app/%s/' % min(steam_id)
         if gog_url:
             self.url_gog = 'http://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
-        if dotemu_id:
-            self.url_dotemu = 'http://www.dotemu.com/affiliate/%s/node/%d' % (
-                              dotemu_pp, dotemu_id)
 
     def edit_help_text(self):
         help_text = ''
@@ -332,8 +323,6 @@ class GameData(object):
                 www.append(self.url_steam)
         if self.url_gog and '://www.gog.com/' not in self.help_text:
                 www.append(self.url_gog)
-        if self.url_dotemu:
-            www.append(self.url_dotemu)
         if self.url_misc:
             www.append(self.url_misc)
         if www:

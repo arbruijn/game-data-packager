@@ -9,8 +9,6 @@ steam:
   id: 356210
   path: common/TonyTough
   native: true
-dotemu:
-  id: 4602
 
 packages:
   tony-tough-en-data:

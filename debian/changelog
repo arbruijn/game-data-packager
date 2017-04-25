@@ -17,6 +17,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - Ensure that bsdtar/rpmbuild are present
       before attempting to build Arch/RPM packages [adetiste]
     - Bash completion: add --target-format & --target-distro [adetiste]
+    - DotEmu online store is closing, remove all references [adetiste]
   * Internal changes:
     - Fix typo in TODO [nyav] (Closes: #857880)
     - Use locale 'C.UTF-8' instead of 'C' in Makefile,

@@ -8,13 +8,6 @@ copyright: © 1993 Coktel Vision
 
 missing_langs: [es,pl]
 
-help_text: |
-  DotEmu claims to sell a Spanish & Polish version of this game too.
-
-  Please provide the output of
-  $ game-data-packager make-template <path>
-  if you own these translations.
-
 packages:
   goblins3-floppy-data:
     longname: "Goblins Quest 3 (floppy)"
@@ -30,8 +23,6 @@ packages:
     gog:
       url: gobliiins_pack
       game: goblins_quest_3
-    dotemu:
-      id: 25
     install:
     - ext.stk
     - imd.itk
@@ -51,8 +42,6 @@ packages:
     gog:
       url: gobliiins_pack
       game: goblins_quest_3
-    dotemu:
-      id: 25
     install:
     - ext.stk
     - imd.itk
@@ -72,8 +61,6 @@ packages:
     gog:
       url: gobliiins_pack
       game: goblins_quest_3
-    dotemu:
-      id: 25
     install:
     - ext.stk
     - imd.itk
@@ -93,8 +80,6 @@ packages:
     gog:
       url: gobliiins_pack
       game: goblins_quest_3
-    dotemu:
-      id: 25
     install:
     - ext.stk
     - imd.itk

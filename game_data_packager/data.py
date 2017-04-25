@@ -479,7 +479,6 @@ class Package(object):
         # online stores metadata
         self.steam = {}
         self.gog = {}
-        self.dotemu = {}
         self.origin = {}
         self.url_misc = None
 
@@ -537,7 +536,6 @@ class Package(object):
                 'copyright_notice',
                 'description',
                 'disks',
-                'dotemu',
                 'empty',
                 'engine',
                 'expansion_for',
@@ -746,7 +744,6 @@ class Package(object):
                 'aliases',
                 'better_versions',
                 'demo_for',
-                'dotemu',
                 'gog',
                 'origin',
                 'rip_cd',

@@ -74,7 +74,6 @@ for name, game in load_games().items():
     stats['url_wikipedia'] = game.wikipedia
     stats['url_steam'] = game.url_steam
     stats['url_gog'] = game.url_gog
-    stats['url_dotemu'] = game.url_dotemu
     stats['url_misc'] = game.url_misc
     for l in game.missing_langs:
         if l not in langs:
@@ -170,7 +169,6 @@ for lang in langs_order:
 html.write('''<td>Demo</td>
 <td><a href="https://steamcommunity.com/groups/debian_gdp#curation">Steam</a></td>
 <td><a href="https://www.gog.com/mix/games_supported_by_debians_gamedatapackager">GOG.com</a></td>
-<td>DotEmu</td>
 <td>Misc.</td></tr>
 ''')
 
@@ -226,7 +224,7 @@ for game in games:
             html.write('  <td>&nbsp;</td>\n')
 
     if game.get('fullfree', False):
-        html.write('  <td colspan=5 align=center%s><b>freeload</b></td>\n' % css)
+        html.write('  <td colspan=4 align=center%s><b>freeload</b></td>\n' % css)
     else:
         if 'demos' in game:
             demos += game['demos']
@@ -235,7 +233,7 @@ for game in games:
             html.write('  <td align=center><b>X</b></td>\n')
         else:
             html.write('  <td>&nbsp;</td>\n')
-        for url in ('url_steam', 'url_gog', 'url_dotemu', 'url_misc'):
+        for url in ('url_steam', 'url_gog', 'url_misc'):
             if url in game and game[url]:
                 html.write('  <td align=center%s><a href="%s"><b>X</b></a></td>\n' % (css, game[url]))
             else:
@@ -243,7 +241,7 @@ for game in games:
     html.write('</tr>\n')
 
 # TOTAL
-html.write('<tr><td colspan=4><b>Total</b></td>\n')
+html.write('<tr><td colspan=3><b>Total</b></td>\n')
 for lang in langs_order:
     html.write('  <td><b>%i</b></td>\n' % langs[lang])
 
