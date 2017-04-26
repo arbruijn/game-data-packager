@@ -200,9 +200,13 @@ class GameData(object):
 
         for entry in unpacker:
             if entry.is_regular_file and entry.is_extractable:
-                self.add_file(entry.name, opened=unpacker.open(entry),
+                try:
+                    self.add_file(entry.name, opened=unpacker.open(entry),
                         size=entry.size, parent_unpacker=unpacker,
                         group=group)
+                except NotImplementedError as e:
+                    logger.warning("Can't decompress %s from %s: %s" %
+                                   (entry.name, out_name, e))
 
     def add_file(self, path, out_name=None, group=None, opened=None, size=None,
             lang=None, parent_unpacker=None):
