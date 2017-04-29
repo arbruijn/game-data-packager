@@ -17,6 +17,7 @@ packages:
     install:
     - shared assets
     - english version
+    - 119.scr
     - 335.scr
     - version
     doc:
@@ -52,6 +53,7 @@ files:
     provides:
     - shared assets
     - english version
+    - 119.scr
     - 335.scr
     - version
 
@@ -64,6 +66,26 @@ files:
     - 335.scr
     - version
     - manual.pdf
+
+  utility.exe:
+    unpack:
+      format: unzip
+    provides:
+    - 65535.map
+    - resource.aud
+    - resource.map
+
+  language.exe:
+    unpack:
+      format: unzip
+    provides:
+    - english version
+    - 96.v56
+    - 119.p56
+    - 900.v56
+    - 910.v56
+    - 916.v56
+    - 917.v56
 
 groups:
  shared assets: |
@@ -84,6 +106,7 @@ groups:
   888406    9cd69c7c22ff853d8090f17e1f04da00 resource.aud
   6143      ea937aae231c4acdaeb249dea8f71060 resource.map
  default group: |
+  13036     479163131da6d18adcf2960a993aa841 119.scr
   3054      09f4b3ad1ce4566d1b09ec5f36a12319 335.scr
   3050      bdbf393f702e1de9db35667d4154bf80 335.scr?1.03
   7         3dd2fe70870f9ca46d53d5dec17466fc version
@@ -162,6 +185,11 @@ groups:
   25912808  60a386865e46194fd4f917be819a91c7 setup_space_quest5_2.1.0.15.exe
   5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
 
+ original archives: |
+  # PKZIP 1.0
+  656042    a6c9b5ba65faea05a4b817b8c36a4585 utility.exe
+  694148    8cda889c27aaf70644e0542b83b50809 language.exe
+
  french version: |
   2791      ef62d5be51eaba4ee0d49fae99fd55e4 0.fon?fr
   2701      927db5401f3f7c417645385e3ea582a6 4.fon?fr
@@ -187,7 +215,7 @@ groups:
   17825     b74c13aaaf87e136bbde44f901eb509b 114.v56?fr
   40052     74c8897324b97f83eb8d3d80811be00d 118.p56
   4678      4453bf8d90921373a6f8893f0379f8c1 119.hep
-  13046     938dc593cc0ca850438ff7726e6e0b95 119.scr
+  13046     938dc593cc0ca850438ff7726e6e0b95 119.scr?fr
   10295     b9fc9a3d815a7f233b653a4436218ad5 127.p56?fr
   1286      a208ed83a43295ff2cb7152fdede5930 133.hep
   2830      c1ad07c39c16d3ed23c70cd1d269d399 133.scr
