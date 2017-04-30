@@ -1,0 +1,85 @@
+---
+longname: King's Quest 7 - The Princeless Bride
+franchise: "King's Quest"
+copyright: © 199X Sierra Entertainment
+plugin: scummvm_common
+wiki: King%27s_Quest_VII
+gameid: kq7
+gog:
+  game: 
+
+packages:
+  kings-quest7-data:
+    version: '2.00b'
+    install:
+    - assets
+    doc:
+    - manual.pdf
+
+files:
+  setup_kings_quest7_2.1.0.24.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
+groups:
+  archives: |
+    281947296 c60550f831b8bccefd112428fca5d962 setup_kings_quest7_2.1.0.24.exe
+  doc:
+    doc: true
+    group_members: |
+      10893241  243f94c34fbccfd6aa445e52b5e2b76a manual.pdf
+  assets: |
+    144978    abc45a09c1011aa9f6897b8d2e4d2cdc 0.chk
+    130909    db6e081a5466b90191cbcef695571230 altres.000
+    466       56ebb2960302d207dfbbeae36fd97c15 altres.map
+    466       b78e6fc096aed67c32dc663bcd25fe32 altres.mdt
+    24701699  abe75176bf132d22ddd6be14deb5ce88 avi/91.rbt
+    8781594   19b5c99b152efc16250e33faf4bba110 avi/911.rbt
+    1373456   1d98309bf4aa6418304373103e01fc5f avi/912.rbt
+    1174      94d4180ea5915f9685c6172c43c2a76d patches/30.hep
+    1682      a8f2f480bafd2fc22d95bdd052bb7f2c patches/30.scr
+    378       b3f689acb2df94b42c935df784f7750f patches/34.hep
+    792       2027a4689e40abe7e298c054d222d16e patches/34.scr
+    3610      bbdc9f8ffb378d5060d72bc52a9b3603 patches/5200.hep
+    22966     1c4a80cf1237db5290b77ad3f268751e patches/5200.scr
+    7116      ac329dce06bca479e9a3b05380a42428 patches/5300.hep
+    20670     5eacfe5bc19f0f3773344adf6e78e168 patches/5300.scr
+    200764100 b0752e9374384bb0d0fa39b6b8b444ef resource.000
+    217716879 ee3c2ee1994fe61c70f26bacbd34a7c8 resource.aud
+    18709     a000858d91155b948bf3b23fa71ff79a resource.map
+    18709     bb7184bc765725c997d6b83f750fee3a resource.mdt
+    50930358  f3f26f7b4d4608a668e3507a96ed1387 resource.sfx
+    11        9119d1c400f43a5bdd55e9cacc56c710 version
+
+sha1sums: |
+  c9d8c5ac6f5edc3b3bff6161defd1984ecd0c03d 0.chk
+  abf71d2a4f0548a9a83a54bf7909d72ebc1b848b altres.000
+  7ac97a03def11e883988e6a8d2bf6439cab1dff3 altres.map
+  4100e0e8bcffeda5028abd97363aa4282ef27d09 altres.mdt
+  d042065d55b1cd2d30d1d8cad1b103779dce73d3 avi/91.rbt
+  2defb0e96558cdef0ab69c6961f948dc23df538a avi/911.rbt
+  905001dbab65b4bdf28083cea0ddcdcd390d0b51 avi/912.rbt
+  0939c4ec5abbdfa3423f516c49f339230f31cb1f patches/30.hep
+  f481887865fadf9e7698c51b15b97cb603de05bd patches/30.scr
+  0dc33767dbbd3e47dd102dce671d706d0351a8e7 patches/34.hep
+  ece6eb156d22d892fd7d7eab3c7cf54dc0ba40b7 patches/34.scr
+  b3723c76d2236df3849c1dbe4c78c5b2175e45a0 patches/5200.hep
+  01b9b541c544b0c116dd077e7935a5dedd5a129f patches/5200.scr
+  0bc87b3d0bc7c7297a28f680902cb790caa5042b patches/5300.hep
+  7ac24047449af2bf890568a23149134d1b1ce7ef patches/5300.scr
+  17e5b2725deae88d88f41dddcb8a5616be57e9d8 resource.000
+  85b150a70c374922e135c8b1dc0e28931a9c45b2 resource.aud
+  a634881c76aa30633d9f048af418ab669cfeb491 resource.map
+  d9f21a0a44c660f0b35535dc0c701567006ff705 resource.mdt
+  acc32f31f65e76fe6e6f223cd1846281800f015e resource.sfx
+  1da818286737b9400d7d6561c5bcd919afce83c8 version
+
+  9c36636ed9527e566b05119685ffd4a60c5b3314 manual.pdf
+  d026741b8c133fd366b5e96b33813b9233af7cda setup_kings_quest7_2.1.0.24.exe
+
+sha256sums: |
+  2fd9795e73a27df91f72159c98770847bbc88f38afd142f153b0693e9ab1c1a5 setup_kings_quest7_2.1.0.24.exe
+...

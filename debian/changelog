@@ -1,6 +1,7 @@
 game-data-packager (50) UNRELEASED; urgency=medium
 
   * New game support:
+    - King's Quest VII: The Princeless Bride [adetiste]
     - Mystery House: game release into the public domain [adetiste]
     - Police Quest IV [adetiste]
     - Space Quest 6 [adetiste]
