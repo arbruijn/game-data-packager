@@ -6,7 +6,8 @@ plugin: scummvm_common
 wiki: King%27s_Quest_VII
 gameid: kq7
 gog:
-  game: 
+  url: kings_quest_7_8
+  game: kings_quest_7_the_princeless_bride
 
 packages:
   kings-quest7-data:
