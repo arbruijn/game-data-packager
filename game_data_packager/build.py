@@ -567,6 +567,15 @@ class PackagingTask(object):
                 # it is mandatory
                 result &= self.file_status[wanted.name]
 
+        for wanted in package.install_files:
+            if wanted.name not in self.found:
+                for alt in wanted.alternatives:
+                    if alt in self.found:
+                        break
+                else:
+                    logger.debug('unable to fill gap for %s: %s',
+                            package.name, wanted.name)
+
         self.package_status[package.name] = result
         logger.debug('%s: %s', package.name, result)
         return result
