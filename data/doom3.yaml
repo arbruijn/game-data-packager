@@ -1,6 +1,7 @@
 ---
 compression: false
 longname: 'Doom 3 (original or BFG Edition)'
+franchise: Doom
 try_repack_from: [/usr/local/share/dhewm3]
 engine: dhewm3-doom3
 genre: First-person shooter

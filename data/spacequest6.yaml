@@ -1,5 +1,6 @@
 ---
 longname: "Space Quest 6: Roger Wilco in The Spinal Frontier"
+franchise: Space Quest
 copyright: © 1995 Sierra
 plugin: scummvm_common
 engine: scummvm (>= 1.10.0)
