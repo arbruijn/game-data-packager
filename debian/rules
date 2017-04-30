@@ -19,6 +19,8 @@ export HOME = $(CURDIR)/debian/temp-home
 export XDG_CACHE_HOME = $(CURDIR)/debian/temp-home/.cache
 export XDG_CONFIG_HOME = $(CURDIR)/debian/temp-home/.config
 export XDG_DATA_HOME = $(CURDIR)/debian/temp-home/.local/share
+# Disable integration test
+export GDP_MIRROR = none
 
 override_dh_auto_configure:
 	dh_auto_configure \

@@ -41,6 +41,8 @@ class IntegrationTestCase(unittest.TestCase):
     def setUp(self):
         if 'GDP_MIRROR' in os.environ:
             self.downloads = None
+            if os.environ['GDP_MIRROR'] == 'none':
+                self.skipTest('GDP_MIRROR is set to "none"')
         else:
             if GLib is None:
                 self.skipTest('GLib g-i bindings not available')
