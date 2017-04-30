@@ -834,7 +834,7 @@ class PackagingTask(object):
                 and 'other_parts' in provider.unpack):
                 for p in provider.unpack['other_parts']:
                     part_status = self.fill_gap(package, self.game.files[p],
-                                                download=False, log=True)
+                                                download=False, log=log)
                     logger.debug('other part "%s" is %s' % (p, part_status))
                     provider_status &= part_status
 
