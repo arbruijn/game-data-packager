@@ -125,13 +125,19 @@ packages:
       - unreal-data
     install:
       - Return to Na Pali assets
-      - Unreal Gold assets
+      - Maps/UGCredits.unr
       - Unreal 227i Gold assets
       - Textures/UGoldCredits.utx
+      # This is in the -classic and -gold-data packages because we mistakenly
+      # thought it varied between Classic and Gold (it actually seems to
+      # vary between GOG and not-GOG)
+      - Textures/MenuGr.utx
     optional:
-      - System/ConfigLogo.bmp?gog
+      - System/ConfigLogo.bmp?gold
     doc:
       - Unreal Gold documentation
+      - Manual/Manual.pdf
+      - 226b manuals
       - Unreal 227i Gold documentation
       - Help/ReadMe.htm?gold
       - Help/ReadMe.txt?gold
@@ -308,9 +314,13 @@ packages:
     install:
       # these are relatively small so we don't bother with a separate
       # unreal-classic-data package, and just put them in /usr/lib
-      - Unreal classic assets
       - Unreal 227i classic assets
+      - System/SglDrv.int
       - System/UnrealLinux.ini?classic
+      # This is in the -classic and -gold-data packages because we mistakenly
+      # thought it varied between Classic and Gold (it actually seems to
+      # vary between GOG and not-GOG)
+      - Textures/MenuGr.utx
 
       - Unreal 227i common binaries
       - Unreal 227i common executables
@@ -329,6 +339,7 @@ files:
       - assets from setup_unreal_gold_2.0.0.6.exe
       - unwanted files from setup_unreal_gold_2.0.0.6.exe
       - Unreal Gold documentation
+      - Manual/Manual.pdf
       - EULA.txt?gog
     unpack:
       format: innoextract
@@ -449,6 +460,45 @@ files:
     distinctive_name: false
   System/User.ini?227i:
     distinctive_name: false
+
+  # These are in a subdirectory on the Unreal Gold 226b CD
+  Sounds/EndSnd.uax:
+    look_for: EndSnd.uax
+  Sounds/Interm1.uax:
+    look_for: Interm1.uax
+  Sounds/Interm10.uax:
+    look_for: Interm10.uax
+  Sounds/Interm11.uax:
+    look_for: Interm11.uax
+  Sounds/Interm12.uax:
+    look_for: Interm12.uax
+  Sounds/Interm13.uax:
+    look_for: Interm13.uax
+  Sounds/Interm14.uax:
+    look_for: Interm14.uax
+  Sounds/Interm2.uax:
+    look_for: Interm2.uax
+  Sounds/Interm3.uax:
+    look_for: Interm3.uax
+  Sounds/Interm4.uax:
+    look_for: Interm4.uax
+  Sounds/Interm5.uax:
+    look_for: Interm5.uax
+  Sounds/Interm6.uax:
+    look_for: Interm6.uax
+  Sounds/Interm7.uax:
+    look_for: Interm7.uax
+  Sounds/Interm8.uax:
+    look_for: Interm8.uax
+  Sounds/Interm9.uax:
+    look_for: Interm9.uax
+  Sounds/IntroSnd2.uax:
+    look_for: IntroSnd2.uax
+
+  Textures/MenuGr.utx:
+    alternatives:
+      - Textures/MenuGr.utx?classic
+      - Textures/MenuGr.utx?gog
 
   # The version shipped with the patch differs in trivial ways from the
   # default, but either one is acceptable.
@@ -673,6 +723,7 @@ groups:
       883603    d4b8108e0b561eebf2c0d4878b07dffe Sounds/Interm8.uax
       560181    88168c08d7b1863202ad0c38102c379d Sounds/Interm9.uax
       4489589   3d4e5e6b0058bfe9f8d4b54c79734bb5 Sounds/IntroSnd2.uax
+
       1688796   4d71c18fe510ec2b514e154eb25bd29b Sounds/Marine.uax
       104885    83f0eece89b918d4294a3281d6fefb7c Sounds/Scout.uax
 
@@ -680,18 +731,6 @@ groups:
       4533635   d3ab999238dc4afe70a3a2eca4fe3a76 Textures/Castle1.utx?rtnp
       538619    e3f9a6d5b0cd7eced8ddb7d68ab6f58e Textures/Credits.utx
       2898567   97150ee31d8d35cd80e8731a28efc26d Textures/Langs.utx
-
-  Unreal Gold assets:
-    group_members: |
-      # FIXME: are these also in RTNP? Are some of them specific to the
-      # gog.com release or to Unreal Gold?
-      53238     82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
-      183538    ce4c252d2997765325989d7d31784da4 Textures/MenuGr.utx?gold
-
-  Unreal classic assets:
-    group_members: |
-      444       80bd6f5167709ff71792fe723b82d347 System/SglDrv.int
-      184340    8665db0ebef297cacc07133358235e54 Textures/MenuGr.utx?classic
 
   Unreal classic documentation:
     group_members: |
@@ -925,6 +964,453 @@ groups:
       17836843  5cfed6bee0805ec4ad903a2fa41511c2 Textures/UGreenWindowFonts.utx
       17837876  702e67c19b0fba786fd4f8c05061cdd2 Textures/URedWindowFonts.utx
       17836717  03539a5b38025ca1b9697fada3dc5403 Textures/UWindowFonts.utx?227i
+
+  Unreal Gold German audio:
+    # FIXME: Install these as a separate package? (They get installed to
+    # Sounds/)
+    group_members: |
+      253513    b0efbb09d62dc63d9c8e5e0b947b6f16 Sounds/det/EndSnd.uax
+      1271508   40ed2d609b66d8df409465c1691561c8 Sounds/det/Interm1.uax
+      759680    8843d50c5a5116dd14d638dc396df6d5 Sounds/det/Interm10.uax
+      1392769   c84879593d49efe1d67b1227312f3d27 Sounds/det/Interm11.uax
+      1360769   977f0d5ef5c5972825b930c8af1e07f1 Sounds/det/Interm12.uax
+      1131053   e117bcffc13f60dfd1e17edaa842257d Sounds/det/Interm13.uax
+      1853031   ebe388a8d10573b081a773ef917a36dc Sounds/det/Interm14.uax
+      1311016   6e60a9eeb0eede3a96badec8afd4bf17 Sounds/det/Interm2.uax
+      1122746   04f175861927c2eb836871172094b5ec Sounds/det/Interm3.uax
+      1197954   69b93835640bc150b7392764307a7ee6 Sounds/det/Interm4.uax
+      6459862   4d77a72f4fbe3abe73e6cbd22fb4373c Sounds/det/Interm5.uax
+      242219    d75059dea17617cd5631657fd535404d Sounds/det/Interm6.uax
+      416043    4a73ea8586eb1c4f320c8bc3889ac4f8 Sounds/det/Interm7.uax
+      1104256   725d84caa2ec46ee2fcc951292517850 Sounds/det/Interm8.uax
+      615347    a091de79b4fade4469d0514cd28b4b22 Sounds/det/Interm9.uax
+      4890079   4120d2f8283bedf480ad48c29915d5f2 Sounds/det/IntroSnd2.uax
+
+  Unreal Gold Spanish audio:
+    # FIXME: Install these as a separate package? (They get installed to
+    # Sounds/)
+    group_members: |
+      211121    b555e14d4794292899fe0949b5bc2d0c Sounds/est/EndSnd.uax
+      1405468   fd509d8aa94608100cbf284842154f67 Sounds/est/Interm1.uax
+      699224    10c622206fd1da77a5c335adb5c35d03 Sounds/est/Interm10.uax
+      1367201   e52db8216e487e3962dac4818216b0e2 Sounds/est/Interm11.uax
+      1044636   5d7063a8eb78fa8a7a430b8970d9359e Sounds/est/Interm12.uax
+      1349405   e986e7d4793c18ce45cf64371228be03 Sounds/est/Interm13.uax
+      2110114   730c41ef9f5b57e6cee234f9c16b2d3d Sounds/est/Interm14.uax
+      1213148   5d1a7da9bdb8ddbcd6253eed4aa564f0 Sounds/est/Interm2.uax
+      957211    fb567712c20d14ca8e3052132ea122a6 Sounds/est/Interm3.uax
+      1284764   d09e106d85329295d717b023c6975006 Sounds/est/Interm4.uax
+      6913376   4ffc7ab0df69d30912c670cbbc4f4737 Sounds/est/Interm5.uax
+      267291    e2d5a5a1763d0af248047a7fc8b2aada Sounds/est/Interm6.uax
+      458523    0f23146f9095667e19781299e229c0d4 Sounds/est/Interm7.uax
+      1016859   52554e583a2fc56a7f93aae95d400a10 Sounds/est/Interm8.uax
+      611099    9eb2bc5551396fde735a61cabefafa16 Sounds/est/Interm9.uax
+      5443887   9df7d7b52f6b13a05790995ea9f2f314 Sounds/est/IntroSnd2.uax
+
+  Unreal Gold French audio:
+    # FIXME: Install these as a separate package? (They get installed to
+    # Sounds/)
+    group_members: |
+      150149    298dd8ad314106e8dcf2a752fc18f914 Sounds/frt/EndSnd.uax
+      1328184   8550ec138c531bc4d0b0765205083927 Sounds/frt/Interm1.uax
+      693698    f04138ec7f7c1790a861ff2345c4ab09 Sounds/frt/Interm10.uax
+      980476    9605bd8daf6950806d1cc8845835ce19 Sounds/frt/Interm11.uax
+      980418    44f7ded910c02d9c071444c0baf3b187 Sounds/frt/Interm12.uax
+      1042480   d2d2766e83a11e9b9fd57cd7e65f671b Sounds/frt/Interm13.uax
+      1805909   90ed2d57764abcf75c22c788c528c885 Sounds/frt/Interm14.uax
+      997009    0be3f8a665fb10570c9be25c1dfde089 Sounds/frt/Interm2.uax
+      965845    4dee34fa6f34282b7291c7a80debb39f Sounds/frt/Interm3.uax
+      996241    936d4093dadebb72016ae595bf62c101 Sounds/frt/Interm4.uax
+      6074738   b420763b5dc99b3375baf090c62dd878 Sounds/frt/Interm5.uax
+      240027    c84c5b77608224d3d051fe78e2724330 Sounds/frt/Interm6.uax
+      430469    dc7e682d110c86b3d1f2a59d8e444845 Sounds/frt/Interm7.uax
+      866335    628db770e5d8441f79b752860715667b Sounds/frt/Interm8.uax
+      573375    e805d0b90022ac9793e3bc04b88c63a3 Sounds/frt/Interm9.uax
+      4531223   e73a75671c6dc1bcba63866e1c5aabe7 Sounds/frt/IntroSnd2.uax
+
+  Unreal Gold Italian audio:
+    # FIXME: Install these as a separate package? (They get installed to
+    # Sounds/)
+    group_members: |
+      157135    6ec6a5defdd6317284e4ddb2a11a625e Sounds/itt/EndSnd.uax
+      1313302   01a5a559217bb42d7dd33aeb6e653447 Sounds/itt/Interm1.uax
+      799002    ae97431ce05dadd5a206105967024ff0 Sounds/itt/Interm10.uax
+      1331843   fe1e711769ffc9e4264db4f42a16f245 Sounds/itt/Interm11.uax
+      1237823   f09a3a869f4509723e80aff56853a7a2 Sounds/itt/Interm12.uax
+      1455133   a870d436c322559866e5fc0b06a3e9ae Sounds/itt/Interm13.uax
+      2231818   a3372b7172bd3210f8891b32c856eb43 Sounds/itt/Interm14.uax
+      1216606   8d22ac330b45e62da9d08f5e2e3587f4 Sounds/itt/Interm2.uax
+      1122366   8b21e32ac8bde18fc2e39d0e9af5d4a9 Sounds/itt/Interm3.uax
+      1138222   ffaa879a28f47d0e5b16016748903fed Sounds/itt/Interm4.uax
+      6704796   71e9e6628748f44329a947f1f6dc2812 Sounds/itt/Interm5.uax
+      249191    d03196ec65f222258611b7ebfa76a1b5 Sounds/itt/Interm6.uax
+      430747    f0006c776f8c7d623b33a24fa53f49a2 Sounds/itt/Interm7.uax
+      1006909   c5f333a2683580689fd9a6db0d533fe9 Sounds/itt/Interm8.uax
+      801457    8d07ee561b420aa7f4f125501b236fbb Sounds/itt/Interm9.uax
+      5007129   da3ab54965e712fbb6cb6dfdd049e937 Sounds/itt/IntroSnd2.uax
+
+  Unreal Gold German text:
+    group_members: |
+      546       5bd12cfeb63a4635bf5e9fe3716ce870 System/Abyss.det?226b
+      6006      dbdebe50d109ec7f39cf4730f003a041 System/Bluff.det?cd
+      714       2128de5325947980c8f24ed93fb6b73f System/Ceremony.det?cd
+      3467      86f950b826de31478b926d5c5043baf7 System/Chizra.det?cd
+      282       4dbabf40e4d8c273462ade662d9353df System/CrashSite.det?226b
+      1374      586b48e41d6b8a3c1050f593f161e94d System/CrashSite1.det?226b
+      1497      4d3892658e7f62f1975fb6cfcb79a666 System/CrashSite2.det?226b
+      380       2096432f198e4ec2037a634e9b7e0b55 System/D3DDrv.det?226b
+      820       3a4cb5e2f05841f7fe29bf82bed25217 System/DCrater.det?cd
+      1579      8fd6644866b8cd5d6924a323d5f137c8 System/Dark.det?cd
+      46        9f73a94710faab6bc673eeaf4123f7b4 System/DasaCellars.det?cd
+      1092      721db854ca0df7aaf7c1c8ae42ec9442 System/DasaPass.det?cd
+      2026      01da2f030f8103c443840a8fa0ecf926 System/Dig.det?cd
+      29        756e61423f7049f0489a0d71605e8eb7 System/DmAthena.det?226b
+      36        ce79203451f6b9656a3a0e1890ded73e System/DmDaybreak.det?226b
+      31        e24ec206b6ca69c050425c0a361efb1a System/DmHazard.det?226b
+      40        305dc8566dbb6e409cb5f09207e64b02 System/DmStomp.det?226b
+      29        5446b9c51f86c0f7841bfff3f89a7d91 System/DmSunspeak.det?226b
+      29        358e86287ff82a74e8fca2765d22c832 System/DmTerra.det?226b
+      753       014942663b6fa740cf217dc9c29ad36d System/Dug.det?cd
+      2500      a4a9a206daecfe933e5ef7002f4a93dc System/DuskFalls.det?226b
+      509       3c2bcb8c9be2a2c0b1b1fd0a1b9c4e88 System/Editor.det?cd
+      662       934d6400ac51da7b05deb20dce6b4a4d System/Eldora.det?226b
+      4809      5fa5f432049819453d71f86af240cba8 System/Engine.det?226b
+      50        c49c99e60d3835e7e6f00c36ad499eeb System/ExtremeBeg.det?cd
+      1891      0b1109b57475e9f10f14304a3a5b67d8 System/ExtremeCore.det?cd
+      40        151157213c42cf93d821afcb56fa19a3 System/ExtremeDGen.det?cd
+      208       4e3489d86ea7cc2463ed5773488b4047 System/ExtremeDark.det?cd
+      45        f210b3982c9b0f0cde68f126d6d7a72d System/ExtremeEnd.det?cd
+      40        151157213c42cf93d821afcb56fa19a3 System/ExtremeGen.det?cd
+      4048      ca65feab0881e528fc103dd83a40f12d System/ExtremeLab.det?cd
+      360       72de3674440c568d0945f51057a5536f System/Foundry.det?226b
+      276       9abb3ce31f2a0d2bc9dfd51b554e03d3 System/Galaxy.det?cd
+      942       0900f5c302f038ee0ecaebd57505a038 System/Glathriel1.det?226b
+      845       cef1cfd2cb6601413b25e4e947c50af0 System/Glathriel2.det?226b
+      460       e51791c472774a730a9e4b18ea1060e6 System/GlideDrv.det?cd
+      1122      a0a8c03c54adcb3629149d5e36961546 System/Harobed.det?cd
+      518       b2ee8bbe888842b82a9c0787b45336e3 System/Inter1.det?226b
+      290       7dd6e477744e05c6b0db69e688c028dc System/Inter10.det?226b
+      595       3ee2f0fec8503babaee2cee74aaf60b5 System/Inter11.det?226b
+      625       5737a0487324dbfdd36d5abb1e3b446b System/Inter12.det?226b
+      470       e8a508a40d4f539d2b7ab4739961a1ec System/Inter13.det?226b
+      3690      c7babc76ce6d043be1297b6f82b0ee53 System/Inter14.det?226b
+      570       8ea4b3a1de9cb94f410d19ea1e195b4e System/Inter2.det?226b
+      492       acbf4f86723bf566146e244766ee7f4a System/Inter3.det?226b
+      635       33eec404f008c61a5f47451183f50a5b System/Inter4.det?226b
+      841       891a2930299f92b340c1e3b2bbea1071 System/Inter5.det?226b
+      105       687c09da3320ba81638f75b5b7129f55 System/Inter6.det?226b
+      197       b5fcb7e323ff3d2804698bd8055f3f3f System/Inter7.det?226b
+      465       ff334720dca0e0ede45691425eb4362d System/Inter8.det?226b
+      269       220d0103b6cab565dcef1040871ac1c7 System/Inter9.det?226b
+      653       8bc8053b00c605db05f4382f8fe95149 System/InterCrashsite.det?226b
+      1493      66766cddfd5410c7925cff022ae1f877 System/InterIntro.det?226b
+      575       b34df6530b80dc870e832337da60c55b System/IpDrv.det?226b
+      313       32358d9297050a52677e3db5821c1ad7 System/IpServer.det?226b
+      2123      8fe0bb727be67d5457a0ebeaba3e63f7 System/IsvDeck1.det?cd
+      4828      5893f6a6836f9e2cc5c123407ed5d445 System/IsvKran32.det?cd
+      2568      5958c5ecb12f3f855ffee995fb9baca7 System/IsvKran4.det?cd
+      468       14fa5eea5e1c303fa1926e499eee3e96 System/MeTaLDrv.det?226b
+      808       4cd53ca951bf6c2fd943902583cd266b System/Nagomi.det?226b
+      1483      b796fd942bcfbeb6941d45be607c2b77 System/NaliC.det?cd
+      1885      7c6a2ad9ac7c0b20ffccfbcb95a03fef System/NaliC2.det?226b
+      1137      4f62fb4b1328168b04b59a0f9d9e6cf1 System/Nevec.det?226b
+      462       e132f4d5eb2bec1bce6c7495dcfed5e1 System/Noork.det?cd
+      3173      895811923e579605b1ec6b0993b3f674 System/Nyleve.det?cd
+      635       925e8fd7a07620549a7f408df260c9a5 System/OpenGlDrv.det?226b
+      739       b02aa56fb06e825f564e0607605622f7 System/Passage.det?cd
+      766       eaff813f82f9d902ab19395c43a9e988 System/Ruins.det?cd
+      1394      a98eb62079fa62d847f7eb2f4cff386f System/SkyBase.det?cd
+      313       9d4b5008bc0147fe6e3ef8c66c3a503f System/SkyCaves.det?cd
+      1762      fb7970e47a6637fb3f3fba86b98190d5 System/SkyTown.det?cd
+      332       bdaaa1911aa98b02cbff866d040aee8e System/SoftDrv.det?cd
+      678       71b1cff1999b6754f0fd1d21347325a3 System/SpireLand.det?226b
+      1221      80c549f8f8a9f764900612bd51a2111a System/SpireVillage.det?cd
+      1325      c1ebe424c23ed08a9d0a59dbeff5089a System/TerraLift.det?cd
+      3257      d7111c0380eff902df810ee030ca8356 System/Terraniux.det?cd
+      2965      7ad1bf73f4e4ce3c6cb8e3a1dcb09544 System/TheSunspire.det?cd
+      628       534ce065b59a06cdaa2a5a9f6da0f7d7 System/Toxic.det?226b
+      1263      8b6273d3ddd5fd48903e2abcb4d1670e System/Trench.det?cd
+      153       a75624d70bd9a6fb160bc9f9d8278505 System/UDSDemo.det?226b
+      37        792b9c7ae38a1e8f7681c8f2604d6912 System/UPack.det?226b
+      84        2d5a47b1a8d4487af054d7e7ce047fbb System/Unreal.det?226b
+      29263     1cecc91bdb4ed5170bc30f4228a430ce System/UnrealI.det?226b
+      26088     6d632b1fd3aa31a200e73f6b35423030 System/UnrealShare.det?226b
+      2169      ae76f88baa960b6e792fe5040560cb08 System/Upak.det?226b
+      452       41a029c9fd939381739dd36e54d5992a System/Velora.det?226b
+      3081      819b2612f38ca14ef794746b65e49a95 System/Vortex2.det?cd
+      731       d4f001d021dafb9658c7f28af220f170 System/WinDrv.det?226b
+
+  Unreal Gold Spanish text:
+    group_members: |
+      531       ef17596fb2ea0defa6bddbb698ec46ac System/Abyss.est?226b
+      5973      1aec84af8dc9ac2a2453623451ab6727 System/Bluff.est?cd
+      586       7e4d09ec175e3136a742db22e3d9cd6b System/Ceremony.est?cd
+      3441      f0f8623e2d2718a6ac5ca2488b15f8e2 System/Chizra.est?cd
+      288       3bb9fee57d45f56622786eee67d40708 System/CrashSite.est?226b
+      1389      ca7506aa79e9dadb1bae0090ffe9a859 System/CrashSite1.est?226b
+      1621      6592f1cc88d0036740f212614896c5f0 System/CrashSite2.est?226b
+      395       80be5864d5065b0a5a67c62c5870df22 System/D3DDrv.est?226b
+      786       b8e0aeb97d1d77bce35094124431b820 System/DCrater.est?cd
+      1537      a59ca164011181dc0f3345d02f332bf8 System/Dark.est?cd
+      47        51d2bfd1bd906256b0cdebfe850b6567 System/DasaCellars.est?cd
+      1174      82e8a98d7c3ae55e44241f47c62c6288 System/DasaPass.est?cd
+      2054      876b8b4ff2249b1b2ef5d293888eacdd System/Dig.est?cd
+      30        0d27d008f4e59f671f2a5c85e2a8398c System/DmAthena.est?226b
+      32        1c36a3b8271b6f8def4830a3d3c8fe03 System/DmDaybreak.est?226b
+      31        14a085b74f29a1604d3d036bf7786a92 System/DmHazard.est?226b
+      47        b86ddbb459688c6e73b614bb376c76bc System/DmStomp.est?226b
+      33        0820a824fe116efacb7c803d02abdeff System/DmSunspeak.est?226b
+      29        358e86287ff82a74e8fca2765d22c832 System/DmTerra.est?226b
+      766       b8ba2608778fbe0b4255d8cf10729fb1 System/Dug.est?cd
+      2451      1ef835ebefdf68d8ef9df900eeb7f2c5 System/DuskFalls.est?226b
+      522       05b6c46ae17e0ee2db706853e958acd6 System/Editor.est?cd
+      581       dab5b97ebfb94bf0d5a38226568fa1f3 System/Eldora.est?226b
+      5243      456c8197af65def708cbd39141fa0910 System/Engine.est?226b
+      49        b81a2a06a329385eec43e5e5b6febb2d System/ExtremeBeg.est?cd
+      1871      e205272ae8a480be46f8b0df2814e8ba System/ExtremeCore.est?cd
+      42        9e7e604390865f1776ccb117b8220386 System/ExtremeDGen.est?cd
+      225       11790db8942dc18510e8fffac8add5b2 System/ExtremeDark.est?cd
+      52        81002698ae494593b03bb4d5c997bb60 System/ExtremeEnd.est?cd
+      42        9e7e604390865f1776ccb117b8220386 System/ExtremeGen.est?cd
+      4363      18f1baa1b948d6fd8cd6702d384c3314 System/ExtremeLab.est?cd
+      453       6ccff89b4855707950326b2d3608b09e System/Foundry.est?226b
+      279       3f1eef8e64bf2365b35165e9dfa01186 System/Galaxy.est?cd
+      836       ff3495247f8fe4d1d964dbd2c70af134 System/Glathriel1.est?226b
+      790       99fa0a56b057e76f01f33402ab5d6bed System/Glathriel2.est?226b
+      473       8d00d49fe1ddc0f85fd104200a1bcc62 System/GlideDrv.est?cd
+      1125      3f6a2b1b9da985b325b9565efd49db53 System/Harobed.est?cd
+      621       94bf7e8b34360fb3d956ba71ac50e77a System/Inter1.est?226b
+      296       417ebc32de7933fd06ae0870d3043f33 System/Inter10.est?226b
+      587       eb4e5218c66fb3ed26a75b661cda6c80 System/Inter11.est?226b
+      504       7b3c01802df66d6b20f0ed439f76c01d System/Inter12.est?226b
+      521       8bb26b5e61f019cdd75e298a93b3c710 System/Inter13.est?226b
+      3790      fd7b0aa0de1c0da3516f0fb5343d2706 System/Inter14.est?226b
+      539       3897b3068e8dec595f06fc7bc6281a69 System/Inter2.est?226b
+      441       a9862a92c889a78bad86b0e3b3eb359c System/Inter3.est?226b
+      654       7777ebafd80b95179ed69ac07b17b60a System/Inter4.est?226b
+      819       d9d1a84af8ad316bbfe4bdcc45cab7c2 System/Inter5.est?226b
+      106       790aa6e5258c37feef278e2b65472e11 System/Inter6.est?226b
+      211       3cbc35a8837fafa0b5bc458320a112b5 System/Inter7.est?226b
+      420       61cca238bb9018ca6275d8e631f447ad System/Inter8.est?226b
+      270       11474c0c2f4901afa7a0824cac257e05 System/Inter9.est?226b
+      687       fe470e791174fdd02838b1ff9d0a5a55 System/InterCrashsite.est?226b
+      1522      c05aaa5251c9a708a6c0ca552b6d18bc System/InterIntro.est?226b
+      615       3eb72749a9eb46b44752e3dcd024c1cb System/IpDrv.est?226b
+      348       a5459d1160a906f63da93c0a13ff34e7 System/IpServer.est?226b
+      1954      c0225b6a20a7e4d4e342890906d866c3 System/IsvDeck1.est?cd
+      5234      b8e0c3d329a2a6f6d75a98abb212a9ba System/IsvKran32.est?cd
+      2697      1bb01bd973ae924dadec9bd597107999 System/IsvKran4.est?cd
+      528       ff9f8156da55212bec72bd8fbe8f8bda System/MeTaLDrv.est?226b
+      807       2a33fba27ee0c9aa3cad1ba29556813c System/Nagomi.est?226b
+      1375      ae789eba04390c576951bda265ae7159 System/NaliC.est?cd
+      1718      f01e5205278325167508587a711f00b8 System/NaliC2.est?226b
+      1060      4ec1a228ddc6b3f56eba303eb20e7e0d System/Nevec.est?226b
+      488       3da2623e814912229d1f696aa1bf533d System/Noork.est?cd
+      3242      7277bba3954bb26e5492c799dfe31688 System/Nyleve.est?cd
+      692       228ab9e2b1907752f7b9f22884e95ed9 System/OpenGlDrv.est?226b
+      1220      3eb7aa9415a566a2dca9f063522813e2 System/Passage.est?cd
+      784       a14209cf151447f26bab97cc220f0f19 System/Ruins.est?cd
+      1477      c78f1d00d3945fe9c147cf1166ca380b System/SkyBase.est?cd
+      323       af8f6f77aaf635a263a2917ae012ae7f System/SkyCaves.est?cd
+      1816      97e084af0e93996053851a0e440a64e2 System/SkyTown.est?cd
+      369       8dcf935d4eced568e603f8f974b9a654 System/SoftDrv.est?cd
+      694       444506cc3c5dbc0d65dfad26f12687d8 System/SpireLand.est?226b
+      1256      647ebbd9ffe2d7e8274770d1ae3863d5 System/SpireVillage.est?cd
+      1433      7b37718171727eb0fbfa870a247ce434 System/TerraLift.est?cd
+      3303      7649a64f16c7dc81d30d6fecfda69835 System/Terraniux.est?cd
+      2772      cbb4ab6bfe18eda4aa10d52ff10d0d8a System/TheSunspire.est?cd
+      741       609113b0661da82a3d14c076599d1ded System/Toxic.est?226b
+      1223      aa9761fa535b6522a12fc757f6fa1c03 System/Trench.est?cd
+      148       9ececac99118ea42117d863a82a114ec System/UDSDemo.est?226b
+      39        e7a13d33c4a538bea157a890513348f8 System/UPack.est?226b
+      86        15cf1613be96962cafbece979404dab5 System/Unreal.est?226b
+      33422     77b375c29d2c1f4014de6836c4fba781 System/UnrealI.est?226b
+      28242     5bd2e92043189e3ea1ea5f7542c89f3d System/UnrealShare.est?226b
+      2204      e9273b03f58b2496d6088a11f4ed5629 System/Upak.est?226b
+      420       62f2d251da1c80ae7daaecb300f9b235 System/Velora.est?226b
+      2921      6fbba95141e049cc52d1acd8aebc068a System/Vortex2.est?cd
+      753       d5f17764e99c46d042e4468910f88f7e System/WinDrv.est?226b
+
+  Unreal Gold French text:
+    group_members: |
+      524       ab2feaa75cc6818b27633609c1096eb2 System/Abyss.frt
+      5941      21f8e4c77fb396ccbf61014aac79fe13 System/Bluff.frt?cd
+      662       21cbccf93462145288fb6f824fb213c2 System/Ceremony.frt?cd
+      3296      f772f63f2977cb3729de4b9814d450a1 System/Chizra.frt?cd
+      273       7d1c6d6b26e8fe6e81613e2e76c5e826 System/CrashSite.frt
+      1449      18671e19ad48653e97b17e2976528896 System/CrashSite1.frt
+      1570      12f46cff4e4e81479d28602faed1a5c9 System/CrashSite2.frt
+      372       12d452e3618f941363d8a80b252c1f03 System/D3DDrv.frt?226b
+      758       0286056ee8115b4e2b844b57ae895562 System/DCrater.frt?cd
+      1498      04752857d93d35a8cc39d1440bb1d1bd System/Dark.frt?cd
+      44        e09ac7fc8d02af1bf3762ccea649c9db System/DasaCellars.frt?cd
+      1053      6a8bbf026ba2758019d85eed56570d94 System/DasaPass.frt?cd
+      1998      f10921768f931b241c554d49dbf88c15 System/Dig.frt?cd
+      30        b86ef7440db4d59007246d75e107efa3 System/DmAthena.frt
+      28        ae29e357b18979f11712b29380eea1c0 System/DmDaybreak.frt
+      30        d32e8475f61344f208dfb50c6226f49d System/DmHazard.frt
+      38        e3cf631c809cdfafce27ee5c26f021cf System/DmStomp.frt
+      32        b5b3355d5e39d66d0d77c8cfa19c33a5 System/DmSunspeak.frt
+      711       18d6cad828666d806ff0c1c40a458325 System/Dug.frt?cd
+      2366      5b45d525416aa8821c15d1ba2ea46a78 System/DuskFalls.frt
+      515       8e74acaff1de0c9f53d168469694791b System/Editor.frt?cd
+      585       1200d896fd679e2fbea3f1b91acca9eb System/Eldora.frt
+      5056      555f6015676af5ecdcbcccfce88cba33 System/Engine.frt?226b
+      49        919f0cd835b6be7bb705cda609e429ac System/ExtremeBeg.frt?cd
+      1848      1f7183c2251ed1ad1993cd4cf104479d System/ExtremeCore.frt?cd
+      41        de89c32fefd22281369abce6dad70be3 System/ExtremeDGen.frt?cd
+      212       39f0f4cbb5c677ba4b042028e0c3e533 System/ExtremeDark.frt?cd
+      50        d6b8cd0897d0d7387b8a1dfa2de62d05 System/ExtremeEnd.frt?cd
+      41        de89c32fefd22281369abce6dad70be3 System/ExtremeGen.frt?cd
+      4261      72b28e7f2a55ec18565968523a457869 System/ExtremeLab.frt?cd
+      414       c6fbc56354be2615fe676c005488da97 System/Foundry.frt
+      274       b8e623219d5c46556b6934073660c892 System/Galaxy.frt?cd
+      838       8ff35770224972ef3453126ab0fb33be System/Glathriel1.frt
+      768       00ab52ba906eb8a8195bec79ef29228c System/Glathriel2.frt
+      452       b96deb3116c128e665d7ab3f1309e960 System/GlideDrv.frt?cd
+      1048      1521d1c64284b8f68f92ef05b2999421 System/Harobed.frt?cd
+      640       190a1f0f3255cea72a96413d7b98f814 System/Inter1.frt
+      328       29e599f695a63bd9830f5d93a3a70a1a System/Inter10.frt
+      523       bb20f28013cbb3e232110654e615c489 System/Inter11.frt
+      557       0c9dd25c8e3b9e44703b0cdc692dfe7e System/Inter12.frt
+      509       00ab5cf6d078e2d40c5fc4ebc96798c9 System/Inter13.frt
+      3800      5cfa90d6a41d4c2f9111134019770ad2 System/Inter14.frt
+      512       e9d99a0f296a9cf5a886eb2af3450f22 System/Inter2.frt
+      491       1aa43de44db02ebec6ca0390e6acc0ef System/Inter3.frt
+      565       4d31549c299b39fd036d73fd2ecddd6a System/Inter4.frt
+      871       f60b8d678129dd6a2dcfed1b56f5d45a System/Inter5.frt
+      124       faa801059dd443d82c736b790fcb07dc System/Inter6.frt
+      212       ecf951f7521580d1a8f97d208fe53474 System/Inter7.frt
+      361       c833778b454c595ad6ba1ef1c8535109 System/Inter8.frt
+      276       14d0c87edf6916d5db00143fb5aee874 System/Inter9.frt
+      707       71e021c56ad1c1b691f02674820cd9bd System/InterCrashsite.frt
+      1507      1a6a55e57bcb34403d1cb8127eec859b System/InterIntro.frt
+      512       1740203b80a32b64427a95d7b5c520a2 System/IpDrv.frt?226b
+      316       15e4857147cb6df2e00014f11f898e15 System/IpServer.frt?226b
+      2305      9d30a101c25f2d802fa05aaa3d8a4b06 System/IsvDeck1.frt?cd
+      5021      405f16a96aeb45cf9b962d467e9e8028 System/IsvKran32.frt?cd
+      2688      89658402e88d57981811fe21880bc814 System/IsvKran4.frt?cd
+      480       b6536cd1f00ebcb5a73687182069ab17 System/MeTaLDrv.frt?226b
+      750       213bf2bd72e916f1f2534e4e3d6f83d0 System/Nagomi.frt
+      1358      a64f3b6abce131e0b172577377f5f306 System/NaliC.frt?cd
+      1738      7b6f4fd7d4d64aab2971e56835d2758f System/NaliC2.frt
+      1085      393357538bcf30a9877b06b4525dfe52 System/Nevec.frt
+      439       0f1944b546f4b29d42a3308ff37b022c System/Noork.frt?cd
+      2711      9f7f0753e006c85a67ad87ef1e8f60d9 System/Nyleve.frt?cd
+      653       e9c156288a8fb86786a472c1040d6f72 System/OpenGlDrv.frt?226b
+      701       8748988286df99c13a564a459f37f30d System/Passage.frt?cd
+      734       539f73367c0cb96e5bc2df3627b8877a System/Ruins.frt?cd
+      1421      b418004a395c995c382f989b8b81d3c4 System/SkyBase.frt?cd
+      314       8782561a70a7eb4fcb82405904cdc8ac System/SkyCaves.frt?cd
+      1780      19d3ecb6d3c66770a1f62b285a5415fb System/SkyTown.frt?cd
+      315       0971a5a83be276692fb39fe04965da46 System/SoftDrv.frt?cd
+      674       b61ca41abf7b2cfaec6fccd3c5aecaa7 System/SpireLand.frt
+      1152      742e4777cbf0714d5f0e8dc8a9e8cb7e System/SpireVillage.frt?cd
+      1255      9fdc4500b36e42690d0c5e40a4a4670c System/TerraLift.frt?cd
+      3098      bbf702a94314f2f590340402dda01e1e System/Terraniux.frt?cd
+      2668      08f8b4331fe08761ac1a224792343c57 System/TheSunspire.frt?cd
+      791       78d9c9cf1dd0429746fe0626dc6c4c2b System/Toxic.frt
+      882       041b145b428642200cad169ef2b506de System/Trench.frt?cd
+      151       ad5c3407f9981e615531d86e5ecf1b74 System/UDSDemo.frt?226b
+      38        3f16a4a38356caa4bee3ef536d960e02 System/UPack.frt
+      80        7fad0712530ac42bd1f9d7032790aa2c System/Unreal.frt?226b
+      32773     eb8a7847a3516fa00eb6c38ed2769524 System/UnrealI.frt?226b
+      27717     b219b26fa61341bf9f3dab43cc867e2c System/UnrealShare.frt?226b
+      2187      d238338c539cfcd1f3b8dde5867a844d System/Upak.frt?226b
+      439       3dd6b5acbcc4f995a3e120819800e730 System/Velora.frt
+      2825      c128fbe308df96c40037b010250f54c2 System/Vortex2.frt?cd
+      723       7a53ef5b308ba0b3eeb7bfd9383deee1 System/WinDrv.frt?226b
+
+  Unreal Gold Italian text:
+    group_members: |
+      536       cb475ada01da189f322d1ff00caa0687 System/Abyss.itt?226b
+      5921      4dee6522cbce9fdc4879641a4cd4dd83 System/Bluff.itt?cd
+      688       b34b8142289ab85aa1efab91d08ceb4e System/Ceremony.itt?cd
+      3369      0fae81a4c813306e605757e0b7204bd2 System/Chizra.itt?cd
+      294       ca635e42b60c9025e5dc8c833d090bd6 System/CrashSite.itt?226b
+      1330      5ee70f2b9001c84355e78c65e2976a02 System/CrashSite1.itt?226b
+      1516      1f840de4505fbd375cf40d18a56e1aa3 System/CrashSite2.itt?226b
+      363       3fa536dd4f04f2a9d39737e59b46e671 System/D3DDrv.itt?226b
+      942       45e41cb268d876920844c76eddbb26e8 System/DCrater.itt?cd
+      1500      988b6c91b299599d6dbfdef79af0948e System/Dark.itt?cd
+      46        88f1ee8ca52620b46e572af815ca69a7 System/DasaCellars.itt?cd
+      1183      5cdc3e55c20085a6190da5580b64ab54 System/DasaPass.itt?cd
+      2057      9767e78fd6b2ed53fa1b1301a37b6bab System/Dig.itt?cd
+      30        17ffede43dfe15a13b97c462989803bb System/DmAthena.itt?226b
+      30        09651c46cd81b16a9e98e059c01caba0 System/DmDaybreak.itt?226b
+      31        5cab81e59fbfba996de1f8a388932470 System/DmHazard.itt?226b
+      41        7d0bc7df9c6359ab08e31f1fb6068e83 System/DmStomp.itt?226b
+      40        95eb7115c4ed3a60e81f11df840088b4 System/DmSunspeak.itt?226b
+      29        358e86287ff82a74e8fca2765d22c832 System/DmTerra.itt?226b
+      813       457330bbb50fa1af989bff62093817b6 System/Dug.itt?cd
+      2288      ca43875abf78f212ceaaace837634d48 System/DuskFalls.itt?226b
+      511       38932c0c6e99753d19cd1c91f12e3d15 System/Editor.itt?cd
+      574       2113f7bca1db3b8c94022d796e374cf6 System/Eldora.itt?226b
+      5052      b5fc85e02f7bf513626517118174fdfd System/Engine.itt?226b
+      64        031349dff4298e9eb5cb61cd144ba1ab System/ExtremeBeg.itt?cd
+      1897      b46282ece357d3599f54c26eb22fe430 System/ExtremeCore.itt?cd
+      41        3c6073cc8294029ed281e21a00b0b467 System/ExtremeDGen.itt?cd
+      207       80de328421d6c6396afc310df7c3ac34 System/ExtremeDark.itt?cd
+      46        dc0f4d9f190502db7f249714b60af44f System/ExtremeEnd.itt?cd
+      41        3c6073cc8294029ed281e21a00b0b467 System/ExtremeGen.itt?cd
+      4283      40c524d956015fa5be4678e0a57ff366 System/ExtremeLab.itt?cd
+      416       3dea693d4a59613f3a27dc6fe316ed4a System/Foundry.itt?226b
+      274       985b84ae42525ae2fca770785e13be11 System/Galaxy.itt?cd
+      791       0bebea7ba971cac862a39ff9edc66f60 System/Glathriel1.itt?226b
+      777       a7e49e90278eb0042efa48db068299da System/Glathriel2.itt?226b
+      543       f2e92fd1e6c5b7dfc50f7d2bd24d5438 System/GlideDrv.itt?cd
+      1015      d339b64e899812fcc8c252367fb151b7 System/Harobed.itt?cd
+      538       9078c5b0ce8c878a82d37c9bafe0f825 System/Inter1.itt?226b
+      314       0337240018fa504f2c411e0b64c2fd76 System/Inter10.itt?226b
+      526       9036cb9a7f7ee5b00d34e0d41bd233bf System/Inter11.itt?226b
+      547       4b1d890253fcc0a770d54c536e0016de System/Inter12.itt?226b
+      619       5a6a8c07725f11fbecbcd7ab5fae22c3 System/Inter13.itt?226b
+      3785      31610af83268b27837c5e5b8795c18d6 System/Inter14.itt?226b
+      513       52b1e6112acb7b22401609b445e15c56 System/Inter2.itt?226b
+      467       7975981c11c886e8d922737e6cc3aee9 System/Inter3.itt?226b
+      564       454d674215ab24b3b1b637108027885d System/Inter4.itt?226b
+      794       53c3b4ddaceb61c3b04274e318819c21 System/Inter5.itt?226b
+      97        265121967a83c592822e66647524a8a0 System/Inter6.itt?226b
+      192       b74b821749486eea49e45ebaae4ed471 System/Inter7.itt?226b
+      396       67b92f6084122011f8ea1fae3cce42ce System/Inter8.itt?226b
+      331       e0b09beb39427d1d48ab4063e958e59d System/Inter9.itt?226b
+      648       fe570dc645ad2c058c74c9059ba0cd97 System/InterCrashsite.itt?226b
+      1503      46160432c78c9c4216f33fcba18f815b System/InterIntro.itt?226b
+      495       15b270d0147fb32bb31d68a5659edaec System/IpDrv.itt?226b
+      326       3602a5ca0f6dc37a47060dfdbde1a666 System/IpServer.itt?226b
+      2061      ee60c53f702ad22af376f8b6ed5189fb System/IsvDeck1.itt?cd
+      4730      bf3f73c9647be2163254e06f4e0e3b60 System/IsvKran32.itt?cd
+      2532      7d178de182dd3e52888080d06015e760 System/IsvKran4.itt?cd
+      0         d41d8cd98f00b204e9800998ecf8427e System/MeTaLDrv.itt?226b
+      686       5462348d615f959148689ed4912d33cc System/Nagomi.itt?226b
+      1338      7c3b325e4d2ed13fa40be67f6345006d System/NaliC.itt?cd
+      1656      8d38ba8746139f10dbbf7f969bf902e1 System/NaliC2.itt?226b
+      1063      10875d52c03b0bae028ef4b10b2fd12d System/Nevec.itt?226b
+      416       d68db049693699fe7bd4fbb6c1648300 System/Noork.itt?cd
+      2471      f564377cf52cfaa84eddf0a44eb13822 System/Nyleve.itt?cd
+      623       5e1916dacd5b8c0271ab29ef9ae7313d System/OpenGlDrv.itt?226b
+      692       439a42acf416ab3ca43059b6a0fce71a System/Passage.itt?cd
+      696       e5b398edf5940042b750b5b8208b1ced System/Ruins.itt?cd
+      1308      c1e682035191e517637094d587b20109 System/SkyBase.itt?cd
+      296       01a1530c7c142c9e51ba2ee3253cb6f5 System/SkyCaves.itt?cd
+      1601      fa665522211cb78b12c9c8705970ace1 System/SkyTown.itt?cd
+      331       3e8b4666b673613f733935b33af7c9af System/SoftDrv.itt?cd
+      667       f3c1b7536f0bbdae1b8e22520fec72a3 System/SpireLand.itt?226b
+      1034      1414af96193637da9f0d24198c6c0187 System/SpireVillage.itt?cd
+      1248      8aac87ed301e2ad4e4a17748b633dcfd System/TerraLift.itt?cd
+      2998      9e9bcbe47c141b225bde7697641318f6 System/Terraniux.itt?cd
+      2525      c4a6fef1ededdc379808b5d67f977a6e System/TheSunspire.itt?cd
+      723       81782e8e763f75a2303a2f51e24dd03f System/Toxic.itt?226b
+      1137      79e34f5156de4d98f604e901d3b157ad System/Trench.itt?cd
+      150       ee707049ac50ad5390a98924df0e0e3f System/UDSDemo.itt?226b
+      42        b93dfe7a4bd0fc66a78b7785b8db458c System/UPack.itt?226b
+      97        c496df2faa392284cb00ea886f47dd42 System/Unreal.itt?226b
+      31140     a08a7e45a61b266b74e27c54260c7f9a System/UnrealI.itt?226b
+      26330     5aefca2944a25c5135ba94a0ee376761 System/UnrealShare.itt?226b
+      2160      d90fc014198d23e1c8a21f698f87d628 System/Upak.itt?226b
+      400       33a37a673c88cfe51bf4d53e8cd7819e System/Velora.itt?226b
+      2830      1dd91d069e2902401cfcfda79970dc15 System/Vortex2.itt?cd
+      717       46ff4d875a91e2096a2f26929876d41c System/WinDrv.itt?cd
 
   Unreal 227i det:
     group_members: |
@@ -1537,7 +2023,7 @@ groups:
       #221184    32d50200345caaef6c74269744cb0e2f System/IpDrv.dll?227i
       296488    02f2bda321052a55128ae8495ea89f9e System/IpDrv.so
       #614400    1cd7330ecac7f89a88d959c4b620ddc2 System/MSVCR80.dll
-      #277776    83170bd54c3867da178f9612c2746c6a System/MSVCRT.dll
+      #277776    83170bd54c3867da178f9612c2746c6a System/MSVCRT.dll?gold
       34240     0dcf8448458afc4493f15bb2e8ae3c9e System/NullDrv.so
       38360     e4e86795495d1168852198b170f317f8 System/NullNetDriver.so
       26060     81bb722131f72be1adeba8345cb4e651 System/NullRender.so
@@ -1671,16 +2157,91 @@ groups:
     group_members: |
       2998      c48e7254a001884f8c84f20757a2896e Help/UnrealGold.ico
 
+  226b CD:
+    group_members: |
+      _          _                                Unreal maps and music
+      _          _                                Unreal Gold German audio
+      _          _                                Unreal Gold German text
+      _          _                                Unreal Gold French audio
+      _          _                                Unreal Gold French text
+      _          _                                Unreal Gold Spanish audio
+      _          _                                Unreal Gold Spanish text
+      _          _                                Unreal Gold Italian audio
+      _          _                                Unreal Gold Italian text
+      _          _                                Return to Na Pali assets
+      _          _                                Unreal/UT99 shared data
+      _          _                                Unreal 1 assets
+      _          _                                226b manuals
+      #5201      7259148d3481b40923b2a7e98cdb0af8 System/DefUser.ini?RtNPPatch
+      #5201      7259148d3481b40923b2a7e98cdb0af8 System/User.ini?RtNPPatch
+      53238      82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
+      184340     8665db0ebef297cacc07133358235e54 Textures/MenuGr.utx?classic
+      1755486    a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx?gold
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gold
+      #59126     507b697e32f492defa86a6e695d9c81f System/Manifest.ini?226b
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gold
+      #8710      f7a2c81fe8bf92cdc241104a494cd607 SYSTEMLOCALIZED/DefaultGerman.ini?RtNPPatch
+      #59114     66af97e6d0c0e03f6b4d77fc7e2d2e67 SYSTEMLOCALIZED/SetupIntl/Manifest.ini?226b
+      #8710      f7a2c81fe8bf92cdc241104a494cd607 SYSTEMLOCALIZED/UnrealGerman.ini?RtNPPatch
+      #52        35f2ddbc36d748a057f5a81ae2fda856 AUTORUN.INF?226b
+      #7079676   d9a7388b051c1bbd0cd7c38ad9455f14 DIRECTX7/directx.cab?RtNPPatch
+      #7608      26f0fce7c9847f6e11795a3d468934fe DIRECTX7/directx.inf?RtNPPatch
+      3203       81e4a755812f677c862f996eefbeefbc System/Core.int?gold
+      57336      4fdb506a93276ed1cf89e42dcc68cf80 System/Core.u?gold
+      374        351ecc8f84070e0a179660adb3cacfaa System/D3DDrv.int?gold
+      7232       bc98399425f5e4a419aefb5c2e0d70aa System/Setup.int?gold
+      172        4c927f0e87f737d015c3d9e18cbcca0d System/SkTrooperSkins.int
+      337        c9d48480d6f217b88c84d7548188a948 System/SoftDrv.int?gold
+      1021       9a29ba1961076e08f34e85e19b6f4bd8 System/Startup.int?gold
+      27047      9a5464979bbbaac23298fa57413055fa System/UMenu.int?RtNPPatch
+      2765       0a928bd37b1ae88e52b7db145db6a0de System/UPak.int?gold
+      95         0eccd8818ae3f3ffc97111794461d5f6 System/Unreal.int
+      38         e5601bb9c2fb847ff36e35919ec8223c System/UnrealEd.int?gold
+      28720      f0203e58a128205379f93197aa328382 System/UnrealI.int?gold
+      681        af89094be2c9321c8b828fccc8f5be47 System/WinDrv.int
+      2092       ba2fc9dd7f22928f414aa25f71b24a2d System/Window.int
+      180425     68591b776e3529baca95e85b8dd5f3c0 System/UBrowser.u?gold
+      2065300    246d97c16eccf92ce1c891f93867718f System/UMenu.u?gold
+      11415303   a38a4f05f72aed0928f55b7821b06bac System/UPak.u?gold
+      653125     91ef187b9e782afc7b2be2422c61804d System/UWindow.u?gold
+      18613320   48364d1ee6fc050c127ec0d54b931891 System/UnrealI.u?226b
+      22218849   3ddab5a9baf0a0a1736ef43df1923d5a System/UnrealShare.u?226b
+      197176     c914bd122bceabb6b4135cccffec79ba Help/Logo.bmp?gold
+      45128      2024ed68eac5d046d24895ca3f36c1a9 Help/ReadMe.htm?classic
+      44616      e99e906846518b164d42d08cebe26b74 Help/ReadMe.txt?RtNPPatch
+      2238       79aa72d245d2231eaaeaee658593337e System/Unreal.ico
+      #745472    359fba7f532041b5da861af69f7d98e7 AUTOPLAY.EXE
+      #32768     383bba960053eebf21d0300ee71fedc4 SETUP.EXE?RtNPPatch
+      #41984     1fb1bc76d7802828c32a9e23a6e2118e DIRECTX7/cfgmgr32.dll
+      #40208     4aca1abd4a9441218ece8ecd5f86161f DIRECTX7/dsetup.dll
+      #196368    338fa205c506c159666980104c64df0d DIRECTX7/dsetup32.dll
+      #322320    eb9040f0a112a35bd370d33ba350a0bb DIRECTX7/dxsetup.exe
+      #341264    5991908f571101d7dda613dbb679aa5b DIRECTX7/setupapi.dll
+      #5762256   0b7e6d34ece24e225d1f3edbf731ea95 MANUALS/Acrobat/ar405eng.exe
+      #770048    f1d136ad25f2e4d1b034f2070695d1c0 SYSTEM/Core.dll
+      #208896    f924e209e7bc23b90b6f0360174683d3 SYSTEM/D3DDrv.dll
+      #290816    0f75c0543c5a4eacfddabaa58e333e80 SYSTEM/Setup.exe?226b
+      #1582828   c44a286d3080f17f3cee5ac5e7664db8 SYSTEM/gamespyinstaller220std.exe
+      #28672     962cfa3e730855d01e07496afacad31c UNINSTAL.EXE
+
+  226b manuals:
+    doc: true
+    group_members: |
+      42496      6492a732d8a3b1d90d8a3014a770101c Manuals/Gold Manual addedum.doc
+      204        022b948ebdd0efda41832d57e8012865 Manuals/Read Me First.txt
+      810982     d59132ed1e8f8c6aa9c56b32bc23151f Manuals/Unreal NaPali Manual.pdf
+      648186     8bfc8f7aa914f05654109a13dfb553ad Manuals/Unreal manual.pdf
+
   unwanted files from setup_unreal_gold_2.0.0.6.exe:
     group_members: |
       # superseded by equivalent files in the 227i patch
-      197176    c914bd122bceabb6b4135cccffec79ba Help/Logo.bmp?gog
+      197176    c914bd122bceabb6b4135cccffec79ba Help/Logo.bmp?gold
       2238      79aa72d245d2231eaaeaee658593337e Help/Unreal.ico?gog
       3203      81e4a755812f677c862f996eefbeefbc System/Core.int?gold
-      57336     4fdb506a93276ed1cf89e42dcc68cf80 System/Core.u?gog
+      57336     4fdb506a93276ed1cf89e42dcc68cf80 System/Core.u?gold
       374       351ecc8f84070e0a179660adb3cacfaa System/D3DDrv.int?gold
-      #5201      7259148d3481b40923b2a7e98cdb0af8 System/DefUser.ini?gold
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gog
+      #5201      7259148d3481b40923b2a7e98cdb0af8 System/DefUser.ini?RtNPPatch
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gold
       1772      3b9cdb5fc4f0c0fb17fff5dd0a441d84 System/Editor.int?gog
       80657     a5187e6f50cfc36db09b77d2cbc4988e System/Editor.u?gog
       5006      1007fbf1917159ac3087207e3ea8d02a System/Engine.int?gog
@@ -1693,22 +2254,22 @@ groups:
       23773     be6f01437be0df38315f57a03fb7c0f8 System/IpServer.u?gog
       #19520     d1e474f577d5e19298a40f36f1445f7b System/Manifest.ini?gog
       7232      bc98399425f5e4a419aefb5c2e0d70aa System/Setup.int?gold
-      337       c9d48480d6f217b88c84d7548188a948 System/SoftDrv.int?gog
+      337       c9d48480d6f217b88c84d7548188a948 System/SoftDrv.int?gold
       1021      9a29ba1961076e08f34e85e19b6f4bd8 System/Startup.int?gold
       2078      b6af2690e4313698c04c3522255eac7a System/UBrowser.int?gold
       180425    68591b776e3529baca95e85b8dd5f3c0 System/UBrowser.u?gold
-      118       897d8278af479cb57062d70e9b42c93e System/UDSDemo.int?gog
-      413044    fbb1162ade9daae6e22ee1c82c8f8042 System/UDSDemo.u?gog
+      118       897d8278af479cb57062d70e9b42c93e System/UDSDemo.int?gold
+      413044    fbb1162ade9daae6e22ee1c82c8f8042 System/UDSDemo.u?gold
       26928     a72e54cbfee1cb5afa2702b208a84185 System/UMenu.int?gog
-      2065300   246d97c16eccf92ce1c891f93867718f System/UMenu.u?gog
-      2765      0a928bd37b1ae88e52b7db145db6a0de System/UPak.int?gog
-      11415303  a38a4f05f72aed0928f55b7821b06bac System/UPak.u?gog
+      2065300   246d97c16eccf92ce1c891f93867718f System/UMenu.u?gold
+      2765      0a928bd37b1ae88e52b7db145db6a0de System/UPak.int?gold
+      11415303  a38a4f05f72aed0928f55b7821b06bac System/UPak.u?gold
       653125    91ef187b9e782afc7b2be2422c61804d System/UWindow.u?gold
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gog
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gold
       38        e5601bb9c2fb847ff36e35919ec8223c System/UnrealEd.int?gold
-      28720     f0203e58a128205379f93197aa328382 System/UnrealI.int?gog
+      28720     f0203e58a128205379f93197aa328382 System/UnrealI.int?gold
       18592658  957c15af6b340d9d0f63298c92eddb88 System/UnrealI.u?gog
-      24479     28341e37c6332740a941c95b43a826d3 System/UnrealShare.int?gog
+      24479     28341e37c6332740a941c95b43a826d3 System/UnrealShare.int?gold
       22181012  10c5ed3800e7bb344d20b3bbbfb85613 System/UnrealShare.u?gog
       #5534      abcdebfb350757aba6fb4e6a823100f9 System/User.ini?gog
       1755486   a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx?gold
@@ -1723,25 +2284,25 @@ groups:
   #   9898766   f194c2da337666fa0b51a07b375f4385 Maps/Bluf224c.rra
   #   62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico
   #   1105408   08a1b06fe2fee5a1e3b33f1d71b84705 System/3DfxSpl2.dll
-  #   770048    f1d136ad25f2e4d1b034f2070695d1c0 System/Core.dll?gog
-  #   208896    f924e209e7bc23b90b6f0360174683d3 System/D3DDrv.dll?gog
+  #   770048    f1d136ad25f2e4d1b034f2070695d1c0 System/Core.dll?gold
+  #   208896    f924e209e7bc23b90b6f0360174683d3 System/D3DDrv.dll?gold
   #   1114112   17f376f551e0183c2b84bbe561d72a15 System/Editor.dll
-  #   1478656   c9de6b95231efaab1f7dc3635d1844d7 System/Engine.dll?gog
-  #   106496    bdbfa152967cfb01f3c06ccea5235764 System/Fire.dll
-  #   339968    a358d6d161a1658a5d37f34a20b95fbd System/Galaxy.dll?gog
-  #   86016     b0c91ce118cab93a15126731c9cc60b8 System/GlideDrv.dll?gog
-  #   176128    29e2ca49e41284bd92f15bb4971bd2f6 System/IpDrv.dll?gog
-  #   277776    83170bd54c3867da178f9612c2746c6a System/MSVCRT.dll
-  #   57414     4764cc65919849e810d1636aee3b3f44 System/MeTaLDrv.dll?gog
-  #   102400    cbb55304533100bb2e57593a4cd92e13 System/OpenGlDrv.dll?gog
-  #   221184    de1b729f6dc0bbd809344f1ba62cd1b4 System/Render.dll?gog
-  #   389120    4b9244c78a2185344cc055e6a7f739d2 System/SoftDrv.dll
-  #   110592    d176f28218890b55eeccf0099ccc2605 System/UCC.exe
-  #   28672     9669eb38b75bd67b665f6d3542eac2e5 System/UPak.dll
-  #   159744    7764482cfc506a018124d6deddee35d8 System/Unreal.exe
-  #   1110528   48f876a522a7a62884da116af89f2228 System/UnrealEd.exe
-  #   147456    092b200ab19714c474184ec413f9a2ba System/WinDrv.dll
-  #   393216    c685b3f0eda2bdd817dd19b0a06e0fe5 System/Window.dll
+  #   1478656   c9de6b95231efaab1f7dc3635d1844d7 System/Engine.dll?gold
+  #   106496    bdbfa152967cfb01f3c06ccea5235764 System/Fire.dll?gold
+  #   339968    a358d6d161a1658a5d37f34a20b95fbd System/Galaxy.dll?gold
+  #   86016     b0c91ce118cab93a15126731c9cc60b8 System/GlideDrv.dll?gold
+  #   176128    29e2ca49e41284bd92f15bb4971bd2f6 System/IpDrv.dll?gold
+  #   277776    83170bd54c3867da178f9612c2746c6a System/MSVCRT.dll?gold
+  #   57414     4764cc65919849e810d1636aee3b3f44 System/MeTaLDrv.dll?gold
+  #   102400    cbb55304533100bb2e57593a4cd92e13 System/OpenGlDrv.dll?gold
+  #   221184    de1b729f6dc0bbd809344f1ba62cd1b4 System/Render.dll?gold
+  #   389120    4b9244c78a2185344cc055e6a7f739d2 System/SoftDrv.dll?gold
+  #   110592    d176f28218890b55eeccf0099ccc2605 System/UCC.exe?gold
+  #   28672     9669eb38b75bd67b665f6d3542eac2e5 System/UPak.dll?gold
+  #   159744    7764482cfc506a018124d6deddee35d8 System/Unreal.exe?gold
+  #   1110528   48f876a522a7a62884da116af89f2228 System/UnrealEd.exe?gold
+  #   147456    092b200ab19714c474184ec413f9a2ba System/WinDrv.dll?gold
+  #   393216    c685b3f0eda2bdd817dd19b0a06e0fe5 System/Window.dll?gold
   #   1310720   e4867e049c2ece234254c15f441ffc48 System/glide2x.dll
   #   272704    7a5c07dc8af6f10325fbb7497e218a74 System/goggame.dll
   #   331776    6ab5ef6635da1fd08be7914d9af473a2 System/nglide_config.exe
@@ -1768,18 +2329,17 @@ groups:
       185       76c249197d0d8bc23e008c97dc90e101 Help/gb.gif
       161       df61edc78b825b36646a3378cc361084 Help/it.gif
       137       23224c6682af907b75de63deb1f80330 Help/us.gif
-      9928277   4f63d99e35e12115764d75e8702bb291 Manual/Manual.pdf
 
   assets from setup_unreal_gold_2.0.0.6.exe:
     group_members: |
       _         _                                Unreal maps and music
-      _         _                                Unreal Gold assets
       _         _                                Unreal 1 assets
       _         _                                Unreal/UT99 shared data
       _         _                                Return to Na Pali assets
       45806     4b5517110a6ec61aede4138e70e1cf45 Help/ReadMe.htm?gold
       45250     709a6fb77fd4a6ba62d44eede2af75f4 Help/ReadMe.txt?gog
-      24440     38c1e52a6ec0bc40bb34340b88df9f83 System/ConfigLogo.bmp?gog
+      53238     82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
+      24440     38c1e52a6ec0bc40bb34340b88df9f83 System/ConfigLogo.bmp?gold
       500       80187144968f40206ad3b79c6c9b1b73 System/Female1Skins.int
       405       dea92cac83831639a53966755891b0c3 System/Female2Skins.int
       343       089d61d96932d3f94e4bb6975f8dd734 System/Male1Skins.int
@@ -1791,7 +2351,9 @@ groups:
       95        0eccd8818ae3f3ffc97111794461d5f6 System/Unreal.int
       681       af89094be2c9321c8b828fccc8f5be47 System/WinDrv.int
       2092      ba2fc9dd7f22928f414aa25f71b24a2d System/Window.int
+      183538    ce4c252d2997765325989d7d31784da4 Textures/MenuGr.utx?gog
       1703045   f1007ab505ed15aab6e8ac84478032f2 Textures/UGoldCredits.utx?gog
+      9928277   4f63d99e35e12115764d75e8702bb291 Manual/Manual.pdf
 
   # Unreal, complete version, Infogrames "Replay" brand. UNREPCREGB/DVD
   "documentation from smcv's Unreal CD":
@@ -2030,7 +2592,6 @@ groups:
       _         _                                Unreal maps and music
       _         _                                Unreal 1 assets
       _         _                                Unreal/UT99 shared data
-      _         _                                Unreal classic assets
 
       # FIXME: is this file desirable for German installations?
       3927324   6737ebe1dcdeadf7101f53bd08343ab2 Maps/Vortex2Det.unr
@@ -2167,12 +2728,11 @@ groups:
       44616     e99e906846518b164d42d08cebe26b74 Help/ReadMe.txt?RtNPPatch
       #32768     383bba960053eebf21d0300ee71fedc4 Setup.exe?RtNPPatch
       24440     1ee1ae17f187b4e9b7e4b4c0d06f45af System/ConfigLogo.bmp?RtNPPatch
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?RtNPPatch
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gold
       #69        d2df393820e46dbcaccc0e4b2b7d8d69 System/Documentation.url?RtNPPatch
       #57        2ab9f3e821a8fa24a02dba885ea1a6ea System/ReleaseNotes.url?RtNPPatch
-      27047     9a5464979bbbaac23298fa57413055fa System/UMenu.int?RtNPPatch
       2064055   fbfc521ab300f4a32a71f3300f27d541 System/UMenu.u?RtNPPatch
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?RtNPPatch
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gold
       #56        d550a7e658da8791cb623f83216a9bd1 System/UnrealTournamentDemo.url?RtNPPatch
       #5201      7259148d3481b40923b2a7e98cdb0af8 System/User.ini?RtNPPatch
       #1582828   c44a286d3080f17f3cee5ac5e7664db8 System/gamespyinstaller220std.exe?RtNPPatch
@@ -2257,7 +2817,7 @@ sha1sums: |
   42df83733eebd8bc3c2dc7ee548f0aec1b43240f Help/InterRU.pdf
   a4d599c3cf5a5df188dd3e73c2d48936a2614e06 Help/Logo.bmp?227i
   #3e33b6a963e45f4b587d779837a6e7d09d32b499 Help/Logo.bmp?RtNPPatch
-  #4ac52f9f70c4d0d40aac87e8bb564f27d24cd9d0 Help/Logo.bmp?gog
+  #4ac52f9f70c4d0d40aac87e8bb564f27d24cd9d0 Help/Logo.bmp?gold
   6a81de5d048c452bcbdfc19bde009462698dfa02 Help/OldWeaponsReadMe.txt
   366cb27afc1e2146e3352d543bbd683a158f48bc Help/ReadMe.det
   99204cdc07670ac7799ff23cea8f0d1603131e90 Help/ReadMe.est
@@ -2481,6 +3041,7 @@ sha1sums: |
   9ccbe5fba8949f41f3d5a3b4504477ee41b6b833 Music/Watcher.umx
   f8f00031e8b30670de2d36c3df8fd68cc9574a71 Music/utend.umx
   #6393af27c0ed58765e4c3d1f06e45353b2461ca0 Music/utend.umx?RtNPPatch
+  #a815a3bdc6a130313fbf40c2ea2e2c0d97d9cfa6 SYSTEM/UnrealI.u?226b
   #b5acb0f64a79cc21f3f63bf8d3d41317a69214a5 Setup.exe?RtNPPatch
   9071a99c8cd536f7005e5a1f2be8f6a1bada6bc1 Sounds/Activates.uax
   #3ff418915437adfedd461b10a71830ea0be8f30b Sounds/Activates.uax?RtNPPatch
@@ -2534,7 +3095,10 @@ sha1sums: |
   d22c4e47bfb78efeb66124c8049e334c31182a82 System/ALAudio.so
   04ad649ac1ee3a8824d39ac4211cfa99474ac221 System/ALAudio.u
   #8149a6b13e7e2d8f9804e2fa7dbd27e9dcb8a07c System/ALut.dll
+  e0b8e8e2167b4d9d94245bd69a374f72b5a9c141 System/Abyss.det?226b
+  47477533be044b65b759bf542bc868e541df8f2f System/Abyss.est?226b
   e34ee19f0b31edf2a0a65212e09adc99ffbac279 System/Abyss.frt
+  9eff086fa51535a3bad2dd93db3630691288cc29 System/Abyss.itt?226b
   826b450c49dc1d5777129e991b41d4a3b0d44c78 System/Abyss.plt
   b51c947e149e188d089fbc0eae77508e60d16034 System/Abyss.rut
   4376f379fcb1aabde9c7972019ebfe870a618b56 System/Audio.so
@@ -2569,7 +3133,7 @@ sha1sums: |
   1c66435d03e5032fec0d66b36075504128d1efb1 System/Chizra.plt
   3766bcf4d366a2ad6636af039759f6d81728f70c System/Chizra.rut
   5976bdc9ae11372acf39196847385c56905625ea System/ConfigLogo.bmp?RtNPPatch
-  7270e06b9d1a65c6fcf0d1bfd3f80285a6112129 System/ConfigLogo.bmp?gog
+  7270e06b9d1a65c6fcf0d1bfd3f80285a6112129 System/ConfigLogo.bmp?gold
   e629200da5a740072dc1a409263ad53431a98966 System/Core.det
   #391ab6c6b03e75fb2cb8b412d3286c33d4957877 System/Core.det?RtNPPatch
   #31ae3e554241c598600c1fd9c4038b8999dc7895 System/Core.det?cd
@@ -2577,7 +3141,7 @@ sha1sums: |
   #c9c0ce668e1882bd8f0c92fabca8b043ade7d256 System/Core.dll?...
   #d8b75bd6074c426c1a877a97069b3b0bca8be64f System/Core.dll?RtNPPatch
   #d223fd7ab59bdedc7ef0b739971ba966c10a670c System/Core.dll?cd
-  #d8b75bd6074c426c1a877a97069b3b0bca8be64f System/Core.dll?gog
+  #d8b75bd6074c426c1a877a97069b3b0bca8be64f System/Core.dll?gold
   0cc757a6c050797723a2aa4a89c5cd0852b4c3e6 System/Core.est
   #417f74561fb87ea9d14459a9203fe66b655d6c80 System/Core.est?RtNPPatch
   #13432512eb72a1f074cdc1edeeba8b8c9cb84790 System/Core.est?cd
@@ -2598,10 +3162,19 @@ sha1sums: |
   684e69540527a4f3d148d37f195a26017c8ff78f System/Core.u?227i
   #7b1127c697da1aee68770c9c6fd55325ee57ece5 System/Core.u?RtNPPatch
   #2403f8fee3d0b7405599da19bf5ce4546efad9a5 System/Core.u?cd
-  #c350697d480fb2d2a31643f3970873d9fc46c35c System/Core.u?gog
+  #c350697d480fb2d2a31643f3970873d9fc46c35c System/Core.u?gold
+  ba97c0fd49743e16870f411a26686977498b9a3a System/CrashSite.det?226b
+  949a722869bc4ab02c1710e7553b75537b218a6e System/CrashSite.est?226b
   9d43b45b8c41b86bf101225b5586e86bc52ca012 System/CrashSite.frt
+  7562c6bfda22a489a2e11ca5b956e37008939e61 System/CrashSite.itt?226b
+  f9ccc6e5eb041fc3b8b55e2c60c4c7cbb284948e System/CrashSite1.det?226b
+  bf861cc43c979bf539a9d9ca52bef7b350093c9f System/CrashSite1.est?226b
   8ca0e936af18f625291925bd0c2d476c029e80ee System/CrashSite1.frt
+  a5617260824e1479b1dcc5e88343ba2efb947231 System/CrashSite1.itt?226b
+  dd974b2634964fda93cdd8a53e9ea5f8463bd038 System/CrashSite2.det?226b
+  906e4f8102bcb3db7b29313baffc5f02fa4c7913 System/CrashSite2.est?226b
   c79df2e982d230ffa7ab29bd569ef7ac3c07885d System/CrashSite2.frt
+  962dfec9509b3b21e1e4f226e971e674b3580977 System/CrashSite2.itt?226b
   7e5e8193598bb38ac162e33a5bf21421dcf3dca5 System/Crashsite.plt
   920b7e91fe13657a9e2902c94457b449bddef821 System/Crashsite.rut
   f1ab393aebaa61e628c094fe62913e210c6d099f System/Crashsite1.plt
@@ -2627,16 +3200,19 @@ sha1sums: |
   a48a97d5f93594dbe25ca7baf936d533de8da208 System/D3D9Drv.plt
   305257ad9b406238a2a65bb043277b8f135ed61d System/D3D9Drv.rut
   4ecfa82fd7b880a3d522fc452c3227be23c1661b System/D3DDrv.det
+  c9dd34f311f901811dc61da8dbedbbe57b1fc638 System/D3DDrv.det?226b
   #08362ea88b981cf07a6bc643c1cb0599424d439e System/D3DDrv.dll?...
-  #bc5c654c20e4bc8b0b610f09d81e241d1f345d5a System/D3DDrv.dll?...
   #ca33dabae32fbb944322f9fea2b739cb88fa936c System/D3DDrv.dll?RtNPPatch
-  #4bde68e22e5dacd136c01f17bf48f5089f017052 System/D3DDrv.dll?gog
+  #4bde68e22e5dacd136c01f17bf48f5089f017052 System/D3DDrv.dll?gold
   0b991d3dcddfa4a6fd313ce02043fc2bd780a700 System/D3DDrv.est
+  0f9425144c51d0c3fd642d46ff2ae57b424b521c System/D3DDrv.est?226b
   7d3c25635df2108de5e439fe92e2262cac1a9289 System/D3DDrv.frt
+  d04fe2316484161574828e99bd1f1d24ac0fa695 System/D3DDrv.frt?226b
   ed38ecefdb08ce692327506a96642add39f91c81 System/D3DDrv.int?227i
   #93c96167613fb31fe206946a6a71d4ed7115124f System/D3DDrv.int?RtNPPatch
   #e3b685e84af1c895b964a4733ae4a52850d5000d System/D3DDrv.int?gold
   644670581570276b17f3d44690ea94b836c774a9 System/D3DDrv.itt
+  687639d207778a9b535ff15ba4f6c96c036718f1 System/D3DDrv.itt?226b
   bb7cf475414c92f7e58c46e759ba2b1c3506e4b3 System/D3DDrv.plt
   da4d8623e5c27384f52d8d9c6adaf8d309772ffd System/D3DDrv.rut
   3e3a7ceb852688c5a1a7de709ff2187695ca906d System/DCrater.det
@@ -2663,7 +3239,6 @@ sha1sums: |
   #2be89573bb37eee341e3f6f5813f709cf4ffe85b System/DasaCellars.det?cd
   ed737022feb4160b67007ad409bb6d2ead32779d System/DasaCellars.est
   #bb7a40b82a5fa42d1d58a0033177cdfb0b928b23 System/DasaCellars.est?cd
-  ed1ec746b0dc18172db3b739301f6961c29e5ce1 System/DasaCellars.frt
   #dc8d92d0851ddda7deda280509d05b7fe9a39fb1 System/DasaCellars.frt?cd
   9c75858ebff60d1b557c58ee96dc55efe236029f System/DasaCellars.itt
   #64dba8aba75d0c7926475f2d26804f9215bbcea1 System/DasaCellars.itt?cd
@@ -2680,12 +3255,11 @@ sha1sums: |
   213b54e4fa6111867099875b00824580aca1d40b System/DasaPass.plt
   86cb67af5f34546dec966ea17ddf9a2b5ce6b5f2 System/DasaPass.rut
   fb2590b04c33b13b632f91f8b5cdd07c16cb4f63 System/DefUser.ini?227i
-  #ff01e039319ebefa7bc825f6031e6aea23c55ba9 System/DefUser.ini?gold
+  #ff01e039319ebefa7bc825f6031e6aea23c55ba9 System/DefUser.ini?RtNPPatch
   77053c4549c0ec185df6675eeda1b61a808e3fa8 System/Default.ini?227i_classic
   5e2aa65847fc6a9fb64b5e7ef24b7c4d5b9d4972 System/Default.ini?227i_gold
-  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Default.ini?RtNPPatch
   #623070d1738d1309a2efad7d5114993fe648891d System/Default.ini?cd
-  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Default.ini?gog
+  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Default.ini?gold
   126e65a14ea3b9d90cf7ca9de931f5eb07b40268 System/DefaultLinux.ini?227i_classic
   8157ed978bbf43d18e5e850eba12f44a1140e976 System/DefaultLinux.ini?227i_gold
   4aa9ef4812565dd057f346160800634eae26bace System/DefaultMasterServer.ini
@@ -2700,12 +3274,30 @@ sha1sums: |
   #4380bc1c02fc2d513e2c4dde31af72f113ba94a2 System/Dig.itt?cd
   6f1c9e3e5b880662a14e096cc9c0bb8f219237c0 System/Dig.plt
   606fb11b80ffe5dec89884f4373f2ab6e93f8612 System/Dig.rut
+  0e3982084c6ac6b350375bff3986f7bfb4e492fc System/DmAthena.det?226b
+  5fe53fd0d37f84736491eae3ac0db8058c5f4301 System/DmAthena.est?226b
   7c4afe916edf8e31e9f7c3d70d00e32ecc4bc06e System/DmAthena.frt
+  bf854f9414d0c3de32af39d04afaaf02fc7a3835 System/DmAthena.itt?226b
+  7ce68be1032d9a0874914ee8cb3ff5562d33ace7 System/DmDaybreak.det?226b
+  f4dab786bc106597bbc12fd3817feecdee54a404 System/DmDaybreak.est?226b
   8992e7a3fd001db604eaa08b59467d49ef331139 System/DmDaybreak.frt
+  202fea8028a1b6e07a2fb053e61f228836ae896f System/DmDaybreak.itt?226b
+  8832a859d4f686e41c25db792bbda8db963e7597 System/DmHazard.det?226b
+  7b59e91fdf02cd902f10532574f4cd88846aa2f8 System/DmHazard.est?226b
   6a31653e96a51c8acb44bc8e64b5c11fa2a23df9 System/DmHazard.frt
+  945c74305b41fd81987770b3bb01cb67871688d4 System/DmHazard.itt?226b
+  5c44d8907b84b4dec4b4b5233d18e770cf817f25 System/DmStomp.det?226b
+  907feec492be5c5baf31dedb3271854c6dcc115b System/DmStomp.est?226b
   3e8750820660ca62265a200bb108084d6fc03339 System/DmStomp.frt
+  a2882b71ec40b9e6fc93e9ed11af7ee3ccb36e02 System/DmStomp.itt?226b
+  c05c469969051a92b14acc9e085554d6ddbce682 System/DmSunspeak.det?226b
+  65e46868e84d61a9f00737960810868823fcbf27 System/DmSunspeak.est?226b
   ac441621a52ca02c797223b3e46b9b4055c260d2 System/DmSunspeak.frt
+  d91b6c047c1cb0af20db94dea5770ed9232da9f0 System/DmSunspeak.itt?226b
+  6496cdacda1bc85adbe152e3696fcd2760380ded System/DmTerra.det?226b
+  6496cdacda1bc85adbe152e3696fcd2760380ded System/DmTerra.est?226b
   6496cdacda1bc85adbe152e3696fcd2760380ded System/DmTerra.frt
+  6496cdacda1bc85adbe152e3696fcd2760380ded System/DmTerra.itt?226b
   #e8e44ab80d709f8d1b26f2d0b1514aa5448b4024 System/Documentation.url?RtNPPatch
   116476dd2ec8619452bd7b58c05213f619122053 System/Dug.det
   #82baede2da93e6f6885257d245a17977fbf95733 System/Dug.det?cd
@@ -2717,13 +3309,15 @@ sha1sums: |
   #7ef4ae8f1b1ce6f9b91c366d90364d666a803a5e System/Dug.itt?cd
   66580b605c2dcd0b035a816c3d95ccacbb534a6c System/Dug.plt
   a47107f4a68c1bee53392de4b7e5e9c28f25f764 System/Dug.rut
+  ec49dfc14dbfca979aa2dd5ee99f380e8cc56915 System/DuskFalls.det?226b
+  a4f2efc1acb4538f2caacdecdefc5e4ad2607fc0 System/DuskFalls.est?226b
   2ab4d2fe8aa009285ca71f8142e0b094b227da60 System/DuskFalls.frt
+  6b1836f61a893792660809e40492bcda99a78d77 System/DuskFalls.itt?226b
   832a96171310d125dfbea99dc42229a27cbd3b56 System/DuskFalls.plt
   4d353ecfbca4bed508388f737073acf7b2cfb699 System/DuskFalls.rut
   aab1ae18c2ceba200e13cdb3c847017328494549 System/Editor.det
   #1f19642b3e9edb89fc4ca1bf88f9b575d6a28bf4 System/Editor.det?cd
   #963382ea795ff2d89662a61db5c4c408aee1f1cc System/Editor.dll?...
-  #a38f0608ba4c6953e80d3865fda4571f7dba505b System/Editor.dll?...
   #3f1fdbb8de79171d24e45dc0241a447f0ac3633f System/Editor.dll?RtNPPatch
   #7d2d24790d03651147b137e9e27e8a6c9f61317d System/Editor.dll?cd
   #21c992475d4db6bd2b50cb01cdf481572bcf4084 System/Editor.dll?gog
@@ -2744,7 +3338,10 @@ sha1sums: |
   #fbc6496cd8683e065c63b5a71d971fd29a1fec97 System/Editor.u?RtNPPatch
   #711fcdc5eb186b91422c86b62afca36677f1eea6 System/Editor.u?cd
   #4405dc53bbe0c0eb5b75aec0c897626330645530 System/Editor.u?gog
+  4b0e30a028c4a9220aa50291a5721f3ec912554d System/Eldora.det?226b
+  4e7f988c8a1f391d22227a286ccca61ae96128b1 System/Eldora.est?226b
   4975932fc07af3903b6db7787539f2b4d11a6050 System/Eldora.frt
+  ce1f56733f9b1ceded65af9a5acd4421a9d29ee2 System/Eldora.itt?226b
   f0bec9980c1a91b932570b4b12ac29ab69729fe0 System/Eldora.plt
   #0574bbcfe83fbc995d4ea541388a5cd8b2676e79 System/Emitter.dll?...
   #7f8c775258545befc66018074b6b21096cc53e84 System/Emitter.dll?gog
@@ -2753,21 +3350,25 @@ sha1sums: |
   94683ef040cb4446adf23d31a03c49afd471d054 System/End.plt
   46243aafd2fd794f16a9228798fddb0a1995b0f7 System/End.rut
   a19285e649025e29c83dcf0d62f14661ca92b75c System/Engine.det
+  52615ae79f2c3e1857fafca704c059b78b08b6e1 System/Engine.det?226b
   #4e3ae1f0f58686f2073bb1d2e9a3ce5898efbad7 System/Engine.det?cd
   #129f8a56e94d849b1b59cfb93253bca6541c0f8e System/Engine.dll?227i_...
   #9f6b52969872c5090671d3c96f1fbd1427fa2224 System/Engine.dll?227i_...
   #4bf3f9972843552cb5b243729101553afc8d7859 System/Engine.dll?RtNPPatch
   #2e05457c4839b98c9262709d6f886fb0d976147a System/Engine.dll?cd
-  #d08dd7e1d396b579800140531a5fb3f560caef38 System/Engine.dll?gog
+  #d08dd7e1d396b579800140531a5fb3f560caef38 System/Engine.dll?gold
   a6211360d2d66c51d5c0cb28f492b50dc4547052 System/Engine.est
+  48f30b4af1289891f9d194c0bba697164f4f6411 System/Engine.est?226b
   #91349cbba36c7ca3a8aa76830b1a320fb7097237 System/Engine.est?cd
   f2ecf5b38b2f08880957de1803d6081e33439e6e System/Engine.frt
+  562e0b4b8430d3794f009a87504dc66803e29550 System/Engine.frt?226b
   #b07408ea6bed3deabfd564599790d6d43752bf0d System/Engine.frt?cd
   99b49c7075f81745e00bc53e29956859d00aac59 System/Engine.int?227i
   #8fa1f823077b33fc426173fcc666f3ceed88c751 System/Engine.int?RtNPPatch
   #23ce570fc6c760091bbbc119be3485b67db9dfc3 System/Engine.int?cd
   652c82f6d1c1d61803c4c59f5b9397f72fa745cb System/Engine.int?gog
   2cee4242ec71046f48e3229b14634f8bc6e3356d System/Engine.itt
+  2175c9d616c8fe8d3510dcdedfb8dc4c6949b1cb System/Engine.itt?226b
   #890dab79eb5b080b70c74a4b04e4a947f1f3ff01 System/Engine.itt?cd
   50a9029c2f258dce1668ec45f8a513dd19aec910 System/Engine.plt
   2b2d1491c6eaeb7563d1a0da5560c7f760165f14 System/Engine.rut
@@ -2890,7 +3491,10 @@ sha1sums: |
   #f76da0d0103f899108f0e2b49a50a880db0140ca System/Fire.u?RtNPPatch
   #ee7d88a479937d8633ae608f3694375876b182a2 System/Fire.u?cd
   #48be3c1932cf53bc08b036e9bc49f2b4dc069e24 System/Fire.u?gog
+  7946aeb5a7d02a22757776a6a0ab0caab213f59f System/Foundry.det?226b
+  7d2cb918aace3ec6e68b21b2e949d976535799c3 System/Foundry.est?226b
   ec0c90fa4f2347c7e54013e8a1e04f99a5f1994d System/Foundry.frt
+  f18636abd043dc07a50fb053e6cefd355c516348 System/Foundry.itt?226b
   ac5806d1870b5b9b34101f41c6a990f9ba52a05c System/Foundry.plt
   31b6120aedebefad37a81412f23a245b94385010 System/Foundry.rut
   e4ac6790d1638bf5d150e097f39f556b0f0e286e System/Galaxy.det
@@ -2899,7 +3503,7 @@ sha1sums: |
   #789de54a480ddcd5b8c2f8ef8b31b8b070a81612 System/Galaxy.dll?...
   #52eb9ba0c9ccc577f48c465770e236380074e54f System/Galaxy.dll?RtNPPatch
   #169e285d23cb18c772c6725785ac47031a3446f1 System/Galaxy.dll?cd
-  #6d94ee92b57a6e8fdeb1d910f4472af99a4102a3 System/Galaxy.dll?gog
+  #6d94ee92b57a6e8fdeb1d910f4472af99a4102a3 System/Galaxy.dll?gold
   e1aec1c25055dd8c265b8de7ee3381e0d0b03d85 System/Galaxy.est
   #07d9ca91f852f24553724b86008a16227b4ccf64 System/Galaxy.est?cd
   7da7a577ad72c127e17066790546ddd2876d6cb3 System/Galaxy.frt
@@ -2914,10 +3518,16 @@ sha1sums: |
   3832248f328862149474c4fbeb92d28cef582002 System/Gateway.rut
   ea86d3528f2ff14fcf743e864f5cc4dbcfe10993 System/Glacena.plt
   cdb2eb1c5858de62027a14d3f17a05c4e2a5a72a System/Glacena.rut
+  f894dc5714191f35fcb330df43d70c1b4bb12bf7 System/Glathriel1.det?226b
+  66b1c680dd5b2a33fe1967b16ae8271817cb2250 System/Glathriel1.est?226b
   2e8e302b562bf8f610162ee879151e68d7463e7b System/Glathriel1.frt
+  a00601f466f73359c9a9ccf05d7480c3a9bd3c91 System/Glathriel1.itt?226b
   70f12e9b32fb24f7fab3def51a0a1b3374893f66 System/Glathriel1.plt
   db5d0cc89caa212a2e84efba4e2a009d0ee43920 System/Glathriel1.rut
+  90de7b663cc1e8fb2d5fd66aa2c719806365b72d System/Glathriel2.det?226b
+  57a151a4ebad6760ceb47655ae69ac6197b3d496 System/Glathriel2.est?226b
   52d0b351befffe85d836df4a01a2282b9cf9b010 System/Glathriel2.frt
+  dd8d376e9d349181f7f5721d2096efcd78473834 System/Glathriel2.itt?226b
   0044da61dc366564978987b0a75f7fc8ef669d55 System/Glathriel2.plt
   20916c1d61c0147fe80a525911c8d4cba3f724cc System/Glathriel2.rut
   1290af5cd9acbb67c3c1c725c9c4c34f0869a62a System/GlideDrv.det
@@ -2926,7 +3536,7 @@ sha1sums: |
   #dceaf0c93196e68c6d7584e7028d418a28ef9931 System/GlideDrv.dll?...
   #ada41202338e924095e415627016915d4c1b6dd2 System/GlideDrv.dll?RtNPPatch
   #216d0d35940370563f3862d94eb2780fbaef8e2e System/GlideDrv.dll?cd
-  #ddf38c675ed02a86da5edeb7ea64903fad3812e3 System/GlideDrv.dll?gog
+  #ddf38c675ed02a86da5edeb7ea64903fad3812e3 System/GlideDrv.dll?gold
   611256dea6fb094876d6dbda5ee2befa0631ec5b System/GlideDrv.est
   #ae65edb33739293ceeacc7f57394974d949286d4 System/GlideDrv.est?cd
   8d022bdda83573a14eeff3e9794cc395b1e8df4a System/GlideDrv.frt
@@ -2948,56 +3558,108 @@ sha1sums: |
   #6ad8dfa9cb61fc93d2c3f642090105ce418af8f4 System/Harobed.itt?cd
   58fa4089e0d810f0a639af76b864b160a4638c3f System/Harobed.plt
   57dcfa18101fe30272a8f5360e99cb8009713d31 System/Harobed.rut
+  4cbe0c85d3d12c4dded540fd8cdc2da6ca4a2b26 System/Inter1.det?226b
+  88e7c54648e93c339e979857375a28716bb99b79 System/Inter1.est?226b
   d4a7e53e93a44c97c501d904338b6b995b9af4c9 System/Inter1.frt
+  d38835cba499f5c555708ab6f85e077afe88f4ad System/Inter1.itt?226b
   4351428fb2f20b62a57f27d19082ce7dee05f6f3 System/Inter1.rut
+  6f638511553040b6cb20688bde5e40b2e82c21bb System/Inter10.det?226b
+  2870b8e312d56d7286821ef192352f1c3b70ad79 System/Inter10.est?226b
   d32fe03ef71818485190952e3d7fcf202a9c959e System/Inter10.frt
+  9d004756317b4ae727e9261b0c399e6f10bf57b4 System/Inter10.itt?226b
   5e9f0333cb2be822b1d25009a0260c05d88f9a12 System/Inter10.rut
+  5939e8f6dd216c1a497a64db729e46b6fdbfa7ba System/Inter11.det?226b
+  c9f658f2e37fe882d0efc7ddf2084986bdbabd48 System/Inter11.est?226b
   1699c45190616e4768df6a9929916a760dd59a3f System/Inter11.frt
+  2b0feb87b79651c739fc4551a4de974cf82fcde3 System/Inter11.itt?226b
   e7a69438081f27e772c5a89c8c654d6dadf7a594 System/Inter11.rut
+  334c51a14aeac4504a4156af77caa46e844422d6 System/Inter12.det?226b
+  db7b380b5c5d274be851c3a61406913a4661b869 System/Inter12.est?226b
   6208a022b407d23289b788f76df588369461ab7a System/Inter12.frt
+  ad3f220f7d27dd9daf06db8785eb2f307d4a0085 System/Inter12.itt?226b
   d6bc9710b853c15d75315a4356eb780e219dcedb System/Inter12.rut
+  b6f5ce841f186a4e29f987e67c6d1241ea069c67 System/Inter13.det?226b
+  2adda9435b8210841f00b6e0497897b88e1a5a71 System/Inter13.est?226b
   a4f0d49cf433cb8322ac487478a04d32dad99154 System/Inter13.frt
+  332381fe2268881814991c2243b7fec519ef16bf System/Inter13.itt?226b
   7d43765dd47f5fc1353220ed811f382b9c46f0c0 System/Inter13.rut
+  1e81a668b9b1820c8c5e6468d0ff5b60703cb79c System/Inter14.det?226b
+  c721a696a04694d3a08d5e4f8370ed4320049587 System/Inter14.est?226b
   c5849753605268c1931b8291c60b90c6cdef4aef System/Inter14.frt
+  98f21e3620429f6397a13273a34d5584fef0da9e System/Inter14.itt?226b
   a702546445e66ab3bb817f00697a42b94fe20eb3 System/Inter14.rut
+  63a066f1f41ea80ba22dbae89f5170a962bdb227 System/Inter2.det?226b
+  92e67498cc99eda21f783c6d75f3d02c3eaf5c21 System/Inter2.est?226b
   70284b6d043dc96da25f6f64b6c447fa02237776 System/Inter2.frt
+  bf1eef584b880298433abb37ee4d0f1daae42f6d System/Inter2.itt?226b
   a84eac48bbf34d26bd22325cb182dff32378ea21 System/Inter2.rut
+  ecdcef2b437a8e3ea1537390a958bb352d33da21 System/Inter3.det?226b
+  fecd806bc1d8f1d2f6f1330e80ff3e4b80dc84bc System/Inter3.est?226b
   f6de7e3843bd7772ff0bb042f31dcc384c578e83 System/Inter3.frt
+  8941bf0598635a619106d1a404d153bec1eb7fe3 System/Inter3.itt?226b
   0ebe94b4233db12b1f6a19ea1ab86d9a76f758e2 System/Inter3.rut
+  85e892b9d32d9e0ba79e5156ca4b33f552b022cd System/Inter4.det?226b
+  e3605a06bcc10a64b33f29e402427e3b4d8735ef System/Inter4.est?226b
   1c1f9b75f1b2e24ad33618159f7ae65b39643b62 System/Inter4.frt
+  ed0cc21b77b58e84b4cfd6c62e878a775a813913 System/Inter4.itt?226b
   d6f8bb5cc9d7396a50b426a76b69d09d40b9373a System/Inter4.rut
+  936f9f7d8ec85c13913d6e48b632139cc493465f System/Inter5.det?226b
+  12ea08caedbc204cf07132ce699f02027884a9ed System/Inter5.est?226b
   40fe3e83cd54f20dfe9ac9acf1f2d2cec6434484 System/Inter5.frt
+  6c74f98ff8b5960d7e5301f4777bdcfdde109efa System/Inter5.itt?226b
   9996d8d43c6e9e6a07310b0314b4b4dfd125115e System/Inter5.rut
+  bf41df6cc1161a84af86f74fb2e94b86d321f794 System/Inter6.det?226b
+  93d2e390043238fe31e76d959f8fab639d8a0026 System/Inter6.est?226b
   f975e6414ef6ed39547bb4401443d45fe229e077 System/Inter6.frt
+  fd4d7f71b2607db2ba8c21077bb5be36bba4b494 System/Inter6.itt?226b
   239be044db927497f496b71e9c2b57e458d495bc System/Inter6.rut
+  fc7389e061f4ec7cf5891c1d83de420239717113 System/Inter7.det?226b
+  c00f1e9cd3adfedf04f8d86d381b64b586324320 System/Inter7.est?226b
   aa5e031149b65b24225119e40d5bdc69d4ad4531 System/Inter7.frt
+  66ef2c42fe235b72ff43bfcae5b97b46a4496ab4 System/Inter7.itt?226b
   f3bc62d88ca15630bbd06e8bc954559980b3b018 System/Inter7.rut
+  fd5f183aa75449a94baf88f9e21e3401b0387ce1 System/Inter8.det?226b
+  16daecbc19d1d1c7e9592084f67f7cd10b7c9c47 System/Inter8.est?226b
   557486b7af91dd266646c5572f89f25e6f568294 System/Inter8.frt
+  6cadedd30aa1ea168205d3d7ce191106aa1c5832 System/Inter8.itt?226b
   5ebf5f270e9275f862f225816db50b75f90426d5 System/Inter8.rut
+  91a021053da580f2af28c4a03ef41de29b6aaeb1 System/Inter9.det?226b
+  ac5323e9f90eaebf482b56fd005d667a70dd3f7e System/Inter9.est?226b
   518a3c0c7d260257d15e3a9dc71da3413fad49d6 System/Inter9.frt
+  70fb3565bd84e0668e3ebcea26094cde0e553b31 System/Inter9.itt?226b
   cf9d98d4a37d8da36422c55f8c2b8be37dc6cd2f System/Inter9.rut
+  99dce426c984d97ac6e992d67437bdc3f1eada88 System/InterCrashsite.det?226b
+  9ee60f2c3667cd0f43e23542804edc44504d0588 System/InterCrashsite.est?226b
   b70718b8894b8d82fb41f059ac8c3147d147fd12 System/InterCrashsite.frt
+  39c6ef2f65ce7be5fb150f7d32838db73a5cf144 System/InterCrashsite.itt?226b
   d4839fa726bfcc02711fa160ec5a2a025f42760e System/InterCrashsite.rut
+  fe9a6b96e50cc95895680d15f8827f77c03b07e0 System/InterIntro.det?226b
+  3cb1440c65df7c6216a3dfb09e53b01f113cf712 System/InterIntro.est?226b
   12b73f42487d8beb37a0cb0b30505bf54aa50d1c System/InterIntro.frt
+  6f8667d8fc891b52f97904ac62f0c6f6e32232d4 System/InterIntro.itt?226b
   8044df2ed23d38f9674acf29bfb394887fafb2e4 System/InterIntro.rut
   422ce78b7fde297fc554ab94455040f1d8aa2154 System/Intro1.plt
   fdb7445bc626c03bfd87a6fbb690f7161363beb0 System/Intro2.plt
   b461619f517c4d33da420bff41f7f3d8fdc97ce9 System/IpDrv.det
+  #96b58c219075c3dfb181dd787f4fd796594fb89a System/IpDrv.det?226b
   #9b60123033f603b3fb1c61ceb4307b2f9c34e6e2 System/IpDrv.det?cd
   #89360b30c42549b4d6688726181f8af332d99d2f System/IpDrv.dll?...
   #e428e6cad77997cf1f6560d6789558ac684581bf System/IpDrv.dll?...
   #9e367f688da1d9e30a26e3d3dc2bfb41520d32cb System/IpDrv.dll?RtNPPatch
   #0c78a47263b4834b62c806679fc7ad499036af01 System/IpDrv.dll?cd
-  #f0c12a75b6a6c7519dd0d118f7207891bdf1fde7 System/IpDrv.dll?gog
+  #f0c12a75b6a6c7519dd0d118f7207891bdf1fde7 System/IpDrv.dll?gold
   9c1a6023365a4fa1e7c8c164b14403a5ef359a27 System/IpDrv.est
+  #5c11e02bc1072229ec813938eb4f3591f11c4143 System/IpDrv.est?226b
   #ed15a3df385a751aaec1c65e32f64d0b024ef0fd System/IpDrv.est?cd
   7ae9ee6f9483b36e479c086e68c809abf8510d20 System/IpDrv.frt
+  #dbda45ecff8b26b7f3c9c161f26993cb5d428672 System/IpDrv.frt?226b
   #eb04de089a802ebd66c0cea853b344cc1907e979 System/IpDrv.frt?cd
   241b9ae92959a3af95f0fe9c020593620efc19f9 System/IpDrv.int?227i
   #d47da6d7b4c21e42147767bfa565f384d3a6bc3f System/IpDrv.int?RtNPPatch
   #60969d83fd04027f0dd489c78084860edccb1692 System/IpDrv.int?cd
   #eb4fd7af3d142be8b15574a3da58cab2ef915216 System/IpDrv.int?gog
   707b2e0c5b8732a4c5e6eeddb07f834ba6a17ff4 System/IpDrv.itt
+  #df4550f1e053eaee9b6b066e1af7d8cc44f48e7f System/IpDrv.itt?226b
   #ea11c343d4bb0e4c5245e852e1971854bdd9b166 System/IpDrv.itt?cd
   4fa58013317c5d369e9e658b1e555e6ab95c9671 System/IpDrv.plt
   36d174b222a793a4fabd0e06eabe0b9bb9153d68 System/IpDrv.rut
@@ -3008,12 +3670,16 @@ sha1sums: |
   #b8dfcf9002fb396df8683951d3116462522cd5fd System/IpDrv.u?cd
   #9c97807412b913c7afce231fbdc4b3871976b87e System/IpDrv.u?gog
   ada19b71357206656ec595f6928d61c015276e7a System/IpServer.det
+  5a15fdf1a741d31cb8a1ff4fc6dd300490085885 System/IpServer.det?226b
   7b08b481e8510379daf2f1bf8ba855f207df2c8e System/IpServer.est
+  4cf5b78bf516b8ee359da96432e93ebdb3de86c8 System/IpServer.est?226b
   054350eb19bcc7f32e11b54865484916971cdab0 System/IpServer.frt
+  1007eaeb44956a60d2163b01ee14123db577f2c5 System/IpServer.frt?226b
   ab98a2e80a57305910bf6edb9456c243b72d327f System/IpServer.int?227i
   #9511509c591d1777c2b7ea3602463b24e8747c7e System/IpServer.int?RtNPPatch
   #eadf1edad310ed24d8bb49333a4cad75cc3d77b8 System/IpServer.int?gold
   91d74d4b3384d553915305d0cd8b21d48e4bfe2b System/IpServer.itt
+  3c48d571481fd0bc5cf1400638c22728db736eaa System/IpServer.itt?226b
   a6a2f85a937530e2f2ff7a7e62af137ead846206 System/IpServer.plt
   d12ec3f2bf99747095b4c34fe528bb3b89a120af System/IpServer.rut
   #4ffecdf7d22ad546dfdf88a79b42879c56bce4a7 System/IpServer.u?225f
@@ -3052,8 +3718,8 @@ sha1sums: |
   b0a68e8c029d15b97b42e7bf039543c492677f8d System/IsvKran4.rut
   #fc5af327fbcb99eadc151a63ff9b84248f6c230a System/MSVCR80.dll
   #8d5161981a1b2c57a78787ae289defcd7f65ae79 System/MSVCRT.DLL?cd
-  #e1eb5125f645e70ef9190b092a5d0a4bf2d86d61 System/MSVCRT.dll
   #cf83295706640fd84a399dabd55289322b5cec55 System/MSVCRT.dll?RtNPPatch
+  #e1eb5125f645e70ef9190b092a5d0a4bf2d86d61 System/MSVCRT.dll?gold
   c579c0a3d497688d6d4c5ddabcad4b0f09eaae97 System/Male1Skins.det
   c6b1fdf48bc731f54c48aeac3cb59a82cd8e3762 System/Male1Skins.est
   a06ecb9c89d7bb5e41396eff4cf62896421e89ed System/Male1Skins.frt
@@ -3083,17 +3749,24 @@ sha1sums: |
   #112fe1c5e9bee4d9c3efd3eeb95ede2c22a5647d System/Manifest.int?RtNPPatch
   #c90aec3d986126a0580b825ffe1f8c9a76291097 System/Manifest.itt?RtNPPatch
   70b9ce49fd9596075b3d4f151ebc3903b86a7a32 System/MeTaLDrv.det
+  7a77bc0bccf938c1d95e0ded2c772ec55d5626e1 System/MeTaLDrv.det?226b
   #543cea90bb274c32936fdc4c6767f66cd2b1f33c System/MeTaLDrv.dll?...
   #abee4c6b484a5a87e728ab410940b4fd48ddcbca System/MeTaLDrv.dll?...
   #ad7752b41d18e9b22ac7c69f7c8e7b6631f87c2f System/MeTaLDrv.dll?RtNPPatch
-  #5bd37d244d0e6662f0c93c77b9d269230fce81a9 System/MeTaLDrv.dll?gog
+  #5bd37d244d0e6662f0c93c77b9d269230fce81a9 System/MeTaLDrv.dll?gold
   4a68a7a16ce3492a5eb7468ea57cb657f98ed0cd System/MeTaLDrv.est
+  bca59b06667555524f214c33c36d8155d984fa36 System/MeTaLDrv.est?226b
   94d1bf5c37b169d3f4d9506c961ada8569b844be System/MeTaLDrv.frt
+  368a4469c07dfeb75d78d4f4c5992d0a69f8ac4d System/MeTaLDrv.frt?226b
   c31d03faa5b915a4e4f9ccc28f448b27f7f701e8 System/MeTaLDrv.int
   a5476b7123b3d61a6c24356b38359ba5e558f74e System/MeTaLDrv.itt
+  da39a3ee5e6b4b0d3255bfef95601890afd80709 System/MeTaLDrv.itt?226b
   288e662cac5b6cef562af18dcc34e5cb3e9eeaa8 System/MeTaLDrv.plt
   f5e485d297e06a5ab0ade5a0caf4d2d8950953fd System/MeTaLDrv.rut
+  247221aaf35b9929f7240defba56ec83b9868b95 System/Nagomi.det?226b
+  4920d55933e9fbf17df317d2275a90742c1f6621 System/Nagomi.est?226b
   4ac7dc29e4e30dda94ce89c160ce3e124f48e15c System/Nagomi.frt
+  d552a4216e5a72c82efdaab0c829294348eff4fe System/Nagomi.itt?226b
   2f994ef155de58d44061381566b7a3883e2f2562 System/Nagomi.plt
   7ccec7debf5326468416c3583586a232ca461038 System/Nagomi.rut
   62e1a74f331b4ca50babfa1d83ecf692c1c8df40 System/NagomiSun.plt
@@ -3110,12 +3783,18 @@ sha1sums: |
   #80d1e1c222f058e66bc9f4192c34d361135c7699 System/NaliC.itt?cd
   1fc6c585f9878ccf6950a6f508bfc157c443fb0c System/NaliC.plt
   d87015e22a93c39254f64e73886de46339d0a02b System/NaliC.rut
+  d89705a3ce5b18ed1d434a11f7e25cc3478b8ea2 System/NaliC2.det?226b
+  376afd5f63f4934d5380bd48230b6b0ffd9c7a5c System/NaliC2.est?226b
   21f8e3cfcfdbf9b7aa2c1c24962e2049d0735317 System/NaliC2.frt
+  7fff6bde19ff938915a9bd713eb46aae4942329e System/NaliC2.itt?226b
   9021ac5a2f541937aa427b39b2b2852cbbd2fa1b System/NaliLord.plt
   f80e3de95f94e96088e4ea426cf2f6ca90b186e2 System/NaliLord.rut
   0bd440ec30dbb04fd133feaaeee2d8c0b635d4e6 System/Nalic2.plt
   2bcda9660af05325a2d434354e339da06c303f18 System/Nalic2.rut
+  bc7da2db6916571d7264056307622f960b2f7617 System/Nevec.det?226b
+  e1e20408b95340f31c1f7c042a65e07a6871ade1 System/Nevec.est?226b
   2deeef03f51239074896d2275b451e6d90aa485f System/Nevec.frt
+  f46c0d1162d387a045b0a6ddf9c68ef577a4e8a5 System/Nevec.itt?226b
   6dada0a97a229464790beeb39dce5b366df1b374 System/Nevec.plt
   dbb381198ff3a7e57887f2309fd729f457c4b9b2 System/Nevec.rut
   440cded8c2935f096c08152dd4341640995feca5 System/Noork.det
@@ -3157,14 +3836,18 @@ sha1sums: |
   b2a43a48f30a645f155687f850fd9cf27c253211 System/OpenGLDrv.so?227i_classic
   89cb640808c6daf284291822bc71878be48bb847 System/OpenGLDrv.so?227i_gold
   e05c6c04b9b1ce4b5ab5eb420bce3cad7a796ea0 System/OpenGlDrv.det
+  6826098757f48c1d4b0dd8f2de03d4326556f991 System/OpenGlDrv.det?226b
   #6e3ae0ad410bd926de99c04741ab0a25cfdadbf8 System/OpenGlDrv.dll?RtNPPatch
-  #565db2f2c872682cae9bca010289be60f1e7a879 System/OpenGlDrv.dll?gog
+  #565db2f2c872682cae9bca010289be60f1e7a879 System/OpenGlDrv.dll?gold
   d232b06e053cc36e47a8e9494dd6f279fe6effca System/OpenGlDrv.est
+  bac2f97d5e95dd8824341323da1731d5e009e350 System/OpenGlDrv.est?226b
   dcf0ccc1385e861ae3c18bedc63061d4df4cbc58 System/OpenGlDrv.frt
+  ffe8760caed9f592741dd998b08f1465ffdd384c System/OpenGlDrv.frt?226b
   473b79233eec6d2d7ed4ee2b6c2183f32427ddec System/OpenGlDrv.ini
   #c781ecf2405a089def47e5a4138e04c56490bd86 System/OpenGlDrv.ini?RtNPPatch
   23a7be694888a746092e53cebc3b2afc80bed770 System/OpenGlDrv.int
   8e7ea7ff3424433d84e3e3f086c073039402e9a7 System/OpenGlDrv.itt
+  783356e80a20c751859bc4bf99f2b2898ab05204 System/OpenGlDrv.itt?226b
   8d69184a668be17875f379dffad3a6729732a9e4 System/OpenGlDrv.plt
   e7d08b848a2387a06724f8a2376794a61d6ce04e System/Passage.det
   #0620dcef60c55b3a6ef40784e8b4b3244cb17796 System/Passage.det?cd
@@ -3183,7 +3866,7 @@ sha1sums: |
   #e05d538ca6de4af91cd36f4f3d4b4a0d18fa26fa System/Render.dll
   #d0e6b229343e27ac6012813afd591c522490c1d9 System/Render.dll?RtNPPatch
   #41bf8be796ec23a8ae6b99b23e333e2627fc18c1 System/Render.dll?cd
-  #e4e5123323a32ade954dc9a07520857d6c056cf9 System/Render.dll?gog
+  #e4e5123323a32ade954dc9a07520857d6c056cf9 System/Render.dll?gold
   6530387041adcc2f860b704705a0a98e298a866d System/Render.so
   8142946489922e12504e88fc565799414a474666 System/Ruins.det
   #0bfb3ff0d0a057466d80fb423c93f2c0777cade5 System/Ruins.det?cd
@@ -3288,19 +3971,22 @@ sha1sums: |
   #c359518486e1e311d76607cd4da652d9036ec7a8 System/SoftDrv.dll?...
   #7a546f27ea9ad63f0aaa6864c5a20a16f1f5f14c System/SoftDrv.dll?RtNPPatch
   #197dca2405270ed255c951f95b57e32df10e9d9a System/SoftDrv.dll?cd
-  #8ef3c0dca6414db767d11e75948f7e1b77747888 System/SoftDrv.dll?gog
+  #8ef3c0dca6414db767d11e75948f7e1b77747888 System/SoftDrv.dll?gold
   87d1527b7bbac6e6ad8d888772386dafcd428463 System/SoftDrv.est
   #5a6e7bc3e786c0e9bf9f5d2f72f2c9ffbe85107f System/SoftDrv.est?cd
   16c61466af6a7586fc1c818e1d13916e8ddc7a1b System/SoftDrv.frt
   #5634cd69b8199a7cd521bcaca4a4cb812e17360c System/SoftDrv.frt?cd
   550330681394d38b2d186c77152fda9aea0f520c System/SoftDrv.int
   #188dadfa4e152df8e340252198b83861f2dc00f9 System/SoftDrv.int?RtNPPatch
-  #c28561ce97bc83dea802ae3877b69c8f664b667e System/SoftDrv.int?gog
+  #c28561ce97bc83dea802ae3877b69c8f664b667e System/SoftDrv.int?gold
   676405d3304cd4e450b284d3c6a8c8ef71d21e84 System/SoftDrv.itt
   #2e193330187e2a7e596988548eaf1bd47cb904b8 System/SoftDrv.itt?cd
   141e1a3c756124f46f6c941c88d4f4730b795937 System/SoftDrv.plt
   1d35167c31358495b7d1decd072de38692d1a367 System/SoftDrv.rut
+  23a7567741af867ad6d8b33ba9079b512393b3e5 System/SpireLand.det?226b
+  b9ea688e5c8ae97600ab765c33678384bae48057 System/SpireLand.est?226b
   d5d8da84bf0abbfebfe799f98d7b6232bc864a3d System/SpireLand.frt
+  f43c424823342fd37c9277268f72388fa82668b7 System/SpireLand.itt?226b
   439e909f64864eff046ca58fc40ae45153519c81 System/SpireLand.plt
   172f2c7c5424b622c4fd2b742ddbd96301c31e49 System/SpireLand.rut
   b243be188b01dc5a8c70b112b0d52ab0adf891c5 System/SpireVillage.det
@@ -3357,7 +4043,10 @@ sha1sums: |
   #9487a0b03dcc91d1ecb1717b9e80e2f7fa28326e System/TheSunspire.itt?cd
   ff248f38cb466b4a3117b87df5609b6601a7a699 System/TheSunspire.plt
   14d304d807672fb3d0eb9a6b4e5da4106c04f1d0 System/TheSunspire.rut
+  094e95c7286e75c88e1b5d6520b60cdd3ea37f76 System/Toxic.det?226b
+  99d1a72457ada1e9af410f396891616bf3187e91 System/Toxic.est?226b
   deea87d4d50abcf8975a69f2104d660e5fcdd0de System/Toxic.frt
+  5ed6ef53a88c8e2ef9030b22e92ede5d2f66d02d System/Toxic.itt?226b
   4b1b4835fd7070b67177fad461d05f039f32a255 System/Toxic.plt
   0d67108f416e1cf493c1579510e41d065383a0b5 System/Toxic.rut
   49a5d9049903da8454f7d05c361f45ec3270ddde System/Trench.det
@@ -3385,20 +4074,24 @@ sha1sums: |
   #1df3e0a5d7a6a6b95169c9f10f31e9ef66a313ed System/UCC.exe?...
   #b4442978fd0ba7c8dbb6c0b227993fd76084431c System/UCC.exe?...
   #d1edcd3806f3bfb39f97607aef06e6e590be7ed2 System/UCC.exe?RtNPPatch
-  #aa1fe1fcde2c4165b2fdc9f377323c20d18ec3f2 System/UCC.exe?gog
+  #aa1fe1fcde2c4165b2fdc9f377323c20d18ec3f2 System/UCC.exe?gold
   8de35fcc52dcd180e3de5576b607ee0ebc63c3cc System/UCCLinux.bin
   4876aef16f9ea78d11693ea2e5d878c962e75f24 System/UDSDemo.det
+  66568af37340efc5189c738f428584c99d2ceff3 System/UDSDemo.det?226b
   b340c1660015dff04d3a508aeb7f7384b7273d7e System/UDSDemo.est
+  c06757ffcbd0832f749c1dd97676ffeefe1769e5 System/UDSDemo.est?226b
   2612aa2d2b5072dc1e0054b9c3066dc4691b54d5 System/UDSDemo.frt
+  998931beead8af176a44df4972f3f22347764116 System/UDSDemo.frt?226b
   ac71c28f56793ac79e42126a241898af85b3cfc3 System/UDSDemo.int?227i
   #d81ea4c1bf6bc28736e63729a03b21e8a8db8ecf System/UDSDemo.int?RtNPPatch
-  #21caf83b5f98f1fb53f8aac4e89940d91b639cf6 System/UDSDemo.int?gog
+  #21caf83b5f98f1fb53f8aac4e89940d91b639cf6 System/UDSDemo.int?gold
   8e30a82cd1a4d2e8469c988d9295e48ecf0ba387 System/UDSDemo.itt
+  39afb7304147f7257fe8866264e26c40e5fbc798 System/UDSDemo.itt?226b
   23c63467f829d07d5b157eb6a64d552f29c09a15 System/UDSDemo.plt
   4f25a0d425a803db82e035b721b6523ec7b5350e System/UDSDemo.rut
   2280a51d54943e7e27f5354f43d830981391b56f System/UDSDemo.u?227i
   #efea7ec883d31e7fca72179e81cb5b4921f79fa7 System/UDSDemo.u?RtNPPatch
-  #46f4e7d003f1c2f4c6b41fe705dce347d9ba6980 System/UDSDemo.u?gog
+  #46f4e7d003f1c2f4c6b41fe705dce347d9ba6980 System/UDSDemo.u?gold
   #c670181b0cef2e36a2e6d8146c5cbe6603832d8c System/UEnginePPC.dll?227i
   #fa5c413788d07f38236353ead4bc2c637e603f6a System/UEnginePPC.dll?gog
   e34d9bb2c20c833443d36a38da62185b21ed9f12 System/UEnginePPC.so
@@ -3414,24 +4107,27 @@ sha1sums: |
   78c58eef2968f8b0cb1b8258ca9a8bb6538add1a System/UMenu.rut
   2d758fb71e77053af29f65954a6e6593a09936a7 System/UMenu.u?227i
   #2257b9a438f32c3fb6439a630fc0a4820336b28b System/UMenu.u?RtNPPatch
-  #a69723bc3bcbd38b26065bc9b40c74de7b998fb5 System/UMenu.u?gog
+  #a69723bc3bcbd38b26065bc9b40c74de7b998fb5 System/UMenu.u?gold
+  ce9da0ed9fe7c8e9921dd4406a70c8bc303ecb87 System/UPack.det?226b
+  c9fbea84cfb7269a8dc55b9a2fe986c3694d4f59 System/UPack.est?226b
   8eb899c61fa6e275f11cc757b904317731202168 System/UPack.frt
+  f40520eb9a0e4e5ac70df4f13123ab353f49e353 System/UPack.itt?226b
   87c96be7a24a83ec1915b3548dda54c23d67b1d0 System/UPak.det
   #a46fe9591f5d04a51dad5c756a15ebc394ee6945 System/UPak.dll?227i
   #12b5dcca81321558c3745089b339be4fe839a6fa System/UPak.dll?RtNPPatch
-  #7f0dab99bd11dce9071b62cabc0048a4651a1591 System/UPak.dll?gog
+  #7f0dab99bd11dce9071b62cabc0048a4651a1591 System/UPak.dll?gold
   400a8114e557f6fb0476c74f2862872ea98acb58 System/UPak.est
   8c7309509eb3c612456e89afea1c143f4d3713bd System/UPak.frt
   c7c8a474d8a224359c18f5d6b6066482e176e9b7 System/UPak.int?227i
   #97b900d2ff08246d3201c46bba0150b58a6b4332 System/UPak.int?RtNPPatch
-  #5483f71f3a38a8c6482be19e680efd92379e3639 System/UPak.int?gog
+  #5483f71f3a38a8c6482be19e680efd92379e3639 System/UPak.int?gold
   1fc753dd9fdaddab8dea32a9ed5c696483b5777b System/UPak.itt
   7e9040949f0c11eec7d3b3cef4efeb7aa1c1f4db System/UPak.plt
   1d0ac8197ab51b18b4d5b9fe7d7bb9a12dc922c3 System/UPak.rut
   6ca978c113f2a7c9955fd3eb0f0de7a65c33e853 System/UPak.so
   92e60725c8cc4dd0eaad1244b18e4f2f57f8de8a System/UPak.u?227i
   #3f322f8e1ce7167a5e9caadde823694602f70f00 System/UPak.u?RtNPPatch
-  #48dcb69f44bcbc129d7eca0e503ce1a8db7d7267 System/UPak.u?gog
+  #48dcb69f44bcbc129d7eca0e503ce1a8db7d7267 System/UPak.u?gold
   067d7164718559399d287bcacdf3637b1acdb457 System/UPakFix.ini
   cf73f0af22183b4533b1c413013af90daaf27d56 System/UPakFix.int
   287e5ce4f879b0eee19a73f9cdce9e78eff0079f System/UPakFix.plt
@@ -3455,27 +4151,30 @@ sha1sums: |
   0a2a4dda2d7c76f6c866d1542ccdc4d79c58f66e System/UWindow.u?227i
   #44e9277f1f59991fc0c69655f08a37ad836524c7 System/UWindow.u?gold
   116ac8bedfa3aa0cb3cd5b49065c03d7196e6156 System/Unreal.det
+  92bea870ce393e385a461b8b16024fae4b37a5ce System/Unreal.det?226b
   #70fe8331f9096f2246032394ccb6310cb45a504c System/Unreal.det?cd
   18a67c0af6851d108fec6395e15081ee8247db58 System/Unreal.est
+  d66f0d44eb975af5b116a5d1418576e306c7023e System/Unreal.est?226b
   #649299fe0c4fb4b5dcce14b40b9833dab20534c4 System/Unreal.est?cd
   #10b8c3c2fcb60fc7b67233de0d853e1d66b7375c System/Unreal.exe?...
   #81e2fff3d9f40f49447adc03ef4374059a902502 System/Unreal.exe?...
   #784be40b3af62223a4a1280bdc17a417a06f3fc0 System/Unreal.exe?RtNPPatch
   #0974ca101a9b72ca6d79a06ef2871d39f78130fa System/Unreal.exe?cd
-  #a4e8149a3e3a9aeba3921eb5004973c4cb1a5c35 System/Unreal.exe?gog
+  #a4e8149a3e3a9aeba3921eb5004973c4cb1a5c35 System/Unreal.exe?gold
   d6b9035ef2630a8475613f6455a176e844c66162 System/Unreal.frt
+  e6b30a530d8ca43cb43e293c8c95d1c85f94b348 System/Unreal.frt?226b
   #0cd7fbf2347e0b79209b3c25ad409b6929d708ed System/Unreal.frt?cd
   88e77dbc0e50d32375bc3eb74fd4b6d00493aa84 System/Unreal.ico
   77053c4549c0ec185df6675eeda1b61a808e3fa8 System/Unreal.ini?227i_classic
   5e2aa65847fc6a9fb64b5e7ef24b7c4d5b9d4972 System/Unreal.ini?227i_gold
-  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Unreal.ini?RtNPPatch
   #623070d1738d1309a2efad7d5114993fe648891d System/Unreal.ini?cd
-  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Unreal.ini?gog
+  #476b3b7fbe1afb46352220c64eb8881cb4d9c967 System/Unreal.ini?gold
   f94f8200dd677011cdc12028b42ba8c86266eaed System/Unreal.int
   #cb5589e9a134f886a126a21bfbf62a7d15e340df System/Unreal.int?225f
   #ca71e5f09309e5f41be0417c4a35199f19913a1b System/Unreal.int?RtNPPatch
   #99e97e9fbcf144dfb9229193a28ecaef0d3bf7ae System/Unreal.int?cd
   1845b665c43799e3c841bf28f808a28dd9889c0b System/Unreal.itt
+  b632380df5098bd5b39320efaac0f90f9fde80e9 System/Unreal.itt?226b
   #e395e6a6659a6aa4bf2fc28d070cac6dc6090bec System/Unreal.itt?cd
   41988c6faca3f43799d7788408e0be29f0f9672a System/Unreal.plt
   e869b9cb1549d4577ca56b77d45586361888abd6 System/Unreal.rut
@@ -3483,7 +4182,7 @@ sha1sums: |
   19f7db4886cb66eab9c7a87183d1a62983eba5e1 System/UnrealEd.est
   #6e1fb953e73a9e7de8ef47b5ca37f41a2be759f5 System/UnrealEd.exe?227i
   #3ec543358f71bdf7e01045caf3983a3a38a1e2f2 System/UnrealEd.exe?cd
-  #3ec543358f71bdf7e01045caf3983a3a38a1e2f2 System/UnrealEd.exe?gog
+  #3ec543358f71bdf7e01045caf3983a3a38a1e2f2 System/UnrealEd.exe?gold
   0cb7554f9f71c58401cd05fe3d665df51be9d705 System/UnrealEd.frt
   fb4480b5dc78405ea38d0ce34a8a572462fde3c5 System/UnrealEd.ini
   84b416e6b8c5b1014a12d7d0157d0087cfac2eb0 System/UnrealEd.int?227i
@@ -3493,16 +4192,20 @@ sha1sums: |
   7f35039db4f0add2a793777bc78b5b083c8d6720 System/UnrealEd.rut
   #2f9ea87b9c349ed346abab7ddceee8fa5d969697 System/UnrealGold.url?RtNPPatch
   44fb50c9567bc8fdb8334253b1cc1d54a8c9fe2b System/UnrealI.det
+  b5a146e6d379bc30020b60d35478b2dba837d6c0 System/UnrealI.det?226b
   #a8ccb0e24cb32d9f7043c7ecdb003e7b38b9f87e System/UnrealI.det?cd
   a1a44a2f7a2af6c24fb37d20d9b5236daf67dfec System/UnrealI.est
+  65586d478cc274e31c42a7d600b111cc41d0482d System/UnrealI.est?226b
   #827663b5cf74e41a814a41fc6c92f23cf40f061e System/UnrealI.est?cd
   5dba669bde40b8bc60c1994533ad38a26287771a System/UnrealI.frt
+  4b8dc1e0998fd1e9b8d019806c9a6ce7d61246b5 System/UnrealI.frt?226b
   #92d5a70c0914dc4dda57a0e9f265989d5b9692ae System/UnrealI.frt?cd
   2a1fba52bb4f8dc41ebe1ec8188993350217903d System/UnrealI.int?227i
   #b1f34c924232da19d82fbd1ecabf76e7fca77f93 System/UnrealI.int?RtNPPatch
   #16537f62dbc5b562561200f2abcec7c437d483c5 System/UnrealI.int?cd
-  #8977ab33a33e7505701d93e009a0dd452927dbc9 System/UnrealI.int?gog
+  #8977ab33a33e7505701d93e009a0dd452927dbc9 System/UnrealI.int?gold
   4cf62f14e51f498f42d82ea03867e41770b6b252 System/UnrealI.itt
+  14544473b4cbfce669449bb8353a109e6d522151 System/UnrealI.itt?226b
   #efebbf6c7367dc1c12cc4951874dddcc61292b42 System/UnrealI.itt?cd
   abc95be86af7e4c1bf79de6f5fd88eae9c7e79cd System/UnrealI.plt
   f4fb15a9996bf0e31b34cd2d110d93bbf608ecd6 System/UnrealI.rut
@@ -3527,16 +4230,21 @@ sha1sums: |
   a6ecea3288a588b6836f956820f00dc739a88391 System/UnrealLinux.ini?227i_classic
   8157ed978bbf43d18e5e850eba12f44a1140e976 System/UnrealLinux.ini?227i_gold
   c0e508b2947ca66836861c11264f2079b67e2ae4 System/UnrealShare.det
+  5d787ad5b5bf40005fd238c1ee47ffd0dfb2f853 System/UnrealShare.det?226b
   e54c9f2e593e21ff496f6054edaad6d3283f60bb System/UnrealShare.est
+  90be53f669726e7edcdfd00d5cbb12bd2f0b5759 System/UnrealShare.est?226b
   6004abf6f132195915adf155c880578119503297 System/UnrealShare.frt
+  fbc846cf6fbd226a04b4d4cafebf47967f595d8d System/UnrealShare.frt?226b
   #bb59a5ccb7a574981d39a0503ffbbc07dbb9dcc8 System/UnrealShare.int?225f
   2f5dfc668757b0cc3c42414d13e956bf3b708926 System/UnrealShare.int?227i
   #0bb77c39095d8b127e9ccbc36dd0e08c4bb30422 System/UnrealShare.int?RtNPPatch
-  #741860dfb951353da80b3a60ef51fb0154127350 System/UnrealShare.int?gog
+  #741860dfb951353da80b3a60ef51fb0154127350 System/UnrealShare.int?gold
   18a5285eada4d4dd6f6e900eb47111c687068199 System/UnrealShare.itt
+  8036a94f876c70ecbc2599fe92a58206b184542b System/UnrealShare.itt?226b
   d5e9e2f581a30c7e461580b609b391ee7817f40d System/UnrealShare.plt
   898d927214c4d8f9f82141b8afe3daa53d9ac7ac System/UnrealShare.rut
   #b308eaabd2fdcb7f559324ccfd30e7655277cbba System/UnrealShare.u?225f
+  #9802589e0397fa9095288c218d4dc99c417e642c System/UnrealShare.u?226b
   e015d236a33fd54859ef778355ed0a9c20989846 System/UnrealShare.u?227i
   #0a3a3717caa6fa53a46787d852c6c97f3e179d8b System/UnrealShare.u?RtNPPatch
   #2bd91ab92544dab22d353d3b64e47581090e8c14 System/UnrealShare.u?gog
@@ -3544,10 +4252,17 @@ sha1sums: |
   2b3ada041ddc9fcc028b4cc09ee80f933f45a482 System/UnrealXLinux.bin
   f94f8200dd677011cdc12028b42ba8c86266eaed System/UnrealXLinux.bin.int
   41988c6faca3f43799d7788408e0be29f0f9672a System/UnrealXLinux.bin.plt
+  5cd1884965fa43920c87acddb2189dfce3f244be System/Upak.det?226b
+  4f37b6ab878e8033901e7582031ec07904ecb7d5 System/Upak.est?226b
+  0d2315dfca8fe0e2a9dd2324d1d5fbd8e1e8e585 System/Upak.frt?226b
+  cb7a125cda6aad43cf4dd6325fb061fca75642f0 System/Upak.itt?226b
   0414ff268a4e8d41c4e36d813472b29351937826 System/User.ini?227i
   #ff01e039319ebefa7bc825f6031e6aea23c55ba9 System/User.ini?RtNPPatch
   #4acf481756056312266b468a93058d9d65ef0495 System/User.ini?gog
+  59978ee5be7d7fed5c6c36a4898f97f36f2f0377 System/Velora.det?226b
+  a8359fe62324fe067e5a379b8e70f7fed1fd1f04 System/Velora.est?226b
   ec6e9cdf2d9eb52c8502d0409908a486c9b9b496 System/Velora.frt
+  39a5b2617b6b9113ae0f176149a01406aa079fa5 System/Velora.itt?226b
   c4d8ae5fd06358543700d99a373cd04fa159d41f System/Velora.plt
   53feb8720067ac4aca2f8d46ccb4c762692ffeaa System/Velora.rut
   8c5278e2603f8401c61005ce96c745e913e116b3 System/VeloraEnd.plt
@@ -3571,15 +4286,18 @@ sha1sums: |
   5a639a2fc2c93df001b8a87fbbbfba877b33f0f4 System/WebAdminHTML.rut
   e06d9167895cfef0e65f797f9d0e8902b9e9bef2 System/WebServer.ini
   90b856c57512889137d4647394f9308f170c0151 System/WinDrv.det
+  3d8873dfe9a28377ff3273c6042ff6e9629f7c9a System/WinDrv.det?226b
   #6e677ae07cf28f22bf3d5d2e49f195b7442579b9 System/WinDrv.det?cd
   #4091fd33de4470b1c13abc55a51bd38f9029c272 System/WinDrv.dll?...
   #53091d39c4345ddd5c1ead224a8f0ddef313f599 System/WinDrv.dll?...
   #0412c9b23caa84f1b254f36be6f3c53111f0b346 System/WinDrv.dll?RtNPPatch
   #6854cf147cd76c438039fdac86b1d16e8614cf95 System/WinDrv.dll?cd
-  #d9e5bc903876ca1d8db2a6f97e172f036718f8bf System/WinDrv.dll?gog
+  #d9e5bc903876ca1d8db2a6f97e172f036718f8bf System/WinDrv.dll?gold
   897240f14ef50abf9b85ff9de4abf95c297dc8cf System/WinDrv.est
+  bf17cc88fe4a273f082a5abde1ab574439bbe3d0 System/WinDrv.est?226b
   #147d47bca876b6a5342ececeafcf5c49b3f46647 System/WinDrv.est?cd
   38a54ba3dcf2d2ab7fbe11a516e87e194c8d582e System/WinDrv.frt
+  5b4502657c5032a1e1e178c433c2ce7dac51b452 System/WinDrv.frt?226b
   #3281c3f2025f02d2bdb1d98751740a5c988e6c78 System/WinDrv.frt?cd
   def626b1a11a9e6ded1fd1b6fef1e447613fdb31 System/WinDrv.int
   #74bbec75562a341f787f3606f1db6aa680e77194 System/WinDrv.int?RtNPPatch
@@ -3595,7 +4313,7 @@ sha1sums: |
   #35fc838d56702d64f328171f1d9ab8f31e3076c6 System/Window.dll?...
   #623bd3a5ce945d0b337a01a7a4a969879bdf8b4f System/Window.dll?RtNPPatch
   #0be49b0ef932e623f1a1a863af4e6b2179f77e50 System/Window.dll?cd
-  #623bd3a5ce945d0b337a01a7a4a969879bdf8b4f System/Window.dll?gog
+  #623bd3a5ce945d0b337a01a7a4a969879bdf8b4f System/Window.dll?gold
   53c521d6f521f4f1de308a9370c06637677b4dfc System/Window.est
   #e1614211d827dd998740af9e60ad04d06ffd263f System/Window.est?RtNPPatch
   #ae112846973bed6e88c565bd2596e05b08cb6881 System/Window.est?cd
@@ -3702,7 +4420,7 @@ sha1sums: |
   d9212f342ca91c6be4c7734813d67c5f2ff27886 Textures/Male2Skins.utx
   3d0b828d2c78fc97dcc1358e36b2940f6aaedba7 Textures/Male3Skins.utx
   2ce776e19c3bca05f2c46ccc41a6db14a16ca5ae Textures/MenuGr.utx?classic
-  d424bab2b71adb18470a8d2f997b1a8af50139dc Textures/MenuGr.utx?gold
+  d424bab2b71adb18470a8d2f997b1a8af50139dc Textures/MenuGr.utx?gog
   4a0aa497d9272aba85e021b9537595732d79cc8d Textures/Mine.utx
   53221b7375745243fc1e26dcdf761531fa8793ea Textures/NaliCast.utx
   97b337e382db672bef82d7c23cbeb5f284f707a4 Textures/NaliFX.utx
@@ -3787,7 +4505,6 @@ sha1sums: |
   #2e2a4daad88882d4903a4592c020308ffdf51e1e unins000.msg
   f9eeab2bb865f2592b55b12329d0942a8ba7209c unrealpatch225f.exe
 
-
 sha256sums: |
   79e923abf12bb4de0daa1df2a86460f5674e9b3100d94fabbfaf8b83a4069413 DM-Cybrosis.unr
   d8daff2a2fd5d4110318d67f831c584af0cd4b28b0cf24371460d4782669783f DM-Letting.unr
@@ -3811,7 +4528,7 @@ sha256sums: |
   ea2488e3089aa598410b50a382f32ffdfe4185a7dcb6f4c4c4cf59feacd6278d Help/InterRU.pdf
   0e142d499bb062d1abfa7e2dd3a8a1854d79481fc61f162ac36a3bca6de90d96 Help/Logo.bmp?227i
   #69980ebbae3f76a3ab16a6c2b5ee601c7a32e0f53311deec6e3aa8d5c50d78c0 Help/Logo.bmp?RtNPPatch
-  #b32ac377c0ef287a7784d3ff8729c11681ef37dc058126e36860290178676b6d Help/Logo.bmp?gog
+  #b32ac377c0ef287a7784d3ff8729c11681ef37dc058126e36860290178676b6d Help/Logo.bmp?gold
   4440a55d9190838edc32dc5ce77814f0c7986e15e2a11921b1fc5e9ca217020f Help/OldWeaponsReadMe.txt
   5e9e67ec1d96cf2ad8ad9967d255bec2e4fdade1525648ac525b8255466ce9cd Help/ReadMe.htm?RtNPPatch
   0aac5225d0d22c1b022e99c1e97c752533ffb12da81639b52dc33e41b40e506b Help/ReadMe.htm?classic
@@ -4084,7 +4801,10 @@ sha256sums: |
   a8ddf7ed7177e9571de8428a1a14e9d0d4c837b35734ca00a6ddf75814783b7f System/ALAudio.so
   36a1a56394f32593df6889d3a0ad9a24d9099453888b4a61b245162b25373079 System/ALAudio.u
   #d81dea8e88e35c319f7f2d8aaeb14c63a4986131492d3df860d1f2c18b844590 System/ALut.dll
+  9afab51e158b21afd6cb31402d4e7dc2815275f1992a3473dc48bce0ced15acf System/Abyss.det?226b
+  f3ca0fd9efc4bdcdb4b919912b79fba781b8d66ea825f7567b0dcbeda790e544 System/Abyss.est?226b
   b4baa48ae392604945f860dfb71903f3876c8257ef8355913679c2aa6ec75046 System/Abyss.frt
+  3cb2297c69a7c3003c719794d5f6bb301e11b809cb23a2c5c2f6ac34c1b0b73a System/Abyss.itt?226b
   b0ed601a14388dddc33dd5304738f20931e6be103977fb1012e55f3a44e46a72 System/Abyss.plt
   c700bce874ec6544f9a47ff811051727b8d74eedce7e6926e87c086fb7c5e395 System/Abyss.rut
   d2afe395988d7b4497fddcbd96970fcd8db9cce1a4ebc15b71aa82ffe8511f98 System/Audio.so
@@ -4119,7 +4839,7 @@ sha256sums: |
   20c64a99c0a640a984d185c760a75a996b4525cd16eb7b350f226e2d853e2e65 System/Chizra.plt
   030b29be8409d3e916c58d7ff462350356464e1bc491a0f7b1ec4c69d1fa6fb4 System/Chizra.rut
   e243efd14e08be870fe6f70fd8e3637303663723ec967bf4570e8e6fb178dc8e System/ConfigLogo.bmp?RtNPPatch
-  65a9e9466a39883ca978f312e606b0a27f872c445504ef60e4b5f1822faadb55 System/ConfigLogo.bmp?gog
+  65a9e9466a39883ca978f312e606b0a27f872c445504ef60e4b5f1822faadb55 System/ConfigLogo.bmp?gold
   2c85ab93c75640a02b17e5f02bfa8a743900f48be6b966dbb8b4f23680f7a236 System/Core.det
   #bbc5869b6c975316d5ebdfbabefede9ab2809a21a5d98dcc987fc31f45335901 System/Core.det?RtNPPatch
   #7368bff8fd069de58c3b2cb0691c65897d61632eaae3c3efb8e0a0d122dc39af System/Core.det?cd
@@ -4127,7 +4847,7 @@ sha256sums: |
   #913445b58246bc5fa30830f65f7c6354f62dafe41ce5f1cc46ebcfda3929b326 System/Core.dll?...
   #11de8f82d9d5d9119dc53ed27283024551bb173927594f218987c56da628ffce System/Core.dll?RtNPPatch
   #c057a26f04988576681499d51174d7bc53fb6bfe3ddfa9c74c733982971c0545 System/Core.dll?cd
-  #11de8f82d9d5d9119dc53ed27283024551bb173927594f218987c56da628ffce System/Core.dll?gog
+  #11de8f82d9d5d9119dc53ed27283024551bb173927594f218987c56da628ffce System/Core.dll?gold
   f783eaaf6f293057deb904d5627949da3978c8a0918d7b983fbd02b8bd9fcdd5 System/Core.est
   #d1aa666d9d60103adbabb7bb09be3cfda82b332df7260e29026223ad7667f2a5 System/Core.est?RtNPPatch
   #5c8b44b23b5fa7dc1ce94fe63890aadb77bb4d60d9f3b305e911a7baf1ec76bd System/Core.est?cd
@@ -4148,10 +4868,19 @@ sha256sums: |
   bd42f3dff0a9ef5521623d45c29b51104b1ec366cf27b89bdeeb888b9ba3973b System/Core.u?227i
   #420463d5795dd0854d1b13c02b8e4138a359e9ba15ddf12910e8397a5bd361f8 System/Core.u?RtNPPatch
   #7c94b2a68d8f6fc0bfb5264c9e9aad4ce35ccf12a8b8057d456dacd33d74140c System/Core.u?cd
-  #133151b801cb707058f846152c992d050af1d64f3d881188398ce3d7674a2017 System/Core.u?gog
+  #133151b801cb707058f846152c992d050af1d64f3d881188398ce3d7674a2017 System/Core.u?gold
+  6afe8fa2d69e71fcd2472bda78eaef4175e90011e40d2339de547278e1cebe7d System/CrashSite.det?226b
+  b7f55029d1f9956286396cc894c4fa651ee5687f1df5fbb1435f469219a7ca7c System/CrashSite.est?226b
   522ad8483bb62a0c9402d92f9b62385a06d48cefa8aadfe8475ca6c7f7e6658f System/CrashSite.frt
+  da6607f35e2d921f348f407b95896643073e7edd7f25d54a769ce0baeefc4b09 System/CrashSite.itt?226b
+  0920770729c1c59efa62e3178cecd911036ec2c1f2368cee84d4f3c9cff14fa5 System/CrashSite1.det?226b
+  fd44bc7bca59ab72a419b8fa496626b67dab6d3f464f958cadb48d14cf4fff10 System/CrashSite1.est?226b
   8dac6a9ba231f886e2cc602b7e2de7b8f4855b9e7ca27a0ce80e429fbaffef14 System/CrashSite1.frt
+  cc5518f79035c408e3ef51892e6851700edc647542aa5a2a377698543d173477 System/CrashSite1.itt?226b
+  ffd7d489786284130edace48d05c9d94db9c71c9376d8be0805c026731d7225a System/CrashSite2.det?226b
+  458cf9f4a94d50c91f9533236629cba463d6d982d2dc9e823be70f2241152954 System/CrashSite2.est?226b
   99788b72a37fddedb71200c1d5cd152352d148efc92bb08d6e268eef2cf8b8ef System/CrashSite2.frt
+  34d17fed475eae041e6aa635195a9b10686bfed25351812a1cbb21ecdac3ecf8 System/CrashSite2.itt?226b
   9ad9d8d63cee85ead6982942287de73c51c4400dca398085b3a76c417631dbc4 System/Crashsite.plt
   e9faa2188bc149fbebf11eef775edeef66e63ce976cceff616d080e12b468299 System/Crashsite.rut
   99ef50f435609ecd6f2e9e807e917a1b0e6ddb1c8b06fcc40ebb4d5e5d9fae69 System/Crashsite1.plt
@@ -4177,16 +4906,20 @@ sha256sums: |
   d743c0d276768c690dcc4a3309f290b8bd80c0d775e7a7fa12f729b234c127a8 System/D3D9Drv.plt
   d374db542d764cf1e55bbef1763dd670e8502d4d58dfe7a8e04d5b7961dc8bfb System/D3D9Drv.rut
   cf5ac5ee4ea61f31c6b3a5ece8d999938c4834eba6ec8a6fddee71bb24083025 System/D3DDrv.det
+  7067628475a86cee39f9df45c6395cf7bf434373d4c7e896ac54fc3d20d93847 System/D3DDrv.det?226b
   #88ae0963a42e4807d76aa85722f93c2711fa16d7a7df272446e860d82e86e4cb System/D3DDrv.dll?...
   #c71fd53f0e737eeccc83ec10795a7b1c9f0d277a904c8e5e69f960ca2b2d207c System/D3DDrv.dll?...
   #a132e8bcdda54a4d9e3a7e1ac31506cdafef70c103082b3b2fb9f6c3cd0f667f System/D3DDrv.dll?RtNPPatch
-  #efad2ab5e6da6cea6b60e3441d25e2ba2d9a4b90663a47c8fbd2c7424153f327 System/D3DDrv.dll?gog
+  #efad2ab5e6da6cea6b60e3441d25e2ba2d9a4b90663a47c8fbd2c7424153f327 System/D3DDrv.dll?gold
   5a59436fe60dab03dbfed5b9477645236b034e2abafb558e00974759d40ece3e System/D3DDrv.est
+  93e0d8f779125a82561105d75c07a3dc9d4772677a89f960a792ad55604378ab System/D3DDrv.est?226b
   597bed30901c3df18cd8854320177fcef8eeb7b0dcbf296bc52d76ceeab42b77 System/D3DDrv.frt
+  2966897ddefaf83383087cb31be866f9c58bc3517b78b80f4f2e272f52884f39 System/D3DDrv.frt?226b
   f5e39070351a10ea3f3be0f3355b4b3fdcd00521395b433338b70f3643b1ee14 System/D3DDrv.int?227i
   #f651cfed0b5097dae13d146cf85f924d50a2b2c926e10c6f0b880d3798daea41 System/D3DDrv.int?RtNPPatch
   #f1472e84479d5fc86ad3efe2d7f9e822494da193d0706172626e482cabeecbb6 System/D3DDrv.int?gold
   13a1e14d0fb58b2f864a0950cc1d70614ee75f8f24435488c7a51a57d264225a System/D3DDrv.itt
+  1fc7b290b58cff84c8940a0692571b1c3575ef6601136d99f9b89cc3f73c214c System/D3DDrv.itt?226b
   8baf224cf37e919461d81f353bf7ee713b61d3a53a71433dbfca85219594beb3 System/D3DDrv.plt
   f488a249d67eb0b4c27908a6b149d9d357f3a3c5d12540758bc3a622e3cdc25e System/D3DDrv.rut
   b5817524003b4ef7762cb5d35fc29dc99689726b9540887b91e6c6d3b31d04f4 System/DCrater.det
@@ -4233,9 +4966,8 @@ sha256sums: |
   #e61bf3063afe92834616e82bfe7ef3e1decf3a3231dd9b78551eab7a85bff156 System/DefUser.ini?gold
   b8838afa77ff82b624bd6ce52defaa4a6cd6e64b5b63436988157e9c03d615a7 System/Default.ini?227i_classic
   bfb8f80f8eb4817043bb67f5172ea4d6ac26b8dd7baf55093b78950b5fc12e26 System/Default.ini?227i_gold
-  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Default.ini?RtNPPatch
   #10bcdf535152b2452b55910dd72af30f303ed3a208333fbaa95d6e831b232cf4 System/Default.ini?cd
-  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Default.ini?gog
+  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Default.ini?gold
   ba554724ddbdb63a77d8e49134fffbadb7f41868c251606ccab10ca772785b1f System/DefaultLinux.ini?227i_classic
   eb5d333ea4efc3833b69928df8796b86ed5201ffd38fdedb5d9803fd7dfb8dcf System/DefaultLinux.ini?227i_gold
   7ad2541a7dab5af6632da9e29fc7cdcc20e5c56b0057c0cf2fbec57050b478c3 System/DefaultMasterServer.ini
@@ -4250,12 +4982,30 @@ sha256sums: |
   #0a28e08e5418df41c36812b576e0d0bd51a75b17cd8c8869c31bb27310779709 System/Dig.itt?cd
   a4ccaaf3a24f2169fd085231c5268e40a7229d1d0dadb6df144e7ac689984ced System/Dig.plt
   03b85b34e1a844199992c094827455922e5f43a0c388efe97ef23ec2070d2c90 System/Dig.rut
+  1cc01eae3b6a676e9b97015165e044ffd5e5f9a563e88233f6de9d137650c8d9 System/DmAthena.det?226b
+  324163bf1c6eef5c9d3fcca57fd0f8a77f8bc81deb222d63822f1166c21378d0 System/DmAthena.est?226b
   00c5bc43b223d25eea79eba79c51b1e4eafc1426b1e08d9d8590c530a56dd5d4 System/DmAthena.frt
+  2f13e81872e9f2436b1467d3e45ceae5529855c61d284c89b5dde63d5ab0169e System/DmAthena.itt?226b
+  8302f482fe981a331daab8a5bc9cb96984d2b54b073f67f749d59c6199d2c689 System/DmDaybreak.det?226b
+  e28e6e5d1e5d6f5b1ecb5eee1ef8485eb4842611b01e20d290fb3ac409572b39 System/DmDaybreak.est?226b
   6564a98b2033d1b320fb6dbb177e7df51d7341a3347020213487608b6321c90e System/DmDaybreak.frt
+  d8f682c0343cfdfd8a7b491624e1a5ff375f528864583c08637ac7877046b7c0 System/DmDaybreak.itt?226b
+  7ae387b170ee4708db3e7e3e4f6887f90a57e1906bead1c076b451b7f0d5466e System/DmHazard.det?226b
+  40ad023cfaa386b14c382550de7abb3b8d69d377d19d371c9d5c8c24163ae78e System/DmHazard.est?226b
   db265e7cdbf171c605f048ef697c0f1ade696f9675eaadada39b729383976df2 System/DmHazard.frt
+  6366e177c34cb4e2445259f9abcaed86b8ea1750ab78af7fcacbf6e8deb5cf46 System/DmHazard.itt?226b
+  3c26d72b659f382e3e290ffb119d96ee23358a2a522bf43573575859e87eaa71 System/DmStomp.det?226b
+  10886ea813cf59c12a42199a2b3946259860c3b389bfef8250ee8e0182766f87 System/DmStomp.est?226b
   1287de1746081e2d9050c8be0a9e31e9f7950a834240e2bdcd62ca3d6fe85363 System/DmStomp.frt
+  2cd2f8fd9105fdf9b388d847f3b9e0051ea5eb0c28cc319368cfa96c3bca0ad7 System/DmStomp.itt?226b
+  3b0bc826a61588f7d9cbd49fa38f4ae62599d3aa481bf159ec322b88e6703578 System/DmSunspeak.det?226b
+  0b1f80d0edccb670b98530beecab6f80aba37552204e5059ff60864bb15a77db System/DmSunspeak.est?226b
   9b3046bfcbbd826dc090c31287ec5470118bf5ece80d739670a3f5a7bfccd0a2 System/DmSunspeak.frt
+  5175b1a98c3c32ca9d77377ec8830b9ec86018bd0181833d73147437abcd961d System/DmSunspeak.itt?226b
+  7eb8e6696a6ea15a8f69e6de4b72cb6d3e0e34499b4b335b630e614ec7a81748 System/DmTerra.det?226b
+  7eb8e6696a6ea15a8f69e6de4b72cb6d3e0e34499b4b335b630e614ec7a81748 System/DmTerra.est?226b
   7eb8e6696a6ea15a8f69e6de4b72cb6d3e0e34499b4b335b630e614ec7a81748 System/DmTerra.frt
+  7eb8e6696a6ea15a8f69e6de4b72cb6d3e0e34499b4b335b630e614ec7a81748 System/DmTerra.itt?226b
   #a24de3fcbab106c02d0f3e5ba2dd8aeb54a1f88d1a331441633d0f5ef8ddf64f System/Documentation.url?RtNPPatch
   ec13319130b3f2ec985330bbd2eb978dae9e541745fc79e12527e674f38bbada System/Dug.det
   #8d11691bb6978b6be6a36b47cd3bdb2738fd12c2f060833543597c775853eff8 System/Dug.det?cd
@@ -4267,7 +5017,10 @@ sha256sums: |
   #6d0b4ed16d2af0df815636ab1094e40129db21c62d9bf98faf71f3408fb3f143 System/Dug.itt?cd
   df3d6703b6703bb62f0af5ada70e1cf3d012cecd00e12e3d7ca5897dcb17d336 System/Dug.plt
   a60e871c92ac2e03fb373cc5bdadbe90eaa7337fb74d9cba3ad1011cb1df05e8 System/Dug.rut
+  43e31246a105d27607705a9a30f807a91fe47519d2bea829ae38e7d7b211f4dc System/DuskFalls.det?226b
+  c7750878f1650ddd7ae4e711a0ef3c797fde65ada52139a6b1241d0446cca961 System/DuskFalls.est?226b
   b21e14758ca5c5b6be049e80eb88b415dd39bdead574baff8eb862adeffb9009 System/DuskFalls.frt
+  4e4fafce242d30076ffb26d7feb965fab8b0f52fd8f21762e9b83c4fd2b58cc1 System/DuskFalls.itt?226b
   e694b65588bead5a4e329c7c7a760238673a47dcd16002ab0b7007ed28a54616 System/DuskFalls.plt
   26e4cbc07798274d2a92912d551118fe87c54a9fbe6028dd3916069b2bf36cb0 System/DuskFalls.rut
   fba2ef67970e21231602c93003b439b2755ec117890167439a3957a9568f3644 System/Editor.det
@@ -4294,7 +5047,10 @@ sha256sums: |
   #db21ef438ae7fec6d4d03f8da51e4203f52f8b85936104913b698d346df367f7 System/Editor.u?RtNPPatch
   #c4f10c26dc21c87599d0e6b9f479e4bdd254207e3119220f45b939d1c0025a13 System/Editor.u?cd
   #da37460e6bdb3905924e9306f4ceb725de0962876344b9e3b5067c4bbf14d437 System/Editor.u?gog
+  6d5c05339d6283b28b0524a837467c40a6452ff3946745512320dc6b57fe22b3 System/Eldora.det?226b
+  0491b8c0654d255e0ee0c8518e0ba4b5f6dd6007c661fb51355db8bff3ba9cee System/Eldora.est?226b
   7fb14439367264b64849d31ce91da52d773f2bb3cbd655c2fb5c0e1e357f5fb1 System/Eldora.frt
+  d5288eb4d2ffa1dd950fe52b1dc9c3106a32cdb21e39b40263fdcda0e44544b4 System/Eldora.itt?226b
   b6d247a95e9cafde54422a6b338403e42a2b189bedcf79e8f8261daec8e92a48 System/Eldora.plt
   #3488f0c9271394e929be791eea978104d9ce457f3269aa745ba81d64bb0258b5 System/Emitter.dll
   #78bd20d59d8fc0e2f966d0ffe91ee7fc78ef523bb3f5e1560319ae3320791cab System/Emitter.dll
@@ -4303,21 +5059,25 @@ sha256sums: |
   d77e9cddee98c5fb6640d8e5d2623e5e02a07cbf451ec5a5fd04d93d38b1037e System/End.plt
   2a5ff3117cb2621f641332834cb5f859fe7666779991f48377483d8638391eaf System/End.rut
   ac14b081a60c195c0985a4a2c6a4d7ffbb6c7c2467abe55298826512602b8bbc System/Engine.det
+  0160bb9d6c0b8ad27304f87b85ec2afb5a12d95acd580a54ad2107fc110a82ed System/Engine.det?226b
   b29fc9b0d2a544b4ad8ad04afa7c1af39f195b04118a2775a29e298d2e6c29e0 System/Engine.det?cd
   #96c53e7a109fefb2166955e3f83f92a0ad87250a191758782199f84f56d0b929 System/Engine.dll?...
   #d281c02296213dd015b364288a22cd7ccc6637662743ea0e025a8005fe25e242 System/Engine.dll?...
   #5b882a5f5f8dc217838927912b4428c51a31fdeb38d0726ed47df547d908ec12 System/Engine.dll?RtNPPatch
   #d8689292b120597089131c5dbed2128671f6b96500dd490177cd063b9db51beb System/Engine.dll?cd
-  #0ff172ced9777d0258ed59f1885a5762eb6bc7f575a490e63db4242ee7d4ed03 System/Engine.dll?gog
+  #0ff172ced9777d0258ed59f1885a5762eb6bc7f575a490e63db4242ee7d4ed03 System/Engine.dll?gold
   5c9e941cec2769c1508769b2a4eecc3d302ca4810c971bf7d7525bd9be9ff9d0 System/Engine.est
+  3dce77ea67a8cbbea275b8c3dee5bd258e1fafc604836009ebc4408e8b8a268a System/Engine.est?226b
   #e50fc5e2e4efcf4e79875edf5cf0213a408e20393d3652de45e447c543e993eb System/Engine.est?cd
   db16c9f49ab0eb516ca482c182ccfb12ffab1ea9d89ca17d785dcbca1b4b4db8 System/Engine.frt
+  63c9a39875bef3638969d8c6cd08fb4661265ffbd382de64630bdb1096239d99 System/Engine.frt?226b
   #ba0838ea562dcec14614f80ab2f2fad755db7ece920e46383fb4a32ede8f784c System/Engine.frt?cd
   1a89633245e9224a30413872a5e5509e994c251247378755c5e690a21dc78cdc System/Engine.int?227i
   #4ae37bce6f1931bca9b608b5429697204fd8601aa9ce766a10781c0bbc520596 System/Engine.int?RtNPPatch
   #c8542819d89fa017a302b755a7781babde451752a2eae6e0af03c2f99c845ebe System/Engine.int?cd
   #b94ee719baf50813d9615b53a40fb4d5027d01fb99e2d6f8a3c09492d6bba956 System/Engine.int?gog
   62e9159f057008647d1e5f96f4f619908c41bbe72f2a77d1d24ec14bdee26bef System/Engine.itt
+  88fb9db886912dedc938f5b0d992ef378e68475ecba51bb044b401b6ad8ef80f System/Engine.itt?226b
   #8f8b1526b9847e4c21cc18f08ff083d98c8eeffedb9b4402af81ebca2ef79a9d System/Engine.itt?cd
   857752a2c96799fb6b98de600ac88abda7bcce9a3a79bcc24a2d9ebacbd3c5cb System/Engine.plt
   90554efcac384c2bf548488e90e02bfc68e281ce065e1a92a37e0d33c3b7c6b7 System/Engine.rut
@@ -4440,7 +5200,10 @@ sha256sums: |
   #a68a4058899700097e3b3c3d6028311a9a0c34afecd46a80c41f93fd33b2e324 System/Fire.u?RtNPPatch
   #fd07151c681bd0ca013c77b599e8a454a1cc586e04fc3251ede7ef996b946681 System/Fire.u?cd
   #3e1ea673f8f26bb4c4489f7acd19483aa6ea59faff539378eae9164fd2b22df2 System/Fire.u?gog
+  1f8ea7957f9da9b58116f63497c3ec2da73090fec05d252046fafb47320df5c5 System/Foundry.det?226b
+  7d06f1dc608917cab7c8808acfc02d2cece7c6e837d83166e12026af1c285e7f System/Foundry.est?226b
   1350711d56510223628c062675eabd2bf10ddf5d4d814b26ef1452d5b9cab93f System/Foundry.frt
+  f11b2c7059f9df1d9eab005020c4e42ec013fb5dfd9912df60e84a8f58d3a29b System/Foundry.itt?226b
   de7702bbee78637a96a2320f43add6f7c0152edacc1dfe2ab02abd8233360c28 System/Foundry.plt
   1e1a7de5b326f2a2a79f8ded2aad5f52c7ef1329ce2edb4234eac8590d996fd8 System/Foundry.rut
   c9bda6a5587f760553241c6fe3372018028475ed1a76f90f2bc2cc1be3aeb510 System/Galaxy.det
@@ -4449,7 +5212,7 @@ sha256sums: |
   #caa25821c700b38e6e8297577fe34fa6716ec094a701a7c8513ceaa0474a57de System/Galaxy.dll?...
   #70fc3fd0245df74c436ce32749f864136725a0a9377c3339cceecce4a4aa3604 System/Galaxy.dll?RtNPPatch
   #99515981bd6dbd4dee415171f542309229b4458ac325868632924a5197c73164 System/Galaxy.dll?cd
-  #be3c7edb0fd044b0141bd0eef65882a0b1ce83a44c11b1d20d40a752c9d96c2f System/Galaxy.dll?gog
+  #be3c7edb0fd044b0141bd0eef65882a0b1ce83a44c11b1d20d40a752c9d96c2f System/Galaxy.dll?gold
   d399a89a70e5cc09cb3041be0cf58b5144992ef6c3770d1cf6155b483a989af6 System/Galaxy.est
   #d4042adbb755824c12c9f7b7571305fc5c56c708d9d2c78ee8a47c0bb8ec2947 System/Galaxy.est?cd
   6a0a4da1c6c9a84c16157c0dcc76b501aee783838158709f19339c3736818c62 System/Galaxy.frt
@@ -4464,10 +5227,16 @@ sha256sums: |
   2882ef18ee3a76a7c556d1c4dc99edb939823c3f951b97a3860bad5c9d0e452d System/Gateway.rut
   5bc76089e5b6cbf8f730bfd87f3e139d663ab2f2920a0a396172fc9013c9041b System/Glacena.plt
   74baa221a947f3af5b3a6986a971a259d8d0908cd52144e9605b2b4aff6320e8 System/Glacena.rut
+  213e3f027f469e5d5781a886a83f08f500ddada6d60c2113fad1904f15a20bdf System/Glathriel1.det?226b
+  01679b16ae2299bdfe527c3347b2e70a17f8876090081780caf36717e0e6df1c System/Glathriel1.est?226b
   3c0b8f646829a978dc6b5d5da24c52b9803f4263f573ac0f4bb1e59eb215c768 System/Glathriel1.frt
+  7e446f157a4030257809f52a68bab779c8174cf1b0d8e1b2b8d4c409d73b31d9 System/Glathriel1.itt?226b
   5445e62b97875b10023169f632e0e25ec836d397fb914833222f29a2939c3d01 System/Glathriel1.plt
   6444ec4eea76b2b84f78539a964b40dcb13ae39ce1819d40df556a0fb31a7a6a System/Glathriel1.rut
+  cbd5392278dcebba372246a902bf07f392b791aeb5d8bbc366f777ed3b014513 System/Glathriel2.det?226b
+  bcadeaad5eaa7760e0ec4bee90919859444d7afc6c39e919571261fbec885dfa System/Glathriel2.est?226b
   218f75d1bf0cdee24c7ba28433ebb15212995696ac4aafa5dedbb2bb956076ac System/Glathriel2.frt
+  94044422bffffee78ad37f725bacb50022d8b0f27edd1fb613d32fd577877265 System/Glathriel2.itt?226b
   516cb84e98c2b9a1cafaba064a057c439521bab2320edbd178c26784e43fe556 System/Glathriel2.plt
   e7ee417cf4e185b659b7ff29254c160e6c678c4b5832dc40373a890e5a6837a3 System/Glathriel2.rut
   d3d0c93a3eee50c0ea0e1ab710f8209b58ab4f37b55de2050c5bbb6d654612d2 System/GlideDrv.det
@@ -4476,7 +5245,7 @@ sha256sums: |
   #f3dd393c8eb519250ececf19dd520cc20422e64a3a1e838fba9571d234b30b96 System/GlideDrv.dll?...
   #c4c671d0e07aca0d68e3e4ee6849335f4a238b5d03f56579f56beccefd92485d System/GlideDrv.dll?RtNPPatch
   #e72931d16b50e835d518709b5a1fc7be95e87e736f32c9bc54975eb0bb8694b4 System/GlideDrv.dll?cd
-  #d94c0aaa75cd3ba721daf6e029b0a98417be10070024098a4a5ac7f87e45dd68 System/GlideDrv.dll?gog
+  #d94c0aaa75cd3ba721daf6e029b0a98417be10070024098a4a5ac7f87e45dd68 System/GlideDrv.dll?gold
   7324ea8a6fef53a0e8def5f5ad86de4223f833a59af1fe9f7b8a92589705ecf4 System/GlideDrv.est
   #7ff2029ecc4db0c3edbb12599aeecb937230dd7b4759cb52ff9555bb371a4a15 System/GlideDrv.est?cd
   fccc7beeed4c01454793f553e494611d635f32857b96a900a9fd56a95c4a5fff System/GlideDrv.frt
@@ -4498,56 +5267,108 @@ sha256sums: |
   #806147bce13b9f47ee882095d0754822d0075d66a29b8aed400f2c157d30c655 System/Harobed.itt?cd
   40c5e26ccff380019dc9187fbb4623ee35ca6d350eee68d8c41b6d3e1c1864d0 System/Harobed.plt
   949488d582de9276a5665e59a64181d1133329a90a0fb0d9a1ed49047434ed6f System/Harobed.rut
+  74e72fda55c7065772092645ecafa7cb68544fca2be0afeb8293980d2ca3756c System/Inter1.det?226b
+  ccbf6c56a63ca90f54b16bd115e1d30fd7da68725ce89f8af099d6e52ab9e7e4 System/Inter1.est?226b
   7f12af5ae32c145f4866de6ad33c5764aaf95f1a3607b0ade62e72be1c15087e System/Inter1.frt
+  0fa8949223afd08f2f6accec403bd51ce7841de28bc1a0d3ce84ea77540ed025 System/Inter1.itt?226b
   02a8e2da8c896b76f16069a9e9e46a69584ccd896fd4d3fa082b2fbc535eb091 System/Inter1.rut
+  211ee612c72d5b026280fe58e4c4ece53abb216b293cd09fb6b6f037f8bbc615 System/Inter10.det?226b
+  58ff2fa0d7bc58ee23df74b987f2141ff8c71c32e29cd5b47c51ae720465ffe9 System/Inter10.est?226b
   f1c7e80b73c96fcf38e854f494ea86845b861f3a44c0f2ad55613b0f4dd8650a System/Inter10.frt
+  a2ae6beb30acf806da995e8e4693a6f1b4279dd2dd7514795a041ea087e94f55 System/Inter10.itt?226b
   5c4746f6f89e4ec9ec0ca4d2e72227db9ec73f3fa3c2550759f54ff4b67184c8 System/Inter10.rut
+  0c8807f555ddc5f95eed4f84f32323f0f725b7a354b7c59a123b5710b9ca251e System/Inter11.det?226b
+  40ff221c0e1492fd5b41b955b00be6d2cc625e0cf0060d81165fd29744ef5f19 System/Inter11.est?226b
   d45ccefc0b1379964b95824ece90884ed34054bbbe7f797559e00b1ddb3d3913 System/Inter11.frt
+  3da1fb943f80ac9faf7c7a51c106281923d36ed7158b1aaabd078792e01b6204 System/Inter11.itt?226b
   2c22f5e9ab3a811437e81d50baaaf241df0aafc931ce8c9ff553fc41a8913c2d System/Inter11.rut
+  75ebc6133f99231b30d0b6b8dcc088d0ab44855adedf80e1ba59e6b0df0cd759 System/Inter12.det?226b
+  d41c822828e111f90b395a516092cbb847363af44af543ddeb3a92a5259ef938 System/Inter12.est?226b
   569e4c69d3ba3ee360b1a8dc08c41ab0a3fab7de7ca1588285385d717b161205 System/Inter12.frt
+  56e1381cf67345def2fbb7f651e4985c49aec66626efbc470b5d81217469795f System/Inter12.itt?226b
   34f567b75dc569bd073d33a528237aea236e477ee4c2a3de0aa7aeb6b09433dc System/Inter12.rut
+  6aecfa5c9256251f45828e24a0b03354b3c55de74cc1eee31f501cdcfe1903a2 System/Inter13.det?226b
+  505628031c6721fb913470d504cae31b99fa4b7a63271b3dbd1e6b73972429fa System/Inter13.est?226b
   dda767e937f970c8849bc0883b486b4b6bc87cc4f5c0f020640b6c9591da1091 System/Inter13.frt
+  751ed9783254d7018d5156cd024756c4e13fd4aa3a05727b8d2ef90f9731d4be System/Inter13.itt?226b
   575a1d5d07559d3815e69ab2902d38209f3ce7d3292db6dccd265fa700571046 System/Inter13.rut
+  52565ee5f68ce4326e03cba4eae21a7f1f5c554347d906599a497d9d50f49f89 System/Inter14.det?226b
+  d13011bfe9c028e944f73c3af3388588851d91f22660c04e827ce226dfe62354 System/Inter14.est?226b
   a78c29f117fdff195477693912c0050348d2de04c74908ab2676b6b9fd6608f3 System/Inter14.frt
+  3315d0e44abc4b715c94deb7059120e3fe1f45780078da3d4ffaa2eec9f63646 System/Inter14.itt?226b
   66200fc32b259a283c644665d10012c9439da0f466c2576e4af49e7cf3b47b4f System/Inter14.rut
+  dcf3cf9f5def2700ff9fa40090fa145f4e8c78e0610de341fdfda29ab7a3066a System/Inter2.det?226b
+  efaccbd5d68c560ff89a1e4f4bc8f2d533b71a8365ce6bcf51405047d007914a System/Inter2.est?226b
   3c8e50539931e02a030b657e8c2d8fe0aa37879209616f2d98449a50edf9a9e7 System/Inter2.frt
+  27b3573c2d57dd5cb5cb2e96bde03a3f58be39c69c1c8df2265a50af79ec0049 System/Inter2.itt?226b
   e833160a47366181d72c1c2dc0a8aed81292ed935f93148614bdf298dcc7c9a9 System/Inter2.rut
+  9171e7c55a7ed9c2ed8e1ca4747217389280b9a9208eee72bb5b850ef7c4fcba System/Inter3.det?226b
+  f4eb5cdabaca3fe701ed1c88af9737adbf8cb83403f426c1ca90e8a6fdbfd074 System/Inter3.est?226b
   2c1d8079e3b5a9f695f222c2d1221937aa1900223d2772b3c9a9492a36f354eb System/Inter3.frt
+  e51171c5f2f95f1cb2ea0397f42d75d6b91b2601af3bf10d4bf0ec7706c33335 System/Inter3.itt?226b
   7f7764cdd9f35a1ba5ea95bc698e3d422a2df8159f69e55036a93e5f2e64cc81 System/Inter3.rut
+  b1b7532be3820b7c6e6f53ea5179736ae3d6c37fb125ebab24696c48aa2fd297 System/Inter4.det?226b
+  c8b2af9f8b53525b620e48e99354c316b17def2cd4399b46ea91d904405015fb System/Inter4.est?226b
   398c3caa7f8846289a01e8ca8775ed065b2fd1c0107a8545905a4d177ce4965e System/Inter4.frt
+  c96b77ccf62b75918371e0f06e92af2a7be9ace3388ea5afc8899ae5ef84c3e1 System/Inter4.itt?226b
   de476a7ae1460b97b9e93d7d38e28b3f12e57399bb84cbcf0c443762809ea666 System/Inter4.rut
+  023cbf9c9a2546664fb6cd19153459de104789a33d0292bc6bf09c8a0dab0d49 System/Inter5.det?226b
+  97bf19a8dcc588b9685c40fefb3b7f0a477987f2b7417e7da7655dabccd724e8 System/Inter5.est?226b
   2c8041b4f6a800d8074566d374b92db09cec2ff88a09302d1c6d79a2539fddbb System/Inter5.frt
+  cd0009411b9c23d06bf7340e12c2e05e79d8295494a78e17d6be1dc05242703b System/Inter5.itt?226b
   dc4d415d2ff2ed94577ddd9e4536dac7911f56a58dda73c9d574a4e393c49f5c System/Inter5.rut
+  fc5041571128eed0f47d22a36d41a1cdc162d83e8c15980176ece2d81454c927 System/Inter6.det?226b
+  f436728c9f8ad2a1fae4530f32d4d2a11c6c41ed01680d5ef8ee4fe83e21ecae System/Inter6.est?226b
   313894647f39a47f06707ac59895bcb84a134c3075b3f1e9e82f7fe3c4851540 System/Inter6.frt
+  78e0b829c8da249c4c772c9cf0934ec703bed13cedededc7a9fa7b75127e075e System/Inter6.itt?226b
   095bb9aadd5a77547525f90e1d25ee2a02e8224eb1d3b1f4176c1a30aa10d5b1 System/Inter6.rut
+  db46221eb592563db87dd0fa46b01e8877a5f562397bf5901ae974a472a36eab System/Inter7.det?226b
+  dba3f50e72c18009e61e0f4760a5f7cfbc66f7acb4ea52cbeb6e513b07b00c4d System/Inter7.est?226b
   869a7ace51865a75e042f942043e8a8d61580d4e2eef153ce6d2e32a89042951 System/Inter7.frt
+  50d279d37a073388ae40e7ee94be2f2e68cf31241b694ade3ec7901da708c91f System/Inter7.itt?226b
   120039b8e5d4e461b09c9c53278863caf0894b28c238f748eda33b9825eb0cd0 System/Inter7.rut
+  516ac6beb7d85114762317a8007cee9c3583630473b777d9bbc65bd650dc649c System/Inter8.det?226b
+  f42e6a9c9afd1cb3edac7bb878e7c0676c9f4fb4dbfb762046a9c2e79b057f4d System/Inter8.est?226b
   58b655be2c8dfe230de64d7db10e4ae5c90823a60f91bfdfeb8252da8917c401 System/Inter8.frt
+  194019e5da8843a3ba9d28af8e672b1a66ce06524e92542cadb1ff076cc602e0 System/Inter8.itt?226b
   64b623bfb1dc82dd1af3424347023cacc0f4b79f58299906e57b629d67b3ee9f System/Inter8.rut
+  344245884c35afc9c901ce8e464df246861524c5dda3d3c74de9321684875de0 System/Inter9.det?226b
+  357d243db45cf8fa84009a40c7bb6db784c179ee7152ca316b181aa4dc45967a System/Inter9.est?226b
   994dd9c1cb11c83b5a09f1e9d201b91774c31ee17eb24bdb4728b1ce2c4c02c7 System/Inter9.frt
+  3adcf0dd7cf2c68fed6e3b5cb900451e71881625f809e3ac5777bafb1edecac8 System/Inter9.itt?226b
   f7cbbdf385bd7df982c764862c29ee247bfcae292a2b105adb768113f36390e4 System/Inter9.rut
+  9291d13bccb61db36671ffbff2e0c2c866d18e390d26ec650c5b01c361a5ccef System/InterCrashsite.det?226b
+  41f0c07819ad1324880f56a5747314f5ec5dcf40f9e042d2ded0c11a1adab0d8 System/InterCrashsite.est?226b
   677c696217a73d661f73c2979d7fbbb5bb1d7353c82b03f9d7b64c69090afcf3 System/InterCrashsite.frt
+  b68d753a6093e59e6e53437a302274df0f8a57912e4826d673ba29bcb86d5315 System/InterCrashsite.itt?226b
   2ade26e243f9561b3eac4db27323b4ff1b5a6918d83bae4344b4e718be0f3dee System/InterCrashsite.rut
+  a86180c051580355e319d0d3f770342b4e94c8b5fe9503f50d9c1cd2fe2d9009 System/InterIntro.det?226b
+  2dc62807c6e75ec36d2bf7297483e2aae7e2bfde6cc5aff7acacdf9818198ab2 System/InterIntro.est?226b
   546e39b76a4a41eb7058825697338a405295946188fced0b8dfde1fe978230b6 System/InterIntro.frt
+  41d8525ee312db4223a64ca479f412220bb9819c294a1f5c2b5a8fcc75415412 System/InterIntro.itt?226b
   13464dc25cfd3362b0431d40b8095b7796d2fdc89274289a5113b1e412bb5a93 System/InterIntro.rut
   45b530e167d8392809f9e2aaae694a1236c1df9356160c305e6e026f753d1299 System/Intro1.plt
   995b37b96ebab35c5fee1ad51b4945ca416cfe3278c5d7ba7ff68c30909b7041 System/Intro2.plt
   3116f1df1dd4c125e7d9dfda634e8315889b36f375951e9a1bc7664ddf6cec2a System/IpDrv.det
+  #078ead21c771c235c041bfe722a2eec7e081688bf7b69129be3ea2d67ce11292 System/IpDrv.det?226b
   #7d901eab2fc5410d25903fbc0b2307ba10541c2ef98dfabf791242c0481b4b17 System/IpDrv.det?cd
   #7033751af13df2e0a4ee8d208c4895790e5eb7524a035e77c140b60942c9350e System/IpDrv.dll?...
   #d05eb41e3c7bbe0ce78463e739be55d2dd9f0745a53aaebc997ae5c89dc3908b System/IpDrv.dll?...
   #fe07fea1a9583555ea93d5b98e304fedf0a46f6853bec37e12a7c8683578ed1c System/IpDrv.dll?RtNPPatch
   #e0282371adb07bbd34f7695532381d23c8729b97165a86b486349467940d772c System/IpDrv.dll?cd
-  #a411aa0fd376405a2bd1d79f0b1ebaadcfa763f37eb7f238f95456d8216b8dba System/IpDrv.dll?gog
+  #a411aa0fd376405a2bd1d79f0b1ebaadcfa763f37eb7f238f95456d8216b8dba System/IpDrv.dll?gold
   dd8efc94d4ed63ed6121bea46a38a8ad5597a0265d858f80ae6b327e3d892c8d System/IpDrv.est
+  #679952a9afcd99906a7012cb87c683c61054347dea0e638b3c5fae7ac7ff47f4 System/IpDrv.est?226b
   #5465c379606827de76a501331cce5e44aa25c19e1d0ef03f3b2d6e7d52ef602a System/IpDrv.est?cd
   865ae95d0b7f7681e8fffcd29f8e2b22d2d00b89ddbacd7421c8e0d5b12701ee System/IpDrv.frt
+  #ec54830860e2676c476d88c1bc63c1b77a90326cb02ca2af27bd4f0c2ebb712f System/IpDrv.frt?226b
   #ee18658e7d1da7625b913b0c13e6782dea780ae9f34e488c6c36c97e13b056f2 System/IpDrv.frt?cd
   d040141de6f80209a20c02eefb5673910031fcdf03ebc4589ae2ea03e627d4bb System/IpDrv.int?227i
   #de9bbd4edefa54c9a8961a2a2de6cf4233ec93ecca25281bf68fc4848c312dcc System/IpDrv.int?RtNPPatch
   #7a888d8f1230a1ce1d131fadc21565051c3a4f1e4b63bb99ed5ccdf7ec14edaa System/IpDrv.int?cd
   #4cebb0c101e7cba41bcdafffd185069992b1d4535ef15b59bd8226a381a9e5db System/IpDrv.int?gog
   83ee9f2de2d9a9db880de01ec331bd75fef17cd5e80af6090b70d42a0abb7489 System/IpDrv.itt
+  #e835cfd0d90037b6cef26086149397321238ec5a473dab276c55f3ec9402fd0f System/IpDrv.itt?226b
   #04860114ecf32fb38b94a72a477e4db8a8ecb85f070c1fdd96c3f15dd80a845a System/IpDrv.itt?cd
   e0e00bc5fdd6760ea1ff9d8ed762e1758367d2a83231cc45be6aace3a17b2c6b System/IpDrv.plt
   c3e530df13b3397f5456359a7a5b4bd17f719df24e593e61d974caa2168ca7b7 System/IpDrv.rut
@@ -4558,12 +5379,16 @@ sha256sums: |
   #671305015793fcf21d0fa55579ef2528d38d1253aaf974f13e5dfa5d63d616b6 System/IpDrv.u?cd
   #712a7b5906fce61d1d20293fb769ae00a38f806ad2f6fb6afc95a5640017c087 System/IpDrv.u?gog
   afb498ee287f4c61caaf1713d80757a5dfd33256e8b5d1dc27abe3d41b99017a System/IpServer.det
+  85ac28b0b2fe9ff3a979e6c941da214e5c068ad5f99a0c2327f61541b92e2424 System/IpServer.det?226b
   d2fa80f765ad35b7225fa4d18bc8dc6357430fbf8d1d3d5f02dfc285d4826a01 System/IpServer.est
+  5f82c45657ac251797b3d75bbd38f9532e2dfcc6c594bddd170f19381c0e6b68 System/IpServer.est?226b
   5db4d39926ee22c8a88857646750d3e8a22f988475b3ebdd9701f7dce248c3fe System/IpServer.frt
+  7c175ef0fe30cf9395c10d986201d5c550d47f23994a62ad00d187f976e5c4c3 System/IpServer.frt?226b
   a2911774807abd34571760a8e5804360e347a037733e02b206cea440b86ffc82 System/IpServer.int?227i
   #b8c8ddd4d4deb8baeb57e6aeee4d9154c7ce4489ee4e411911fffcbbab46dd9b System/IpServer.int?RtNPPatch
   #ee3ae6a5e272926ce3837e994278db064f6c9c9cad34f8e8aaeffe026d38e6fb System/IpServer.int?gold
   99400d033ed7ae76272e0b60069b73ed0e3934eac976d5bee7c278df0bd29e76 System/IpServer.itt
+  d5b4fda46dfb88a5320a84a0404f4603b3d1a2e9e54a460d625000ba54244e49 System/IpServer.itt?226b
   90b9bbd6f3141e4ea118d6e4162fefdad1b827aa024bde23f13244535b4148e2 System/IpServer.plt
   bc5cb49224fc27317d7947b073fd6db87f7b7612d191e3e06970ff38e0d8e1d4 System/IpServer.rut
   #73645138905482652a7e949ec5eb62f2603c4c28f9c6f4c8d61d85bb87872915 System/IpServer.u?225f
@@ -4602,8 +5427,8 @@ sha256sums: |
   47ff52b7d1c8ad13c34830c99c3d36a78732823604421f6a4f8b462e7efcc3d8 System/IsvKran4.rut
   #045fd28d3d8f75fe950bdbe9f791e4246cc94176679f641da0f55e492ba52ab9 System/MSVCR80.dll
   #df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba System/MSVCRT.DLL?cd
-  #e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210 System/MSVCRT.dll
   #d68f07465405931abcf5357a861a4854c636b0f5c925ce078ccc5a77e891208b System/MSVCRT.dll?RtNPPatch
+  #e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210 System/MSVCRT.dll?gold
   2847514e06c48f0c100cbd705739dc251a119fc4cb8f48616b2efb236a1c8dbb System/Male1Skins.det
   c420d58353ce3f8b2bacfdaa87983cb2140c90e61193243a065df5eeed5f7c95 System/Male1Skins.est
   db913f60585e7750a9251608ee04a55f5dbf967aeb56cf378694f2d5ac2abc32 System/Male1Skins.frt
@@ -4633,17 +5458,24 @@ sha256sums: |
   #a7b6d3bddfbb06b7fcdb8088d18c49156991ef733dbf36bdd6e99ef49ddea8fd System/Manifest.int?RtNPPatch
   #ecb1176018129ae724e91db997464248426bacfbaacee7b2acf169351dceda00 System/Manifest.itt?RtNPPatch
   1c81816e4d1fb03779438c43c7a7d8bcf1d86961b955ac4154fd6340d469497d System/MeTaLDrv.det
+  4f48f4580625fba82cf635fbaf4dfdcec5f938d17b0426957ee70e8814b38aff System/MeTaLDrv.det?226b
   #5f5e3bad408f3235696979f696bf5794ddc72976b8039d7a9067372df090baff System/MeTaLDrv.dll?...
   #af9fcc7cd666fd6b4104964282d3e001e07842b2d621912408d0dbe6d5794d7c System/MeTaLDrv.dll?...
   #5fa144d68077058b5eb990ccca4b0a9a4c9a495eb3e81868812d2cb9268966a9 System/MeTaLDrv.dll?RtNPPatch
-  #3da71908402e12128e71dc5d8fa4d393974a3926e490a4c62131f97b387b2c97 System/MeTaLDrv.dll?gog
+  #3da71908402e12128e71dc5d8fa4d393974a3926e490a4c62131f97b387b2c97 System/MeTaLDrv.dll?gold
   881c31c948e55d9ae77688ea57ee56b8229c2ed087f267ecda7ea7671da3fa68 System/MeTaLDrv.est
+  17eb2849b5a4839ffc1653903db40e83be3fcfd6ba558f721faa0b62be564a13 System/MeTaLDrv.est?226b
   96216890dde9e589b4966c07c390b23947da925889cb7f6340957bf7c27f721c System/MeTaLDrv.frt
+  16a79388c1d202ed087184428e655f2d64a4c13c4b3e8c7328617ddb9c20a993 System/MeTaLDrv.frt?226b
   cfc713bdc0da46e5e58f9ea5fd8ed714951d6c17acd43838f14c0fcc11127c6d System/MeTaLDrv.int
   2acb85e25b99172355bc998adce2e2dc91433a59f3433f671333824a474cae95 System/MeTaLDrv.itt
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 System/MeTaLDrv.itt?226b
   3779255f993ef6509f78933cf41a2c3cdc195bc6c5248023e9b088f69fed4bff System/MeTaLDrv.plt
   77548ba6697142f5139efdf5913f30b39348be3b253e42bbc9ec220b63601bff System/MeTaLDrv.rut
+  94f4cf45f1bd9523c02037b6ec7daca067660cce5d8d58693ca2fd7f50577a9f System/Nagomi.det?226b
+  cde18c7e5bff34de2d854c36900844561632415eaa676fed6e416c3a9376b3a9 System/Nagomi.est?226b
   a33ebb13a7596da7346cc2f7de64b20eaf9e326d106485ce48aaf54aeb679e40 System/Nagomi.frt
+  6a06a2166afd26b9bf7125f0f168a47d6f968d6458bb1db66d50b35916885562 System/Nagomi.itt?226b
   5fc006453e673bc76056907d89e604a378de19b99fa5ff58e7e3824808df08e6 System/Nagomi.plt
   f83a3bc424295d6ccba9dae090ab02fcc8303dbc675ea42da00807b2b51878d6 System/Nagomi.rut
   3222b168de402a1ad59668e36741a06d61a4fad6bc318fc66ea2ec6dee115144 System/NagomiSun.plt
@@ -4660,12 +5492,18 @@ sha256sums: |
   #5b295e639a2337b677cf138162e666f6aaad5a272f7ce4de3ab1a0e7394f5c7f System/NaliC.itt?cd
   0686bdb90261b6d979d44cfcac92323cbc9a5731ea7f96ef1740c3008dbc6888 System/NaliC.plt
   fbfe835bbf5241b436d501da9eeebce3b7d576fa68b221b95f9d5d5a59cb060f System/NaliC.rut
+  9aea896461f8158223f08a4d49d91b2429113d86dafde9e2829b0caeeb37189c System/NaliC2.det?226b
+  c0c02bdf5d1ebfdaad7c737f300837915fb943151b1a8ee046e0568730644dba System/NaliC2.est?226b
   b5baa51887b3f3c1830173ae24eedae0deb1edef8b43ee20a1a0434697b39f4c System/NaliC2.frt
+  48d22273364f0867f5901ebd27fa3bfb3228b4ddedd4df098bfe99d5dbd7910a System/NaliC2.itt?226b
   cea4f0db8c231775260d5b01f19bc5265023578dc08e68aef1874fb626838973 System/NaliLord.plt
   1e50a2426504a2a7dca5cfabe15e3287787530a962ca8038af56abf1819ab08e System/NaliLord.rut
   bcaaeef24c3148d08b0cf896965cc4164617b821ca02d8bb9070c3effb98da3a System/Nalic2.plt
   9d66c06f6411669e8d8ecd2b8b17b8604aed7ae41319b3ce18c0fc17c02d7e2f System/Nalic2.rut
+  3cccf5ea4c569d20bb0dd61b390d8848b81b62858ef5e00a4fc36d81412905e5 System/Nevec.det?226b
+  6acfe5a36b58058137f245346fdfc10110fb657f699fb2ec2245793ce7106620 System/Nevec.est?226b
   9ffcc0453eced2e26c75456a5415714112377622570e16fed699b5583b1e6a98 System/Nevec.frt
+  ab65bd32a61081cedf25d50240d5eb67b45e763e7ebc923415b4b8990c833c31 System/Nevec.itt?226b
   e05773415aa84de098a57a8630c0681281d459263958d0d34420f743f586cc81 System/Nevec.plt
   aed4bfe333b6fe15cfed81f5799c907c26967b4a047c889157fd697152eeb4a9 System/Nevec.rut
   7ac871f1a7077c6b8226fddd4b99862785b86459820981803806a4e4a740eb0b System/Noork.det
@@ -4707,14 +5545,18 @@ sha256sums: |
   14df6a8d7f10ec212dc67006e6336d81ca5eb112afd929fb19d6dfe4674d6a2d System/OpenGLDrv.so?227i_classic
   1430d13bc15b336696b5897df1d09def1bc881e3e8a880f23df7a66d3bc10d2b System/OpenGLDrv.so?227i_gold
   7e9889a3d8c918a960a842348cc98cdb8b4940e90e8d0e5d990a06faa6920d4c System/OpenGlDrv.det
+  770bc50913ce950bc747adc6e621d673e3edadf60ca32362da430e4a7dd4dd7a System/OpenGlDrv.det?226b
   #72a7d51dc4f7836b6fc39968a027b679d13f96476ba2100a69a5cbab5605ddb2 System/OpenGlDrv.dll?RtNPPatch
-  #cc5ff44366f4ef1b2847402441aaa70b8a0112eec1957e291d2cf653ae50d8a8 System/OpenGlDrv.dll?gog
+  #cc5ff44366f4ef1b2847402441aaa70b8a0112eec1957e291d2cf653ae50d8a8 System/OpenGlDrv.dll?gold
   b9412dc78b256de33da4d0af66d2be1e29fef262e3e6ee87bc944d8d3e51beff System/OpenGlDrv.est
+  44c556fa6e432a62261b661bfd7598891236207eadfae8a567b5956fddbf60a9 System/OpenGlDrv.est?226b
   8af81a9767d9481e6a1a506913413c46cd4c79433752114559d3e2682c80d45e System/OpenGlDrv.frt
+  05ba0285d01159d66d3bfcefa1d92cd0938e9e8f96e952042ed72bf1d374ad4e System/OpenGlDrv.frt?226b
   881d3a4762daae6360be9198f29bcf1dd7bab801851fe7997a643291d89c2d81 System/OpenGlDrv.ini
   #9f1bffbdf9c8e7ab24f1c073d2d9f42baf343a4ba3172159a36c91699497f563 System/OpenGlDrv.ini?RtNPPatch
   21ba68e59f30237f3a8ba4c368e49e4393894d7311a96926bf689781e59d8441 System/OpenGlDrv.int
   471bd01e609ac197842942f1d6df018e8d977db2929f97f0d4e5afece45a48ab System/OpenGlDrv.itt
+  18e9c8174718b7062677b443ff80d7cb84fe09ab1777f82a6b9009f36fde0876 System/OpenGlDrv.itt?226b
   afa86b57e49d65f657f4f946c85ce0162533a9625cf51bdcf1ac7e6bfc1aa09f System/OpenGlDrv.plt
   e673552282d32f3acdc0f430a74f5bcbf96e7dc1af6d1ac7fce19f7a28853ad5 System/Passage.det
   #099329a0f701d366fc8ff879042a7bbe4dbee193bde6dc336c1e4c3de456a0f3 System/Passage.det?cd
@@ -4733,7 +5575,7 @@ sha256sums: |
   #e435a61f58e3e2d692fd74f55d02d172cee3431ff5d16059c9206b38e36b4531 System/Render.dll?...
   #1dd7c21de3e82732ea3aa5699c9ba871b614f89c4a6113f71943be4d0a3e2d3c System/Render.dll?RtNPPatch
   #ff1ae50f39991f48c28823a31ad558445ef5ef5cea945388c7c7b9ff4c3fb25e System/Render.dll?cd
-  #665a0bec620495594fafaa80c3342c9428a49f4dc019aa1e4bb65e4c55a6c71d System/Render.dll?gog
+  #665a0bec620495594fafaa80c3342c9428a49f4dc019aa1e4bb65e4c55a6c71d System/Render.dll?gold
   c9f64f3b6afba9f58c6ae2edee7b84f3d2a82d32dfbbfb2b3ad8b9f38f8cc40c System/Render.so
   c638e50ae0ea01443287c031384c28c847480c48980b9c00bd23fef38d84ce93 System/Ruins.det
   #bcb5d69f9cedc734f9165c954be38da47c261f8420284d340e602a958641a2de System/Ruins.det?cd
@@ -4838,19 +5680,22 @@ sha256sums: |
   #bafd61480fc1bd4144fd8f9c5dac3b076bc4871a69ab0ac66300c952a4d93db2 System/SoftDrv.dll?...
   #c9f51b5498a5cd35d3bd45777685123c405de29156ede0338fef2e18ff62e354 System/SoftDrv.dll?RtNPPatch
   #a8fd57aba0ab548fc8ebebce4a388ffc3e01004d9fe6e02c67fad89cedfdce45 System/SoftDrv.dll?cd
-  #c8dbd0f046f67850bca32a967aa5d216cdcec2fa6bf117e9b5edc8ea7f8d5637 System/SoftDrv.dll?gog
+  #c8dbd0f046f67850bca32a967aa5d216cdcec2fa6bf117e9b5edc8ea7f8d5637 System/SoftDrv.dll?gold
   e6ae5909c4c674e8f3abfe1e36b04b6e52867e3642974c5a1c5244065504c027 System/SoftDrv.est
   #77153fe4ec01a439e12c1ec704b4e0af9da8e12be2f9ec19650018e6ec2e8010 System/SoftDrv.est?cd
   a2a7449ab5fb0675ac55391389d9466ddae6c5f7e3b20a6843ab2120165078f1 System/SoftDrv.frt
   #976111e8cb2ea865e324060a799839d65193650b195c04481f47b79ce52f389d System/SoftDrv.frt?cd
   0bc6a91285ecb27c06dc1c1289f05e305304224694730ad7274fccb4a666040d System/SoftDrv.int
   #3181074936375eeb9fc82d714ad32df1500d05e6a5be0e37ad2dfa86a84267fc System/SoftDrv.int?RtNPPatch
-  #0fbeb8e468b38f4fc38e48ccd2e20135f59589f22077376edd840f6a4994a1e0 System/SoftDrv.int?gog
+  #0fbeb8e468b38f4fc38e48ccd2e20135f59589f22077376edd840f6a4994a1e0 System/SoftDrv.int?gold
   ecbadcf028a9194133d565761b87a94f8d4b5decfaf0c53ab43a276c4a103bfa System/SoftDrv.itt
   #23f9353a95bd95517fc91b2a39bc3fb356c0f97bb121656fc58ca546665c3f66 System/SoftDrv.itt?cd
   7230a4848c1915b82fdd16db81fc27c0903742733cb7b95688d5571af8561514 System/SoftDrv.plt
   2e43e3c86edc4b64754b26a4c4df3157ce01940a66670221d97e4b3c7b0116b7 System/SoftDrv.rut
+  7c72cdb03498ada26d820abe33bea21a1673260fd46c57c3ee83b9befa1ee99f System/SpireLand.det?226b
+  4d070d5e650939f1ba7fe2b41e192ad3298d9713ad58776cfaebefe97fcff972 System/SpireLand.est?226b
   f6cb6ec98ff69cf50353f9720ab173d2e85d7a86e736c53f353a4119b1f60779 System/SpireLand.frt
+  8099beab12e12bd5b3f00494e42337aa0661e7d1c3d313eff658c292385084f0 System/SpireLand.itt?226b
   92fb3bbf88cdda11492e63269a4da903608e847efdfd3f2d1553f3e3609032ea System/SpireLand.plt
   eb59b402cc2384a5f151d65d675b48b9e592d590b0323c2548d8706d82ae720a System/SpireLand.rut
   82d5a02232ed85f47fc2591fd82abb92835c6af17427d4cf0b396d3da450c353 System/SpireVillage.det
@@ -4907,7 +5752,10 @@ sha256sums: |
   #0c12fa53b1b1846ead6e8adec30ae75b201ea073d22c4ff039dfddc5324b9c3f System/TheSunspire.itt?cd
   8c444d3128a5c87f29f8c408b44eb0f0401ef30f6158e9c917f776ed9c2f41fc System/TheSunspire.plt
   6baf6cbc53c4139a8bac6c19714ebf80583134a0f6a30e6b59628cad670caa4f System/TheSunspire.rut
+  29ce65201ae00adf102f71ed2d4cf93c3fbec61254e95624b439eca6c4a254f2 System/Toxic.det?226b
+  fbfd696c5996f154d8eb951741b4d6cc7fbae6622369da0ea394dffb5869cff0 System/Toxic.est?226b
   12139aa04affb82c3276030ab8cdeab5f4b4dfe30795136591e6cb459d6eec1c System/Toxic.frt
+  57de52f9c01b9eb15500b35611cdca2a7f543570e881995bd1b2849228b12129 System/Toxic.itt?226b
   f5f357d9449c4f5d8172d14f2c8c5bcff3451535e8e1604ad0b8c45457437c77 System/Toxic.plt
   38b0310364b67cda143075336630c2926bd80a8311505509705d9f3898bd2417 System/Toxic.rut
   079e31969373a561b640076a208b7a4265815dcc3d45004e3164f5a70600b490 System/Trench.det
@@ -4935,20 +5783,24 @@ sha256sums: |
   #6276280f6aa3a90e5ef11390feef092603843f15c6f5a419cc45408dfe295177 System/UCC.exe?...
   #69813336c9fd278f30939abde10477a37c5da951b2be8ca0c394b5bfd5cd6672 System/UCC.exe?...
   #1ca344bc29430bf71ae9f56c1690953bd4c6c1257f56faf8d247c8d118de5d8a System/UCC.exe?RtNPPatch
-  #695508e2d37c6670e180c65e7eb265dfb6711b4f73fb7211e7f4e351d94577d8 System/UCC.exe?gog
+  #695508e2d37c6670e180c65e7eb265dfb6711b4f73fb7211e7f4e351d94577d8 System/UCC.exe?gold
   70c461e0d9f3ecaf27fa72971932a27f0530c48b2f7ef6a371c12a29ae02b137 System/UCCLinux.bin
   a648c4494a8f84494b0e08b2d29d252dd22d3446eaae9cebb87fd7ee443078df System/UDSDemo.det
+  18cc04f85770b854d2086a3540a1d913601966964018d3e1d83856b6dff117b5 System/UDSDemo.det?226b
   42543b102abea70dc52024443b7aaf8920934276546e36ef41ad4f98eab56f24 System/UDSDemo.est
+  79deecf92e2d116d706ba50222a3f32c2df18c4a257c5c00d93f2c319d1b0890 System/UDSDemo.est?226b
   75e1670ffa865840d2a693ad7423cba68877c00e8c12c7a4bc578763d50461b4 System/UDSDemo.frt
+  35ee082d69c1a2dd5825d9ee1ef17cdbe495269ab8c3bd131ce1bef01e2e7c38 System/UDSDemo.frt?226b
   4ec7a8067899040f19d758866168d93a8b4f06d5737bdf129473402111543be6 System/UDSDemo.int?227i
   #0574b210bf1a32654a2eaac90db81cf33349c204a03b0e771ab26b0a6c966145 System/UDSDemo.int?RtNPPatch
-  #1ea7daaa4a17a15e8ddae14476a4ce8604cbe73a7c6c39136ef8682079caaed4 System/UDSDemo.int?gog
+  #1ea7daaa4a17a15e8ddae14476a4ce8604cbe73a7c6c39136ef8682079caaed4 System/UDSDemo.int?gold
   b97da5c18590cf9709782d886a4f2b34bcee369bdc3336917ca7b3ffcc55c1e6 System/UDSDemo.itt
+  afa9e8552bec4e4e86f5efe9c060eb35351020c9e51a9bd128d899208973977d System/UDSDemo.itt?226b
   3d95b87a3fa6789714a4cd8c30d0f4487cc663e3080b089da62070386d87d948 System/UDSDemo.plt
   018324f344deb9a8bb622dd7328a15e41ba4f3c4e8abd5750de791885b1760b7 System/UDSDemo.rut
   69d2057ac42a4956b1232df17eb132e34853ac10ce7e198b3ee875406814faa8 System/UDSDemo.u?227i
   #7c8f3b7cac73a738c74d1010ec294926454e51d1bc1606fb9621a68b544216f0 System/UDSDemo.u?RtNPPatch
-  #92ad4506b720f09ec508516471c900f626584d51267669c9aba3c8a7ae19f603 System/UDSDemo.u?gog
+  #92ad4506b720f09ec508516471c900f626584d51267669c9aba3c8a7ae19f603 System/UDSDemo.u?gold
   #3db250a51d84f5c997be6b5d8d9d531916099e1a698583905584f6ba4d432bc1 System/UEnginePPC.dll
   #f14eda97a68a0b24d4b97e22e7842a0fed81a3b23dc906197a5cee0a739881e2 System/UEnginePPC.dll
   d4e3a7e279d5e20d2920f86382145677bdb3943b6930f6206820a3b6ad867f11 System/UEnginePPC.so
@@ -4964,24 +5816,27 @@ sha256sums: |
   d889d71f2d12df5ad7bf64d6353fe4727c4fbfbe3874baffabc09cfbb6fea09e System/UMenu.rut
   e2b3d86320205b7021488d971957e898f5cae425c91bfcc8d32bf71bd73888a8 System/UMenu.u?227i
   #eefe07f581128de03188c54412e764f10e8f1297d4ff7cf3d5fef6761a8b6457 System/UMenu.u?RtNPPatch
-  #92e38323ef7c3bc23cf332574d3e1f21a83a61e57e07e9192f249b0d774b491d System/UMenu.u?gog
+  #92e38323ef7c3bc23cf332574d3e1f21a83a61e57e07e9192f249b0d774b491d System/UMenu.u?gold
+  c4653aaf5a4438aeec02531d066f486b7f00ef90be844a9f2bb878ae3fd23bc3 System/UPack.det?226b
+  05388a969665f3fe0933b0cf64dab965f08a69e13bfe7c9a61c85d5d2e759d28 System/UPack.est?226b
   5b282604ba695f5a1f744c4cdac6a8c1e4bffd6a4878cfad6205625a0e961efc System/UPack.frt
+  8dc195484ddde1180e33cd2e553f8637a563cdbebfb069e9a67d6c42ebdced58 System/UPack.itt?226b
   4a5583ca19c1bcd9f448a54fa370bd2a0e78e83ab5c325a0b2d0f97b414133d2 System/UPak.det
   #0d24a71d0858a98597724f5669b5ed4c49b36d59ad48fde2015a5720d88fcefa System/UPak.dll?227i
   #f7749299a688d2305c7b587bd4f82234c5595aa8f10128815c60498bbf71bade System/UPak.dll?RtNPPatch
-  #bdd029cb1c2ff004092e6e14376ab30d8abfd4466bcd6d3db0429736cffa9f5b System/UPak.dll?gog
+  #bdd029cb1c2ff004092e6e14376ab30d8abfd4466bcd6d3db0429736cffa9f5b System/UPak.dll?gold
   f39924da773a90ad5bd1ab6cbaebaa0650c1bbbe3f1c28e578c5f6ba220a8b09 System/UPak.est
   7ef6a823f79850665fa82762e01150f3f35068f6736994a2f61e13b4386d8b26 System/UPak.frt
   7cc6057cb4c5cce07c42c90fa6efec0deadab88c36d34a34e72628b840093dd0 System/UPak.int?227i
   #90f3d0369e2382e7c19c9759e019d5cd113af7933a20c7aef04bb0e050d4c90b System/UPak.int?RtNPPatch
-  #db9b885f2b444cefb051a914581675419dca4dabe42ca962330adfef5291881b System/UPak.int?gog
+  #db9b885f2b444cefb051a914581675419dca4dabe42ca962330adfef5291881b System/UPak.int?gold
   cf58fd0ae5a06767b34b97eafa7a9f7c3188f5abc1f325f078cfe513bd1735d0 System/UPak.itt
   6ff082c0163f520d67fb5d8a84026345f6c623100e69030f45aeeedf942ed912 System/UPak.plt
   6c8bf47d6df2ef7654c8b054598ebfe41693615a59a5900577ac6b6aa0ebb036 System/UPak.rut
   64c6895bb834725836c0a97114e9546f63a858198c20cad6808c6af3882fc4bf System/UPak.so
   fe1b67dc5d86db37cf706c095c7fcecee7b83734a14b9207ba7c1c0ee0123cf0 System/UPak.u?227i
   #4518c2a10a0acdb259ff9bcc9571d2b20ae9f6f00eae2f2d80ee9bae66e44079 System/UPak.u?RtNPPatch
-  #03d9d8394bf48e955b6ac06d9c7e39929275a2213d9bda92ae6d76b790c5e68d System/UPak.u?gog
+  #03d9d8394bf48e955b6ac06d9c7e39929275a2213d9bda92ae6d76b790c5e68d System/UPak.u?gold
   e323b7aa09fab9d83a5170edc42d17f11571f36b211191fe1559bdc3bdb2b863 System/UPakFix.ini
   79a871a6a35e57d44e4ffe6b83f02a94099ba4057aca93c85d91c7833e042b0e System/UPakFix.int
   c58734f96f0268d2b75959e8d27d09659c4fdc4007b9461dab54d9b7ded662c8 System/UPakFix.plt
@@ -5005,27 +5860,30 @@ sha256sums: |
   549a408a0182cdf498997f299669b17b689786fe253149242d6ad30fee120888 System/UWindow.u?227i
   #b4fdfc57192d0894bf880862fc7f0337df63f8268b5997d99728959b0b2eed9f System/UWindow.u?gold
   e16546618621b00cf3dbf8be138907376cc78d0c9611eca9912216abca758f55 System/Unreal.det
+  f4fea7dce54f02651fb38a610ed7d303efc9cb2e266872bf1f31898c2ffe9dbd System/Unreal.det?226b
   #cf7839ae6305da5b7e6a2615ec67a6fd5e09e7b5cd969fa7cf4122cf531f0fef System/Unreal.det?cd
   b7f08ac569b00fad3d957cecce646d77841040ceeaf7731f6e51cf81afcd128e System/Unreal.est
+  b6bea99f129871057cbbd9994fd921a4b6b34bbd068f27178d479509e26dc862 System/Unreal.est?226b
   #34e2c9b5095fd22a29ba944a2a88e5fe9b12037f8ee73549b42c7fb37529048e System/Unreal.est?cd
   #56782069b36d1a6ac490f9c59e1c9923a616fd513f350eac4b947d53ea2b3284 System/Unreal.exe?...
   #9a47afe748e4f8842bbf1ec5756f6d4224302c39b864bbfcfeb58b116c34b958 System/Unreal.exe?...
   #7ad5e1ebae04398d8b8732dca0945fcd2714b434a24f52216a85469f7d290e01 System/Unreal.exe?RtNPPatch
   #f11a45020b30d87cbdac3894c1319f04f22bbe6175330750f700ff3e82fc587c System/Unreal.exe?cd
-  #2bd22dba9cd13c4159f19e0bfccae73f53f8e3f27300c1693e95f8c9d4c330ac System/Unreal.exe?gog
+  #2bd22dba9cd13c4159f19e0bfccae73f53f8e3f27300c1693e95f8c9d4c330ac System/Unreal.exe?gold
   e27a70d7f505fce9afd82c4132c07a6963af0910936bdae74923498270314113 System/Unreal.frt
+  c75e48433d3523dc068ea13f2844eb92e0ef3c3a8ffbc00c4b6f6fd64e0ea8de System/Unreal.frt?226b
   #7565c06358a9b8aae58ab785cc340aafeaf3950a3856d5816477d07622e74eed System/Unreal.frt?cd
   9a83ce79dff9c000527bf8abde24045b3df1c014405f1c78a957753b388de10a System/Unreal.ico
   b8838afa77ff82b624bd6ce52defaa4a6cd6e64b5b63436988157e9c03d615a7 System/Unreal.ini?227i_classic
   bfb8f80f8eb4817043bb67f5172ea4d6ac26b8dd7baf55093b78950b5fc12e26 System/Unreal.ini?227i_gold
-  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Unreal.ini?RtNPPatch
   #10bcdf535152b2452b55910dd72af30f303ed3a208333fbaa95d6e831b232cf4 System/Unreal.ini?cd
-  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Unreal.ini?gog
+  #d3cc2d5a384850670c959e4abc38ff3368469ef40423af75ae4cf37f1a3d5684 System/Unreal.ini?gold
   80f2969bb2fb7736c8aece4a86c91d47d43466669d6454f214e6bc40a4c81ed8 System/Unreal.int
   #029c8f10309ba25d36b6e1b68dd2c02aa191958d95895c342176d3bae3efe79b System/Unreal.int?225f
   #dc095627f9fdf3d69598be76e83b5c6ae6205a0da85707b582cfac1eb7aa2aa9 System/Unreal.int?RtNPPatch
   #0418e2917b8e6a3f3c6ef489946b282842b5aba1e2a3ddaca0dedeb5c5863b90 System/Unreal.int?cd
   93328c50e9f2a4277cd1557338825d6c945c9f71861aa85346888f74d3434e31 System/Unreal.itt
+  0ff4acb8a3c2f548e03b494668391d3f6abb78fb555f7ff547d8c7a6bf0d33c8 System/Unreal.itt?226b
   #00d93f57e5cfa4ec8845231b62c26a5d0c3c1a003f7d6bc6dd2b744e69db66f5 System/Unreal.itt?cd
   f3105e137553c52c656dfdba0aa9fe5eb8d13279dbe275100d1b6709a5fa3b8e System/Unreal.plt
   7e4c423e09b24941123b37556a9a6ca0db0442d492ff2643c5f12675dc5f0216 System/Unreal.rut
@@ -5033,7 +5891,7 @@ sha256sums: |
   1d74296600710aa7d0566a75db6cc69b514e5655d7640988d7b485e84d398bbb System/UnrealEd.est
   #2fcbcb40212437b662c79bc04c2714cfe5cf08557db1775d4681f62c06a2eef2 System/UnrealEd.exe?227i
   #60c04976b2b10bce27c8858dabbcf7a1e7b933d147c0ba9cf7c2927dd020fbf3 System/UnrealEd.exe?cd
-  #60c04976b2b10bce27c8858dabbcf7a1e7b933d147c0ba9cf7c2927dd020fbf3 System/UnrealEd.exe?gog
+  #60c04976b2b10bce27c8858dabbcf7a1e7b933d147c0ba9cf7c2927dd020fbf3 System/UnrealEd.exe?gold
   b98eb3329b563825da338722a51f0fe02f71a2f0806c57badabfebea4e794011 System/UnrealEd.frt
   f2ba36b63ab139febea4c09d6a917eb84f943124bb06f03a22313aee0362c929 System/UnrealEd.ini
   c75db8dc9076d1995fc72cefae134d1183f461815fc8ade594e8d384ecb52f8c System/UnrealEd.int?227i
@@ -5043,20 +5901,25 @@ sha256sums: |
   6d78f45e7b61da49fc4753df441f2e9a1569baa04d296bfd25fd520668cecfb6 System/UnrealEd.rut
   #c1e015c5dfe7e858ebf78f8bb859c72efe1d66add6568f94faa49393b649df0a System/UnrealGold.url?RtNPPatch
   750b30ea2afb0b31e50f45f73b569bc267de65c03e5da30e45b710e5e5491b95 System/UnrealI.det
+  f8817000eef49335188b5aee10b08f70f7fd55450d8c39125c1b25e74c1984e5 System/UnrealI.det?226b
   #e726863816ae6f99772d114b05ffa6f2fb1ac6b8a8789c861647c706fd2c8df3 System/UnrealI.det?cd
   9b8db3def232662f9d4acba680201b8c34a4de762d2fbeebae3217348332c098 System/UnrealI.est
+  1d142c609ba31dee512d8ea649ade4e4adcf45d62fd3ff3b56dc6f05c42d17d8 System/UnrealI.est?226b
   #6be946fc275f743335e414406bbc410260a165c5ed64578fefc42463ebef849d System/UnrealI.est?cd
   00c1255c994216755c54a618d63d6bf41dbc691474dd0aff90a5b4a02aaedc9d System/UnrealI.frt
+  61a5c3943a056bf12a846c20bd5aa9ec0ab5c8751f8983f848f5f89a22ed1c0b System/UnrealI.frt?226b
   #b8f98a0e1f32bc49a473959e477c89e0a2166446fb48ab1daa2aa08692fe125a System/UnrealI.frt?cd
   d914084aad7c8c31a5cb0ba3f43e170a1a8738af62e0486a46ee6badb5c2bc97 System/UnrealI.int?227i
   #9012546594c61e43ee3418f48089b936e11009d6a0ff9f7372013b45a18ac968 System/UnrealI.int?RtNPPatch
   #09f5fe1f383befa882fd269b5c0e1919ab215f4c4b40f4f0354465a43b86c3a3 System/UnrealI.int?cd
-  #0a46e71369e5535f9accf96a7d1e37389fb0347b35d409df58a9fe1853b3ac26 System/UnrealI.int?gog
+  #0a46e71369e5535f9accf96a7d1e37389fb0347b35d409df58a9fe1853b3ac26 System/UnrealI.int?gold
   f5a83fdf099f752a0ab733765b1c5be59632ee06ef61cc9e3b58476a1c260dce System/UnrealI.itt
+  ee85198a0a09e605f380b347c05c250862e0946ab80571ae956a7929bd1f71cf System/UnrealI.itt?226b
   #11b86d5d0ada7c625b081ab8637da7a7921f5936d973a80ba46e44a3158de87c System/UnrealI.itt?cd
   fdc632a6a039cc9047e2bf8c0130de699c56ba03352b6ccfc1bcd83e46dbac4c System/UnrealI.plt
   131336f6e54f0c2aa6cf7ae36f013805ab2dc9f559d13c1de0cef106a83e42f8 System/UnrealI.rut
   #0dfa4637762969a303a293c493c109b8579d99ad3977075f6b8c535b7ba3a223 System/UnrealI.u?225f
+  #0e05d0f87c89c1a855ecb8900bb6d52b80b279d3fcdbc5796e8dafbfd6b05d81 System/UnrealI.u?226b
   9c05902d42efa909df27546a1eedebabe8c1b36a18275d72b20b0145f25afa3d System/UnrealI.u?227i
   #9ba5f0ffa4ca0fbcc048bebb60b5077ac9322fe2c04a8e444adfac86b494ed30 System/UnrealI.u?RtNPPatch
   #c13e63f468ff23296c9814f1330a444471d34ef5592515dbb80005a15275870c System/UnrealI.u?cd
@@ -5077,16 +5940,21 @@ sha256sums: |
   fb652e5159a2c93cabcc033f2e9df252c4f95c635c782a546426a1aae822c0ee System/UnrealLinux.ini?227i_classic
   eb5d333ea4efc3833b69928df8796b86ed5201ffd38fdedb5d9803fd7dfb8dcf System/UnrealLinux.ini?227i_gold
   75de6e647e39186431be86335b35ad4515a2f84bfec01807d6b6943d393b4267 System/UnrealShare.det
+  ff1f6f1ab843de2f9d231e27fc3c7ab2b361920ecb5e055eb657c0abd85e087e System/UnrealShare.det?226b
   7c53721f23b70a1881aba808a8a651bac4c5776de703817c1e28862bc62b8e5c System/UnrealShare.est
+  edcb3bcc0d5d551070782eb4908d79e9213dfed7d3e6f34212e0c05c6ca1af11 System/UnrealShare.est?226b
   a2b6fd8cdd29ecb82b4776a91fb69894c83ebd2a932fed449e9e6dc25266da26 System/UnrealShare.frt
+  0055c52ffa2f1bbf2edcf6790ffc09eb38594672742cbb35e7369de470483f42 System/UnrealShare.frt?226b
   #2f40588371e5703b6983f35711979ea7b1451cee598f60214dd3b8de3eed1190 System/UnrealShare.int?225f
   033358c1fd563d9702fe3bd61eb73c2e8167132c5b5eba796f16120955f223a9 System/UnrealShare.int?227i
   #ac46692fa4e467e8b687ebd534bca223243a7594668bd936c8f67084af9372ee System/UnrealShare.int?RtNPPatch
-  #9d55e2a1be74cc9d71585568dc1df6d8763792a3fd73bbd5d58db45cb2609af8 System/UnrealShare.int?gog
+  #9d55e2a1be74cc9d71585568dc1df6d8763792a3fd73bbd5d58db45cb2609af8 System/UnrealShare.int?gold
   a947054f0f729a96abe9e85310cadb0455354e176df28b2fa0e340e54b06ae0c System/UnrealShare.itt
+  38ab0db04443a64970216c4e511a7d98a3fe4e7fe35e44536827dca9c6c4d1f3 System/UnrealShare.itt?226b
   f82af845a6a291a5a616d4d13d6ff5df983645c36be7008c6f3acb4375f56ba4 System/UnrealShare.plt
   08c5b97c5d920e388ba50fef3c32f9e70b722819e7128e4fea8c78d5c7f04efa System/UnrealShare.rut
   #871ba31ad4acad6055571da855fb14ebd03e66da0eb8a103b87b859cf5f80b4d System/UnrealShare.u?225f
+  #7b5f3023ac20c8a977b92ba5c0af636f9fe92ae41e3ae9563bc28dee145ea562 System/UnrealShare.u?226b
   c790d95b6b97bdf3253c9751ba6c659d2a04d7c91b4f94dd8f563b2aa7859fec System/UnrealShare.u?227i
   #a16c6606516fd1109b5128c9dc2467fca468b2b2101d862fa95abbada8c18f6e System/UnrealShare.u?RtNPPatch
   #10c688ad57c506d2582d91511be8aa2f79620385c5f04b778a9a71e97ed3c487 System/UnrealShare.u?gog
@@ -5094,10 +5962,17 @@ sha256sums: |
   6e561a2096291002353d894c13edec26d2ad295b6a6576cf283fba7dd4a8e48b System/UnrealXLinux.bin
   80f2969bb2fb7736c8aece4a86c91d47d43466669d6454f214e6bc40a4c81ed8 System/UnrealXLinux.bin.int
   f3105e137553c52c656dfdba0aa9fe5eb8d13279dbe275100d1b6709a5fa3b8e System/UnrealXLinux.bin.plt
+  da2ca3879e502a24a49c55a302635013be324094c946453052131557d575f485 System/Upak.det?226b
+  41a5e422625ac753547e6d27be533d7004b154599e3459bc9ef29f808aeee84d System/Upak.est?226b
+  a65cfb5602c8b3cbe8316d90411923b9d134d0b74b282e6a9c723adef60b3b29 System/Upak.frt?226b
+  36034d4b827ea19865f2b4ffadf7122ff60a2a6fc24beaa393763409a2bcab30 System/Upak.itt?226b
   c5e4e4e45f2dd4d93ab1cb65496d891d3c6559caeee3375decc4230ffd76f8c8 System/User.ini?227i
   #e61bf3063afe92834616e82bfe7ef3e1decf3a3231dd9b78551eab7a85bff156 System/User.ini?RtNPPatch
   #714f477eab9ca675ba4ca0ddde394cbaf6f46652feb53c9f381081f81946f0f8 System/User.ini?gog
+  06441c14204266900fbbb1e7cf8f8d89af625ba4db50288457428a5d1b7acf21 System/Velora.det?226b
+  99f2ca461734ed2004315501b78a839d27ff06cb5a7a963be7704ea5739dde18 System/Velora.est?226b
   90795238674280c09ee00bcacff62f5288dcc4dbeee502a0d585b0b81ac08328 System/Velora.frt
+  b3c18ce3aae6c1748751d2f7574e975a4fd3143e59ab9aaf4a5611ae3313c309 System/Velora.itt?226b
   92bff908def993c876116bb3edfcf19aec6187efd6eefddc57b42737f642a9b7 System/Velora.plt
   b4fb0ab3f61ed83aaa90c807f287fa65501ba881246ebcc5afc8682f7fbdbca8 System/Velora.rut
   956d21397e88edb085787adf235f5b2f67a60d7734977e32dec3d7d2d6c2852f System/VeloraEnd.plt
@@ -5121,15 +5996,18 @@ sha256sums: |
   627c27c1007f63bfd00369eed1e69399c2986bb49726e21e13369322d0c9596c System/WebAdminHTML.rut
   9c269a2a3e55ef225855970b35b75a6a5c86066eb565d7daae3cdf762d3a2394 System/WebServer.ini
   c8f6c8ce2f7f89fd3039a292d2b674bf4037444e47f9fcaabf89c4bc3e22d046 System/WinDrv.det
+  5bec6ae2c38ce681f05ea34f70476031fd8135a13727cb69b41e3d8089a893fb System/WinDrv.det?226b
   #2dce948fc1e64ba58612f506f52ae7d42e53582ca286b29a24a2a84d7efac431 System/WinDrv.det?cd
   #545f0ebc913e1217d1921f2f64d2f7a40b7808ef4af5c666daf2d4cacba15188 System/WinDrv.dll?...
   #5507d2e73326ecc630c9ae9780f89500189270b9caa282ca3fff5b7597115eb5 System/WinDrv.dll?...
   #30e63ca2c64a9b51f3102078bad5b1b90e9915b20b3a11e9f1933659e7748c89 System/WinDrv.dll?RtNPPatch
   #cf9a86fd7b80c31c592dccbbbd2d04ab97924ec3144362fdcf88958d96eb9d66 System/WinDrv.dll?cd
-  #ffedf1a9df237ffb5123abb1176dcfdffd55e3224b8e6939037dca8d40b6bc44 System/WinDrv.dll?gog
+  #ffedf1a9df237ffb5123abb1176dcfdffd55e3224b8e6939037dca8d40b6bc44 System/WinDrv.dll?gold
   d667988af4a17de4c105206a667fddc60a976801de766307cc22472ea15e9956 System/WinDrv.est
+  93ca53f6d783cf73b847971480919ccc5b61e42d356ce18a699e6fa13c530873 System/WinDrv.est?226b
   #1f025a2b6cd73cb471155770f0e45ec9a96af4b24b00e47625b118e839358417 System/WinDrv.est?cd
   185343e933df8671a1e9d2669373b4455d21917509c56897c055c1dc0f625b88 System/WinDrv.frt
+  f68d4d9151e8563c62fdf09fee44e4d70e6352cf871012a52d2e8ae3c7bc4815 System/WinDrv.frt?226b
   #5efd9fc675c78a8a0f69794066a7cd50484fc4d53631e32f7d0a4cef9723f892 System/WinDrv.frt?cd
   2817d1521d5bb9fa833f7e1a8d8c91263dd61373d3011b6ba8778c4696161aa3 System/WinDrv.int
   #84111478be7c3eebc04a4475243cbb4abc0faf8b85097247dc2b64d0e2ffb71e System/WinDrv.int?RtNPPatch
@@ -5145,7 +6023,7 @@ sha256sums: |
   #b436cf17ab72e6819e0d746578027d57b3fd94e2aa4d5519b920b347420278b5 System/Window.dll?...
   #1e4804401d4b49b40f62c137ddc12944a02ffc6815adfe7dff5bd7e16937dced System/Window.dll?RtNPPatch
   #44af507bf4c006e5261c251ca09350355362affb78a258c3f381762c87606512 System/Window.dll?cd
-  #1e4804401d4b49b40f62c137ddc12944a02ffc6815adfe7dff5bd7e16937dced System/Window.dll?gog
+  #1e4804401d4b49b40f62c137ddc12944a02ffc6815adfe7dff5bd7e16937dced System/Window.dll?gold
   9dddaa8b901dff990e019103c1b8b67ee02b171f01403dbe2f5d09c9a6e9832f System/Window.est
   #2eb5c65b4e9fffd32095fc5bbba3a6866673314945832319a834f6c7ab8c6b42 System/Window.est?RtNPPatch
   #220c39ceac19d7e692c29aad751834db00cac9c3d2e3d969f3c86b6aa01d0d39 System/Window.est?cd
@@ -5252,7 +6130,7 @@ sha256sums: |
   b8e12438ba38f86e43513dc7a91d24eeca31358a4fe44d87aa7cc5a82bd2e5e6 Textures/Male2Skins.utx
   d59010af82ea8207fa1435c133675b6673feabfb2dbc0c82bed076adc34024b0 Textures/Male3Skins.utx
   9656353e945ea4bc307cc7572d98aba0b92fdeeccdeef5a3db2f132c82e05f64 Textures/MenuGr.utx?classic
-  0a505f70f98c86065cdea045743f177869093e3f8bba71d8bf7a1d7375314379 Textures/MenuGr.utx?gold
+  0a505f70f98c86065cdea045743f177869093e3f8bba71d8bf7a1d7375314379 Textures/MenuGr.utx?gog
   8643bbce650722fe31ef259aaf4650443de651ebe2f66541cae75e800b0a3afe Textures/Mine.utx
   f959a46c92dd61d8db05db74be3faabec9c785e58965ea6d5bee03be5aaaceec Textures/NaliCast.utx
   e68e5904a354336ad6463aad1f97db460384999e45968a55cc2cb6ed39627af9 Textures/NaliFX.utx
