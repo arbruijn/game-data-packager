@@ -10,10 +10,13 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - Support for new GoG package of 'Icewind Dale 2' [Edward Allcutt]
     - Support for new GOG packages of Leisure Suit Larry games [adetiste]
     - Support for GOG packages of Jedi games (Closes: #784913) [adetiste]
+    - Unreal: Add checksums for Unreal Gold v226b CD-ROM (Closes: #861316)
+      [smcv]
   * Enhancements and bug fixes:
+    - Fix exception thrown by CD ripping code [adetiste]
     - Promote --search and --no-search from per-game options to
       global options so they show in global --help (Closes: #848374) [smcv]
-    - Update man page [smcv]
+    - Update man page [smcv, adetiste]
     - Refresh French translation of man page [adetiste]
     - XCom-UFO: fix swapped file definitions,
                 add GOG url. (Closes: #856253) [R1dO]
@@ -21,15 +24,29 @@ game-data-packager (50) UNRELEASED; urgency=medium
       before attempting to build Arch/RPM packages [adetiste]
     - Bash completion: add --target-format & --target-distro [adetiste]
     - DotEmu online store is closing, remove all references [adetiste]
+    - Remove GOG Windows cruft from various games [adetiste]
+    - make-template: don't choke on v1 Zip files (Implode not implemented)
+      [adetiste]
+    - unzip: make --verbose work as expected [adetiste]
+    - AppArmor: Allow more kinds of device enumeration [smcv]
+    - build: Don't warn about being unable to derive one of several
+      alternatives [smcv]
   * Internal changes:
     - Fix typo in TODO [nyav] (Closes: #857880)
     - Use locale 'C.UTF-8' instead of 'C' in Makefile,
-      CPython will coerce it anyway (see PEP 538)
+      CPython will coerce it anyway (see PEP 538) [adetiste]
     - Use ImageMagick as a fallback when XCFTools are missing [adetiste]
     - Add a tool to detect outdated GoG packages [adetiste]
     - fix gdp-launcher for older pygobject [Ferdinand Thiessen]
+    - Fix cross-build [adetiste]
+    - TODO: sync with upcoming ScummVM 1.10.0 [adetiste]
+    - Add missing 'franchise:' tags [adetiste]
+    - .gitignore: Update for -runtime [smcv]
+    - integration: Allow skipping test while offline [smcv]
+    - unreal: Do lintian overrides from YAML, not from code [smcv]
+    - build: For each package, summarize what gaps we failed to fill [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Thu, 22 Dec 2016 16:43:05 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 30 Apr 2017 22:05:34 +0100
 
 game-data-packager (49) unstable; urgency=medium
 
