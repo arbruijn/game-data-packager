@@ -527,6 +527,9 @@ class Package(object):
         # archives actually used to built a package
         self.used_sources = set()
 
+        # Lintian overrides
+        self._lintian_overrides = set()
+
         for k in (
                 'aliases',
                 'architecture',
@@ -544,6 +547,7 @@ class Package(object):
                 'install_to',
                 'lang',
                 'langs',
+                'lintian_overrides',
                 'long_description',
                 'longname',
                 'mutually_exclusive',
@@ -679,6 +683,13 @@ class Package(object):
         self._aliases = set(value)
 
     @property
+    def lintian_overrides(self):
+        return self._lintian_overrides
+    @lintian_overrides.setter
+    def lintian_overrides(self, value):
+        self._lintian_overrides = set(value)
+
+    @property
     def install(self):
         return self._install
     @install.setter
@@ -745,6 +756,7 @@ class Package(object):
                 'better_versions',
                 'demo_for',
                 'gog',
+                'lintian_overrides',
                 'origin',
                 'rip_cd',
                 'specifics',

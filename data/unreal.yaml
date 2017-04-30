@@ -253,6 +253,13 @@ packages:
         $assets/game-data-packager-runtime/gdp-launcher
       $prefix/share/applications/unreal-gold.desktop:
         $assets/game-data-packager-runtime/unreal-gold.desktop
+    lintian_overrides:
+      - "binary-has-unneeded-section usr/lib/unreal*/System/* *"
+      - "binary-or-shlib-defines-rpath usr/lib/unreal*/System/* ."
+      - "embedded-library usr/lib/unreal*/System/*.bin: zlib"
+      - "hardening-no-fortify-functions usr/lib/unreal*/System/*"
+      - "shlib-with-non-pic-code usr/lib/unreal*/System/*.so"
+      - "spelling-error-in-binary usr/lib/unreal*/System/* * *"
 
   unreal-libfmod:
     version: 3.75+227i
@@ -270,6 +277,10 @@ packages:
     symlinks:
       $install_to/System/libfmod.so: $install_to/libfmod-3.75.so
       $install_to/System/libfmod-3.75.so: $install_to/libfmod-3.75.so
+    lintian_overrides:
+      - "binary-has-unneeded-section usr/lib/unreal/libfmod-3.75.so .comment"
+      - "hardening-no-fortify-functions usr/lib/unreal/libfmod-3.75.so"
+      - "hardening-no-relro usr/lib/unreal/libfmod-3.75.so"
 
   unreal-libmikmod2:
     # non-distributable because LGPL source code isn't included
@@ -290,6 +301,8 @@ packages:
       $install_to/System/libmikmod.so: $install_to/libmikmod.so.2.0.4
       $install_to/System/libmikmod.so.2: $install_to/libmikmod.so.2.0.4
       $install_to/System/libmikmod.so.2.0.4: $install_to/libmikmod.so.2.0.4
+    lintian_overrides:
+      - "embedded-library usr/lib/unreal/libmikmod.so.2.0.4: libmikmod"
 
   unreal-classic:
     version: 227i

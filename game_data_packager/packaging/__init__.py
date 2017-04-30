@@ -168,7 +168,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def _get_pkglicensedir(self, package):
         return '/'.join((self.LICENSEDIR, package))
 
-    def override_lintian(self, destdir, package, tag, args):
+    def override_lintian(self, destdir, package, tag, args=None):
         pass
 
     def format_relations(self, relations):
