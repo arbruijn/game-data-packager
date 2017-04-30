@@ -24,11 +24,13 @@
   /sys/devices/system/cpu/{,**} r,
 
   # udev device enumeration
+  /dev/dri/ r,
   /etc/udev/udev.conf r,
   /run/udev/data/+pci:* r,
   /sys/bus/ r,
   /sys/class/ r,
   /sys/class/drm/ r,
+  /sys/devices/pci[0-9]*/**/config r,
   /sys/devices/pci[0-9]*/**/uevent r,
   # character devices 226:x are DRI
   /run/udev/data/c226:* r,
