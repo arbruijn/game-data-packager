@@ -39,7 +39,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - Use ImageMagick as a fallback when XCFTools are missing [adetiste]
     - Add a tool to detect outdated GoG packages [adetiste]
     - fix gdp-launcher for older pygobject [Ferdinand Thiessen]
-    - Fix cross-build [adetiste]
+    - Fix cross-build & argument checking (Closes: #857980) [adetiste]
     - TODO: sync with upcoming ScummVM 1.10.0 [adetiste]
     - Add missing 'franchise:' tags [adetiste]
     - .gitignore: Update for -runtime [smcv]

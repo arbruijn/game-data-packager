@@ -174,7 +174,10 @@ def run_command_line():
     dumb_parser.add_argument('game', type=str, nargs='?')
     dumb_parser.add_argument('paths', type=str, nargs='*')
     dumb_parser.add_argument('-h', '--help', action='store_true', dest='h')
-    g = dumb_parser.parse_args().game
+    try:
+        g = dumb_parser.parse_args().game
+    except TypeError:
+        g = None
     zip = os.path.join(DATADIR, 'vfs.zip')
     if g is None:
         games = load_games()
