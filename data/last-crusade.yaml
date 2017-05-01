@@ -15,6 +15,8 @@ packages:
       id: 32310
       path: "common/Indiana Jones and the Last Crusade"
       #XXX: 00.lfl is included in "Indiana Jones and the Last Crusade.exe"
+    gog:
+      url: indiana_jones_and_the_last_crusade
     install:
     - 00.lfl
     - 01.lfl

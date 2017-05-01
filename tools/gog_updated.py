@@ -36,14 +36,23 @@ def decode_filename(archive):
 print('# Reading data from YAML...')
 for name, game in load_games().items():
     game.load_file_data()
+    has_tags = has_archive = False
+    for package in game.packages.values():
+        gog = package.gog or game.gog
+        if 'url' in gog:
+            has_tags = True
     for filename,f in game.files.items():
         if filename.startswith('setup_') and filename.endswith('.exe'):
+            has_archive = True
             _, supported, version = decode_filename(filename)
             if '.' not in version:
                 # ancient GOG packages
                 continue
             if LooseVersion(version) > LooseVersion(yaml_files.get(supported, '0')):
                 yaml_files[supported] = version
+    if has_tags != has_archive:
+        print('GOG metadata not in sync for %s. (has_tags: %s, has_archive: %s)'
+              % (name, has_tags, has_archive))
 
 print('# Reading data from LGOGDOWNLOADER...')
 cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')

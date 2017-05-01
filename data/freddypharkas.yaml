@@ -7,6 +7,8 @@ wiki: Freddy_Pharkas
 packages:
   freddy-pharkas-cd-data:
     version: '1.000'
+    gog:
+      url: freddy_pharkas_frontier_pharmacist
     install:
     - cd assets
     - version

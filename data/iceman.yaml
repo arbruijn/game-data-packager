@@ -7,6 +7,8 @@ wiki: "Codename:_ICEMAN"
 packages:
   iceman-data:
     version: '1.023'
+    gog:
+      url: codename_iceman
     install:
     - assets
 

@@ -9,6 +9,8 @@ wiki: The_Dagger_of_Amon_Ra
 packages:
   laura-bow2-data:
     version: '1.1'
+    gog:
+      url: the_colonels_bequest
     optional:
     # squareish picture, could be converted in a .png icon
     - laurt.bmp
