@@ -26,10 +26,8 @@ import zipfile
 from . import (load_games)
 from .config import (read_config)
 from .data import (ProgressCallback)
-from .gog import (run_gog_meta_mode)
 from .packaging import (get_packaging_system)
 from .paths import (DATADIR)
-from .steam import (run_steam_meta_mode)
 from .util import (human_size)
 from .version import (FORMAT, DISTRO)
 
@@ -292,9 +290,11 @@ def run_command_line():
                 sys.exit(2)
 
     if parsed.shortname == 'steam':
+        from .steam import (run_steam_meta_mode)
         run_steam_meta_mode(parsed, games)
         return
     elif parsed.shortname == 'gog':
+        from .gog import (run_gog_meta_mode)
         run_gog_meta_mode(parsed, games)
         return
     elif parsed.shortname in games:
