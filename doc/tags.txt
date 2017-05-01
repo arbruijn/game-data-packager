@@ -68,6 +68,7 @@ packages:
     optional: list
     doc: list
     license: list
+    lintian_overrides: list of string
 
 files:
   <file>:
