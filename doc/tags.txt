@@ -16,6 +16,7 @@ gog:
   pp: string (hash)
   game: string
   path: string (prefix)
+  removed: string or 'True'
 try_repack_from: list
 missing_langs: list
 
@@ -57,6 +58,7 @@ packages:
       pp: string (hash)
       game: string
       path: string (prefix)
+      removed: string or 'True'
     steam:
       id: int
       path: string

@@ -32,6 +32,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - AppArmor: Allow more kinds of device enumeration [smcv]
     - build: Don't warn about being unable to derive one of several
       alternatives [smcv]
+    - Tag games not available for sale anymore (Closes: #810059) [adetiste]
   * Internal changes:
     - Fix typo in TODO [nyav] (Closes: #857880)
     - Use locale 'C.UTF-8' instead of 'C' in Makefile,

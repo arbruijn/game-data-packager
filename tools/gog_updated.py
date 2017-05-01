@@ -36,10 +36,12 @@ def decode_filename(archive):
 print('# Reading data from YAML...')
 for name, game in load_games().items():
     game.load_file_data()
-    has_tags = has_archive = False
+    has_tags = has_archive = is_removed = False
     for package in game.packages.values():
         gog = package.gog or game.gog
-        if 'url' in gog:
+        if 'removed' in gog:
+            is_removed = True
+        elif 'url' in gog:
             has_tags = True
     for filename,f in game.files.items():
         if filename.startswith('setup_') and filename.endswith('.exe'):
@@ -50,7 +52,7 @@ for name, game in load_games().items():
                 continue
             if LooseVersion(version) > LooseVersion(yaml_files.get(supported, '0')):
                 yaml_files[supported] = version
-    if has_tags != has_archive:
+    if has_tags != has_archive and not is_removed:
         print('GOG metadata not in sync for %s. (has_tags: %s, has_archive: %s)'
               % (name, has_tags, has_archive))
 
