@@ -31,6 +31,9 @@ class UnrealTask(PackagingTask):
         if package.name == 'unreal-data':
             with TemporaryUmask(0o022):
                 self.__convert_logo(destdir, package, 'skaarj_logo.jpg')
+        elif package.name == 'ut99-data':
+            with TemporaryUmask(0o022):
+                self.__convert_logo(destdir, package, 'ut99.gif')
 
     def __add_manifest(self, package, destdir):
         # A real Manifest.ini is much larger than this, but this is
