@@ -248,14 +248,13 @@ for game in games:
     html.write('</tr>\n')
 
 # TOTAL
-html.write('<tr><td colspan=%d><b>Total</b></td>\n' % len(SHOPS))
+html.write('<tr><td colspan=4><b>Total</b></td>\n')
 for lang in langs_order:
     html.write('  <td><b>%i</b></td>\n' % langs[lang])
 
 html.write('  <td><b>%i</b></td>\n' % demos)
 
-html.write('''
-<td colspan=4>&nbsp;</td>
+html.write('''<td colspan=%s>&nbsp;</td>
 </tr>
 </table>
 <ul>
@@ -264,7 +263,7 @@ html.write('''
 </ul>
 </body>
 </html>
-'''
+''' % len(SHOPS)
 )
 
 html.close()
