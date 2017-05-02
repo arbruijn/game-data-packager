@@ -756,9 +756,7 @@ groups:
       1085      d5cd0b80d7eab545503c764b6cb6112e System/BossSkins.int
       6721      11e2573d4ecee2ec42d18ee9d2c0d520 System/Botpack.int?436Linux
       3465      a37ebfd81d3aa4d909491f9fd6eee3e7 System/CommandoSkins.int
-      5178      269387486c5ba9c4feef35e55e1da2e4 System/Engine.int?436Linux
       4199      ce6656d780d535babc0c544dbc03c17e System/FCommandoSkins.int
-      448       4c6ef96e25949fbb2d9a923506cb36b4 System/GlideDrv.int?436Linux
       389       7dd9fdb372c5ffb227434911efff2ceb System/License.int
       2045      8ca5b5f09bcca17d7683826bfa08116a System/Manifest.int?436Linux
       598       e1e744f2463016c1077a594937ce35c7 System/SDLGLDrv.int?436
@@ -807,8 +805,10 @@ groups:
     group_members: |
       919164    d3e3853484e2a99b51963cde321c5ed1 System/Core.so?436
       1437284   eb51065b0a691ab1fb7908f876d3d738 System/Editor.so?436
+      5178      269387486c5ba9c4feef35e55e1da2e4 System/Engine.int?436Linux
       2067076   3b59effab344608283fe9f18c0bd8fbf System/Engine.so?436
       105740    66bae127fffad2b19c33607768c53645 System/Fire.so?436
+      448       4c6ef96e25949fbb2d9a923506cb36b4 System/GlideDrv.int?436Linux
       345392    34e5a3f5ba9fed4afcfeedc782fc2f5e System/IpDrv.so?436
       63108     b7b1761aa1a65345a3a926ec2bb75d84 System/NullDrv.so?436
       51944     db9807a35abdec499574dabb7b3cf00e System/NullRender.so?436
