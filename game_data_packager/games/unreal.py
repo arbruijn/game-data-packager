@@ -35,6 +35,10 @@ class UnrealTask(PackagingTask):
             with TemporaryUmask(0o022):
                 self.__convert_logo(destdir, package, 'ut99.gif')
 
+        if package.name in ('unreal-gold', 'unreal-classic', 'ut99'):
+            with TemporaryUmask(0o022):
+                self.__add_manifest(package, destdir)
+
     def __add_manifest(self, package, destdir):
         # A real Manifest.ini is much larger than this, but this is
         # enough to identify the version.
@@ -50,9 +54,16 @@ class UnrealTask(PackagingTask):
                 groups = (('UnrealGold', package.name, package.version),
                         ('Unreal Gold', package.name, package.version))
                 sample_file = 'System\\UnrealLinux.ini'
-            else:
+            elif package.name == 'unreal-classic':
                 groups = (('Unreal', package.name, package.version),)
                 sample_file = 'System\\UnrealLinux.ini'
+            elif package.name == 'ut99':
+                # The unofficial patches after 436 do not update the manifest
+                groups = (('UnrealTournament', package.name, '436'),)
+                sample_file = 'System\\UnrealTournament.ini'
+            else:
+                raise AssertionError('Method should not be called for this '
+                        'package')
 
             lines = ['[Setup]', 'MasterProduct=' + groups[0][0]]
 
