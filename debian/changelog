@@ -1,4 +1,4 @@
-game-data-packager (50) UNRELEASED; urgency=medium
+game-data-packager (50) experimental; urgency=medium
 
   * New game support:
     - King's Quest VII: The Princeless Bride [adetiste]
@@ -49,7 +49,7 @@ game-data-packager (50) UNRELEASED; urgency=medium
     - build: For each package, summarize what gaps we failed to fill [smcv]
     - lazy loading of GOG & Steam modules to speed up startup [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 30 Apr 2017 22:05:34 +0100
+ -- Simon McVittie <smcv@debian.org>  Wed, 03 May 2017 07:10:24 +0100
 
 game-data-packager (49) unstable; urgency=medium
 
