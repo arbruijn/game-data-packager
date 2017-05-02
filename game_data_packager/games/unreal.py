@@ -33,7 +33,7 @@ class UnrealTask(PackagingTask):
                 self.__convert_logo(destdir, package, 'skaarj_logo.jpg')
         elif package.name == 'ut99-data':
             with TemporaryUmask(0o022):
-                self.__convert_logo(destdir, package, 'ut99.gif')
+                self.__convert_logo(destdir, package, 'ut99.png')
 
         if package.name in ('unreal-gold', 'unreal-classic', 'ut99'):
             with TemporaryUmask(0o022):
