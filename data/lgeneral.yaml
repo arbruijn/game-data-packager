@@ -19,6 +19,9 @@ packages:
     # The actual game files are converted by lgc-pg, in Python code.
     install:
     - pg-data.tar.gz
+    # this file is timestamped but will never change (we have hashes)
+    lintian_overrides:
+    - package-contains-timestamped-gzip usr/share/games/lgeneral/pg-data.tar.gz
 
 files:
   pg-data.tar.gz:
