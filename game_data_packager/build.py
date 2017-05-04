@@ -782,6 +782,7 @@ class PackagingTask(object):
                             logger.warning("File doesn't have expected size"
                                            " (%s vs %s), skipping %s",
                                            size, wanted.size, url)
+                            self.download_failed.add(url)
                             continue
 
                         if self.save_downloads is not None:
