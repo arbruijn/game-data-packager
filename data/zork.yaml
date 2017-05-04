@@ -107,11 +107,11 @@ files:
     look_for: [zork0.dat,zork0.z6,zork0.zip]
   zork1.z3:
     alternatives:
-    - zork1.z3_zip
-    - zork1.z3_alt
-  zork1.z3_zip:
+    - zork1.z3?zip
+    - zork1.z3?alt
+  zork1.z3?zip:
     look_for: [zork1.dat,zork1.z3,zork1.zip]
-  zork1.z3_alt:
+  zork1.z3?alt:
     look_for: [zork1.dat,zork1.z3,zork1.zip]
   zork2.z3:
     look_for: [zork2.dat,zork2.z3,zork2.zip]
@@ -130,7 +130,7 @@ files:
     unpack:
       format: zip
     provides:
-    - zork1.z3_zip
+    - zork1.z3?zip
     - readme_zork1.txt
   readme_zork1.txt:
     distinctive_name: false
@@ -168,7 +168,7 @@ files:
       - beyondzo.dat
       - planetfa.dat
     provides:
-    - zork1.z3_zip
+    - zork1.z3?zip
     - zork2.z3
     - zork3.z3
     - beyondzo.z5
@@ -189,7 +189,7 @@ files:
       - data/zork1.dat
       - manual.pdf
     provides:
-    - zork1.z3_zip
+    - zork1.z3?zip
     - manual.pdf?zork1
 
   setup_zork2_2.1.0.17.exe:
@@ -255,7 +255,7 @@ groups:
 
 size_and_md5: |
   # version provided at http://www.infocom-if.org/
-  92160     b732a93a6244ddd92a9b9a3e3a46c687 zork1.z3_zip
+  92160     b732a93a6244ddd92a9b9a3e3a46c687 zork1.z3?zip
   4711      cbe6b6895418efffd7889b3f8152c1da readme_zork1.txt
   82160     f6dd915ea7315985536efb39154f3433 zork1.zip
 
@@ -268,7 +268,7 @@ size_and_md5: |
   77155     c1a15e9c56267366fa54476baa6fb7d4 zork3.zip
 
   # some alternative version
-  84992     4a0f76b9014a4c407520920710c42588 zork1.z3_alt
+  84992     4a0f76b9014a4c407520920710c42588 zork1.z3?alt
 
   # 3 extra games sold in the GOG bundle
   276480    743c4a97b9c85d89d85d4f1e8e8bfe85 beyondzo.z5
@@ -297,8 +297,8 @@ sha1sums: |
   9a1d7dff71e1a571295c81439ffe706460af03fb  zork0.z6
   d4a8a4e15c22617b419cffb12b7e73c465e41472  zork0.blb
 
-  e05781fc76d87985ceb23a62c0c71843147a3099  zork1.z3_alt
-  70b9e127569a66ac8dc005395e9deccc52e84056  zork1.z3_zip
+  e05781fc76d87985ceb23a62c0c71843147a3099  zork1.z3?alt
+  70b9e127569a66ac8dc005395e9deccc52e84056  zork1.z3?zip
   c0792003a0f4f9ae5f7d058c95142ad2cb052e16  zork1.zip
   ca4667b30f5c50474da707d276cbbb4be35ee90b  zork2.z3
   d4c4be791e6bbb97f486b317a6631c9e92a93b79  zork2.zip
@@ -325,7 +325,7 @@ sha1sums: |
   68dc01693cb5d3d04c7f813c08389d3c91902932  readme.txt?ztuu
 
 sha256sums: |
-  0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd  zork1.z3_zip
+  0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd  zork1.z3?zip
   645027fb189ba8fd30daecca609e68e2bf2337b76e7b4f925ccf58778f3eac40  zork1.zip
   abf145d22371f825f13388587d92632bcde90582698f774b896b123a90e1fb1e  zork2.z3
   7c360a14ec61d8e8f265e1aa99a13487c5e0f016a752e4b32314405a0e9ffea0  zork2.zip
