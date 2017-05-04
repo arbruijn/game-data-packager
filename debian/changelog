@@ -1,9 +1,11 @@
 game-data-packager (51) UNRELEASED; urgency=medium
 
+  * New game support:
+    - Commander Keen: Goodbye Galaxy [skitt]
   * Enhancements and bug fixes:
     - Only try once to download files which have changed [adetiste]
 
- -- Simon McVittie <smcv@debian.org> Thu, 04 May 2017 10:21:26
+ -- Simon McVittie <smcv@debian.org>  Thu, 04 May 2017 10:21:26 +0100
 
 game-data-packager (50) experimental; urgency=medium
 
