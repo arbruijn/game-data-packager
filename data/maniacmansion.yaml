@@ -369,10 +369,6 @@ files:
     - 00.lfl?fr
     - 00.lfl?fr_alt
     install_as: 00.lfl
-  00.lfl?fr:
-    look_for: [00.lfl]
-  00.lfl?fr_alt:
-    look_for: [00.lfl]
   # bunch of x'CE' instead of x'CD' at x0315 till x033E
 
 size_and_md5: |
