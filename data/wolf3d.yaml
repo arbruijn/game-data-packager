@@ -200,10 +200,8 @@ files:
     - gamemaps.wl6?1.2
 
   maphead.wl6?1.1:
-    look_for: [maphead.wl6]
     unsuitable: Wolfenstein 3D v1.4 or v1.2 is required, this file is from v1.1
   gamemaps.wl6?1.1:
-    look_for: [gamemaps.wl6]
     unsuitable: Wolfenstein 3D v1.4 or v1.2 is required, this file is from v1.1
 
   setup_wolfenstein3d_2.0.0.4.exe:
