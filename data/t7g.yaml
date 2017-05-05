@@ -42,10 +42,6 @@ files:
     alternatives:
     - at.gjd?gog
     - at.gjd?alt
-  at.gjd?gog:
-    look_for: [at.gjd]
-  at.gjd?alt:
-    look_for: [at.gjd]
 
   setup_the_7th_guest_2.0.0.17.exe:
     unpack:
