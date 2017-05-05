@@ -1,7 +1,7 @@
 game-data-packager (51) UNRELEASED; urgency=medium
 
   * New game support:
-    - Commander Keen: Goodbye Galaxy [skitt]
+    - Commander Keen: Goodbye Galaxy (part of #786501) [skitt]
   * Enhancements and bug fixes:
     - Only try once to download files which have changed [adetiste]
 

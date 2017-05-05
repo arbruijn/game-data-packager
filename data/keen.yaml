@@ -1,6 +1,7 @@
 ---
 longname: "Commander Keen"
 franchise: "Commander Keen"
+genre: Platformer
 
 packages:
   keen4-data:
