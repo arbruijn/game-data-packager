@@ -120,11 +120,9 @@ files:
 
   # DEMO
   logo.bmp?demo:
-    look_for: [logo.bmp]
     install_as: misc/logo.bmp
 
   Setup1.cab?en:
-    look_for: [Setup1.cab]
     unpack:
       format: cabextract
     provides:
@@ -135,7 +133,6 @@ files:
     provides:
     - sfx.pak?demo
   Setup3.cab?en:
-    look_for: [Setup3.cab]
     unpack:
       format: cabextract
     provides:
@@ -172,13 +169,11 @@ files:
     - loc.pak?demo_en
 
   Setup1.cab?fr:
-    look_for: [Setup1.cab]
     unpack:
       format: cabextract
     provides:
     - data.pak?demo_latin
   Setup3.cab?fr:
-    look_for: [Setup3.cab]
     unpack:
       format: cabextract
     provides:
@@ -196,19 +191,16 @@ files:
     - loc.pak?demo_fr
 
   Setup1.cab?de:
-    look_for: [Setup1.cab]
     unpack:
       format: cabextract
     provides:
     - data.pak?demo_latin
   Setup2.cab?de:
-    look_for: [Setup2.cab]
     unpack:
       format: cabextract
     provides:
     - sfx.pak?demo
   Setup3.cab?de:
-    look_for: [Setup3.cab]
     unpack:
       format: cabextract
     provides:
