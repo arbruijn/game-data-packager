@@ -4,6 +4,8 @@ longname: "Conquests of Camelot: The Search for the Grail"
 copyright: © 1990 Sierra
 plugin: scummvm_common
 wiki: Conquests_of_Camelot
+gog:
+  url: conquests_of_camelot
 
 packages:
   conquests-of-camelot-data:

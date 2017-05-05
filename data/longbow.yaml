@@ -18,6 +18,8 @@ packages:
   conquests-of-the-longbow-v11-data:
     provides: conquests-of-the-longbow-data
     version: '1.1'
+    gog:
+      url: conquests_of_the_longbow
     install:
     - assets v1.1
 
