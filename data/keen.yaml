@@ -55,7 +55,7 @@ files:
     - gamemaps.ck6?1.4
     - gamemaps.ck6?1.5
 
-# this file is smaller than 4keen.zip,
+# this file is smaller than CK4SW14.SHR from 4keen.zip,
 # so GDP will always try to download this one first
   4keen14.zip:
     download: http://spatang.com/files/4keen14.zip
