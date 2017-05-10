@@ -831,7 +831,8 @@ class PackagingTask(object):
             provider = self.game.files[provider_name]
 
             # don't bother if we wouldn't be able to unpack it anyway
-            if not self.check_unpacker(provider):
+            if not self.check_unpacker(provider, log_as_warning=
+                          self.file_status[wanted.name] is FillResult.IMPOSSIBLE):
                 continue
 
             # recurse to unpack or (see whether we can) download the provider
@@ -1642,6 +1643,7 @@ class PackagingTask(object):
         except DownloadNotAllowed:
             logger.error('Unable to complete any packages because ' +
                     'downloading missing files was not allowed.')
+            self.log_missing_tools()
             raise SystemExit(1)
         except DownloadsFailed:
             # we already logged an error
@@ -2176,7 +2178,7 @@ class PackagingTask(object):
                  return
         return
 
-    def check_unpacker(self, wanted):
+    def check_unpacker(self, wanted, log_as_warning):
         if not wanted.unpack:
             return True
 
@@ -2203,8 +2205,14 @@ class PackagingTask(object):
                 self.builder_packaging.is_installed('unace-nonfree')):
             return True
 
-        logger.warning('cannot unpack "%s": tool "%s" is not ' +
-                       'installed', wanted.name, fmt)
+
+        if log_as_warning:
+            logger.warning('cannot unpack "%s": tool "%s" is not ' +
+                           'installed', wanted.name, fmt)
+        else:
+            logger.info('cannot unpack "%s": tool "%s" is not ' +
+                        'installed', wanted.name, fmt)
+
         self.missing_tools.add(fmt)
         self.unpack_tried.add(wanted.name)
         return False

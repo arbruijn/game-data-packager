@@ -4,6 +4,9 @@ game-data-packager (51) UNRELEASED; urgency=medium
     - Commander Keen: Goodbye Galaxy (part of #786501) [skitt]
   * Enhancements and bug fixes:
     - Only try once to download files which have changed [adetiste]
+  * Enhancements and bug fixes:
+    - Lower 'warning' message to 'info' about missing exotic unpacker
+      if needed assets can found in other downloadable archives [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 04 May 2017 10:21:26 +0100
 
