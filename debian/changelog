@@ -3,8 +3,8 @@ game-data-packager (51) UNRELEASED; urgency=medium
   * New game support:
     - Commander Keen: Goodbye Galaxy (part of #786501) [skitt]
   * Enhancements and bug fixes:
-    - Only try once to download files which have changed [adetiste]
-  * Enhancements and bug fixes:
+    - If a downloadable file does not have the expected content, do not
+      try to download it from the same URL again [adetiste]
     - Lower 'warning' message to 'info' about missing exotic unpacker
       if needed assets can found in other downloadable archives [adetiste]
 
