@@ -7,6 +7,8 @@ game-data-packager (51) UNRELEASED; urgency=medium
       try to download it from the same URL again [adetiste]
     - Lower 'warning' message to 'info' about missing exotic unpacker
       if needed assets can found in other downloadable archives [adetiste]
+    - Make .crc files in Doom 3 BFG optional. Not all versions have them
+      (Closes: #862432) [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 04 May 2017 10:21:26 +0100
 
