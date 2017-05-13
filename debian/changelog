@@ -1,7 +1,9 @@
-game-data-packager (51) UNRELEASED; urgency=medium
+game-data-packager (51) experimental; urgency=medium
 
   * New game support:
-    - Commander Keen: Goodbye Galaxy (part of #786501) [skitt]
+    - Commander Keen: Goodbye Galaxy, including
+      Secret of the Oracle (ck4), The Armageddon Machine (ck5) and
+      Aliens Ate My Babysitter (ck6) (part of #786501) [skitt]
   * Enhancements and bug fixes:
     - If a downloadable file does not have the expected content, do not
       try to download it from the same URL again [adetiste]
@@ -9,8 +11,16 @@ game-data-packager (51) UNRELEASED; urgency=medium
       if needed assets can found in other downloadable archives [adetiste]
     - Make .crc files in Doom 3 BFG optional. Not all versions have them
       (Closes: #862432) [smcv]
+    - Add metadata indicating that Conquests of Camelot and Conquests of
+      the Longbow can be obtained from GOG [adetiste]
+    - Cope with hexen2demo_nov1997-linux-i586.tgz having been modified on
+      the server. The changes do not affect the parts we repackage.
+      [adetiste]
+  * Internal changes:
+    - Remove many unnecessary look_for directives that are implied
+      by the special case that ?suffix is removed [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Thu, 04 May 2017 10:21:26 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 13 May 2017 22:26:01 +0100
 
 game-data-packager (50) experimental; urgency=medium
 
