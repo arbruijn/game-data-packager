@@ -1,3 +1,11 @@
+game-data-packager (52) UNRELEASED; urgency=medium
+
+  * Enhancements and bug fixes:
+    - Fix a potential crash during data loading by initializing
+      WantedFile.provides_files correctly [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Sun, 14 May 2017 13:52:42 +0100
+
 game-data-packager (51) experimental; urgency=medium
 
   * New game support:

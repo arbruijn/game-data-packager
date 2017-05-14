@@ -180,7 +180,7 @@ class WantedFile(HashedFile):
         self.license = False
         self._look_for = None
         self._provides = set()
-        self.provides_files = None
+        self.provides_files = set()
         self._size = None
         self.unpack = None
         self.unsuitable = None
