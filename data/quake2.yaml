@@ -130,12 +130,12 @@ packages:
     expansion_for: quake2-full-data
     architecture: any
     install_to: $assets/quake2
-    version: "2.04"
+    version: "2.05"
     install:
-    - quake2-xatrix-2.04.tar.xz
-    - quake2-xatrix-2.04/CHANGELOG
-    - quake2-xatrix-2.04/LICENSE
-    - quake2-xatrix-2.04/README
+    - quake2-xatrix-2.05.tar.xz
+    - quake2-xatrix-2.05/CHANGELOG
+    - quake2-xatrix-2.05/LICENSE
+    - quake2-xatrix-2.05/README
     - xatrix data
     optional:
       - xatrix videos
@@ -348,7 +348,7 @@ files:
     - ctf.txt
     - readme.txt
 
-  quake2-xatrix-2.04/CHANGELOG:
+  quake2-xatrix-2.05/CHANGELOG:
     distinctive_name: false
     # Contrary to normal Debian policy, we don't compress this. It would
     # make the checksum non-deterministic, and Quake II is large enough
@@ -358,14 +358,14 @@ files:
     - CHANGELOG
     - game_code_changelog.txt
 
-  quake2-xatrix-2.04/LICENSE:
+  quake2-xatrix-2.05/LICENSE:
     distinctive_name: false
     install_as: game_code_license.txt
     look_for:
     - LICENSE
     - game_code_license.txt
 
-  quake2-xatrix-2.04/README:
+  quake2-xatrix-2.05/README:
     distinctive_name: false
     install_as: game_code_readme.txt
     look_for:
@@ -487,14 +487,14 @@ files:
     - release.txt
     - data_release.txt
 
-  quake2-xatrix-2.04.tar.xz:
-    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.04.tar.xz
+  quake2-xatrix-2.05.tar.xz:
+    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.05.tar.xz
     unpack:
       format: tar.xz
     provides:
-    - quake2-xatrix-2.04/CHANGELOG
-    - quake2-xatrix-2.04/LICENSE
-    - quake2-xatrix-2.04/README
+    - quake2-xatrix-2.05/CHANGELOG
+    - quake2-xatrix-2.05/LICENSE
+    - quake2-xatrix-2.05/README
 
   quake2-rogue-2.03.tar.xz:
     download: http://deponie.yamagi.org/quake2/quake2-rogue-2.03.tar.xz
@@ -1219,7 +1219,7 @@ groups:
 
   misc: |
     240152    172ae099dedb509e06dde1510835c07d quake2-rogue-2.03.tar.xz
-    189340    a2290b32c608566d06c6e616a92fc8ef quake2-xatrix-2.04.tar.xz
+    189888    3a0cb883c67c30748f62c9658ff6f225 quake2-xatrix-2.05.tar.xz
     7325053   0c393439252e16942a4b1093c8fa6c4d dm_64.tar.gz
     337884    03ab8b183d8f6be62fce6fda5d71f93f match1.tar.gz
     789684    43a31cf52b7281ea263d1020a9aedca6 baseq2/pak3.pak
@@ -1234,15 +1234,15 @@ groups:
     license: true
     group_members: |
       18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.03/LICENSE
-      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.04/LICENSE
+      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.05/LICENSE
 
   misc docs:
     doc: true
     group_members: |
       1583      71498ca1d00f06f1492d6b73ba120ea4 quake2-rogue-2.03/CHANGELOG
       1830      2631caa043d0e1137d4aa6bce61a3aaa quake2-rogue-2.03/README
-      1627      3a0aeda0dbd11700c6f581fc02a10ece quake2-xatrix-2.04/CHANGELOG
-      2048      d33dbccc7a0a0d8484b508ab1e86b913 quake2-xatrix-2.04/README
+      1908      3f06870058c51526070e79538ebec197 quake2-xatrix-2.05/CHANGELOG
+      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.05/README
       787       917611eec2f2f699b1b0ca149ac66244 readme-dm64.txt
 
       # Alternate files also shipped by Steam: the diff is small and only in
@@ -1644,10 +1644,7 @@ sha256sums: |
   fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.03/LICENSE
   504202a701f384416a5e2084e887574f0ac4d452501e4c7043fa3e919382e632  quake2-rogue-2.03/README
 
-  43c445953d60735b722486d5f220059ec2d6da83d008b8134e69e57d9ac087cf  quake2-xatrix-2.04.tar.xz
-  7cfc98e0ed1ecca1ec0bdf57b94d4c9dabb5534d2958e8922e2a5ef06e91d86f  quake2-xatrix-2.04/CHANGELOG
-  08b18fa33e26976e9e60e2ae87d35d19aeea263d80e5c30c07d3a55c3ae37797  quake2-xatrix-2.04/LICENSE
-  efcdc9fe0c8d183ce24cb8426ed686a0e3ca09eee7fe055652ac9e87009a1cc4  quake2-xatrix-2.04/README
+  5615c87db9d3a45c076db5dd04861090c146ba1b4f40238d79b8755df993a401  quake2-xatrix-2.05.tar.xz
 
   e9011ba63be06b79c45000701ca6881c29a8a5bd49f56bf824988daac2e177a8  3.20_changes.txt
   3649016f324b334f1c4a55d7c20f4d30532f1727d9388bc1064fda191353f667  baseq2/maps.lst
