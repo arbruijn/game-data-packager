@@ -1,7 +1,7 @@
 game-data-packager (53) UNRELEASED; urgency=medium
 
   * Support for new languages and versions:
-    - Update of Quake II: The Reckoning to version 2.05 [adetiste]
+    - Update Quake II: The Reckoning (xatrix) to version 2.05 [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
 
