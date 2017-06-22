@@ -929,7 +929,15 @@ class PackagingTask(object):
                             provider_name + '.d')
                     mkdir_p(tmpdir)
                     arg = 'x' if self.verbose else 'xq'
-                    check_call(['lha', arg, os.path.abspath(found_name)] +
+                    # workaround for real LHa as seen in Fedora/RPMfusion
+                    # that does not like seeing too many '?' or '.' in filenames
+                    src = os.path.abspath(found_name)
+                    if '?' in src:
+                        newsrc = os.path.join(self.get_workdir(),
+                                              os.path.basename(src).split('?')[0])
+                        os.symlink(src, newsrc)
+                        src = newsrc
+                    check_call(['lha', arg, src] +
                             list(to_unpack),
                             cwd=tmpdir)
                     self.consider_file_or_dir(tmpdir, provider=provider)
