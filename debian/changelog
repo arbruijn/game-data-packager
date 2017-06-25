@@ -12,6 +12,8 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - debian/copyright (for g-d-p and generated packages):
       Use https URL for Format [smcv]
     - debian/copyright: Sync Source with Vcs-Git [smcv]
+    - debian/copyright: Declare overall license to be GPL-2, not
+      GPL-2+ [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
 
