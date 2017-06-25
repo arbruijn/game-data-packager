@@ -11,6 +11,7 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - Declare compliance with Debian Policy 4.0.0 [smcv]
     - debian/copyright (for g-d-p and generated packages):
       Use https URL for Format [smcv]
+    - debian/copyright: Sync Source with Vcs-Git [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
 

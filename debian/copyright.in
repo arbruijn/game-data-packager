@@ -1,5 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Source: http://git.debian.org/?p=pkg-games/game-data-packager.git
+Source: https://anonscm.debian.org/git/pkg-games/game-data-packager.git
 License: GPL-2+
 
 Files: *
