@@ -4,9 +4,12 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - Update Quake II: The Reckoning (xatrix) to version 2.05 [adetiste]
     - Update Quake II: Ground Zero (rogue) to version 2.04 [smcv]
   * Enhancements and bug fixes:
+    - Improve instructions given when data files are missing [smcv]
     - Work around command line parsing of LHa decompressor as seen
       in Wheezy & RPMfusion; users of lhasa were not affected [adetiste]
     - quake4 AppArmor: Allow more device enumeration [smcv]
+    - quake series: Improve documentation for how to construct data
+      packages, and fix broken symlinks (Closes: #866875) [smcv]
   * Internal changes:
     - Declare compliance with Debian Policy 4.0.0 [smcv]
     - debian/copyright (for g-d-p and generated packages):
