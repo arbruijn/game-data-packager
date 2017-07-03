@@ -1,4 +1,5 @@
 ---
+game: quake
 dot_directory: null
 base_directories:
   - /usr/share/games/quake

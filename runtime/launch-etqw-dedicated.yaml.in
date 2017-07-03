@@ -1,4 +1,5 @@
 ---
+game: etqw
 binary_only: true
 engine: $prefix/lib/etqw/etqwded.x86
 required_files:

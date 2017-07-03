@@ -126,6 +126,7 @@ class Launcher:
         self.data = json.load(open('%s/launch-%s.json' % (RUNTIME_BUILT,
             self.id), encoding='utf-8'))
 
+        self.game = self.data.get('game', self.id)
         self.binary_only = self.data.get('binary_only', False)
         logger.debug('Binary-only: %r', self.binary_only)
         self.required_files = self.data['required_files']
@@ -446,6 +447,8 @@ class Launcher:
             else:
                 text = string.Template(text).safe_substitute(
                         distro=DISTRO,
+                        game=self.game,
+                        id=self.id,
                         name=self.name,
                         )
                 # strip single \n

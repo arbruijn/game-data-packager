@@ -1,4 +1,5 @@
 ---
+game: unreal
 binary_only: true
 required_files:
   - System/Core.so

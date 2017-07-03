@@ -1,4 +1,5 @@
 ---
+game: quake3
 dot_directory: ~/.q3a
 engines:
   - $prefix/lib/ioquake3/ioq3ded

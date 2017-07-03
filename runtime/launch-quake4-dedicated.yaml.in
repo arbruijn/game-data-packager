@@ -1,4 +1,5 @@
 ---
+game: quake4
 binary_only: true
 engine: $prefix/lib/quake4/q4ded.x86
 required_files:
