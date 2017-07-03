@@ -183,6 +183,9 @@ files:
     - vswap.wl1
     - vendor.doc
 
+  # https://archive.org/download/Wolfenstein3d/Wolfenstein3dV1.4sw1992apogeeSoftwareLtd.action.zip
+  # is also v1.4 shareware
+
   # full version v1.2
   w6patc12.zip:
     download:
