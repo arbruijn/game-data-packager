@@ -84,8 +84,8 @@ $(json_from_data): out/vfs/%.json: data/%.yaml tools/compile_yaml.py out/CACHEDI
 out/vfs.zip: $(json_from_data)
 	rm -f out/vfs.zip
 	chmod 0644 out/vfs/*
-	if [ -n "$(BUILD_DATE)" ]; then \
-		touch --date='$(BUILD_DATE)' out/vfs/*; \
+	if [ -n "$(SOURCE_DATE_EPOCH)" ]; then \
+		touch --date='@$(SOURCE_DATE_EPOCH)' out/vfs/*; \
 	fi
 	cd out/vfs && ls -1 | LC_ALL=C sort | \
 		env TZ=UTC zip ../vfs.zip -9 -X -q -@

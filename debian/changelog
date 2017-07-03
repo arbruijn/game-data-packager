@@ -23,6 +23,7 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - Build-depend on dbus and wrap dh_auto_build in dbus-run-session,
       so that Inkscape stops warning about inability to access the
       session bus [smcv]
+    - Makefile: Use SOURCE_DATE_EPOCH [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
 
