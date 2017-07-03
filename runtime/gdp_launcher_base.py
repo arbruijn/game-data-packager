@@ -127,6 +127,7 @@ class Launcher:
             self.id), encoding='utf-8'))
 
         self.game = self.data.get('game', self.id)
+        self.package = self.data.get('package', self.id)
         self.binary_only = self.data.get('binary_only', False)
         logger.debug('Binary-only: %r', self.binary_only)
         self.required_files = self.data['required_files']
@@ -452,6 +453,7 @@ class Launcher:
                         game=self.game,
                         id=self.id,
                         name=self.name,
+                        package=self.package,
                         )
                 # strip single \n
                 text = text.replace('\n\n', '\r\r').replace('\n', ' ')

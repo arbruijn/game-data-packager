@@ -14,5 +14,5 @@ game-data-packager -d ~/Downloads ${game} [PATH [PATH...]]
     Generate game data packages in ~/Downloads to install later
 
 For more details please run "game-data-packager ${game} --help"
-or see /usr/share/doc/${name}/README.${game}-data
+or see /usr/share/doc/${package}/README.${game}-data
 or the game-data-packager(6) manual page.

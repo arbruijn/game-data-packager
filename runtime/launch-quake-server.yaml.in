@@ -1,4 +1,5 @@
 ---
+package: quake-server
 game: quake
 dot_directory: null
 base_directories:

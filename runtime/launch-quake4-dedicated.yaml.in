@@ -1,4 +1,5 @@
 ---
+package: quake4-server
 game: quake4
 binary_only: true
 engine: $prefix/lib/quake4/q4ded.x86
