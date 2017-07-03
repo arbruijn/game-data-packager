@@ -10,6 +10,9 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - quake4 AppArmor: Allow more device enumeration [smcv]
     - quake series: Improve documentation for how to construct data
       packages, and fix broken symlinks (Closes: #866875) [smcv]
+    - etqw, quake4, unreal, ut99: Use missing-data.txt to provide
+      missing-engine.txt where the engine is part of the proprietary
+      data part (Closes: #842804) [smcv]
   * Internal changes:
     - Declare compliance with Debian Policy 4.0.0 [smcv]
     - debian/copyright (for g-d-p and generated packages):
