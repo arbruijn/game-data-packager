@@ -274,10 +274,10 @@ class Launcher:
                     break
             else:
                 self.run_error(
-                        '\n'.join(
-                            [self.load_text('missing-engine.txt',
-                                'Game engine missing, tried:')] +
-                            [expand(e) for e in self.engines]))
+                        self.load_text('missing-engine.txt',
+                            '\n'.join(
+                                ['Game engine missing, tried:'] +
+                            [expand(e) for e in self.engines])))
                 sys.exit(72)    # EX_OSFILE
 
         if self.dot_directory is not None:
