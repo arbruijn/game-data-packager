@@ -1,3 +1,6 @@
+Installing Quake 4 game data
+============================
+
 Use game-data-packager to build and install the quake4-data
 or quake4-de-data package.
 
@@ -11,3 +14,14 @@ other versions.
 
 Both packages depend on quake4-common-data and quake4-bin, which can
 also be built using game-data-packager.
+
+Typical uses:
+
+    game-data-packager -d ~/Downloads quake4 /path/to/search
+        Save the generated package to ~/Downloads to install later
+
+    game-data-packager --install quake4 /path/to/search
+        Install the generated package, do not save it for later
+
+For more details please see the output of "game-data-packager quake4 --help"
+or the game-data-packager(6) man page.
