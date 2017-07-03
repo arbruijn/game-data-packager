@@ -20,6 +20,9 @@ game-data-packager (53) UNRELEASED; urgency=medium
     - debian/copyright: Sync Source with Vcs-Git [smcv]
     - debian/copyright: Declare overall license to be GPL-2, not
       GPL-2+ [smcv]
+    - Build-depend on dbus and wrap dh_auto_build in dbus-run-session,
+      so that Inkscape stops warning about inability to access the
+      session bus [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
 

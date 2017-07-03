@@ -10,6 +10,7 @@ Uploaders:
  Simon McVittie <smcv@debian.org>,
 Build-Depends:
  bash-completion,
+ dbus,
  debhelper (>= 10~),
  dh-apparmor,
  dh-python,
