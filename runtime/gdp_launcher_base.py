@@ -438,7 +438,9 @@ class Launcher:
         raise AssertionError('os.execve should never return')
 
     def load_text(self, filename, placeholder):
-        for f in ('%s.%s' % (self.id, filename), filename):
+        for f in ('%s.%s' % (self.id, filename),
+                '%s.%s' % (self.game, filename),
+                filename):
             try:
                 path = os.path.join(RUNTIME_SOURCE, f)
                 text = open(path).read()
