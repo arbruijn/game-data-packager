@@ -1,4 +1,4 @@
-game-data-packager (53) UNRELEASED; urgency=medium
+game-data-packager (53) unstable; urgency=medium
 
   * Support for new languages and versions:
     - Update Quake II: The Reckoning (xatrix) to version 2.05 [adetiste]
@@ -24,8 +24,9 @@ game-data-packager (53) UNRELEASED; urgency=medium
       so that Inkscape stops warning about inability to access the
       session bus [smcv]
     - Makefile: Use SOURCE_DATE_EPOCH [smcv]
+  * Upload to unstable
 
- -- Simon McVittie <smcv@debian.org>  Mon, 12 Jun 2017 13:05:12 +0200
+ -- Simon McVittie <smcv@debian.org>  Wed, 05 Jul 2017 06:35:22 +0100
 
 game-data-packager (52) experimental; urgency=medium
 
