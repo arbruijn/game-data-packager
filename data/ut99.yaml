@@ -196,6 +196,7 @@ files:
       - System/Editor.int?436
       - System/IpDrv.int?436
       - System/IpServer.int?gold
+      - System/UTMenu.int?400
 
   data.tar.gz?436Linux-goty:
     unpack:
@@ -212,6 +213,7 @@ files:
       - System/IpServer.int?gold
       # with ".PATCH" extension
       - System/UnrealTournament.ini?436LinuxGL
+      - System/UTMenu.int?400
       - System/opengldrv.int?ut99
   Credits.tar.gz?436Linux:
     unpack:
@@ -768,7 +770,6 @@ groups:
       _         _                                System/SoldierSkins.int
       _         _                                System/Startup.int?ut99
       _         _                                System/UMenu.int?ut99
-      _         _                                System/UTMenu.int?400
       95        0eccd8818ae3f3ffc97111794461d5f6 System/Unreal.int
       _         _                                System/UnrealI.int?ut99
       88        782125b22dddaabaf07c1ff44b482683 System/UnrealIOrder.int?ut99
