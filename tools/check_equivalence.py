@@ -73,17 +73,19 @@ if __name__ == '__main__':
     for (name, game) in sorted(from_vfs.items()):
         print('# %s -----------------------------------------' % name)
 
-        game.load_file_data()
+        # Do this one without checking consistency, so that we can assert
+        # that skipping the consistency checks does not affect the outcome
+        game.load_file_data(check=False)
         ascii_safe(game.longname, force=True).encode('ascii')
         ascii_safe(game.help_text, force=True).encode('ascii')
         vfs_to_json = dump(game.to_data())
 
         json_game = from_json[name]
-        json_game.load_file_data()
+        json_game.load_file_data(check=True)
         json_to_json = dump(json_game.to_data())
 
         yaml_game = from_yaml[name]
-        yaml_game.load_file_data()
+        yaml_game.load_file_data(check=True)
         yaml_to_json = dump(yaml_game.to_data())
 
         if yaml_to_json != vfs_to_json:

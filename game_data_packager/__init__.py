@@ -594,7 +594,8 @@ class GameData(object):
                 current_group.apply_group_attributes(f)
                 current_group.group_members.add(f.name)
 
-    def load_file_data(self, use_vfs=USE_VFS):
+    def load_file_data(self, use_vfs=USE_VFS,
+            check=('GDP_UNINSTALLED' in os.environ)):
         if self.loaded_file_data:
             return
 
@@ -711,6 +712,9 @@ class GameData(object):
 
             if f.sha256 is not None:
                 self.known_sha256s.setdefault(f.sha256, set()).add(filename)
+
+        if not check:
+            return
 
         # check for different files that shares same md5 & look_for
         for file in self.known_md5s:
