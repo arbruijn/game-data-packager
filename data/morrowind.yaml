@@ -133,12 +133,14 @@ packages:
 
 files:
   Morrowind.ini?en_goty:
+    distinctive_name: false
     install_as: Morrowind.ini.orig
     look_for:
       - Morrowind.ini
       - Morrowind.ini.orig
 
   Morrowind.ini?fr:
+    distinctive_name: false
     install_as: Morrowind.ini.orig
     look_for:
       - Morrowind.ini
