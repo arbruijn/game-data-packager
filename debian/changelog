@@ -4,6 +4,7 @@ game-data-packager (54) UNRELEASED; urgency=medium
     - drbrain2, morrowind, ut99: Do not try to install two files to the
       same destination in the same package. This would result in one
       of them being included and the other being omitted. [smcv]
+    - Add a consistency check to prevent the above happening again [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Wed, 05 Jul 2017 08:31:13 +0100
 

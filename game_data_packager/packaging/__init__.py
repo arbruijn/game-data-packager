@@ -324,6 +324,37 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         raise NotImplementedError
 
+class NoPackaging(PackagingSystem):
+    """
+    A stub PackagingSystem used while checking consistency.
+    """
+
+    def __init__(self):
+        super(NoPackaging, self).__init__()
+        self._contexts = ('generic',)
+
+    def current_version(self, package):
+        return None
+
+    def available_version(self, package):
+        return None
+
+    def install_packages(self, packages, method=None, gain_root='su'):
+        pass
+
+    def build_package(self, per_package_dir, game, package,
+            destination, compress=True, md5sums=None, component=None):
+        pass
+
+    def format_relation(self, pr):
+        assert not pr.contextual
+        assert not pr.alternatives
+
+        if pr.version is not None:
+            return '%s (%s %s)' % (pr.package, pr.version_operator, pr.version)
+
+        return pr.package
+
 def get_packaging_system(format, distro=None):
     mod = 'game_data_packager.packaging.{}'.format(format)
     return importlib.import_module(mod).get_packaging_system(distro)

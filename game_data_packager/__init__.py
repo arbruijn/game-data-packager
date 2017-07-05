@@ -32,6 +32,7 @@ import yaml
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile)
+from .packaging import (NoPackaging)
 from .paths import (DATADIR, USE_VFS)
 from .util import ascii_safe
 from .version import (GAME_PACKAGE_VERSION)
@@ -778,6 +779,53 @@ class GameData(object):
             for file in package.install_files:
                 if self.files[file.name].filename == 'version':
                     assert package.version != GAME_PACKAGE_VERSION, package.name
+
+            might_install = {}
+
+            no_packaging = NoPackaging()
+
+            for wanted in (package.install_files | package.optional_files):
+                install_as = wanted.install_as
+                install_to = no_packaging.substitute(package.install_to,
+                        package.name)
+
+                if wanted.alternatives and install_as == '$alternative':
+                    batch = [self.files[alt] for alt in wanted.alternatives]
+                else:
+                    batch = [wanted]
+
+                # Do not add them to might_install immediately so that
+                # alternatives with install_as = '$alternative' are allowed to
+                # collide with each other (perhaps we have alternatives
+                # foo.dat?1.0, foo.dat?2.0 and foo_censored.dat - that's fine
+                # if we are never going to install both copies of foo.dat
+                # together)
+                batch_might_install = {}
+
+                for installable in batch:
+                    if installable.install_to is not None:
+                        install_to = no_packaging.substitute(
+                                installable.install_to, installable.name,
+                                install_to=install_to)
+
+                    if install_as == '$alternative':
+                        install_to = os.path.join(install_to.strip('/'),
+                                installable.install_as)
+                    else:
+                        install_to = os.path.join(install_to.strip('/'),
+                                install_as)
+
+                    if install_to in might_install:
+                        raise AssertionError(
+                                'Package {} tries to install both {} and '
+                                '{} as {}'.format(
+                                    package.name, installable.name,
+                                    might_install[install_to].name,
+                                    install_to))
+
+                    batch_might_install[install_to] = installable
+
+                might_install.update(batch_might_install)
 
         for filename, wanted in self.files.items():
             if wanted.unpack:
