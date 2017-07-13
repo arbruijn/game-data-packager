@@ -42,6 +42,7 @@ from .unpack import TarUnpacker
 from .unpack.auto import automatic_unpacker
 from .util import (
         check_output,
+        rm_rf,
         which,
         )
 
@@ -418,7 +419,7 @@ class GameData(object):
                  cwd=tmp)
         self.longname = log.split('\n')[0].split('"')[1]
         self.add_one_dir(os.path.join(tmp, 'app'), game=game, lang=guess_lang(exe))
-        os.system('rm -r ' + tmp)
+        rm_rf(tmp)
 
         self.add_archive(exe, lower=False)
         self.file_data[os.path.basename(exe)] = dict(unpack=dict(format='innoextract'),provides=['file1','file2'])
