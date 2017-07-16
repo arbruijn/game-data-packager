@@ -117,9 +117,10 @@ GOG = Gog()
 
 def run_gog_meta_mode(parsed, games):
     logger.info('Visit game-data-packager @ GOG.com: https://www.gog.com/mix/games_supported_by_debians_gamedatapackager')
+    packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")
-        logger.error("$ su -c 'apt-get install lgogdownloader innoextract'")
+        logger.error("$ su -c '%s lgogdownloader innoextract'" % ' '.join(packaging.INSTALL_CMD))
         return
 
     owned = GOG.owned_games()
@@ -132,7 +133,6 @@ def run_gog_meta_mode(parsed, games):
         owned = GOG.owned_games()
     logger.info("Found %d game(s) !" % len(owned))
 
-    packaging = get_native_packaging_system()
     found_games = set()
     found_packages = []
     for game, data in games.items():
