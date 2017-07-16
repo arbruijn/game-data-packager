@@ -6,8 +6,13 @@ game-data-packager (54) UNRELEASED; urgency=medium
       of them being included and the other being omitted. [smcv]
     - Add a consistency check to prevent the above happening again [smcv]
     - morrowind: Do not issue warnings about a modified Morrowind.ini [smcv]
-    - GOG: make distro agnostic the help text about missing
-      lgogdownload & innoextract utilities [adetiste]
+    - GOG: make the help text about missing lgogdownload and innoextract
+      utilities distro-agnostic [adetiste]
+    - If a source YAML file (from game-data-packager's source code) is
+      placed next to vfs.zip, load it preferentially. Add comments to
+      derived files (except the JSON, which uses monstrously long lines
+      and so is hopefully clearly not intended to be human-readable, let
+      alone editable) indicating what to do instead of editing them. [smcv]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
