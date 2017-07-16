@@ -45,6 +45,10 @@ def main(f, out):
 
     if groups is not None:
         with open(offload + '.tmp', 'w', encoding='utf-8') as writer:
+            writer.write('# Generated file, do not edit.\n')
+            writer.write(
+                '# Edit %s.yaml and put it next to vfs.zip instead.\n' % game)
+
             assert isinstance(groups, dict)
             # The group data starts with a list of groups. This is necessary
             # so we can know whether a group member, encountered later on in
@@ -101,6 +105,11 @@ def main(f, out):
 
         if v is not None:
             with open(offload + '.tmp', 'w', encoding='utf-8') as writer:
+                writer.write('# Generated file, do not edit.\n')
+                writer.write(
+                    '# Edit %s.yaml and put it next to vfs.zip instead.\n' %
+                    game)
+
                 for line in v.splitlines():
                     stripped = line.strip()
                     if stripped == '' or stripped.startswith('#'):
