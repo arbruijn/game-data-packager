@@ -48,7 +48,7 @@ if __name__ == '__main__':
         from_ref = None
 
     t = time.process_time()
-    from_vfs = load_games(games, use_vfs=True)
+    from_vfs = load_games(games)
     dt = time.process_time() - t
     print('# loaded game data from vfs.zip in %.3f seconds' % dt, flush=True)
 
@@ -58,7 +58,7 @@ if __name__ == '__main__':
     print('# loaded game data from JSON in %.3f seconds' % dt, flush=True)
 
     t = time.process_time()
-    from_yaml = load_games(games, use_vfs=False, use_yaml=True)
+    from_yaml = load_games(games, datadir='data', use_vfs=False)
     dt = time.process_time() - t
     print('# loaded game data from YAML in %.3f seconds' % dt)
 
@@ -81,11 +81,11 @@ if __name__ == '__main__':
         vfs_to_json = dump(game.to_data())
 
         json_game = from_json[name]
-        json_game.load_file_data(check=True)
+        json_game.load_file_data(check=True, use_vfs=False)
         json_to_json = dump(json_game.to_data())
 
         yaml_game = from_yaml[name]
-        yaml_game.load_file_data(check=True)
+        yaml_game.load_file_data(check=True, datadir='data')
         yaml_to_json = dump(yaml_game.to_data())
 
         if yaml_to_json != vfs_to_json:

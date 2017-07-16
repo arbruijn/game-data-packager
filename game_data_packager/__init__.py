@@ -33,7 +33,7 @@ import yaml
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile)
 from .packaging import (NoPackaging)
-from .paths import (DATADIR, USE_VFS)
+from .paths import (DATADIR)
 from .util import ascii_safe
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -594,14 +594,78 @@ class GameData(object):
                 current_group.apply_group_attributes(f)
                 current_group.group_members.add(f.name)
 
-    def load_file_data(self, use_vfs=USE_VFS,
-            check=('GDP_UNINSTALLED' in os.environ)):
+    def load_file_data(self,
+            check=('GDP_UNINSTALLED' in os.environ),
+            datadir=DATADIR,
+            use_vfs=True):
         if self.loaded_file_data:
             return
 
         logger.debug('loading full data')
 
-        if use_vfs:
+        yamlfile = os.path.join(datadir, self.shortname + '.yaml')
+
+        if os.path.exists(yamlfile):
+            yamldata = open(yamlfile, encoding='utf-8').read()
+            data = yaml.load(yamldata, Loader=yaml.CSafeLoader)
+
+            for group_name, group_data in sorted(
+                    data.get('groups', {}).items()):
+                group = self._ensure_group(group_name)
+
+                if isinstance(group_data, dict):
+                    members = group_data['group_members']
+                    for k, v in group_data.items():
+                        if k != 'group_members':
+                            setattr(group, k, v)
+                elif isinstance(group_data, (str, list)):
+                    members = group_data
+                else:
+                    raise AssertionError(
+                        'group %r should be dict, str or list' % group_name)
+
+                has_members = False
+
+                if isinstance(members, str):
+                    for line in members.splitlines():
+                        line = line.strip()
+                        if line and not line.startswith('#'):
+                            has_members = True
+                            f = self._add_hash(line, 'size_and_md5')
+                            # f can either be a WantedFile or a FileGroup here
+                            group.apply_group_attributes(f)
+                            group.group_members.add(f.name)
+                elif isinstance(members, list):
+                    for m in members:
+                        has_members = True
+                        f = self._add_hash('? ? ' + m, 'size_and_md5')
+                        # f can either be a WantedFile or a FileGroup here
+                        group.apply_group_attributes(f)
+                        group.group_members.add(f.name)
+                else:
+                    raise AssertionError(
+                        'group %r members should be str or list' % group_name)
+
+                # an empty group is no use, and would break the assumption
+                # that we can use f.group_members to detect groups
+                assert has_members
+
+            for k in ('sha1sums', 'sha256sums', 'size_and_md5'):
+                v = data.get(k, None)
+
+                if k.endswith('sums'):
+                    k = k[:-4]
+
+                if v is not None:
+                    for line in v.splitlines():
+                        stripped = line.strip()
+
+                        if stripped == '' or stripped.startswith('#'):
+                            continue
+
+                        self._add_hash(stripped, k)
+
+        elif use_vfs:
             if isinstance(use_vfs, str):
                 zip = use_vfs
             else:
@@ -900,32 +964,42 @@ class GameData(object):
             return
         return gog.get('game') or gog.get('url')
 
-def load_games(game='*', use_vfs=USE_VFS, use_yaml=False):
+def load_games(game='*', datadir=DATADIR, use_vfs=True):
     progress = (game == '*' and sys.stderr.isatty() and
             not logger.isEnabledFor(logging.DEBUG))
     games = {}
+
+    for yamlfile in glob.glob(os.path.join(datadir, game + '.yaml')):
+        if os.path.basename(yamlfile).startswith('launch-'):
+            continue
+
+        yamldata = open(yamlfile, encoding='utf-8').read()
+        load_game(progress, games, yamlfile, yamldata)
 
     if use_vfs:
         if isinstance(use_vfs, str):
             zip = use_vfs
         else:
-            zip = os.path.join(DATADIR, 'vfs.zip')
+            zip = os.path.join(datadir, 'vfs.zip')
 
         with zipfile.ZipFile(zip, 'r') as zf:
             if game == '*':
                 for entry in zf.infolist():
-                    if entry.filename.split('.')[-1] == 'json':
+                    if entry.filename.endswith('.json'):
+                        if entry.filename[:-5] in games:
+                            # shadowed by a YAML file
+                            continue
+
                         jsonfile = '%s/%s' % (zip, entry.filename)
                         jsondata = zf.open(entry).read().decode('utf-8')
                         load_game(progress, games, jsonfile, jsondata)
+            elif game in games:
+                # shadowed by a YAML file
+                pass
             else:
                 jsonfile = game + '.json'
                 jsondata = zf.open(jsonfile).read().decode('utf-8')
                 load_game(progress, games, '%s/%s' % (zip, jsonfile), jsondata)
-    elif use_yaml:
-        for yamlfile in glob.glob(os.path.join('data/', game + '.yaml')):
-            yamldata = open(yamlfile, encoding='utf-8').read()
-            load_game(progress, games, yamlfile, yamldata)
     else:
         vfs = os.path.join(DATADIR, 'vfs')
 
@@ -933,6 +1007,10 @@ def load_games(game='*', use_vfs=USE_VFS, use_yaml=False):
             vfs = DATADIR
 
         for jsonfile in glob.glob(os.path.join(vfs, game + '.json')):
+            if os.path.basename(jsonfile[:-5]) in games:
+                # shadowed by a YAML file
+                continue
+
             jsondata = open(jsonfile, encoding='utf-8').read()
             load_game(progress, games, jsonfile, jsondata)
 
