@@ -199,7 +199,7 @@ groups:
     _         b4b1f8e5d3dd0a4a862453a6abf9a424  q4base/game000.pk4?de_retail
     _         a9f6a2e4bf8e193591954f75d1d39f85  q4base/game000.pk4?en_retail
     # Listed in http://zerowing.idsoftware.com/linux/quake4/Quake4FrontPage/
-    # but not present in smcv's Steam copy, so sizes/sha*sums cannot be verified
+    # but not present in smcv's Steam copy, so sizes cannot be verified
     _         2cabddd692e214c78c20a464da43f1ef  q4base/zpak_french.pk4
     _         4ee7eb637cde6bcfe3a9ffac5e4579dd  q4base/zpak_italian.pk4
     _         36eee38e6c2dce12986f7192a5a996e5  q4base/zpak_spanish.pk4
