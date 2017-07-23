@@ -919,6 +919,7 @@ sha1sums: |
   8822597ce83e976b317ea52a41675fcd71aa9de7  quake4smp.x86
   0f4749a12b38caed9013121f77e9f8a9b3cda0fa  sdl.patch.1.2.10
 
+  de2b6fabb8af24aa4a7fb4cc73370b2bba37e76a  q4base/game000.pk4?en_retail
   8fbe6ba4ee74c811afb74cb022a9cea5476c0384  q4base/pak001.pk4?interoperable
   e11bad54ec237a5fd5630fa899886bed6a0f5eee  q4base/pak002.pk4?interoperable
   75b55dce73e30b2293989f44e43607329199e843  q4base/pak003.pk4?interoperable
@@ -932,10 +933,14 @@ sha1sums: |
   953bbfdfad1e441b98eeb9ad8c77b7e43d3c2d36  q4base/pak011.pk4?interoperable
   83cf52bac477b75cf57faf9c255e0ae465f978bb  q4base/pak012.pk4?interoperable
   6b670700070d922968d0bd11c421da90a046c522  q4base/zpak_english.pk4?interoperable
+  30dca0a44ab2520ce6d9da1884298866cb000ab9  q4base/zpak_french.pk4
+  cb9265c4e00cb3c6d770b1f00a2add50ed006b19  q4base/zpak_italian.pk4
+  f93401bead1ea929878aef014453eebdfdb5a313  q4base/zpak_spanish.pk4
 
 sha256sums: |
   9203b387b1a4075a1b9ad1eb7be32b49a88141a448d9330d9cbe1f40a145bd6a  quake4-linux-1.4.2.x86.run
   cc8d3b7279cce790d4c594931d21080509b1e2d7297f7a797544606cecf057b6  quake4-linux-1.4.2.x86.run.gz
+  1f3da944af38955a92b98c58faef299a6554511c1d31371d2b97a60654630bcb  q4base/game000.pk4?en_retail
   507be913e3bfc292d0cf246f359a32e00e08cfaf1b436f06c1416e5e45b9306a  q4base/pak001.pk4?interoperable
   c26827263ec4a9a3c04fd06441dcf49358984ab01abad0fcc4832222935402dc  q4base/pak002.pk4?interoperable
   09bee32a86f23afef299c3581383f79c0c2c06b565fdb21ce0b3d032144ebf7c  q4base/pak003.pk4?interoperable
@@ -949,6 +954,9 @@ sha256sums: |
   cc62f136a0c34052bb09802d2a35692dc61a42455c7d9d0e8b23cec9b6920205  q4base/pak011.pk4?interoperable
   af8b0a1be45cc43ed3fe1c3ac89e80ddc5e01ea81eb988bc9678d4dbb19e8031  q4base/pak012.pk4?interoperable
   2d69f171e7d107730ebb8da329ca34d33a0de64fd14c8ac0816068b23c66cf77  q4base/zpak_english.pk4?interoperable
+  d0b046ce92de314b4363fb9319e67463ec97587b6302fc0b7350df9ca688e9e7  q4base/zpak_french.pk4
+  aea0db982e1826a1c6755950a9707a2154e48829d73a78a22e09b8b330d68187  q4base/zpak_italian.pk4
+  55645b86f8bc7c0e4d54b44d2b30a649dc8617fa6ca40dab27b7f7f4642f642c  q4base/zpak_spanish.pk4
 
 sha512sums: |
   a6a390a8f46c7e696fe865d0688c9a95eb0d9e32ad62ecb796dcc03618994ec065e8c74358518221cb6c8771d2414ed7e144c77a1a8ecd4ae9ce6406459c5f36  quake4-linux-1.4.2.x86.run
