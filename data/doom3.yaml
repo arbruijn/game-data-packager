@@ -101,6 +101,66 @@ groups:
     3336        e8e977b1b58069354da2b05e7e9a54a2 base/_sound_pc_it.crc
     3340        6df877b53293348cb360fe7215d0b18c base/_sound_pc_jp.crc
     3316        4b82286cec8f8ce00f20f35566dc5049 base/_sound_pc_sp.crc
+    8608        3f5f66774f73868a02c1160a00d52df4 base/maps/admin.crc
+    9352        72a22fd41cf2e7b825dc7f4371325125 base/maps/alphalabs1.crc
+    9324        8d1fd898ecaa738005ae421102b104b8 base/maps/alphalabs2.crc
+    6820        ab0a33abba5e255636d4c7a74999a9ea base/maps/alphalabs3.crc
+    8644        5b01c3f44fdcf947cbdd018879fe6e39 base/maps/alphalabs4.crc
+    6396        6f5624817f2912bba37c6a316482ae21 base/maps/caverns1.crc
+    4324        d7a80258c02c22ba65d3677430a5b82e base/maps/caverns2.crc
+    9988        d0920830fea06b195c2606355637b974 base/maps/comm1.crc
+    8836        a9dbae5ece8258ddd2ac7986fb935f91 base/maps/commoutside.crc
+    7464        391c0d33b418a609f8a01d60c2d9d73d base/maps/cpu.crc
+    7108        8681b5dec0601eeef38f41a3a6c0aa13 base/maps/cpuboss.crc
+    2776        a84cc88f1ddf8a187d740d4b17de91b9 base/maps/d3ctf1.crc
+    4412        fbeef9444fd68feb11906a59f3ed0cbb base/maps/d3ctf2.crc
+    4332        c244e4590fb39bfc1fa9fb73cae7ad6b base/maps/d3ctf3.crc
+    4124        eb21be732ff0c8340ed582c4a119ad8a base/maps/d3ctf4.crc
+    4876        67351fdf3b9a1412104d0a10131586e5 base/maps/d3dm1.crc
+    3860        f615038324acf5862b9f14ab29293e93 base/maps/d3dm2.crc
+    3964        d9a17cdb36f21284ddb81b173a64b063 base/maps/d3dm3.crc
+    4624        69be30b6a8c73f28e98d13f5228cd0b4 base/maps/d3dm4.crc
+    3844        ded83da17ca52cbac1bb045764fddc25 base/maps/d3dm5.crc
+    1920        e6b03f9eeaab0da7768d71d4d64db9b0 base/maps/d3xpdm1.crc
+    1372        2c39b0aa8bbd9195b4800304e7770fb4 base/maps/d3xpdm2.crc
+    1176        d33e0e1b2eefa87f769275e3808a187a base/maps/d3xpdm3.crc
+    1228        3c2280becb6b0aa06d532fbb014a965f base/maps/d3xpdm4.crc
+    9212        569eea4891e6a66ae8e883a2d116d86a base/maps/delta1.crc
+    9744        7b4e7d78b88a5d50cf352966d4d314d9 base/maps/delta2a.crc
+    9348        738d64062774d4d406de660880a98520 base/maps/delta2b.crc
+    9320        f0eade565fa6c84f87d17d75548b9fda base/maps/delta3.crc
+    4320        56fadf994f014c5ac8a11dde7068c7f0 base/maps/delta4.crc
+    8608        9f7ef7c40f8f36a51051931d9614a796 base/maps/delta5.crc
+    9980        60be5c90216c941238373cf09da54e55 base/maps/deltax.crc
+    8512        4551c0c812c9a76485408a2b66bf077e base/maps/enpro.crc
+    6832        6c98c714234e475dc7dc842ee0f5f08f base/maps/erebus1.crc
+    8476        d9f0c7120ee0735c095ab03adb9f698a base/maps/erebus2.crc
+    11580       844b97fd57538a9939584bc705d08805 base/maps/erebus3.crc
+    10652       a53e53dfc2d5779c024f4ecddedb6588 base/maps/erebus4.crc
+    7960        7bb32d067d52cbaf25d055ff6d683e25 base/maps/erebus5.crc
+    7288        9d4f3472c333003e14a637c1330c19d8 base/maps/erebus6.crc
+    4516        fffcc4afb32bcb00b549220dabeb8216 base/maps/hell.crc
+    4816        78fa10be9b5806c9933e85c9c96aae20 base/maps/hell1.crc
+    5264        d088b085313f6aecffa488e1ae400de9 base/maps/hellhole.crc
+    9136        d304acd026867697672a3ec4e4616d40 base/maps/le_enpro1.crc
+    7936        1646dddb8da04bc055ebeb34577b808f base/maps/le_enpro2.crc
+    10332       5ac75b4dacc8dcda3af8b77c58033b77 base/maps/le_exis1.crc
+    10712       3df699eb935057d3d2d9dbe7df15a8f4 base/maps/le_exis2.crc
+    4244        9b99b1256b85998eb1956f6434b4381e base/maps/le_hell.crc
+    4696        7593651d29f22bb79b2113189f3998b5 base/maps/le_hell_post.crc
+    7688        7b203bc3f233e4874cba4095dc02b01f base/maps/le_underground.crc
+    9316        88ffa79dccc7f85d2b50055120bbe7db base/maps/le_underground2.crc
+    10900       d905455d800f43e562562fd37d4285b2 base/maps/mars_city1.crc
+    10572       d2aa1ca77136fd1862eb37c7541032ff base/maps/mars_city2.crc
+    9476        dc6a769436b4da2b2f139c09d9446920 base/maps/mc_underground.crc
+    8776        5561107c4f861d05af1bae9c9f955c53 base/maps/monorail.crc
+    11016       1d4674d59038e700b6376238be1d6bfe base/maps/phobos1.crc
+    11184       15840dcf5e8ad891ff6a747ae6018901 base/maps/phobos2.crc
+    10220       b8c04b9bb378bc4d1679abae8ad81e50 base/maps/phobos3.crc
+    8688        c28202a5ceb55d8d5cb99063001da4f9 base/maps/phobos4.crc
+    6644        f55417f3d02a98c5912498c271f9bf7e base/maps/recycling1.crc
+    6128        59357385cc90d01810b490f027c52a1b base/maps/recycling2.crc
+    6916        f584be0b7d4a7075e2768620d45c0b72 base/maps/site3.crc
 
   BFG data: |
     80383351    6eea23da08930c4f91415ee005d417ff base/_common.resources
@@ -303,125 +363,65 @@ groups:
     621         2a51b291696dd8e8be620344226a43bd base/joy_360_1.cfg
     382         bc641cdf9cc99993eb17ee63cd1e3647 base/joy_lefty.cfg
     382         0f68b829267b2cd4592b9729d2514798 base/joy_righty.cfg
-    8608        3f5f66774f73868a02c1160a00d52df4 base/maps/admin.crc
     101795344   12c31bf318c264fce068a9ceda33585c base/maps/admin.resources
-    9352        72a22fd41cf2e7b825dc7f4371325125 base/maps/alphalabs1.crc
     126566915   039bf15cbfcc0d83f02dc1a7ba2aeb20 base/maps/alphalabs1.resources
-    9324        8d1fd898ecaa738005ae421102b104b8 base/maps/alphalabs2.crc
     128148914   aefbf010decff6836b2e4c64d0fe589a base/maps/alphalabs2.resources
-    6820        ab0a33abba5e255636d4c7a74999a9ea base/maps/alphalabs3.crc
     78831805    a120fb992178914439c0920ea6fcb39a base/maps/alphalabs3.resources
-    8644        5b01c3f44fdcf947cbdd018879fe6e39 base/maps/alphalabs4.crc
     117490100   7b411a091c51249c3e998375d3d21c29 base/maps/alphalabs4.resources
-    6396        6f5624817f2912bba37c6a316482ae21 base/maps/caverns1.crc
     98084232    82b4803f2d591310c44a6ddc10fb97bc base/maps/caverns1.resources
-    4324        d7a80258c02c22ba65d3677430a5b82e base/maps/caverns2.crc
     66722108    987080e7382bf748e1362197b425ca5c base/maps/caverns2.resources
-    9988        d0920830fea06b195c2606355637b974 base/maps/comm1.crc
     139019479   c0bde129242c68f0db11c2f642eef020 base/maps/comm1.resources
-    8836        a9dbae5ece8258ddd2ac7986fb935f91 base/maps/commoutside.crc
     123959035   1589de447088abd7262be891b6371c9f base/maps/commoutside.resources
-    7464        391c0d33b418a609f8a01d60c2d9d73d base/maps/cpu.crc
     84589252    af9baa752992a8e536aee7aa83ba65c6 base/maps/cpu.resources
-    7108        8681b5dec0601eeef38f41a3a6c0aa13 base/maps/cpuboss.crc
     90619051    9d30ae26f53695d6641d8311137112da base/maps/cpuboss.resources
-    2776        a84cc88f1ddf8a187d740d4b17de91b9 base/maps/d3ctf1.crc
     46790625    dc32cc26f4f604dabe8e913b3ae6e5e3 base/maps/d3ctf1.resources
-    4412        fbeef9444fd68feb11906a59f3ed0cbb base/maps/d3ctf2.crc
     59934268    15e8834b717c13bd1385d55386e10c95 base/maps/d3ctf2.resources
-    4332        c244e4590fb39bfc1fa9fb73cae7ad6b base/maps/d3ctf3.crc
     71580181    b1248bfb554dc1e662e65c754da685a5 base/maps/d3ctf3.resources
-    4124        eb21be732ff0c8340ed582c4a119ad8a base/maps/d3ctf4.crc
     62686388    89a61ad3b70adecd99dee51c4a12944e base/maps/d3ctf4.resources
-    4876        67351fdf3b9a1412104d0a10131586e5 base/maps/d3dm1.crc
     66062799    f74158a1cb4bdd2a54d206b25761f6bb base/maps/d3dm1.resources
-    3860        f615038324acf5862b9f14ab29293e93 base/maps/d3dm2.crc
     43977226    710f0ff38397391b99d2112a7aa3edd4 base/maps/d3dm2.resources
-    3964        d9a17cdb36f21284ddb81b173a64b063 base/maps/d3dm3.crc
     47869084    30ee1416aac035841345c5932e07b24d base/maps/d3dm3.resources
-    4624        69be30b6a8c73f28e98d13f5228cd0b4 base/maps/d3dm4.crc
     57478892    693e00681732161401e15174d42706f6 base/maps/d3dm4.resources
-    3844        ded83da17ca52cbac1bb045764fddc25 base/maps/d3dm5.crc
     42230897    d43c038f80d34922415f9207ab3719ea base/maps/d3dm5.resources
-    1920        e6b03f9eeaab0da7768d71d4d64db9b0 base/maps/d3xpdm1.crc
     42876278    8fb360a6ea93137608c35f105fc335e7 base/maps/d3xpdm1.resources
-    1372        2c39b0aa8bbd9195b4800304e7770fb4 base/maps/d3xpdm2.crc
     27607886    0de577a6a00dc09d4c65630c02f5609a base/maps/d3xpdm2.resources
-    1176        d33e0e1b2eefa87f769275e3808a187a base/maps/d3xpdm3.crc
     34264539    264e2003f260019a4bb568173067f32f base/maps/d3xpdm3.resources
-    1228        3c2280becb6b0aa06d532fbb014a965f base/maps/d3xpdm4.crc
     39515105    484c7c63230ab4b49e965cb23d36fbd4 base/maps/d3xpdm4.resources
-    9212        569eea4891e6a66ae8e883a2d116d86a base/maps/delta1.crc
     118713861   d46e12279d0ded172316df797432b12b base/maps/delta1.resources
-    9744        7b4e7d78b88a5d50cf352966d4d314d9 base/maps/delta2a.crc
     124225762   9ba9771b7577d9f4970d48c2def605d3 base/maps/delta2a.resources
-    9348        738d64062774d4d406de660880a98520 base/maps/delta2b.crc
     127242652   a8a45978eaf07b824dfcbede83caf145 base/maps/delta2b.resources
-    9320        f0eade565fa6c84f87d17d75548b9fda base/maps/delta3.crc
     110709700   93fe4a5c82ac4a63c649cb9c7a452886 base/maps/delta3.resources
-    4320        56fadf994f014c5ac8a11dde7068c7f0 base/maps/delta4.crc
     57849193    17a8a5420c20620c6258b56e4c73f554 base/maps/delta4.resources
-    8608        9f7ef7c40f8f36a51051931d9614a796 base/maps/delta5.crc
     110982739   241e1d4656cacc80ec1109baabf05860 base/maps/delta5.resources
-    9980        60be5c90216c941238373cf09da54e55 base/maps/deltax.crc
     144038712   b05d72e67baa2c18decd14363c5986d2 base/maps/deltax.resources
-    8512        4551c0c812c9a76485408a2b66bf077e base/maps/enpro.crc
     139460400   2b2e96284c8b40232d3fd1e37db8b98c base/maps/enpro.resources
-    6832        6c98c714234e475dc7dc842ee0f5f08f base/maps/erebus1.crc
     135606275   f4d48742dbaa1f458c5101e078bd585f base/maps/erebus1.resources
-    8476        d9f0c7120ee0735c095ab03adb9f698a base/maps/erebus2.crc
     129155025   c1078da8cdbe1130887b8b41b7d824ce base/maps/erebus2.resources
-    11580       844b97fd57538a9939584bc705d08805 base/maps/erebus3.crc
     151219132   97fe6d46fc28e03180b034c9e1ad6ab7 base/maps/erebus3.resources
-    10652       a53e53dfc2d5779c024f4ecddedb6588 base/maps/erebus4.crc
     147794309   3021a83e2427ac4df33dc0b32a76bff2 base/maps/erebus4.resources
-    7960        7bb32d067d52cbaf25d055ff6d683e25 base/maps/erebus5.crc
     142505713   e7483cc80d82e6a9b175ff89a24def62 base/maps/erebus5.resources
-    7288        9d4f3472c333003e14a637c1330c19d8 base/maps/erebus6.crc
     128093344   7f815ccb6f752b8ef7572c0fc1242215 base/maps/erebus6.resources
-    4516        fffcc4afb32bcb00b549220dabeb8216 base/maps/hell.crc
     113253451   30afe55f1182e1e1096262ba87a1b4e5 base/maps/hell.resources
-    4816        78fa10be9b5806c9933e85c9c96aae20 base/maps/hell1.crc
     119990825   8b043f2c4b8e884dd037693f5a36e2c9 base/maps/hell1.resources
-    5264        d088b085313f6aecffa488e1ae400de9 base/maps/hellhole.crc
     93810831    9b28c38622cddb8ad9515cd9ab8f497d base/maps/hellhole.resources
-    9136        d304acd026867697672a3ec4e4616d40 base/maps/le_enpro1.crc
     145248407   2ef7b8125b7b81df28d831404dda5477 base/maps/le_enpro1.resources
-    7936        1646dddb8da04bc055ebeb34577b808f base/maps/le_enpro2.crc
     142053617   bb08344710a8922285d1f7413da4cd08 base/maps/le_enpro2.resources
-    10332       5ac75b4dacc8dcda3af8b77c58033b77 base/maps/le_exis1.crc
     128735507   7b9b7a3fe303abce93d5ab6206d7022d base/maps/le_exis1.resources
-    10712       3df699eb935057d3d2d9dbe7df15a8f4 base/maps/le_exis2.crc
     155636000   c4b65e05aba3eca1459e8c340976fb31 base/maps/le_exis2.resources
-    4244        9b99b1256b85998eb1956f6434b4381e base/maps/le_hell.crc
     116540602   454f9606bf879198216a276b81c5ce3d base/maps/le_hell.resources
-    4696        7593651d29f22bb79b2113189f3998b5 base/maps/le_hell_post.crc
     103851549   2df21cb8eff373c06cde09a590a88b41 base/maps/le_hell_post.resources
-    7688        7b203bc3f233e4874cba4095dc02b01f base/maps/le_underground.crc
     98514027    c73c779789da3e0f1b5bab7681e10be9 base/maps/le_underground.resources
-    9316        88ffa79dccc7f85d2b50055120bbe7db base/maps/le_underground2.crc
     143316101   9fd4766a341b7a23e29b335bd3b2e99c base/maps/le_underground2.resources
-    10900       d905455d800f43e562562fd37d4285b2 base/maps/mars_city1.crc
     133277663   b0d7e6d1291f1535f55a4f0c9ab0946b base/maps/mars_city1.resources
-    10572       d2aa1ca77136fd1862eb37c7541032ff base/maps/mars_city2.crc
     126988683   50212c6a7cc55d5203314752e4005df8 base/maps/mars_city2.resources
-    9476        dc6a769436b4da2b2f139c09d9446920 base/maps/mc_underground.crc
     142847095   a35c207ec4ef11bc87c68fb5fb60d05a base/maps/mc_underground.resources
-    8776        5561107c4f861d05af1bae9c9f955c53 base/maps/monorail.crc
     118063477   8535bcdf5123182143eb949bd6633a54 base/maps/monorail.resources
-    11016       1d4674d59038e700b6376238be1d6bfe base/maps/phobos1.crc
     165455360   b56da275bebd344a708d529b6988b486 base/maps/phobos1.resources
-    11184       15840dcf5e8ad891ff6a747ae6018901 base/maps/phobos2.crc
     153669125   2703b8f53f6de17e5999d12256d9422c base/maps/phobos2.resources
-    10220       b8c04b9bb378bc4d1679abae8ad81e50 base/maps/phobos3.crc
     175448889   a3b645daab7f4ebb159df781cb849a45 base/maps/phobos3.resources
-    8688        c28202a5ceb55d8d5cb99063001da4f9 base/maps/phobos4.crc
     109809009   52cdf612ed33a7e516f1a16be89af3a8 base/maps/phobos4.resources
-    6644        f55417f3d02a98c5912498c271f9bf7e base/maps/recycling1.crc
     109775573   d67e71f236942ef18c3519f1124c0f11 base/maps/recycling1.resources
-    6128        59357385cc90d01810b490f027c52a1b base/maps/recycling2.crc
     88706900    3ac61a1aba62effdc00833b5b61d0269 base/maps/recycling2.resources
-    6916        f584be0b7d4a7075e2768620d45c0b72 base/maps/site3.crc
     106716157   09fbbb57a41cb9901ab52cd531130fe4 base/maps/site3.resources
     7094560     f63c9e6c6cd155f8498bcfbfc5ae1317 base/sound/VO/video/deployment.bik
     8433256     5a0ceb42981d67549f229056cf6a2923 base/sound/VO/video/epd.bik

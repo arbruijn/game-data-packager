@@ -13,6 +13,7 @@ game-data-packager (54) UNRELEASED; urgency=medium
       derived files (except the JSON, which uses monstrously long lines
       and so is hopefully clearly not intended to be human-readable, let
       alone editable) indicating what to do instead of editing them. [smcv]
+    - doom3: Make all .crc files optional (really Closes: #862432) [smcv]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
