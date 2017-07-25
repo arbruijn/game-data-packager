@@ -4,6 +4,7 @@ longname: Heroes of Might and Magic III
 genre: Strategy
 engine: vcmi
 try_repack_from: [~/.local/share/vcmi]
+disks: 2
 
 packages:
   homm3-data:
