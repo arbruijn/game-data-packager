@@ -14,6 +14,8 @@ game-data-packager (54) UNRELEASED; urgency=medium
       and so is hopefully clearly not intended to be human-readable, let
       alone editable) indicating what to do instead of editing them. [smcv]
     - doom3: Make all .crc files optional (really Closes: #862432) [smcv]
+    - doom3: Accept an alternative version of english.lang (also part of
+      #862432). Thanks, Max [smcv]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
