@@ -537,7 +537,7 @@ groups:
       18129 148d5da64fe41c4709f3f83aaddb1f25  License.txt?d3xp
       954   9db62a73aea3db208194bb4a2c1944b1  cdoom/docs/License.txt
 
-  files with alternatives: |
+  files with alternatives:
     group_members: |
       564165    97edda4321c179507708695e9505471c  base/strings/english.lang?steam
 
