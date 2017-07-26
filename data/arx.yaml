@@ -239,6 +239,7 @@ files:
   arx_jpn_demo.exe:
     # this is exactly the same setup in ja.yaml,
     # maybe there is a pattern here
+    download: http://file.4gamer.net/demo/arx_jpn_demo.exe
     unpack:
       format: 7z
       flags: ['-r']
