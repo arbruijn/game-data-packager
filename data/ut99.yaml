@@ -8,6 +8,8 @@ wikibase: http://liandri.beyondunreal.com/
 wiki: Unreal_Tournament
 compress_deb: [-Zgzip, -z4]
 binary_executables: i386
+gog:
+  url: unreal_tournament_goty
 
 packages:
   unreal-ut99-shared-data:
