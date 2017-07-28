@@ -197,12 +197,10 @@ groups:
     # Original version, overwritten by the patches
     # reference: http://zerowing.idsoftware.com/linux/quake4/Quake4FrontPage/
     _         b4b1f8e5d3dd0a4a862453a6abf9a424  q4base/game000.pk4?de_retail
-    _         a9f6a2e4bf8e193591954f75d1d39f85  q4base/game000.pk4?en_retail
-    # Listed in http://zerowing.idsoftware.com/linux/quake4/Quake4FrontPage/
-    # but not present in smcv's Steam copy, so sizes cannot be verified
-    _         2cabddd692e214c78c20a464da43f1ef  q4base/zpak_french.pk4
-    _         4ee7eb637cde6bcfe3a9ffac5e4579dd  q4base/zpak_italian.pk4
-    _         36eee38e6c2dce12986f7192a5a996e5  q4base/zpak_spanish.pk4
+    1661738   a9f6a2e4bf8e193591954f75d1d39f85  q4base/game000.pk4?en_retail
+    66087434  2cabddd692e214c78c20a464da43f1ef  q4base/zpak_french.pk4
+    71111790  4ee7eb637cde6bcfe3a9ffac5e4579dd  q4base/zpak_italian.pk4
+    72568928  36eee38e6c2dce12986f7192a5a996e5  q4base/zpak_spanish.pk4
 
   contents of quake4-linux-1.4.2.x86.run: |
     _         _                                common documentation
@@ -695,12 +693,6 @@ groups:
     287483220 b186954ab5fbadd57f7ca9519b5b0503  quake4-linux-1.4.2.x86.run.gz
 
 unknown_sizes:
-  # needs input from someone with a non-German DVD
-  - q4base/game000.pk4?en_retail
-  - q4base/zpak_french.pk4
-  - q4base/zpak_italian.pk4
-  - q4base/zpak_spanish.pk4
-
   # needs input from someone with a German DVD
   - q4base/game000.pk4?de_retail
   - q4base/pak001.pk4?de

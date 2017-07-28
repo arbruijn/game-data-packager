@@ -19,8 +19,8 @@ game-data-packager (54) UNRELEASED; urgency=medium
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
-    - Add missing sha1 and sha256 hashes for files on Quake 4 French
-      retail DVD, partially addressing #808200. Thanks, nyav [smcv]
+    - Add missing sizes and sha1 and sha256 hashes for files on Quake
+      4 French retail DVD (Closes: 808200). Thanks, nyav [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Wed, 05 Jul 2017 08:31:13 +0100
 
