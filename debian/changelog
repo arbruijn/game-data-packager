@@ -16,6 +16,7 @@ game-data-packager (54) UNRELEASED; urgency=medium
     - doom3: Make all .crc files optional (really Closes: #862432) [smcv]
     - doom3: Accept an alternative version of english.lang (also part of
       #862432). Thanks, Max [smcv]
+    - Arx Fatalis: add download URL for Japanese demo [adetiste]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
@@ -39,7 +40,6 @@ game-data-packager (53) unstable; urgency=medium
     - etqw, quake4, unreal, ut99: Use missing-data.txt to provide
       missing-engine.txt where the engine is part of the proprietary
       data part (Closes: #842804) [smcv]
-    - Arx Fatalis: add download URL for japanase demo [adetiste]
   * Internal changes:
     - Declare compliance with Debian Policy 4.0.0 [smcv]
     - debian/copyright (for g-d-p and generated packages):
