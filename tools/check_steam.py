@@ -25,7 +25,7 @@ response = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Age
 native = json.loads(response.read().decode('utf8'))
 native = set(int(id) for id in native.keys())
 
-for shortname, game in load_games().items():
+for shortname, game in load_games(datadir='out').items():
    for package in game.packages.values():
        steam = package.steam or game.steam
        if not steam:
