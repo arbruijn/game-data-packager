@@ -22,10 +22,12 @@ import os
 import subprocess
 
 from game_data_packager import load_games
+from game_data_packager.gog import GOG
 from distutils.version import LooseVersion
 
 yaml_files = {}
 owned_files = []
+owned_games = GOG.owned_games()
 
 def decode_filename(archive):
     game = archive[len('setup_')::]
@@ -53,8 +55,9 @@ for name, game in load_games(datadir='out').items():
             if LooseVersion(version) > LooseVersion(yaml_files.get(supported, '0')):
                 yaml_files[supported] = version
     if has_tags != has_archive and not is_removed:
-        print('GOG metadata not in sync for %s. (has_tags: %s, has_archive: %s)'
-              % (name, has_tags, has_archive))
+        owned = game.gog_download_name(package) in owned_games
+        print('GOG metadata not in sync for %s. (has_tags: %s, has_archive: %s, owned: %s)'
+              % (name, has_tags, has_archive, owned))
 
 print('# Reading data from LGOGDOWNLOADER...')
 cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')
