@@ -36,6 +36,25 @@ packages:
     - contents of core.zip
 
 files:
+  #http://www.celestialheavens.com/viewpage.php?id=565
+  # h310to14.zip contains h310to14.exe
+  #
+  # strings h310to14.exe | grep -i -e copy
+  # ".RTPatch Software Update System DLL version 5.11
+  #  (C) Copyright Pocket Soft, Inc. 1994-1999.  All Rights Reserved."
+  #
+  # strings h310to14.exe | grep -i -e data -e h3m | grep '\\' | sort
+  # Data\H3BITMAP.LOD
+  # Data\H3pbitma.lod
+  # Data\H3psprit.lod
+  # Maps\Barbarian BreakoutA.h3m
+  # Maps\Crimson and CloverA.h3m
+  # Maps\Divided LoyaltiesA.h3m
+  # Maps\Emerald IslesA.h3m
+  # Maps\Realm of ChaosA.h3m
+  # Maps\Rumble in the BogsA.h3m
+  # Maps\WarlordsA.h3m
+
   Data/Heroes3-cd2.snd:
     look_for: [Data/Heroes3.snd, Heroes3-cd2.snd]
 
