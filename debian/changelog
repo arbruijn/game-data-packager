@@ -1,5 +1,8 @@
 game-data-packager (54) UNRELEASED; urgency=medium
 
+  * Support for new languages and versions:
+    - Heroes of Might and Magic III: add support for French version
+      [adetiste]
   * Enhancements and bug fixes:
     - drbrain2, morrowind, ut99: Do not try to install two files to the
       same destination in the same package. This would result in one

@@ -7,12 +7,32 @@ try_repack_from: [~/.local/share/vcmi]
 disks: 2
 
 packages:
-  homm3-data:
+  homm3-en-data:
+    provides: homm3-data
+    mutually_exclusive: True
     gog:
       url: heroes_of_might_and_magic_3_complete_edition
     install_to: usr/share/vcmi
     install:
-    - assets
+    - assets common
+    - assets english
+    - Data/H3ab_spr.lod
+    - Data/VIDEO.VID?gog
+    - Data/Heroes3.snd
+    - contents of core.zip
+    optional:
+    - Data/Heroes3-cd2.snd
+
+  homm3-fr-data:
+    provides: homm3-data
+    mutually_exclusive: True
+    lang: fr
+    gog:
+      url: heroes_of_might_and_magic_3_complete_edition
+    install_to: usr/share/vcmi
+    install:
+    - assets common
+    - assets french
     - contents of core.zip
 
 files:
@@ -26,20 +46,72 @@ files:
     provides:
     - contents of core.zip
 
+  setup_homm_3_complete_4.0_(10665).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - Data/H3ab_spr.lod?gog
+    - Data/VIDEO.VID?gog
+    - Data/Heroes3.snd?concatenated
+
+  setup_homm_3_complete_french_4.0_(10665).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets french
+
+  Data/Heroes3.snd:
+    alternatives:
+    - Data/Heroes3.snd?concatenated
+    - Data/Heroes3.snd?cd1
+
+  Data/H3ab_spr.lod:
+    alternatives:
+    - Data/H3ab_spr.lod?gog
+    - Data/H3ab_spr.lod?alt
+
+  Data/VIDEO.VID:
+    alternatives:
+    - Data/VIDEO.VID?gog
+    - Data/VIDEO.VID?alt
+
+  Maps/Faeries.h3m:
+    alternatives:
+    - Maps/Faeries.h3m?gog
+    - Maps/Faeries.h3m?alt
+
+  Maps/One Bad Day - Allied.h3m:
+    alternatives:
+    - Maps/One Bad Day - Allied.h3m?gog
+    - Maps/One Bad Day - Allied.h3m?alt
+
 groups:
   archives: |
     2243829   18170b8d757074a462f8a2b6fa646ed9 core.zip
+    973162040 0c97452fc4da4e8811173f21df873fab setup_homm_3_complete_4.0_(10665).exe
+    967891752 6c3ee33a531bd0604679581ab267d8a3 setup_homm_3_complete_french_4.0_(10665).exe
 
   assets: |
+    12131193  ad94c8a434f855f147a07ee6a7cd4506 Data/H3ab_spr.lod?gog
+    11986171  d41fbe0f7e3a336530a0c712b1c28a11 Data/H3ab_spr.lod?alt
+    628963904 2918d3f87e9dfa20f5fdd4053f580115 Data/VIDEO.VID?gog
+    22278256  f4c412604da8d4ca76023330b83f54c8 Data/VIDEO.VID?alt
+    28510380  3f6fe76267d7173272b0de43f2f10bb5 Data/Heroes3-cd2.snd
+    15247056  bc706e3de2c9ccd8a1065444882e3c51 Data/Heroes3.snd?cd1
+    #28510380 + 15247056 = 43757436... what are those 4 extra bytes ?
+    43757432  cad42b1c627c2dd509fb473a54d97ec2 Data/Heroes3.snd?concatenated
+    32659     4cdd1429ff94db4f8a5b66e971bc7a31 Maps/Faeries.h3m?gog
+    32735     0f1f35bdf1c36ed1e8ac8ec149324fe1 Maps/Faeries.h3m?alt
+    21582     fe4cfb248483334c39f70e299905e46f Maps/One Bad Day - Allied.h3m?gog
+    21559     e91626e48753187b289ce292a6675fa8 Maps/One Bad Day - Allied.h3m?alt
+
+  assets common: |
     1494972   c54019b3b7812ef354a36ce4e3845d39 Data/H3ab_ahd.snd
     1632408   ba20a8e191a621dbff5aaace8f3eebbe Data/H3ab_ahd.vid
-    44019475  3fae34b56048188ada51366edf0174e1 Data/H3ab_bmp.lod
-    11986171  d41fbe0f7e3a336530a0c712b1c28a11 Data/H3ab_spr.lod
-    105724954 a6541b526fe0e0407cdd034a8e6161fd Data/H3bitmap.lod
-    64973159  2be057b35e17d79192933405db31976b Data/H3sprite.lod
-    28510380  3f6fe76267d7173272b0de43f2f10bb5 Data/Heroes3-cd2.snd
-    15247056  bc706e3de2c9ccd8a1065444882e3c51 Data/Heroes3.snd
-    22278256  f4c412604da8d4ca76023330b83f54c8 Data/VIDEO.VID
+
     834834    f628a9fe8a6b46692d082d8b8db46ebb MP3/AITHEME1.MP3
     1870662   3c37890bad68863766aa445d93e175b2 MP3/AITHEME2.MP3
     746847    b6aa6d8b3099cda093df41a71941a00b MP3/AITheme0.mp3
@@ -97,6 +169,11 @@ groups:
     87987     29900da59b1d31cde5cf767814f5fa75 MP3/Win Battle.mp3
     1182195   209ab68210fe64e5e17fcd7d69dc32fa MP3/Win Scenario.mp3
     2456547   100be3f46b38c4a5add11c3c4aafc2f8 MP3/necroTown.mp3
+
+  assets english: |
+    44019475  3fae34b56048188ada51366edf0174e1 Data/H3ab_bmp.lod
+    105724954 a6541b526fe0e0407cdd034a8e6161fd Data/H3bitmap.lod
+    64973159  2be057b35e17d79192933405db31976b Data/H3sprite.lod
     47439     1e92400e7ce784afd26c7aca364c6a13 Maps/A Viking We Shall Go Allied.h3m
     47404     37088d26577e8c3d07c7c3c77c99f46c Maps/A Viking We Shall Go.h3m
     9373      0c62cdeaeb59b1b7745b16abc53a27fc Maps/A Warm and Familiar Place.h3m
@@ -139,7 +216,6 @@ groups:
     4996      41f6ec3f425337bd0bdabb8c4d0e377c Maps/Elbow Room.h3m
     14600     4d2f246662402017b35837b8c325ba13 Maps/Emerald Isles.h3m
     14618     e90258993e2845965747be048595af90 Maps/Emerald IslesA.h3m
-    32735     0f1f35bdf1c36ed1e8ac8ec149324fe1 Maps/Faeries.h3m
     8434      929141206e981554f02b947174a4ce29 Maps/For Sale.h3m
     11752     98bbf28feb1daca0f425748e140c0bb0 Maps/Fort Noxis.h3m
     45364     1691d61099ed6004498b1104dc67c380 Maps/Free for All.h3m
@@ -188,7 +264,6 @@ groups:
     50601     56333244c33f3fed10387e8c35838063 Maps/Monk's Retreat Allied.h3m
     50575     5359f2ea1ff8d0c8ace5f522a7078552 Maps/Monk's Retreat.h3m
     38907     a6846d75f0b976ee08b18a8a0818d7b2 Maps/Noahs Ark.h3m
-    21559     e91626e48753187b289ce292a6675fa8 Maps/One Bad Day - Allied.h3m
     27119     38ff0349cc6df83e15150f3ec03e40a3 Maps/Overthrow Thy Neighbors.h3m
     122892    bf8bcc1bd2c66b7a3c925d1e30bd4e58 Maps/Pandora's Box .h3m
     44116     cff8e036ff2f1517c55b299d79b04d6a Maps/Peaceful Ending - Allied.h3m
@@ -256,6 +331,177 @@ groups:
     25227     7ebfec78491f3a54679f4f747f7bf02b Maps/When Dragons Clash.h3m
     14064     7c3496591bcf76d3b70ac8ee157ac6e5 Maps/Wings of War.h3m
     45663     c8e3f89ddc8dfcafce807947115c9e82 Maps/Xathras Prize.h3m
+
+  assets french: |
+    45608940  df18b02e8e2534118753ec994acf7ec3 Data/H3ab_bmp.lod?fr
+    1480964   8eb2eb5db7e5966df5d042be0170f1bd Data/h3abp_bm.lod
+    12426761  10ea5790c294dc578520e66e5d0b9bc0 Data/H3ab_spr.lod?fr
+    465114    dad35af7a7d9b5cdb3b13b3974552a53 Data/h3abp_sp.lod
+    103319344 33f48606b13f23da8187b9c41f3e99a6 Data/H3bitmap.lod?fr
+    1868151   9f1d9d931e1391b78eb342188a0fb56c Data/H3pbitma.lod
+    64446149  fe687b7611433f45c16747d8fe5845e9 Data/H3sprite.lod?fr
+    1724864   a6a8f684148fa3f5fcc3bab9e064523d Data/H3psprit.lod
+    44322972  cd43a62125c7a24c6753578fc8bddf79 Data/Heroes3.snd?fr
+    629194516 b3b8fe04080d29989a97efd0dd5272e1 Data/VIDEO.VID?fr
+    47680     df93249c90306e72faa5cca205f6bde2 Maps/A Viking We Shall Go Allied.h3m?fr
+    47650     0851de49f1079111df8b49dd9910c1ea Maps/A Viking We Shall Go.h3m?fr
+    9490      ef5644ae889ee6462e237f802fe642f0 Maps/A Warm and Familiar Place.h3m?fr
+    10462     36c71536b86dfd50a2a758c0e479ec51 Maps/Adventures of Jared Haret.h3m?fr
+    29507     2b7485a9160ba326722b4b1b8d61b753 Maps/All for One.h3m?fr
+    12936     f03d8ea2dcf13cf755b018f0403df082 Maps/And One for All.h3m?fr
+    11862     49f6d86ff65e981bc26dc4aa3608a269 Maps/Arrogance Allied.h3m?fr
+    11838     f23baed41885c9549b7bf21a81b8bace Maps/Arrogance.h3m?fr
+    16198     3ff46a4a3ae3fab18914cb6d9fd32605 Maps/Ascension.h3m?fr
+    58418     80b7ee4eb7e55aa3a2726e47e095c1f1 Maps/Back For Revenge - Allied.h3m?fr
+    58400     771ca45f087f81b05a9ff25f59f97759 Maps/Back For Revenge.h3m?fr
+    10138     8d6edc10bcd96bdc3299cd46cbbaf059 Maps/Barbarian Breakout.h3m?fr
+    10238     14e8d6daf7eb02c015de639d2d59b256 Maps/Barbarian BreakoutA.h3m?fr
+    40334     6d0957f0843f3ada4ccfce21d31fd39d Maps/Battle of the Sexes Allied.h3m?fr
+    40280     83dadef5903e61b4817f07fa18114e15 Maps/Battle of the Sexes.h3m?fr
+    41530     021eaf0a3e022ed48c8f93d307b2d9db Maps/Brave New World(Allies).h3m?fr
+    41526     b193ab8964d63a51f3599dfe925e0401 Maps/Brave New World.h3m?fr
+    29145     5429139e9e3690a4b52fa2e736cbe3f7 Maps/Carpe Diem - Allied.h3m?fr
+    29125     4014734ca16ca84b96f22df31f038602 Maps/Carpe Diem.h3m?fr
+    26597     1bb505e5a48891955480643b8902d6a5 Maps/Caught in the Middle.h3m?fr
+    9116      a5b98b8bfe7e7a19b5580dc8cfe25091 Maps/Chasing a Dream.h3m?fr
+    22779     7b8fe48521f4744e390fafd9dceb370a Maps/Crimson and Clover.h3m?fr
+    22897     ac7066490eb69ec6e1540cba26e526d4 Maps/Crimson and CloverA.h3m?fr
+    20731     ca831bd3b38ffd938a306e6a46aad35e Maps/Darwin's Prize(Allies).h3m?fr
+    16699     7519f0a86388103e20212cee74372ec5 Maps/Darwin's Prize.h3m?fr
+    18383     2bd6a44472459b5622267c5f5bac92b0 Maps/Dawn of War.h3m?fr
+    9858      22bb7a457764dd4c5f87a9991389621e Maps/Dead and Buried.h3m?fr
+    8228      60592f997062b3e31fd9321ad6d3e864 Maps/Deluge.h3m?fr
+    33140     ae8d1a507a53edba7804324ba34c5270 Maps/Divided Loyalties.h3m?fr
+    33226     3831d169845da2b147f8018e58951378 Maps/Divided LoyaltiesA.h3m?fr
+    28087     aafab0704e8c2c77f1e2fff8174e9e77 Maps/Dragon Orb.h3m?fr
+    27640     008588863ab099146028bc80477b4b71 Maps/Dragon Pass (Allies).h3m?fr
+    27636     16affa9c14ccf295a635ce40b5c4a7c7 Maps/Dragon Pass.h3m?fr
+    12029     44e2a0445ea452eee87683599f6c912b Maps/Dungeon Keeper.h3m?fr
+    11484     e464d69756ed42035baa9d97e2fae479 Maps/Dwarven Gold.h3m?fr
+    27629     4ae2424b1698ecc449ee7958d968d6ec Maps/Dwarven Tunnels(Allies).h3m?fr
+    27611     9d177904c8dda217b1128aad04f5d85a Maps/Dwarven Tunnels.h3m?fr
+    5045      ee253ea0b07f5aed1cf5dcb590147490 Maps/Elbow Room(Allies).h3m?fr
+    5026      1ff7accd4809c86a7e74af144d26b7bc Maps/Elbow Room.h3m?fr
+    14723     2e994919697b221a85afb348658f4aea Maps/Emerald Isles.h3m?fr
+    14763     5a04320ebd9df246a9a5e00492fbaa2c Maps/Emerald IslesA.h3m?fr
+    33239     d1d27bc06fbdf1e032a062ee0d6dce99 Maps/Faeries.h3m?fr
+    8537      36d5fbcf1be2ff9ea086e5af99ed2cf2 Maps/For Sale.h3m?fr
+    11766     90deebfb5a1f34476ae0afd783f7285a Maps/Fort Noxis.h3m?fr
+    45354     df5b69c8160e737b451c17e5671e60ee Maps/Free for All.h3m?fr
+    9074      1bfdea6716e383242cb6bb5c713a24bf Maps/Freedom.h3m?fr
+    35138     e8de7f451773279b7bb8928927d6b33a Maps/Gelea's Champions (Allies).h3m?fr
+    35162     55da7c62fee28bd7afb652daf068f057 Maps/Gelea's Champions.h3m?fr
+    19262     ba5fb885eea3ad77633720a0407e60d0 Maps/Goblins in the Pantry.h3m?fr
+    26055     80542cb4132a2ccb3c4765ad268a0470 Maps/Golems Aplenty Allied.h3m?fr
+    26041     0ec381634b01d2996137efb3a5ee9226 Maps/Golems Aplenty.h3m?fr
+    35089     4011c07e830dd6767acd0865ea15be97 Maps/Good Witch, Bad Witch.h3m?fr
+    5010      1e1deeddff5bf001d41533f893978339 Maps/Good to Go.h3m?fr
+    20592     e52d95da934429fda5adb7bcb7f53c0a Maps/Gorlam's Tentacle Swampland.h3m?fr
+    17129     d438a7c51cc8e1d2098c2e5bc4b717ff Maps/Hatchet Axe and Saw.h3m?fr
+    32626     fe0d0b0d60e9d6cf1ddd2caceb84b06c Maps/Heroes of Might not Magic Allied.h3m?fr
+    32618     33e30a10c7a29d1ec15694b638c8e388 Maps/Heroes of Might not Magic.h3m?fr
+    33132     caf439ff64a704a2f1625834dd3becf3 Maps/Hoard(Allies).h3m?fr
+    33164     973a11eac0881f7d42007550f2d835b6 Maps/Hoard.h3m?fr
+    24964     81910509a96740b7b51e66ecd6c4b81f Maps/Hold the middle.h3m?fr
+    8897      415e17542bb5833e5c3fdfafc08a6dec Maps/Irrational Hostility.h3m?fr
+    35773     7b3414a6ed28298ff2760056e8841454 Maps/Island King Allied.h3m?fr
+    35753     383ce7525a429b4582d5a9254baa093f Maps/Island King.h3m?fr
+    24635     0bddc3fccc29e281127a714461e42ff5 Maps/Island of Fire.h3m?fr
+    39368     70e218b853f7c60f9eee81bafae6a1b2 Maps/Islands and Caves.h3m?fr
+    8737      959ffc6c57b0d6868995fc6d410afb5a Maps/Jihad.h3m?fr
+    5130      ad4014df3507306bd5197504f11e5863 Maps/Judgement Day.h3m?fr
+    18382     c9db9a6b15ab54a8812109166fa2da0f Maps/Just A Visit.h3m?fr
+    8616      b34c8f16b112a8adbddc27ed206c1011 Maps/Key to Victory.h3m?fr
+    21272     655a0631467f7093fb821b85d4e2282a Maps/King of Pain.h3m?fr
+    37758     903dbda3a872e7a5a2233125751087f4 Maps/Kingdom for sale(allies).h3m?fr
+    37745     14e8f922318435a508f399ff8c9e5255 Maps/Kingdom for sale.h3m?fr
+    7031      09883c967d2329864d9ba28276d78082 Maps/Knee Deep in the Dead.h3m?fr
+    28168     9479a7656519f68fd4ac94b3c52becb5 Maps/Knight of Darkness.h3m?fr
+    49090     c103b7b5c1609b4063541701749f1e9f Maps/Land of Titans (Allied).h3m?fr
+    49128     cd9c340cdf450dfdd7592b37fad4c51b Maps/Land of Titans.h3m?fr
+    10152     44d49603d11e03fe975c7489e386bdff Maps/Last Chance Allies.h3m?fr
+    10137     b2108a5cda61aaa721344ba95d2e4adf Maps/Last Chance.h3m?fr
+    30353     6a341daeef2d1ef6329af6b9788381e6 Maps/Loss of Innocence(Allies).h3m?fr
+    30330     74ec4c65753de2f36fb85f60c17e7c5c Maps/Loss of Innocence.h3m?fr
+    9896      2619715ab4b27a79b544e06baa36b3f1 Maps/Manifest Destiny.h3m?fr
+    25882     1aa4aa17ef47b329567442ad2a5b20dc Maps/Marshland Menace.h3m?fr
+    32885     79b4dfbd5875239ee22857122269c2a1 Maps/Meeting in Muzgob(Allies).h3m?fr
+    32884     5f4930e0cf80519552a83af69a65861c Maps/Meeting in Muzgob.h3m?fr
+    16615     b6094e8a78c381b113d03e76d29620c2 Maps/Merchant Princes Allied.h3m?fr
+    16596     39e8721195dac89db2e641d9407b2914 Maps/Merchant Princes.h3m?fr
+    41642     8225e1d9acc8807411f4e7720ce513ed Maps/Middletown.h3m?fr
+    50812     cc400280f2ebf8d35b9152eb12c74680 Maps/Monk's Retreat Allied.h3m?fr
+    50790     440d011d73e5a0208e9dfc29334f0cfa Maps/Monk's Retreat.h3m?fr
+    123327    5f174cded2d77bbb582de3ac198ff936 Maps/Myth and Legend.h3m?fr
+    39270     f4dd4279a92b36631abeec5bba06579b Maps/Noahs Ark.h3m?fr
+    21563     04e4e8203155f5d2504a3f4c936315a7 Maps/One Bad Day - Allied.h3m?fr
+    27585     3fef6cfae42e00f92ea6e2f6e913b51e Maps/Overthrow Thy Neighbors.h3m?fr
+    126429    eeeaac7041add68ff6476835fdfe2482 Maps/Pandora's Box .h3m?fr
+    44221     dbcc5bc591f18e9b8867b9e36ec51d6e Maps/Peaceful Ending - Allied.h3m?fr
+    44273     3d3fb8d5080bf53835dd569363d2a5ed Maps/Peaceful Ending.h3m?fr
+    15542     71961df24dace06ba95510a5e9fa51e2 Maps/Peacemaker.h3m?fr
+    31213     90ecf3ce0f02c76c58993009e901e233 Maps/Pestilence Lake Allies.h3m?fr
+    31339     feaad407192e326e31295a80c5dc650f Maps/Pestilence Lake.h3m?fr
+    13979     a772ac71001a37c0394be6c97f680815 Maps/Pirates.h3m?fr
+    65757     d40e1eaecf2ffe4260684cb3ab56c8d4 Maps/Race for Ardintinny.h3m?fr
+    17879     734f3b6c165896747277c9d26a7e2112 Maps/Race for the Town.h3m?fr
+    24471     4da651c08a21a6fab3e9f7dbbace0b82 Maps/Ready or Not.h3m?fr
+    35733     3c317b8ea897336d8aca30342321c504 Maps/Realm of Chaos.h3m?fr
+    35578     1ec25a788f24c4f5e3f85647400c238d Maps/Realm of ChaosA.h3m?fr
+    18296     bd119e78a744ec553cbb668a588171d5 Maps/Rebellion.h3m?fr
+    53480     e730df13ef4be88b5a55067efcc0126b Maps/Reclamation Allied.h3m?fr
+    53465     d042070f4f972584199ad4cdc799d373 Maps/Reclamation.h3m?fr
+    34449     2e3f3f06b181ffa49bc084a40a7c2586 Maps/Rediscovery.h3m?fr
+    22013     ecb5b291d0add6491f7704802bfd591c Maps/Resource War.h3m?fr
+    47794     b8768f0b071987b7a1bab05db7cbc623 Maps/Rise of the Phoenix Allied.h3m?fr
+    47794     8eb80d52db183c8c913f4bb13cced39e Maps/Rise of the Phoenix.h3m?fr
+    22299     6049dc611ed671fd6e9d9508b36cb77c Maps/Rumble in the Bogs.h3m?fr
+    22250     559862a632f591d8f6560ee7d33061c1 Maps/Rumble in the BogsA.h3m?fr
+    7840      22b3f87aa797712671cd4696be90fc31 Maps/Sands of Blood.h3m?fr
+    30588     153a2d5b66d07e31518c05f097d0d061 Maps/Sangraal's Thief Allied.h3m?fr
+    30569     2f4a4afdb3c441a9f48dd494cb26fb3a Maps/Sangraal's Thief.h3m?fr
+    20938     00be7e7ddf8ab519b22653dea63ca2d5 Maps/Search for the Grail.h3m?fr
+    62167     6c1d7e625684c39a0f6987aed597fa86 Maps/Serpents Treasure.h3m?fr
+    22041     91d382e4a069cdb9891144a44bd21d9a Maps/Shadow Valleys.h3m?fr
+    41917     bf66c9ab4f6107c3b9d7a340b2920d70 Maps/South of Hell (Allies).h3m?fr
+    41950     639dead9eccf09c38c254a75e0b6e6d0 Maps/South of Hell.h3m?fr
+    39480     eef662bc6df5232cae068eaa0c232f0d Maps/Southern Cross.h3m?fr
+    27457     3791e5794bd6a4a482bf74a3e6563e5b Maps/Step by Step (Allies).h3m?fr
+    27447     82810959568f698d9483575854480569 Maps/Step by Step.h3m?fr
+    73203     c5e2c52d882e1d3df0423aa456a28765 Maps/Tale of two lands (Allies).h3m?fr
+    73190     50389c56551689dd4fda2f4fb7c708dc Maps/Tale of two lands.h3m?fr
+    11423     8149cf8233b1a323cd32ac869e17a44a Maps/Terrible Rumor.h3m?fr
+    51503     e2b273d94a97786722594ff5eac1d4f2 Maps/The Battle of Daeyan's Ford.h3m?fr
+    20844     5948677a578114a03bee356fad1543ac Maps/The Challenge.h3m?fr
+    50361     c95169a0013622c2e753d6ec7a6df63f Maps/The Five Rings.h3m?fr
+    48954     1cb9f3c1fed5e71f509f7284a8b37af7 Maps/The Gauntlet.h3m?fr
+    21718     53187aedf5a349c75c91cdc3ccdd6684 Maps/The Great Race.h3m?fr
+    70680     502add7728f4c62474277c994c24b012 Maps/The Mandate of Heaven.h3m?fr
+    15729     72e3bb9cf2cef2ad41076ca0a9662c94 Maps/The Newcomers.h3m?fr
+    50779     c391c763e33753fba09d7dcbf6146016 Maps/Thousand Islands (allies).h3m?fr
+    50758     fecc1507f7d97d513c2b364b469aa369 Maps/Thousand Islands.h3m?fr
+    11122     13cc16d18d4c2dbdd175e969159e61c2 Maps/Time's Up.h3m?fr
+    30397     4ebadca7f7b823f8aaac264c635bbb68 Maps/Titans Winter.h3m?fr
+    7602      1b922c85b8625b4497970c5b64850de5 Maps/Too Many Monsters.h3m?fr
+    29617     c56d6b6031cd5a110aa9b0cba164d31d Maps/Tovar's Fortress (Allies).h3m?fr
+    29607     367ac2f463de4eaad3dc260ac411e492 Maps/Tovar's Fortress.h3m?fr
+    19772     557299eeb9789c9cd169a708617c10f6 Maps/Treasure Hunt.h3m?fr
+    6265      ffaead34ad8e5eb9e4b40ac7f80d3fd9 Maps/Tutorial.tut?fr
+    12217     1b484019312fa4d3df6789d7d0ee1857 Maps/Twins.h3m?fr
+    26904     01c6a64b1f9eac1748c4fa37e0a2bf93 Maps/Undead Unrest.h3m?fr
+    31185     477aa2e068761da4f5bd59c2ab1cf6b8 Maps/Unexpected Inheritance.h3m?fr
+    54243     5e1a32ee9f83eff51693523f0a996009 Maps/Unholy Quest.h3m?fr
+    32298     7a5ac87ffc5cd7e3dbfe2b7050532f44 Maps/Valleys of War.h3m?fr
+    30358     65ffbb2e68ed7fb1f8ada9df4a77bf9c Maps/Vial of Life.h3m?fr
+    75651     4dc60ab42339d49146a3986e6c2fe62b Maps/War of the Mighty (Allies).h3m?fr
+    75633     bc4f2672b796994d949792debdb90c5c Maps/War of the Mighty.h3m?fr
+    25847     c160739cdcf24528f92422653667c175 Maps/Warlords.h3m?fr
+    26059     a9f2e339d6aeb7295b4942b1c7d9d71d Maps/WarlordsA.h3m?fr
+    49600     788b2c8ef8f2e4f7550e48c99e030168 Maps/Warmongers.h3m?fr
+    25310     f78d0261dfa30abda9e0a6d0c2625e41 Maps/When Dragons Clash.h3m?fr
+    14174     043be75a8bf8660bbbc48460ca218db9 Maps/Wings of War.h3m?fr
+    45685     bf3c81f14133abf9c04a8a4522b45ace Maps/Xathras Prize.h3m?fr
+
   contents of core.zip: |
     23481     76ae56250ad643e7fcf3e1fc505c5c29 Mods/vcmi/Data/AdRollvr1024.pcx
     20935     4a10f1ca0cb5a357d5f9fae809918c4f Mods/vcmi/Data/AdRollvr1280.pcx
@@ -320,15 +566,17 @@ groups:
     9016      bf59164f6b2f4a9486c0becdcb4d4a20 Mods/vcmi/Sprites/chftke.def
 
 sha1sums: |
+  7cf1ecec73e8c2f2c2619415cd16749be5641942  setup_homm_3_complete_4.0_(10665).exe
+  7e5a737c51530a1888033d188ab0635825ee622f  setup_homm_3_complete_french_4.0_(10665).exe
   b1039b86a60759ca360eed43a21c156f8c50ad4d  Data/H3ab_ahd.snd
   bbbdb74ce8d5a73bd257771783c3dcac6fa1f9ee  Data/H3ab_ahd.vid
   3791929e8d469f13f869b08aaa6742ac7a243198  Data/H3ab_bmp.lod
-  90fbf6f2049a4433f1043907dcf4d196232626b2  Data/H3ab_spr.lod
+  90fbf6f2049a4433f1043907dcf4d196232626b2  Data/H3ab_spr.lod?alt
   a3dabc4f13f3ebb1d53f8b48c40929b3d766b72f  Data/H3bitmap.lod
   da73a621f25973245c809c9a9e1b40719b3592a0  Data/H3sprite.lod
-  45068b3aec9834a7a9d00c940be4f1daf4659c63  Data/Heroes3.snd
+  45068b3aec9834a7a9d00c940be4f1daf4659c63  Data/Heroes3.snd?cd1
   317fce3096cf18c32f99ddadca68c904057caf3a  Data/Heroes3-cd2.snd
-  714e6b89f9c855997cb42856c6b4f8f28082c5d2  Data/VIDEO.VID
+  714e6b89f9c855997cb42856c6b4f8f28082c5d2  Data/VIDEO.VID?alt
   279a7d3f1a5bf898f19769cbc5ebf3fbd0303fc9  MP3/AITHEME1.MP3
   ebd8ca6a10584027fe1aff6344e6973ac8972f5a  MP3/AITHEME2.MP3
   8abbac63121f816268880df05ba14f49d56decdc  MP3/AITheme0.mp3
@@ -428,7 +676,7 @@ sha1sums: |
   811131ef26a593219f746787bfec48abb90c2a08  Maps/Elbow Room.h3m
   0f52aef4b33e422c096f08073cd56f2bc7df1b14  Maps/Emerald Isles.h3m
   d108b5258d246b793c37429a3d9449400cf5c137  Maps/Emerald IslesA.h3m
-  facfab0c5942bc5303fbe947c53f07c5c986fdd3  Maps/Faeries.h3m
+  facfab0c5942bc5303fbe947c53f07c5c986fdd3  Maps/Faeries.h3m?alt
   e7b19c85156fa71f07b4c44fb13d223ae596896c  Maps/For Sale.h3m
   cdc2a7b2faf04c34468409acbc5e87c6d12a1f32  Maps/Fort Noxis.h3m
   e6e50d8336fc4e59b843aaf69d0b3dc5fe9682e2  Maps/Free for All.h3m
@@ -477,7 +725,7 @@ sha1sums: |
   7a200b6343097b26fa0d6a71be6a8f3679bd5115  Maps/Monk's Retreat Allied.h3m
   3be4687a8113e7080d78bdf0563005b865be72c2  Maps/Monk's Retreat.h3m
   33518f2d1dec72260208180ff93204ae330f9e30  Maps/Noahs Ark.h3m
-  958c9b4cdbeffacaafb979597b65b3bf7de7d610  Maps/One Bad Day - Allied.h3m
+  958c9b4cdbeffacaafb979597b65b3bf7de7d610  Maps/One Bad Day - Allied.h3m?alt
   c91e49becfc00878f3d84fb7c2492ab62aed9a76  Maps/Overthrow Thy Neighbors.h3m
   aa59ba68d47c6d43cce9fbe79806bc7af8f30ba3  Maps/Pandora's Box .h3m
   49855f89f0d0b4fbbd13e3e8eb25b9e71bd035a8  Maps/Peaceful Ending - Allied.h3m
