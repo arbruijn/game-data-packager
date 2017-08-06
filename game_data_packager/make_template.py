@@ -391,7 +391,7 @@ class GameData(object):
                         if line.startswith('id = '):
                             self.gog['path'] = '"%s"' % line.split('"')[1]
 
-    def add_one_innoextract(self,exe):
+    def add_one_innoextract(self,exe,lower):
         game = self.gog['game'] = GOG.get_id_from_archive(exe)
         if not game:
             game = os.path.basename(exe)
@@ -418,10 +418,10 @@ class GameData(object):
                  universal_newlines=True,
                  cwd=tmp)
         self.longname = log.split('\n')[0].split('"')[1]
-        self.add_one_dir(os.path.join(tmp, 'app'), game=game, lang=guess_lang(exe))
+        self.add_one_dir(os.path.join(tmp, 'app'), game=game, lang=guess_lang(exe), lower=lower)
         rm_rf(tmp)
 
-        self.add_archive(exe, lower=False)
+        self.add_archive(exe, lower)
         self.file_data[os.path.basename(exe)] = dict(unpack=dict(format='innoextract'),provides=['file1','file2'])
 
     def add_one_deb(self,deb,lower):
@@ -766,7 +766,7 @@ def main():
         elif basename.startswith('setup_') and arg.endswith('.exe'):
             if not which('innoextract'):
                 exit('Install innoextract')
-            gamedata.add_one_innoextract(arg)
+            gamedata.add_one_innoextract(arg, lower=args.lower)
         elif basename.startswith('gog_') and arg.endswith('.sh'):
             gamedata.add_one_gog_sh(arg)
         else:
