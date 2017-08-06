@@ -3,6 +3,8 @@ game-data-packager (54) UNRELEASED; urgency=medium
   * Support for new languages and versions:
     - Heroes of Might and Magic III: add support for French version
       [adetiste]
+    - Laura Bow - The Colonel's Bequest: add support for the 3.5 floppies
+      version as sold by GOG.com [adetiste]
   * Enhancements and bug fixes:
     - drbrain2, morrowind, ut99: Do not try to install two files to the
       same destination in the same package. This would result in one

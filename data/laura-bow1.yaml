@@ -12,8 +12,39 @@ packages:
   laura-bow1-data:
     install:
     - assets
+    doc:
+    - documentation
+
+  laura-bow1-3.5floppy-data:
+    install:
+    - assets 3.5 floppy
+    doc:
+    - documentation
+
+files:
+  setup_the_colonels_bequest_2.0.0.3.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets 3.5 floppy
+    - documentation
 
 groups:
+ archives: |
+  31834576  bd915c120fc4b9d07d6aa72355a55ab9 setup_the_colonels_bequest_2.0.0.3.exe
+ documentation:
+   doc: true
+   group_members: |
+    162078    86b8475e640d450e484b72f1da9fa577 fingerprints.jpg
+    2449183   d385258b06a915373e1682d44bc53a22 fingerprints.pdf
+    5219768   e1ed80689191c0ef7252140236fd291d manual.pdf
+    4427977   2a75d910a2082465d45d4fc451a762bc map.pdf
+ assets 3.5 floppy: |
+  515788    7558c92c4bfbd5e17f0b73023a731f89 resource.001?3.5floppy
+  721381    ce80f09ff8063505984c17a7148c5d98 resource.002?3.5floppy
+  667468    2b7259ea0acb8863746d7ef5cb9bfe56 resource.003?3.5floppy
+  683807    ea949a99a00b7e8742b9d8059fac63d2 resource.004?3.5floppy
+  8478      4374ff01eb8320fb2b0daaa91818fd90 resource.map?3.5floppy
  assets: |
   108032    77cffb45b8a42f9f498b7a2962c2ca2b resource.001
   354680    4b05d2fea9ed95c8adc93e6abc5f3ace resource.002
@@ -30,6 +61,16 @@ groups:
   2734      4d91e33c91dcf61fb520e23291be82a0 text.052
 
 sha1sums: |
+  c32f734da22d7b92cb703b28695800f8baa24dfc  setup_the_colonels_bequest_2.0.0.3.exe
+  e080c1a0db8c60e21e89b4b3cf6e4511ece8d447  fingerprints.pdf
+  e67a7ad206518afbe4b36f52b965e1d5ba20c581  manual.pdf
+  673436555348a12443fd3e43a2ac608c1579273c  map.pdf
+  184543bb184338ca5d1137f64b3de4f4b06539fd  resource.001?3.5floppy
+  a03c5933fb825850a14622562b25a880d70aa332  resource.002?3.5floppy
+  833e5ffd25d0a2f622e6943b9dd49056ef6b4950  resource.003?3.5floppy
+  d2712db6f77049d11816bcf2a190a9dba43f6ccc  resource.004?3.5floppy
+  8649a601abe36945e64ecfbef4f52339bb32db97  resource.map?3.5floppy
+
   34f26390528ce123edd28d41e174dfc1863ce333  resource.001
   52188972dd5727203772749197600593f7197962  resource.002
   3f9b9fabebe5501e074a60de713f0996dc7ddca8  resource.003
