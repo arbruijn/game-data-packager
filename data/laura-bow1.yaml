@@ -5,8 +5,6 @@ copyright: © 1989 Sierra
 plugin: scummvm_common
 gameid: laurabow
 wiki: Laura_Bow:_The_Colonel%27s_Bequest
-gog:
-  url: the_colonels_bequest
 
 packages:
   laura-bow1-data:
@@ -16,6 +14,8 @@ packages:
     - documentation
 
   laura-bow1-3.5floppy-data:
+    gog:
+      url: the_colonels_bequest
     install:
     - assets 3.5 floppy
     doc:
