@@ -26,7 +26,7 @@ if __name__ == '__main__':
     for line in cin:
         if line.lower().startswith('include-license:'):
             license = line.split(':', 1)[1].strip()
-            for line in open(license):
+            for line in open(license, encoding='utf-8'):
                 if line.strip():
                     copy.write('  ' + line)
                 else:
