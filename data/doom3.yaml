@@ -65,6 +65,8 @@ packages:
     steam:
       id: 208200
       path: "common/DOOM 3 BFG Edition"
+    gog:
+      url: doom_3_bfg_edition
     install:
       - BFG data
       - base/strings/english.lang
