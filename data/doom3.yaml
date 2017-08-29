@@ -481,6 +481,9 @@ groups:
     14691821    c3bea40570c23e511a7ed3ebcd9865f7 base/wads/DOOM2.WAD
     3819855     967d5ae23daf45196212ae1b605da3b0 base/wads/NERVE.WAD
 
+  GOG archive: |
+    779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
+
   downloadable: |
     21145838  6325f0936f59420d33668754032141cb  doom3-linux-1.3.1.1304.x86.run
     19653399  48330b83d08298826992da9a348c1620  DOOM3-1.3.1.exe
@@ -547,6 +550,9 @@ groups:
       # or an older version?
       563876    a31a937d3697adaade8af07c1f192640  base/strings/english.lang?bug862432
 
+      # GOG release #873504873504
+      563932    25f7c6aec9ddc60d05b8f5820c18cc71  base/strings/english.lang?GOG
+
 files:
   doom3-linux-1.3.1.1304.x86.run:
     distinctive_size: true
@@ -593,7 +599,16 @@ files:
   base/strings/english.lang:
     alternatives:
       - base/strings/english.lang?steam
+      - base/strings/english.lang?GOG
       - base/strings/english.lang?bug862432
+
+  setup_doom_3_bfg_1.14_(13452)_(g).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - BFG data
+    - BFG CRCs
+    - base/strings/english.lang?GOG
 
 sha1sums: |
   028dd18e5bada1e563c2a0d3bf5e77572d78e6b9  doom3-linux-1.3.1.1304.x86.run
@@ -651,6 +666,7 @@ sha1sums: |
   75107cead28f79d2519f007ad077fd7d56548932  cdoom/fan_extras/wallpaper2.jpg
   cf248c648914d35e0adc47e5cae9a2dbce3276ed  cdoom/fan_extras/wallpaper3.jpg
 
+  dd9e7cc9d61073a93bcc8a333a67a09b0155c4ea  setup_doom_3_bfg_1.14_(13452)_(g).exe
   183b4f08dba658cd07c2ba5ef9e2ba8e1c319d2f  base/_common.crc
   d90263e4dbdb2d2efcc2ff0d25c500b3d2d5657b  base/_common.resources
   71bba11ff61a9feb2b59682f098832e3c6d04e46  base/_ordered.crc
@@ -1002,6 +1018,7 @@ sha1sums: |
   961fa1a8bcf31376a36c469c634a2a99174ab7e1  base/sound/VO/video/video_uac_welcome.bik
   6afee176c624b127e2f185b0d6ff9bc4dcf28c2f  base/strings/english.lang?bug862432
   2c0448b7059c273aebcd1c772fd9661b783659c4  base/strings/english.lang?steam
+  2327889c7c7f76605168aba76523c9faa064eb26  base/strings/english.lang?GOG
   73f002bae7a4cbe3ffbeeb2912a5e19008cb3c05  base/video/admin/betruger.bik
   e49dae706f2077ec8e9e84a78c7149a4c5311088  base/video/comm1/swann_vidphone1.bik
   5020d05a4fe7c916657c491c83a9676a040c7ab7  base/video/comm1/swann_vidphone2.bik
@@ -1090,6 +1107,7 @@ sha256sums: |
   4092a0be828f7002673bcf985d1b0ca975f71edd2eda701f648ed4fa5b638c28  cdoom/fan_extras/cdoomsource_131/readme.txt
   ab946b66ef97d736b9e7045f89e2bbc1b400b0c5b93f20a03307747164751a50  cdoom/fan_extras/classicdoom_001_1280x1024.jpg
 
+  a9df191c154ffa383a0d82e996dcea792dd5cbcea0996e9d47b692463a0e50c1  setup_doom_3_bfg_1.14_(13452)_(g).exe
   653f3aa478e1a179e6b307ba0077c402d4e9af3c6ffd441487f4678d7ea35a4f  base/_common.crc
   b683ac1b1d3f0ca6b92111db85fc77ece9d5c034ce5461eb8a7c4add8e239a22  base/_common.resources
   020eb264985fe4a77cd19d063ea856a2a83f535d2ba9573ef8e73d13d440fa42  base/_ordered.crc
