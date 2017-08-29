@@ -33,6 +33,7 @@ packages:
     gog:
       url: the_ultimate_doom
       game: the_ultimate_doom_game
+    # FIXME: also into doom_3_bfg_edition
     longname: Doom
     install:
     - doom.wad
@@ -191,6 +192,12 @@ files:
     - doom bible.pdf
     - manual.pdf
 
+  setup_doom_3_bfg_1.14_(13452)_(g).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - doom.wad?bfg
+
   e1m4b.zip:
     download:
       idgames-mirrors:
@@ -219,6 +226,7 @@ groups:
   2967      c9b317110305e81f47f64f4fc443d4a0 e1m8b.txt
  archives: |
   20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
+  779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
   93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
   220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
  maps: |
