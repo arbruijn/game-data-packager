@@ -483,6 +483,8 @@ groups:
 
   GOG archive: |
     779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
+    4294194686 884b37ceda0bc95a4d4cda7f9dc0ddef setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+    53043836   83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
 
   downloadable: |
     21145838  6325f0936f59420d33668754032141cb  doom3-linux-1.3.1.1304.x86.run
@@ -603,6 +605,7 @@ files:
       - base/strings/english.lang?bug862432
 
   setup_doom_3_bfg_1.14_(13452)_(g).exe:
+    other_parts: [setup_doom_3_bfg_1.14_(13452)_(g)-1.bin,setup_doom_3_bfg_1.14_(13452)_(g)-2.bin]
     unpack:
       format: innoextract
     provides:
@@ -667,6 +670,9 @@ sha1sums: |
   cf248c648914d35e0adc47e5cae9a2dbce3276ed  cdoom/fan_extras/wallpaper3.jpg
 
   dd9e7cc9d61073a93bcc8a333a67a09b0155c4ea  setup_doom_3_bfg_1.14_(13452)_(g).exe
+  69b9f00727f681a1522d4198f5356569e6b66fc8  setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+  bca6541a6dec6716b194aa091ea18c88ced15323  setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
+
   183b4f08dba658cd07c2ba5ef9e2ba8e1c319d2f  base/_common.crc
   d90263e4dbdb2d2efcc2ff0d25c500b3d2d5657b  base/_common.resources
   71bba11ff61a9feb2b59682f098832e3c6d04e46  base/_ordered.crc
