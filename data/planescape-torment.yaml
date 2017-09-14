@@ -7,7 +7,7 @@ compression: [-Zgzip, -z1]
 missing_langs: [de,fr,pl]
 help_text: |
   Data for Planescape Torment can be downloaded from gog.com automatically.
-  You can skip the download by providing setup_planescape_torment_2.0.0.8.exe.
+  You can skip the download by providing setup_planescape_torment_1.01_(a)_(10597).exe.
   .
   Please use /usr/share/gemrb/planescape-torment-en as GamePath and
   /usr/share/gemrb/planescape-torment-en/data as value for CD1 in your
@@ -39,6 +39,13 @@ packages:
     - readme.txt
 
 files:
+  setup_planescape_torment_1.01_(a)_(10597).exe:
+    provides:
+    - optional
+    - assets
+    - documentation
+    unpack:
+      format: innoextract
   setup_planescape_torment_2.0.0.8.exe:
     provides:
     - optional
@@ -49,6 +56,7 @@ files:
 
 groups:
  archives: |
+  1205491792 9a6eeea29834a6d2cb57d03eb7dea6c4 setup_planescape_torment_1.01_(a)_(10597).exe
   1082120640 a6e2879e10d49f29a5d70e2eee4093e2 setup_planescape_torment_2.0.0.8.exe
  optional: |
   9994      ce6211890a0ff9b0a8abd67be7466813 autonote.ini
@@ -1335,6 +1343,7 @@ sha1sums: |
   41b5920a07f67e3bdc97c6a835b235301e6efa5f  voice.bif
   c7c090fcdc2933acf3c9f0f013a3867c18996217  manual.pdf
   b69be18c9f09d69ff3a762d02324f1be71d62542  readme.txt
+  fdb5ab52a31de68dd9e151e0a6b8ae3ff11d4398  setup_planescape_torment_1.01_(a)_(10597).exe
   1d12744f5a19636dcefc2e190f3e376c176e4a5b  setup_planescape_torment_2.0.0.8.exe
 ...
 # vim:set sw=2 sts=2 et:
