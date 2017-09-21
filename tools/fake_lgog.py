@@ -41,6 +41,7 @@ game = args.game.lstrip('^').rstrip('$')
 
 archives = {
           'descent#en': ['setup_descent_2.1.0.8.exe'],
+          'kings_quest_5_absence_makes_the_heart_go_yonder#en': ['setup_kings_quest5_2.1.0.18.exe'],
           'legend_of_kyrandia#en': ['setup_legend_of_kyrandia_2.1.0.14.exe'],
           'legend_of_kyrandia#de': ['setup_legend_of_kyrandia_german_2.1.0.14.exe'],
           'legend_of_kyrandia#fr': ['setup_legend_of_kyrandia_french_2.1.0.14.exe'],
