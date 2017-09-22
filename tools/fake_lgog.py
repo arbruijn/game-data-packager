@@ -48,6 +48,7 @@ archives = {
           'loom#en': ['setup_loom_2.0.0.4.exe'],
           'rise_of_the_triad__dark_war#en': ['setup_rise_of_the_triad_2.0.0.5.exe'],
           #'rise_of_the_triad__dark_war#en': ['gog_rise_of_the_triad_dark_war_2.0.0.8.sh'],
+          'space_quest_5_the_next_mutation': ['setup_space_quest5_2.1.0.15.exe'],
           'the_feeble_files#en': ['setup_the_feeble_files_2.0.0.5.exe',
                                   'setup_the_feeble_files_2.0.0.5-1.bin',
                                   'setup_the_feeble_files_2.0.0.5-2.bin'],
