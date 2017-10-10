@@ -5,6 +5,11 @@ game-data-packager (54) UNRELEASED; urgency=medium
       [adetiste]
     - Laura Bow - The Colonel's Bequest: add support for the 3.5 floppies
       version as sold by GOG.com [adetiste]
+    - Planescape Torment: add support for GOG.com version
+      "1.01 (a) (10597)" [Phil Morrell]
+    - Doom 3: Add GOG.com metadata for the BFG Edition [adetiste]
+      + Doom: List GOG.com's Doom 3 BFG Edition as a potential source
+        of classic Doom WAD files [adetiste]
   * Enhancements and bug fixes:
     - drbrain2, morrowind, ut99: Do not try to install two files to the
       same destination in the same package. This would result in one
@@ -22,6 +27,8 @@ game-data-packager (54) UNRELEASED; urgency=medium
     - doom3: Accept an alternative version of english.lang (also part of
       #862432). Thanks, Max [smcv]
     - Arx Fatalis: add download URL for Japanese demo [adetiste]
+    - King's Quest VII: depend on scummvm (>= 1.10.0) [adetiste]
+    - Planescape Torment: simplify YAML by using groups [Phil Morrell]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]
