@@ -120,6 +120,15 @@ files:
     - masterlevels doc
     - manual.pdf
 
+  setup_doom_3_bfg_1.14_(13452)_(g).exe:
+    other_parts:
+    - setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+    - setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
+    unpack:
+      format: innoextract
+    provides:
+    - doom2.wad?bfg
+
 groups:
  default: |
   14604584  25e1459ca71d321525f84628f45ca8cd doom2.wad?1.9
@@ -144,6 +153,10 @@ groups:
   1436188   7c203b03cf052b6b731baec7c42d7ea9 master.exe
   616115    0bd88c082f76d6a03f0eed9a4150a51e manual.pdf
   21908760  5915beaf6b0947fc2ec8075e262b4096 setup_doom2_2.0.0.6.exe
+
+  779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
+  4294194686 884b37ceda0bc95a4d4cda7f9dc0ddef setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+  53043836  83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
 
  masterlevels wads: |
   185135    cb03fd0cd84b10579c2b2b313199d4c1 attack.wad
