@@ -185,9 +185,6 @@ files:
     look_for: [doombible.pdf, doom_bible.pdf, 'doom bible.pdf']
 
   setup_the_ultimate_doom_2.0.0.3.exe:
-    other_parts:
-    - setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
-    - setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
     unpack:
       format: innoextract
     provides:
@@ -196,6 +193,9 @@ files:
     - manual.pdf
 
   setup_doom_3_bfg_1.14_(13452)_(g).exe:
+    other_parts:
+    - setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+    - setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
     unpack:
       format: innoextract
     provides:
