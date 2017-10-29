@@ -29,6 +29,10 @@ game-data-packager (54) UNRELEASED; urgency=medium
     - Arx Fatalis: add download URL for Japanese demo [adetiste]
     - King's Quest VII: depend on scummvm (>= 1.10.0) [adetiste]
     - Planescape Torment: simplify YAML by using groups [Phil Morrell]
+    - packaging/deb: Try to use dpkg-deb --root-owner-group instead of
+      fakeroot. This makes it irrelevant whether the fakeroot alternative
+      points to original fakeroot, fakeroot-ng or pseudo, and whether the
+      chosen implementation actually works (Closes: #879825) [smcv]
   * Internal changes:
     - Skip some of the more elaborate consistency checks when running a
       packaged version [smcv]

@@ -29,10 +29,12 @@ Vcs-Browser: https://anonscm.debian.org/cgit/pkg-games/game-data-packager.git
 Homepage: https://wiki.debian.org/Games/GameDataPackager
 
 Package: game-data-packager
-Depends: fakeroot, ${misc:Depends},
-	python3-debian,
-	python3-yaml,
-	${python3:Depends},
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ dpkg (>= 1.19.0) | fakeroot,
+ python3-debian,
+ python3-yaml,
 Recommends:
  game-data-packager-runtime,
 Suggests:

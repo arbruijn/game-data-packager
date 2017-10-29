@@ -410,11 +410,20 @@ class DebPackaging(PackagingSystem):
         elif isinstance(compress, str):
             dpkg_deb_args = ['-Z' + compress]
         elif isinstance(compress, list):
-            dpkg_deb_args = compress
+            dpkg_deb_args = compress[:]
+
+        dpkg_deb_args.insert(0, 'dpkg-deb')
+
+        dpkg_version = Version(self.current_version('dpkg'))
+
+        if dpkg_version >= Version('1.19.0'):
+            dpkg_deb_args.append('--root-owner-group')
+        else:
+            dpkg_deb_args.insert(0, 'fakeroot')
 
         try:
             logger.info('generating package %s', package.name)
-            check_output(['fakeroot', 'dpkg-deb'] +
+            check_output(
                     dpkg_deb_args +
                     ['-b', 'DESTDIR', outfile],
                     cwd=per_package_dir)
