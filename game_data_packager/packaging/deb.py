@@ -46,6 +46,9 @@ class DebPackaging(PackagingSystem):
     ASSETS = '$datadir/games'
     CHECK_CMD = 'lintian'
     INSTALL_CMD = ['apt-get', 'install']
+    # This is only used when cross-building Debian packages on
+    # non-Debian, so conservatively assume that they don't have a new
+    # enough dpkg-dev for --root-owner-group
     BUILD_DEP = {'dpkg', 'fakeroot', 'python3-debian'}
     PACKAGE_MAP = {
                   'id-shr-extract': 'dynamite',
