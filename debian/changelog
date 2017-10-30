@@ -40,6 +40,7 @@ game-data-packager (54) UNRELEASED; urgency=medium
       4 French retail DVD (Closes: 808200). Thanks, nyav [smcv]
     - debian/copyright.py: Cope with UTF-8 in licenses [smcv]
     - Set Rules-Requires-Root to no for g-d-p itself [smcv]
+    - Declare compliance with Debian Policy 4.1.1 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Wed, 05 Jul 2017 08:31:13 +0100
 
