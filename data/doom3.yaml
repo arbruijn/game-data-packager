@@ -552,7 +552,7 @@ groups:
       # or an older version?
       563876    a31a937d3697adaade8af07c1f192640  base/strings/english.lang?bug862432
 
-      # GOG release #873504873504
+      # GOG release #873504
       563932    25f7c6aec9ddc60d05b8f5820c18cc71  base/strings/english.lang?GOG
 
 files:
