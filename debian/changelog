@@ -1,4 +1,4 @@
-game-data-packager (54) UNRELEASED; urgency=medium
+game-data-packager (54) unstable; urgency=medium
 
   * Support for new languages and versions:
     - Heroes of Might and Magic III: add support for French version
@@ -42,7 +42,7 @@ game-data-packager (54) UNRELEASED; urgency=medium
     - Set Rules-Requires-Root to no for g-d-p itself [smcv]
     - Declare compliance with Debian Policy 4.1.1 [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 05 Jul 2017 08:31:13 +0100
+ -- Simon McVittie <smcv@debian.org>  Mon, 06 Nov 2017 08:44:55 +0000
 
 game-data-packager (53) unstable; urgency=medium
 
