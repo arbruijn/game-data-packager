@@ -370,12 +370,12 @@ files:
   # so I'm using the Skaarj emblem (aka the UDamage) as a stand-in Unreal 1
   # icon.
   skaarj_logo.jpg:
-    download: https://web.archive.org/web/20151228165821/http://i.imgur.com/q0wSPWG.jpg
+    download: https://web.archive.org/web/20151228165821if_/http://i.imgur.com/q0wSPWG.jpg
 
   # The Green Team emblem from Unreal Tournament, also UDamage-shaped.
   # Not currently used.
   skaarj_logo.png:
-    download: https://web.archive.org/web/20151228165838/https://forums.unrealtournament.com/attachment.php?attachmentid=21605&stc=1
+    download: https://web.archive.org/web/20151228165838if_/https://forums.unrealtournament.com/attachment.php?attachmentid=21605&stc=1
 
   UnrealGoldPatch227i.7z:
     download:

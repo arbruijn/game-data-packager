@@ -118,10 +118,10 @@ files:
     executable: true
 
   ut99.png:
-    download: https://web.archive.org/web/20161130002521/http://www.unrealcentral.com/wp-content/uploads/2013/06/ut99_logo.png
+    download: https://web.archive.org/web/20161130002521if_/http://www.unrealcentral.com/wp-content/uploads/2013/06/ut99_logo.png
 
   ut99.gif:
-    download: https://web.archive.org/web/20150410154402/http://openut.sourceforge.net/images/utlogo.gif
+    download: https://web.archive.org/web/20150410154402if_/http://openut.sourceforge.net/images/utlogo.gif
 
   Maps/CityIntro.unr:
     alternatives:
