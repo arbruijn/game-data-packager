@@ -45,6 +45,7 @@ class HashedFile:
         self._md5 = None
         self._sha1 = None
         self._sha256 = None
+        self._size = None
         self.skip_hash_matching = False
 
     @classmethod
@@ -85,6 +86,7 @@ class HashedFile:
         self.md5 = md5.hexdigest()
         self.sha1 = sha1.hexdigest()
         self.sha256 = sha256.hexdigest()
+        self._size = done
         return self
 
     @property
@@ -98,6 +100,12 @@ class HashedFile:
 
         if self.skip_hash_matching or other.skip_hash_matching:
             return False
+
+        if None not in (self.size, other.size):
+            # Don't set matched: the size is only a very weak way to
+            # compare for equality
+            if self.size != other.size:
+                return False
 
         if None not in (self.md5, other.md5):
             matched = True
@@ -117,23 +125,31 @@ class HashedFile:
         if not matched:
             raise ValueError(('Unable to determine whether checksums match:\n' +
                         '%s has:\n' +
+                        '  size:   %s\n' +
                         '  md5:    %s\n' +
                         '  sha1:   %s\n' +
                         '  sha256: %s\n' +
                         '%s has:\n' +
+                        '  size:   %s\n' +
                         '  md5:    %s\n' +
                         '  sha1:   %s\n' +
                         '  sha256: %s\n') % (
+                        self.size,
                         self.name,
                         self.md5,
                         self.sha1,
                         self.sha256,
+                        other.size,
                         other.name,
                         other.md5,
                         other.sha1,
                         other.sha256))
 
         return True
+
+    @property
+    def size(self):
+        return self._size
 
     @property
     def md5(self):
