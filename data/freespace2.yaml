@@ -64,6 +64,8 @@ packages:
     install_to: $assets/freespace2-open/data/movies
     install:
     - ogg movies
+    replaces:
+    - freespace2-video
 
 files:
   fs2_ogg.zip:
