@@ -20,12 +20,10 @@ from collections import defaultdict
 from enum import Enum
 import logging
 import os
-import random
 import shutil
 import stat
 import subprocess
 import tempfile
-import urllib.request
 import zipfile
 
 import yaml
@@ -37,13 +35,13 @@ except ImportError:
     BACKPORT_SUFFIX = ''
 
 from .data import (HashedFile)
+from .download import (Downloader, OutOfSpace)
 from .gog import GOG
 from .packaging import (get_native_packaging_system)
-from .paths import (DATADIR, ETCDIR)
+from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
 from .unpack.umod import (Umod)
-from .util import (AGENT,
-        TemporaryUmask,
+from .util import (TemporaryUmask,
         check_call,
         check_output,
         copy_with_substitutions,
@@ -113,60 +111,6 @@ class DownloadNotAllowed(Exception):
 
 class CDRipFailed(Exception):
     pass
-
-def choose_mirror(wanted):
-    mirrors = []
-    mirror = os.environ.get('GDP_MIRROR')
-    if mirror:
-        if mirror.startswith('/'):
-            mirror = 'file://' + mirror
-        elif mirror.split(':')[0] not in ('http', 'https', 'ftp', 'file'):
-            mirror = 'http://' + mirror
-        if not mirror.endswith('/'):
-            mirror = mirror + '/'
-
-    if type(wanted.download) is str:
-        if not mirror:
-            return [wanted.download]
-        url_basename = os.path.basename(wanted.download)
-        if '?' not in url_basename:
-            mirrors.append(mirror + url_basename)
-        wanted.name = wanted.name.replace(' ','%20')
-        if wanted.name != url_basename and '?' not in wanted.name:
-            mirrors.append(mirror + wanted.name)
-        mirrors.append(wanted.download)
-        return mirrors
-
-    for mirror_list, details in wanted.download.items():
-        try:
-            f = open(os.path.join(ETCDIR, mirror_list), encoding='utf-8')
-            for line in f:
-                url = line.strip()
-                if not url:
-                    continue
-                if url.startswith('#'):
-                    continue
-                if details.get('path', '.') != '.':
-                    if not url.endswith('/'):
-                        url = url + '/'
-                    url = url + details['path']
-                if not url.endswith('/'):
-                    url = url + '/'
-                url = url + details.get('name', wanted.name)
-                mirrors.append(url)
-        except:
-            logger.warning('Could not open mirror list "%s"', mirror_list,
-                    exc_info=True)
-    random.shuffle(mirrors)
-    if mirror:
-        if mirrors and '?' not in mirrors[0]:
-            mirrors.insert(0, mirror + os.path.basename(mirrors[0]))
-        elif '?' not in wanted.name:
-            mirrors.insert(0, mirror + wanted.name)
-    if not mirrors:
-        logger.error('Could not select a mirror for "%s"', wanted.name)
-        return []
-    return mirrors
 
 def iter_fat_mounts(folder):
     with open('/proc/mounts', 'r', encoding='utf8') as mounts:
@@ -249,6 +193,7 @@ class PackagingTask(object):
         # Factory for a progress report (or None).
         self.progress_factory = lambda info=None: None
 
+        self.downloader = None
         self.game.load_file_data()
 
     def __del__(self):
@@ -749,71 +694,28 @@ class PackagingTask(object):
             self.file_status[wanted.name] = FillResult.DOWNLOAD_NEEDED
 
             if download:
-                logger.debug('trying to download %s...', wanted.name)
+                if self.downloader is None:
+                    self.downloader = Downloader(
+                        progress_factory=self.progress_factory)
 
-                tmpdir = self.save_downloads or os.path.dirname(self.get_workdir())
-                statvfs = os.statvfs(tmpdir)
-                if wanted.size > statvfs.f_frsize * statvfs.f_bavail:
-                    logger.error("Out of space on %s, can't download %s.",
-                                  tmpdir, wanted.name)
-                    self.download_failed |= set(choose_mirror(wanted))
+                if self.save_downloads is not None:
+                    dest = self.save_downloads
+                else:
+                    dest = self.get_workdir()
+
+                try:
+                    path, hasher = self.downloader.download(wanted, dest)
+                except OutOfSpace:
                     return FillResult.IMPOSSIBLE
-
-                urls = choose_mirror(wanted)
-                for url in urls:
-                    if url in self.download_failed:
-                        logger.debug('... no, it already failed')
-                        continue
-
-                    logger.debug('... %s', url)
-
-                    tmp = None
-                    try:
-                        rf = urllib.request.urlopen(urllib.request.Request(
-                                         url,headers={'User-Agent': AGENT}))
-                        if rf is None:
-                            continue
-
-                        try:
-                            size = int(rf.info().get('Content-Length'))
-                        except:
-                            size = None
-                        if size and size != wanted.size:
-                            logger.warning("File doesn't have expected size"
-                                           " (%s vs %s), skipping %s",
-                                           size, wanted.size, url)
-                            self.download_failed.add(url)
-                            continue
-
-                        if self.save_downloads is not None:
-                            tmp = os.path.join(self.save_downloads,
-                                    wanted.name)
-                        else:
-                            tmp = os.path.join(self.get_workdir(),
-                                    'tmp', wanted.name)
-                            mkdir_p(os.path.dirname(tmp))
-
-                        wf = open(tmp, 'wb')
-                        logger.info('downloading %s', url)
-                        hf = HashedFile.from_file(url, rf, wf,
-                                size=wanted.size,
-                                progress=self.progress_factory())
-                        wf.close()
-
-                        if self.use_file(wanted.name, (wanted,), tmp, hf):
-                            assert self.found[wanted.name] == tmp
-                            assert (self.file_status[wanted.name] ==
-                                    FillResult.COMPLETE)
-                            return FillResult.COMPLETE
-                        else:
-                            # file corrupted or something
-                            os.remove(tmp)
-                    except Exception as e:
-                        logger.warning('Failed to download "%s": %s', url,
-                                e)
-                        self.download_failed.add(url)
-                        if tmp is not None:
-                            os.remove(tmp)
+                else:
+                    if self.use_file(wanted.name, (wanted,), path, hasher):
+                        assert self.found[wanted.name] == path
+                        assert (self.file_status[wanted.name] ==
+                                FillResult.COMPLETE)
+                        return FillResult.COMPLETE
+                    else:
+                        # file corrupted or something
+                        os.remove(path)
 
         providers = list(self.game.providers.get(wanted.name, ()))
 
