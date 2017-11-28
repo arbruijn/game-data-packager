@@ -6,6 +6,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
       (Closes: #882712) [smcv]
     - freespace2: belatedly allow upgrade from freespace2-video
       (produced by g-d-p < 44) to freespace2-ogg-video (>= 44) [smcv]
+    - spacequest5: fix regression introduce after g-d-p 49
+      when building from GOG.com archive [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 12 Nov 2017 11:00:44 +0100
 

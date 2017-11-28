@@ -63,6 +63,7 @@ files:
     provides:
     - shared assets
     - english version
+    - 119.scr
     - 335.scr
     - version
     - manual.pdf
