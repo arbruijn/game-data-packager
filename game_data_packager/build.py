@@ -154,9 +154,6 @@ class PackagingTask(object):
         # { 'baseq3/pak1.pk3': '/usr/share/games/quake3/baseq3/pak1.pk3' }
         self.found = {}
 
-        # Failed downloads
-        self.download_failed = set()
-
         # Map from Package name to whether we can do it
         self.package_status = defaultdict(lambda: FillResult.UNDETERMINED)
 
