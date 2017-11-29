@@ -35,7 +35,7 @@ except ImportError:
     BACKPORT_SUFFIX = ''
 
 from .data import (HashedFile)
-from .download import (Downloader, OutOfSpace)
+from .download import (Downloader, NotDownloadable, OutOfSpace)
 from .gog import GOG
 from .packaging import (get_native_packaging_system)
 from .paths import (DATADIR)
@@ -702,6 +702,9 @@ class PackagingTask(object):
 
                 try:
                     path, hasher = self.downloader.download(wanted, dest)
+                except NotDownloadable:
+                    # download() already issued a warning, do nothing
+                    pass
                 except OutOfSpace:
                     return FillResult.IMPOSSIBLE
                 else:

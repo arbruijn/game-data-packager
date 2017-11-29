@@ -29,6 +29,10 @@ logging.basicConfig()
 logger = logging.getLogger(__name__)
 
 
+class NotDownloadable(Exception):
+    pass
+
+
 class OutOfSpace(Exception):
     pass
 
@@ -151,7 +155,7 @@ class Downloader:
                 if tmp is not None:
                     os.remove(tmp)
         else:
-            return None, None
+            raise NotDownloadable
 
 if __name__ == '__main__':
     # Usage:
