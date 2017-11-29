@@ -5,7 +5,7 @@ copyright: © 1993 Sierra Entertainment
 plugin: scummvm_common
 wiki: Police_Quest_IV
 gameid: pq4
-engine: scummvm (>= 1.10.0)
+engine: scummvm (>= 2.0.0)
 
 packages:
   policequest4-data:

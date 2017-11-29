@@ -3,7 +3,7 @@ longname: "Space Quest 6: Roger Wilco in The Spinal Frontier"
 franchise: Space Quest
 copyright: © 1995 Sierra
 plugin: scummvm_common
-engine: scummvm (>= 1.10.0)
+engine: scummvm (>= 2.0.0)
 gameid: sq6
 wiki: Space_Quest_6
 gog:

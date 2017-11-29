@@ -3,7 +3,7 @@ longname: King's Quest 7 - The Princeless Bride
 franchise: "King's Quest"
 copyright: © 1994 Sierra Entertainment
 plugin: scummvm_common
-engine: scummvm (>= 1.10.0)
+engine: scummvm (>= 2.0.0)
 wiki: King%27s_Quest_VII
 gameid: kq7
 gog:
