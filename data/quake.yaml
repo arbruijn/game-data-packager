@@ -117,6 +117,22 @@ packages:
     symlinks:
       $install_to/tryexec: $bindir/quake
 
+  quake-aopfm:
+    aliases:
+      - aop
+      - aopfm
+    expansion_for: quake-registered
+    longname: "Abyss of Pandemonium - The Final Mission"
+    wiki: Abyss_of_Pandemonium
+    copyright: © 1997-2008 Impel Development Team / AoPFM v2.0 Resurrection Team
+    install_to: $assets/quake/aopfm_v2
+    install:
+      - AoPFM content
+    doc:
+      - AoPFM docs
+    symlinks:
+      $install_to/tryexec: $bindir/quake
+
   quake-music:
     copyright: © 1996 id Software
     aliases: [music]
@@ -386,6 +402,18 @@ files:
   config.cfg?dopa:
     distinctive_name: false
 
+  Credits.txt?aopfm:
+    distinctive_name: false
+
+  aopfm_v2.zip:
+    download:
+      https://www.quaddicted.com/filebase/aopfm_v2.zip
+    unpack:
+      format: zip
+    provides:
+      - AoPFM content
+      - AoPFM docs
+
 unknown_sizes:
   - hipnotic/pak0.pak?qdq_glquake_compat
   - resource.1?106_cd
@@ -486,12 +514,26 @@ groups:
   # happy 20th birthday, Quake
   5596734    375e09b69b6d692e54dde23641a02436 dopa.rar
 
+  17315781   e50a94a4b62cf05e20d171fad1da2d2a aopfm_v2.zip
+
  DOPA content: |
   10         b0aa17c25f68b8cc3cb2f9f09d634781 AUTOEXEC.CFG?dopa
   2225       f6395423d1a9dda35d5cd0cac109ac84 config.cfg?dopa
   27         4073452b73b90708c8735ef0f7d5cbc8 dopa.bat
   1209       c235f8d0cd09198e3d37e366fe1d68ba dopa_readme.txt
   18556973   607a5d9f0fc778cad37889a093dc593e pak0.pak?dopa
+
+ AoPFM content: |
+  6880135   1dd2d31488851c9f06d140ceaf608c7b aopfm_v2/pak0.pak
+  18734972  57aa0c804775d96d0eb2113f238f432d aopfm_v2/pak1.pak
+  3826080   2ecc5abb4d65c35113a7aa86eaa288c9 aopfm_v2/pak2.pak
+  8756414   8907c758d3bccdd6e7078f3a2e68dabc aopfm_v2/pak3.pak
+  10027992  74f37108a7b4808a9c30ee8e2c79f73c aopfm_v2/pak4.pak
+
+ AoPFM docs: |
+  5733      c966f687df6f5b3c9aff02f070b6645e Abyss of Pandemonium (Retail) - The Final Mission.txt
+  2312      b9446ee5491a959af8695e4e9cdce855 Credits.txt?aopfm
+  3539      a24d6af56559d9aac41588136032b174 Read Me First AOP - The Final Mission v 2.0.txt
 
 sha1sums: |
   36b42dc7b6313fd9cabc0be8b9e9864840929735  id1/pak0.pak?106
@@ -527,6 +569,15 @@ sha1sums: |
   5fb84d0c0c6fea897eafbdc2bb91f38403b0935a  dopa.bat
   6ba7b53136ea4591875ded06f20d2cc0e2aafbf3  dopa_readme.txt
   f519ae4935cf18a1f6fecb07b34f5cfbcdacc7fd  pak0.pak?dopa
+  af97054fe758642256e33e60ec354f4cd910bf10  Abyss of Pandemonium (Retail) - The Final Mission.txt
+  8e9b66636e61c4343ff5e76f50545ebbd75580cf  Credits.txt?aopfm
+  91f065b6e8356a8c4116e949a8db97b3b98963ee  Read Me First AOP - The Final Mission v 2.0.txt
+  c7b9c1e33d7445e76cc63d8e49a729024b8381b8  aopfm_v2.zip
+  43a58c4459f5986aad0ee6b77c9f2cb2b07f99d0  aopfm_v2/pak0.pak
+  b3b0210b1d27b5ac4fc5ffc0ff6f80abff8db1fa  aopfm_v2/pak1.pak
+  f501c5a8eb5839e93a2ee4c440c7c7dd9e4c93c8  aopfm_v2/pak2.pak
+  46127507204d7954a7e988c296d8f95a0478623c  aopfm_v2/pak3.pak
+  413b93107d9ff79729a459c16555c14a5be6bb9c  aopfm_v2/pak4.pak
 
 sha256sums: |
   35a9c55e5e5a284a159ad2a62e0e8def23d829561fe2f54eb402dbc0a9a946af  id1/pak0.pak?106
@@ -561,6 +612,15 @@ sha256sums: |
   742ae21deb9daa66337732c0e4bce4adba1590195031da7bae4d8cb46a6fbc80  dopa.bat
   705058efe607f38f87a6f0bf0dbf8ebd7a6544b29bda6f6f42ea5d9a05ec138d  dopa_readme.txt
   6a7762484eed059a431989e58ec774c819212ee8237edaa292b03ed0900c9f72  pak0.pak?dopa
+  2438ff345fe7ad1ad874cd416546aa8217f743d9a860f10db10d8fb1e5e959b5  Abyss of Pandemonium (Retail) - The Final Mission.txt
+  5b40611dc0ad9c80784f3cc36e209efd2d84f2c8f83abde1027a5940cb32b4b3  Credits.txt?aopfm
+  96708c1b6bb9a22f80ffe33f5b663c6dfa69b5b06a5a2a7693493229428595c1  Read Me First AOP - The Final Mission v 2.0.txt
+  5fbb5cae02a3616932c61f17351f886d345039822ff75e0f4a14d506ba48eb16  aopfm_v2.zip
+  8dafb37efb862e5a0fd3badd29562cd8f60aa00c7a36c83a448e9a613788e290  aopfm_v2/pak0.pak
+  b5a61a1bccf392fac25778baa3d9df192bd196eb66c1e70aa993307887b6d210  aopfm_v2/pak1.pak
+  b1012014e98def52c98364577f5ffe813717fee7ce32e806b9accb41fbed9660  aopfm_v2/pak2.pak
+  a61f61eb687d6abfa1d8137d96144bb999e053dcbf84157cb1c84616391e74ee  aopfm_v2/pak3.pak
+  c0fdbfeadc8e9b3c2385be82728d0dfe980c0466b1b782fa5edee9faff0676b1  aopfm_v2/pak4.pak
 
 ...
 # vim:set sw=2 sts=2 et:
