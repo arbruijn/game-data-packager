@@ -3,6 +3,7 @@ game-data-packager (55) UNRELEASED; urgency=medium
   * New game support:
     - quake: add Abyss of Pandemonium, a formerly-commercial third party
       expansion (Closes: #800505) [smcv]
+    - quake3: add Threewave CTF [smcv]
   * Enhancements and bug fixes:
     - Add support for expansions that are only downloaded if specifically
       requested, or if an important file from that expansion is found

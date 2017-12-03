@@ -37,6 +37,9 @@ expansions:
       - missionpack/pak1.pk3
       - missionpack/pak2.pk3
       - missionpack/pak3.pk3
+  threewave:
+    extra_argv: >
+      +set fs_game threewave
 demo:
   dot_directory: ~/.q3ademo
   base_directories:
