@@ -513,11 +513,16 @@ class Package(object):
         # set of names of WantedFile instances to be optionally installed
         self._optional = set()
 
+        # set of names of WantedFile instances that indicate that we want this
+        self.activated_by = set()
+
         # set of WantedFile instances for install, with groups expanded
         # only available after load_file_data()
         self.install_files = None
         # set of WantedFile instances for optional, with groups expanded
         self.optional_files = None
+        # set of names of WantedFile instances that indicate that we want this
+        self.activated_by_files = None
 
         self.version = GAME_PACKAGE_VERSION
 
@@ -673,6 +678,11 @@ class Package(object):
             for filename in data['optional']:
                 self.optional.add(filename)
 
+        if 'activated_by' in data:
+            assert isinstance(data['activated_by'], list), self.name
+            for filename in data['activated_by']:
+                self.activated_by.add(filename)
+
         if 'doc' in data:
             assert isinstance(data['doc'], list), self.name
             for filename in data['doc']:
@@ -799,11 +809,16 @@ class Package(object):
                 ret['install'] = sorted(f.name for f in self.install_files)
             if self.optional_files:
                 ret['optional'] = sorted(f.name for f in self.optional_files)
+            if self.activated_by_files:
+                ret['activated_by'] = sorted(
+                    f.name for f in self.activated_by_files)
         else:
             if self.install:
                 ret['install'] = sorted(self.install)
             if self.optional:
                 ret['optional'] = sorted(self.optional)
+            if self.activated_by:
+                ret['activated_by'] = sorted(self.activated_by)
 
         for k in (
                 'copyright',

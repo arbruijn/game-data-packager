@@ -750,6 +750,7 @@ class GameData(object):
 
             package.install_files = set(self._iter_expand_groups(package.install))
             package.optional_files = set(self._iter_expand_groups(package.optional))
+            package.activated_by_files = set(self._iter_expand_groups(package.activated_by))
 
         # _iter_expand_groups could change the contents of self.files
         for filename, f in list(self.files.items()):

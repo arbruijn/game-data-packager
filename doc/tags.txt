@@ -71,6 +71,7 @@ packages:
     doc: list
     license: list
     lintian_overrides: list of string
+    activated_by: list of string
 
 files:
   <file>:

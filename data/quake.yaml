@@ -128,6 +128,9 @@ packages:
     install_to: $assets/quake/aopfm_v2
     install:
       - AoPFM content
+    activated_by:
+      - AoPFM content
+      - aopfm_v2.zip
     doc:
       - AoPFM docs
     symlinks:

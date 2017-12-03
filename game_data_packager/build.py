@@ -60,6 +60,7 @@ class FillResult(Enum):
     DOWNLOAD_NEEDED = 2
     COMPLETE = 3
     UPGRADE_NEEDED = 4
+    DEACTIVATED = 5
 
     def __and__(self, other):
         if other is FillResult.UNDETERMINED:
@@ -70,6 +71,9 @@ class FillResult(Enum):
 
         if other is FillResult.IMPOSSIBLE or self is FillResult.IMPOSSIBLE:
             return FillResult.IMPOSSIBLE
+
+        if other is FillResult.DEACTIVATED or self is FillResult.DEACTIVATED:
+            return FillResult.DEACTIVATED
 
         if other is FillResult.UPGRADE_NEEDED or self is FillResult.UPGRADE_NEEDED:
             return FillResult.UPGRADE_NEEDED
@@ -94,6 +98,9 @@ class FillResult(Enum):
 
         if other is FillResult.UPGRADE_NEEDED or self is FillResult.UPGRADE_NEEDED:
             return FillResult.UPGRADE_NEEDED
+
+        if other is FillResult.DEACTIVATED or self is FillResult.DEACTIVATED:
+            return FillResult.DEACTIVATED
 
         return FillResult.IMPOSSIBLE
 
@@ -467,10 +474,45 @@ class PackagingTask(object):
                 logger.error('%s should have provided %s but did not',
                         self.found[provider.name], missing)
 
-    def fill_gaps(self, package, download=False, log=True, recheck=False):
+    def fill_gaps(self, package, download=False, log=True, recheck=False,
+            requested=False):
         """Return a FillResult.
         """
         assert package is not None
+
+        extraneous = False
+
+        if requested:
+            logger.debug('Package %s was specifically requested', package.name)
+        elif package.activated_by_files:
+            logger.debug(
+                'Checking whether we have any interest in %s', package.name)
+            # If the package has activated_by, we don't build it unless
+            # either: we found one of the distinctive files by which it
+            # is activated, or the user specifically asked for it.
+            extraneous = True
+
+            for wanted in package.activated_by_files:
+                logger.debug('Checking for %s', wanted.name)
+
+                if wanted.name in self.found:
+                    logger.debug('... yes')
+                    extraneous = False
+                    break
+                else:
+                    for alt in wanted.alternatives:
+                        if alt in self.found:
+                            logger.debug('... yes (%s)', alt.name)
+                            extraneous = False
+                            break
+
+                    if not extraneous:
+                        break
+
+            if extraneous:
+                logger.debug(
+                    'No reason found to be interested in %s', package.name)
+                return FillResult.DEACTIVATED
 
         logger.debug('trying to fill any gaps for %s', package.name)
 
@@ -1508,6 +1550,7 @@ class PackagingTask(object):
             args.demo = True
             args.packages = [args.shortname]
             packages = set([self.game.packages[args.shortname]])
+            requested_packages = packages
         elif args.packages:
             args.demo = True
             packages = set()
@@ -1517,10 +1560,12 @@ class PackagingTask(object):
                             '"%s"', p, args.shortname)
                     raise SystemExit(1)
                 packages.add(self.game.packages[p])
+            requested_packages = packages
         else:
             # if no packages were specified, we require --demo to build
             # a demo if we have its corresponding full game
             packages = set(self.game.packages.values())
+            requested_packages = set()
 
         self.look_for_engines(packages, force=not args.install)
 
@@ -1536,7 +1581,9 @@ class PackagingTask(object):
         try:
             ready = self.prepare_packages(packages,
                     build_demos=args.demo, download=args.download,
-                    search=args.search, log_immediately=bool(args.packages))
+                    search=args.search, log_immediately=bool(args.packages),
+                    everything=args.everything,
+                    requested_packages=requested_packages)
         except NoPackagesPossible:
             logger.error('Unable to complete any packages.')
             if self.missing_tools:
@@ -1645,7 +1692,8 @@ class PackagingTask(object):
             raise CDRipFailed()
 
     def prepare_packages(self, packages=None, build_demos=False, download=True,
-            search=True, log_immediately=True):
+            search=True, log_immediately=True, everything=False,
+            requested_packages=()):
         if packages is None:
             packages = self.game.packages.values()
 
@@ -1671,7 +1719,9 @@ class PackagingTask(object):
             if package.rip_cd and not self.cd_tracks.get(package.name):
                 logger.debug('no CD tracks found for %s', package.name)
             elif self.fill_gaps(package,
-                    log=log_immediately) is not FillResult.IMPOSSIBLE:
+                    requested=(everything or package in requested_packages),
+                    log=log_immediately) not in (FillResult.IMPOSSIBLE,
+                        FillResult.DEACTIVATED):
                 logger.debug('%s is possible', package.name)
                 possible.add(package)
             # download game if it is already owned by user's GOG.com account
@@ -1712,7 +1762,8 @@ class PackagingTask(object):
             for package in self.game.packages.values():
                 if package.demo_for:
                     if self.fill_gaps(package=package,
-                            log=True) is not FillResult.IMPOSSIBLE:
+                            log=True) not in (FillResult.IMPOSSIBLE,
+                                FillResult.DEACTIVATED):
                         logger.error('%s unexpectedly succeeded on second ' +
                                 'attempt. Please report this as a bug',
                                 package.name)
@@ -1725,7 +1776,11 @@ class PackagingTask(object):
                 for package in self.game.packages.values():
                     if package.type == 'full':
                         if self.fill_gaps(package=package,
-                                log=True) is not FillResult.IMPOSSIBLE:
+                                requested=(
+                                    everything or
+                                    package in requested_packages),
+                                log=True) not in (FillResult.IMPOSSIBLE,
+                                    FillResult.DEACTIVATED):
                             logger.error('%s unexpectedly succeeded on ' +
                                     'second attempt. Please report this as '
                                     'a bug', package.name)
@@ -1845,6 +1900,7 @@ class PackagingTask(object):
         for package in possible:
             logger.debug('will produce %s', package.name)
             result = self.fill_gaps(package=package, download=download,
+              requested=(everything or package in requested_packages),
               log=package.name not in external_download,
               recheck=package.name in external_download)
             if result is FillResult.COMPLETE:
@@ -1882,7 +1938,9 @@ class PackagingTask(object):
 
                     # recheck file status
                     if self.fill_gaps(package, log=True, download=True,
-                       recheck=True) is not FillResult.IMPOSSIBLE:
+                       requested=(everything or package in requested_packages),
+                       recheck=True) not in (FillResult.IMPOSSIBLE,
+                           FillResult.DEACTIVATED):
                        ready.add(package)
                     if self.save_downloads:
                         for archive in archives:
@@ -1918,7 +1976,9 @@ class PackagingTask(object):
                 for path in set(self.iter_steam_paths(packages=(package,))):
                     self.consider_file_or_dir(path)
                 if self.fill_gaps(package, log=True, download=True,
-                    recheck=True) is not FillResult.IMPOSSIBLE:
+                    requested=(everything or package in requested_packages),
+                    recheck=True) not in (FillResult.IMPOSSIBLE,
+                        FillResult.DEACTIVATED):
                     ready.add(package)
             elif (result is FillResult.DOWNLOAD_NEEDED or
                   package.name in possible_with_lgogdownloader) and not download:

@@ -88,6 +88,8 @@ def run_command_line():
             add_help=False,
             argument_default=argparse.SUPPRESS)
 
+    base_parser.add_argument('--everything', action='store_true',
+            help='Download all possible expansions')
     base_parser.add_argument('--package', '-p', action='append',
             dest='packages', metavar='PACKAGE',
             help='Produce this data package (may be repeated)')
@@ -233,6 +235,7 @@ def run_command_line():
             compress=None,
             destination=None,
             download=True,
+            everything=False,
             verbose=False,
             install=False,
             install_method='',

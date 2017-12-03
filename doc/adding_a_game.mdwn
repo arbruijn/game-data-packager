@@ -117,6 +117,10 @@ to mapping:
 * `install`: list of strings: unique names of known files or alternative
   sets to install
 * `engine`: let you overide the engine in special cases
+* `activated_by`: Some expansions are free-to-download, but not all users
+  will want them. List their most important/distinctive/large files here,
+  and the expansion will only be downloaded if game-data-packager finds
+  those files or if the user specifically asks for it.
 
 #### Steam games
 
