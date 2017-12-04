@@ -480,7 +480,7 @@ class PackagingTask(object):
         """
         assert package is not None
 
-        extraneous = False
+        deactivated = False
 
         if requested:
             logger.debug('Package %s was specifically requested', package.name)
@@ -490,26 +490,26 @@ class PackagingTask(object):
             # If the package has activated_by, we don't build it unless
             # either: we found one of the distinctive files by which it
             # is activated, or the user specifically asked for it.
-            extraneous = True
+            deactivated = True
 
             for wanted in package.activated_by_files:
                 logger.debug('Checking for %s', wanted.name)
 
                 if wanted.name in self.found:
                     logger.debug('... yes')
-                    extraneous = False
+                    deactivated = False
                     break
                 else:
                     for alt in wanted.alternatives:
                         if alt in self.found:
                             logger.debug('... yes (%s)', alt.name)
-                            extraneous = False
+                            deactivated = False
                             break
 
-                    if not extraneous:
+                    if not deactivated:
                         break
 
-            if extraneous:
+            if deactivated:
                 logger.debug(
                     'No reason found to be interested in %s', package.name)
                 return FillResult.DEACTIVATED
