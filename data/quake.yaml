@@ -125,7 +125,7 @@ packages:
     longname: "Abyss of Pandemonium - The Final Mission"
     wiki: Abyss_of_Pandemonium
     copyright: © 1997-2008 Impel Development Team / AoPFM v2.0 Resurrection Team
-    install_to: $assets/quake/aopfm_v2
+    install_to: $assets/quake
     install:
       - AoPFM content
     activated_by:
@@ -526,17 +526,20 @@ groups:
   1209       c235f8d0cd09198e3d37e366fe1d68ba dopa_readme.txt
   18556973   607a5d9f0fc778cad37889a093dc593e pak0.pak?dopa
 
- AoPFM content: |
-  6880135   1dd2d31488851c9f06d140ceaf608c7b aopfm_v2/pak0.pak
-  18734972  57aa0c804775d96d0eb2113f238f432d aopfm_v2/pak1.pak
-  3826080   2ecc5abb4d65c35113a7aa86eaa288c9 aopfm_v2/pak2.pak
-  8756414   8907c758d3bccdd6e7078f3a2e68dabc aopfm_v2/pak3.pak
-  10027992  74f37108a7b4808a9c30ee8e2c79f73c aopfm_v2/pak4.pak
+ AoPFM content:
+  group_members: |
+     6880135   1dd2d31488851c9f06d140ceaf608c7b aopfm_v2/pak0.pak
+     18734972  57aa0c804775d96d0eb2113f238f432d aopfm_v2/pak1.pak
+     3826080   2ecc5abb4d65c35113a7aa86eaa288c9 aopfm_v2/pak2.pak
+     8756414   8907c758d3bccdd6e7078f3a2e68dabc aopfm_v2/pak3.pak
+     10027992  74f37108a7b4808a9c30ee8e2c79f73c aopfm_v2/pak4.pak
 
- AoPFM docs: |
-  5733      c966f687df6f5b3c9aff02f070b6645e Abyss of Pandemonium (Retail) - The Final Mission.txt
-  2312      b9446ee5491a959af8695e4e9cdce855 Credits.txt?aopfm
-  3539      a24d6af56559d9aac41588136032b174 Read Me First AOP - The Final Mission v 2.0.txt
+ AoPFM docs:
+  doc: true
+  group_members: |
+    5733      c966f687df6f5b3c9aff02f070b6645e Abyss of Pandemonium (Retail) - The Final Mission.txt
+    2312      b9446ee5491a959af8695e4e9cdce855 Credits.txt?aopfm
+    3539      a24d6af56559d9aac41588136032b174 Read Me First AOP - The Final Mission v 2.0.txt
 
 sha1sums: |
   36b42dc7b6313fd9cabc0be8b9e9864840929735  id1/pak0.pak?106
