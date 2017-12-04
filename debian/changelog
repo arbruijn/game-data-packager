@@ -8,6 +8,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
     - Add support for expansions that are only downloaded if specifically
       requested, or if an important file from that expansion is found
       (Closes: #775080) [smcv]
+    - hexen2: Allow auto-download of hexen2-hexenworld-data, but only if
+      specifically requested or if the pak file or tarball is found [smcv]
     - Review of the French manpage [nyav]
     - unreal, ut99: adjust to web.archive.org behaviour changes
       (Closes: #882712) [smcv]

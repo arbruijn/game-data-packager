@@ -51,15 +51,15 @@ packages:
     install_to: $assets/hexen2
     install:
     - hw/pak4.pak
+    activated_by:
+    - hw/pak4.pak
+    - hexenworld-pakfiles-0.15.tgz
 
 files:
   hexenworld-pakfiles-0.15.tgz:
     provides:
     - hw/pak4.pak
-    # FIXME: if we list this as downloadable, then g-d-p will download it
-    # every time we try to package something else. Downloadable expansions
-    # should be a little less enthusiastic (#775080)
-    #download: http://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hexenworld-pakfiles/hexenworld-pakfiles-0.15.tgz?r=http%3A%2F%2Fuhexen2.sourceforge.net%2Fdownload.html
+    download: http://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hexenworld-pakfiles/hexenworld-pakfiles-0.15.tgz?r=http%3A%2F%2Fuhexen2.sourceforge.net%2Fdownload.html
     unpack:
       format: tar.gz
 
