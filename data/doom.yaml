@@ -55,6 +55,9 @@ packages:
         args: -iwad doom.wad -file %s -warp 1 4
     install:
     - e1m4b.wad
+    activated_by:
+    - e1m4b.wad
+    - e1m4b.zip
     license:
     - e1m4b.txt
 
@@ -72,6 +75,9 @@ packages:
         args: -iwad doom.wad -file %s -warp 1 8
     install:
     - e1m8b.wad
+    activated_by:
+    - e1m8b.wad
+    - e1m8b.zip
     license:
     - e1m8b.txt
 

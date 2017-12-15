@@ -11,8 +11,14 @@ game-data-packager (55) UNRELEASED; urgency=medium
     - Add support for expansions that are only downloaded if specifically
       requested, or if an important file from that expansion is found
       (Closes: #775080) [smcv]
+    - doom: Only package John Romero's 2016 levels Tech Gone Bad and
+      Phobos Mission Control if specifically requested or if the wad file
+      or zip archive is found (Closes: #884354) [smcv]
     - hexen2: Allow auto-download of hexen2-hexenworld-data, but only if
       specifically requested or if the pak file or tarball is found [smcv]
+    - quake: Only package semi-official Episode 5: Dimensions of the Past
+      if specifically requested or if the pak file or rar archive is found
+      [smcv]
     - Review of the French manpage [nyav]
     - unreal, ut99: adjust to web.archive.org behaviour changes
       (Closes: #882712) [smcv]

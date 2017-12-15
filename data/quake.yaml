@@ -112,6 +112,9 @@ packages:
     - pak0.pak?dopa
     - AUTOEXEC.CFG?dopa
     - config.cfg?dopa
+    activated_by:
+    - dopa.rar
+    - pak0.pak?dopa
     doc:
     - dopa_readme.txt
     symlinks:
