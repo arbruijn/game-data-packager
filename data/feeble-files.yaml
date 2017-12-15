@@ -592,73 +592,20 @@ packages:
     install:
     - shared assets
     - german version
-    - 0011.vga?de
-    - 0012.vga?de
     - 0022.vga?de_fr
     - 0091.vga
-    - 0092.vga?de
-    - 0212.vga?de
     - 0271.vga?de_fr
     - 0311.vga?de_fr
-    - 0362.vga?de
-    - 0432.vga?de
-    - 0611.vga?de
-    - 0612.vga?de
-    - 0622.vga?de
-    - 0671.vga?de
-    - 0672.vga?de
-    - 0811.vga?de
-    - 0812.vga?de
-    - 0822.vga?de
     - 0941.vga
-    - 1042.vga?de
-    - 1052.vga?de
-    - 1471.vga?de
-    - 1472.vga?de
-    - 2422.vga?de
     - 2481.vga?de_fr
-    - 2482.vga?de
-    - 2492.vga?de
-    - 2502.vga?de
-    - 2512.vga?de
     - 2562.vga?de_fr
-    - 2612.vga?de
-    - 2631.vga?de
-    - 2632.vga?de
-    - 2662.vga?de
-    - 2682.vga?de
-    - 2722.vga?de
-    - 2772.vga?de
-    - 2861.vga?de
-    - 2862.vga?de
-    - 2872.vga?de
-    - 2921.vga?de
-    - 2922.vga?de
-    - 2932.vga?de
-    - 2982.vga?de
-    - 3062.vga?de
-    - 3072.vga?de
-    - 3431.vga?de
-    - 3432.vga?de
-    - 3472.vga?de
     - 3481.vga?de_fr
-    - 3482.vga?de
-    - 3492.vga?de
     - 3501.vga?de_fr
-    - 3502.vga?de
-    - 3512.vga?de
-    - 3552.vga?de
-    - 3602.vga?de
     - 3641.vga?de_fr
-    - 3742.vga?de
     - 3891.vga?de_fr
     - 3893.vga
-    - 3912.vga?de
     - 3941.vga
-    - 3942.vga?de
     - 3951.vga?de_fr
-    - 3952.vga?de
-    - 3962.vga?de
     - 3981.vga?de_fr
     - 3983.vga?de_fr
     - 3991.vga?de_fr
@@ -667,10 +614,7 @@ packages:
     - 4061.vga?de_fr
     - 4063.vga
     - 4241.vga?de_fr
-    - 4312.vga?de
     - 4351.vga?de_fr
-    - 4422.vga?de
-    - 4432.vga?de
     doc:
     - manual.pdf
 
@@ -682,69 +626,27 @@ packages:
     gog:
       url: the_feeble_files
     install:
-    - agent32.smk?de
-    - airlock.smk?de
-    - allcreds.smk?de
+    - german videos
     - allships.smk
     - anlstink.smk
-    - badluck.smk?de
-    - bentalk1.smk?de
-    - bentalk2.smk?de
-    - bentalk3.smk?de
-    - bigfight.smk?de
     - biktomb1.smk
     - biktomb2.smk
-    - blowlab.smk?de
     - br-j1.smk
-    - breakdown.smk?de
-    - bridge.smk?de
-    - button1.smk?de
-    - button2.smk?de
     - cardlift.smk
-    - cargo.smk?de
     - cartomb1.smk
     - cartomb2.smk
-    - charisma.smk?de
     - clossmok.smk
     - closvent.smk
-    - coach.smk?de
     - cola1.smk
-    - colatalk.smk?de
     - cygnus1.smk
-    - cygnus2.smk?de
-    - cygnus3.smk?de
     - d5rklrs.smk
     - dia-j3.smk
     - downtube.smk
-    - dream.smk?de
-    - dwarf.smk?de
     - escape1.smk
-    - escape2.smk?de
-    - fasall.smk?de
-    - fbikewurb.smk?de
-    - feebdel.smk?de
-    - feebohno.smk?de
-    - feebpump.smk?de
-    - feefone1.smk?de
-    - feefone2.smk?de
-    - founder2.smk?de
-    - founder3.smk?de
-    - founder4.smk?de
-    - frog.smk?de
-    - fxmadsam.smk?de
-    - fxwakeup.smk?de
     - gasout2.smk
-    - gate.smk?de
-    - get car.smk?de
-    - getaxe.smk?de
     - getbrain.smk
-    - getlift.smk?de
-    - goblin.smk?de
     - grenboom.smk
     - grengas.smk
-    - icetrench.smk?de
-    - intomb1.smk?de
-    - intomb2.smk?de
     - j1-br.smk
     - j1-j2.smk
     - j1br-j2.smk
@@ -767,20 +669,13 @@ packages:
     - j3dia-ma.smk
     - j3j2-dia.smk
     - j3ma-dia.smk
-    - jackpot.smk?de
     - kickass.smk
     - killpeg.smk
-    - knockout.smk?de
-    - labocto.smk?de
     - lift1.smk
     - lift2.smk
-    - longfeeb.smk?de
     - lookbrai.smk
     - ma-j3.smk
-    - mainmin.smk?de
     - marrive.smk
-    - maznat.smk?de
-    - meetsquid.smk?de
     - mfbike1.smk
     - mfbike10.smk
     - mfbike11.smk
@@ -798,112 +693,35 @@ packages:
     - mfcar4.smk
     - mfcar5.smk
     - mfcar6.smk
-    - mflirt.smk?de
-    - mfxhappy.smk?de
-    - mg1die.smk?de
     - mg1shoot.smk
-    - mg2die.smk?de
     - mg2shoot.smk
-    - mg3die.smk?de
     - mg3shoot.smk
-    - mg4die.smk?de
     - mg4shoot.smk
-    - mg5die.smk?de
     - mg5shoot.smk
-    - mg6die.smk?de
     - mg6shoot.smk
-    - mg7die.smk?de
     - mg7shoot.smk
-    - mg8die.smk?de
     - mg8shoot.smk
-    - mix_feeb1.smk?de
-    - mix_feeb2.smk?de
-    - mix_feeb3.smk?de
-    - mix_guardscn.smk?de
-    - mlights1.smk?de
-    - mlights2.smk?de
     - mpland1.smk
     - mpland2.smk
     - mplndcar.smk
-    - mprotest.smk?de
     - mptocar.smk
     - mptoff1.smk
     - mptoff2.smk
     - mudfin.smk
-    - mudman.smk?de
-    - munlock.smk?de
-    - mus5p2.smk?de
-    - musosp1.smk?de
-    - newcredits.smk?de
-    - nextdoor.smk?de
-    - niceone.smk?de
     - oldpills2.smk
-    - omenter.smk?de
-    - omnicofe.smk?de
-    - omnitoy.smk?de
     - openvent.smk
-    - outmin~1.smk?de
     - pegpatrl.smk
     - prisontile.smk
-    - qtime.smk?de
-    - readbook.smk?de
-    - rebelhq.smk?de
-    - rebelhq2.smk?de
-    - reedin.smk?de
-    - rescue1.smk?de
-    - rescue2.smk?de
     - ropchai.smk
     - rope1.smk
     - rope2.smk
-    - round1.smk?de
-    - round2.smk?de
-    - round3.smk?de
-    - round4.smk?de
-    - round5.smk?de
-    - round6.smk?de
     - rta-j2.smk
     - rtap-j2.smk
-    - samcar.smk?de
-    - samdead.smk?de
-    - scanner.smk?de
     - se-j1.smk
     - shrtfeeb.smk
-    - sleepy.smk?de
-    - sorceror.smk?de
-    - spitbrai.smk?de
-    - start.smk?de
-    - start1.smk?de
-    - statue1.smk?de
-    - statue2.smk?de
-    - sva1.smk?de
-    - sva2.smk?de
-    - swamp.smk?de
-    - teeter.smk?de
-    - temple2.smk?de
-    - temple3.smk?de
     - temple4.smk
-    - temple5.smk?de
-    - temple6.smk?de
     - temple7.smk
-    - temple8.smk?de
-    - tic-tac2.smk?de
-    - torture.smk?de
-    - transmit.smk?de
-    - typey.smk?de
-    - vent1.smk?de
-    - vent2.smk?de
-    - ventfall.smk?de
-    - ventoff.smk?de
-    - ventop1.smk?de
-    - ventop2.smk?de
-    - vidspin1.smk?de
-    - vidspin2.smk?de
-    - virtua.smk?de
-    - wasting.smk?de
-    - whowhat.smk?de
     - winasoft.smk
-    - wizard.smk?de
-    - wurbatak.smk?de
     - wurbs1.smk
     - wurbs2.smk
 
@@ -2157,73 +1975,21 @@ files:
     provides:
     - shared assets
     - german version
-    - 0011.vga?de
-    - 0012.vga?de
+    - german videos
     - 0022.vga?de_fr
     - 0091.vga?fast
-    - 0092.vga?de
-    - 0212.vga?de
     - 0271.vga?de_fr
     - 0311.vga?de_fr
-    - 0362.vga?de
-    - 0432.vga?de
-    - 0611.vga?de
-    - 0612.vga?de
-    - 0622.vga?de
-    - 0671.vga?de
-    - 0672.vga?de
-    - 0811.vga?de
-    - 0812.vga?de
-    - 0822.vga?de
     - 0941.vga
-    - 1042.vga?de
-    - 1052.vga?de
-    - 1471.vga?de
-    - 1472.vga?de
-    - 2422.vga?de
     - 2481.vga?de_fr
-    - 2482.vga?de
-    - 2492.vga?de
-    - 2502.vga?de
-    - 2512.vga?de
     - 2562.vga?de_fr
-    - 2612.vga?de
-    - 2631.vga?de
-    - 2632.vga?de
-    - 2662.vga?de
-    - 2682.vga?de
-    - 2722.vga?de
-    - 2772.vga?de
-    - 2861.vga?de
-    - 2862.vga?de
-    - 2872.vga?de
-    - 2921.vga?de
-    - 2922.vga?de
-    - 2932.vga?de
-    - 2982.vga?de
-    - 3062.vga?de
-    - 3072.vga?de
-    - 3431.vga?de
-    - 3432.vga?de
-    - 3472.vga?de
     - 3481.vga?de_fr
-    - 3482.vga?de
-    - 3492.vga?de
     - 3501.vga?de_fr
-    - 3502.vga?de
-    - 3512.vga?de
-    - 3552.vga?de
-    - 3602.vga?de
     - 3641.vga?de_fr
-    - 3742.vga?de
     - 3891.vga?de_fr
     - 3893.vga
-    - 3912.vga?de
     - 3941.vga
-    - 3942.vga?de
     - 3951.vga?de_fr
-    - 3952.vga?de
-    - 3962.vga?de
     - 3981.vga?de_fr
     - 3983.vga?de_fr
     - 3991.vga?de_fr
@@ -2232,74 +1998,28 @@ files:
     - 4061.vga?de_fr
     - 4063.vga
     - 4241.vga?de_fr
-    - 4312.vga?de
     - 4351.vga?de_fr
-    - 4422.vga?de
-    - 4432.vga?de
     - manual.pdf
-    - agent32.smk?de
-    - airlock.smk?de
-    - allcreds.smk?de
     - allships.smk
     - anlstink.smk
-    - badluck.smk?de
-    - bentalk1.smk?de
-    - bentalk2.smk?de
-    - bentalk3.smk?de
-    - bigfight.smk?de
     - biktomb1.smk
     - biktomb2.smk
-    - blowlab.smk?de
     - br-j1.smk
-    - breakdown.smk?de
-    - bridge.smk?de
-    - button1.smk?de
-    - button2.smk?de
     - cardlift.smk
-    - cargo.smk?de
     - cartomb1.smk
     - cartomb2.smk
-    - charisma.smk?de
     - clossmok.smk
     - closvent.smk
-    - coach.smk?de
     - cola1.smk
-    - colatalk.smk?de
     - cygnus1.smk
-    - cygnus2.smk?de
-    - cygnus3.smk?de
     - d5rklrs.smk
     - dia-j3.smk
     - downtube.smk
-    - dream.smk?de
-    - dwarf.smk?de
     - escape1.smk
-    - escape2.smk?de
-    - fasall.smk?de
-    - fbikewurb.smk?de
-    - feebdel.smk?de
-    - feebohno.smk?de
-    - feebpump.smk?de
-    - feefone1.smk?de
-    - feefone2.smk?de
-    - founder2.smk?de
-    - founder3.smk?de
-    - founder4.smk?de
-    - frog.smk?de
-    - fxmadsam.smk?de
-    - fxwakeup.smk?de
     - gasout2.smk
-    - gate.smk?de
-    - get car.smk?de
-    - getaxe.smk?de
     - getbrain.smk
-    - getlift.smk?de
-    - goblin.smk?de
     - grenboom.smk
     - grengas.smk
-    - icetrench.smk?de
-    - intomb1.smk?de
-    - intomb2.smk?de
     - j1-br.smk
     - j1-j2.smk
     - j1br-j2.smk
@@ -2322,20 +2042,13 @@ files:
     - j3dia-ma.smk
     - j3j2-dia.smk
     - j3ma-dia.smk
-    - jackpot.smk?de
     - kickass.smk
     - killpeg.smk
-    - knockout.smk?de
-    - labocto.smk?de
     - lift1.smk
     - lift2.smk
-    - longfeeb.smk?de
     - lookbrai.smk
     - ma-j3.smk
-    - mainmin.smk?de
     - marrive.smk
-    - maznat.smk?de
-    - meetsquid.smk?de
     - mfbike1.smk
     - mfbike10.smk
     - mfbike11.smk
@@ -2353,112 +2066,35 @@ files:
     - mfcar4.smk
     - mfcar5.smk
     - mfcar6.smk
-    - mflirt.smk?de
-    - mfxhappy.smk?de
-    - mg1die.smk?de
     - mg1shoot.smk
-    - mg2die.smk?de
     - mg2shoot.smk
-    - mg3die.smk?de
     - mg3shoot.smk
-    - mg4die.smk?de
     - mg4shoot.smk
-    - mg5die.smk?de
     - mg5shoot.smk
-    - mg6die.smk?de
     - mg6shoot.smk
-    - mg7die.smk?de
     - mg7shoot.smk
-    - mg8die.smk?de
     - mg8shoot.smk
-    - mix_feeb1.smk?de
-    - mix_feeb2.smk?de
-    - mix_feeb3.smk?de
-    - mix_guardscn.smk?de
-    - mlights1.smk?de
-    - mlights2.smk?de
     - mpland1.smk
     - mpland2.smk
     - mplndcar.smk
-    - mprotest.smk?de
     - mptocar.smk
     - mptoff1.smk
     - mptoff2.smk
     - mudfin.smk
-    - mudman.smk?de
-    - munlock.smk?de
-    - mus5p2.smk?de
-    - musosp1.smk?de
-    - newcredits.smk?de
-    - nextdoor.smk?de
-    - niceone.smk?de
     - oldpills2.smk
-    - omenter.smk?de
-    - omnicofe.smk?de
-    - omnitoy.smk?de
     - openvent.smk
-    - outmin~1.smk?de
     - pegpatrl.smk
     - prisontile.smk
-    - qtime.smk?de
-    - readbook.smk?de
-    - rebelhq.smk?de
-    - rebelhq2.smk?de
-    - reedin.smk?de
-    - rescue1.smk?de
-    - rescue2.smk?de
     - ropchai.smk
     - rope1.smk
     - rope2.smk
-    - round1.smk?de
-    - round2.smk?de
-    - round3.smk?de
-    - round4.smk?de
-    - round5.smk?de
-    - round6.smk?de
     - rta-j2.smk
     - rtap-j2.smk
-    - samcar.smk?de
-    - samdead.smk?de
-    - scanner.smk?de
     - se-j1.smk
     - shrtfeeb.smk
-    - sleepy.smk?de
-    - sorceror.smk?de
-    - spitbrai.smk?de
-    - start.smk?de
-    - start1.smk?de
-    - statue1.smk?de
-    - statue2.smk?de
-    - sva1.smk?de
-    - sva2.smk?de
-    - swamp.smk?de
-    - teeter.smk?de
-    - temple2.smk?de
-    - temple3.smk?de
     - temple4.smk
-    - temple5.smk?de
-    - temple6.smk?de
     - temple7.smk
-    - temple8.smk?de
-    - tic-tac2.smk?de
-    - torture.smk?de
-    - transmit.smk?de
-    - typey.smk?de
-    - vent1.smk?de
-    - vent2.smk?de
-    - ventfall.smk?de
-    - ventoff.smk?de
-    - ventop1.smk?de
-    - ventop2.smk?de
-    - vidspin1.smk?de
-    - vidspin2.smk?de
-    - virtua.smk?de
-    - wasting.smk?de
-    - whowhat.smk?de
     - winasoft.smk
-    - wizard.smk?de
-    - wurbatak.smk?de
     - wurbs1.smk
     - wurbs2.smk
 
@@ -3806,6 +3442,191 @@ groups:
   226373444 31be901c11a95f4e1b270f95087718cd voices2.wav?de
   227329890 2157137ba979019f11d49cd786d19a68 voices3.wav?de
   200507670 3588efa51301a69149f820aae8ee5239 voices4.wav?de
+  824       16da52272a810b2cb9344c6bdd3711dd 0011.vga?de
+  237332    b3a55883d04b40b2b0489a8dc9ba6e98 0012.vga?de
+  316160    c83b121b1b3b6ab630683b90728855ef 0092.vga?de
+  832180    01bd352e10df107617eb74f69dcf37c5 0212.vga?de
+  315090    2a614e3432ee3de862e92788280eed68 0362.vga?de
+  181298    9321dc189d7f88cb036aefe50083636e 0432.vga?de
+  7307      2d20185157e7aeeb59015911a153311d 0611.vga?de
+  737927    70e95053ea56791817c548afd12eb27d 0612.vga?de
+  322248    39f66b264bc4612378d00c7ef3d38415 0622.vga?de
+  6481      e1bcf6f79b97f4107f90a4221d3cd905 0671.vga?de
+  325233    5006646a3751a5c849fa20ebe3c519e8 0672.vga?de
+  3705      4c6293e15c0f0b19cc0f5f14bd8e8001 0811.vga?de
+  825686    a30492eb71e3513cdb8b3e4b80fff4e1 0812.vga?de
+  212548    514179c7b2d2baf9ba623699e1d30ae0 0822.vga?de
+  541895    cc88cc10b44d90604c64578af00d8b0e 1042.vga?de
+  387416    f82086247d60634bcee100e0c9be75d5 1052.vga?de
+  2959      0c523d8ad13550fa919c9ec1b6b80a7b 1471.vga?de
+  215577    87cbf2feca2991ab853c0db196ef9397 1472.vga?de
+  294938    2a3ad1f28ba98ec0cb59ecbf2c979ccb 2422.vga?de
+  604644    ab4bb238f33418585c24bc78545d3494 2482.vga?de
+  158771    8638bd1ce871acf7d3926c42f92241bf 2492.vga?de
+  842255    d25c98a413535987c454bf17bb185682 2502.vga?de
+  736622    4c439a0431b7e46d70be69936c965172 2512.vga?de
+  381288    cad98a0c320ad53227612b95110cc527 2612.vga?de
+  2107      e49e86b80089d6b7210b6c3211c58759 2631.vga?de
+  264148    3813a147c85d4cfacda8304cdf6183ec 2632.vga?de
+  351706    2933a254b05f8ff6a90a545d6428ffb4 2662.vga?de
+  702796    6cc2cafe9e00d7c216c53a33c3a6ca95 2682.vga?de
+  624128    4cd4dd0670d48c70291e587a4a145758 2722.vga?de
+  744130    07d0c691683f1f9fd04355d0303cbaeb 2772.vga?de
+  1161      756e791c1ff43fb0585059fe045a04a5 2861.vga?de
+  151192    7746b65f3711a8f7540291af91bc26d3 2862.vga?de
+  519328    a57824c1cbf687a58c9255a1982ea920 2872.vga?de
+  623       78b60a55496c31d0ba17136321224719 2921.vga?de
+  64356     7e1ab3a1d0751580250650d60e34eca5 2922.vga?de
+  476584    8c2a058db081975b4a51d9bde89a0aa6 2932.vga?de
+  354814    7091c2a47077544993c51eb772e89396 2982.vga?de
+  249420    17ee450a366b2a4651a4faf80b55a81e 3062.vga?de
+  403024    ce384c48bb9b420ed8308bf2d5a2f161 3072.vga?de
+  6272      7f75353cded4cf5ab6e52705a1e90a30 3431.vga?de
+  629650    621dfab2500278df5e73da6cec0b463f 3432.vga?de
+  219598    b5665deab85b37fdd3a925ff9758ce9d 3472.vga?de
+  806090    5de298972e7789293216cba8efea59a7 3482.vga?de
+  803722    8ea28c92d808e81c911f425c48b373ec 3492.vga?de
+  784108    eb8dfbd7ce3d868a56b293a850aa4a36 3502.vga?de
+  416886    8e92bed2162920ef5def35f7f171d076 3512.vga?de
+  321252    7a2cf6e592dc42640e4aa52b6c8c2b44 3552.vga?de
+  218870    ede1d82173a59c53c4311dd3099f6950 3602.vga?de
+  267056    b809f66f88c749de1dcb0ea77a5e918c 3742.vga?de
+  702042    e7c045f7833591d98944027c3a4d0b81 3912.vga?de
+  92426     1663e765e650c1f494f79c667b50411c 3942.vga?de
+  312708    678dc71f36ed3039ef92188106e5deaa 3952.vga?de
+  616168    f1e9713bffea4b4d41c2091ef5786307 3962.vga?de
+  942734    31193a9c70e14c01874a0247f850733b 4312.vga?de
+  397314    27d21fadd0e96366b1382eadb1cb78a5 4422.vga?de
+  260748    c91ff00a218e2516bd0d58d305668605 4432.vga?de
+
+ german videos: |
+  2897296   705fe19909f50864d704c492c431d069 agent32.smk?de
+  3093696   93f178331539c87a889625d5b7a3922a airlock.smk?de
+  14169816  084f6f5fa815f01a23791554ae6f1818 allcreds.smk?de
+  557096    6b6fc05e631d19c57e4b5a228fec9988 badluck.smk?de
+  9254672   3335ffb0da5abb28a1060746ee66e1fd bentalk1.smk?de
+  5421940   1c5115abd8256902ec74ad3b7581b078 bentalk2.smk?de
+  19768468  fcf6a0a50207c1d2208d37ac8e6cbf8c bentalk3.smk?de
+  62669124  350a2a9355d48641146552b3cf8df43b bigfight.smk?de
+  968748    df5a88b273c0c5702b70d7f48885d3f6 blowlab.smk?de
+  11152504  bd2bbc7569ae99e54fd9c2fd40dddab3 breakdown.smk?de
+  4355736   d50f672237f4908977537a933fc3826d bridge.smk?de
+  102304    339ba025e2844ad31fee9cacebcb3d8c button1.smk?de
+  399436    3f954e22e3ea3f2b5838c9e09fcf6289 button2.smk?de
+  3416696   3c5aab925b68519e1970727a3896cd02 cargo.smk?de
+  2995608   eeccca23e00e6a54e38202fbb57f183d charisma.smk?de
+  14676812  82af0d236e918082f0dca9d89274a6a1 coach.smk?de
+  5006752   15016b45afded06a26c7f67d7f3a63f3 colatalk.smk?de
+  5552664   c148edd1c24f693b2f9bbbe7ea28fcae cygnus2.smk?de
+  1745728   68a6ab371b91e4602a144d82cc35be80 cygnus3.smk?de
+  10108252  77bc6602f0658c2f024529718aa8125c dream.smk?de
+  267572    fcc4b3184a931dbea45874ef7430bbc2 dwarf.smk?de
+  23343172  5ba5f349e7fe2b602b9f1b9ee417e2bd escape2.smk?de
+  40409084  b6f351e218aa11406bbaca36b63afae5 fasall.smk?de
+  1147988   cf6b7447390a9be16fb46a54fd2e470a fbikewurb.smk?de
+  11942080  799ddf3294449d754ae818d11d1f045f feebdel.smk?de
+  2521612   d1d737a1adbc09b158e837864c71c94c feebohno.smk?de
+  4558764   707c59dffd4eedc8c06e821ca1167c7d feebpump.smk?de
+  5034336   9655b2adc3befb445e0cfc9e8d7e5cdb feefone1.smk?de
+  3026140   e5fa1d93a122ce1a104ba0bcff504fc4 feefone2.smk?de
+  10706364  06517802539abe176a4e6743abdde912 founder2.smk?de
+  657672    26eb03ab684ce8acbf1d3ceff2c2b67d founder3.smk?de
+  15438144  c5ba3ca1719001d465cce03d3faa393d founder4.smk?de
+  258716    9871a1e9ed80904b4f7fe25801fdda52 frog.smk?de
+  27791848  6d6c4c4ce20187462ed7be7b790d314b fxmadsam.smk?de
+  14175580  d62e59bea1ac49a38e6b45e9861415b3 fxwakeup.smk?de
+  6791624   217c8b7684e8239fbdb19f2229d1e825 gate.smk?de
+  2427500   fa4cc23d9fd13f365032ca8cc937a2bb get car.smk?de
+  6739648   b6026f53f7e045adb738f94dcaba310a getaxe.smk?de
+  9292092   9291859f590a56e71af712137ab52961 getlift.smk?de
+  281852    c1a09183313e18e57a05743ce18f6b23 goblin.smk?de
+  38644104  f73f49d5d61306ff8ca621b961577b6a icetrench.smk?de
+  10407792  cd2c0db2e3bbc0c02a79816b194c8f3f intomb1.smk?de
+  36262896  ea9cc12339ab2b8e033efbd5ffa98085 intomb2.smk?de
+  531568    51a19139776179976695a630369284fc jackpot.smk?de
+  2169332   871b0be5f2dfc266d3926eab2c802098 knockout.smk?de
+  4765392   f852b2c63bf8f66ba5682299d2ce0f0a labocto.smk?de
+  11248624  e10f8601ab5262f6ed59c6f8becd2ed0 longfeeb.smk?de
+  56688560  302a2dd010c728dc36dff91311272378 mainmin.smk?de
+  8405052   71137afa2e0b2bd0f9fd1b6045a6f519 maznat.smk?de
+  2973516   33c6e4b68c7a45b6353d2430e8129431 meetsquid.smk?de
+  8248140   b415254172eea872ad3b1325145edd6c mflirt.smk?de
+  6654204   e3ca3091e59e16a03e831cb83952b3cf mfxhappy.smk?de
+  354364    27530191cc6e05fe995ea66d92e37be3 mg1die.smk?de
+  1716108   fbfc3c73ea26c9d57e5abef391ca4442 mg2die.smk?de
+  363772    909cefbe8ee4f65edc0e2a42d11e5dc7 mg3die.smk?de
+  1726292   704c236d950a2bc457203d29e7fecfa8 mg4die.smk?de
+  3312704   f7d3fb229461c25791474638c271661d mg5die.smk?de
+  360740    0da667b30b8704efce345f75a3044cf4 mg6die.smk?de
+  1615384   f7687276d565aa2caa3041cc21f49b62 mg7die.smk?de
+  3511104   65affd0a7976f97d1dd451a37118a1c9 mg8die.smk?de
+  12612844  122e4857d814828359ba1876973d0a57 mix_feeb1.smk?de
+  5511868   401c4fe99d0a2d1e2851a447ff1fb0ff mix_feeb2.smk?de
+  18180228  3edfb7b644351ce800ff9ca58e0b56a7 mix_feeb3.smk?de
+  19534268  ca69b2ab53a471cb57a22a4a2b867508 mix_guardscn.smk?de
+  10433024  1b308e0e4ee42ce5863a225283aee8d9 mlights1.smk?de
+  9555884   0de33ebff9cd8fae892cc5e490a3f3b4 mlights2.smk?de
+  8527532   a6cf005d9440c556bd79a472aac14301 mprotest.smk?de
+  3238744   30c209969e7c099cdebbc62ff0b85589 mudman.smk?de
+  1631876   ecd4c4676b5546e54d1edf5392889b3c munlock.smk?de
+  14574284  a7ac3a442f462842a933f61e1120d6d2 mus5p2.smk?de
+  9884400   871cceef49e0e8a8d853c02a0755192b musosp1.smk?de
+  5747912   27e630f59fcdcf336a05fe1b8a5c6c2b newcredits.smk?de
+  2047684   f859a4c8110a673142c2ef1506f157b5 nextdoor.smk?de
+  379504    83160a228a9817d1e0e3cfe431347651 niceone.smk?de
+  6658228   1e5d42074513609c3de9ffbf7f01bba7 omenter.smk?de
+  36189668  384f0a8501aec1f9a8793c690670188e omnicofe.smk?de
+  750784    1efdcc452db176541c2f04fd6b0de99d omnitoy.smk?de
+  5925680   9218a770a36053b7e54e7304f667628b outmin~1.smk?de
+  9635404   da7479b34d501d09213ed6e1f5b9b2c0 qtime.smk?de
+  37108840  32457abe8d0b3f6c2025165395f13a46 readbook.smk?de
+  44378812  76914c3ab0c9ebfb8eb00802ae2eef3b rebelhq.smk?de
+  3322980   cd367ac9b897629958167e732e739e7b rebelhq2.smk?de
+  2388772   587d0a3bb70b2a82161d6b58b56900f8 reedin.smk?de
+  15977828  b0ea7cefe1271ce15edf0d3b68bfc727 rescue1.smk?de
+  16509524  d76a22b21748afa9ce9bd26f693549b8 rescue2.smk?de
+  237928    c14660468a526df1ad3f8d16cdc16c15 round1.smk?de
+  222184    f9bcc893c105a2a63d672123115bae25 round2.smk?de
+  244632    34d1def10c1b015001793cf3ccee316e round3.smk?de
+  250492    01c7c8156b3b67a886b575f110b18b89 round4.smk?de
+  246800    ff295fba8cabd7f52b42cbc8777e068e round5.smk?de
+  255076    952a828e3e4174f771f0482068bff383 round6.smk?de
+  1720464   b11a73b127706ab81cd87501e55cd290 samcar.smk?de
+  5236512   81797f502eca99947ff0995e501840d5 samdead.smk?de
+  2474924   dd1027d3dcb5f5ffd75ee4080f43d691 scanner.smk?de
+  1912844   be384af8093369f5897fa21675dca499 sleepy.smk?de
+  289884    1264554fea4a0a28f13da85bd44f6169 sorceror.smk?de
+  5774688   f2ee1df2ee71949cb2fe60aa5032aa74 spitbrai.smk?de
+  527900    5068f7f82c7ef9a322153888cb1c129d start.smk?de
+  255372    7d382de856065a7595fe86857d4e78fb start1.smk?de
+  28936120  a22eb24ab2d2656e72cfb13874130e15 statue1.smk?de
+  16150860  c2a4c9d379b0b184ed340a050bc8d56b statue2.smk?de
+  7337988   7979399948edc30eb492967fa38e1332 sva1.smk?de
+  2922472   b332ba0c5324bf9b2be2a425c3d38576 sva2.smk?de
+  258436    dbd8cc43f55332ec4b69c29e48f6aec8 swamp.smk?de
+  477160    a7b910342224fb6ff1fa617ff156628e teeter.smk?de
+  2131568   539a6838d3a1a0edca60b36464d2b0e3 temple2.smk?de
+  21061488  4de1ad1188fb7143f791c3ee95a16a98 temple3.smk?de
+  14489840  314516ce7548814145341fcd8c82dc64 temple5.smk?de
+  12930040  8953103041a08610549dec6975f8823d temple6.smk?de
+  16549760  fbbb5e36387ce24c9a53b40c6d0809b1 temple8.smk?de
+  17942264  0f24197066748b1d3ee0703061b823a9 tic-tac2.smk?de
+  48150892  7ad55cf28bf8f3012f4c7967169a7ad0 torture.smk?de
+  818200    59788d6d68e0228d0a71803e516080fc transmit.smk?de
+  983644    66c1133c85395d4eff68b65327bf1f78 typey.smk?de
+  1004440   145d6177bf6d5e75d9a4970fd935ee9a vent1.smk?de
+  974640    4dddd0ee87a50976d739c97caf3f2035 vent2.smk?de
+  12430356  236da56eadf5df4fb0b63d1648adc20f ventfall.smk?de
+  3581964   47b5c39816deb9964c2062dbde717c74 ventoff.smk?de
+  1224500   676dd6d7e3d659c7dc70c7269bc94805 ventop1.smk?de
+  1266348   52ae7ca85917914b574b7c482173ad58 ventop2.smk?de
+  1049096   c80450bda1ed61e1d2073219938545ba vidspin1.smk?de
+  1075872   e2486bde7da37b4f2145f494690aeba3 vidspin2.smk?de
+  14888648  3060a1343ca35a2f92068210a7ab41d2 virtua.smk?de
+  14267924  f44fa70503019a846d6c077afb4b0d5f wasting.smk?de
+  2789828   9502653a0245a097842799054176ce15 whowhat.smk?de
+  272048    9f2f45e75473a5377a730d009de3d198 wizard.smk?de
+  1392548   9a62b4b2332a1b17f4512c71767e639f wurbatak.smk?de
 
  spanish version: |
   265629    24fe7ba975369c272088aa3b0c5bf348 game22?es
@@ -4408,69 +4229,16 @@ groups:
   823317904 e44ace05f37979415565ebfeb19fc8a6 setup_the_feeble_files_2.0.0.5-2.bin
 
   # german
-  824       16da52272a810b2cb9344c6bdd3711dd 0011.vga?de
-  237332    b3a55883d04b40b2b0489a8dc9ba6e98 0012.vga?de
   56607     95957fbf58082af355dc045ecf33ce8b 0022.vga?de_fr
-  316160    c83b121b1b3b6ab630683b90728855ef 0092.vga?de
-  832180    01bd352e10df107617eb74f69dcf37c5 0212.vga?de
   2990      cde7354af8a12595aab2b0130f175c57 0271.vga?de_fr
   848       0b7476f9c4f1264e62e4bcb6b373540f 0311.vga?de_fr
-  315090    2a614e3432ee3de862e92788280eed68 0362.vga?de
-  181298    9321dc189d7f88cb036aefe50083636e 0432.vga?de
-  7307      2d20185157e7aeeb59015911a153311d 0611.vga?de
-  737927    70e95053ea56791817c548afd12eb27d 0612.vga?de
-  322248    39f66b264bc4612378d00c7ef3d38415 0622.vga?de
-  6481      e1bcf6f79b97f4107f90a4221d3cd905 0671.vga?de
-  325233    5006646a3751a5c849fa20ebe3c519e8 0672.vga?de
-  3705      4c6293e15c0f0b19cc0f5f14bd8e8001 0811.vga?de
-  825686    a30492eb71e3513cdb8b3e4b80fff4e1 0812.vga?de
-  212548    514179c7b2d2baf9ba623699e1d30ae0 0822.vga?de
-  541895    cc88cc10b44d90604c64578af00d8b0e 1042.vga?de
-  387416    f82086247d60634bcee100e0c9be75d5 1052.vga?de
-  2959      0c523d8ad13550fa919c9ec1b6b80a7b 1471.vga?de
-  215577    87cbf2feca2991ab853c0db196ef9397 1472.vga?de
-  294938    2a3ad1f28ba98ec0cb59ecbf2c979ccb 2422.vga?de
   10836     bbd36a11bb75e0b81272a0b0f01f72d1 2481.vga?de_fr
-  604644    ab4bb238f33418585c24bc78545d3494 2482.vga?de
-  158771    8638bd1ce871acf7d3926c42f92241bf 2492.vga?de
-  842255    d25c98a413535987c454bf17bb185682 2502.vga?de
-  736622    4c439a0431b7e46d70be69936c965172 2512.vga?de
   322332    3b4a25dad2ac9e53f799858c132a387d 2562.vga?de_fr
-  381288    cad98a0c320ad53227612b95110cc527 2612.vga?de
-  2107      e49e86b80089d6b7210b6c3211c58759 2631.vga?de
-  264148    3813a147c85d4cfacda8304cdf6183ec 2632.vga?de
-  351706    2933a254b05f8ff6a90a545d6428ffb4 2662.vga?de
-  702796    6cc2cafe9e00d7c216c53a33c3a6ca95 2682.vga?de
-  624128    4cd4dd0670d48c70291e587a4a145758 2722.vga?de
-  744130    07d0c691683f1f9fd04355d0303cbaeb 2772.vga?de
-  1161      756e791c1ff43fb0585059fe045a04a5 2861.vga?de
-  151192    7746b65f3711a8f7540291af91bc26d3 2862.vga?de
-  519328    a57824c1cbf687a58c9255a1982ea920 2872.vga?de
-  623       78b60a55496c31d0ba17136321224719 2921.vga?de
-  64356     7e1ab3a1d0751580250650d60e34eca5 2922.vga?de
-  476584    8c2a058db081975b4a51d9bde89a0aa6 2932.vga?de
-  354814    7091c2a47077544993c51eb772e89396 2982.vga?de
-  249420    17ee450a366b2a4651a4faf80b55a81e 3062.vga?de
-  403024    ce384c48bb9b420ed8308bf2d5a2f161 3072.vga?de
-  6272      7f75353cded4cf5ab6e52705a1e90a30 3431.vga?de
-  629650    621dfab2500278df5e73da6cec0b463f 3432.vga?de
-  219598    b5665deab85b37fdd3a925ff9758ce9d 3472.vga?de
   5794      b6b89d6f0917d91008128c253f48565e 3481.vga?de_fr
-  806090    5de298972e7789293216cba8efea59a7 3482.vga?de
-  803722    8ea28c92d808e81c911f425c48b373ec 3492.vga?de
   16585     c41e8daa1a6f8335e447f1637fa7e4a3 3501.vga?de_fr
-  784108    eb8dfbd7ce3d868a56b293a850aa4a36 3502.vga?de
-  416886    8e92bed2162920ef5def35f7f171d076 3512.vga?de
-  321252    7a2cf6e592dc42640e4aa52b6c8c2b44 3552.vga?de
-  218870    ede1d82173a59c53c4311dd3099f6950 3602.vga?de
   2206      1af05b49af33c7de6ccb55e891d44f02 3641.vga?de_fr
-  267056    b809f66f88c749de1dcb0ea77a5e918c 3742.vga?de
   1462      f2025479babbe6a480b44afc06ce13fa 3891.vga?de_fr
-  702042    e7c045f7833591d98944027c3a4d0b81 3912.vga?de
-  92426     1663e765e650c1f494f79c667b50411c 3942.vga?de
   2644      1e333a67d6551255f0e65a8902fc3182 3951.vga?de_fr
-  312708    678dc71f36ed3039ef92188106e5deaa 3952.vga?de
-  616168    f1e9713bffea4b4d41c2091ef5786307 3962.vga?de
   6508      2c35ae040f98c5ef6f3c09907695dcd0 3981.vga?de_fr
   253150    b9706de503421f4491bc9398b1465b48 3983.vga?de_fr
   1665      51e827b11f07eb18ab8e9f98b3ad5c7c 3991.vga?de_fr
@@ -4478,137 +4246,7 @@ groups:
   1722      20761d45feb80758243b73730a26330c 4041.vga?de_fr
   2331      ec599449c163a6ea246ea7bef4e9a937 4061.vga?de_fr
   1592      1ab210564319761d01bc2bf02c796e5e 4241.vga?de_fr
-  942734    31193a9c70e14c01874a0247f850733b 4312.vga?de
   8182      c9f8339cfbc727045160d9c7f378c485 4351.vga?de_fr
-  397314    27d21fadd0e96366b1382eadb1cb78a5 4422.vga?de
-  260748    c91ff00a218e2516bd0d58d305668605 4432.vga?de
-  2897296   705fe19909f50864d704c492c431d069 agent32.smk?de
-  3093696   93f178331539c87a889625d5b7a3922a airlock.smk?de
-  14169816  084f6f5fa815f01a23791554ae6f1818 allcreds.smk?de
-  557096    6b6fc05e631d19c57e4b5a228fec9988 badluck.smk?de
-  9254672   3335ffb0da5abb28a1060746ee66e1fd bentalk1.smk?de
-  5421940   1c5115abd8256902ec74ad3b7581b078 bentalk2.smk?de
-  19768468  fcf6a0a50207c1d2208d37ac8e6cbf8c bentalk3.smk?de
-  62669124  350a2a9355d48641146552b3cf8df43b bigfight.smk?de
-  968748    df5a88b273c0c5702b70d7f48885d3f6 blowlab.smk?de
-  11152504  bd2bbc7569ae99e54fd9c2fd40dddab3 breakdown.smk?de
-  4355736   d50f672237f4908977537a933fc3826d bridge.smk?de
-  102304    339ba025e2844ad31fee9cacebcb3d8c button1.smk?de
-  399436    3f954e22e3ea3f2b5838c9e09fcf6289 button2.smk?de
-  3416696   3c5aab925b68519e1970727a3896cd02 cargo.smk?de
-  2995608   eeccca23e00e6a54e38202fbb57f183d charisma.smk?de
-  14676812  82af0d236e918082f0dca9d89274a6a1 coach.smk?de
-  5006752   15016b45afded06a26c7f67d7f3a63f3 colatalk.smk?de
-  5552664   c148edd1c24f693b2f9bbbe7ea28fcae cygnus2.smk?de
-  1745728   68a6ab371b91e4602a144d82cc35be80 cygnus3.smk?de
-  10108252  77bc6602f0658c2f024529718aa8125c dream.smk?de
-  267572    fcc4b3184a931dbea45874ef7430bbc2 dwarf.smk?de
-  23343172  5ba5f349e7fe2b602b9f1b9ee417e2bd escape2.smk?de
-  40409084  b6f351e218aa11406bbaca36b63afae5 fasall.smk?de
-  1147988   cf6b7447390a9be16fb46a54fd2e470a fbikewurb.smk?de
-  11942080  799ddf3294449d754ae818d11d1f045f feebdel.smk?de
-  2521612   d1d737a1adbc09b158e837864c71c94c feebohno.smk?de
-  4558764   707c59dffd4eedc8c06e821ca1167c7d feebpump.smk?de
-  5034336   9655b2adc3befb445e0cfc9e8d7e5cdb feefone1.smk?de
-  3026140   e5fa1d93a122ce1a104ba0bcff504fc4 feefone2.smk?de
-  10706364  06517802539abe176a4e6743abdde912 founder2.smk?de
-  657672    26eb03ab684ce8acbf1d3ceff2c2b67d founder3.smk?de
-  15438144  c5ba3ca1719001d465cce03d3faa393d founder4.smk?de
-  258716    9871a1e9ed80904b4f7fe25801fdda52 frog.smk?de
-  27791848  6d6c4c4ce20187462ed7be7b790d314b fxmadsam.smk?de
-  14175580  d62e59bea1ac49a38e6b45e9861415b3 fxwakeup.smk?de
-  6791624   217c8b7684e8239fbdb19f2229d1e825 gate.smk?de
-  2427500   fa4cc23d9fd13f365032ca8cc937a2bb get car.smk?de
-  6739648   b6026f53f7e045adb738f94dcaba310a getaxe.smk?de
-  9292092   9291859f590a56e71af712137ab52961 getlift.smk?de
-  281852    c1a09183313e18e57a05743ce18f6b23 goblin.smk?de
-  38644104  f73f49d5d61306ff8ca621b961577b6a icetrench.smk?de
-  10407792  cd2c0db2e3bbc0c02a79816b194c8f3f intomb1.smk?de
-  36262896  ea9cc12339ab2b8e033efbd5ffa98085 intomb2.smk?de
-  531568    51a19139776179976695a630369284fc jackpot.smk?de
-  2169332   871b0be5f2dfc266d3926eab2c802098 knockout.smk?de
-  4765392   f852b2c63bf8f66ba5682299d2ce0f0a labocto.smk?de
-  11248624  e10f8601ab5262f6ed59c6f8becd2ed0 longfeeb.smk?de
-  56688560  302a2dd010c728dc36dff91311272378 mainmin.smk?de
-  8405052   71137afa2e0b2bd0f9fd1b6045a6f519 maznat.smk?de
-  2973516   33c6e4b68c7a45b6353d2430e8129431 meetsquid.smk?de
-  8248140   b415254172eea872ad3b1325145edd6c mflirt.smk?de
-  6654204   e3ca3091e59e16a03e831cb83952b3cf mfxhappy.smk?de
-  354364    27530191cc6e05fe995ea66d92e37be3 mg1die.smk?de
-  1716108   fbfc3c73ea26c9d57e5abef391ca4442 mg2die.smk?de
-  363772    909cefbe8ee4f65edc0e2a42d11e5dc7 mg3die.smk?de
-  1726292   704c236d950a2bc457203d29e7fecfa8 mg4die.smk?de
-  3312704   f7d3fb229461c25791474638c271661d mg5die.smk?de
-  360740    0da667b30b8704efce345f75a3044cf4 mg6die.smk?de
-  1615384   f7687276d565aa2caa3041cc21f49b62 mg7die.smk?de
-  3511104   65affd0a7976f97d1dd451a37118a1c9 mg8die.smk?de
-  12612844  122e4857d814828359ba1876973d0a57 mix_feeb1.smk?de
-  5511868   401c4fe99d0a2d1e2851a447ff1fb0ff mix_feeb2.smk?de
-  18180228  3edfb7b644351ce800ff9ca58e0b56a7 mix_feeb3.smk?de
-  19534268  ca69b2ab53a471cb57a22a4a2b867508 mix_guardscn.smk?de
-  10433024  1b308e0e4ee42ce5863a225283aee8d9 mlights1.smk?de
-  9555884   0de33ebff9cd8fae892cc5e490a3f3b4 mlights2.smk?de
-  8527532   a6cf005d9440c556bd79a472aac14301 mprotest.smk?de
-  3238744   30c209969e7c099cdebbc62ff0b85589 mudman.smk?de
-  1631876   ecd4c4676b5546e54d1edf5392889b3c munlock.smk?de
-  14574284  a7ac3a442f462842a933f61e1120d6d2 mus5p2.smk?de
-  9884400   871cceef49e0e8a8d853c02a0755192b musosp1.smk?de
-  5747912   27e630f59fcdcf336a05fe1b8a5c6c2b newcredits.smk?de
-  2047684   f859a4c8110a673142c2ef1506f157b5 nextdoor.smk?de
-  379504    83160a228a9817d1e0e3cfe431347651 niceone.smk?de
-  6658228   1e5d42074513609c3de9ffbf7f01bba7 omenter.smk?de
-  36189668  384f0a8501aec1f9a8793c690670188e omnicofe.smk?de
-  750784    1efdcc452db176541c2f04fd6b0de99d omnitoy.smk?de
-  5925680   9218a770a36053b7e54e7304f667628b outmin~1.smk?de
-  9635404   da7479b34d501d09213ed6e1f5b9b2c0 qtime.smk?de
-  37108840  32457abe8d0b3f6c2025165395f13a46 readbook.smk?de
-  44378812  76914c3ab0c9ebfb8eb00802ae2eef3b rebelhq.smk?de
-  3322980   cd367ac9b897629958167e732e739e7b rebelhq2.smk?de
-  2388772   587d0a3bb70b2a82161d6b58b56900f8 reedin.smk?de
-  15977828  b0ea7cefe1271ce15edf0d3b68bfc727 rescue1.smk?de
-  16509524  d76a22b21748afa9ce9bd26f693549b8 rescue2.smk?de
-  237928    c14660468a526df1ad3f8d16cdc16c15 round1.smk?de
-  222184    f9bcc893c105a2a63d672123115bae25 round2.smk?de
-  244632    34d1def10c1b015001793cf3ccee316e round3.smk?de
-  250492    01c7c8156b3b67a886b575f110b18b89 round4.smk?de
-  246800    ff295fba8cabd7f52b42cbc8777e068e round5.smk?de
-  255076    952a828e3e4174f771f0482068bff383 round6.smk?de
-  1720464   b11a73b127706ab81cd87501e55cd290 samcar.smk?de
-  5236512   81797f502eca99947ff0995e501840d5 samdead.smk?de
-  2474924   dd1027d3dcb5f5ffd75ee4080f43d691 scanner.smk?de
-  1912844   be384af8093369f5897fa21675dca499 sleepy.smk?de
-  289884    1264554fea4a0a28f13da85bd44f6169 sorceror.smk?de
-  5774688   f2ee1df2ee71949cb2fe60aa5032aa74 spitbrai.smk?de
-  527900    5068f7f82c7ef9a322153888cb1c129d start.smk?de
-  255372    7d382de856065a7595fe86857d4e78fb start1.smk?de
-  28936120  a22eb24ab2d2656e72cfb13874130e15 statue1.smk?de
-  16150860  c2a4c9d379b0b184ed340a050bc8d56b statue2.smk?de
-  7337988   7979399948edc30eb492967fa38e1332 sva1.smk?de
-  2922472   b332ba0c5324bf9b2be2a425c3d38576 sva2.smk?de
-  258436    dbd8cc43f55332ec4b69c29e48f6aec8 swamp.smk?de
-  477160    a7b910342224fb6ff1fa617ff156628e teeter.smk?de
-  2131568   539a6838d3a1a0edca60b36464d2b0e3 temple2.smk?de
-  21061488  4de1ad1188fb7143f791c3ee95a16a98 temple3.smk?de
-  14489840  314516ce7548814145341fcd8c82dc64 temple5.smk?de
-  12930040  8953103041a08610549dec6975f8823d temple6.smk?de
-  16549760  fbbb5e36387ce24c9a53b40c6d0809b1 temple8.smk?de
-  17942264  0f24197066748b1d3ee0703061b823a9 tic-tac2.smk?de
-  48150892  7ad55cf28bf8f3012f4c7967169a7ad0 torture.smk?de
-  818200    59788d6d68e0228d0a71803e516080fc transmit.smk?de
-  983644    66c1133c85395d4eff68b65327bf1f78 typey.smk?de
-  1004440   145d6177bf6d5e75d9a4970fd935ee9a vent1.smk?de
-  974640    4dddd0ee87a50976d739c97caf3f2035 vent2.smk?de
-  12430356  236da56eadf5df4fb0b63d1648adc20f ventfall.smk?de
-  3581964   47b5c39816deb9964c2062dbde717c74 ventoff.smk?de
-  1224500   676dd6d7e3d659c7dc70c7269bc94805 ventop1.smk?de
-  1266348   52ae7ca85917914b574b7c482173ad58 ventop2.smk?de
-  1049096   c80450bda1ed61e1d2073219938545ba vidspin1.smk?de
-  1075872   e2486bde7da37b4f2145f494690aeba3 vidspin2.smk?de
-  14888648  3060a1343ca35a2f92068210a7ab41d2 virtua.smk?de
-  14267924  f44fa70503019a846d6c077afb4b0d5f wasting.smk?de
-  2789828   9502653a0245a097842799054176ce15 whowhat.smk?de
-  272048    9f2f45e75473a5377a730d009de3d198 wizard.smk?de
-  1392548   9a62b4b2332a1b17f4512c71767e639f wurbatak.smk?de
   845184    0fa30177009e80beeb49952c4b8dcff7 setup_the_feeble_files_german_2.0.0.5.exe
   1565162880 2a62db031f9fdc69487eb559c85ea5a3 setup_the_feeble_files_german_2.0.0.5-1.bin
   335217804 234bbfbdd3455ef5b7d64f55f8bb7c52 setup_the_feeble_files_german_2.0.0.5-2.bin
