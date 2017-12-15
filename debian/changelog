@@ -26,6 +26,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
       (produced by g-d-p < 44) to freespace2-ogg-video (>= 44) [smcv]
     - spacequest5: fix regression introduce after g-d-p 49
       when building from GOG.com archive [adetiste]
+    - simon-puzzle: fix depedency of 3 simon-puzzle-pack-*-data packages
+      against main data package [adetiste]
   * Internal changes:
     - Declare compliance with Debian Policy 4.1.2 [smcv]
 

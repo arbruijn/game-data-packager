@@ -20,7 +20,7 @@ packages:
   # ... so I just made 4 packages
 
   simon-puzzle-pack-jumble-data:
-    extension_for: simon-puzzle-pack-data
+    expansion_for: simon-puzzle-pack-data
     longname: "Jumble"
     gameid: jumble
     install_to: $assets/simon-puzzle-pack
@@ -28,7 +28,7 @@ packages:
     - Gjumble
 
   simon-puzzle-pack-swampy-data:
-    extension_for: simon-puzzle-pack-data
+    expansion_for: simon-puzzle-pack-data
     longname: "Swampy Adventures"
     gameid: swampy
     install_to: $assets/simon-puzzle-pack
@@ -36,7 +36,7 @@ packages:
     - Gswampy
 
   simon-puzzle-pack-dimp-data:
-    extension_for: simon-puzzle-pack-data
+    expansion_for: simon-puzzle-pack-data
     longname: "Demon in my Pocket"
     gameid: dimp
     install_to: $assets/simon-puzzle-pack
