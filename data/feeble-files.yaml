@@ -114,16 +114,13 @@ packages:
     gog:
       url: the_feeble_files
     install:
+    - shared videos - recoded
     - agent32.dxa
     - agent32.ogg
     - airlock.dxa
     - airlock.ogg
     - allcreds.dxa
     - allcreds.ogg
-    - allships.dxa
-    - allships.ogg
-    - anlstink.dxa
-    - anlstink.ogg
     - badluck.dxa
     - badluck.ogg
     - bentalk1.dxa
@@ -134,10 +131,6 @@ packages:
     - bentalk3.ogg
     - bigfight.dxa
     - bigfight.ogg
-    - biktomb1.dxa
-    - biktomb1.ogg
-    - biktomb2.dxa
-    - biktomb2.ogg
     - blowlab.dxa
     - blowlab.ogg
     - br-j1.dxa
@@ -356,36 +349,20 @@ packages:
     - mfxhappy.ogg
     - mg1die.dxa
     - mg1die.ogg
-    - mg1shoot.dxa
-    - mg1shoot.ogg
     - mg2die.dxa
     - mg2die.ogg
-    - mg2shoot.dxa
-    - mg2shoot.ogg
     - mg3die.dxa
     - mg3die.ogg
-    - mg3shoot.dxa
-    - mg3shoot.ogg
     - mg4die.dxa
     - mg4die.ogg
-    - mg4shoot.dxa
-    - mg4shoot.ogg
     - mg5die.dxa
     - mg5die.ogg
-    - mg5shoot.dxa
-    - mg5shoot.ogg
     - mg6die.dxa
     - mg6die.ogg
-    - mg6shoot.dxa
-    - mg6shoot.ogg
     - mg7die.dxa
     - mg7die.ogg
-    - mg7shoot.dxa
-    - mg7shoot.ogg
     - mg8die.dxa
     - mg8die.ogg
-    - mg8shoot.dxa
-    - mg8shoot.ogg
     - mix_feeb1.dxa
     - mix_feeb1.ogg
     - mix_feeb2.dxa
@@ -504,8 +481,6 @@ packages:
     - scanner.ogg
     - se-j1.dxa
     - se-j1.ogg
-    - shrtfeeb.dxa
-    - shrtfeeb.ogg
     - sleepy.dxa
     - sleepy.ogg
     - sorceror.dxa
@@ -532,8 +507,6 @@ packages:
     - temple2.ogg
     - temple3.dxa
     - temple3.ogg
-    - temple4.dxa
-    - temple4.ogg
     - temple5.dxa
     - temple5.ogg
     - temple6.dxa
@@ -572,16 +545,10 @@ packages:
     - wasting.ogg
     - whowhat.dxa
     - whowhat.ogg
-    - winasoft.dxa
-    - winasoft.ogg
     - wizard.dxa
     - wizard.ogg
     - wurbatak.dxa
     - wurbatak.ogg
-    - wurbs1.dxa
-    - wurbs1.ogg
-    - wurbs2.dxa
-    - wurbs2.ogg
 
   feeble-files-de-data:
     lang: de
@@ -626,11 +593,8 @@ packages:
     gog:
       url: the_feeble_files
     install:
+    - shared videos
     - german videos
-    - allships.smk
-    - anlstink.smk
-    - biktomb1.smk
-    - biktomb2.smk
     - br-j1.smk
     - cardlift.smk
     - cartomb1.smk
@@ -693,14 +657,6 @@ packages:
     - mfcar4.smk
     - mfcar5.smk
     - mfcar6.smk
-    - mg1shoot.smk
-    - mg2shoot.smk
-    - mg3shoot.smk
-    - mg4shoot.smk
-    - mg5shoot.smk
-    - mg6shoot.smk
-    - mg7shoot.smk
-    - mg8shoot.smk
     - mpland1.smk
     - mpland2.smk
     - mplndcar.smk
@@ -718,12 +674,6 @@ packages:
     - rta-j2.smk
     - rtap-j2.smk
     - se-j1.smk
-    - shrtfeeb.smk
-    - temple4.smk
-    - temple7.smk
-    - winasoft.smk
-    - wurbs1.smk
-    - wurbs2.smk
 
   feeble-files-es-data:
     lang: es
@@ -809,11 +759,8 @@ packages:
     expansion_for: feeble-files-es-data
     install_to: $assets/feeble-files-es
     install:
+    - shared videos
     - spanish videos
-    - allships.smk
-    - anlstink.smk
-    - biktomb1.smk
-    - biktomb2.smk
     - br-j1.smk
     - cardlift.smk
     - cartomb1.smk
@@ -880,20 +827,12 @@ packages:
     - mfcar5.smk
     - mfcar6.smk
     - mg1die.smk
-    - mg1shoot.smk
     - mg2die.smk
-    - mg2shoot.smk
     - mg3die.smk
-    - mg3shoot.smk
     - mg4die.smk
-    - mg4shoot.smk
     - mg5die.smk
-    - mg5shoot.smk
     - mg6die.smk
-    - mg6shoot.smk
     - mg7die.smk
-    - mg7shoot.smk
-    - mg8shoot.smk
     - mudfin.smk
     - oldpills2.smk
     - openvent.smk
@@ -912,17 +851,11 @@ packages:
     - rta-j2.smk
     - rtap-j2.smk
     - se-j1.smk
-    - shrtfeeb.smk
     - sorceror.smk
     - start.smk
     - start1.smk
     - swamp.smk
-    - temple4.smk
-    - temple7.smk
-    - winasoft.smk
     - wizard.smk
-    - wurbs1.smk
-    - wurbs2.smk
 
   feeble-files-fr-data:
     lang: fr
@@ -975,18 +908,15 @@ packages:
     gog:
       url: the_feeble_files
     install:
+    - shared videos
     - agent32.smk
     - airlock.smk
     - allcreds.smk
-    - allships.smk
-    - anlstink.smk
     - badluck.smk
     - bentalk1.smk
     - bentalk2.smk
     - bentalk3.smk
     - bigfight.smk
-    - biktomb1.smk
-    - biktomb2.smk
     - blowlab.smk
     - br-j1.smk
     - breakdown.smk
@@ -1094,21 +1024,13 @@ packages:
     - mflirt.smk
     - mfxhappy.smk
     - mg1die.smk
-    - mg1shoot.smk
     - mg2die.smk
-    - mg2shoot.smk
     - mg3die.smk
-    - mg3shoot.smk
     - mg4die.smk
-    - mg4shoot.smk
     - mg5die.smk
-    - mg5shoot.smk
     - mg6die.smk
-    - mg6shoot.smk
     - mg7die.smk
-    - mg7shoot.smk
     - mg8die.smk
-    - mg8shoot.smk
     - mix_feeb1.smk
     - mix_feeb2.smk
     - mix_feeb3.smk
@@ -1160,7 +1082,6 @@ packages:
     - samdead.smk
     - scanner.smk
     - se-j1.smk
-    - shrtfeeb.smk
     - sleepy.smk
     - sorceror.smk
     - spitbrai.smk
@@ -1174,10 +1095,8 @@ packages:
     - teeter.smk
     - temple2.smk
     - temple3.smk
-    - temple4.smk
     - temple5.smk
     - temple6.smk
-    - temple7.smk
     - temple8.smk
     - tic-tac2.smk
     - torture.smk
@@ -1194,11 +1113,8 @@ packages:
     - virtua.smk
     - wasting.smk
     - whowhat.smk
-    - winasoft.smk
     - wizard.smk
     - wurbatak.smk
-    - wurbs1.smk
-    - wurbs2.smk
 
   feeble-files-pl-data:
     DISABLED: TODO
@@ -1342,18 +1258,15 @@ files:
     - startup.wav
     - manual.pdf
 
+    - shared videos - recoded
     - agent32.ogg
     - airlock.ogg
     - allcreds.ogg
-    - allships.ogg
-    - anlstink.ogg
     - badluck.ogg
     - bentalk1.ogg
     - bentalk2.ogg
     - bentalk3.ogg
     - bigfight.ogg
-    - biktomb1.ogg
-    - biktomb2.ogg
     - blowlab.ogg
     - br-j1.ogg
     - breakdown.ogg
@@ -1377,15 +1290,11 @@ files:
     - agent32.dxa
     - airlock.dxa
     - allcreds.dxa
-    - allships.dxa
-    - anlstink.dxa
     - badluck.dxa
     - bentalk1.dxa
     - bentalk2.dxa
     - bentalk3.dxa
     - bigfight.dxa
-    - biktomb1.dxa
-    - biktomb2.dxa
     - blowlab.dxa
     - br-j1.dxa
     - breakdown.dxa
@@ -1584,36 +1493,20 @@ files:
     - mfxhappy.ogg
     - mg1die.dxa
     - mg1die.ogg
-    - mg1shoot.dxa
-    - mg1shoot.ogg
     - mg2die.dxa
     - mg2die.ogg
-    - mg2shoot.dxa
-    - mg2shoot.ogg
     - mg3die.dxa
     - mg3die.ogg
-    - mg3shoot.dxa
-    - mg3shoot.ogg
     - mg4die.dxa
     - mg4die.ogg
-    - mg4shoot.dxa
-    - mg4shoot.ogg
     - mg5die.dxa
     - mg5die.ogg
-    - mg5shoot.dxa
-    - mg5shoot.ogg
     - mg6die.dxa
     - mg6die.ogg
-    - mg6shoot.dxa
-    - mg6shoot.ogg
     - mg7die.dxa
     - mg7die.ogg
-    - mg7shoot.dxa
-    - mg7shoot.ogg
     - mg8die.dxa
     - mg8die.ogg
-    - mg8shoot.dxa
-    - mg8shoot.ogg
     - mix_feeb1.dxa
     - mix_feeb1.ogg
     - mix_feeb2.dxa
@@ -1732,8 +1625,6 @@ files:
     - scanner.ogg
     - se-j1.dxa
     - se-j1.ogg
-    - shrtfeeb.dxa
-    - shrtfeeb.ogg
     - sleepy.dxa
     - sleepy.ogg
     - sorceror.dxa
@@ -1760,14 +1651,10 @@ files:
     - temple2.ogg
     - temple3.dxa
     - temple3.ogg
-    - temple4.dxa
-    - temple4.ogg
     - temple5.dxa
     - temple5.ogg
     - temple6.dxa
     - temple6.ogg
-    - temple7.dxa
-    - temple7.ogg
     - temple8.dxa
     - temple8.ogg
     - tic-tac2.dxa
@@ -1800,16 +1687,10 @@ files:
     - wasting.ogg
     - whowhat.dxa
     - whowhat.ogg
-    - winasoft.dxa
-    - winasoft.ogg
     - wizard.dxa
     - wizard.ogg
     - wurbatak.dxa
     - wurbatak.ogg
-    - wurbs1.dxa
-    - wurbs1.ogg
-    - wurbs2.dxa
-    - wurbs2.ogg
 
   setup_the_feeble_files_german_2.0.0.5.exe:
     unpack:
@@ -1818,6 +1699,7 @@ files:
     provides:
     - shared assets
     - german version
+    - shared videos
     - german videos
     - 0022.vga?de_fr
     - 0091.vga?fast
@@ -1843,10 +1725,6 @@ files:
     - 4241.vga?de_fr
     - 4351.vga?de_fr
     - manual.pdf
-    - allships.smk
-    - anlstink.smk
-    - biktomb1.smk
-    - biktomb2.smk
     - br-j1.smk
     - cardlift.smk
     - cartomb1.smk
@@ -1909,14 +1787,6 @@ files:
     - mfcar4.smk
     - mfcar5.smk
     - mfcar6.smk
-    - mg1shoot.smk
-    - mg2shoot.smk
-    - mg3shoot.smk
-    - mg4shoot.smk
-    - mg5shoot.smk
-    - mg6shoot.smk
-    - mg7shoot.smk
-    - mg8shoot.smk
     - mpland1.smk
     - mpland2.smk
     - mplndcar.smk
@@ -1934,12 +1804,6 @@ files:
     - rta-j2.smk
     - rtap-j2.smk
     - se-j1.smk
-    - shrtfeeb.smk
-    - temple4.smk
-    - temple7.smk
-    - winasoft.smk
-    - wurbs1.smk
-    - wurbs2.smk
 
   setup_the_feeble_files_french_2.1.0.16.exe:
     unpack:
@@ -1947,6 +1811,7 @@ files:
     provides:
     - shared assets
     - french version
+    - shared videos
     - 0022.vga?de_fr
     - 0091.vga?fast
     - 0092.vga
@@ -1984,15 +1849,11 @@ files:
     - agent32.smk
     - airlock.smk
     - allcreds.smk
-    - allships.smk
-    - anlstink.smk
     - badluck.smk
     - bentalk1.smk
     - bentalk2.smk
     - bentalk3.smk
     - bigfight.smk
-    - biktomb1.smk
-    - biktomb2.smk
     - blowlab.smk
     - br-j1.smk
     - breakdown.smk
@@ -2100,21 +1961,13 @@ files:
     - mflirt.smk
     - mfxhappy.smk
     - mg1die.smk
-    - mg1shoot.smk
     - mg2die.smk
-    - mg2shoot.smk
     - mg3die.smk
-    - mg3shoot.smk
     - mg4die.smk
-    - mg4shoot.smk
     - mg5die.smk
-    - mg5shoot.smk
     - mg6die.smk
-    - mg6shoot.smk
     - mg7die.smk
-    - mg7shoot.smk
     - mg8die.smk
-    - mg8shoot.smk
     - mix_feeb1.smk
     - mix_feeb2.smk
     - mix_feeb3.smk
@@ -2166,7 +2019,6 @@ files:
     - samdead.smk
     - scanner.smk
     - se-j1.smk
-    - shrtfeeb.smk
     - sleepy.smk
     - sorceror.smk
     - spitbrai.smk
@@ -2180,10 +2032,8 @@ files:
     - teeter.smk
     - temple2.smk
     - temple3.smk
-    - temple4.smk
     - temple5.smk
     - temple6.smk
-    - temple7.smk
     - temple8.smk
     - tic-tac2.smk
     - torture.smk
@@ -2200,11 +2050,8 @@ files:
     - virtua.smk
     - wasting.smk
     - whowhat.smk
-    - winasoft.smk
     - wizard.smk
     - wurbatak.smk
-    - wurbs1.smk
-    - wurbs2.smk
 
 groups:
  shared assets: |
@@ -3203,6 +3050,64 @@ groups:
   1622      3befb832aac3afcb9632d2a86242da43 4421.vga
   824       10e8e938f4add8b4c63febdc8289c633 4431.vga
 
+ shared videos: |
+  6268072   9ba0f6b4d911bc6802bc2f05aa52fbb9 allships.smk
+  486544    7765f99fbabcab66b71397819e9a86bf anlstink.smk
+  436904    5eb403a20f37f8672b4add82325f43c4 biktomb1.smk
+  523448    633e83c2f9ccff4790803ca0c6461848 biktomb2.smk
+  1448616   5bf9c86accd1b81354d366750099d145 mg1shoot.smk
+  1407664   2b9cd9107a1041f8c31e4e7a3af226bd mg2shoot.smk
+  1432764   9200588a8c6e61c78493aa0d5e744d01 mg3shoot.smk
+  1449460   3c55f6f57122d16dc93d9a0850a63f89 mg4shoot.smk
+  1422640   189b3f648094b3b654138a53db14ad41 mg5shoot.smk
+  1438232   ef8e4262ea42e043de010346b32ad48a mg6shoot.smk
+  1467668   f122041a6efdad63f88b76c441a0f31b mg7shoot.smk
+  1397620   a68649ab8af64ba0d02b732d42e9e670 mg8shoot.smk
+  1077204   4ead3a8d6deafc4d6a47dadba9a21e7c shrtfeeb.smk
+  3347976   ad3c8e4187790e760bf3deab8c0ae8e8 temple4.smk
+  1553856   102cf2ca7383f895e731b23e285ce6a6 temple7.smk
+  7468040   830f08c5a9536ee039df42ab466dfb03 winasoft.smk
+  4120724   c71deb4999680ad4921fb4b890a7bf7c wurbs1.smk
+  2994564   4cdca7e5911fdcea84d46e883a513c1b wurbs2.smk
+
+ shared videos - recoded: |
+  5980520   c24baec22b6cb860d4e281aa59ebf1ee allships.dxa
+  141592    6049b2fa14cd8cf2107cdf6a059ff4ca allships.ogg
+  280329    83d0b64ea0fa70347adc53ceba90593a anlstink.dxa
+  25220     f5179401c5345f79157404f4fee6fcc1 anlstink.ogg
+  303757    70cfe9be1fe5d468232f1873242babab biktomb1.dxa
+  53648     1ba6ff38ac452f2f82a58b45cce86066 biktomb1.ogg
+  351539    1deda1c05de5e4c06be11c4e609b597e biktomb2.dxa
+  66604     adac61c3aedab219f87099fc6e55f3ec biktomb2.ogg
+  2030858   96963d060369f628f44a03e2ac6351e7 mg1shoot.dxa
+  22383     8e8db74704bb04c10f12c480856a8037 mg1shoot.ogg
+  1994114   a9a49a3d47828ab8be1220ce8d91c352 mg2shoot.dxa
+  19588     37073d5b836a5bf95a71006b893c0d7f mg2shoot.ogg
+  2025632   eb87ef292dd8e35dab824d48df542faf mg3shoot.dxa
+  21572     f74f36d102eddc4210ea79de1a4ef86d mg3shoot.ogg
+  2024946   70959e75a20509222867521ef30870d9 mg4shoot.dxa
+  23117     d8e7896fe80b5f2424830b7355bf3f2d mg4shoot.ogg
+  1996636   0b2b7079bf14ee096aa78ee0073db759 mg5shoot.dxa
+  22517     445c5705137f6c893af4bb041b16b77c mg5shoot.ogg
+  1988300   1f75a16cb597ec02d6a608bbe1a83406 mg6shoot.dxa
+  24107     ef349ae789421830f7a5c9c53a55a720 mg6shoot.ogg
+  2047769   8d220f0d146e9932ca18557dfe76c977 mg7shoot.dxa
+  23363     a00514d51b56739128ffe8b4ffc7a250 mg7shoot.ogg
+  1954515   412bb2fbbc239746926aeb732b7c6d02 mg8shoot.dxa
+  22550     e53981acbdd750fea435522d74ce05ad mg8shoot.ogg
+  1167379   be9e322b4bcb96e82e6a2ff3f3f3a7d4 shrtfeeb.dxa
+  32899     f4c23b8c04960ada230447a078eef01a shrtfeeb.ogg
+  4078839   bddc87e8a3a8e084f6cc7c7bd784af6f temple4.dxa
+  77467     d33be0ad75bd258da02af790468d0989 temple4.ogg
+  1323719   1e8aba77d93e01418d563f97abd9bfe4 temple7.dxa
+  59095     0deb6cfaf8f351927cddb8c0ef03ce91 temple7.ogg
+  6793754   b18d760daaa63ed8f4d21cdaf4db62da winasoft.dxa
+  192858    45d71afb759ac8ccf4c3e780beef5da1 winasoft.ogg
+  2921376   6971804328aaae62b8cdd02120b3cea2 wurbs1.dxa
+  187230    9633f2bfdef66b597dc24780d40d7f0a wurbs1.ogg
+  2633367   d68f7e307ad7e2ac9384074e122ce10a wurbs2.dxa
+  91345     6c6160543f5d4b51e6478090d36c922e wurbs2.ogg
+
  english version: |
   251647    e5d373089aca3b5ebf23cde591df9be5 game22
   26946     53f50263525879df802c50ae08538c17 tables01
@@ -3718,10 +3623,6 @@ groups:
   308425    f7776be2c1408c768c75104c60786405 airlock.ogg
   7595708   03075081e598f2edce168293781511c9 allcreds.dxa
   1426475   65fb76011551083907a3f364e29d3fc6 allcreds.ogg
-  5980520   c24baec22b6cb860d4e281aa59ebf1ee allships.dxa
-  141592    6049b2fa14cd8cf2107cdf6a059ff4ca allships.ogg
-  280329    83d0b64ea0fa70347adc53ceba90593a anlstink.dxa
-  25220     f5179401c5345f79157404f4fee6fcc1 anlstink.ogg
   1148851   406cf09a8d8d4a5730b3e529de7b46fe badluck.dxa
   34433     684262e7804601d05086e58d26abe643 badluck.ogg
   8724840   220f600a73a71a8a10f51f93d8136de2 bentalk1.dxa
@@ -3732,10 +3633,6 @@ groups:
   681698    3d4515c294847fb8fb15808099be74fd bentalk3.ogg
   66016538  bda471a4cea09b32a07e040f58baa7b1 bigfight.dxa
   1137967   802ce3631f3fe2139eb014fd780169c1 bigfight.ogg
-  303757    70cfe9be1fe5d468232f1873242babab biktomb1.dxa
-  53648     1ba6ff38ac452f2f82a58b45cce86066 biktomb1.ogg
-  351539    1deda1c05de5e4c06be11c4e609b597e biktomb2.dxa
-  66604     adac61c3aedab219f87099fc6e55f3ec biktomb2.ogg
   493151    2aee7061e90a33fdac1ebbae1f8f7e6c blowlab.dxa
   142507    dc5345372aa5d54f03b2ce447b328b3b blowlab.ogg
   1046417   80bef3f41bbdc9d67a2b344c7151d70c br-j1.dxa
@@ -3954,36 +3851,20 @@ groups:
   452128    775c43b24cfef45c8bafa43a7a94384d mfxhappy.ogg
   309353    97c77f37b851889cd3e90e3551e211f5 mg1die.dxa
   15222     bc79408503b1661fab67765c76041315 mg1die.ogg
-  2030858   96963d060369f628f44a03e2ac6351e7 mg1shoot.dxa
-  22383     8e8db74704bb04c10f12c480856a8037 mg1shoot.ogg
   2612304   4166d48231b4affb11e97479b110cb26 mg2die.dxa
   29419     27c2139359a1b59b0a4cae69a0852001 mg2die.ogg
-  1994114   a9a49a3d47828ab8be1220ce8d91c352 mg2shoot.dxa
-  19588     37073d5b836a5bf95a71006b893c0d7f mg2shoot.ogg
   423952    cdba0f71a0fb6ddcc4dd0eac34c8c9f6 mg3die.dxa
   15298     7c2454c0fe93cb2c915227777fa9f7b3 mg3die.ogg
-  2025632   eb87ef292dd8e35dab824d48df542faf mg3shoot.dxa
-  21572     f74f36d102eddc4210ea79de1a4ef86d mg3shoot.ogg
   2681968   b512dbed97a49956235b665f1433c0b7 mg4die.dxa
   28146     44a4a90b2d2c76f852260fda63b20c41 mg4die.ogg
-  2024946   70959e75a20509222867521ef30870d9 mg4shoot.dxa
-  23117     d8e7896fe80b5f2424830b7355bf3f2d mg4shoot.ogg
   4991602   7640c747aaa0ba776c5cbe9a8ebc2638 mg5die.dxa
   48950     ea32cfee759936e8f71897592f522ccd mg5die.ogg
-  1996636   0b2b7079bf14ee096aa78ee0073db759 mg5shoot.dxa
-  22517     445c5705137f6c893af4bb041b16b77c mg5shoot.ogg
   443025    d352fd7d548507326f74eb4c7cbfd702 mg6die.dxa
   13229     cf8112c94e06ac91b4e32de371efb151 mg6die.ogg
-  1988300   1f75a16cb597ec02d6a608bbe1a83406 mg6shoot.dxa
-  24107     ef349ae789421830f7a5c9c53a55a720 mg6shoot.ogg
   2423331   95c8229f4b4162a3e246839650f94118 mg7die.dxa
   28950     92512d317831ae8d86283ba2579b24df mg7die.ogg
-  2047769   8d220f0d146e9932ca18557dfe76c977 mg7shoot.dxa
-  23363     a00514d51b56739128ffe8b4ffc7a250 mg7shoot.ogg
   4695973   7390d6cb363ac18922b84d4170bb5325 mg8die.dxa
   56800     a8c4df41acbd872914b82cf7fb7b16d8 mg8die.ogg
-  1954515   412bb2fbbc239746926aeb732b7c6d02 mg8shoot.dxa
-  22550     e53981acbdd750fea435522d74ce05ad mg8shoot.ogg
   17356081  4f1f8dde5085c9fe5cce59bcfe6631f7 mix_feeb1.dxa
   289612    02149b660060cd6f51670e9cbc46eaeb mix_feeb1.ogg
   6250241   5e80c153b5f025fbdb35691279ce69bf mix_feeb2.dxa
@@ -4102,8 +3983,6 @@ groups:
   161398    6eff993234780575fb8cb4094501d45c scanner.ogg
   2673018   fa32afd1b8c87aff3a949018e1c437f6 se-j1.dxa
   57593     66e4f981cc550672ce471314e74bb7fa se-j1.ogg
-  1167379   be9e322b4bcb96e82e6a2ff3f3f3a7d4 shrtfeeb.dxa
-  32899     f4c23b8c04960ada230447a078eef01a shrtfeeb.ogg
   1266693   969ecdfefe8ac7bd9116105d83bfffcc sleepy.dxa
   324692    aeca06b1ed9e29543631a7e22faa0dd3 sleepy.ogg
   404236    f18af4808e2804e6de207ccf623fe192 sorceror.dxa
@@ -4130,14 +4009,10 @@ groups:
   35612     7b58d1369be51e88269e60ea3cbc8615 temple2.ogg
   27332274  1bcd2c2016d688d47aa8b87f58d176b7 temple3.dxa
   457899    a4ce5441e3332b7787b95167be5ebaa3 temple3.ogg
-  4078839   bddc87e8a3a8e084f6cc7c7bd784af6f temple4.dxa
-  77467     d33be0ad75bd258da02af790468d0989 temple4.ogg
   19080725  47edbd1cfbabaab4f26e74099e48ebba temple5.dxa
   205990    98e7850a2a8ff6bb4311ba98036658a9 temple5.ogg
   18326804  5553fcb3c0b5b0677c72a5d11844ca27 temple6.dxa
   226580    cfe6b28008300709c3db3ab9dda98076 temple6.ogg
-  1323719   1e8aba77d93e01418d563f97abd9bfe4 temple7.dxa
-  59095     0deb6cfaf8f351927cddb8c0ef03ce91 temple7.ogg
   20601665  5cacde4525a81a08fe0d79d5e3af75a4 temple8.dxa
   316225    8dfde764ac846dc072638a567e5dc4cc temple8.ogg
   33597449  0d4f669486663a981f56aaefdc3123e1 tic-tac2.dxa
@@ -4170,16 +4045,10 @@ groups:
   711100    f5c15c544df9e890ba125622b67165ed wasting.ogg
   1852300   486ab99df5deb5e2dc3279bc45efc8ae whowhat.dxa
   246704    3aa69917b62f86beb185100b6122c7b1 whowhat.ogg
-  6793754   b18d760daaa63ed8f4d21cdaf4db62da winasoft.dxa
-  192858    45d71afb759ac8ccf4c3e780beef5da1 winasoft.ogg
   409554    f47ffd583f22c2f69ae8abc0419f3fed wizard.dxa
   18002     4d359e02b61cf9f15418904ae18302f5 wizard.ogg
   1739885   c8a62f1f6112a1593e2df8a0bb212106 wurbatak.dxa
   36475     2ecb2b896c57ef14dafaa92dd7f21f43 wurbatak.ogg
-  2921376   6971804328aaae62b8cdd02120b3cea2 wurbs1.dxa
-  187230    9633f2bfdef66b597dc24780d40d7f0a wurbs1.ogg
-  2633367   d68f7e307ad7e2ac9384074e122ce10a wurbs2.dxa
-  91345     6c6160543f5d4b51e6478090d36c922e wurbs2.ogg
   864336    37173b8fc33148f087b919221ad7dc05 setup_the_feeble_files_2.0.0.5.exe
   1565143424 2cfdbdbaf61663967d6748530d648337 setup_the_feeble_files_2.0.0.5-1.bin
   823317904 e44ace05f37979415565ebfeb19fc8a6 setup_the_feeble_files_2.0.0.5-2.bin
@@ -4226,15 +4095,11 @@ groups:
   3523776   a85536c02812dfdf822a6353493bad2f agent32.smk
   3057404   cc2772599ade3867671c260ad9318d6b airlock.smk
   5360976   c3086ea10c743c9b7d196933e904f25d allcreds.smk
-  6268072   9ba0f6b4d911bc6802bc2f05aa52fbb9 allships.smk
-  486544    7765f99fbabcab66b71397819e9a86bf anlstink.smk
   1315584   3ad85d7c4e7a2ffe69296d60644bb86b badluck.smk
   9415016   faf809a49ca40a129502159873306e70 bentalk1.smk
   5505928   3d761cdd60563119332c89b8134f7349 bentalk2.smk
   18894836  6ad6a02048c174cfca0ce03614df8ca6 bentalk3.smk
   62679100  bab8558fb721368e2167bd2a7fcc013f bigfight.smk
-  436904    5eb403a20f37f8672b4add82325f43c4 biktomb1.smk
-  523448    633e83c2f9ccff4790803ca0c6461848 biktomb2.smk
   1250056   45847e11e42ee11c461a4c8ff3a9026d blowlab.smk
   959296    34ba383cabfc7addd872eff33c1b2c03 br-j1.smk
   8348368   34ac0cb9da5ea73d62a926dcfeef3cfe breakdown.smk
@@ -4342,21 +4207,13 @@ groups:
   7668800   236259757c6c07a3d2ccc06fa136642c mflirt.smk
   7810664   0b5a3496b3d7fa24d6f20a28e4d9f949 mfxhappy.smk
   359592    b49e3ff55e7b22edb5a243be811237fc mg1die.smk
-  1448616   5bf9c86accd1b81354d366750099d145 mg1shoot.smk
   1743732   854c3d53ce52ba64c972a36106c0e2d4 mg2die.smk
-  1407664   2b9cd9107a1041f8c31e4e7a3af226bd mg2shoot.smk
   372408    ea0fe47655d885e1ff1aff57a83299ec mg3die.smk
-  1432764   9200588a8c6e61c78493aa0d5e744d01 mg3shoot.smk
   1746036   bb7d8a8f79514da732299ce158e9cc22 mg4die.smk
-  1449460   3c55f6f57122d16dc93d9a0850a63f89 mg4shoot.smk
   3350160   fc2cac072da326e39ee23153e3729bb1 mg5die.smk
-  1422640   189b3f648094b3b654138a53db14ad41 mg5shoot.smk
   365688    5a2a3e6d3a05a82328eb0bad418a910b mg6die.smk
-  1438232   ef8e4262ea42e043de010346b32ad48a mg6shoot.smk
   1631584   cca3c17ebdef5b759d23fc80f44d656c mg7die.smk
-  1467668   f122041a6efdad63f88b76c441a0f31b mg7shoot.smk
   3555760   108b6c17e26f04a0a6a10bf0b30d567e mg8die.smk
-  1397620   a68649ab8af64ba0d02b732d42e9e670 mg8shoot.smk
   12303104  a98a9913d97460eb8e66fc321d147c91 mix_feeb1.smk
   5592140   5ce1dc56e691ed6a2d7e4e8f89103226 mix_feeb2.smk
   18417840  2c7d24062318f8106a5b5e9845659714 mix_feeb3.smk
@@ -4408,7 +4265,6 @@ groups:
   5362516   36334855c87173908a7eb14496de9785 samdead.smk
   2468020   c5ef1ddf9f97c7803a577bc4e3aa663f scanner.smk
   2449228   9bafc2b44ed2240cb4eec3e7f1ef8dd7 se-j1.smk
-  1077204   4ead3a8d6deafc4d6a47dadba9a21e7c shrtfeeb.smk
   2429936   a8775f6f5e554879d6673016538593ab sleepy.smk
   426152    b6ca8f3715259ea5b062b0d7f440d7fd sorceror.smk
   6060720   db86c64f44535c9764919efc7435fda7 spitbrai.smk
@@ -4422,10 +4278,8 @@ groups:
   490832    4c48a9ac50d7ca07565e74b4fc495dfd teeter.smk
   2186416   f5892554f22c4099e224e2c5a9acf627 temple2.smk
   21035216  b3aebc649cdc59483cbb03140ad63bdd temple3.smk
-  3347976   ad3c8e4187790e760bf3deab8c0ae8e8 temple4.smk
   14459384  1e720e120b3d7b4271076857da57586c temple5.smk
   12927616  f6cd9bc026c368e75f1ca22edea99f6f temple6.smk
-  1553856   102cf2ca7383f895e731b23e285ce6a6 temple7.smk
   17129508  22c354627b47be7475ade86d5bda5b29 temple8.smk
   17712832  65df374488f285baf1379c03989838a8 tic-tac2.smk
   48130072  380b20f9ce91dc0c7ead503e7c3d1138 torture.smk
@@ -4442,11 +4296,8 @@ groups:
   13287936  d788032717b57cd20e4657652607b483 virtua.smk
   13615620  c3708ca9090e9ee982c4a909dbde1008 wasting.smk
   4178984   946829acea37f22bc6985fcd8106e5f1 whowhat.smk
-  7468040   830f08c5a9536ee039df42ab466dfb03 winasoft.smk
   440380    6983283b754fdca419d1411113102088 wizard.smk
   1338112   fc1062d8ccbd36698c226e6dcf09b9da wurbatak.smk
-  4120724   c71deb4999680ad4921fb4b890a7bf7c wurbs1.smk
-  2994564   4cdca7e5911fdcea84d46e883a513c1b wurbs2.smk
   1858489336 e25799916044222022e1f10c9d7830f5 setup_the_feeble_files_french_2.1.0.16.exe
 
 sha1sums: |
