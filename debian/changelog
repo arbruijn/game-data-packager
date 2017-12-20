@@ -35,6 +35,7 @@ game-data-packager (55) UNRELEASED; urgency=medium
       [Dmitry Eremin-Solenikov]
     - ut99: Correct contents of UTbasePatch436nodelta.exe
       [Dmitry Eremin-Solenikov]
+    - ut99: Add Recommends on osspd (Closes: #884825) [smcv]
     - freespace2: belatedly allow upgrade from freespace2-video
       (produced by g-d-p < 44) to freespace2-ogg-video (>= 44) [smcv]
     - spacequest5: fix regression introduce after g-d-p 49

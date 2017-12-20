@@ -64,6 +64,8 @@ packages:
     depends:
       - libc.so.6
       - ut99-data
+    recommends:
+      - osspd
     install:
       - required binaries in 451
       - required binaries in 436 Linux installer data
