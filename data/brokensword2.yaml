@@ -18,18 +18,33 @@ packages:
     steam:
       id: 33600
       path: common/Broken Sword 2/Original
-    # TODO: Can an unmodified ScummVM play the GOG .dxa/.fla videos?
-    #gog:
-    #  url: broken_sword_2__the_smoking_mirror
+    gog:
+      url: broken_sword_2__the_smoking_mirror
     install:
     - data
-    - SMK videos
     doc:
     - Readme.txt?gog
     - gog-broken-sword-2-the-smoking-mirror.png
     - manual.pdf
     license:
     - End User License Agreement.txt?gog
+
+  brokensword2-dxa-video:
+    expansion_for: brokensword2-data
+    longname: "Broken Sword 2 - compressed cutscenes"
+    install_to: $assets/brokensword2
+    install:
+    - DXA videos
+    better_versions:
+      # if we assume "more canonical" means "better"...
+      - brokensword2-orig-video
+
+  brokensword2-orig-video:
+    expansion_for: brokensword2-data
+    longname: "Broken Sword 2 - original cutscenes"
+    install_to: $assets/brokensword2
+    install:
+    - SMK videos
 
 files:
   bs2-demo.zip:
@@ -50,7 +65,7 @@ files:
   gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz:
     provides:
       - data
-      - GOG videos
+      - DXA videos
       - Readme.txt?gog
       - End User License Agreement.txt?gog
       - gog-broken-sword-2-the-smoking-mirror.png
@@ -60,7 +75,7 @@ files:
   setup_broken_sword2_2.0.0.6.exe:
     provides:
       - data
-      - GOG videos
+      - DXA videos
       - Readme.txt?gog
       - manual.pdf?gog
     unpack:
@@ -86,9 +101,17 @@ files:
       - speech.clu
       - speech2.clu
 
+  Sword2_DXA_Cutscenes.zip:
+    download: https://www.scummvm.org/frs/extras/Broken%20Sword%20I%20and%20II/Sword2_DXA_Cutscenes.zip
+    provides:
+      - DXA videos
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
+      116569923 21a74d3c6d4dfafd47d325f9981b3c01 Sword2_DXA_Cutscenes.zip
       12530229  0fc9f9d8dd8a80ed0767139ca81a1cc9 bs2-demo.zip
       719823240 003e43babbdb7abc04c64f7482b27329 gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz
       655399936 09db93c462122f9e9f31a65c9c8e4f1d setup_broken_sword2_2.0.0.6.exe
@@ -159,42 +182,41 @@ groups:
       304968    21211f4d5fd1e3a41878adf118fb6fb0 text.clu
       26819225  117fa4b2d7770a399a73cd8d6dd2cb2b warehous.clu
 
-  # TODO: Can an unpatched ScummVM play these?
-  GOG videos:
+  DXA videos:
     group_members: |
-      826474    dba41ea05837cbcb68ce56b8b8cfff94 Extras/Guard.dxa
-      225335    c685851450a9149be14668866c49b68b Extras/Guard.fla
-      3531188   0a10ae6fed90ccd9cd701e5d8f0c6bca Extras/Museum.dxa
-      402288    e823a08522842b58848a9b765c766d94 Extras/Museum.fla
-      2353045   4ae2479f486251f163b4aabf728967b7 Extras/Quaram.dxa
-      426284    ff79a72902e11b97d7cbca188f76288b Extras/Quaram.fla
-      392662    7417e3c1c4e0db3a3e018c4a9a6694d5 Extras/Stone1.dxa
-      2186245   e37256624da9a6ff501a50788b880ff2 Extras/carib.dxa
-      505400    318a1af8d96bd6d0d4c2a0beb25a3773 Extras/carib.fla
-      3362939   37a79782187a82d1cc8a9a7e959e44a3 Extras/escape.dxa
-      498245    08b66c41078e04ffbe9cecbc70db07ee Extras/escape.fla
-      7052599   e1d232542625b65db683361347585542 Extras/eye.dxa
-      912084    53d9439d7f6ea0bb5f489740488ef412 Extras/eye.fla
-      23681634  1aaf347302529e3babae9c0b02ffc721 Extras/finale.dxa
-      3810838   22472506cfa86e2ff3cb08d8c08f5021 Extras/finale.fla
-      27651711  f19bfd76ed3da2f7cbfe2a6ad50af246 Extras/intro.dxa
-      4147476   830d50822f630adc743b1d8aaa00829d Extras/intro.fla
-      1491260   77e51e1ce70352f29ca51c073065d237 Extras/jungle.dxa
-      434737    01f37fb4b8b38b5b7294777e2d3379ff Extras/jungle.fla
-      890276    23ee448dbc71439a57b40b1dd736c3da Extras/pablo.dxa
-      209628    df5b1f78d23a795eea11be14980c584b Extras/pablo.fla
-      978517    5c0d15166e26e231c7999d0180096bfd Extras/pyramid.dxa
-      154273    4f5b52f3002816300cd87efe05a36fe3 Extras/pyramid.fla
-      10041124  007daaed0588200025c6969125a9a7fc Extras/river.dxa
-      1475030   9c0c7c4533374e8684f423b587682e75 Extras/river.fla
-      1819273   ae5aef058f8220a7e2cfef26b0d80379 Extras/sailing.dxa
-      355073    ec94dd0e2d3a7aa1758227b924e2c5b6 Extras/sailing.fla
-      8865779   533e245729b2a14f6a732903b1321ee3 Extras/shaman.dxa
-      1756383   0f5e7ae13673f868f40a90621e07143d Extras/shaman.fla
-      4579618   75bd218d87c9d2b0aef70e2ce5f2fc78 Extras/stone2.dxa
-      662824    695738b514f0ebe036770ccf432f5ef9 Extras/stone2.fla
-      951646    98f3afbcc588b5741c729c8ce224252b Extras/stone3.dxa
-      174425    b471776ca3b0b5cdc5792fd896ca07aa Extras/stone3.fla
+      826474    dba41ea05837cbcb68ce56b8b8cfff94 Guard.dxa
+      225335    c685851450a9149be14668866c49b68b Guard.fla
+      3531188   0a10ae6fed90ccd9cd701e5d8f0c6bca Museum.dxa
+      402288    e823a08522842b58848a9b765c766d94 Museum.fla
+      2353045   4ae2479f486251f163b4aabf728967b7 Quaram.dxa
+      426284    ff79a72902e11b97d7cbca188f76288b Quaram.fla
+      392662    7417e3c1c4e0db3a3e018c4a9a6694d5 Stone1.dxa
+      2186245   e37256624da9a6ff501a50788b880ff2 carib.dxa
+      505400    318a1af8d96bd6d0d4c2a0beb25a3773 carib.fla
+      3362939   37a79782187a82d1cc8a9a7e959e44a3 escape.dxa
+      498245    08b66c41078e04ffbe9cecbc70db07ee escape.fla
+      7052599   e1d232542625b65db683361347585542 eye.dxa
+      912084    53d9439d7f6ea0bb5f489740488ef412 eye.fla
+      23681634  1aaf347302529e3babae9c0b02ffc721 finale.dxa
+      3810838   22472506cfa86e2ff3cb08d8c08f5021 finale.fla
+      27651711  f19bfd76ed3da2f7cbfe2a6ad50af246 intro.dxa
+      4147476   830d50822f630adc743b1d8aaa00829d intro.fla
+      1491260   77e51e1ce70352f29ca51c073065d237 jungle.dxa
+      434737    01f37fb4b8b38b5b7294777e2d3379ff jungle.fla
+      890276    23ee448dbc71439a57b40b1dd736c3da pablo.dxa
+      209628    df5b1f78d23a795eea11be14980c584b pablo.fla
+      978517    5c0d15166e26e231c7999d0180096bfd pyramid.dxa
+      154273    4f5b52f3002816300cd87efe05a36fe3 pyramid.fla
+      10041124  007daaed0588200025c6969125a9a7fc river.dxa
+      1475030   9c0c7c4533374e8684f423b587682e75 river.fla
+      1819273   ae5aef058f8220a7e2cfef26b0d80379 sailing.dxa
+      355073    ec94dd0e2d3a7aa1758227b924e2c5b6 sailing.fla
+      8865779   533e245729b2a14f6a732903b1321ee3 shaman.dxa
+      1756383   0f5e7ae13673f868f40a90621e07143d shaman.fla
+      4579618   75bd218d87c9d2b0aef70e2ce5f2fc78 stone2.dxa
+      662824    695738b514f0ebe036770ccf432f5ef9 stone2.fla
+      951646    98f3afbcc588b5741c729c8ce224252b stone3.dxa
+      174425    b471776ca3b0b5cdc5792fd896ca07aa stone3.fla
 
   misc:
     group_members: |
@@ -206,39 +228,40 @@ groups:
       12718698  a6dd97cd0a6cf032ecb57d7ff54ce568 manual.pdf?sold-out
 
 sha1sums: |
-  71ea21d33068ebcebb684a2e84caf7d462c9982a Extras/Guard.dxa
-  5dbdb98cab5a5f9f0e0f522865c735c28f875279 Extras/Guard.fla
-  c63590d99b749faf86eed8cb663fbebd7922b123 Extras/Museum.dxa
-  40717db84a3cc2cbc8c60ae571bf677fb10396b0 Extras/Museum.fla
-  7c52a5efff3cbd2e5021f2148be7d887575da343 Extras/Quaram.dxa
-  c9f0b3a4ae27512d2a2aad23c97739ca7bda0fa9 Extras/Quaram.fla
-  d5663741977b586127583f143c13adfafc9f701e Extras/Stone1.dxa
-  8e03d48c706de6e5a77797a13abf4be4da3de664 Extras/carib.dxa
-  fc441fc0a32ae707b9a05ef1e48d92e7796f1a8b Extras/carib.fla
-  a1cb1ac33c5b0d0580173d09baf1226a4143b789 Extras/escape.dxa
-  457699d2d9c8ce53550d91eaa94937cd0eb3ab70 Extras/escape.fla
-  7630be09b5686840eb0371270f94174018d54ccf Extras/eye.dxa
-  2bd5edd20bcf923aa66da08d0ca7aa366ebe0768 Extras/eye.fla
-  b6141f4e4dce16c9d6f10231435b455a814c2012 Extras/finale.dxa
-  c733b64d3afc8133ad53ae359a0a604075cb799c Extras/finale.fla
-  d849d4b7c5cfc8bf8c5bd5f5ca7a1427969bf001 Extras/intro.dxa
-  ec21f1ebb5f1900062e900e2ffa02c17514cb31a Extras/intro.fla
-  fd1db8810a80a5449876cc469e57dcc637560ae5 Extras/jungle.dxa
-  1da740e23d04323cf6cb8d7487469994515980cb Extras/jungle.fla
-  17d0de7d6c1396b125d230ba06e9cbe2d31eb8b1 Extras/pablo.dxa
-  3dd95dd01cb9e17cc5dd31355d4c8f4ce454bf38 Extras/pablo.fla
-  c0e259e7a0155e8b322ab5ea6f1214df1782bfe8 Extras/pyramid.dxa
-  7eda0691de536526abf106fad12ee238c634d9b1 Extras/pyramid.fla
-  ecf7df27436cb81f531138650e94b9f05dde1097 Extras/river.dxa
-  afa37ef0292205c1105d0a4a41251561598000a4 Extras/river.fla
-  e3bb9aee2153ac6c8956c7f7ac4642c2661f4ac8 Extras/sailing.dxa
-  dd1d0035e366e7c9cf8e7958914ffd5b528f611d Extras/sailing.fla
-  d2a9b1a6bcb17b440389f06a94d8172235cc32cd Extras/shaman.dxa
-  2b641f127c8cb8858e7659943aa17782c9fb038f Extras/shaman.fla
-  1ea8b77518f071fe6c3b28656096569e11be4a6f Extras/stone2.dxa
-  26367f37e07e0fe9add79bf3d9b980c2ea9dbd34 Extras/stone2.fla
-  b8d6518554a830162aff451f264e709bd5f5e6b2 Extras/stone3.dxa
-  f14d5d4794878ebacfe5c31802eefff0455b0945 Extras/stone3.fla
+  71ea21d33068ebcebb684a2e84caf7d462c9982a Guard.dxa
+  5dbdb98cab5a5f9f0e0f522865c735c28f875279 Guard.fla
+  c63590d99b749faf86eed8cb663fbebd7922b123 Museum.dxa
+  40717db84a3cc2cbc8c60ae571bf677fb10396b0 Museum.fla
+  7c52a5efff3cbd2e5021f2148be7d887575da343 Quaram.dxa
+  c9f0b3a4ae27512d2a2aad23c97739ca7bda0fa9 Quaram.fla
+  d5663741977b586127583f143c13adfafc9f701e Stone1.dxa
+  a89dd122150aa2c1d158e045134cedf6fe5b0983 Sword2_DXA_Cutscenes.zip
+  8e03d48c706de6e5a77797a13abf4be4da3de664 carib.dxa
+  fc441fc0a32ae707b9a05ef1e48d92e7796f1a8b carib.fla
+  a1cb1ac33c5b0d0580173d09baf1226a4143b789 escape.dxa
+  457699d2d9c8ce53550d91eaa94937cd0eb3ab70 escape.fla
+  7630be09b5686840eb0371270f94174018d54ccf eye.dxa
+  2bd5edd20bcf923aa66da08d0ca7aa366ebe0768 eye.fla
+  b6141f4e4dce16c9d6f10231435b455a814c2012 finale.dxa
+  c733b64d3afc8133ad53ae359a0a604075cb799c finale.fla
+  d849d4b7c5cfc8bf8c5bd5f5ca7a1427969bf001 intro.dxa
+  ec21f1ebb5f1900062e900e2ffa02c17514cb31a intro.fla
+  fd1db8810a80a5449876cc469e57dcc637560ae5 jungle.dxa
+  1da740e23d04323cf6cb8d7487469994515980cb jungle.fla
+  17d0de7d6c1396b125d230ba06e9cbe2d31eb8b1 pablo.dxa
+  3dd95dd01cb9e17cc5dd31355d4c8f4ce454bf38 pablo.fla
+  c0e259e7a0155e8b322ab5ea6f1214df1782bfe8 pyramid.dxa
+  7eda0691de536526abf106fad12ee238c634d9b1 pyramid.fla
+  ecf7df27436cb81f531138650e94b9f05dde1097 river.dxa
+  afa37ef0292205c1105d0a4a41251561598000a4 river.fla
+  e3bb9aee2153ac6c8956c7f7ac4642c2661f4ac8 sailing.dxa
+  dd1d0035e366e7c9cf8e7958914ffd5b528f611d sailing.fla
+  d2a9b1a6bcb17b440389f06a94d8172235cc32cd shaman.dxa
+  2b641f127c8cb8858e7659943aa17782c9fb038f shaman.fla
+  1ea8b77518f071fe6c3b28656096569e11be4a6f stone2.dxa
+  26367f37e07e0fe9add79bf3d9b980c2ea9dbd34 stone2.fla
+  b8d6518554a830162aff451f264e709bd5f5e6b2 stone3.dxa
+  f14d5d4794878ebacfe5c31802eefff0455b0945 stone3.fla
   09ab66e80e76155fed4683b42f6e3e9091e01e0a bs2-demo.zip
   bb9f831d4651cca908c3ec8b5d679df1a2e72edd carib.smk
   b786b00302df84dbdeac557d7353c212b46a9fbe carib1.clu
@@ -296,39 +319,40 @@ sha1sums: |
   7383ce5a8e829e269dd05f84ba409776f9aa51cb warehous.clu
 
 sha256sums: |
-  419e3dab3da632eac51706d7d92f9b38a5585b659459a44f7ba94462b6eff5a3 Extras/Guard.dxa
-  d28965acce95ef5c5c78f34d825f8819d25d4e39e7e8b99d4489680f45853fc0 Extras/Guard.fla
-  c5e69bac3557c43f4ccb61402a109128d66bd31718a8553961816cea7f4b7673 Extras/Museum.dxa
-  defbb4c2d136403408efa1af414be68e943a7b374200dd17baef1b93254905d7 Extras/Museum.fla
-  7530fcb71bb31a86b36494948638cd92bf5d49b3fa0b9e2f6705ec156ee251be Extras/Quaram.dxa
-  ac06838aa960c0a6cf102108f726ec1b5136c061bdebeac6ccdd7f56209cf018 Extras/Quaram.fla
-  aff645b2f7832abde69f405426b8da34b0319176c6e24853a7d19292aed010f5 Extras/Stone1.dxa
-  8dc1348a75de31b6de8988fee5625ed8932694e7e760528a73cf4034fb0ca68c Extras/carib.dxa
-  74be95958d4ce1a032923a44c6d91db926455d4ef6dc8e959b2b3971ecdd3ca4 Extras/carib.fla
-  616e6132b71cf28089a6aa38bc340f7ecfb3825c6a127d080f4d898dadae8c0b Extras/escape.dxa
-  4c672faf6df965eeb397a917131e81313dc5318a9302c2b8b4103397cb776f24 Extras/escape.fla
-  a6ca88f379741763ef73562828f728b19c9a835191465f426dae01c763822009 Extras/eye.dxa
-  7dab0eb04e13cb79fb64c6d00db6e3e3d83c03f7f0e2fa81f45ffffdef541aff Extras/eye.fla
-  d123acc342f32bc6bdeb71e278678fd9404d1523f38eeaa6d61438c6dddd28f2 Extras/finale.dxa
-  b08b75eec1961a46d635748aaacd19832f0c6afb232b2fd3bad5e99ad0df9148 Extras/finale.fla
-  fa7bf09d82c4ef5b364b7c4acf4b290a97a54096437c2134039756c4a794458b Extras/intro.dxa
-  7174bb0ca12074b260858a82324581021e3985f6d4221462c1a18af6342b65e6 Extras/intro.fla
-  f062320805253ace280e861d118898f8b28b220a4005c0e5a71ea7ab6d4b8075 Extras/jungle.dxa
-  26377bb18fd423f467a374870f357ffd8b3afd59a3f61e6a8a5e908e6505c733 Extras/jungle.fla
-  83f94bfe6f461f29f97595ea770aeb5baa3c629756cbbbebeb0d67e5baebd098 Extras/pablo.dxa
-  00caf585f4f45d857905f1b176bfb147edeaac86437b2e185cf86d058337e938 Extras/pablo.fla
-  9d787a3ad3e6d109794b3058f6e22cd5867011cad297995da367105e0e591966 Extras/pyramid.dxa
-  0d5f6f655a722d50ee594235ad61d8a66ae1fbede76202632d0cb2e9147695e7 Extras/pyramid.fla
-  54105f1c91409dc9140c6dda03543fe983479f8e4addd0fb08651903e6e5e720 Extras/river.dxa
-  cc377f45bb860f4c733d511d32dbe6c0a910441bc92a50ea8064fd153498bd57 Extras/river.fla
-  fa76a33702d902ed30b567230e284c10d35c9099d4c58ea20b1940d96d1c1ff2 Extras/sailing.dxa
-  1ef3980e5ac63171886b51fbd6311393c72de35cd6cb93cbe0dfcd4e2b8cd2cf Extras/sailing.fla
-  499fa68480e1c1591dde2fb43fe97946bf2fdf059e7e0871a6a3f21c794ed7b7 Extras/shaman.dxa
-  c5092acaa166489f3d9703570696b5a711036ce5995d9440b67572e0f8239016 Extras/shaman.fla
-  4ddd64deaf216806bd25324d7f7be71efd07b79cdf28c6f7b8e6c4abcd0a1bd6 Extras/stone2.dxa
-  876d3f89f36057feaffeaa2a07c0af37b5988e9cf9bd129289cc12b31c9a7563 Extras/stone2.fla
-  2d2deb92d6afdddd10247dabb1d43ddf8f76f8661e87b3c36986691e93880957 Extras/stone3.dxa
-  621633585f44d9481ba4f431f3e96d4d72e0cbf2819f037d1804531c2e5bba4a Extras/stone3.fla
+  419e3dab3da632eac51706d7d92f9b38a5585b659459a44f7ba94462b6eff5a3 Guard.dxa
+  d28965acce95ef5c5c78f34d825f8819d25d4e39e7e8b99d4489680f45853fc0 Guard.fla
+  c5e69bac3557c43f4ccb61402a109128d66bd31718a8553961816cea7f4b7673 Museum.dxa
+  defbb4c2d136403408efa1af414be68e943a7b374200dd17baef1b93254905d7 Museum.fla
+  7530fcb71bb31a86b36494948638cd92bf5d49b3fa0b9e2f6705ec156ee251be Quaram.dxa
+  ac06838aa960c0a6cf102108f726ec1b5136c061bdebeac6ccdd7f56209cf018 Quaram.fla
+  aff645b2f7832abde69f405426b8da34b0319176c6e24853a7d19292aed010f5 Stone1.dxa
+  8f94c889bcc31e47d0fb477bafa438f6c0a3ae378e6edcebf92e596144b776bb Sword2_DXA_Cutscenes.zip
+  8dc1348a75de31b6de8988fee5625ed8932694e7e760528a73cf4034fb0ca68c carib.dxa
+  74be95958d4ce1a032923a44c6d91db926455d4ef6dc8e959b2b3971ecdd3ca4 carib.fla
+  616e6132b71cf28089a6aa38bc340f7ecfb3825c6a127d080f4d898dadae8c0b escape.dxa
+  4c672faf6df965eeb397a917131e81313dc5318a9302c2b8b4103397cb776f24 escape.fla
+  a6ca88f379741763ef73562828f728b19c9a835191465f426dae01c763822009 eye.dxa
+  7dab0eb04e13cb79fb64c6d00db6e3e3d83c03f7f0e2fa81f45ffffdef541aff eye.fla
+  d123acc342f32bc6bdeb71e278678fd9404d1523f38eeaa6d61438c6dddd28f2 finale.dxa
+  b08b75eec1961a46d635748aaacd19832f0c6afb232b2fd3bad5e99ad0df9148 finale.fla
+  fa7bf09d82c4ef5b364b7c4acf4b290a97a54096437c2134039756c4a794458b intro.dxa
+  7174bb0ca12074b260858a82324581021e3985f6d4221462c1a18af6342b65e6 intro.fla
+  f062320805253ace280e861d118898f8b28b220a4005c0e5a71ea7ab6d4b8075 jungle.dxa
+  26377bb18fd423f467a374870f357ffd8b3afd59a3f61e6a8a5e908e6505c733 jungle.fla
+  83f94bfe6f461f29f97595ea770aeb5baa3c629756cbbbebeb0d67e5baebd098 pablo.dxa
+  00caf585f4f45d857905f1b176bfb147edeaac86437b2e185cf86d058337e938 pablo.fla
+  9d787a3ad3e6d109794b3058f6e22cd5867011cad297995da367105e0e591966 pyramid.dxa
+  0d5f6f655a722d50ee594235ad61d8a66ae1fbede76202632d0cb2e9147695e7 pyramid.fla
+  54105f1c91409dc9140c6dda03543fe983479f8e4addd0fb08651903e6e5e720 river.dxa
+  cc377f45bb860f4c733d511d32dbe6c0a910441bc92a50ea8064fd153498bd57 river.fla
+  fa76a33702d902ed30b567230e284c10d35c9099d4c58ea20b1940d96d1c1ff2 sailing.dxa
+  1ef3980e5ac63171886b51fbd6311393c72de35cd6cb93cbe0dfcd4e2b8cd2cf sailing.fla
+  499fa68480e1c1591dde2fb43fe97946bf2fdf059e7e0871a6a3f21c794ed7b7 shaman.dxa
+  c5092acaa166489f3d9703570696b5a711036ce5995d9440b67572e0f8239016 shaman.fla
+  4ddd64deaf216806bd25324d7f7be71efd07b79cdf28c6f7b8e6c4abcd0a1bd6 stone2.dxa
+  876d3f89f36057feaffeaa2a07c0af37b5988e9cf9bd129289cc12b31c9a7563 stone2.fla
+  2d2deb92d6afdddd10247dabb1d43ddf8f76f8661e87b3c36986691e93880957 stone3.dxa
+  621633585f44d9481ba4f431f3e96d4d72e0cbf2819f037d1804531c2e5bba4a stone3.fla
   ec288df6e9b515b27b9eec6ba63847f4c4def3bd6b1a96e09da2c8f06f1d1d06 bs2-demo.zip
   ddebc6e0ad0b43aa11b5519219478a207ac1ae0396403617ad8a220595296c35 carib.smk
   7c5a58ac518d86ede593ffd1a221e87c62179d07d2a006eb2e8d7395ecbc7618 carib1.clu
