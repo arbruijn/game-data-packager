@@ -150,6 +150,7 @@ files:
       - System/UTMenu.int?400
 
   ut-install-436.run:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=ut-install-436.run
     unpack:
       format: tar.gz
       skip: 5854
@@ -158,6 +159,7 @@ files:
       - files in 436 Linux non-GOTY installer
 
   ut-install-436-goty.run:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=ut-install-436-GOTY.run
     unpack:
       format: tar.gz
       skip: 5903
@@ -166,6 +168,7 @@ files:
       - files in 436 Linux GOTY installer
 
   UTPGPatch451.tar.bz2:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=utpgpatch451.tar.bz2
     unpack:
       format: tar.bz2
     provides:
@@ -347,6 +350,7 @@ files:
       format: umod
 
   UTBonusPack.zip:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=utbonuspack.zip
     provides:
       - UTBonusPack.umod
     unpack:
@@ -397,6 +401,7 @@ files:
       format: umod
 
   UTBonusPack4.zip:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=utbonuspack4.zip
     provides:
     - UTBonusPack4.umod
     unpack:
@@ -429,6 +434,7 @@ files:
       format: umod
 
   utpatch436nodelta.exe:
+    download: http://www.ut-files.com/index.php?dir=Patches/&file=UTPatch436nodelta.exe
     provides:
     - UTbasePatch436nodelta.exe
     unpack:

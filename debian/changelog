@@ -31,6 +31,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
     - Review of the French manpage [nyav]
     - unreal, ut99: adjust to web.archive.org behaviour changes
       (Closes: #882712) [smcv]
+    - ut99: Add download URLs for patches and bonus packs
+      [Dmitry Eremin-Solenikov]
     - freespace2: belatedly allow upgrade from freespace2-video
       (produced by g-d-p < 44) to freespace2-ogg-video (>= 44) [smcv]
     - spacequest5: fix regression introduce after g-d-p 49
