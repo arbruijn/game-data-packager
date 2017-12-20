@@ -429,7 +429,6 @@ files:
       - System/Core.int?ut99
       - System/Editor.int?436
       - System/IpDrv.int?436
-      - System/IpServer.int?gold
     unpack:
       format: umod
 
