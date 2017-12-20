@@ -1,0 +1,103 @@
+---
+longname: "Broken Sword 2.5"
+copyright: © 2008 mindFactory
+plugin: scummvm_common
+gameid: sword25
+wiki: Broken_Sword_2.5
+
+# http://wiki.scummvm.org/index.php/Broken_Sword_2.5
+
+packages:
+  brokensword2.5-data:
+    url_misc: http://www.brokensword25.com/
+    install:
+      - base assets
+      - contents of BS25_patch000_multilingual.zip
+    license:
+      - license
+
+files:
+  bs25setup.zip:
+    download: http://server.c-otto.de/baphometsfluch/bs25setup.zip
+    provides:
+    - contents of bs25setup.zip
+    unpack:
+      format: zip
+  bs25-setup.exe:
+    other_parts:
+      - bs25-setup-1.bin
+    unpack:
+      format: innoextract
+    provides:
+      - data.b25c
+      - license.txt
+  BS25_patch000_multilingual.zip:
+    download: http://baphometsfluch25.de/downloads/sonstiges/BS25_patch000_multilingual.zip
+    provides:
+    - contents of BS25_patch000_multilingual.zip
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      179708218 3e62b3a8d42df4bb2731e78bd5e76e84 BS25_patch000_multilingual.zip
+      731357988 caf383a6e6ed0d822156c6d42b0be0ad bs25setup.zip
+  base assets: |
+      654310588 631b5bc5a7c994cf74a342f681f22f8d data.b25c
+  license: |
+      6491      f23aea59c2a1f090dfed340a883c5b5f license.txt
+  contents of bs25setup.zip:
+    group_members: |
+      656942571 8d00c8a34eb7dfc7c0d3d5825502bdb6 bs25-setup-1.bin
+      384420    4fa150ec1ab54d7acf9a2abe340b7c1b bs25-setup.exe
+  contents of BS25_patch000_multilingual.zip:
+    group_members: |
+      674       007983942ac7a4cebc5f44af41d5f8db changes.txt
+      170856736 f603644ab24a54bbea0ca86484adf42f lang_en.b25c
+      987965    2ee44a258b1e8cc882bd712633625908 lang_es.b25c
+      1006043   94892fe8c58c39bd89502ca3e9f71f0a lang_fr.b25c
+      1273217   5720ef33039ed8d2ed3c9b66a056c217 lang_hr.b25c
+      996197    8582d73e046265da447af52890d11cd0 lang_it.b25c
+      1281799   300accadf2ba1953943aa80ee5780c27 lang_pl.b25c
+      993812    6b04cbba243329d02252aca294d89aaf lang_pt.b25c
+      1235378   288e1455b9e6083b394c8928b3c4bd0b lang_ru.b25c
+      204672    206f0cfed66ec81f3155ede7470bcc86 patch000.b25c
+
+sha1sums: |
+  f60eaba2028ffafdc5400d719aee54c0c3f9fea9 data.b25c
+  74522cfe4cc5bfcdd6049a48f260feb9595a5f2b license.txt
+  288a0f6e6e28054073dc0818f757efef49187bbd bs25-setup-1.bin
+  bffb7a48ca627aa5856225ed9db5a7393b87c84f bs25-setup.exe
+  d23601a4991ded4b15999f127accbfed7be93a83 bs25setup.zip
+  3ccc20cb9d4277c9530eed88a114128863f0e070 BS25_patch000_multilingual.zip
+  43589537169564c0aa5bde8c57a83f62058b3c09 changes.txt
+  7589be7262e49aaf9081530a155bd60256b16c9c lang_en.b25c
+  181c90536e02b3ff656290d088abc60aa8cd5563 lang_es.b25c
+  fb75d1de7d52aa087204d2de098eb82ca45995df lang_fr.b25c
+  6315ac0958504a5266ac98af145250145fb1db42 lang_hr.b25c
+  7cdd02b36e532b093deb8cd56ef3908b1d83f3f0 lang_it.b25c
+  71f32eabb645d72f3762f3589216ea025747abd0 lang_pl.b25c
+  2e40c8a19c986dc253f17455de41fe6458e6b7ce lang_pt.b25c
+  7c6f2a073940444b49147935906db17e60d4e868 lang_ru.b25c
+  3163202b625d57e4f659786df84cb81881384d17 patch000.b25c
+
+sha256sums: |
+  9ec25d5cdad6216b90f358e1fa9a760daf8e6f1a086a6cd74e88847f9a6dabef data.b25c
+  ff692b389502975f7645106bb773885db893a0a31031df11d99e009887bcb6f0 license.txt
+  784c0b6ca7bfd7ececaed21dab79d5a6cf0f02aff885ca98ec148ea8da748499 bs25-setup-1.bin
+  853320c0462fccc53c243d2d8b5c2c5bdf37f6b57491c542cb1d198cdb561b93 bs25-setup.exe
+  110026b9c1f4eaa0ed4f7dfc59519a4df8e1a3eff4616b10b59da4ba04abe4ed bs25setup.zip
+  84934b495a5847244b9be221d96cff12212c72704afdfefff843892b3ae608d4 BS25_patch000_multilingual.zip
+  9bb8fb7197f5a343a48bbb059407c7a55fc9a2741750f83351aa866eafc3b909 changes.txt
+  d822ee52c2ad83394836d5a91efc08bb8c0ef996eded03f93ecbe4998f00d612 lang_en.b25c
+  a406a3e08d9716263dc96f6959c3f3e93c95f37e7a7fdc29d5b29a1fb61caccd lang_es.b25c
+  42479b584db1d73a22d9d01e1df9145a51066cf09f31de6de14122687045763c lang_fr.b25c
+  0e8e2e1b161df15f36a40624f67ecc3208dc921fe7a6576aeda4455052bf4eac lang_hr.b25c
+  ba8f6906e497a3c4eacb5bdcbd0106516308c8317ed5cb6fad2d930ecc5fad8f lang_it.b25c
+  156dcf714ed82fd47841a117f8b055043db126d5890adbe8fafa90262c60772c lang_pl.b25c
+  1d946245a92eb084512433aae81a2c790fc0c85f1827f24391f1e0e0b4754372 lang_pt.b25c
+  1f9ee549a839b34c0da41f0337ce91e2c5804ee50d6a414c07b1a53c121a6de4 lang_ru.b25c
+  bf3c43bf7a3ac4a1be4891812faf6ff06a9b8acf1fee62db6154ae0ce7368c00 patch000.b25c
+
+...

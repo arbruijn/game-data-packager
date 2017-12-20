@@ -3,6 +3,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
   * New game support:
     - Broken Sword 2: The Smoking Mirror (Closes: #884685)
       [Dmitry Eremin-Solenikov]
+    - Broken Sword 2.5, a fan-made sequel to Broken Sword (Closes: #884708)
+      [Dmitry Eremin-Solenikov]
     - quake: add Abyss of Pandemonium, a formerly-commercial third party
       expansion (Closes: #800505) [smcv]
     - quake3: add Threewave CTF [smcv]
