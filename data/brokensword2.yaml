@@ -44,6 +44,9 @@ files:
       - manual.pdf?gog
       - manual.pdf?sold-out
 
+  Readme.txt?gog:
+    distinctive_name: false
+
   gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz:
     provides:
       - data
@@ -195,6 +198,7 @@ groups:
 
   misc:
     group_members: |
+      7848496   d0f1be4656c0861e26cf3e8c835d7132 demo.smk?BS_DEMO
       12101     0d779b37dcd955eb8cbf68653c849c39 Readme.txt?gog
       307       e0b866e988f9ae79dc0e86c95e34c9cd End User License Agreement.txt?gog
       123922    94077012373a2a811229e5010b70abf8 gog-broken-sword-2-the-smoking-mirror.png
@@ -246,6 +250,7 @@ sha1sums: |
   7eb6d01dfe6f03c9474a176ebb0973a54b15d6aa credits.bmp
   28041e2bd8e6da8da9e49d7526ca6911f600bc92 credits.clu
   bce4e3bb6d69bce9b3e75a118c751754d85e96d6 demo.smk
+  80d27a6129892b89396f7c9f1ed934b5509236ac demo.smk?BS_DEMO
   4d105b5dce965fdcf3e4c1b56f0a1bab9833a794 docks.clu
   a15344200f92295d32467c540e1bd022359083dd enddemo.smk
   010e95a45cde0dac7888d8e3738cb07e77f197e0 escape.smk
@@ -335,6 +340,7 @@ sha256sums: |
   5b19737b4b10b64514723338e652ca9ace1eb46cb6a4e5e44e6f055cc9e38909 credits.bmp
   9ef5b3aa88384963a55f31628902cdeab80a3a585f412a77fd96d087799c5f22 credits.clu
   488f203b42b174a4faccb721fa54b0e3a4db2ba2332479700b518a23fd53330c demo.smk
+  be60144eb476b74102f552a3655f1c0901e31ac87c0d80213561254247b0f08d demo.smk?BS_DEMO
   65df621265966bab1847445d98fafd094748b0d51ef644f1005ed3deee44705d docks.clu
   69c95cbbad8eca2627bbc6c19e380805255f29e2e2a192cc3aa75266c41004a4 enddemo.smk
   ea4e752cd3e4ae4676d99c712b66120ab5aa622e7a77172ec73717945da37c9f escape.smk
