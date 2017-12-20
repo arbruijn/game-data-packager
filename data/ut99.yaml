@@ -126,6 +126,7 @@ files:
   Maps/CityIntro.unr:
     alternatives:
       - Maps/CityIntro.unr?goty
+      - Maps/CityIntro.unr?432-goty
       - Maps/CityIntro.unr?400
 
   Maps/CTF-High.unr:
@@ -1146,6 +1147,7 @@ groups:
     group_members: |
       3320481   fdeb50aa61babaf52915f05ca8d98c92 Maps/CTF-High.unr?bp3
       2429842   93cd38c58f6a66bc116b889490accff9 Maps/CityIntro.unr?400
+      2452871   b0f2b5b67769238ba0a10656cf2105bc Maps/CityIntro.unr?432-goty
       29975     85d9948326bdbfc8b878afa30dd643e8 Maps/UTCredits.unr?400
       559       d852b189c26a246388bb594bc3039db6 System/UTMenu.int?400
 

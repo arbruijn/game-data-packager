@@ -14,6 +14,8 @@ game-data-packager (55) UNRELEASED; urgency=medium
       [Dmitry Eremin-Solenikov]
     - doom3: Doom 3 BFG from GOG.com. Thanks, Brice Terzaghi
       (Closes: #873504) [adetiste]
+    - ut99: Game of the Year Edition (version 432) CDs (Closes: #884826)
+      [Dmitry Eremin-Solenikov]
   * Enhancements and bug fixes:
     - Add support for expansions that are only downloaded if specifically
       requested, or if an important file from that expansion is found
