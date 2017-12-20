@@ -63,6 +63,26 @@ files:
     unpack:
       format: innoextract
 
+  music1.clu:
+    look_for:
+      - music.clu
+      - music1.clu
+
+  music2.clu:
+    look_for:
+      - music.clu
+      - music2.clu
+
+  speech1.clu:
+    look_for:
+      - speech.clu
+      - speech1.clu
+
+  speech2.clu:
+    look_for:
+      - speech.clu
+      - speech2.clu
+
 groups:
   archives:
     group_members: |
