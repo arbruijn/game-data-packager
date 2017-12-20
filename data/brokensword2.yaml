@@ -13,12 +13,23 @@ packages:
     - demo
     optional:
     - demo smk
+
   brokensword2-data:
     steam:
       id: 33600
       path: common/Broken Sword 2/Original
+    # TODO: Can an unmodified ScummVM play the GOG .dxa/.fla videos?
+    #gog:
+    #  url: broken_sword_2__the_smoking_mirror
     install:
     - data
+    - SMK videos
+    doc:
+    - Readme.txt?gog
+    - gog-broken-sword-2-the-smoking-mirror.png
+    - manual.pdf
+    license:
+    - End User License Agreement.txt?gog
 
 files:
   bs2-demo.zip:
@@ -28,10 +39,37 @@ files:
     unpack:
       format: zip
 
+  manual.pdf:
+    alternatives:
+      - manual.pdf?gog
+      - manual.pdf?sold-out
+
+  gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz:
+    provides:
+      - data
+      - GOG videos
+      - Readme.txt?gog
+      - End User License Agreement.txt?gog
+      - gog-broken-sword-2-the-smoking-mirror.png
+    unpack:
+      format: tar.*
+
+  setup_broken_sword2_2.0.0.6.exe:
+    provides:
+      - data
+      - GOG videos
+      - Readme.txt?gog
+      - manual.pdf?gog
+    unpack:
+      format: innoextract
+
 groups:
   archives:
     group_members: |
       12530229  0fc9f9d8dd8a80ed0767139ca81a1cc9 bs2-demo.zip
+      719823240 003e43babbdb7abc04c64f7482b27329 gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz
+      655399936 09db93c462122f9e9f31a65c9c8e4f1d setup_broken_sword2_2.0.0.6.exe
+
   demo:
     group_members: |
       20262263  303ab373ed6c31fc54e530f48296a1d1 docks.clu
@@ -43,160 +81,282 @@ groups:
       294       1e44ccdbf4ad86beb56999149708eb60 cd.inf?demo
       175       d356430c06ef318c5a2cda2e85574f43 resource.inf
       16588     f7c8e7f8b8737190b6317ccd6f8301ac resource.tab?demo
+
   demo smk:
     group_members: |
       289700    b115588e315b680fac4d3268fdf30cde demo.smk
       592936    c3630d228653bd11557fc8ef57d87160 enddemo.smk
+
+  SMK videos:
+    group_members: |
+      3170556   d8304b8cb81ffb26ec519c02e20b2405 carib.smk
+      4477140   7d23345f60da61c0f57dc4937d6c917f escape.smk
+      9224100   e3d6d0b9eaadfec1b74f3e912c5f1dc8 eye.smk
+      1221872   214e78ec51be4443cfa8f4fac073ca67 guard.smk
+      33260928  5a5db8374f994e9e43fe8ac96224eeab finale.smk
+      38465460  aa6c67749194e292e657fbae6eda7488 intro.smk
+      2164956   56a9daf08defd3c14b5396ab92e492c7 jungle.smk
+      4613564   5af3f3b86e5d0d4fb5628b6086a0c01e museum.smk
+      1243876   a7c1d1456a4bb1d7b191ae58b412efac pablo.smk
+      1387316   47b3e4a8dc0001adddf5407ca71727a2 pyramid.smk
+      3352940   b382ea4d21e8bd190ca065a0c733e94a quaram.smk
+      14304624  8956556e958bb1ea549f1ff83f490166 river.smk
+      2377012   2dc67e62c50349ac9e63e9deb2496419 sailing.smk
+      10704040  fc448298bed71c057078af7c91dadb14 shaman.smk
+      420000    14b19ea086f583434856e2643db839ed stone1.smk
+      5658060   c937724bced6e0534ad4f05f3f0de21a stone2.smk
+      1232900   7bda34235c514aeb31ceaeeb5c90dc8b stone3.smk
+
   data:
     group_members: |
       29537932  7a4429c1c8007d3aa5fabbe50846228e carib1.clu
       28797271  b2547c8c2a3e3322760ea71701506d37 carib2.clu
       24246760  dce5f5dbdb734db727c930b50d726508 carib3.clu
+      294       7812d83ccc0de74063df516a1bf03575 cd.inf
+      83544     4a5d8ff99ef80db589fcc5d6e54011f3 cluster.tab
+      6372      5dd9ea378e700467011dcd31cc218e38 credits.bmp
       4747      bd5868013e558ff69debe299ed7ffe1c credits.clu
       20262263  303ab373ed6c31fc54e530f48296a1d1 docks.clu
-      33260928  5a5db8374f994e9e43fe8ac96224eeab finale.smk
       34878     efd3833f1d31580f43716b0fb289fcbe font.clu
       7059728   e296590c0ab564acb8c2061427ef9fa6 general.clu
-      1221872   214e78ec51be4443cfa8f4fac073ca67 guard.smk
       19033297  901801f52ed560549a61dc7c5a48c400 jungle.clu
-      4613564   5af3f3b86e5d0d4fb5628b6086a0c01e museum.smk
+      147440068 b7fa8c50b3d6b7958b39df6e87bb79e2 music1.clu
+      147226491 a6803d8a8f4f477594233679c2a8bb60 music2.clu
       29426152  bfbad73c76292534da60cee8eb639b9c paris.clu
       10091432  d3d033975a20112a578a8729a07a59d2 players.clu
       21758357  272b6b48f45bf5211510d48b21f0b5ca pyramid1.clu
       41994533  23b6bb3ec87044ca5907699bc11057d5 pyramid2.clu
-      3352940   b382ea4d21e8bd190ca065a0c733e94a quaram.smk
       25676575  daed17442ecb49a705110e5af0470c2b quaramon.clu
-      14304624  8956556e958bb1ea549f1ff83f490166 river.smk
-      1039952   afef9bb2b6d155228d3eb959166f4356 scripts.clu
-      5658060   c937724bced6e0534ad4f05f3f0de21a stone2.smk
-      1232900   7bda34235c514aeb31ceaeeb5c90dc8b stone3.smk
-      304968    21211f4d5fd1e3a41878adf118fb6fb0 text.clu
-      26819225  117fa4b2d7770a399a73cd8d6dd2cb2b warehous.clu
-      3170556   d8304b8cb81ffb26ec519c02e20b2405 carib.smk
-      294       7812d83ccc0de74063df516a1bf03575 cd.inf
-      83544     4a5d8ff99ef80db589fcc5d6e54011f3 cluster.tab
-      6372      5dd9ea378e700467011dcd31cc218e38 credits.bmp
-      4477140   7d23345f60da61c0f57dc4937d6c917f escape.smk
-      9224100   e3d6d0b9eaadfec1b74f3e912c5f1dc8 eye.smk
-      38465460  aa6c67749194e292e657fbae6eda7488 intro.smk
-      2164956   56a9daf08defd3c14b5396ab92e492c7 jungle.smk
-      147440068 b7fa8c50b3d6b7958b39df6e87bb79e2 music1.clu
-      147226491 a6803d8a8f4f477594233679c2a8bb60 music2.clu
-      1243876   a7c1d1456a4bb1d7b191ae58b412efac pablo.smk
-      1387316   47b3e4a8dc0001adddf5407ca71727a2 pyramid.smk
       175       d356430c06ef318c5a2cda2e85574f43 resource.inf
       16584     40fe3bd2d7a337c95137de130f081e95 resource.tab
-      2377012   2dc67e62c50349ac9e63e9deb2496419 sailing.smk
-      10704040  fc448298bed71c057078af7c91dadb14 shaman.smk
+      1039952   afef9bb2b6d155228d3eb959166f4356 scripts.clu
       176260048 ff864e8ed3f2838e779e439a39dc9643 speech1.clu
       210746030 0f052e34414165c52e863c677f4286c0 speech2.clu
       390       e7174b4cf3bc4b92a50d96d56d6df188 startup.inf
-      420000    14b19ea086f583434856e2643db839ed stone1.smk
+      304968    21211f4d5fd1e3a41878adf118fb6fb0 text.clu
+      26819225  117fa4b2d7770a399a73cd8d6dd2cb2b warehous.clu
+
+  # TODO: Can an unpatched ScummVM play these?
+  GOG videos:
+    group_members: |
+      826474    dba41ea05837cbcb68ce56b8b8cfff94 Extras/Guard.dxa
+      225335    c685851450a9149be14668866c49b68b Extras/Guard.fla
+      3531188   0a10ae6fed90ccd9cd701e5d8f0c6bca Extras/Museum.dxa
+      402288    e823a08522842b58848a9b765c766d94 Extras/Museum.fla
+      2353045   4ae2479f486251f163b4aabf728967b7 Extras/Quaram.dxa
+      426284    ff79a72902e11b97d7cbca188f76288b Extras/Quaram.fla
+      392662    7417e3c1c4e0db3a3e018c4a9a6694d5 Extras/Stone1.dxa
+      2186245   e37256624da9a6ff501a50788b880ff2 Extras/carib.dxa
+      505400    318a1af8d96bd6d0d4c2a0beb25a3773 Extras/carib.fla
+      3362939   37a79782187a82d1cc8a9a7e959e44a3 Extras/escape.dxa
+      498245    08b66c41078e04ffbe9cecbc70db07ee Extras/escape.fla
+      7052599   e1d232542625b65db683361347585542 Extras/eye.dxa
+      912084    53d9439d7f6ea0bb5f489740488ef412 Extras/eye.fla
+      23681634  1aaf347302529e3babae9c0b02ffc721 Extras/finale.dxa
+      3810838   22472506cfa86e2ff3cb08d8c08f5021 Extras/finale.fla
+      27651711  f19bfd76ed3da2f7cbfe2a6ad50af246 Extras/intro.dxa
+      4147476   830d50822f630adc743b1d8aaa00829d Extras/intro.fla
+      1491260   77e51e1ce70352f29ca51c073065d237 Extras/jungle.dxa
+      434737    01f37fb4b8b38b5b7294777e2d3379ff Extras/jungle.fla
+      890276    23ee448dbc71439a57b40b1dd736c3da Extras/pablo.dxa
+      209628    df5b1f78d23a795eea11be14980c584b Extras/pablo.fla
+      978517    5c0d15166e26e231c7999d0180096bfd Extras/pyramid.dxa
+      154273    4f5b52f3002816300cd87efe05a36fe3 Extras/pyramid.fla
+      10041124  007daaed0588200025c6969125a9a7fc Extras/river.dxa
+      1475030   9c0c7c4533374e8684f423b587682e75 Extras/river.fla
+      1819273   ae5aef058f8220a7e2cfef26b0d80379 Extras/sailing.dxa
+      355073    ec94dd0e2d3a7aa1758227b924e2c5b6 Extras/sailing.fla
+      8865779   533e245729b2a14f6a732903b1321ee3 Extras/shaman.dxa
+      1756383   0f5e7ae13673f868f40a90621e07143d Extras/shaman.fla
+      4579618   75bd218d87c9d2b0aef70e2ce5f2fc78 Extras/stone2.dxa
+      662824    695738b514f0ebe036770ccf432f5ef9 Extras/stone2.fla
+      951646    98f3afbcc588b5741c729c8ce224252b Extras/stone3.dxa
+      174425    b471776ca3b0b5cdc5792fd896ca07aa Extras/stone3.fla
+
+  misc:
+    group_members: |
+      12101     0d779b37dcd955eb8cbf68653c849c39 Readme.txt?gog
+      307       e0b866e988f9ae79dc0e86c95e34c9cd End User License Agreement.txt?gog
+      123922    94077012373a2a811229e5010b70abf8 gog-broken-sword-2-the-smoking-mirror.png
+      2442889   49f6e9cff82c313ec3474176d06d8c8b manual.pdf?gog
+      12718698  a6dd97cd0a6cf032ecb57d7ff54ce568 manual.pdf?sold-out
 
 sha1sums: |
+  71ea21d33068ebcebb684a2e84caf7d462c9982a Extras/Guard.dxa
+  5dbdb98cab5a5f9f0e0f522865c735c28f875279 Extras/Guard.fla
+  c63590d99b749faf86eed8cb663fbebd7922b123 Extras/Museum.dxa
+  40717db84a3cc2cbc8c60ae571bf677fb10396b0 Extras/Museum.fla
+  7c52a5efff3cbd2e5021f2148be7d887575da343 Extras/Quaram.dxa
+  c9f0b3a4ae27512d2a2aad23c97739ca7bda0fa9 Extras/Quaram.fla
+  d5663741977b586127583f143c13adfafc9f701e Extras/Stone1.dxa
+  8e03d48c706de6e5a77797a13abf4be4da3de664 Extras/carib.dxa
+  fc441fc0a32ae707b9a05ef1e48d92e7796f1a8b Extras/carib.fla
+  a1cb1ac33c5b0d0580173d09baf1226a4143b789 Extras/escape.dxa
+  457699d2d9c8ce53550d91eaa94937cd0eb3ab70 Extras/escape.fla
+  7630be09b5686840eb0371270f94174018d54ccf Extras/eye.dxa
+  2bd5edd20bcf923aa66da08d0ca7aa366ebe0768 Extras/eye.fla
+  b6141f4e4dce16c9d6f10231435b455a814c2012 Extras/finale.dxa
+  c733b64d3afc8133ad53ae359a0a604075cb799c Extras/finale.fla
+  d849d4b7c5cfc8bf8c5bd5f5ca7a1427969bf001 Extras/intro.dxa
+  ec21f1ebb5f1900062e900e2ffa02c17514cb31a Extras/intro.fla
+  fd1db8810a80a5449876cc469e57dcc637560ae5 Extras/jungle.dxa
+  1da740e23d04323cf6cb8d7487469994515980cb Extras/jungle.fla
+  17d0de7d6c1396b125d230ba06e9cbe2d31eb8b1 Extras/pablo.dxa
+  3dd95dd01cb9e17cc5dd31355d4c8f4ce454bf38 Extras/pablo.fla
+  c0e259e7a0155e8b322ab5ea6f1214df1782bfe8 Extras/pyramid.dxa
+  7eda0691de536526abf106fad12ee238c634d9b1 Extras/pyramid.fla
+  ecf7df27436cb81f531138650e94b9f05dde1097 Extras/river.dxa
+  afa37ef0292205c1105d0a4a41251561598000a4 Extras/river.fla
+  e3bb9aee2153ac6c8956c7f7ac4642c2661f4ac8 Extras/sailing.dxa
+  dd1d0035e366e7c9cf8e7958914ffd5b528f611d Extras/sailing.fla
+  d2a9b1a6bcb17b440389f06a94d8172235cc32cd Extras/shaman.dxa
+  2b641f127c8cb8858e7659943aa17782c9fb038f Extras/shaman.fla
+  1ea8b77518f071fe6c3b28656096569e11be4a6f Extras/stone2.dxa
+  26367f37e07e0fe9add79bf3d9b980c2ea9dbd34 Extras/stone2.fla
+  b8d6518554a830162aff451f264e709bd5f5e6b2 Extras/stone3.dxa
+  f14d5d4794878ebacfe5c31802eefff0455b0945 Extras/stone3.fla
   09ab66e80e76155fed4683b42f6e3e9091e01e0a bs2-demo.zip
+  bb9f831d4651cca908c3ec8b5d679df1a2e72edd carib.smk
   b786b00302df84dbdeac557d7353c212b46a9fbe carib1.clu
   bc7e34a60f28a9119641a7e1dea5025da45020aa carib2.clu
   3f9698cddc5e88182393f618dc2c021daf59d58a carib3.clu
-  28041e2bd8e6da8da9e49d7526ca6911f600bc92 credits.clu
-  4d105b5dce965fdcf3e4c1b56f0a1bab9833a794 docks.clu
-  a15344200f92295d32467c540e1bd022359083dd enddemo.smk
-  483d965daf03017cf4a2546e121a13312e9d9088 finale.smk
-  6dc9cfe9630c12f6b3e25a994ec35ab83c45e377 font.clu
-  3c31bce7b4ce50ceca3724cf38c3f36242b907b1 general.clu
-  962ccb53dc42bb3595f0cc913f103dcf34989390 general.clu?demo
-  c7d37c2056564000c5c95d1c1586f1ad122fd6cc guard.smk
-  fcc2fbaff0712c5a00f91236676d8b065f317dc9 jungle.clu
-  43bd2f004940233e859b98df545bd1fa93056cb6 museum.smk
-  71db1779d6bc9aaba1a3b493b300e9e2600a06dc paris.clu
-  4306dd15a8cf41d5279b84832bfdd3135f5ad4bd players.clu
-  803c524e21f0c441afc990d310650c0d887d98fb pyramid1.clu
-  9e046d26e264fe7f8be19851584ae063eb0bc776 pyramid2.clu
-  97c34d016d961daa5176f5b74e7487045250e813 quaram.smk
-  ed82b5d6ea3854c8f956dbf98899381eb33c3671 quaramon.clu
-  b53c4a4b4d392a57f62acf0e0dd2b0d86f631c14 river.smk
-  6f5cd8f62f6fa76193e8ce9125319d240f25e64e scripts.clu
-  608ea792c8e7a775d2ca55c7056ebce1351d735b scripts.clu?demo
-  a09eea025c8823067426d22875cf031ab146dcc8 startup.inf
-  6a1759251f5561c3901e96706cad1e9e12497146 stone2.smk
-  d9e97f75bbddf692fa3d66f73a6d2422ec3be40b stone3.smk
-  9382297b6c1fabaf89afb39c6ae8b26e0c80927f text.clu
-  7383ce5a8e829e269dd05f84ba409776f9aa51cb warehous.clu
-  bb9f831d4651cca908c3ec8b5d679df1a2e72edd carib.smk
   d576c43ce1f8c1932bcf924f706dbdf2c1d15954 cd.inf
   4442f042cab42fbced2c1ef99577b0f434775b0e cd.inf?demo
   b51b0069a0deb71c4ffa3ea5de0242f16b2bcde0 cluster.tab
   7eb6d01dfe6f03c9474a176ebb0973a54b15d6aa credits.bmp
+  28041e2bd8e6da8da9e49d7526ca6911f600bc92 credits.clu
   bce4e3bb6d69bce9b3e75a118c751754d85e96d6 demo.smk
+  4d105b5dce965fdcf3e4c1b56f0a1bab9833a794 docks.clu
+  a15344200f92295d32467c540e1bd022359083dd enddemo.smk
   010e95a45cde0dac7888d8e3738cb07e77f197e0 escape.smk
   5e6333be2a62f8f334255b7d97c1c9535104b2d5 eye.smk
+  483d965daf03017cf4a2546e121a13312e9d9088 finale.smk
+  6dc9cfe9630c12f6b3e25a994ec35ab83c45e377 font.clu
+  3c31bce7b4ce50ceca3724cf38c3f36242b907b1 general.clu
+  962ccb53dc42bb3595f0cc913f103dcf34989390 general.clu?demo
+  adca7aa24f9b0fc755d47ff7f2e40bf9c5e4cc9a gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz
+  c7d37c2056564000c5c95d1c1586f1ad122fd6cc guard.smk
   a7b30b0750f378b9887c083590b7faaf003649b0 intro.smk
+  fcc2fbaff0712c5a00f91236676d8b065f317dc9 jungle.clu
   ce282289055930f05a0606641910272d322429a5 jungle.smk
+  605f5e2e5e55d4fdc0362184e809ab9073bf489d manual.pdf?gog
+  66db307978a31b483c57753071f3b141a1755a1d manual.pdf?sold-out
+  43bd2f004940233e859b98df545bd1fa93056cb6 museum.smk
   04aba135daaeb5ec5f4337495b8629f89fffe749 music1.clu
   c3f7228dbb5c3a735fb9eb97b7f21f6f148bf7b1 music2.clu
   bd2dccb89b9357ad4641b353677943018dd6c668 pablo.smk
+  71db1779d6bc9aaba1a3b493b300e9e2600a06dc paris.clu
+  4306dd15a8cf41d5279b84832bfdd3135f5ad4bd players.clu
   9832ca22c77dcfc75fed989ea472553f3efbc1d8 pyramid.smk
+  803c524e21f0c441afc990d310650c0d887d98fb pyramid1.clu
+  9e046d26e264fe7f8be19851584ae063eb0bc776 pyramid2.clu
+  97c34d016d961daa5176f5b74e7487045250e813 quaram.smk
+  ed82b5d6ea3854c8f956dbf98899381eb33c3671 quaramon.clu
   5eca4c521057e5fbb7a51890173dbf827b0fe338 resource.inf
   2b7968c91bc7478708bc0ce4be72e5d2b71ff74e resource.tab
   8655a5d4d493ab4c26dd5bc0caa06cd36c4e5713 resource.tab?demo
+  b53c4a4b4d392a57f62acf0e0dd2b0d86f631c14 river.smk
   e6546b0d839053993b926482c57e30141bb3a4fd sailing.smk
+  6f5cd8f62f6fa76193e8ce9125319d240f25e64e scripts.clu
+  608ea792c8e7a775d2ca55c7056ebce1351d735b scripts.clu?demo
+  b5a752197a9f4ec5fe328a2dd78c494a244120b3 setup_broken_sword2_2.0.0.6.exe
   d08f3901bbc9865acf11e0dba46ea6cb75479aa5 shaman.smk
   f9177e53e7a3a05eb49b64a032cad26d28de14e6 speech1.clu
   3163c712be2450aa2fc7c9db5cf54f2d724254fd speech2.clu
   a09eea025c8823067426d22875cf031ab146dcc8 startup.inf
   a953da236dc2cd00839ba5233c7365a9122da34b stone1.smk
+  6a1759251f5561c3901e96706cad1e9e12497146 stone2.smk
+  d9e97f75bbddf692fa3d66f73a6d2422ec3be40b stone3.smk
+  9382297b6c1fabaf89afb39c6ae8b26e0c80927f text.clu
+  7383ce5a8e829e269dd05f84ba409776f9aa51cb warehous.clu
 
 sha256sums: |
+  419e3dab3da632eac51706d7d92f9b38a5585b659459a44f7ba94462b6eff5a3 Extras/Guard.dxa
+  d28965acce95ef5c5c78f34d825f8819d25d4e39e7e8b99d4489680f45853fc0 Extras/Guard.fla
+  c5e69bac3557c43f4ccb61402a109128d66bd31718a8553961816cea7f4b7673 Extras/Museum.dxa
+  defbb4c2d136403408efa1af414be68e943a7b374200dd17baef1b93254905d7 Extras/Museum.fla
+  7530fcb71bb31a86b36494948638cd92bf5d49b3fa0b9e2f6705ec156ee251be Extras/Quaram.dxa
+  ac06838aa960c0a6cf102108f726ec1b5136c061bdebeac6ccdd7f56209cf018 Extras/Quaram.fla
+  aff645b2f7832abde69f405426b8da34b0319176c6e24853a7d19292aed010f5 Extras/Stone1.dxa
+  8dc1348a75de31b6de8988fee5625ed8932694e7e760528a73cf4034fb0ca68c Extras/carib.dxa
+  74be95958d4ce1a032923a44c6d91db926455d4ef6dc8e959b2b3971ecdd3ca4 Extras/carib.fla
+  616e6132b71cf28089a6aa38bc340f7ecfb3825c6a127d080f4d898dadae8c0b Extras/escape.dxa
+  4c672faf6df965eeb397a917131e81313dc5318a9302c2b8b4103397cb776f24 Extras/escape.fla
+  a6ca88f379741763ef73562828f728b19c9a835191465f426dae01c763822009 Extras/eye.dxa
+  7dab0eb04e13cb79fb64c6d00db6e3e3d83c03f7f0e2fa81f45ffffdef541aff Extras/eye.fla
+  d123acc342f32bc6bdeb71e278678fd9404d1523f38eeaa6d61438c6dddd28f2 Extras/finale.dxa
+  b08b75eec1961a46d635748aaacd19832f0c6afb232b2fd3bad5e99ad0df9148 Extras/finale.fla
+  fa7bf09d82c4ef5b364b7c4acf4b290a97a54096437c2134039756c4a794458b Extras/intro.dxa
+  7174bb0ca12074b260858a82324581021e3985f6d4221462c1a18af6342b65e6 Extras/intro.fla
+  f062320805253ace280e861d118898f8b28b220a4005c0e5a71ea7ab6d4b8075 Extras/jungle.dxa
+  26377bb18fd423f467a374870f357ffd8b3afd59a3f61e6a8a5e908e6505c733 Extras/jungle.fla
+  83f94bfe6f461f29f97595ea770aeb5baa3c629756cbbbebeb0d67e5baebd098 Extras/pablo.dxa
+  00caf585f4f45d857905f1b176bfb147edeaac86437b2e185cf86d058337e938 Extras/pablo.fla
+  9d787a3ad3e6d109794b3058f6e22cd5867011cad297995da367105e0e591966 Extras/pyramid.dxa
+  0d5f6f655a722d50ee594235ad61d8a66ae1fbede76202632d0cb2e9147695e7 Extras/pyramid.fla
+  54105f1c91409dc9140c6dda03543fe983479f8e4addd0fb08651903e6e5e720 Extras/river.dxa
+  cc377f45bb860f4c733d511d32dbe6c0a910441bc92a50ea8064fd153498bd57 Extras/river.fla
+  fa76a33702d902ed30b567230e284c10d35c9099d4c58ea20b1940d96d1c1ff2 Extras/sailing.dxa
+  1ef3980e5ac63171886b51fbd6311393c72de35cd6cb93cbe0dfcd4e2b8cd2cf Extras/sailing.fla
+  499fa68480e1c1591dde2fb43fe97946bf2fdf059e7e0871a6a3f21c794ed7b7 Extras/shaman.dxa
+  c5092acaa166489f3d9703570696b5a711036ce5995d9440b67572e0f8239016 Extras/shaman.fla
+  4ddd64deaf216806bd25324d7f7be71efd07b79cdf28c6f7b8e6c4abcd0a1bd6 Extras/stone2.dxa
+  876d3f89f36057feaffeaa2a07c0af37b5988e9cf9bd129289cc12b31c9a7563 Extras/stone2.fla
+  2d2deb92d6afdddd10247dabb1d43ddf8f76f8661e87b3c36986691e93880957 Extras/stone3.dxa
+  621633585f44d9481ba4f431f3e96d4d72e0cbf2819f037d1804531c2e5bba4a Extras/stone3.fla
   ec288df6e9b515b27b9eec6ba63847f4c4def3bd6b1a96e09da2c8f06f1d1d06 bs2-demo.zip
+  ddebc6e0ad0b43aa11b5519219478a207ac1ae0396403617ad8a220595296c35 carib.smk
   7c5a58ac518d86ede593ffd1a221e87c62179d07d2a006eb2e8d7395ecbc7618 carib1.clu
   e801b6c55a924229e81a08b543a84dbcb054854f84f8ed101928dfc6772637c9 carib2.clu
   1253863107b22bc0e39e4d2c15366c5eef7d0a834d3148d6e7c64515ac4ceb16 carib3.clu
-  9ef5b3aa88384963a55f31628902cdeab80a3a585f412a77fd96d087799c5f22 credits.clu
-  65df621265966bab1847445d98fafd094748b0d51ef644f1005ed3deee44705d docks.clu
-  69c95cbbad8eca2627bbc6c19e380805255f29e2e2a192cc3aa75266c41004a4 enddemo.smk
-  a5200023d5c113e0756fcbf9dc4962844b4a70871efbb819b7d403d8a1eaffaf finale.smk
-  3931738645f092543ea7fe8bc739c5e2988b5c038838185d87a3d6904465b5ad font.clu
-  f86176c750d88c23b0cb8262a3a80739efe5ca730e5bf8aa4ac5cfae0a3e34f7 general.clu
-  f962d6822879dbc65b8cdb50cbf9fb8267c09f68ac4781f3de712efe7cd4fdc9 general.clu?demo
-  e6c1267768412c3c647baf74d1ffc93064eba37a22ed80a34e989e5debad790f guard.smk
-  9e5cc7fa0a15bd1136fd7b715cf66cd8d33555acc166a08e2a0730192b4a6c2d jungle.clu
-  7f8579c2a86793fe98a5dd02a379a3b3578c5fda98657940bfd01d126342b6f7 museum.smk
-  9fa546c822a24e7e26620c3ee032fb55c98b068ab3f77d10bf46b45cf6962153 paris.clu
-  4fc4d58b72ea31674791e871db943672c84f5e79981ebc52176f76a551a8f672 players.clu
-  9ab31364ec75386726d69e1c694573fb50bafb825458d0ef10603f67153a45d2 pyramid1.clu
-  b51c99466c3b58aeef7c4d0894b66fa804f1d47acad9b6fff7469c9655e695b7 pyramid2.clu
-  e3555dcb44c4b67090e8ec59cb4dd8a5528bf555ac5f83061167fdb30f257bed quaram.smk
-  a29f6e11da334bb8d44c553294e0f057ed13a540e05b7da8e50a227b347c4582 quaramon.clu
-  e29e46eab538e1bf08b227096a67488ab20cb868da97f14c2be6252a471bffba river.smk
-  a8ef90ad8d20eed270210b12867de1d01d48effc914fdef1657d796a84029677 scripts.clu
-  4edb1a755e1debc2f53682f60a0c177d473651f41cb960ede3cdd4436d34a876 scripts.clu?demo
-  be78e7405f48545dd2352d870d0bc47d21fec461a2379746d8712ec3210f9dea startup.inf
-  5bc50bd118ca7ddf00e2f9b60d760de9be0dee492873271b59c04f71af699918 stone2.smk
-  9e3290fc5c63fa4b639f8072dd5ae8b3af0a9821b33547ad693e2b98dcf8290c stone3.smk
-  d6f563b646eb3f3df0476705e23bb6c793380ca450ab7fc0108b270daa231586 text.clu
-  9d5cd5d37ff57f54782a7d4d10a0d3216ad7e1acd89a0fc2e54b8cd5a80ff359 warehous.clu
-  ddebc6e0ad0b43aa11b5519219478a207ac1ae0396403617ad8a220595296c35 carib.smk
   751f0646c4eb97aff298ce6e600e6ae42b6b532e52b6aed0f66da205b7752a4d cd.inf
   c9498a935dec9eb0dd7d5874915cd1e915a0dcc2e77bb83f173ad29c3da9ba0a cd.inf?demo
   9b8e58f0435351b3450406c3120e8a6b3c4191d54556217257f50a8e3bdff326 cluster.tab
   5b19737b4b10b64514723338e652ca9ace1eb46cb6a4e5e44e6f055cc9e38909 credits.bmp
+  9ef5b3aa88384963a55f31628902cdeab80a3a585f412a77fd96d087799c5f22 credits.clu
   488f203b42b174a4faccb721fa54b0e3a4db2ba2332479700b518a23fd53330c demo.smk
+  65df621265966bab1847445d98fafd094748b0d51ef644f1005ed3deee44705d docks.clu
+  69c95cbbad8eca2627bbc6c19e380805255f29e2e2a192cc3aa75266c41004a4 enddemo.smk
   ea4e752cd3e4ae4676d99c712b66120ab5aa622e7a77172ec73717945da37c9f escape.smk
   deaefb26526848307070178b79889ef0e34c92e09768a074dce53f597ff0aca9 eye.smk
+  a5200023d5c113e0756fcbf9dc4962844b4a70871efbb819b7d403d8a1eaffaf finale.smk
+  3931738645f092543ea7fe8bc739c5e2988b5c038838185d87a3d6904465b5ad font.clu
+  f86176c750d88c23b0cb8262a3a80739efe5ca730e5bf8aa4ac5cfae0a3e34f7 general.clu
+  f962d6822879dbc65b8cdb50cbf9fb8267c09f68ac4781f3de712efe7cd4fdc9 general.clu?demo
+  4d88526745557c859c6c0f6b2b08482a288abd6cbd4973887ab5ecb4959587c3 gog_broken_sword_2_the_smoking_mirror_1.0.0.2.tar.gz
+  e6c1267768412c3c647baf74d1ffc93064eba37a22ed80a34e989e5debad790f guard.smk
   3d33b5a7a50c3733d70646d0e88b72e04d7c51027a353d359de389d8d6853cfe intro.smk
+  9e5cc7fa0a15bd1136fd7b715cf66cd8d33555acc166a08e2a0730192b4a6c2d jungle.clu
   803a6adb1630e7f0c1a608a11eab9f36df531c11bd6fe8318025c13b3015970d jungle.smk
+  df39beb02f04fe169665ddad839f6cb2c0ad8c2d3685336a4c00cac8e1b63744 manual.pdf?gog
+  ff6c13bae6b7227554055e8ffae627f39a317f599fcff58dcbd094cb38d95f4b manual.pdf?sold-out
+  7f8579c2a86793fe98a5dd02a379a3b3578c5fda98657940bfd01d126342b6f7 museum.smk
   8c04e1abd4bb14a7c6138024a2a1751735551cfb53db84262e2a8b6aaa861b82 music1.clu
   41853f0dbbb0df7ae21f4797b8e3e1f4e7c53e341258ecea90cd940cc34a3ade music2.clu
   171d8fc71b558145ddad6be8e1027e286a89b5e4854569a062c96820bfcf3bdf pablo.smk
+  9fa546c822a24e7e26620c3ee032fb55c98b068ab3f77d10bf46b45cf6962153 paris.clu
+  4fc4d58b72ea31674791e871db943672c84f5e79981ebc52176f76a551a8f672 players.clu
   70b7aba4bcf3b48c589d4f9c98861b76a340dd145531ec1ed927e2d38657a653 pyramid.smk
+  9ab31364ec75386726d69e1c694573fb50bafb825458d0ef10603f67153a45d2 pyramid1.clu
+  b51c99466c3b58aeef7c4d0894b66fa804f1d47acad9b6fff7469c9655e695b7 pyramid2.clu
+  e3555dcb44c4b67090e8ec59cb4dd8a5528bf555ac5f83061167fdb30f257bed quaram.smk
+  a29f6e11da334bb8d44c553294e0f057ed13a540e05b7da8e50a227b347c4582 quaramon.clu
   9ecfdfda592c05f3dc7b8cbe52f6deb872af95c7e66fc2df4e2b82f803121ff1 resource.inf
   90a53d9e1a56caa7cf727cdea68d43bc7bef17814760c6a111532d5cc30af57e resource.tab
   0ae6a1504fb3c1f75cb9df21139db260ac2492f5266add09bc112aeda2918f76 resource.tab?demo
+  e29e46eab538e1bf08b227096a67488ab20cb868da97f14c2be6252a471bffba river.smk
   0cc6ad13a50ce6773e999e57b491d9fffba75a3cf5b62db915c8955fc287fad1 sailing.smk
+  a8ef90ad8d20eed270210b12867de1d01d48effc914fdef1657d796a84029677 scripts.clu
+  4edb1a755e1debc2f53682f60a0c177d473651f41cb960ede3cdd4436d34a876 scripts.clu?demo
+  d8846f45f40ad08df42e8ec3cf6739fcc46ba14f6a74a5f7e3494ca56dfdaa74 setup_broken_sword2_2.0.0.6.exe
   dd3efc34fd0aff8c929097688967903762da28e43440f76615b439a60515dad0 shaman.smk
   0fe765aac82ab906d2b69f467985f62ea1abe635a6255b5f94522262d14f653a speech1.clu
   9c44dbc91075bbaaa183fe9ff7916ffffef9186d7db98bcd9ea82b3b94d87667 speech2.clu
   be78e7405f48545dd2352d870d0bc47d21fec461a2379746d8712ec3210f9dea startup.inf
   b66b4337c98e7b4e17b5f51717c24a4ad04cd55fb8af7b83325e7ca6beafdc9a stone1.smk
+  5bc50bd118ca7ddf00e2f9b60d760de9be0dee492873271b59c04f71af699918 stone2.smk
+  9e3290fc5c63fa4b639f8072dd5ae8b3af0a9821b33547ad693e2b98dcf8290c stone3.smk
+  d6f563b646eb3f3df0476705e23bb6c793380ca450ab7fc0108b270daa231586 text.clu
+  9d5cd5d37ff57f54782a7d4d10a0d3216ad7e1acd89a0fc2e54b8cd5a80ff359 warehous.clu
 
 ...
