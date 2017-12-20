@@ -9,6 +9,9 @@ game-data-packager (55) UNRELEASED; urgency=medium
       expansion (Closes: #800505) [smcv]
     - quake3: add Threewave CTF [smcv]
   * Support for new languages and versions:
+    - brokensword1: Add support for the version now provided as free DLC
+      for the Director's Cut on Steam (Closes: #884684)
+      [Dmitry Eremin-Solenikov]
     - doom3: Doom 3 BFG from GOG.com. Thanks, Brice Terzaghi
       (Closes: #873504) [adetiste]
   * Enhancements and bug fixes:
