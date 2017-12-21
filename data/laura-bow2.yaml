@@ -15,85 +15,7 @@ packages:
     # squareish picture, could be converted in a .png icon
     - laurt.bmp
     install:
-    - 100.hep
-    - 100.scr
-    - 450.hep
-    - 450.scr
-    - resource.000
-    - resource.aud
-    - resource.map
-    - version
-    - audiosfx/111.aud
-    - audiosfx/281.aud
-    - audiosfx/282.aud
-    - audiosfx/292.aud
-    - audiosfx/312.aud
-    - audiosfx/40.aud
-    - audiosfx/41.aud
-    - audiosfx/42.aud
-    - audiosfx/430.aud
-    - audiosfx/44.aud
-    - audiosfx/440.aud
-    - audiosfx/441.aud
-    - audiosfx/443.aud
-    - audiosfx/444.aud
-    - audiosfx/445.aud
-    - audiosfx/45.aud
-    - audiosfx/452.aud
-    - audiosfx/453.aud
-    - audiosfx/455.aud
-    - audiosfx/46.aud
-    - audiosfx/460.aud
-    - audiosfx/462.aud
-    - audiosfx/47.aud
-    - audiosfx/48.aud
-    - audiosfx/480.aud
-    - audiosfx/481.aud
-    - audiosfx/49.aud
-    - audiosfx/490.aud
-    - audiosfx/500.aud
-    - audiosfx/501.aud
-    - audiosfx/51.aud
-    - audiosfx/52.aud
-    - audiosfx/522.aud
-    - audiosfx/523.aud
-    - audiosfx/54.aud
-    - audiosfx/543.aud
-    - audiosfx/555.aud
-    - audiosfx/556.aud
-    - audiosfx/560.aud
-    - audiosfx/561.aud
-    - audiosfx/566.aud
-    - audiosfx/600.aud
-    - audiosfx/612.aud
-    - audiosfx/631.aud
-    - audiosfx/632.aud
-    - audiosfx/633.aud
-    - audiosfx/634.aud
-    - audiosfx/635.aud
-    - audiosfx/640.aud
-    - audiosfx/641.aud
-    - audiosfx/651.aud
-    - audiosfx/652.aud
-    - audiosfx/654.aud
-    - audiosfx/700.aud
-    - audiosfx/701.aud
-    - audiosfx/710.aud
-    - audiosfx/712.aud
-    - audiosfx/713.aud
-    - audiosfx/721.aud
-    - audiosfx/722.aud
-    - audiosfx/750.aud
-    - audiosfx/751.aud
-    - audiosfx/752.aud
-    - audiosfx/770.aud
-    - audiosfx/80.aud
-    - audiosfx/81.aud
-    - audiosfx/82.aud
-    - audiosfx/83.aud
-    - audiosfx/84.aud
-    - audiosfx/85.aud
-    - audiosfx/96.aud
+    - cd assets
 
   laura-bow2-floppy-en-data:
     version: '1.000'
@@ -251,11 +173,12 @@ packages:
     - 8000.v56
 
 size_and_md5: |
+groups:
+ cd assets: |
   1408      6ae1b157908f349e8702fc2099df1b2a 100.hep
   2398      61d98577d5028898071e293b0f553acc 100.scr
   1518      7b81ca2e2a83442820ed7c2f57634637 450.hep
   2688      dfb1d396cbb0176665f0a9548770ccd4 450.scr
-  24918     d7738cfc830f5e626ec7865cce2297ef laurt.bmp
   5598672   f40cc773a2de6a1a6271782be36e0e62 resource.000
   355217113 abe788a54759c09030d072d8dbe960f2 resource.aud
   7274      eb41961ba4446d6f484edb9de91224b3 resource.map
@@ -331,6 +254,8 @@ size_and_md5: |
   32722     e292a0f9fe133c91fc9fb1d9b8d2c528 audiosfx/751.aud
   20352     40ceaf4d310f7fe59a56753ba61a7a0b audiosfx/752.aud
   7053      c0b9d1bfd077c8251fdad42864f75c9c audiosfx/770.aud
+ default: |
+  24918     d7738cfc830f5e626ec7865cce2297ef laurt.bmp
 
   624       007a9cca6e6b583e419647f26e722a2d message.map
   630       482fd8884735ab2039c1874f21f58b15 message.map?fr
