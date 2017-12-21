@@ -10,7 +10,7 @@ packages:
   laura-bow2-data:
     version: '1.1'
     gog:
-      url: the_colonels_bequest
+      url: the_dagger_of_amon_ra
     optional:
     # squareish picture, could be converted in a .png icon
     - laurt.bmp
