@@ -15,7 +15,7 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-# GDP_UNINSTALLED=1 python3 -m tools.gog_updated
+# GDP_UNINSTALLED=1 python3 -m tools.check_gog
 
 import json
 import os
