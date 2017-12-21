@@ -1,3 +1,11 @@
+game-data-packager (56) UNRELEASED; urgency=medium
+
+  * Support for new languages and versions:
+    - Laura Bow2 - The Dagger of Amon Ra: add descprition
+      of GOG.com archive; fix autodownloading [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
+
 game-data-packager (55) unstable; urgency=medium
 
   * New game support:
