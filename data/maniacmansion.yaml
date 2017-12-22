@@ -13,6 +13,8 @@ wiki: Maniac_Mansion
 packages:
   maniacmansion-en-data:
     provides: maniacmansion-data
+    steam:
+      id: 529890
     install:
     - 00.lfl
     - 01.lfl
