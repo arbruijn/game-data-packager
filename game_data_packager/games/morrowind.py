@@ -43,19 +43,25 @@ class MorrowindTask(PackagingTask):
 
         ini = os.path.join(datadir, 'Morrowind.ini')
 
-        initext = open(ini + '.orig', encoding='latin-1').read()
+        if os.path.exists(ini + '.gog'):
+            # The GOG ini file already contains Tribunal and Bloodmoon
+            initext = open(ini + '.gog', encoding='latin-1').read()
+            open(ini, 'w', encoding='latin-1').write(initext)
 
-        if package.name.startswith( # either of:
-                ('morrowind-tribunal', 'morrowind-complete')):
-            initext = initext + '\r\nGameFile1=Tribunal.esm\r\n'
+        elif os.path.exists(ini + '.orig'):
+            initext = open(ini + '.orig', encoding='latin-1').read()
 
-        if package.name.startswith('morrowind-bloodmoon'):
-            initext = initext + '\r\nGameFile1=Bloodmoon.esm\r\n'
+            if package.name.startswith( # either of:
+                    ('morrowind-tribunal', 'morrowind-complete')):
+                initext = initext + '\r\nGameFile1=Tribunal.esm\r\n'
 
-        if package.name.startswith('morrowind-complete'):
-            initext = initext + '\r\nGameFile2=Bloodmoon.esm\r\n'
+            if package.name.startswith('morrowind-bloodmoon'):
+                initext = initext + '\r\nGameFile1=Bloodmoon.esm\r\n'
 
-        open(ini, 'w', encoding='latin-1').write(initext)
+            if package.name.startswith('morrowind-complete'):
+                initext = initext + '\r\nGameFile2=Bloodmoon.esm\r\n'
+
+            open(ini, 'w', encoding='latin-1').write(initext)
 
         cfg = os.path.join(datadir, 'openmw.cfg')
 
