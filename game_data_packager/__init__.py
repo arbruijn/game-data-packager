@@ -391,6 +391,32 @@ class GameData(object):
             if v:
                 ret[k] = sort_set_values(v)
 
+        unknown_md5s = set()
+        unknown_sha1s = set()
+        unknown_sha256s = set()
+
+        for filename, f in self.files.items():
+            if f.alternatives:
+                continue
+
+            if f.md5 is None:
+                unknown_md5s.add(filename)
+
+            if f.sha1 is None:
+                unknown_sha1s.add(filename)
+
+            if f.sha256 is None:
+                unknown_sha256s.add(filename)
+
+        if unknown_md5s:
+            ret['unknown_md5s'] = sorted(unknown_md5s)
+
+        if unknown_sha1s:
+            ret['unknown_sha1s'] = sorted(unknown_sha1s)
+
+        if unknown_sha256s:
+            ret['unknown_sha256s'] = sorted(unknown_sha256s)
+
         for k in (
                 'copyright_notice',
                 'help_text',
