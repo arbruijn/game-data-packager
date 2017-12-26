@@ -434,6 +434,9 @@ class GameData(object):
             if v is not None:
                 ret[k] = YamlLiteral(v)
 
+        if expand or self.longname != self.shortname.title():
+            ret['longname'] = self.longname
+
         return ret
 
     def size(self, package):
