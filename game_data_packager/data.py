@@ -664,8 +664,8 @@ class Package(object):
         for port in ('debian', 'rpm', 'arch', 'fedora', 'mageia', 'suse'):
             assert port not in data, 'use {deb: foo-dfsg, generic: foo} syntax'
 
-        assert self.component in ('main', 'contrib', 'non-free', 'local')
-        assert self.component == 'local' or 'license' in data
+        assert self.component in ('main', 'contrib', 'non-free', 'local'), self
+        assert self.component == 'local' or 'license' in data, self
         assert self.section in ('games', 'doc'), 'unsupported'
         assert type(self.langs) is list
         assert type(self.mutually_exclusive) is bool
@@ -745,6 +745,9 @@ class Package(object):
             self.data_type = 'music'
         elif self.section == 'doc':
             self.data_type = 'documentation'
+
+    def __repr__(self):
+        return '<%s %r>' % (self.__class__.__name__, self.name)
 
     @property
     def aliases(self):
