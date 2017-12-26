@@ -1,8 +1,13 @@
 game-data-packager (56) UNRELEASED; urgency=medium
 
   * Support for new languages and versions:
-    - Laura Bow2 - The Dagger of Amon Ra: add descprition
+    - Laura Bow2 - The Dagger of Amon Ra: add description
       of GOG.com archive; fix autodownloading [adetiste]
+  * Enhancements and bug fixes:
+    - brokensword25: Mark as a fan-made game [smcv]
+    - Fix a typo in previous changelog entry [adetiste]
+    - Add missing bug reference for #876321 in previous changelog entry
+      [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
