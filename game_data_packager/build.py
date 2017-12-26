@@ -1143,19 +1143,19 @@ class PackagingTask(object):
 
             licenses = set()
             for f in (package.install_files | package.optional_files):
-                 if self.file_status[f.name] is not FillResult.COMPLETE:
-                     continue
-                 if not f.license:
-                     continue
-                 license_file = f.install_as
-                 licenses.add(os.path.join('/',
-                     self.packaging.substitute('$pkglicensedir', package.name),
-                     license_file))
-                 if os.path.splitext(license_file)[0].lower() == 'license':
-                     self.packaging.override_lintian(destdir, package.name,
-                             'extra-license-file',
-                             'usr/share/doc/%s/%s' % (package.name,
-                                 license_file))
+                if self.file_status[f.name] is not FillResult.COMPLETE:
+                   continue
+                if not f.license:
+                    continue
+                license_file = f.install_as
+                licenses.add(os.path.join('/',
+                    self.packaging.substitute('$pkglicensedir', package.name),
+                    license_file))
+                if os.path.splitext(license_file)[0].lower() == 'license':
+                    self.packaging.override_lintian(destdir, package.name,
+                            'extra-license-file',
+                            'usr/share/doc/%s/%s' % (package.name,
+                                license_file))
 
             if self.package_components[package.name] == 'local':
                 o.write('It contains proprietary game data '
@@ -1181,19 +1181,19 @@ class PackagingTask(object):
             exts = set()
             count_doc = 0
             for f in (package.install_files | package.optional_files):
-                 if self.file_status[f.name] is FillResult.IMPOSSIBLE:
-                     continue
-                 install_to = f.install_to
-                 if install_to and install_to.startswith('$pkgdocdir'):
-                     count_doc +=1
-                 elif install_to and install_to.startswith('$pkglicensedir'):
-                     pass
-                 else:
-                     count_usr +=1
-                     # doesn't have to be a .wad, ROTT's EXTREME.RTL
-                     # or any other one-datafile .deb would qualify too
-                     main_wad = f.install_as
-                     exts.add(os.path.splitext(main_wad.lower())[1])
+                if self.file_status[f.name] is FillResult.IMPOSSIBLE:
+                    continue
+                install_to = f.install_to
+                if install_to and install_to.startswith('$pkgdocdir'):
+                    count_doc +=1
+                elif install_to and install_to.startswith('$pkglicensedir'):
+                    pass
+                else:
+                    count_usr +=1
+                    # doesn't have to be a .wad, ROTT's EXTREME.RTL
+                    # or any other one-datafile .deb would qualify too
+                    main_wad = f.install_as
+                    exts.add(os.path.splitext(main_wad.lower())[1])
 
             # XXX: this doesn't handle lgeneral or other externaly generated files
             if package.rip_cd:
