@@ -420,6 +420,13 @@ class GameData(object):
             ret['unknown_sha256s'] = sorted(unknown_sha256s)
 
         for k in (
+                'copyright',
+                ):
+            v = getattr(self, k)
+            if v is not None:
+                ret[k] = v
+
+        for k in (
                 'copyright_notice',
                 'help_text',
                 ):
