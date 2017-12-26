@@ -286,7 +286,6 @@ class WantedFile(HashedFile):
 
         for k in (
                 'download',
-                'install_as',
                 'size',
                 'unsuitable',
                 'unpack',
@@ -297,6 +296,9 @@ class WantedFile(HashedFile):
                     ret[k] = sorted(v)
                 else:
                     ret[k] = v
+
+        if self.install_as != self.filename:
+            ret['install_as'] = self.install_as
 
         for k in (
                 'distinctive_name',
