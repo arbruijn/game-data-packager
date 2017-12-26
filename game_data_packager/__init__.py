@@ -380,17 +380,18 @@ class GameData(object):
         if packages:
             ret['packages'] = packages
 
-        for k in (
-                'known_filenames',
-                'known_md5s',
-                'known_sha1s',
-                'known_sha256s',
-                'known_sizes',
-                'providers',
-                ):
-            v = getattr(self, k)
-            if v:
-                ret[k] = sort_set_values(v)
+        if expand:
+            for k in (
+                    'known_filenames',
+                    'known_md5s',
+                    'known_sha1s',
+                    'known_sha256s',
+                    'known_sizes',
+                    'providers',
+                    ):
+                v = getattr(self, k)
+                if v:
+                    ret[k] = sort_set_values(v)
 
         unknown_md5s = set()
         unknown_sha1s = set()
