@@ -18,6 +18,7 @@
 
 import hashlib
 import io
+import yaml
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -387,6 +388,14 @@ class PackageRelation:
     def __repr__(self):
         return 'PackageRelation(' + repr(self.to_data()) + ')'
 
+class YamlLiteral(str):
+    @classmethod
+    def to_yaml(cls, dumper, data):
+        return dumper.represent_scalar(
+            'tag:yaml.org,2002:str', data, style='|')
+
+yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
+
 class FileGroup:
     __APPLY_TO_ALL = (
         'doc', 'executable', 'install_to', 'license', 'unsuitable',
@@ -410,7 +419,7 @@ class FileGroup:
             if value is not None:
                 setattr(other, attr, value)
 
-    def to_data(self, expand=True):
+    def to_data(self, expand=True, files=None):
         ret = {}
 
         for attr in self.__APPLY_TO_ALL:
@@ -418,6 +427,31 @@ class FileGroup:
 
             if value is not None:
                 ret[attr] = value
+
+        if self.group_members:
+            if files is None:
+                ret['group_members'] = sorted(self.group_members)
+            else:
+                group_members = []
+
+                for name in sorted(self.group_members):
+                    if name in files:
+                        f = files[name]
+                        size = f.size
+                        md5 = f.md5
+                    else:
+                        size = '_'
+                        md5 = '_'
+
+                    if size is None:
+                        size = '_'
+
+                    if md5 is None:
+                        md5 = '_'
+
+                    group_members.append('%-9s %s %s\n' % (size, md5, name))
+
+                ret['group_members'] = YamlLiteral(''.join(group_members))
 
         return ret
 

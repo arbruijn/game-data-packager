@@ -365,10 +365,11 @@ class GameData(object):
             files[filename] = f.to_data(expand=expand)
 
         for name, g in self.groups.items():
-            groups[name] = g.to_data(expand=expand)
+            groups[name] = g.to_data(expand=expand, files=self.files)
 
         for name, package in self.packages.items():
-            packages[name] = package.to_data(expand=expand)
+            packages[name] = package.to_data(
+                expand=expand, files=self.files, groups=self.groups)
 
         if files:
             ret['files'] = files
