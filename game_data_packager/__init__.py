@@ -31,7 +31,7 @@ import zipfile
 import yaml
 
 from .build import (PackagingTask)
-from .data import (FileGroup, Package, WantedFile)
+from .data import (FileGroup, Package, WantedFile, YamlLiteral)
 from .packaging import (NoPackaging)
 from .paths import (DATADIR)
 from .util import ascii_safe
@@ -425,7 +425,7 @@ class GameData(object):
                 ):
             v = getattr(self, k)
             if v is not None:
-                ret[k] = v
+                ret[k] = YamlLiteral(v)
 
         return ret
 
