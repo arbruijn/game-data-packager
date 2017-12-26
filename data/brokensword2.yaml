@@ -4,6 +4,7 @@ copyright: © 1997 Revolution Software
 plugin: scummvm_common
 gameid: sword2
 wiki: Broken_Sword_2
+franchise: Broken Sword
 
 packages:
   brokensword2-demo-data:
