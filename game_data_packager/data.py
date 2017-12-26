@@ -298,6 +298,13 @@ class WantedFile(HashedFile):
                 else:
                     ret[k] = v
 
+        for k in (
+                'doc',
+                'license',
+                ):
+            if getattr(self, k):
+                ret[k] = True
+
         if self.install_as != self.filename:
             ret['install_as'] = self.install_as
 
