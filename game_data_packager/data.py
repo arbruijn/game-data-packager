@@ -386,7 +386,9 @@ class PackageRelation:
         return 'PackageRelation(' + repr(self.to_data()) + ')'
 
 class FileGroup:
-    __APPLY_TO_ALL = ('doc', 'executable', 'install_to', 'license')
+    __APPLY_TO_ALL = (
+        'doc', 'executable', 'install_to', 'license', 'unsuitable',
+    )
 
     def __init__(self, name):
         self.name = name
