@@ -92,98 +92,9 @@ files:
     - doom.wad?bfg
     - doom1.wad?pocketpc
 
-  # Best available full version: The Ultimate Doom
-  doom.wad?1.9ud:
-    size: 12408292
-    sha1: 9b07b02ab3c275a6a7570c3f73cc20d63a0e3833
-    md5: c4fe9fd920207691a9f493668e0a2083
-
-  # Other 1.9 variants
-  doom.wad?1.9:
-    size: 11159840
-    sha1: 7742089b4468a736cadb659a7deca3320fe6dcbd
-    md5: 1cd63c5ddff1bf8ce844237f580e9cf3
-  doom.wad?xbox:
-    size: 12538385
-    md5: 0c8758f102ccafe26a3040bee8ba5021
-    sha1: 1d1d4f69fe14fa255228d8243470678b1b4efdc5
-  doom.wad?psn:
-    size: 12474561
-    md5: e4f120eab6fb410a5b6e11c947832357
-    sha1: 117015379c529573510be08cf59810aa10bb934e
-  doom.wad?bfg:
-    size: 12487824
-    md5: fb35c4a5a9fd49ec29ab6e900572c524
-    sha1: e5ec79505530e151ff0e6f517f3ce1fd65969c46
   # despite its name this is full Doom
   doom1.wad?pocketpc:
     distinctive_name: false
-    size: 14445632
-    md5: 3e410ecd27f61437d53fa5c279536e88
-    sha1: 1d3c00534c452e266012e28ddc399ffe4d9ac8ed
-
-  # Older versions
-  doom.wad?0.2:
-    size: 496250
-    md5: 740901119ba2953e3c7f3764eca6e128
-    sha1: 89d934616c57fe974b06c2b37a9837853a89dbbc
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?0.3:
-    size: 1901322
-    md5: dae9b1eea1a8e090fdfa5707187f4a43
-    sha1: df8ffe821a212d130ae48cf2c23721bd0ee6543b
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?0.4:
-    size: 2675669
-    md5: b6afa12a8b22e2726a8ff5bd249223de
-    sha1: 5f78b23fbffc828f5863ecff7e908d556241ff45
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?0.5:
-    size: 3522207
-    md5: 9c877480b8ef33b7074f1f0c07ed6487
-    sha1: d3648d720b5324ce3c7bf58cf019e395911d677e
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?beta:
-    size: 5468456
-    md5: 049e32f18d9c9529630366cfc72726ea
-    sha1: 692994db9579be4201730b9ac77797fae2111bde
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?1.1:
-    size: 10396254
-    md5: 981b03e6d1dc033301aa3095acc437ce
-    sha1: df0040ccb29cc1622e74ceb3b7793a2304cca2c8
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?1.2:
-    size: 10399316
-    md5: 792fd1fea023d61210857089a7c1e351
-    sha1: b5f86a559642a2b3bdfb8a75e91c8da97f057fe6
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?1.666:
-    size: 11159840
-    md5: 54978d12de87f162b9bcc011676cb3c0
-    sha1: 2e89b86859acd9fc1e552f587b710751efcffa8e
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-  doom.wad?1.8:
-    size: 11159840
-    md5: 11e1cd216801ea2657723abc86ecb01f
-    sha1: 2c8212631b37f21ad06d18b5638c733a75e179ff
-    look_for: [doom1.wad]
-    unsuitable: Doom 1.9 or The Ultimate Doom is required
-
-  # doom-wad-shareware
-  doom_wad?shareware:
-    size: 4196020
-    md5: f0cefca49926d00903cf57551d901abe
-    sha1: 5b2e249b9c5133ec987b3ea77596381dc0d6bc1d
-    look_for: [doom1.wad]
 
   doom bible.pdf:
     download: http://5years.doomworld.com/doombible/doombible.pdf
@@ -228,23 +139,70 @@ files:
     - e1m8b.txt
 
 groups:
- documentation: |
-  548488    c985db4e0aa6fa12dc650b04eaa041cc doom bible.pdf
-  684939    a2cbc904d3ea7648b973aac7c53e9685 manual.pdf
-  3060      bf5b785186a42db65ecaed2a4758ba31 e1m4b.txt
-  2967      c9b317110305e81f47f64f4fc443d4a0 e1m8b.txt
- archives: |
-  20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
-  779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
-  4294194686 884b37ceda0bc95a4d4cda7f9dc0ddef setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
-  53043836  83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
-  93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
-  220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
- maps: |
-  237271    ffce7f3a2e42ba779e211c4cf17fa591 e1m4b.wad
-  566157    86e94729257b94f982dbe3e3a81e2679 e1m8b.wad
+  documentation:
+    doc: true
+    group_members: |
+      548488    c985db4e0aa6fa12dc650b04eaa041cc doom bible.pdf
+      684939    a2cbc904d3ea7648b973aac7c53e9685 manual.pdf
+      3060      bf5b785186a42db65ecaed2a4758ba31 e1m4b.txt
+      2967      c9b317110305e81f47f64f4fc443d4a0 e1m8b.txt
+  archives:
+    group_members: |
+      20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
+      779640    d93c52c6d129f93672ca2fa7665229c9 setup_doom_3_bfg_1.14_(13452)_(g).exe
+      4294194686 884b37ceda0bc95a4d4cda7f9dc0ddef setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
+      53043836  83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
+      93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
+      220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
+
+  iwads:
+    group_members: |
+      # Best available full version: The Ultimate Doom
+      12408292  c4fe9fd920207691a9f493668e0a2083 doom.wad?1.9ud
+      # Other 1.9 variants
+      11159840  1cd63c5ddff1bf8ce844237f580e9cf3 doom.wad?1.9
+      12487824  fb35c4a5a9fd49ec29ab6e900572c524 doom.wad?bfg
+      12474561  e4f120eab6fb410a5b6e11c947832357 doom.wad?psn
+      12538385  0c8758f102ccafe26a3040bee8ba5021 doom.wad?xbox
+      # despite its name this is full Doom
+      14445632  3e410ecd27f61437d53fa5c279536e88 doom1.wad?pocketpc
+
+  unsuitable:
+    unsuitable: Doom 1.9 or The Ultimate Doom is required
+    group_members: |
+      10396254  981b03e6d1dc033301aa3095acc437ce doom1.wad?1.1
+      10399316  792fd1fea023d61210857089a7c1e351 doom1.wad?1.2
+      11159840  11e1cd216801ea2657723abc86ecb01f doom1.wad?1.8
+      11159840  54978d12de87f162b9bcc011676cb3c0 doom1.wad?1.666
+      1901322   dae9b1eea1a8e090fdfa5707187f4a43 doom1.wad?0.3
+      2675669   b6afa12a8b22e2726a8ff5bd249223de doom1.wad?0.4
+      3522207   9c877480b8ef33b7074f1f0c07ed6487 doom1.wad?0.5
+      4196020   f0cefca49926d00903cf57551d901abe doom1.wad?shareware
+      496250    740901119ba2953e3c7f3764eca6e128 doom1.wad?0.2
+      5468456   049e32f18d9c9529630366cfc72726ea doom1.wad?beta
+
+  pwads:
+    group_members: |
+      237271    ffce7f3a2e42ba779e211c4cf17fa591 e1m4b.wad
+      566157    86e94729257b94f982dbe3e3a81e2679 e1m8b.wad
 
 sha1sums: |
+  7742089b4468a736cadb659a7deca3320fe6dcbd doom.wad?1.9
+  9b07b02ab3c275a6a7570c3f73cc20d63a0e3833 doom.wad?1.9ud
+  e5ec79505530e151ff0e6f517f3ce1fd65969c46 doom.wad?bfg
+  117015379c529573510be08cf59810aa10bb934e doom.wad?psn
+  1d1d4f69fe14fa255228d8243470678b1b4efdc5 doom.wad?xbox
+  89d934616c57fe974b06c2b37a9837853a89dbbc doom1.wad?0.2
+  df8ffe821a212d130ae48cf2c23721bd0ee6543b doom1.wad?0.3
+  5f78b23fbffc828f5863ecff7e908d556241ff45 doom1.wad?0.4
+  2c8212631b37f21ad06d18b5638c733a75e179ff doom1.wad?1.8
+  2e89b86859acd9fc1e552f587b710751efcffa8e doom1.wad?1.666
+  692994db9579be4201730b9ac77797fae2111bde doom1.wad?beta
+  b5f86a559642a2b3bdfb8a75e91c8da97f057fe6 doom1.wad?1.2
+  d3648d720b5324ce3c7bf58cf019e395911d677e doom1.wad?0.5
+  df0040ccb29cc1622e74ceb3b7793a2304cca2c8 doom1.wad?1.1
+  1d3c00534c452e266012e28ddc399ffe4d9ac8ed doom1.wad?pocketpc
+  5b2e249b9c5133ec987b3ea77596381dc0d6bc1d doom1.wad?shareware
   923c77b2cb7b4a73abd62f62c26f614446c849ff setup_the_ultimate_doom_2.0.0.3.exe
   d6981fd46269d3bb22adf2a962e8b6c62179565e e1m4b.txt
   46215ed8988e4fea8fdb458aa45e75a4c6f2d014 e1m4b.wad
