@@ -437,6 +437,24 @@ class GameData(object):
         if expand or self.longname != self.shortname.title():
             ret['longname'] = self.longname
 
+        sha1s = []
+        sha256s = []
+
+        for filename in sorted(self.files.keys()):
+            f = self.files[filename]
+
+            if f.sha1 is not None:
+                sha1s.append('%-40s %s\n' % (f.sha1, f.name))
+
+            if f.sha256 is not None:
+                sha256s.append('%-64s %s\n' % (f.sha256, f.name))
+
+        if sha1s:
+            ret['sha1sums'] = YamlLiteral(''.join(sha1s))
+
+        if sha256s:
+            ret['sha256sums'] = YamlLiteral(''.join(sha256s))
+
         return ret
 
     def size(self, package):
