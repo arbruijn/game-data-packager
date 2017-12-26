@@ -442,6 +442,7 @@ class GameData(object):
 
         sha1s = []
         sha256s = []
+        ungrouped = []
 
         for filename in sorted(self.files.keys()):
             f = self.files[filename]
@@ -451,6 +452,24 @@ class GameData(object):
 
             if f.sha256 is not None:
                 sha256s.append('%-64s %s\n' % (f.sha256, f.name))
+
+            for g in self.groups.values():
+                if filename in g.group_members:
+                    break
+            else:
+                size = f.size
+                md5 = f.md5
+
+                if size is None:
+                    size = '_'
+
+                if md5 is None:
+                    md5 = '_'
+
+                ungrouped.append('%-9s %32s %s\n' % (size, md5, filename))
+
+        if ungrouped:
+            ret['size_and_md5'] = YamlLiteral(''.join(ungrouped))
 
         if sha1s:
             ret['sha1sums'] = YamlLiteral(''.join(sha1s))
