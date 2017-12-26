@@ -22,8 +22,11 @@ import time
 
 today = time.strftime('%Y%m%d')
 
-BASE = '/home/tchet/git'
-GDP = os.path.join(BASE, 'game-data-packager')
+#BASE = '/home/tchet/git'
+#GDP = os.path.join(BASE, 'game-data-packager')
+
+GDP = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+BASE = os.path.dirname(GDP)
 
 subprocess.check_call(['rm', '-rvf', 'ref.zip'],
                        cwd = GDP)
