@@ -771,15 +771,31 @@ class Package(object):
         self.langs = [value]
 
     def to_data(self, expand=True):
-        ret = {
-            'architecture': self.architecture,
-            'component': self.component,
-            'install_to': self.install_to,
-            'name': self.name,
-            'section': self.section,
-            'type': self.type,
-            'version': self.version,
-        }
+        ret = {}
+
+        if expand:
+            ret['name'] = self.name
+            ret['type'] = self.type
+
+        if expand or self.architecture != 'all':
+            ret['architecture'] = self.architecture
+
+        if expand or self.component != 'local':
+            ret['component'] = self.component
+
+        if expand or self.install_to != self.default_install_to:
+            ret['install_to'] = self.install_to
+
+        if expand or self.section != 'games':
+            ret['section'] = self.section
+
+        if expand or self.version != GAME_PACKAGE_VERSION:
+            version = self.version
+
+            if version.endswith('+' + GAME_PACKAGE_VERSION):
+                version = version[:-(len(GAME_PACKAGE_VERSION) + 1)]
+
+            ret['version'] = version
 
         for k in (
                 'aliases',
@@ -805,8 +821,9 @@ class Package(object):
             # sorting order, so do a Schwartzian transform to get a
             # stable order
             tmp = sorted([(str(x), x.to_data()) for x in related])
-            tmp = [x[1] for x in tmp]
-            ret[relation] = tmp
+            if tmp:
+                tmp = [x[1] for x in tmp]
+                ret[relation] = tmp
 
         if expand and self.install_files is not None:
             if self.install_files:
