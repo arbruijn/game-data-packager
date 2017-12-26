@@ -543,6 +543,7 @@ class GameData(object):
                     'alternatives',
                     'distinctive_name',
                     'distinctive_size',
+                    'doc',
                     'download',
                     'executable',
                     'install_as',
