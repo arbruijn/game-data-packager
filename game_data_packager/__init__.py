@@ -365,7 +365,10 @@ class GameData(object):
             return ret
 
         for filename, f in self.files.items():
-            files[filename] = f.to_data(expand=expand)
+            data = f.to_data(expand=expand)
+
+            if data or expand:
+                files[filename] = data
 
         for name, g in self.groups.items():
             groups[name] = g.to_data(expand=expand, files=self.files)

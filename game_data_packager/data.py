@@ -260,9 +260,10 @@ class WantedFile(HashedFile):
         self._provides = set(value)
 
     def to_data(self, expand=True):
-        ret = {
-            'name': self.name,
-        }
+        ret = {}
+
+        if expand:
+            ret['name'] = self.name
 
         for k in (
                 'alternatives',
