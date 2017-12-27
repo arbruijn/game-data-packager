@@ -266,9 +266,6 @@ class WantedFile(HashedFile):
 
         for k in (
                 'alternatives',
-                'distinctive_size',
-                'executable',
-                'license',
                 'skip_hash_matching',
                 ):
             v = getattr(self, k)
@@ -299,7 +296,9 @@ class WantedFile(HashedFile):
                     ret[k] = v
 
         for k in (
+                'distinctive_size',
                 'doc',
+                'executable',
                 'license',
                 ):
             if getattr(self, k):
