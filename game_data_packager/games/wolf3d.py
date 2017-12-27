@@ -17,7 +17,7 @@
 
 import logging
 
-from .. import GameData
+from ..game import (GameData)
 
 logger = logging.getLogger(__name__)
 

@@ -22,8 +22,10 @@
 import sys
 import time
 import urllib.request
+
 from bs4 import BeautifulSoup
-from game_data_packager import load_games
+
+from game_data_packager.game import load_games
 from game_data_packager.util import AGENT
 
 CSV = 'data/wikipedia.csv'

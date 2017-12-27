@@ -20,8 +20,8 @@ import os
 import subprocess
 import tarfile
 
-from .. import (GameData)
 from ..build import (PackagingTask)
+from ..game import (GameData)
 
 logger = logging.getLogger(__name__)
 

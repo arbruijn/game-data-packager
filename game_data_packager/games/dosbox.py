@@ -22,9 +22,9 @@ import configparser
 import logging
 import os
 
-from .. import GameData
 from ..build import (PackagingTask)
 from ..data import (Package)
+from ..game import (GameData)
 from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)

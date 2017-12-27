@@ -18,8 +18,8 @@
 import logging
 import os
 
-from .. import (GameData)
 from ..build import (PackagingTask)
+from ..game import (GameData)
 from ..util import (check_call)
 
 logger = logging.getLogger(__name__)

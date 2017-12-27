@@ -166,7 +166,7 @@ if __name__ == '__main__':
 
     import sys
 
-    from . import (load_games)
+    from .game import (load_games)
 
     game = sys.argv[1]
     filename = sys.argv[2]

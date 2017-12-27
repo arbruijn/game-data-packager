@@ -20,10 +20,10 @@
 import json
 import os
 import subprocess
-
-from game_data_packager import load_games
-from game_data_packager.gog import GOG
 from distutils.version import LooseVersion
+
+from game_data_packager.game import load_games
+from game_data_packager.gog import GOG
 
 yaml_files = {}
 owned_files = []

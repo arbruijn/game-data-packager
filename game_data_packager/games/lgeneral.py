@@ -19,8 +19,8 @@ import os
 import shutil
 import subprocess
 
-from .. import (GameData)
 from ..build import (PackagingTask, NoPackagesPossible)
+from ..game import (GameData)
 from ..util import (mkdir_p, which)
 
 logger = logging.getLogger(__name__)

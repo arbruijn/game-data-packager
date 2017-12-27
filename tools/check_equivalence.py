@@ -23,7 +23,7 @@ import time
 import yaml
 from contextlib import suppress
 
-from game_data_packager import (load_games, load_game)
+from game_data_packager.game import (load_games, load_game)
 from game_data_packager.util import ascii_safe
 
 def dump(serialized):

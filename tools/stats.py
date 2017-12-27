@@ -15,7 +15,7 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-from game_data_packager import (load_games)
+from game_data_packager.game import (load_games)
 
 games = []
 order = { 'demo' : 1,

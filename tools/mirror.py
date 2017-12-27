@@ -30,10 +30,10 @@ import argparse
 import os
 import urllib
 
-from game_data_packager import (load_games)
 from game_data_packager.build import (choose_mirror)
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
+from game_data_packager.game import (load_games)
 from game_data_packager.util import (AGENT)
 
 archives = []

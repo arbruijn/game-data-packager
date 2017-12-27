@@ -17,7 +17,8 @@
 
 import json
 import urllib.request
-from game_data_packager import load_games
+
+from game_data_packager.game import load_games
 from game_data_packager.util import AGENT
 
 url = 'https://github.com/SteamDatabase/SteamLinux/raw/master/GAMES.json'

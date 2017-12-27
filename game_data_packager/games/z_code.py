@@ -22,9 +22,9 @@ import logging
 import os
 import re
 
-from .. import GameData
 from ..build import (PackagingTask)
 from ..data import (Package)
+from ..game import (GameData)
 from ..util import (TemporaryUmask,
                     which,
                     mkdir_p)

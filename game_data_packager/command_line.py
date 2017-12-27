@@ -23,9 +23,9 @@ import sys
 import time
 import zipfile
 
-from . import (load_games)
 from .config import (read_config)
 from .data import (ProgressCallback)
+from .game import (load_games)
 from .packaging import (get_packaging_system)
 from .paths import (DATADIR)
 from .util import (human_size)

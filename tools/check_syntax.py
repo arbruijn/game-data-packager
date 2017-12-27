@@ -18,7 +18,7 @@
 import os
 import yaml
 
-from game_data_packager import load_games
+from game_data_packager.game import load_games
 from game_data_packager.util import ascii_safe
 
 if __name__ == '__main__':

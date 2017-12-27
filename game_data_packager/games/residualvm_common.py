@@ -21,8 +21,8 @@ import logging
 import os
 import subprocess
 
-from .. import GameData
 from ..build import (PackagingTask)
+from ..game import (GameData)
 from ..paths import DATADIR
 from ..util import (mkdir_p)
 
