@@ -346,7 +346,7 @@ class GameData(object):
 
         return help_text
 
-    def to_data(self, expand=True):
+    def to_data(self, expand=True, include_ignorable=False):
         files = {}
         groups = {}
         packages = {}
@@ -360,13 +360,21 @@ class GameData(object):
             return ret
 
         for filename, f in self.files.items():
+            if f.ignorable and not include_ignorable:
+                continue
+
             data = f.to_data(expand=expand)
 
             if data or expand:
                 files[filename] = data
 
         for name, g in self.groups.items():
-            groups[name] = g.to_data(expand=expand, files=self.files)
+            if g.ignorable and not include_ignorable:
+                continue
+
+            groups[name] = g.to_data(
+                expand=expand, files=self.files,
+                include_ignorable=include_ignorable)
 
         for name, package in self.packages.items():
             packages[name] = package.to_data(
@@ -400,6 +408,9 @@ class GameData(object):
 
         for filename, f in self.files.items():
             if f.alternatives:
+                continue
+
+            if f.ignorable and not include_ignorable:
                 continue
 
             if f.md5 is None:
@@ -452,14 +463,21 @@ class GameData(object):
 
         for filename in sorted(self.files.keys()):
             f = self.files[filename]
+            prefix = ''
+
+            if f.ignorable:
+                if not include_ignorable:
+                    continue
+
+                prefix = '.'
 
             if f.sha1 is not None:
-                sha1s.append('%-40s %s\n' % (f.sha1, f.name))
+                sha1s.append('%s%-40s %s\n' % (prefix, f.sha1, f.name))
 
             if f.sha256 is not None:
-                sha256s.append('%-64s %s\n' % (f.sha256, f.name))
+                sha256s.append('%s%-64s %s\n' % (prefix, f.sha256, f.name))
 
-            if f.size is None:
+            if f.size is None and not f.ignorable:
                 unknown_sizes.append(filename)
 
             for g in self.groups.values():
@@ -475,7 +493,8 @@ class GameData(object):
                 if md5 is None:
                     md5 = '_'
 
-                ungrouped.append('%-9s %32s %s\n' % (size, md5, filename))
+                ungrouped.append(
+                    '%s%-9s %32s %s\n' % (prefix, size, md5, filename))
 
         if unknown_sizes:
             ret['unknown_sizes'] = unknown_sizes
@@ -619,15 +638,21 @@ class GameData(object):
         """Parse one line from md5sums-style data."""
 
         stripped = line.strip()
+        ignorable = False
+
         if stripped == '' or stripped.startswith('#'):
             return
 
+        if stripped[0] == '.':
+            ignorable = True
+            stripped = stripped[1:]
+
         if alg == 'size_and_md5':
-            size, hexdigest, filename = line.split(None, 2)
+            size, hexdigest, filename = stripped.split(None, 2)
             alg = 'md5'
         else:
             size = None
-            hexdigest, filename = MD5SUM_DIVIDER.split(line, 1)
+            hexdigest, filename = MD5SUM_DIVIDER.split(stripped, 1)
 
         if filename in self.groups:
             assert size in (None, '_'), \
@@ -645,6 +670,9 @@ class GameData(object):
 
         if hexdigest is not None and hexdigest != '_':
             setattr(f, alg, hexdigest)
+
+        if ignorable:
+            f.ignorable = True
 
         return f
 
@@ -840,9 +868,10 @@ class GameData(object):
 
         for filename, f in self.files.items():
             for provided in f.provides_files:
-                self.providers.setdefault(provided.name, set()).add(filename)
+                if not provided.ignorable:
+                    self.providers.setdefault(provided.name, set()).add(filename)
 
-            if f.alternatives:
+            if f.alternatives or f.ignorable:
                 continue
 
             if f.distinctive_size and f.size is not None:
@@ -1009,7 +1038,7 @@ class GameData(object):
                 assert wanted.sha1 is None, wanted.name
                 assert wanted.sha256 is None, wanted.name
                 assert wanted.size is None, wanted.name
-            else:
+            elif not wanted.ignorable:
                 assert (wanted.size is not None or filename in
                         self.data.get('unknown_sizes', ())
                         ), (self.shortname, wanted.name)

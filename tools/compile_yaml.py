@@ -53,13 +53,19 @@ def main(f, out):
             # The group data starts with a list of groups. This is necessary
             # so we can know whether a group member, encountered later on in
             # the data, is a group or a file.
-            for group_name in sorted(groups.keys()):
+            for group_name, group_data in sorted(groups.items()):
+                if isinstance(group_data, dict):
+                    if group_data.get('ignorable'):
+                        continue
+
                 writer.write('*%s\n' % group_name)
 
             for group_name, group_data in sorted(groups.items()):
-                writer.write('[%s]\n' % group_name)
-
                 if isinstance(group_data, dict):
+                    if group_data.get('ignorable'):
+                        continue
+
+                    writer.write('[%s]\n' % group_name)
                     attrs = {}
                     members = group_data['group_members']
                     for k, v in group_data.items():
@@ -69,6 +75,7 @@ def main(f, out):
                         json.dump(attrs, writer, sort_keys=True)
                         writer.write('\n')
                 elif isinstance(group_data, (str, list)):
+                    writer.write('[%s]\n' % group_name)
                     members = group_data
                 else:
                     raise AssertionError('group %r should be dict, str or list' % group_name)
@@ -80,7 +87,9 @@ def main(f, out):
                         assert not line.startswith('[')
                         assert not line.startswith('{')
                         line = line.strip()
-                        if line and not line.startswith('#'):
+                        if (line and
+                                not line.startswith('#') and
+                                not line.startswith('.')):
                             has_members = True
                             writer.write(' '.join(line.split()))
                             writer.write('\n')
@@ -112,7 +121,9 @@ def main(f, out):
 
                 for line in v.splitlines():
                     stripped = line.strip()
-                    if stripped == '' or stripped.startswith('#'):
+                    if (stripped == '' or
+                            stripped.startswith('#') or
+                            stripped.startswith('.')):
                         continue
                     writer.write(line)
                     writer.write('\n')

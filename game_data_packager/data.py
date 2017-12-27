@@ -192,6 +192,7 @@ class WantedFile(HashedFile):
         self.download = None
         self.executable = False
         self.filename = name.split('?')[0]
+        self.ignorable = False
         self.install_as = self.filename
         self._install_to = None
         self.license = False
@@ -276,12 +277,18 @@ class WantedFile(HashedFile):
                 else:
                     ret[k] = v
 
+        provides = set()
+
         if expand:
-            if self.provides_files:
-                ret['provides'] = sorted(f.name for f in self.provides_files)
+            for f in self.provides_files:
+                if not f.ignorable:
+                    provides.add(f.name)
         else:
-            if self.provides:
-                ret['provides'] = sorted(self.provides)
+            for filename in self.provides:
+                provides.add(filename)
+
+        if provides:
+            ret['provides'] = sorted(provides)
 
         for k in (
                 'download',
@@ -415,7 +422,8 @@ yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
 
 class FileGroup:
     __APPLY_TO_ALL = (
-        'doc', 'executable', 'install_to', 'license', 'unsuitable',
+        'doc', 'executable', 'ignorable', 'install_to', 'license',
+        'unsuitable',
     )
 
     def __init__(self, name):
@@ -436,7 +444,7 @@ class FileGroup:
             if value is not None:
                 setattr(other, attr, value)
 
-    def to_data(self, expand=True, files=None):
+    def to_data(self, expand=True, files=None, include_ignorable=False):
         ret = {}
 
         for attr in self.__APPLY_TO_ALL:
@@ -452,10 +460,18 @@ class FileGroup:
                 group_members = []
 
                 for name in sorted(self.group_members):
+                    prefix = ''
+
                     if name in files:
                         f = files[name]
                         size = f.size
                         md5 = f.md5
+
+                        if f.ignorable:
+                            if not include_ignorable:
+                                continue
+
+                            prefix = '.'
                     else:
                         size = '_'
                         md5 = '_'
@@ -466,7 +482,8 @@ class FileGroup:
                     if md5 is None:
                         md5 = '_'
 
-                    group_members.append('%-9s %s %s\n' % (size, md5, name))
+                    group_members.append(
+                        '%s%-9s %s %s\n' % (prefix, size, md5, name))
 
                 ret['group_members'] = YamlLiteral(''.join(group_members))
 

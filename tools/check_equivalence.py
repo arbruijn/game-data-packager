@@ -116,7 +116,8 @@ if __name__ == '__main__':
         json_game.load_file_data(check=True, use_vfs=False)
         json_to_data = json_game.to_data()
         json_to_json = dump(json_to_data)
-        json_to_data_unexpanded = json_game.to_data(expand=False)
+        json_to_data_unexpanded = json_game.to_data(
+                expand=False, include_ignorable=True)
         json_to_json_unexpanded = dump(json_to_data_unexpanded)
 
         yaml_game = from_yaml[name]

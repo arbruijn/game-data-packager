@@ -571,7 +571,7 @@ class Template:
     def print_yaml(self):
         print('---')
 
-        data = self.game.to_data(expand=False)
+        data = self.game.to_data(expand=False, include_ignorable=True)
 
         if data:
             yaml.dump(data, default_flow_style=False, stream=sys.stdout)
@@ -610,13 +610,16 @@ class Template:
 
             print('    group_members: |')
             for f in sorted(group.group_members):
-                print('      %-9s %s %s' % (self.size[f], self.md5[f], f))
+                if f in self.unwanted.group_members:
+                    print('      .%-9s %s %s' % (self.size[f], self.md5[f], f))
+                else:
+                    print('      %-9s %s %s' % (self.size[f], self.md5[f], f))
 
         print('\nsha1sums: |')
 
         for f in sorted(self.sha1.keys()):
             if f in self.unwanted.group_members:
-                print('  #%s %s' % (self.sha1[f], f))
+                print('  .%s %s' % (self.sha1[f], f))
             else:
                 print('  %s %s' % (self.sha1[f], f))
 
@@ -624,7 +627,7 @@ class Template:
 
         for f in sorted(self.sha256.keys()):
             if f in self.unwanted.group_members:
-                print('  #%s %s' % (self.sha256[f], f))
+                print('  .%s %s' % (self.sha256[f], f))
             else:
                 print('  %s %s' % (self.sha256[f], f))
 
