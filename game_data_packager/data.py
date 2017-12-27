@@ -284,7 +284,6 @@ class WantedFile(HashedFile):
 
         for k in (
                 'download',
-                'size',
                 'unsuitable',
                 'unpack',
                 ):
@@ -293,6 +292,17 @@ class WantedFile(HashedFile):
                 if isinstance(v, set):
                     ret[k] = sorted(v)
                 else:
+                    ret[k] = v
+
+        if expand:
+            for k in (
+                    'md5',
+                    'sha1',
+                    'sha256',
+                    'size',
+                    ):
+                v = getattr(self, k)
+                if v is not None:
                     ret[k] = v
 
         for k in (
