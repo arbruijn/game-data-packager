@@ -428,6 +428,13 @@ class GameData(object):
                 ret[k] = v
 
         for k in (
+                'try_repack_from',
+                ):
+            v = getattr(self, k)
+            if v:
+                ret[k] = v
+
+        for k in (
                 'copyright_notice',
                 'help_text',
                 ):
