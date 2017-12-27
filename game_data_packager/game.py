@@ -432,7 +432,7 @@ class GameData(object):
                 'help_text',
                 ):
             v = getattr(self, k)
-            if v is not None:
+            if v:
                 ret[k] = YamlLiteral(v)
 
         if expand or self.longname != self.shortname.title():
