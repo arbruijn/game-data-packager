@@ -137,8 +137,7 @@ def is_runtime(path):
             return True
     return False
 
-class GameData(object):
-    '''simplified object with only one package per game'''
+class Template(object):
     def __init__(self):
         self.longname = None
         self.try_repack_from = []
@@ -749,29 +748,29 @@ def main():
         do_flacsums(args.args[0],args.lower)
         return
 
-    gamedata = GameData()
+    template = Template()
 
     # "./run make-template setup_<game>.exe gog_<game>.deb"
     # will merge files lists
     for arg in args.args:
         basename = os.path.basename(arg)
         if os.path.isdir(arg):
-            gamedata.add_one_dir(arg.rstrip('/'), args.lower, lang=guess_lang(arg))
+            template.add_one_dir(arg.rstrip('/'), args.lower, lang=guess_lang(arg))
         elif arg.endswith('.deb'):
-            gamedata.add_one_deb(arg,args.lower)
+            template.add_one_deb(arg,args.lower)
             if basename.startswith('gog_'):
-                gamedata.add_archive(arg, lower=args.lower)
-                gamedata.files['files'][basename] = dict(unpack=dict(format='deb'),
+                template.add_archive(arg, lower=args.lower)
+                template.files['files'][basename] = dict(unpack=dict(format='deb'),
                                                          provides=['<stuff>'])
         elif basename.startswith('setup_') and arg.endswith('.exe'):
             if not which('innoextract'):
                 exit('Install innoextract')
-            gamedata.add_one_innoextract(arg, lower=args.lower)
+            template.add_one_innoextract(arg, lower=args.lower)
         elif basename.startswith('gog_') and arg.endswith('.sh'):
-            gamedata.add_one_gog_sh(arg)
+            template.add_one_gog_sh(arg)
         else:
-            gamedata.add_archive(arg, lower=args.lower)
-    gamedata.print_yaml()
+            template.add_archive(arg, lower=args.lower)
+    template.print_yaml()
 
 
 if __name__ == '__main__':
