@@ -205,7 +205,7 @@ class GameData(object):
             # encounter an entry that is not known to be a group in a
             # group's members, it is definitely a file.
             for group_name in groups:
-                self._ensure_group(group_name)
+                self.ensure_group(group_name)
 
             for group_name, group_data in groups.items():
                 group = self.groups[group_name]
@@ -595,7 +595,7 @@ class GameData(object):
                 if k in data:
                     setattr(f, k, data[k])
 
-    def _ensure_group(self, name):
+    def ensure_group(self, name):
         assert name not in self.files, (self.shortname, name)
 
         if name not in self.groups:
@@ -700,11 +700,11 @@ class GameData(object):
             # the data, is a group or a file.
             if stripped.startswith('*'):
                 assert current_group is None
-                self._ensure_group(stripped[1:])
+                self.ensure_group(stripped[1:])
             # After that, [Group] opens a section for each group
             elif stripped.startswith('['):
                 assert stripped.endswith(']'), repr(stripped)
-                current_group = self._ensure_group(stripped[1:-1])
+                current_group = self.ensure_group(stripped[1:-1])
                 attributes = {}
             # JSON metadata is on a line with {}
             elif stripped.startswith('{'):
@@ -738,7 +738,7 @@ class GameData(object):
 
             for group_name, group_data in sorted(
                     data.get('groups', {}).items()):
-                group = self._ensure_group(group_name)
+                group = self.ensure_group(group_name)
 
                 if isinstance(group_data, dict):
                     members = group_data['group_members']
