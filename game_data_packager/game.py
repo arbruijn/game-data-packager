@@ -372,6 +372,9 @@ class GameData(object):
             if g.ignorable and not include_ignorable:
                 continue
 
+            if not g.group_members:
+                continue
+
             groups[name] = g.to_data(
                 expand=expand, files=self.files,
                 include_ignorable=include_ignorable)
