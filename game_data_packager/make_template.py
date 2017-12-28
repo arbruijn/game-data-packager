@@ -39,7 +39,7 @@ from .data import (FileGroup, HashedFile)
 from .game import (GameData)
 from .gog import GOG
 from .steam import parse_acf
-from .unpack import TarUnpacker
+from .unpack import (DpkgDebUnpacker, TarUnpacker)
 from .unpack.auto import automatic_unpacker
 from .util import (
         check_output,
@@ -475,85 +475,84 @@ class Template:
 
         install_to = None
 
-        with subprocess.Popen(['dpkg-deb', '--fsys-tarfile', deb],
-                stdout=subprocess.PIPE) as fsys_process:
-            with tarfile.open(deb + '//data.tar.*', mode='r|',
-                    fileobj=fsys_process.stdout) as fsys_tarfile:
-                for entry in fsys_tarfile:
-                    name = entry.name
-                    if name.startswith('./'):
-                        name = name[2:]
+        with DpkgDebUnpacker(deb) as unpacker:
+            for entry in unpacker:
+                name = entry.name
+                if name.startswith('./'):
+                    name = name[2:]
 
-                    if self.is_scummvm(name) or is_runtime(name):
-                        continue
-                    if (name.startswith('usr/share/doc/') and
-                            name.endswith('changelog.gz')):
-                        continue
-                    if (name.startswith('usr/share/doc/') and
-                            name.endswith('changelog.Debian.gz')):
-                        continue
+                if self.is_scummvm(name) or is_runtime(name):
+                    continue
+                if (name.startswith('usr/share/doc/') and
+                        name.endswith('changelog.gz')):
+                    continue
+                if (name.startswith('usr/share/doc/') and
+                        name.endswith('changelog.Debian.gz')):
+                    continue
 
-                    if (name.startswith('usr/share/doc/') and
-                            name.endswith('copyright')):
-                        print('# data/%s.copyright' % control['package'])
-                        for line in fsys_tarfile.extractfile(entry):
-                            print(line.decode('utf-8'), end='')
-                        print('')
-                        continue
+                if (name.startswith('usr/share/doc/') and
+                        name.endswith('copyright')):
+                    print('# data/%s.copyright' % control['package'])
+                    for line in unpacker.open(entry):
+                        print(line.decode('utf-8'), end='')
+                    print('')
+                    continue
 
-                    if (entry.isfile() and install_to is None):
-                        # assume this is the place
-                        if name.startswith('usr/share/games/'):
-                            there = name[len('usr/share/games/'):]
-                            there = there.split('/', 1)[0]
-                            install_to = ('usr/share/games/' + there)
-                        elif name.startswith('opt/GOG Games/'):
-                            there = name[len('opt/GOG Games/'):]
-                            there = there.split('/', 1)[0]
-                            install_to = ('opt/GOG Games/' + there)
-                            self.gog['path'] = '"%s"' % there
+                if entry.is_regular_file and install_to is None:
+                    # assume this is the place
+                    if name.startswith('usr/share/games/'):
+                        there = name[len('usr/share/games/'):]
+                        there = there.split('/', 1)[0]
+                        install_to = ('usr/share/games/' + there)
+                    elif name.startswith('opt/GOG Games/'):
+                        there = name[len('opt/GOG Games/'):]
+                        there = there.split('/', 1)[0]
+                        install_to = ('opt/GOG Games/' + there)
+                        self.gog['path'] = '"%s"' % there
 
-                    if entry.isfile():
-                        hf = HashedFile.from_file(deb + '//data.tar.*//' + name,
-                                fsys_tarfile.extractfile(entry))
-                        name_l = name.lower()
-                        basename_l = os.path.basename(name_l)
+                target = entry.get_symbolic_link_target()
 
-                        if os.path.splitext(name_l)[1] in ('.exe', '.bat'):
-                            self.unwanted.group_members.add(name_l)
-                        elif 'support/gog' in name_l or os.path.basename(name_l) in (
-                                                        'start.sh', 'uninstall.sh'):
-                            self.unwanted.group_members.add(name_l)
-                        elif name.startswith('opt/') and is_license(name):
-                            name = basename_l
-                            self.licenses.group_members.add(name)
-                        elif name.startswith('opt/') and is_doc(name):
-                            name = basename_l
-                            self.documentation.group_members.add(name)
-                        elif (install_to is not None and
-                            name.startswith(install_to + '/')):
-                            name = name[len(install_to) + 1:]
-                            if lower:
-                                name = name.lower()
-                            if self.gog and name.startswith('data/'):
-                                name = name[len('data/'):]
-                            self.required.group_members.add(name)
-                        else:
-                            self.optional.group_members.add(name)
-                            self.file_data[name] = dict(install_to='.')
+                if entry.is_regular_file:
+                    hf = HashedFile.from_file(deb + '//data.tar.*//' + name,
+                            unpacker.open(entry), size=entry.size)
+                    name_l = name.lower()
+                    basename_l = os.path.basename(name_l)
 
-                        self.size[name] = entry.size
-                        self.md5[name] = hf.md5
-                        self.sha1[name] = hf.sha1
-                        self.sha256[name] = hf.sha256
-                    elif entry.isdir():
-                        pass
-                    elif entry.issym():
-                        self.package.setdefault('symlinks', {})[name] = os.path.join(
-                            os.path.dirname(name), entry.linkname)
+                    if os.path.splitext(name_l)[1] in ('.exe', '.bat'):
+                        self.unwanted.group_members.add(name_l)
+                    elif 'support/gog' in name_l or os.path.basename(name_l) in (
+                                                    'start.sh', 'uninstall.sh'):
+                        self.unwanted.group_members.add(name_l)
+                    elif name.startswith('opt/') and is_license(name):
+                        name = basename_l
+                        self.licenses.group_members.add(name)
+                    elif name.startswith('opt/') and is_doc(name):
+                        name = basename_l
+                        self.documentation.group_members.add(name)
+                    elif (install_to is not None and
+                        name.startswith(install_to + '/')):
+                        name = name[len(install_to) + 1:]
+                        if lower:
+                            name = name.lower()
+                        if self.gog and name.startswith('data/'):
+                            name = name[len('data/'):]
+                        self.required.group_members.add(name)
                     else:
-                        logger.warning('unhandled data.tar entry type: %s: %s',
-                            name, entry.type)
+                        self.optional.group_members.add(name)
+                        self.file_data[name] = dict(install_to='.')
+
+                    self.size[name] = hf.size
+                    self.md5[name] = hf.md5
+                    self.sha1[name] = hf.sha1
+                    self.sha256[name] = hf.sha256
+                elif entry.is_directory:
+                    pass
+                elif target is not None:
+                    self.package.setdefault('symlinks', {})[name] = os.path.join(
+                        os.path.dirname(name), target)
+                else:
+                    logger.warning('unhandled data.tar entry type: %s: %s',
+                        name, entry.type_indicator)
 
         if self.plugin != 'scummvm_common' and install_to is not None:
             self.package['install_to'] = os.path.join('/',

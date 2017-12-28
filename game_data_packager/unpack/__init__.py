@@ -21,6 +21,7 @@ import errno
 import os
 import shlex
 import shutil
+import subprocess
 import tarfile
 import time
 import zipfile
@@ -50,6 +51,12 @@ class UnpackableEntry(metaclass=ABCMeta):
         """
         return self.is_regular_file
 
+    def get_symbolic_link_target(self):
+        """Target of the symbolic link, or None if this is not a
+        symbolic link.
+        """
+        return None
+
     @property
     def mtime(self):
         """The last-modification time, or None if unspecified."""
@@ -74,6 +81,8 @@ class UnpackableEntry(metaclass=ABCMeta):
             ret = 'd'
         elif self.is_regular_file:
             ret = '-'
+        elif self.get_symbolic_link_target() is not None:
+            ret = 'l'
         else:
             ret = '?'
 
@@ -229,6 +238,69 @@ class TarEntry(UnpackableEntry):
     @property
     def size(self):
         return self.impl.size
+
+    def get_symbolic_link_target(self):
+        if self.impl.issym():
+            return self.impl.linkname
+        else:
+            return None
+
+    @property
+    def type_indicator(self):
+        """One or more ASCII symbols indicating the file type."""
+        if self.impl.isdir():
+            ret = 'd'
+        elif self.impl.isfile():
+            ret = '-'
+        elif self.impl.issym():
+            ret = 'l'
+        else:
+            ret = '?<%s>' % self.impl.type
+
+        if self.is_extractable:
+            ret += 'r'
+        else:
+            ret += '-'
+
+        return ret
+
+class DpkgDebUnpacker(WrapperUnpacker):
+    def __init__(self, path):
+        self._path = path
+        self._fsys_process = None
+
+    def __enter__(self):
+        self._fsys_process = subprocess.Popen(
+            ['dpkg-deb', '--fsys-tarfile', self._path],
+            stdout=subprocess.PIPE,
+        ).__enter__()
+        self._impl = tarfile.open(
+            self._path, mode='r|', fileobj=self._fsys_process.stdout,
+        ).__enter__()
+        return self
+
+    def __exit__(self, ex_type, ex_value, ex_traceback):
+        if self._impl is not None:
+            self._impl.__exit__(ex_type, ex_value, ex_traceback)
+            self._impl = None
+
+        if self._fsys_process is not None:
+            self._fsys_process.__exit__(ex_type, ex_value, ex_traceback)
+            self._fsys_process = None
+
+    @property
+    def format(self):
+        return 'deb'
+
+    def open(self, entry):
+        assert isinstance(entry, TarEntry)
+        return self._impl.extractfile(entry.impl)
+
+    def _is_entry(self, entry):
+        return isinstance(entry, TarEntry)
+
+    def _wrap_entry(self, entry):
+        return TarEntry(entry)
 
 class TarUnpacker(WrapperUnpacker):
     def __init__(self, name, reader=None, compression='*', skip=0):
