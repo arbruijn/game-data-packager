@@ -467,6 +467,16 @@ class Template:
         template_game.load_file_data()
         files = {}
 
+        package_name = 'template-%s' % os.path.basename(template)
+        i = 0
+
+        while package_name in self.game.packages:
+            i += 1
+            package_name = 'template-%s-unique%d' % (os.path.basename(template, i))
+
+        package = self.game.construct_package(package_name, {})
+        self.game.packages[package_name] = package
+
         for name, f in template_game.files.items():
             files[name] = self.add_hashed_file(f.filename, f,
                 out_name=name, is_plain_file=False, unpack=False,
@@ -504,6 +514,10 @@ class Template:
 
         self.reconcile_groups(ungrouped,
             stem='no particular group in ' + os.path.basename(template))
+
+        self.reconcile_groups(list(files.values()),
+            stem='files listed in ' + os.path.basename(template),
+            package=package)
 
     def add_one_dir(self, destdir, lower=False, game=None, lang=None,
             group_stem=None):
