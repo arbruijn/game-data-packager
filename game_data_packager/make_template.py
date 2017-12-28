@@ -275,10 +275,6 @@ class Template:
             abs_group.install_to = '.'
             optional.add(abs_group.name)
 
-            for g in (
-                    main_group, opt_group, doc_group, license_group, abs_group):
-                groups_found[g.name] = g
-
             for n in remaining:
                 f = self.game.files[n]
 
@@ -296,6 +292,11 @@ class Template:
                 else:
                     main_group.group_members.add(n)
 
+            for g in (
+                    main_group, opt_group, doc_group, license_group, abs_group):
+                if g.group_members:
+                    groups_found[g.name] = g
+
         if provider:
             provider.provides = set()
 
@@ -305,10 +306,11 @@ class Template:
 
         if package:
             for name, g in groups_found.items():
-                if g.license or g.doc or g.ignorable or name in optional:
-                    package.optional.add(name)
-                else:
-                    package.install.add(name)
+                if g.group_members:
+                    if g.license or g.doc or g.ignorable or name in optional:
+                        package.optional.add(name)
+                    else:
+                        package.install.add(name)
 
     def add_file(self, path, out_name=None, opened=None, size=None,
             lang=None, parent_unpacker=None, unpack=False):
