@@ -13727,72 +13727,72 @@ groups:
   Bloodmoon GOTY on-disc data:
     group_members: |
       262272    02ba344b01e05d701d7eaee3fdbc3d20 BookArt/MagicStoneMap4.dds?bloodmoon
-      1520      cb6eef606ec66d027e3aa3b183a6eee3 Icons/A/Ice_Boot.dds?bloodmoon
-      1520      db62cd3e52b06038589127d2bbd7881b Icons/A/Ice_F_Chest.dds?bloodmoon
-      1520      ef4903fc6505f834af2207e2103c9780 Icons/A/Ice_F_Helmet.dds?bloodmoon
-      1520      0da6934ed5d2c558cfbba0f38c7e4534 Icons/A/Ice_Greaves.dds?bloodmoon
-      1520      c2dfeab5f6df32c8c4c9df046700a0f5 Icons/A/Ice_Grove.dds?bloodmoon
-      1520      3bf52a3a00ff4a296a2689de21bc1fa0 Icons/A/Ice_M_Chest.dds?bloodmoon
-      1520      c347e161fc91e71a79d06cb1ddb6a41f Icons/A/Ice_M_Helmet.dds?bloodmoon
-      1520      1343505b26869a18b120710976bce83e Icons/A/Ice_Pauldron.dds?bloodmoon
-      1520      c355a6fd3ba81558805f1c36cb1099c0 Icons/A/Ice_shield.dds?bloodmoon
-      1520      f878253fff55a2bc9283f54e2c345e39 Icons/A/Nord_shield.dds?bloodmoon
-      1520      550ac379a36a42883d7a5d4859da022f Icons/A/NordicMail_Boot.dds?bloodmoon
-      1520      0828ef783fb1655d78306c71e89f64e8 Icons/A/NordicMail_Chest.dds?bloodmoon
-      1520      48948c2815af57abe4fa1337c9c00c59 Icons/A/NordicMail_F_Chest.dds?bloodmoon
-      1520      39b0970c19c2adbe0c85566534eaecc0 Icons/A/NordicMail_Greaves.dds?bloodmoon
-      1520      88517774dd4227cc6cceebff86cf12bd Icons/A/NordicMail_Grove.dds?bloodmoon
-      1520      76ed0d052aedb9cbc60cf780e70151b3 Icons/A/NordicMail_Helmet.dds?bloodmoon
-      1520      886af75606acd9dc428271eb29f27c19 Icons/A/NordicMail_Pauldron.dds?bloodmoon
-      1152      1560bf50ddd1e3b4a9c3ea04021e54db Icons/A/TX_IceM_Shield1.dds?bloodmoon
-      1152      389b3c8bc88001f582a356f514dba09f Icons/A/TX_IceM_Shield2.dds?bloodmoon
-      1152      ddd2557a70295162a1bd6574ac87567a Icons/A/Tx_Bear2_Boot.dds?bloodmoon
-      1152      348c026f3ec6e87fe4e398a57654bfa3 Icons/A/Tx_Bear2_Cuirass.dds?bloodmoon
-      1152      dc22e66c9d07f4fad4521f8840d6e324 Icons/A/Tx_Bear2_Gauntlet.dds?bloodmoon
-      1152      7215fc000dc189f58a4f2861a899ee71 Icons/A/Tx_Bear2_Greaves.dds?bloodmoon
-      1152      46910a39ae15edb5a38d373a6b695d80 Icons/A/Tx_Bear2_Helmet.dds?bloodmoon
-      1152      30e39eebaadc63641a4b98d282d6eb77 Icons/A/Tx_Bear2_Pauldron.dds?bloodmoon
-      1152      e29a00098fe0e18166796ed472a1fef1 Icons/A/Tx_Bear_Boot.dds?bloodmoon
-      1152      50fd3ce5e00820fedaada6522fb27596 Icons/A/Tx_Bear_Cuirass.dds?bloodmoon
-      1152      cd2b2c99c52296993ebc6e14604259ea Icons/A/Tx_Bear_Gauntlet.dds?bloodmoon
-      1152      31d01ef6df2050696478574bb39c1fc8 Icons/A/Tx_Bear_Greaves.dds?bloodmoon
-      1152      2871a25c8e8ee98d02ebfd90853c0911 Icons/A/Tx_Bear_Helmet.dds?bloodmoon
-      1152      40151830d3222ff168a60a8ecef3b201 Icons/A/Tx_Bear_Pauldron.dds?bloodmoon
-      1152      3259db339a04c614625dada83d6164e9 Icons/A/Tx_Bear_Shield.dds?bloodmoon
-      1152      13d86e90fe7fb105ffe8e3ed93f6e2d7 Icons/A/Tx_ColovianHelm_W.dds?bloodmoon
-      1152      4dce6f522f07e438b1a8958b2b995198 Icons/A/Tx_Wolf2_Boot.dds?bloodmoon
-      1152      fb3c0a547df20d036f8e06113f47d190 Icons/A/Tx_Wolf2_Cuirass.dds?bloodmoon
-      1152      2516bdd79e490064531488bf8c67f269 Icons/A/Tx_Wolf2_Gauntlet.dds?bloodmoon
-      1152      3e1d1567fcf30738e4bdb1979c7be032 Icons/A/Tx_Wolf2_Greaves.dds?bloodmoon
-      1152      1b07b3df4d536aca2147a3a9cbb5015b Icons/A/Tx_Wolf2_Helmet.dds?bloodmoon
-      1152      f9f0e7ae067f05696d0159f67bc9dee7 Icons/A/Tx_Wolf2_Pauldron.dds?bloodmoon
-      1152      b4227dfd060633c27b85ae07ccf8dd51 Icons/A/Tx_Wolf_Boot.dds?bloodmoon
-      1152      788d6f486ced200312a337d59741dff6 Icons/A/Tx_Wolf_Cuirass.dds?bloodmoon
-      1152      3763145f642285ad19c9c111971c3e0e Icons/A/Tx_Wolf_Gauntlet.dds?bloodmoon
-      1152      48def230b12a2e57b8f116a4eda16521 Icons/A/Tx_Wolf_Greaves.dds?bloodmoon
-      1152      65071dd38efd0bd27fd959dca4f22370 Icons/A/Tx_Wolf_Helmet.dds?bloodmoon
-      1152      abd8da913c767763caada6640f1e6d85 Icons/A/Tx_Wolf_Pauldron.dds?bloodmoon
-      1152      00611b8356a21465fd97fb8b491d7ba0 Icons/A/Tx_Wolf_Shield.dds?bloodmoon
-      1152      bce4155674d2b681624c7f6ec32a1a3e Icons/C/Tx_Common_Nordic01_Foot.dds?bloodmoon
-      1152      4b2eada9704d82d6ed5bfe151594488e Icons/C/Tx_Common_Nordic01_Hand.dds?bloodmoon
-      1152      bf04b4ede779e05b229cccc95a8e1728 Icons/C/Tx_Common_Nordic01_Pants.dds?bloodmoon
-      1152      14b593d7f1fd1550b29c39bc9570a5d8 Icons/C/Tx_Common_Nordic01_Robe.dds?bloodmoon
-      1152      ccb58ead21424810a1bb70833c4aac30 Icons/C/Tx_Common_Nordic01_Shirt.dds?bloodmoon
-      1152      50facd1e86c89adfeb1f555dba051ea4 Icons/C/Tx_Common_Nordic02_Foot.dds?bloodmoon
-      1152      d405502e465c7aa21ad503ec79533bd8 Icons/C/Tx_Common_Nordic02_Hand.dds?bloodmoon
-      1152      797c4d3d97b82a40bd5cec426ea8a97a Icons/C/Tx_Common_Nordic02_Pants.dds?bloodmoon
-      1152      6c8d5ed5a7cc1d513a178c070cedf543 Icons/C/Tx_Common_Nordic02_Shirt.dds?bloodmoon
-      1152      d5e20ddaa939c8cda623cc4f8194f03e Icons/C/Tx_Common_Robe3blk.dds?bloodmoon
-      1152      68a311d195600135dfc0adf929aafcdf Icons/C/Tx_Common_Wool01_Foot.dds?bloodmoon
-      1152      fcb85ed7dc0b31be193931501ca3b20c Icons/C/Tx_Common_Wool01_Hand.dds?bloodmoon
-      1152      44daf81252718bce338cbb150a82d71c Icons/C/Tx_Common_Wool01_Pants.dds?bloodmoon
-      1152      8b57fe1d883566fc6e48d789eeabf054 Icons/C/Tx_Common_Wool01_Robe.dds?bloodmoon
-      1152      fc043c9dca4b71fedfceae3492539b3f Icons/C/Tx_Common_Wool01_Shirt.dds?bloodmoon
-      1152      bfdbea3099e2cbd63d5d08b3a94c6c95 Icons/C/Tx_Common_Wool02_Foot.dds?bloodmoon
-      1152      d5f6c95fc983d9601e9ee96c4034331e Icons/C/Tx_Common_Wool02_Hand.dds?bloodmoon
-      1152      468af9ce0e9bcee335a00e05fd0379c4 Icons/C/Tx_Common_Wool02_Pants.dds?bloodmoon
-      1152      99325ac89fe471cbbfa9cfd11a0234f4 Icons/C/Tx_Common_Wool02_Shirt.dds?bloodmoon
-      1152      796f1e3b4a1cf9c86b1c1911318d6f27 Icons/C/Tx_Ring_Hircine.dds?bloodmoon
+      1520      cb6eef606ec66d027e3aa3b183a6eee3 Icons/a/Ice_Boot.dds?bloodmoon
+      1520      db62cd3e52b06038589127d2bbd7881b Icons/a/Ice_F_Chest.dds?bloodmoon
+      1520      ef4903fc6505f834af2207e2103c9780 Icons/a/Ice_F_Helmet.dds?bloodmoon
+      1520      0da6934ed5d2c558cfbba0f38c7e4534 Icons/a/Ice_Greaves.dds?bloodmoon
+      1520      c2dfeab5f6df32c8c4c9df046700a0f5 Icons/a/Ice_Grove.dds?bloodmoon
+      1520      3bf52a3a00ff4a296a2689de21bc1fa0 Icons/a/Ice_M_Chest.dds?bloodmoon
+      1520      c347e161fc91e71a79d06cb1ddb6a41f Icons/a/Ice_M_Helmet.dds?bloodmoon
+      1520      1343505b26869a18b120710976bce83e Icons/a/Ice_Pauldron.dds?bloodmoon
+      1520      c355a6fd3ba81558805f1c36cb1099c0 Icons/a/Ice_shield.dds?bloodmoon
+      1520      f878253fff55a2bc9283f54e2c345e39 Icons/a/Nord_shield.dds?bloodmoon
+      1520      550ac379a36a42883d7a5d4859da022f Icons/a/NordicMail_Boot.dds?bloodmoon
+      1520      0828ef783fb1655d78306c71e89f64e8 Icons/a/NordicMail_Chest.dds?bloodmoon
+      1520      48948c2815af57abe4fa1337c9c00c59 Icons/a/NordicMail_F_Chest.dds?bloodmoon
+      1520      39b0970c19c2adbe0c85566534eaecc0 Icons/a/NordicMail_Greaves.dds?bloodmoon
+      1520      88517774dd4227cc6cceebff86cf12bd Icons/a/NordicMail_Grove.dds?bloodmoon
+      1520      76ed0d052aedb9cbc60cf780e70151b3 Icons/a/NordicMail_Helmet.dds?bloodmoon
+      1520      886af75606acd9dc428271eb29f27c19 Icons/a/NordicMail_Pauldron.dds?bloodmoon
+      1152      1560bf50ddd1e3b4a9c3ea04021e54db Icons/a/TX_IceM_Shield1.dds?bloodmoon
+      1152      389b3c8bc88001f582a356f514dba09f Icons/a/TX_IceM_Shield2.dds?bloodmoon
+      1152      ddd2557a70295162a1bd6574ac87567a Icons/a/Tx_Bear2_Boot.dds?bloodmoon
+      1152      348c026f3ec6e87fe4e398a57654bfa3 Icons/a/Tx_Bear2_Cuirass.dds?bloodmoon
+      1152      dc22e66c9d07f4fad4521f8840d6e324 Icons/a/Tx_Bear2_Gauntlet.dds?bloodmoon
+      1152      7215fc000dc189f58a4f2861a899ee71 Icons/a/Tx_Bear2_Greaves.dds?bloodmoon
+      1152      46910a39ae15edb5a38d373a6b695d80 Icons/a/Tx_Bear2_Helmet.dds?bloodmoon
+      1152      30e39eebaadc63641a4b98d282d6eb77 Icons/a/Tx_Bear2_Pauldron.dds?bloodmoon
+      1152      e29a00098fe0e18166796ed472a1fef1 Icons/a/Tx_Bear_Boot.dds?bloodmoon
+      1152      50fd3ce5e00820fedaada6522fb27596 Icons/a/Tx_Bear_Cuirass.dds?bloodmoon
+      1152      cd2b2c99c52296993ebc6e14604259ea Icons/a/Tx_Bear_Gauntlet.dds?bloodmoon
+      1152      31d01ef6df2050696478574bb39c1fc8 Icons/a/Tx_Bear_Greaves.dds?bloodmoon
+      1152      2871a25c8e8ee98d02ebfd90853c0911 Icons/a/Tx_Bear_Helmet.dds?bloodmoon
+      1152      40151830d3222ff168a60a8ecef3b201 Icons/a/Tx_Bear_Pauldron.dds?bloodmoon
+      1152      3259db339a04c614625dada83d6164e9 Icons/a/Tx_Bear_Shield.dds?bloodmoon
+      1152      13d86e90fe7fb105ffe8e3ed93f6e2d7 Icons/a/Tx_ColovianHelm_W.dds?bloodmoon
+      1152      4dce6f522f07e438b1a8958b2b995198 Icons/a/Tx_Wolf2_Boot.dds?bloodmoon
+      1152      fb3c0a547df20d036f8e06113f47d190 Icons/a/Tx_Wolf2_Cuirass.dds?bloodmoon
+      1152      2516bdd79e490064531488bf8c67f269 Icons/a/Tx_Wolf2_Gauntlet.dds?bloodmoon
+      1152      3e1d1567fcf30738e4bdb1979c7be032 Icons/a/Tx_Wolf2_Greaves.dds?bloodmoon
+      1152      1b07b3df4d536aca2147a3a9cbb5015b Icons/a/Tx_Wolf2_Helmet.dds?bloodmoon
+      1152      f9f0e7ae067f05696d0159f67bc9dee7 Icons/a/Tx_Wolf2_Pauldron.dds?bloodmoon
+      1152      b4227dfd060633c27b85ae07ccf8dd51 Icons/a/Tx_Wolf_Boot.dds?bloodmoon
+      1152      788d6f486ced200312a337d59741dff6 Icons/a/Tx_Wolf_Cuirass.dds?bloodmoon
+      1152      3763145f642285ad19c9c111971c3e0e Icons/a/Tx_Wolf_Gauntlet.dds?bloodmoon
+      1152      48def230b12a2e57b8f116a4eda16521 Icons/a/Tx_Wolf_Greaves.dds?bloodmoon
+      1152      65071dd38efd0bd27fd959dca4f22370 Icons/a/Tx_Wolf_Helmet.dds?bloodmoon
+      1152      abd8da913c767763caada6640f1e6d85 Icons/a/Tx_Wolf_Pauldron.dds?bloodmoon
+      1152      00611b8356a21465fd97fb8b491d7ba0 Icons/a/Tx_Wolf_Shield.dds?bloodmoon
+      1152      bce4155674d2b681624c7f6ec32a1a3e Icons/c/Tx_Common_Nordic01_Foot.dds?bloodmoon
+      1152      4b2eada9704d82d6ed5bfe151594488e Icons/c/Tx_Common_Nordic01_Hand.dds?bloodmoon
+      1152      bf04b4ede779e05b229cccc95a8e1728 Icons/c/Tx_Common_Nordic01_Pants.dds?bloodmoon
+      1152      14b593d7f1fd1550b29c39bc9570a5d8 Icons/c/Tx_Common_Nordic01_Robe.dds?bloodmoon
+      1152      ccb58ead21424810a1bb70833c4aac30 Icons/c/Tx_Common_Nordic01_Shirt.dds?bloodmoon
+      1152      50facd1e86c89adfeb1f555dba051ea4 Icons/c/Tx_Common_Nordic02_Foot.dds?bloodmoon
+      1152      d405502e465c7aa21ad503ec79533bd8 Icons/c/Tx_Common_Nordic02_Hand.dds?bloodmoon
+      1152      797c4d3d97b82a40bd5cec426ea8a97a Icons/c/Tx_Common_Nordic02_Pants.dds?bloodmoon
+      1152      6c8d5ed5a7cc1d513a178c070cedf543 Icons/c/Tx_Common_Nordic02_Shirt.dds?bloodmoon
+      1152      d5e20ddaa939c8cda623cc4f8194f03e Icons/c/Tx_Common_Robe3blk.dds?bloodmoon
+      1152      68a311d195600135dfc0adf929aafcdf Icons/c/Tx_Common_Wool01_Foot.dds?bloodmoon
+      1152      fcb85ed7dc0b31be193931501ca3b20c Icons/c/Tx_Common_Wool01_Hand.dds?bloodmoon
+      1152      44daf81252718bce338cbb150a82d71c Icons/c/Tx_Common_Wool01_Pants.dds?bloodmoon
+      1152      8b57fe1d883566fc6e48d789eeabf054 Icons/c/Tx_Common_Wool01_Robe.dds?bloodmoon
+      1152      fc043c9dca4b71fedfceae3492539b3f Icons/c/Tx_Common_Wool01_Shirt.dds?bloodmoon
+      1152      bfdbea3099e2cbd63d5d08b3a94c6c95 Icons/c/Tx_Common_Wool02_Foot.dds?bloodmoon
+      1152      d5f6c95fc983d9601e9ee96c4034331e Icons/c/Tx_Common_Wool02_Hand.dds?bloodmoon
+      1152      468af9ce0e9bcee335a00e05fd0379c4 Icons/c/Tx_Common_Wool02_Pants.dds?bloodmoon
+      1152      99325ac89fe471cbbfa9cfd11a0234f4 Icons/c/Tx_Common_Wool02_Shirt.dds?bloodmoon
+      1152      796f1e3b4a1cf9c86b1c1911318d6f27 Icons/c/Tx_Ring_Hircine.dds?bloodmoon
       1152      3259db339a04c614625dada83d6164e9 Icons/Tx_Bear_Shield.dds?bloodmoon
       1152      1c4c5e6cd75cfc2690032d6baec290cd Icons/k/Tx_WereWolf_Hand.dds?bloodmoon
       1152      c187b845ee8ca06e18551f19dd9522ea Icons/m/Tx_BearHunt.dds?bloodmoon
@@ -27125,73 +27125,73 @@ sha1sums: |
   82297922499c0427874a4e128ad63a66fe927ed6 Fx/envrn/SothaSpikes.wav?tribunal
   39523b6a4f7c92a43b4a39ef569ab24772edbf2f Fx/satchel_blast.wav?tribunal
   e1bbadf2def702c43f83e86a0c1392cbd27ea31f Fx/trans/lrg_gatelatch_lokd.wav?tribunal
-  f1970c8a86eaa2fe01793d104118373ce5c090cf Icons/A/Ice_Boot.dds?bloodmoon
-  d777bc77dc20cf7d22867ab3abddf71f1859db1b Icons/A/Ice_F_Chest.dds?bloodmoon
-  40cadb7beb2077170cd2ba97951b14c6cee7ca62 Icons/A/Ice_F_Helmet.dds?bloodmoon
-  69992994b74dab42e3b61c4639cc25f346395334 Icons/A/Ice_Greaves.dds?bloodmoon
-  3b356f716d1353d26b80d8e773facfce42d391f2 Icons/A/Ice_Grove.dds?bloodmoon
-  6be971dcbd17aa79502011c1264f8bc23a77b2ed Icons/A/Ice_M_Chest.dds?bloodmoon
-  e2d15f872ddd917176cbfff5d94e8c682c9736f7 Icons/A/Ice_M_Helmet.dds?bloodmoon
-  ee9ae98e41e8aa78e512e3045db2b40410fc8051 Icons/A/Ice_Pauldron.dds?bloodmoon
-  732362b8b45c7e2b5773041ebee702726857fc7c Icons/A/Ice_shield.dds?bloodmoon
-  b9dbee28297718c3abf09cfba6670799cd962bd8 Icons/A/Nord_shield.dds?bloodmoon
-  2aac5e834d5f135109000f324e861051749d3a30 Icons/A/NordicMail_Boot.dds?bloodmoon
-  b8057249e37acc942b67665c19440ba2d461ab5d Icons/A/NordicMail_Chest.dds?bloodmoon
-  f0e192f25643403a3f629647f73333455ad8ee33 Icons/A/NordicMail_F_Chest.dds?bloodmoon
-  1e0730afc224ddb717650851e3435e8798b70b33 Icons/A/NordicMail_Greaves.dds?bloodmoon
-  deb872186bd6dd36b787500e133ac8076dcdc4ab Icons/A/NordicMail_Grove.dds?bloodmoon
-  0dcbc2d15ae43028b02419a8cf714015c18478fe Icons/A/NordicMail_Helmet.dds?bloodmoon
-  daaedbf7994eab5e894a83b145189d793a9e12c5 Icons/A/NordicMail_Pauldron.dds?bloodmoon
+  f1970c8a86eaa2fe01793d104118373ce5c090cf Icons/a/Ice_Boot.dds?bloodmoon
+  d777bc77dc20cf7d22867ab3abddf71f1859db1b Icons/a/Ice_F_Chest.dds?bloodmoon
+  40cadb7beb2077170cd2ba97951b14c6cee7ca62 Icons/a/Ice_F_Helmet.dds?bloodmoon
+  69992994b74dab42e3b61c4639cc25f346395334 Icons/a/Ice_Greaves.dds?bloodmoon
+  3b356f716d1353d26b80d8e773facfce42d391f2 Icons/a/Ice_Grove.dds?bloodmoon
+  6be971dcbd17aa79502011c1264f8bc23a77b2ed Icons/a/Ice_M_Chest.dds?bloodmoon
+  e2d15f872ddd917176cbfff5d94e8c682c9736f7 Icons/a/Ice_M_Helmet.dds?bloodmoon
+  ee9ae98e41e8aa78e512e3045db2b40410fc8051 Icons/a/Ice_Pauldron.dds?bloodmoon
+  732362b8b45c7e2b5773041ebee702726857fc7c Icons/a/Ice_shield.dds?bloodmoon
+  b9dbee28297718c3abf09cfba6670799cd962bd8 Icons/a/Nord_shield.dds?bloodmoon
+  2aac5e834d5f135109000f324e861051749d3a30 Icons/a/NordicMail_Boot.dds?bloodmoon
+  b8057249e37acc942b67665c19440ba2d461ab5d Icons/a/NordicMail_Chest.dds?bloodmoon
+  f0e192f25643403a3f629647f73333455ad8ee33 Icons/a/NordicMail_F_Chest.dds?bloodmoon
+  1e0730afc224ddb717650851e3435e8798b70b33 Icons/a/NordicMail_Greaves.dds?bloodmoon
+  deb872186bd6dd36b787500e133ac8076dcdc4ab Icons/a/NordicMail_Grove.dds?bloodmoon
+  0dcbc2d15ae43028b02419a8cf714015c18478fe Icons/a/NordicMail_Helmet.dds?bloodmoon
+  daaedbf7994eab5e894a83b145189d793a9e12c5 Icons/a/NordicMail_Pauldron.dds?bloodmoon
   cebdf5060a6128d332fdab98da76b4a46df15c6a Icons/a/TX_EB_helm_of_Tohan.tga
-  c9561952226052305114616300e34ef4953e9207 Icons/A/TX_IceM_Shield1.dds?bloodmoon
-  7fadc9bc77492805d30b935e0c0aaf971a11a897 Icons/A/TX_IceM_Shield2.dds?bloodmoon
-  08b4145d7a60930d7c39d8a685991bc15e72cfb9 Icons/A/Tx_Bear2_Boot.dds?bloodmoon
-  c0473ddf844f7bc2def3f23c820063a45f8ae641 Icons/A/Tx_Bear2_Cuirass.dds?bloodmoon
-  0c53331a528ccc3920435481aba7068f6ab4776c Icons/A/Tx_Bear2_Gauntlet.dds?bloodmoon
-  e2bcb5de9d48a50989b6561346868995570d56b6 Icons/A/Tx_Bear2_Greaves.dds?bloodmoon
-  4670e126464179945d1c9d0be0f550bf19842ac4 Icons/A/Tx_Bear2_Helmet.dds?bloodmoon
-  c7c946e7f110465d8acbbd64da8565f24dbdb3ff Icons/A/Tx_Bear2_Pauldron.dds?bloodmoon
-  12d18299cd5a211cce3aee8cfb1d3401b6dc54e3 Icons/A/Tx_Bear_Boot.dds?bloodmoon
-  62f92444eb090563d682caec4cdcf3d990778dba Icons/A/Tx_Bear_Cuirass.dds?bloodmoon
-  346914759c3c34b02274813a028392798a6a6d8a Icons/A/Tx_Bear_Gauntlet.dds?bloodmoon
-  6528e5c13fc5e022c9fcc145f68db78c6c2c8361 Icons/A/Tx_Bear_Greaves.dds?bloodmoon
-  ba44ecfcd2e117d61261542f73917c21e2eb7715 Icons/A/Tx_Bear_Helmet.dds?bloodmoon
-  045ff1c9b0a6846b20f900bd9f631f5a7fffcf8d Icons/A/Tx_Bear_Pauldron.dds?bloodmoon
-  ea4421cdf654dc6efd6d211b9c5f8acf20046045 Icons/A/Tx_Bear_Shield.dds?bloodmoon
-  ecf2cd788021d878ebbc4adb3fe14823eb760f1c Icons/A/Tx_ColovianHelm_W.dds?bloodmoon
-  7401e7d112a5a24078f5c925d8a2d3167fda66e4 Icons/A/Tx_Wolf2_Boot.dds?bloodmoon
-  1b8dfe981558339e9fe4cf0536ebdc9eda9db9fd Icons/A/Tx_Wolf2_Cuirass.dds?bloodmoon
-  96f1fe5846a7c90ae03f1fb55b268b9b455b6e0e Icons/A/Tx_Wolf2_Gauntlet.dds?bloodmoon
-  b52900162603c070757e20da4db1bec76b692943 Icons/A/Tx_Wolf2_Greaves.dds?bloodmoon
-  aa696b4c0ec4902fc3a0aaf82f2e3efe77f74665 Icons/A/Tx_Wolf2_Helmet.dds?bloodmoon
-  54f59362aa798879bafaafa47fc5f288ce03723f Icons/A/Tx_Wolf2_Pauldron.dds?bloodmoon
-  3387716bb41497a10126f07b822deeb1f8fbddca Icons/A/Tx_Wolf_Boot.dds?bloodmoon
-  33f4f7ff4e2ddce93f0f153eb98157b084559e1c Icons/A/Tx_Wolf_Cuirass.dds?bloodmoon
-  37ed7e3da62127dbbedd6b4cda87c107d7afc48b Icons/A/Tx_Wolf_Gauntlet.dds?bloodmoon
-  3d5e33e8b9d0655f4c480e4234e8cc1fdd08648b Icons/A/Tx_Wolf_Greaves.dds?bloodmoon
-  a7b6a5dac93ca13529d616240301afd950963d52 Icons/A/Tx_Wolf_Helmet.dds?bloodmoon
-  693dc439b2f832052e1abd2f2a6910bc69aa78c0 Icons/A/Tx_Wolf_Pauldron.dds?bloodmoon
-  7aa80b7ba362fa98894928c8ed0069fde491b607 Icons/A/Tx_Wolf_Shield.dds?bloodmoon
-  0b8a207af4b8af54380006d05fbe665c5b15829a Icons/C/Tx_Common_Nordic01_Foot.dds?bloodmoon
-  ea36a61d5535a5263cda0c5e52c5aad13cd37f81 Icons/C/Tx_Common_Nordic01_Hand.dds?bloodmoon
-  c69f0437fd6202af50644a489b458682b547a730 Icons/C/Tx_Common_Nordic01_Pants.dds?bloodmoon
-  769229be16a4a808937ba9300df26306dd760052 Icons/C/Tx_Common_Nordic01_Robe.dds?bloodmoon
-  c730f47186dace3f05e7955e70bcbfe6117d60a8 Icons/C/Tx_Common_Nordic01_Shirt.dds?bloodmoon
-  944171dd071cf0b5ef3145d580b2afe989623152 Icons/C/Tx_Common_Nordic02_Foot.dds?bloodmoon
-  7053c02bcf16f44a4f1cb2be616400edc9e7db2a Icons/C/Tx_Common_Nordic02_Hand.dds?bloodmoon
-  99f63a285cc091d8d2c225d0c7a61961e04701a3 Icons/C/Tx_Common_Nordic02_Pants.dds?bloodmoon
-  de82ec91a1e87a677e33451ea540e80633efa0cf Icons/C/Tx_Common_Nordic02_Shirt.dds?bloodmoon
-  071f006e48af54209380553e69908bcff165d5e3 Icons/C/Tx_Common_Robe3blk.dds?bloodmoon
-  fc170c336c4bae838c52be89e2417420b5d18678 Icons/C/Tx_Common_Wool01_Foot.dds?bloodmoon
-  8414392986c4eaf6262a72b55976b1d9cd8537ba Icons/C/Tx_Common_Wool01_Hand.dds?bloodmoon
-  38534bb5aa5cfcce9ff44061f8d9fd167e3122a2 Icons/C/Tx_Common_Wool01_Pants.dds?bloodmoon
-  f7d826779bf5b295a10280a6860178421ce802ee Icons/C/Tx_Common_Wool01_Robe.dds?bloodmoon
-  13fecb2520268793a04eab64e015436942b757a8 Icons/C/Tx_Common_Wool01_Shirt.dds?bloodmoon
-  f4325bad33100e20b17a0783800f9e2757188777 Icons/C/Tx_Common_Wool02_Foot.dds?bloodmoon
-  88126d2126a2f8cef909f4b3644ec4b20a1132ea Icons/C/Tx_Common_Wool02_Hand.dds?bloodmoon
-  f8e46be8c1f1d43fca1c219efdc8ee02e2a9a99a Icons/C/Tx_Common_Wool02_Pants.dds?bloodmoon
-  9d577841de5a7518cba3c9a7e104fbdba973f7e9 Icons/C/Tx_Common_Wool02_Shirt.dds?bloodmoon
-  dd59a740368ead854e72b235513e7fa4fad820f8 Icons/C/Tx_Ring_Hircine.dds?bloodmoon
+  c9561952226052305114616300e34ef4953e9207 Icons/a/TX_IceM_Shield1.dds?bloodmoon
+  7fadc9bc77492805d30b935e0c0aaf971a11a897 Icons/a/TX_IceM_Shield2.dds?bloodmoon
+  08b4145d7a60930d7c39d8a685991bc15e72cfb9 Icons/a/Tx_Bear2_Boot.dds?bloodmoon
+  c0473ddf844f7bc2def3f23c820063a45f8ae641 Icons/a/Tx_Bear2_Cuirass.dds?bloodmoon
+  0c53331a528ccc3920435481aba7068f6ab4776c Icons/a/Tx_Bear2_Gauntlet.dds?bloodmoon
+  e2bcb5de9d48a50989b6561346868995570d56b6 Icons/a/Tx_Bear2_Greaves.dds?bloodmoon
+  4670e126464179945d1c9d0be0f550bf19842ac4 Icons/a/Tx_Bear2_Helmet.dds?bloodmoon
+  c7c946e7f110465d8acbbd64da8565f24dbdb3ff Icons/a/Tx_Bear2_Pauldron.dds?bloodmoon
+  12d18299cd5a211cce3aee8cfb1d3401b6dc54e3 Icons/a/Tx_Bear_Boot.dds?bloodmoon
+  62f92444eb090563d682caec4cdcf3d990778dba Icons/a/Tx_Bear_Cuirass.dds?bloodmoon
+  346914759c3c34b02274813a028392798a6a6d8a Icons/a/Tx_Bear_Gauntlet.dds?bloodmoon
+  6528e5c13fc5e022c9fcc145f68db78c6c2c8361 Icons/a/Tx_Bear_Greaves.dds?bloodmoon
+  ba44ecfcd2e117d61261542f73917c21e2eb7715 Icons/a/Tx_Bear_Helmet.dds?bloodmoon
+  045ff1c9b0a6846b20f900bd9f631f5a7fffcf8d Icons/a/Tx_Bear_Pauldron.dds?bloodmoon
+  ea4421cdf654dc6efd6d211b9c5f8acf20046045 Icons/a/Tx_Bear_Shield.dds?bloodmoon
+  ecf2cd788021d878ebbc4adb3fe14823eb760f1c Icons/a/Tx_ColovianHelm_W.dds?bloodmoon
+  7401e7d112a5a24078f5c925d8a2d3167fda66e4 Icons/a/Tx_Wolf2_Boot.dds?bloodmoon
+  1b8dfe981558339e9fe4cf0536ebdc9eda9db9fd Icons/a/Tx_Wolf2_Cuirass.dds?bloodmoon
+  96f1fe5846a7c90ae03f1fb55b268b9b455b6e0e Icons/a/Tx_Wolf2_Gauntlet.dds?bloodmoon
+  b52900162603c070757e20da4db1bec76b692943 Icons/a/Tx_Wolf2_Greaves.dds?bloodmoon
+  aa696b4c0ec4902fc3a0aaf82f2e3efe77f74665 Icons/a/Tx_Wolf2_Helmet.dds?bloodmoon
+  54f59362aa798879bafaafa47fc5f288ce03723f Icons/a/Tx_Wolf2_Pauldron.dds?bloodmoon
+  3387716bb41497a10126f07b822deeb1f8fbddca Icons/a/Tx_Wolf_Boot.dds?bloodmoon
+  33f4f7ff4e2ddce93f0f153eb98157b084559e1c Icons/a/Tx_Wolf_Cuirass.dds?bloodmoon
+  37ed7e3da62127dbbedd6b4cda87c107d7afc48b Icons/a/Tx_Wolf_Gauntlet.dds?bloodmoon
+  3d5e33e8b9d0655f4c480e4234e8cc1fdd08648b Icons/a/Tx_Wolf_Greaves.dds?bloodmoon
+  a7b6a5dac93ca13529d616240301afd950963d52 Icons/a/Tx_Wolf_Helmet.dds?bloodmoon
+  693dc439b2f832052e1abd2f2a6910bc69aa78c0 Icons/a/Tx_Wolf_Pauldron.dds?bloodmoon
+  7aa80b7ba362fa98894928c8ed0069fde491b607 Icons/a/Tx_Wolf_Shield.dds?bloodmoon
+  0b8a207af4b8af54380006d05fbe665c5b15829a Icons/c/Tx_Common_Nordic01_Foot.dds?bloodmoon
+  ea36a61d5535a5263cda0c5e52c5aad13cd37f81 Icons/c/Tx_Common_Nordic01_Hand.dds?bloodmoon
+  c69f0437fd6202af50644a489b458682b547a730 Icons/c/Tx_Common_Nordic01_Pants.dds?bloodmoon
+  769229be16a4a808937ba9300df26306dd760052 Icons/c/Tx_Common_Nordic01_Robe.dds?bloodmoon
+  c730f47186dace3f05e7955e70bcbfe6117d60a8 Icons/c/Tx_Common_Nordic01_Shirt.dds?bloodmoon
+  944171dd071cf0b5ef3145d580b2afe989623152 Icons/c/Tx_Common_Nordic02_Foot.dds?bloodmoon
+  7053c02bcf16f44a4f1cb2be616400edc9e7db2a Icons/c/Tx_Common_Nordic02_Hand.dds?bloodmoon
+  99f63a285cc091d8d2c225d0c7a61961e04701a3 Icons/c/Tx_Common_Nordic02_Pants.dds?bloodmoon
+  de82ec91a1e87a677e33451ea540e80633efa0cf Icons/c/Tx_Common_Nordic02_Shirt.dds?bloodmoon
+  071f006e48af54209380553e69908bcff165d5e3 Icons/c/Tx_Common_Robe3blk.dds?bloodmoon
+  fc170c336c4bae838c52be89e2417420b5d18678 Icons/c/Tx_Common_Wool01_Foot.dds?bloodmoon
+  8414392986c4eaf6262a72b55976b1d9cd8537ba Icons/c/Tx_Common_Wool01_Hand.dds?bloodmoon
+  38534bb5aa5cfcce9ff44061f8d9fd167e3122a2 Icons/c/Tx_Common_Wool01_Pants.dds?bloodmoon
+  f7d826779bf5b295a10280a6860178421ce802ee Icons/c/Tx_Common_Wool01_Robe.dds?bloodmoon
+  13fecb2520268793a04eab64e015436942b757a8 Icons/c/Tx_Common_Wool01_Shirt.dds?bloodmoon
+  f4325bad33100e20b17a0783800f9e2757188777 Icons/c/Tx_Common_Wool02_Foot.dds?bloodmoon
+  88126d2126a2f8cef909f4b3644ec4b20a1132ea Icons/c/Tx_Common_Wool02_Hand.dds?bloodmoon
+  f8e46be8c1f1d43fca1c219efdc8ee02e2a9a99a Icons/c/Tx_Common_Wool02_Pants.dds?bloodmoon
+  9d577841de5a7518cba3c9a7e104fbdba973f7e9 Icons/c/Tx_Common_Wool02_Shirt.dds?bloodmoon
+  dd59a740368ead854e72b235513e7fa4fad820f8 Icons/c/Tx_Ring_Hircine.dds?bloodmoon
   9e8879de9ab4b7f5e4596e9df48203581202b83d Icons/Misc_master_index.tga
   ea4421cdf654dc6efd6d211b9c5f8acf20046045 Icons/Tx_Bear_Shield.dds?bloodmoon
   42b2f57baf0d989bbce56b37286894abc740e639 Icons/a/A_Nerevar_B_Shield.dds?tribunal
@@ -53560,73 +53560,73 @@ sha256sums: |
   07d4f3699bffd37afa5bb0ed90e5521f2706debb62b5bfb66e0654a006e47202 Fx/satchel_blast.wav?tribunal
   81a075ea7411944d9ce38220c8a82bb178ff1d647ead4da4e1a8112af2fc1c89 Fx/trans/lrg_gatelatch_lokd.wav?tribunal
   71eeeadfd3f03a9f4516e14a0538f13fedd6888f9be5b71569ac3e8a2073fdde ebartifact.zip
-  80b621cd2e95b4679a44b1b55cd26ad51913029367ee98b9fa758ebb71d312aa Icons/A/Ice_Boot.dds?bloodmoon
-  698b663ac81ebd964a763be9d22fd2d797d493a4884de5fd23945d038a7dfae8 Icons/A/Ice_F_Chest.dds?bloodmoon
-  36b3d89559e0e9fd184881432e6b7b0a2a579303f5a6b45dcbd785945a7f3f29 Icons/A/Ice_F_Helmet.dds?bloodmoon
-  6a79f655d96f957f5bb0cf180fdebbbb761cc02056309a3b31f4955b2224c78f Icons/A/Ice_Greaves.dds?bloodmoon
-  bea38a38137c68692d38d73ab9d1c67da49c390cd8c07bb841eb7c38fe72e989 Icons/A/Ice_Grove.dds?bloodmoon
-  b5143d3f75352bca7ed13009aca6e72c4517360912fe7974e381129b916cbae9 Icons/A/Ice_M_Chest.dds?bloodmoon
-  3f6ddc3f38ce367924a473572819ff2d857463749d4d9f6a5a5a8acaf0227690 Icons/A/Ice_M_Helmet.dds?bloodmoon
-  9fd5854cf98e0e8e0a330f0d931eefacfebcad6fb9c81105beeeeffee500842d Icons/A/Ice_Pauldron.dds?bloodmoon
-  4d843edf052a15bcf76a3e399f543c60b356c163f287efb5b309681937ed33f1 Icons/A/Ice_shield.dds?bloodmoon
-  a813faf804386c79c68feecbf5bb81ada5acb10f1b00a0da57c389331170cb71 Icons/A/Nord_shield.dds?bloodmoon
-  5d6c8e28c68cb5db30f68d2a9ef72807c791ff90325fd6b9d81c883a105dbef9 Icons/A/NordicMail_Boot.dds?bloodmoon
-  4f598672af026afc59deeb784efb7a4eabd90bda17ac7e89dcd4f9c038bb48f2 Icons/A/NordicMail_Chest.dds?bloodmoon
-  0011b627a6fbdc277dc4cd273fdc553ec8d73fc4a6794bbd379a1603b7331f52 Icons/A/NordicMail_F_Chest.dds?bloodmoon
-  2da06ac4d50370fa44b49aa9951012ec80547cb0a9ad79f355fa73839267cb16 Icons/A/NordicMail_Greaves.dds?bloodmoon
-  23144f4cb6af17853a5a3b588a984459bfceb6f8166c473eec60919372b087a2 Icons/A/NordicMail_Grove.dds?bloodmoon
-  54116de7bb2affc9a6b4027258ca4f244545ab5bef9cda4f9d94093d0c748f62 Icons/A/NordicMail_Helmet.dds?bloodmoon
-  2f8f89ade59d1f01223394ae73be119c048a3e8eb1c6b244e375f538b447e0a5 Icons/A/NordicMail_Pauldron.dds?bloodmoon
+  80b621cd2e95b4679a44b1b55cd26ad51913029367ee98b9fa758ebb71d312aa Icons/a/Ice_Boot.dds?bloodmoon
+  698b663ac81ebd964a763be9d22fd2d797d493a4884de5fd23945d038a7dfae8 Icons/a/Ice_F_Chest.dds?bloodmoon
+  36b3d89559e0e9fd184881432e6b7b0a2a579303f5a6b45dcbd785945a7f3f29 Icons/a/Ice_F_Helmet.dds?bloodmoon
+  6a79f655d96f957f5bb0cf180fdebbbb761cc02056309a3b31f4955b2224c78f Icons/a/Ice_Greaves.dds?bloodmoon
+  bea38a38137c68692d38d73ab9d1c67da49c390cd8c07bb841eb7c38fe72e989 Icons/a/Ice_Grove.dds?bloodmoon
+  b5143d3f75352bca7ed13009aca6e72c4517360912fe7974e381129b916cbae9 Icons/a/Ice_M_Chest.dds?bloodmoon
+  3f6ddc3f38ce367924a473572819ff2d857463749d4d9f6a5a5a8acaf0227690 Icons/a/Ice_M_Helmet.dds?bloodmoon
+  9fd5854cf98e0e8e0a330f0d931eefacfebcad6fb9c81105beeeeffee500842d Icons/a/Ice_Pauldron.dds?bloodmoon
+  4d843edf052a15bcf76a3e399f543c60b356c163f287efb5b309681937ed33f1 Icons/a/Ice_shield.dds?bloodmoon
+  a813faf804386c79c68feecbf5bb81ada5acb10f1b00a0da57c389331170cb71 Icons/a/Nord_shield.dds?bloodmoon
+  5d6c8e28c68cb5db30f68d2a9ef72807c791ff90325fd6b9d81c883a105dbef9 Icons/a/NordicMail_Boot.dds?bloodmoon
+  4f598672af026afc59deeb784efb7a4eabd90bda17ac7e89dcd4f9c038bb48f2 Icons/a/NordicMail_Chest.dds?bloodmoon
+  0011b627a6fbdc277dc4cd273fdc553ec8d73fc4a6794bbd379a1603b7331f52 Icons/a/NordicMail_F_Chest.dds?bloodmoon
+  2da06ac4d50370fa44b49aa9951012ec80547cb0a9ad79f355fa73839267cb16 Icons/a/NordicMail_Greaves.dds?bloodmoon
+  23144f4cb6af17853a5a3b588a984459bfceb6f8166c473eec60919372b087a2 Icons/a/NordicMail_Grove.dds?bloodmoon
+  54116de7bb2affc9a6b4027258ca4f244545ab5bef9cda4f9d94093d0c748f62 Icons/a/NordicMail_Helmet.dds?bloodmoon
+  2f8f89ade59d1f01223394ae73be119c048a3e8eb1c6b244e375f538b447e0a5 Icons/a/NordicMail_Pauldron.dds?bloodmoon
   629d0d617521048c59bd7caa3af14160e92d1e6bfe53c4185fe236b7e4641775 Icons/a/TX_EB_helm_of_Tohan.tga
-  d61f37f01ac4a346f21742ee8a91e9166b68f444f0184bf1addcde14f8b25de3 Icons/A/TX_IceM_Shield1.dds?bloodmoon
-  92c7fc1552e30ef87ddc96e376db93e7e243a876be26cfe812b16fceb2f80322 Icons/A/TX_IceM_Shield2.dds?bloodmoon
-  1f9eaef0fa343f266e4cd0c28106b844142e79a5f26cd77661f917135b9d33ba Icons/A/Tx_Bear2_Boot.dds?bloodmoon
-  c7c5e5b9d4b31d9241df2f292d633cdd897e48a39019fddaac284cae6faee133 Icons/A/Tx_Bear2_Cuirass.dds?bloodmoon
-  a6fe55865d0d52bade19def3eefd45dcc01d47ed849ee2ec3e76630d25ab23a1 Icons/A/Tx_Bear2_Gauntlet.dds?bloodmoon
-  1812453b7bbad3d08200c1df242133aed2643af72db39ff0c9445cd496d39c23 Icons/A/Tx_Bear2_Greaves.dds?bloodmoon
-  7ac26e5cf43738feecfb0cbd26d7e0d1446c86909b57e4e95fc426fcddb7ea9c Icons/A/Tx_Bear2_Helmet.dds?bloodmoon
-  a5416b1bb6c49edd2a2e8bbf64bd1c204c667e7fb80decd7ef91454105084551 Icons/A/Tx_Bear2_Pauldron.dds?bloodmoon
-  300967ab7d384046dc7824c44747e17671d349e9a6bd6493b753c8de7b4779d9 Icons/A/Tx_Bear_Boot.dds?bloodmoon
-  13f9ceceaf439966969fafe56478cda35726521433bfa284bb3dd3b02941ca4b Icons/A/Tx_Bear_Cuirass.dds?bloodmoon
-  068a6cd8f03ced93fbe2a2ee0977ebf9f85e53a6c33fadbce9e850c371e6d359 Icons/A/Tx_Bear_Gauntlet.dds?bloodmoon
-  038db999ed9d34a2000631ca00a051996e153a11f33ec145ed0a9452dfc50c34 Icons/A/Tx_Bear_Greaves.dds?bloodmoon
-  8fbad7eb87a348cfe1624f1c1414cd8c477a541456d9a9a779e407c1d2b9a480 Icons/A/Tx_Bear_Helmet.dds?bloodmoon
-  78ae68d893597e4374a546b9c2ccbf0b85ad4cb510e661cd1a204b6e730c17fb Icons/A/Tx_Bear_Pauldron.dds?bloodmoon
-  2ca7148adc475591e981d8e08a0300d950f5e5afb879611d45c8800e0819d8df Icons/A/Tx_Bear_Shield.dds?bloodmoon
-  bf588e5ba8b46198f129178320bf94cf7e2743db6e80880de1387e0a632847cc Icons/A/Tx_ColovianHelm_W.dds?bloodmoon
-  99b759431f142bfb8ab2ba8b929d4524562c9d9f454a8e7e51f50c5bc659d238 Icons/A/Tx_Wolf2_Boot.dds?bloodmoon
-  a396775d0cce9c829450181a2f5bd4e862de363053c4b1220e0c5e42d4aa6796 Icons/A/Tx_Wolf2_Cuirass.dds?bloodmoon
-  855733fdd44da5c5394c97d79b1e72902ce780d4c82f64bb98f48d068db14583 Icons/A/Tx_Wolf2_Gauntlet.dds?bloodmoon
-  52217c210fc7f3f7301b9ce4747a51b65f3522d7b9bb06692af47ee317f54eb5 Icons/A/Tx_Wolf2_Greaves.dds?bloodmoon
-  963f907197e40b0fdacad780d24c1109d4891f27ddb51435925634db50c343bc Icons/A/Tx_Wolf2_Helmet.dds?bloodmoon
-  ea5609441f2529a39af58e3cddfab870bbc9030b9523163c94c0a4523a382786 Icons/A/Tx_Wolf2_Pauldron.dds?bloodmoon
-  9127f0b6dd382c19f0782154cc4b61776e0ed3b36a839d70532c715c0fe031ad Icons/A/Tx_Wolf_Boot.dds?bloodmoon
-  5d444941b0ab7b652090df94a710b5dc9fc4d87f5a6d49519197e5c0da960764 Icons/A/Tx_Wolf_Cuirass.dds?bloodmoon
-  417b2ca702fac3dd2df1c81a0ee57db88f96b50c0027e39d964b08c9cdc9311f Icons/A/Tx_Wolf_Gauntlet.dds?bloodmoon
-  bb6551d179befa586a1d6d24a881e2745b99099c4b93083ba2999435fae2b323 Icons/A/Tx_Wolf_Greaves.dds?bloodmoon
-  efe17c8f58d308113295b0972c5f7b71eb4a939d6dc0e0113d87abcf2d80c671 Icons/A/Tx_Wolf_Helmet.dds?bloodmoon
-  76db842a1aa9d3e6f140938b0c95a35536ab08f1820a8d1ee23dc2f08d6dc0de Icons/A/Tx_Wolf_Pauldron.dds?bloodmoon
-  b062228a1c3df8dc7325c6900a0a307157bf12fc9495ac222e28b482198b539a Icons/A/Tx_Wolf_Shield.dds?bloodmoon
-  bea867d57a598a42f6cdefe7e32d245f9b3d8105e6b3d57cc6d3cdeadef8161a Icons/C/Tx_Common_Nordic01_Foot.dds?bloodmoon
-  9cf02db10d6f2afe98db2bad9f7b477ad0d018a87131e5cbf6df9a8a5e246233 Icons/C/Tx_Common_Nordic01_Hand.dds?bloodmoon
-  aad3b25732da8fd1b118dc084c970d4509d31e41900565212be6ea7bc5ab0558 Icons/C/Tx_Common_Nordic01_Pants.dds?bloodmoon
-  0dde4b30075b014312cbb548369aa0d26faba8133d6db4badaae8479b131c6c5 Icons/C/Tx_Common_Nordic01_Robe.dds?bloodmoon
-  fb8a493adb10224f462c4b0936dea35b063af49368f9e66c29218a83af9ebb41 Icons/C/Tx_Common_Nordic01_Shirt.dds?bloodmoon
-  4e7a7b42ef82dcc16d5309936029ca09d154f65634617f75be0c8f9ac2353c02 Icons/C/Tx_Common_Nordic02_Foot.dds?bloodmoon
-  96ef3a49d68e374b34bc75049cfc5ce3b4fa0d4309ce15dee91cf60215364e22 Icons/C/Tx_Common_Nordic02_Hand.dds?bloodmoon
-  a2452c8196809d0a513e35d8845421f56224d05638d59eeafa9e087ea2843027 Icons/C/Tx_Common_Nordic02_Pants.dds?bloodmoon
-  66e3e4306d5f681c16a48d58bfb8c91438559ac41824236dc5d9d814ff4eb311 Icons/C/Tx_Common_Nordic02_Shirt.dds?bloodmoon
-  281417bb678b787ae87703b6ad018380a63381240b4d996c9fb691056e8fc925 Icons/C/Tx_Common_Robe3blk.dds?bloodmoon
-  3c114d8b7d7a7ed9243117757c78c47eba5e9a299c26c8983cdfcf6250445d61 Icons/C/Tx_Common_Wool01_Foot.dds?bloodmoon
-  5036c52bc8610ed5f61fc2be2961becc09b798dc7b9fee5d10adb99bc10a233c Icons/C/Tx_Common_Wool01_Hand.dds?bloodmoon
-  9cc5e34db788a2eb0ee602420833e172872e3a7da4c378c949982f391d495f32 Icons/C/Tx_Common_Wool01_Pants.dds?bloodmoon
-  a503f5587d905c32b50f45483463737abc0d0278eb8f6c3fc3ddfc9200e2f5f4 Icons/C/Tx_Common_Wool01_Robe.dds?bloodmoon
-  da68ff08ca6ea76f8b68b0ef43ac694676ee46552e445a216a27309d6b4cf7a7 Icons/C/Tx_Common_Wool01_Shirt.dds?bloodmoon
-  cd1a0bfad53f396fbabbab8cba98cf2caa9e1ccf120fef8f1c8ab137811ba16a Icons/C/Tx_Common_Wool02_Foot.dds?bloodmoon
-  2c17032fa2085e59d7b8a7b61c5398e48a707942dc072fa2d49f2457cf5890f7 Icons/C/Tx_Common_Wool02_Hand.dds?bloodmoon
-  ba6d108d305dbff3c75c3d5c8230126a3e586ecd15ce8d59ad6435b3b19bf7ea Icons/C/Tx_Common_Wool02_Pants.dds?bloodmoon
-  c768fc379630f2ed54704fa947ef2fc4b0829fbfb843ad91ddc34a1d1a844db8 Icons/C/Tx_Common_Wool02_Shirt.dds?bloodmoon
-  6ada6e8c9f616c15f4fa5c2e08f48c740879bdfe1073fdbd513aea88ef1b5974 Icons/C/Tx_Ring_Hircine.dds?bloodmoon
+  d61f37f01ac4a346f21742ee8a91e9166b68f444f0184bf1addcde14f8b25de3 Icons/a/TX_IceM_Shield1.dds?bloodmoon
+  92c7fc1552e30ef87ddc96e376db93e7e243a876be26cfe812b16fceb2f80322 Icons/a/TX_IceM_Shield2.dds?bloodmoon
+  1f9eaef0fa343f266e4cd0c28106b844142e79a5f26cd77661f917135b9d33ba Icons/a/Tx_Bear2_Boot.dds?bloodmoon
+  c7c5e5b9d4b31d9241df2f292d633cdd897e48a39019fddaac284cae6faee133 Icons/a/Tx_Bear2_Cuirass.dds?bloodmoon
+  a6fe55865d0d52bade19def3eefd45dcc01d47ed849ee2ec3e76630d25ab23a1 Icons/a/Tx_Bear2_Gauntlet.dds?bloodmoon
+  1812453b7bbad3d08200c1df242133aed2643af72db39ff0c9445cd496d39c23 Icons/a/Tx_Bear2_Greaves.dds?bloodmoon
+  7ac26e5cf43738feecfb0cbd26d7e0d1446c86909b57e4e95fc426fcddb7ea9c Icons/a/Tx_Bear2_Helmet.dds?bloodmoon
+  a5416b1bb6c49edd2a2e8bbf64bd1c204c667e7fb80decd7ef91454105084551 Icons/a/Tx_Bear2_Pauldron.dds?bloodmoon
+  300967ab7d384046dc7824c44747e17671d349e9a6bd6493b753c8de7b4779d9 Icons/a/Tx_Bear_Boot.dds?bloodmoon
+  13f9ceceaf439966969fafe56478cda35726521433bfa284bb3dd3b02941ca4b Icons/a/Tx_Bear_Cuirass.dds?bloodmoon
+  068a6cd8f03ced93fbe2a2ee0977ebf9f85e53a6c33fadbce9e850c371e6d359 Icons/a/Tx_Bear_Gauntlet.dds?bloodmoon
+  038db999ed9d34a2000631ca00a051996e153a11f33ec145ed0a9452dfc50c34 Icons/a/Tx_Bear_Greaves.dds?bloodmoon
+  8fbad7eb87a348cfe1624f1c1414cd8c477a541456d9a9a779e407c1d2b9a480 Icons/a/Tx_Bear_Helmet.dds?bloodmoon
+  78ae68d893597e4374a546b9c2ccbf0b85ad4cb510e661cd1a204b6e730c17fb Icons/a/Tx_Bear_Pauldron.dds?bloodmoon
+  2ca7148adc475591e981d8e08a0300d950f5e5afb879611d45c8800e0819d8df Icons/a/Tx_Bear_Shield.dds?bloodmoon
+  bf588e5ba8b46198f129178320bf94cf7e2743db6e80880de1387e0a632847cc Icons/a/Tx_ColovianHelm_W.dds?bloodmoon
+  99b759431f142bfb8ab2ba8b929d4524562c9d9f454a8e7e51f50c5bc659d238 Icons/a/Tx_Wolf2_Boot.dds?bloodmoon
+  a396775d0cce9c829450181a2f5bd4e862de363053c4b1220e0c5e42d4aa6796 Icons/a/Tx_Wolf2_Cuirass.dds?bloodmoon
+  855733fdd44da5c5394c97d79b1e72902ce780d4c82f64bb98f48d068db14583 Icons/a/Tx_Wolf2_Gauntlet.dds?bloodmoon
+  52217c210fc7f3f7301b9ce4747a51b65f3522d7b9bb06692af47ee317f54eb5 Icons/a/Tx_Wolf2_Greaves.dds?bloodmoon
+  963f907197e40b0fdacad780d24c1109d4891f27ddb51435925634db50c343bc Icons/a/Tx_Wolf2_Helmet.dds?bloodmoon
+  ea5609441f2529a39af58e3cddfab870bbc9030b9523163c94c0a4523a382786 Icons/a/Tx_Wolf2_Pauldron.dds?bloodmoon
+  9127f0b6dd382c19f0782154cc4b61776e0ed3b36a839d70532c715c0fe031ad Icons/a/Tx_Wolf_Boot.dds?bloodmoon
+  5d444941b0ab7b652090df94a710b5dc9fc4d87f5a6d49519197e5c0da960764 Icons/a/Tx_Wolf_Cuirass.dds?bloodmoon
+  417b2ca702fac3dd2df1c81a0ee57db88f96b50c0027e39d964b08c9cdc9311f Icons/a/Tx_Wolf_Gauntlet.dds?bloodmoon
+  bb6551d179befa586a1d6d24a881e2745b99099c4b93083ba2999435fae2b323 Icons/a/Tx_Wolf_Greaves.dds?bloodmoon
+  efe17c8f58d308113295b0972c5f7b71eb4a939d6dc0e0113d87abcf2d80c671 Icons/a/Tx_Wolf_Helmet.dds?bloodmoon
+  76db842a1aa9d3e6f140938b0c95a35536ab08f1820a8d1ee23dc2f08d6dc0de Icons/a/Tx_Wolf_Pauldron.dds?bloodmoon
+  b062228a1c3df8dc7325c6900a0a307157bf12fc9495ac222e28b482198b539a Icons/a/Tx_Wolf_Shield.dds?bloodmoon
+  bea867d57a598a42f6cdefe7e32d245f9b3d8105e6b3d57cc6d3cdeadef8161a Icons/c/Tx_Common_Nordic01_Foot.dds?bloodmoon
+  9cf02db10d6f2afe98db2bad9f7b477ad0d018a87131e5cbf6df9a8a5e246233 Icons/c/Tx_Common_Nordic01_Hand.dds?bloodmoon
+  aad3b25732da8fd1b118dc084c970d4509d31e41900565212be6ea7bc5ab0558 Icons/c/Tx_Common_Nordic01_Pants.dds?bloodmoon
+  0dde4b30075b014312cbb548369aa0d26faba8133d6db4badaae8479b131c6c5 Icons/c/Tx_Common_Nordic01_Robe.dds?bloodmoon
+  fb8a493adb10224f462c4b0936dea35b063af49368f9e66c29218a83af9ebb41 Icons/c/Tx_Common_Nordic01_Shirt.dds?bloodmoon
+  4e7a7b42ef82dcc16d5309936029ca09d154f65634617f75be0c8f9ac2353c02 Icons/c/Tx_Common_Nordic02_Foot.dds?bloodmoon
+  96ef3a49d68e374b34bc75049cfc5ce3b4fa0d4309ce15dee91cf60215364e22 Icons/c/Tx_Common_Nordic02_Hand.dds?bloodmoon
+  a2452c8196809d0a513e35d8845421f56224d05638d59eeafa9e087ea2843027 Icons/c/Tx_Common_Nordic02_Pants.dds?bloodmoon
+  66e3e4306d5f681c16a48d58bfb8c91438559ac41824236dc5d9d814ff4eb311 Icons/c/Tx_Common_Nordic02_Shirt.dds?bloodmoon
+  281417bb678b787ae87703b6ad018380a63381240b4d996c9fb691056e8fc925 Icons/c/Tx_Common_Robe3blk.dds?bloodmoon
+  3c114d8b7d7a7ed9243117757c78c47eba5e9a299c26c8983cdfcf6250445d61 Icons/c/Tx_Common_Wool01_Foot.dds?bloodmoon
+  5036c52bc8610ed5f61fc2be2961becc09b798dc7b9fee5d10adb99bc10a233c Icons/c/Tx_Common_Wool01_Hand.dds?bloodmoon
+  9cc5e34db788a2eb0ee602420833e172872e3a7da4c378c949982f391d495f32 Icons/c/Tx_Common_Wool01_Pants.dds?bloodmoon
+  a503f5587d905c32b50f45483463737abc0d0278eb8f6c3fc3ddfc9200e2f5f4 Icons/c/Tx_Common_Wool01_Robe.dds?bloodmoon
+  da68ff08ca6ea76f8b68b0ef43ac694676ee46552e445a216a27309d6b4cf7a7 Icons/c/Tx_Common_Wool01_Shirt.dds?bloodmoon
+  cd1a0bfad53f396fbabbab8cba98cf2caa9e1ccf120fef8f1c8ab137811ba16a Icons/c/Tx_Common_Wool02_Foot.dds?bloodmoon
+  2c17032fa2085e59d7b8a7b61c5398e48a707942dc072fa2d49f2457cf5890f7 Icons/c/Tx_Common_Wool02_Hand.dds?bloodmoon
+  ba6d108d305dbff3c75c3d5c8230126a3e586ecd15ce8d59ad6435b3b19bf7ea Icons/c/Tx_Common_Wool02_Pants.dds?bloodmoon
+  c768fc379630f2ed54704fa947ef2fc4b0829fbfb843ad91ddc34a1d1a844db8 Icons/c/Tx_Common_Wool02_Shirt.dds?bloodmoon
+  6ada6e8c9f616c15f4fa5c2e08f48c740879bdfe1073fdbd513aea88ef1b5974 Icons/c/Tx_Ring_Hircine.dds?bloodmoon
   5988ed4f32b0b9b138b79fac0de2b39aeb390967e6d751fc7c5d794501a3cf11 Icons/Misc_master_index.tga
   2ca7148adc475591e981d8e08a0300d950f5e5afb879611d45c8800e0819d8df Icons/Tx_Bear_Shield.dds?bloodmoon
   30e41dd4c0a3951a24d06812edee0570bb9291406654b0539649c7d48a338038 Icons/a/A_Nerevar_B_Shield.dds?tribunal
