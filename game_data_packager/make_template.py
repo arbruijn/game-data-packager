@@ -36,7 +36,7 @@ except ImportError:
     ON_DEBIAN = False
 
 from .data import (FileGroup, HashedFile, PackageRelation, WantedFile)
-from .game import (GameData)
+from .game import (GameData, load_games)
 from .gog import GOG
 from .steam import parse_acf
 from .unpack import (DpkgDebUnpacker, TarUnpacker)
@@ -821,6 +821,8 @@ def main():
     parser.add_argument(
         '--strip-path', action='append', dest='strip_paths', default=[],
         help='Strip a prefix from all filenames (may be repeated)')
+    parser.add_argument(
+        '--base', default=None, help='Base the template on an existing game')
     parser.add_argument('-l', '--lower', action='store_true', dest='lower',
             help='make all files lowercase')
     parser.add_argument('-e', '--execute', action='store_true', dest='execute',
@@ -834,15 +836,26 @@ def main():
     if args.execute:
         do_one_exec(args.args,args.lower)
         return
+
     if args.flacsums:
         do_flacsums(args.args[0],args.lower)
         return
 
-    game = GameData('__template__',
-        dict(
-            copyright='© 1970 FIXME',
-            packages={},
-        ))
+    if args.base is None:
+        game = GameData('__template__',
+            dict(
+                copyright='© 1970 FIXME',
+                packages={},
+            ))
+    else:
+        games = load_games(args.base)
+
+        if args.base not in games:
+            raise SystemExit('Unable to load game %r' % args.base)
+
+        game = games[args.base]
+
+    game.load_file_data()
     template = Template(game, strip_paths=args.strip_paths)
 
     # "./run make-template setup_<game>.exe gog_<game>.deb"
