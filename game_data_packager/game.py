@@ -365,6 +365,12 @@ class GameData(object):
 
             data = f.to_data(expand=expand)
 
+            for g in self.groups.values():
+                if filename in g.group_members:
+                    for attr in FileGroup.RECURSIVELY_APPLIED:
+                        if getattr(g, attr) == data.get(attr):
+                            data.pop(attr, None)
+
             if data or expand:
                 files[filename] = data
 

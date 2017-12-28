@@ -421,7 +421,7 @@ class YamlLiteral(str):
 yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
 
 class FileGroup:
-    __APPLY_TO_ALL = (
+    RECURSIVELY_APPLIED = (
         'doc', 'executable', 'ignorable', 'install_to', 'license',
         'unsuitable',
     )
@@ -431,13 +431,13 @@ class FileGroup:
         self.group_members = set()
 
         # Attributes to apply to every member of this group.
-        for attr in self.__APPLY_TO_ALL:
+        for attr in self.RECURSIVELY_APPLIED:
             setattr(self, attr, None)
 
     def apply_group_attributes(self, other):
         assert isinstance(other, WantedFile) or isinstance(other, FileGroup)
 
-        for attr in self.__APPLY_TO_ALL:
+        for attr in self.RECURSIVELY_APPLIED:
             assert hasattr(other, attr)
             value = getattr(self, attr)
 
@@ -447,7 +447,7 @@ class FileGroup:
     def to_data(self, expand=True, files=None, include_ignorable=False):
         ret = {}
 
-        for attr in self.__APPLY_TO_ALL:
+        for attr in self.RECURSIVELY_APPLIED:
             value = getattr(self, attr)
 
             if value is not None:
