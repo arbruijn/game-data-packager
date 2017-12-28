@@ -30,6 +30,7 @@ packages:
       - other documentation
       #- documentation from UTPGPatch451.tar.bz2
       - documentation from bonus packs
+      - Help/ReadMe.htm
     install:
       - unmodified UT99 assets
 
@@ -84,19 +85,6 @@ packages:
       - "shlib-with-non-pic-code usr/lib/ut99/System/*"
       - "shlib-without-PT_GNU_STACK-section usr/lib/ut99/System/*"
 
-# We know the md5sums of the files on the Game of the Year CD because they're
-# in setup.data/patch.dat, but not the sizes or sha*. This is not really a
-# problem, because we're going to verify better checksums after applying
-# the deltas anyway.
-unknown_sizes:
-  - System/BotPack.u?goty
-  - System/Editor.u?goty
-  - System/Fire.u?goty
-  - System/UMenu.u?goty
-  - System/UTBrowser.u?goty
-  - System/UTMenu.u?goty
-  - System/UWindow.u?goty
-
 files:
   ut:
     executable: true
@@ -124,6 +112,12 @@ files:
 
   ut99.gif:
     download: https://web.archive.org/web/20150410154402if_/http://openut.sourceforge.net/images/utlogo.gif
+
+  Help/ReadMe.htm:
+    alternatives:
+      - Help/ReadMe.htm?gog
+      - Help/ReadMe.htm?goty_cd
+      - Help/ReadMe.htm?ut99
 
   Maps/CityIntro.unr:
     alternatives:
@@ -453,6 +447,7 @@ files:
       - documentation in GOTY
 
       - System/OpenGlDrv.ini
+      - Help/ReadMe.htm?gog
       - Help/Unreal.ico   # in System/
       - System/UnrealEd.ini?ut99
       - Maps/CTF-HallOfGiants.unr
@@ -1058,57 +1053,72 @@ groups:
       49781     d0f939d05a67c55e61c319b309d4f505 Help/ReleaseNotes.htm?451
       50134     628b00056c9f9c8750864e7975b20bcf Help/ReleaseNotes.htm?451bWindows
       37826521  7c881fa2e95f1ded0baae3c3f878a1a2 System/BotPack.u?400
-      _         ceee208a250609b0b9862797d6b4e0a3 System/BotPack.u?goty
+      39009630  ceee208a250609b0b9862797d6b4e0a3 System/BotPack.u?goty
       6723      80bcb511e1c5f6658236edb416470761 System/Botpack.int?Windows
       56044     b94f8063e4af901c5f07777f8dd5443d System/Core.u?400
       59791     12d5d049251b57935e2bb227da1ad9f2 System/Core.u?451bWindows
+      59214     888183fbae6c344c6794abdd3654c593 System/Core.u?goty_cd
       #10012     f07cb2c51426cc9bb1e1d8d4747a48c7 System/DefUser.ini?400Windows
       #10103     0ef4e8230616a51e3f071adb26aac05e System/DefUser.ini?436Windows
+      #10042     83316baad14a8b09233dec4004b018ae System/DefUser.ini?goty_cd
       #11156     474dd1a4a05a5ce40e79f57aa6895017 System/Default.ini?400Windows
       #11364     86125634c68dda6fb391bb448fedfd7f System/Default.ini?436Windows
+      #11544     506411079ed4dcd93902286d8f600d5a System/Default.ini?goty_cd
       3403      ccdddeeacd7d8f97da72e457eef66226 System/Editor.int?400
       98657     a6ff03be4f73c1ebb526f41b4268fdb9 System/Editor.u?400
-      _         966517d2c0d0f4f40adc9aa45f17997e System/Editor.u?goty
+      126132    966517d2c0d0f4f40adc9aa45f17997e System/Editor.u?goty
       5007      a109be967ee41e1ad50c03a108316646 System/Engine.int?400Windows
       1115005   949edbb406a958ae40d8102c3c2b8162 System/Engine.u?400
+      1149560   659efcacbab279e56a2865268e0ec004 System/Engine.u?goty_cd
       14926     5d9c5be3fd83dc19546b7b119a920c05 System/Fire.u?400
-      _         a2eb6273b2159f895ca11d981770bc19 System/Fire.u?goty
+      15230     a2eb6273b2159f895ca11d981770bc19 System/Fire.u?goty
       51        92ba235cad9617f6a5a7c39d332c4815 System/GlobalStatsWeb.url
       1153      34c1faae2d21af79a45a474479f25d0c System/IpDrv.int?400
       19851     9b9be7c35a01a70cdba76b1695ea4eee System/IpDrv.u?400
+      20268     a827a0d661d42bd2e995270cf04b217e System/IpDrv.u?goty_cd
       29321     5cbfbf20b9530fc1861af5b054eb2c51 System/IpServer.u?400
+      32144     96d75ec48956bbccd52cac9345d3f66b System/IpServer.u?goty_cd
       #26522     3d6bbe8c97190ca4fbd7179df99be3f1 System/Manifest.ini?400
       #29715     a44f197d135ac07fef12e66a88799950 System/Manifest.ini?436Windows
+      #35255     d99991bf499a5ec5873ddef7e44f76d5 System/Manifest.ini?goty_cd
       51        8857c5d6f06c94fa99f33f9b4509e716 System/NetGamesUsaWeb.url
       1160      b44b34a6a23b149237ad60901bd134b0 System/OpenGlDrv.ini
       450       b922b92a0540167c22a602b23d706cdc System/SGLDrv.int?ut99
       7236      bdbc4590bcc68409e6a06b88bde6e046 System/Setup.int?400
       325301    490cb3c4c3d06f2a348d23347b499829 System/UBrowser.u?400
+      329481    9ee64563d5c126116903deec1705ad20 System/UBrowser.u?goty_cd
       1898675   3c1c111f87e17ad8ae669d6bca3fb907 System/UMenu.u?400
       1891768   162229f20b42bd85170f014023162917 System/UMenu.u?436Linux
       1904411   bbec875a92f258bf01f07638fe29baff System/UMenu.u?436Windows
-      _         f22893d291919fd958e8a7d55cb6a15f System/UMenu.u?goty
+      1901635   f22893d291919fd958e8a7d55cb6a15f System/UMenu.u?goty
       11377     2db554244fecc47666538696852a7461 System/UTBrowser.u?400
-      _         174aa18945c446ea05e1954c4f2bea2c System/UTBrowser.u?goty
+      13851     174aa18945c446ea05e1954c4f2bea2c System/UTBrowser.u?goty
       4692290   be6c986f0b2bdd3cf255864f529dd60f System/UTMenu.u?400
-      _         0aeef912d4d1b839096e60f6f7f268b3 System/UTMenu.u?goty
+      4723939   0aeef912d4d1b839096e60f6f7f268b3 System/UTMenu.u?goty
       104560    d945e10be850d3bc8f9e41a1f8f160e2 System/UTServerAdmin.u?400
+      105353    b124d0752d30087c3e975c78eb37af59 System/UTServerAdmin.u?goty_cd
       28139     047e0c9186c1a3729f25ac12e98bc2ea System/UWeb.u?400
+      28392     788df6b7e09becd91f58adea9927bab0 System/UWeb.u?goty_cd
       644121    2129326bc0967504b809a85a0f46e1ca System/UWindow.u?400
-      _         34d10ef55b8778e1a9239790ad7b22d1 System/UWindow.u?goty
+      650600    34d10ef55b8778e1a9239790ad7b22d1 System/UWindow.u?goty
       237613    fc723b9469fef8b1ca73ad950ab34004 System/UnrealTournament.icd
       #11156     474dd1a4a05a5ce40e79f57aa6895017 System/UnrealTournament.ini?400
       #11364     86125634c68dda6fb391bb448fedfd7f System/UnrealTournament.ini?436Windows
+      #11544     506411079ed4dcd93902286d8f600d5a System/UnrealTournament.ini?goty_cd
       56        d550a7e658da8791cb623f83216a9bd1 System/UnrealTournamentWeb.url
       10012     f07cb2c51426cc9bb1e1d8d4747a48c7 System/User.ini?400
       10023     e3560ee5ffd27febaee6cf92cc2a1ecf System/User.ini?436Windows
+      10042     83316baad14a8b09233dec4004b018ae System/User.ini?goty_cd
       2091      a165a37efcab867be0e1f33428e5321d System/Window.int?ut99
       72405     1d518d6d916c1efc8dbad02de88d1de3 System/de.u?bp2
       232       78a4bf347f322fa804c80ae3f4025084 System/mplaynow.ini
       1620      ea1396dd9f6858e6126ada79debab0ed System/mput.mpi
       76003     55297a4ecd0bf8aadd6af8ac8e3e83ea System/multimesh.u?bp1
+      76527     6b29721bb6710fdb0d1d341dae22368e System/multimesh.u?goty_cd
       453755    8c45b948d85a5606680b8cc0565984b9 System/relics.u?bp1
+      455350    4c7daf2874c5f9d3235f92d2d4cbe652 System/relics.u?goty_cd
       538619    e3f9a6d5b0cd7eced8ddb7d68ab6f58e Textures/credits.utx?Windows
+      1469689   90c0fb3b2f01b74a4f0eda5ffd51b46d Textures/credits.utx?goty_cd
       4560      8557aedc343bca84bc1be521277f2169 Web/current_console_log.uhtm?436
       524       b84b39067808de6443c7ed27cf66ac10 Web/current_console_send.uhtm?436
       4638      859e4fa06c2e41a2debfa602982c9356 Web/current_game.uhtm?436
@@ -1152,6 +1162,9 @@ groups:
 
   alternatives:
     group_members: |
+      25266     8d40b678216fd50c5139c42daa308145 Help/ReadMe.htm?gog
+      18382     8acdfd6f721e4a27239568ca97d3674e Help/ReadMe.htm?ut99
+      24701     cca9f6fe560c665b702ad194d5a0a4b3 Help/ReadMe.htm?goty_cd
       3320481   fdeb50aa61babaf52915f05ca8d98c92 Maps/CTF-High.unr?bp3
       2429842   93cd38c58f6a66bc116b889490accff9 Maps/CityIntro.unr?400
       2452871   b0f2b5b67769238ba0a10656cf2105bc Maps/CityIntro.unr?432-goty
@@ -1168,7 +1181,6 @@ groups:
       29288     8867c7a02e4b3156c2b9f17473e45a9b Help/UnrealTournamentSetupLogo.bmp
 
       62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico?gog
-      25266     8d40b678216fd50c5139c42daa308145 Help/ReadMe.htm?goty
 
       # same as in Unreal
       2238      5d43577992961a72789d3364f692d923 Help/Unreal.ico
@@ -1177,7 +1189,6 @@ groups:
   other documentation:
     doc: true
     group_members: |
-      18382     8acdfd6f721e4a27239568ca97d3674e Help/ReadMe.htm?ut99
       _         _                                README?436Linux
 
   files in both 436 Linux installers:
@@ -1458,7 +1469,8 @@ sha1sums: |
   c801d152a6935376ea15046454d10db7f0496d5c Help/InoxxPack.txt
   0de991012bfcd6f01c796b4ee8e8a0ebce610298 Help/Logo.bmp
   513e9e23d8d60c5d61431929e4d6484e487a708b Help/MPlayer.ico
-  2057aebbe1ecf0c88d9fdcf756a808f116499d78 Help/ReadMe.htm?goty
+  2057aebbe1ecf0c88d9fdcf756a808f116499d78 Help/ReadMe.htm?gog
+  7914403f5a8d7a21c568228dea4ffa3062e13360 Help/ReadMe.htm?goty_cd
   116f31ae8936a39b422f5a1afe4da6a5fa4caacf Help/ReadMe.htm?ut99
   #690cbb7743186e0fe389331902d7787f68923373 Help/ReleaseNotes.htm?436
   ee0ef66338091d08df41f512049af20ac0168b6c Help/ReleaseNotes.htm?451
@@ -1635,6 +1647,7 @@ sha1sums: |
   ef32cadcb105f1209b91ec68e8e5a395a884c783 System/BossSkins.int
   #95e658174255e08e03e8a004e5ba422c08f7acb3 System/BotPack.u?400
   b1365300c9b4111d30159f64e57628257fffd172 System/BotPack.u?436
+  c797950d1750f241231304488771ded6aa28e0e0 System/BotPack.u?goty
   26baf3fe1a1c3a79e772284d7c9a4382cee812e7 System/Botpack.int?436Linux
   180fe9212f24279063fd85255f4b447fb6ca1eca System/Botpack.int?Windows
   85b238835e154fa2de0c767a9d5923f5a32e3dc7 System/CommandoSkins.int
@@ -1654,6 +1667,7 @@ sha1sums: |
   #f607bbf8aab53521ce5a78d3b5108ee67641aeda System/Editor.so?436
   b2d8674addf451259919b198f062e3bebe8e55b5 System/Editor.so?451
   fe23f966ccd0a11c67cfc7a692b0010a9cb59613 System/Editor.u?436
+  ce71746aef3c2c7d5d2a86087c37c7117ecc24f9 System/Editor.u?goty
   #159647cffa840964f2622bead51e04c0860958b9 System/Engine.int?436Linux
   #90da2cf20ad59fc8bfdcdfb69a7c64e9b9e4e5e6 System/Engine.int?436Windows
   a174cd50823bf8d9d09c99e388a12a552f24b206 System/Engine.int?451
@@ -1667,6 +1681,7 @@ sha1sums: |
   #2830ae61c8461db908d700379c5ff8abdb3f23af System/Fire.so?436
   82edec38c7da7e384b083f118d3ca77ba7ee2bbe System/Fire.so?451
   40bd4072fe0714d33e6c2e59ed48a8b2bf86de6a System/Fire.u?436
+  63037cbab996d642c7d2e5f3e38ee11d4228f09e System/Fire.u?goty
   #ec098f9ab1f0f817adce18c43c72f6e71bc6ef6a System/GlideDrv.int?...
   481c1b8875494e781ebebf75376cf3d4ab154a0a System/GlideDrv.int?436Linux
   f4d77cc4d2824322b08ef85a00429d04472f10cc System/GlideDrv.so?436
@@ -1721,10 +1736,13 @@ sha1sums: |
   179efe0e3ae2b5b76545be5bde95629ef36eb3dd System/UMenu.u?436Linux
   11812eb075e8002afc6165f16b92943af61106d6 System/UMenu.u?436Windows
   3130aacf142e5d358a49464f9a26004ab69d608d System/UMenu.u?gog
+  47bd757eb6d2517d93a49a8bec5b44a71b800ffb System/UMenu.u?goty
   841d36e4b91bf41487c3407ae0e5274e05eea342 System/UTBrowser.u?436
+  ac50cf40aceddc4cd4e3b6d26522f96a439dd803 System/UTBrowser.u?goty
   dec023776e5425a4cdcd47d0bbfb7f10c5445f12 System/UTMenu.int?400
   e1ea7af0612e85e63c6286de11c467395d643645 System/UTMenu.int?goty
   842703128692b80f4d6be8f63328f66de7ad7053 System/UTMenu.u?436
+  3cf94c98cd08ff97812ce50a9bd273bdefb74131 System/UTMenu.u?goty
   7713159980b4eef6abf5ad7e9c9a0730c1f032ff System/UTServerAdmin.int
   #097da01c978260c57bddad3a2e26581269c7a1c6 System/UTServerAdmin.u?436
   0617e1ff860bfee2cf4dd77929f93088ce803f7c System/UTServerAdmin.u?451Linux
@@ -1734,6 +1752,7 @@ sha1sums: |
   #afa6ff0391a4573abe5e6a489b53c89e0879b138 System/UWeb.u?436
   9ac7460171335ea78f051a8400b1471508c299fa System/UWeb.u?451Linux
   ac38f7cbcfe3b9eb3ee6ac82d6c349641f74a052 System/UWindow.u?436
+  3ef90b2f55a2dfa3b9a32a45e5a2b1b3ba54c23d System/UWindow.u?goty
   f94f8200dd677011cdc12028b42ba8c86266eaed System/Unreal.int
   #008f271c6a23bcf35a8bedc9916b4cd8abcb6460 System/UnrealEd.exe?436
   306aeaf91e513af3e4ad0266049f098a038cbfe2 System/UnrealEd.ini?ut99
@@ -1942,6 +1961,7 @@ sha1sums: |
   0fccbdb90ff545374eaff587566323f818f40397 Textures/credits.utx?436Linux
   3231955b3e11f54bb92accd6a0f668fc615afd4e Textures/credits.utx?Windows
   32ad627feffdc6cf5296e210390f0ae45bdc9b8c Textures/credits.utx?goty
+  36ee5db33b15cdaf6131011229884997817d6cd9 Textures/credits.utx?goty_cd
   3e4d9d704dcee901a13bca99d27b8dd1988384ad Textures/eol.utx
   1ffd65e75842903d66542de085cf19de23a6f3fb Textures/noxxpack.utx
   8608a2bd4f03c3936adf04f6e11dc4183228ad90 Textures/of1.utx
@@ -2142,7 +2162,8 @@ sha256sums: |
   416464d3861a3fce733c9be4e1ad8063c5534e823c05bcc5006a7cdebb306115 Help/InoxxPack.txt
   33b9b7a90361328472b5c6a3f10496e52a6ea60750f228afa85015e66d81e0d4 Help/Logo.bmp
   a5f9f3dc231774e3bbc79900a05f2b66c7aaf1ecc9794d06bd7a8217719400c8 Help/MPlayer.ico
-  b07f79d86b7a2c2d72c0372e3a96b137c54137536539ab14eb110866861fb8cc Help/ReadMe.htm?goty
+  b07f79d86b7a2c2d72c0372e3a96b137c54137536539ab14eb110866861fb8cc Help/ReadMe.htm?gog
+  af40083db5d674dbc971d9fb0cd7bb4c4a408ee30472dbf5ff5dbb2ada10be24 Help/ReadMe.htm?goty_cd
   e79b63c9d310d3a76a751f04ee369253e0dff025d7c548b67ade9dcf8d4c212d Help/ReadMe.htm?ut99
   #d8cb3718055081eb01529dc1822420d8f11551d539637cfe2daf92c469f21b3f Help/ReleaseNotes.htm?436
   b042b59912603f2e9ec5775ab8d70e6f9a97022773bc4baca1efcc69aaddc95f Help/ReleaseNotes.htm?451
@@ -2317,6 +2338,7 @@ sha256sums: |
   65b2bddbc835dc50690a906572b6ce6665553d220a85fbd9a3655e100efdbbce System/Audio.so?436
   584d7ff290e6b1d612ed91f669425843ea260c5030c12d0e0a1204d4d485a357 System/BossSkins.int
   9e21d633254b9bb6fb263cf6d620b81e680e63dc2da0922cab61432d00a6c5ae System/BotPack.u?436
+  101127c7025bdbfd1a0d6fc5856ed93784e7f1da653b9b108c7ed3638acd20c7 System/BotPack.u?goty
   1d3ba5c53b90c2299b265f53a8ac70b48244d5108c77bab33d9034b38472278b System/Botpack.int?436Linux
   947d6642ba710d2b1dd783dece881bf0aad596abeecf49dd7bb0ea0286ebd992 System/Botpack.int?Windows
   a28600459aa6b37b385846476ecfe04a8f253b33f0030097586c1bca22585148 System/CommandoSkins.int
@@ -2334,6 +2356,7 @@ sha256sums: |
   #3a5f4dc6e9f97bc453f51a36eefbbf03a17b13ec38514ad73921868602263450 System/Editor.so?436
   b2545df317721ece1480f8cdb8dd5845fc05e0609a13100cc3dfb582f994e41d System/Editor.so?451
   f00dbb378b0a346b9969cf09d8ab2c1fa8cd8bc6e1faed0eb3122332b6422671 System/Editor.u?436
+  f7b013b598cf6b5de220f73ae4eb95d64af6a7c3d493aee32bd18122dc77213d System/Editor.u?goty
   #bd09b36f959bc2e2d0fe3f1c5a2d8f10e017225d3f5894deb96c95835328b631 System/Engine.int?436Linux
   #057b2fd34d184b1e68ad515d80b30e46042468e6615760c001a894bf34cff48d System/Engine.int?436Windows
   65402b04528ba141737f8935c735760f7966ed4c779da2a48225d52f2826559d System/Engine.int?451
@@ -2347,6 +2370,7 @@ sha256sums: |
   #7409f77fab0884b83471140119af3cff539230c66aa72b12809f4150694cd736 System/Fire.so?436
   e16426e8e6938274dcf042b546f72099962fabf939719d28798baa14a1132d15 System/Fire.so?451
   9f5ed0bf586a08190adfe00b9aa7a9d3c396f8b3bd905e059dacf887309068f6 System/Fire.u?436
+  62fa5b7e13e80707e67496dd413fbfcf91b393ddc5224e06fd89ba7a18ada038 System/Fire.u?goty
   #154e91d840eb83ea6666f7e0de77214f5aeb74da76ebd8a8ced0b296fe502e88 System/GlideDrv.int?...
   9a14f9f4746a33655da4cac040f0479f628944b84ad89fb55e2dfd9a359dc158 System/GlideDrv.int?436Linux
   f1484938a8a43f14083acafb99c11984c848c54152606a5ec919ba5e94c41d0a System/GlideDrv.so?436
@@ -2401,10 +2425,13 @@ sha256sums: |
   5316fc6befc8109bde9ea636ef8dcf03b282cde13e278d4ceb06a272181adc73 System/UMenu.u?436Linux
   4bf87b70ab0c4e956f8b999b6d62d9b400c215ee5bb397a4c5cb119982a7ccb4 System/UMenu.u?436Windows
   790373cabc92ff997bd66338c85e46460747f3a6b59d30291549801a05a6de0a System/UMenu.u?gog
+  38271d8a600e45668234d5a43a8bef60c281af2e5d4d9d6182cdc9b58cffaa4f System/UMenu.u?goty
   fb34614abddd5a26e70389049e7ace9d1fee0c05e4358e9783edbd9871636e84 System/UTBrowser.u?436
+  574ee833c869c6b387e829bc9609c17ba805f2f0fa6fb18651a1c90976ed20ca System/UTBrowser.u?goty
   85b4e9c421d7acbf2ce44fa926aadd32a4adae3b43bbca7630985ca0987b3eea System/UTMenu.int?400
   6205e869b601b717580c3e75b4b38da396b5d8939e1a07aa7f1a4d14bbb352cc System/UTMenu.int?goty
   2a25c8cc42968f19ab20771321f45800ed91c4f30c7efe2606b664ae609b2aa9 System/UTMenu.u?436
+  d2350634d009b8c0b76157612201eb8c57b4f80bf012bd6fb104e7b9f927fde5 System/UTMenu.u?goty
   5c6833d053b6f3ee1b1c524732e98a593828e7e767d9d01ece977394a5c58984 System/UTServerAdmin.int
   #f1d7712ebd97f9fd888f2e6dc7039f895adda3045e7958c74bfcda48f9a57287 System/UTServerAdmin.u?436
   16d964acd79dd3a14132edb19bde1c61a3bf51ba6cce626e32ae705de4946fa2 System/UTServerAdmin.u?451Linux
@@ -2414,6 +2441,7 @@ sha256sums: |
   #2894fed3aa57d27f8c6d4150a8e5afae2cd1d310446f81d6f411ce4762a51362 System/UWeb.u?436
   b411806c350f40c9cb727cd3c3261889d0b0276404355f4909411f763c36fc5f System/UWeb.u?451Linux
   dc80f17fa6ac8d3515ef1b597ab12eef6e05ec671248325b293e633be3a17883 System/UWindow.u?436
+  0a4e185da507717170c46cd2689f260293fa732f37992ca33199255b9322c3a2 System/UWindow.u?goty
   80f2969bb2fb7736c8aece4a86c91d47d43466669d6454f214e6bc40a4c81ed8 System/Unreal.int
   #9284e9441c88e539e6c7a5567c4eb160f4afd7ba41419380ee4126cef49dc988 System/UnrealEd.exe?436
   56410ac72fb186f815eab3cfccc2338b00690b7d0c9558d853a1496bc7eb2422 System/UnrealEd.ini?ut99
@@ -2591,6 +2619,7 @@ sha256sums: |
   8b5b887004bd6a201e9624133ae2d4a86b22464abe27d3fb5ac9ecf011273296 Textures/credits.utx?436Linux
   e9b2af74b01f23947383ba3c93f85721d822eb2db3a39cf573f0d2a1a1f5f74a Textures/credits.utx?Windows
   8d8abc29adf6a2c2cd96b66f8c34e14b712818553cae470da22dc58f8e830d4b Textures/credits.utx?goty
+  6e68b638d9f1cf09316aadd7795a7ce04cce29cee351086ab633d8f5abfc0c51 Textures/credits.utx?goty_cd
   6b3d4d3992931a97e0f1766f89c587c016c54e91abba1c2da43b446d2f315760 Textures/eol.utx
   5cff24f22b3f5682fefeec9fb21860fedb40c70c26dbe2689543ca44391d628a Textures/noxxpack.utx
   8d97b5d592105e0278dee3f95861765acf6c288540a5a306e169cb570b889cf4 Textures/of1.utx
