@@ -151,12 +151,10 @@ if __name__ == '__main__':
         with open('out/%s-unexpanded.txt' % name, 'w') as writer:
             writer.write(json_to_json_unexpanded)
 
-        json_to_json_games = {}
         # JSON is a subset of YAML so we can treat this as if YAML
-        load_game(
-            False, json_to_json_games, 'out/%s-unexpanded.txt' % name,
+        json_to_json_game = load_game(
+            False, 'out/%s-unexpanded.txt' % name,
             None, name=name, yaml_file='out/%s-unexpanded.txt' % name)
-        json_to_json_game = json_to_json_games[name]
         json_to_json_game.load_file_data()
 
         json_to_json_to_data = json_to_json_game.to_data()

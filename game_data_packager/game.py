@@ -1091,7 +1091,11 @@ def load_games(game='*', datadir=DATADIR, use_vfs=True):
         if os.path.basename(yamlfile).startswith('launch-'):
             continue
 
-        load_game(progress, games, yamlfile, None, yaml_file=yamlfile)
+        name = os.path.basename(yamlfile)
+        assert name.endswith('.yaml'), yamlfile
+        name = name[:-5]
+
+        games[name] = load_game(progress, yamlfile, None, yaml_file=yamlfile)
 
     if use_vfs:
         if isinstance(use_vfs, str):
@@ -1103,20 +1107,23 @@ def load_games(game='*', datadir=DATADIR, use_vfs=True):
             if game == '*':
                 for entry in zf.infolist():
                     if entry.filename.endswith('.json'):
-                        if entry.filename[:-5] in games:
+                        name = entry.filename[:-5]
+
+                        if name in games:
                             # shadowed by a YAML file
                             continue
 
                         jsonfile = '%s/%s' % (zip, entry.filename)
                         jsondata = zf.open(entry).read().decode('utf-8')
-                        load_game(progress, games, jsonfile, jsondata)
+                        games[name] = load_game(progress, jsonfile, jsondata)
             elif game in games:
                 # shadowed by a YAML file
                 pass
             else:
                 jsonfile = game + '.json'
                 jsondata = zf.open(jsonfile).read().decode('utf-8')
-                load_game(progress, games, '%s/%s' % (zip, jsonfile), jsondata)
+                games[game] = load_game(
+                        progress, '%s/%s' % (zip, jsonfile), jsondata)
     else:
         vfs = os.path.join(DATADIR, 'vfs')
 
@@ -1124,19 +1131,21 @@ def load_games(game='*', datadir=DATADIR, use_vfs=True):
             vfs = DATADIR
 
         for jsonfile in glob.glob(os.path.join(vfs, game + '.json')):
-            if os.path.basename(jsonfile[:-5]) in games:
+            name = os.path.basename(jsonfile[:-5])
+
+            if name in games:
                 # shadowed by a YAML file
                 continue
 
             jsondata = open(jsonfile, encoding='utf-8').read()
-            load_game(progress, games, jsonfile, jsondata)
+            games[name] = load_game(progress, jsonfile, jsondata)
 
     if progress:
         print('\r%s\r' % (' ' * (len(games) // 4 + 1)), end='', flush=True, file=sys.stderr)
 
     return games
 
-def load_game(progress, games, filename, content, name=None, yaml_file=None):
+def load_game(progress, filename, content, name=None, yaml_file=None):
         if progress:
             animation = ['.','-','*','#']
             modulo = int(load_game.counter) % len(animation)
@@ -1170,10 +1179,12 @@ def load_game(progress, games, filename, content, name=None, yaml_file=None):
                 assert 'game_data_packager.games' in e.msg, e
                 game_data_constructor = GameData
 
-            games[name] = game_data_constructor(name, data)
+            game = game_data_constructor(name, data)
 
             if yaml_file is not None:
-                games[name].yaml_file = yaml_file
+                game.yaml_file = yaml_file
+
+            return game
         except:
             print('Error loading %s:\n' % filename)
             raise
