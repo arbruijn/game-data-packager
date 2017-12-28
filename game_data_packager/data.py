@@ -930,17 +930,20 @@ class Package(object):
                 for name in self.optional:
                     if name in groups:
                         f = groups[name]
-                    else:
+                    elif name in files:
                         f = files[name]
+                    else:
+                        # can't distinguish
+                        f = None
 
-                    if f.license:
+                    if f is not None and f.license:
                         licenses.add(f.name)
 
-                    if f.doc:
+                    if f is not None and f.doc:
                         docs.add(f.name)
 
-                    if not f.doc and not f.license:
-                        optional.add(f.name)
+                    if f is None or not (f.doc or f.license):
+                        optional.add(name)
 
             else:
                 # can't distinguish between docs, licenses and others
