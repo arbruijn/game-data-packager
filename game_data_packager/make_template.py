@@ -139,12 +139,13 @@ def is_runtime(path):
     return False
 
 class Template:
-    def __init__(self, game):
+    def __init__(self, game, strip_paths=()):
         self.game = game
         self.plugin = None
         self.gog = dict()
 
         self.data = dict()
+        self.strip_paths = strip_paths
 
         self.has_dosbox = False
 
@@ -272,6 +273,10 @@ class Template:
         else:
             # We are creating a new WantedFile
             assert existing is None
+
+            for prefix in self.strip_paths:
+                if out_name.startswith(prefix + '/'):
+                    out_name = out_name[len(prefix) + 1:]
 
             if out_name not in self.game.files:
                 pass
@@ -826,6 +831,9 @@ def main():
                 'based on an existing .deb file or installed directory',
             prog='game-data-packager guess-contents')
     parser.add_argument('args', nargs='+', metavar='DEB|DIRECTORY|FILE')
+    parser.add_argument(
+        '--strip-path', action='append', dest='strip_paths', default=[],
+        help='Strip a prefix from all filenames (may be repeated)')
     parser.add_argument('-l', '--lower', action='store_true', dest='lower',
             help='make all files lowercase')
     parser.add_argument('-e', '--execute', action='store_true', dest='execute',
@@ -848,7 +856,7 @@ def main():
             copyright='© 1970 FIXME',
             packages={},
         ))
-    template = Template(game)
+    template = Template(game, strip_paths=args.strip_paths)
 
     # "./run make-template setup_<game>.exe gog_<game>.deb"
     # will merge files lists
