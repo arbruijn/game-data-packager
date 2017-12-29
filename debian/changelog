@@ -3,11 +3,24 @@ game-data-packager (56) UNRELEASED; urgency=medium
   * Support for new languages and versions:
     - Laura Bow2 - The Dagger of Amon Ra: add description
       of GOG.com archive; fix autodownloading [adetiste]
+    - morrowind: GOG.com archive (Closes: #882491) [smcv]
+    - morrowind: Official "plugins" (free addons), provided by GOG but
+      also available separately from Bethesda's CDN [smcv]
   * Enhancements and bug fixes:
     - brokensword25: Mark as a fan-made game [smcv]
     - Fix a typo in previous changelog entry [adetiste]
     - Add missing bug reference for #876321 in previous changelog entry
       [adetiste]
+    - Make `g-d-p make-template` able to merge new versions into existing
+      games (the result is very rough and will usually need editing, but
+      is much less tedious than doing the merge by hand) [smcv]
+    - Enhance `g-d-p make-template` to produce more informative templates
+      (in particular listing multiple directories provided on the command
+      line as separate groups), and share more code with the rest of
+      g-d-p [smcv]
+    - Teach `g-d-p make-template` to be able to load templates produced
+      by earlier versions (sometimes with some prior editing) when the
+      files from which the template was produced are not available [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
