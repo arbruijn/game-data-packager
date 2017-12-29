@@ -11,6 +11,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - Fix a typo in previous changelog entry [adetiste]
     - Add missing bug reference for #876321 in previous changelog entry
       [adetiste]
+    - `g-d-p make-template` now appears in --help output [smcv]
     - Make `g-d-p make-template` able to merge new versions into existing
       games (the result is very rough and will usually need editing, but
       is much less tedious than doing the merge by hand) [smcv]

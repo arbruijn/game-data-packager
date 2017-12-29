@@ -16,7 +16,6 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-import argparse
 import logging
 import os
 import subprocess
@@ -930,29 +929,7 @@ def do_flacsums(destdir, lower):
 
     print("\n#processed %i .wav and %i .fla[c] files" % (done_wav, done_flac))
 
-def main():
-    parser = argparse.ArgumentParser(
-            description='Produce a template for game-data-packager YAML ' +
-                'based on an existing .deb file or installed directory',
-            prog='game-data-packager guess-contents')
-    parser.add_argument('args', nargs='*', metavar='DEB|DIRECTORY|FILE')
-    parser.add_argument(
-        '--strip-path', action='append', dest='strip_paths', default=[],
-        help='Strip a prefix from all filenames (may be repeated)')
-    parser.add_argument(
-        '--base', default=None, help='Base the template on an existing game')
-    parser.add_argument(
-        '--template', action='append', dest='templates', default=[],
-        help='Load pre-generated templates')
-    parser.add_argument('-l', '--lower', action='store_true', dest='lower',
-            help='make all files lowercase')
-    parser.add_argument('-e', '--execute', action='store_true', dest='execute',
-            help='run this game through strace and see which files from '
-                 '/usr/share/games or /usr/local/games are needed')
-    parser.add_argument('-f', '--flacsums', action='store_true', dest='flacsums',
-            help='compute "flacsums" from .wav files')
-    args = parser.parse_args()
-
+def main(args, games):
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1
     if args.execute:
         do_one_exec(args.args,args.lower)
