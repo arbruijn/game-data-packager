@@ -431,8 +431,6 @@ Depends:
  ${misc:Depends},
 Suggests:
  quake3-team-arena-data,
-Recommends:
- x11-utils | zenity | kde-baseapps-bin,
 Description: Quake III Arena menu entry and launcher scripts
  This package contains a launcher script and menu entry to play
  Quake III Arena or Quake III: Team Arena with the ioquake3 engine.

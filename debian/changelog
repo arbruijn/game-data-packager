@@ -8,6 +8,8 @@ game-data-packager (56) UNRELEASED; urgency=medium
       also available separately from Bethesda's CDN [smcv]
   * Enhancements and bug fixes:
     - brokensword25: Mark as a fan-made game [smcv]
+    - quake3: Drop Recommends for xmessage|zenity|kdialog, no longer
+      invoked directly from code in this package [smcv]
     - Fix a typo in previous changelog entry [adetiste]
     - Add missing bug reference for #876321 in previous changelog entry
       [adetiste]
