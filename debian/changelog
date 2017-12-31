@@ -30,6 +30,8 @@ game-data-packager (56) UNRELEASED; urgency=medium
       + Override dh_installsystemd instead of dh_installinit,
         dh_systemd_enable and dh_systemd_start
       + Rely on dh_installsystemd to install instanced systemd units
+    - d/rules: Use dh_missing --fail-missing instead of dh_install
+      --fail-missing [smcv]
     - d/control: Wrap and sort Suggests [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
