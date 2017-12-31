@@ -26,6 +26,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
       files from which the template was produced are not available [smcv]
     - Skip memory-hungry check_equivalence.py during Debian package build
       [smcv]
+    - Add autopkgtests [smcv]
   * Internal changes:
     - Declare compliance with Debian Policy 4.1.3 [smcv]
     - Use debhelper compat level 11 [smcv]

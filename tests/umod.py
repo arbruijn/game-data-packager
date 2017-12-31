@@ -16,8 +16,14 @@
 # /usr/share/common-licenses/GPL-2.
 
 import io
+import os
 import struct
+import sys
 import unittest
+
+if 'GDP_UNINSTALLED' not in os.environ:
+    sys.path.insert(0, '/usr/share/game-data-packager')
+    sys.path.insert(0, '/usr/share/games/game-data-packager')
 
 from game_data_packager.unpack.umod import Umod
 

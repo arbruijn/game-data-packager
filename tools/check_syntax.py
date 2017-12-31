@@ -16,7 +16,12 @@
 # /usr/share/common-licenses/GPL-2.
 
 import os
+import sys
 import yaml
+
+if 'GDP_UNINSTALLED' not in os.environ:
+    sys.path.insert(0, '/usr/share/game-data-packager')
+    sys.path.insert(0, '/usr/share/games/game-data-packager')
 
 from game_data_packager.game import load_games
 from game_data_packager.util import ascii_safe

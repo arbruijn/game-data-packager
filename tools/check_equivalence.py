@@ -23,6 +23,10 @@ import time
 import yaml
 from contextlib import suppress
 
+if 'GDP_UNINSTALLED' not in os.environ:
+    sys.path.insert(0, '/usr/share/game-data-packager')
+    sys.path.insert(0, '/usr/share/games/game-data-packager')
+
 from game_data_packager.game import (load_games, load_game)
 from game_data_packager.util import ascii_safe
 
