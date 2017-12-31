@@ -36,6 +36,8 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - d/rules: Use dh_missing --fail-missing instead of dh_install
       --fail-missing [smcv]
     - d/control: Wrap and sort Suggests [smcv]
+    - d/copyright: Use Comment for dual-license grant to avoid lintian
+      warnings about a license being redefined [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
