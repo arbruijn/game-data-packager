@@ -39,42 +39,29 @@ Depends:
 Recommends:
  game-data-packager-runtime,
 Suggests:
-# to install packages
-	gdebi | gdebi-kde,
-# for quake music and quake2 music
-	cdparanoia, vorbis-tools,
-# Doom 2 Master Levels, Quake, Spear Of Destiny demo
-	lhasa | jlha-utils | lzh-archiver,
-# for quake2 mission packs
-	binutils, make, gcc,
-# for lgeneral
-	lgc-pg,
-# for wolf3d demo
-	dynamite (>= 0.1.1-2),
-# for wolf3d v1.2
-	unzip,
-# for 100+ gog.com games
-	innoextract, lgogdownloader,
-# for Quake 1/2/3, Doom, Wolf3d...
-	steam, steamcmd,
-# for Doom3
-	p7zip-full,
-# for Jedi Academy (demo), Arx Fatalis
-	unshield,
-# for Descent 1
-	arj,
-# for Arx Fatalis
-	cabextract,
-# for Arx Fatalis
-	unace-nonfree,
-# for Arx Fatalis
-	unrar,
-# for I have no mouth and I must scream
-        unar,
-# for Unreal Tournament and potentially other Loki Games releases
-	xdelta,
-# for Unreal
-	gir1.2-gdkpixbuf-2.0,
+ arj,
+ binutils,
+ cabextract,
+ cdparanoia,
+ dynamite (>= 0.1.1-2),
+ gcc,
+ gdebi | gdebi-kde,
+ gir1.2-gdkpixbuf-2.0,
+ innoextract,
+ lgc-pg,
+ lgogdownloader,
+ lhasa | jlha-utils | lzh-archiver,
+ make,
+ p7zip-full,
+ steam,
+ steamcmd,
+ unace-nonfree,
+ unar,
+ unrar,
+ unshield,
+ unzip,
+ vorbis-tools,
+ xdelta,
 Breaks:
  lgogdownloader (<< 2.26-1~),
 Architecture: all
