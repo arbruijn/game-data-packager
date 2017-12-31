@@ -62,15 +62,10 @@ override_dh_install:
 override_dh_installdocs:
 	dh_installdocs -XTODO
 
-override_dh_installinit:
-	dh_installinit -pquake4-server --noscripts
-	dh_installinit -petqw-server --noscripts
-	dh_installinit --remaining-packages
-
-override_dh_systemd_enable:
-	dh_systemd_enable -pquake4-server --no-enable
-	dh_systemd_enable -petqw-server --no-enable
-	dh_systemd_enable --remaining-packages
+override_dh_installsystemd:
+	dh_installsystemd -pquake4-server --no-enable --no-start
+	dh_installsystemd -petqw-server --no-enable --no-start
+	dh_installsystemd --remaining-packages
 
 override_dh_python3:
 	dh_python3

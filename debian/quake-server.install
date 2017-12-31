@@ -1,4 +1,3 @@
-debian/quake-server@.service lib/systemd/system
 debian/q1/server.cfg /etc/quake-server
 usr/games/quake-server
 usr/share/games/game-data-packager-runtime/launch-quake-server.json

@@ -1,5 +1,4 @@
 debian/q3/server.cfg etc/quake3-server
-debian/quake3-server@.service lib/systemd/system
 usr/games/quake3-server
 usr/share/games/game-data-packager-runtime/launch-quake3-server.json
 usr/share/games/quake3/gdp_launcher_version.py

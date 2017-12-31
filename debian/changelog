@@ -26,6 +26,10 @@ game-data-packager (56) UNRELEASED; urgency=medium
       files from which the template was produced are not available [smcv]
   * Internal changes:
     - Declare compliance with Debian Policy 4.1.3 [smcv]
+    - Use debhelper compat level 11 [smcv]
+      + Override dh_installsystemd instead of dh_installinit,
+        dh_systemd_enable and dh_systemd_start
+      + Rely on dh_installsystemd to install instanced systemd units
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
