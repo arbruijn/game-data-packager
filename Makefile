@@ -342,6 +342,14 @@ distclean: clean
 	rm -f configure.mk config.status
 
 check:
+	set -e; \
+	for x in tests/*.py tools/check_equivalence.py tools/check_syntax.py; do \
+		case "$$x" in \
+			(*/__init__.py) \
+				continue;; \
+		esac; \
+		ln -sf ../../"$$x" debian/tests/"$$(basename "$${x%.py}" | tr _ -)"; \
+	done
 	LC_ALL=C.UTF-8 $(PYFLAKES3) game_data_packager/*.py game_data_packager/*/*.py runtime/*.py tests/*.py tools/*.py || :
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tests/deb.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tests/hashed_file.py
