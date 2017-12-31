@@ -264,7 +264,6 @@ def run_command_line():
     mt_parser.add_argument(
         '-f', '--flacsums', action='store_true', dest='flacsums',
         help='compute "flacsums" from .wav files')
-    args = parser.parse_args()
 
     config = read_config()
     parsed = argparse.Namespace(
