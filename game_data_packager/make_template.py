@@ -34,7 +34,7 @@ except ImportError:
     from distutils.version import LooseVersion as Version
     ON_DEBIAN = False
 
-from .data import (FileGroup, HashedFile, PackageRelation, WantedFile)
+from .data import (HashedFile, PackageRelation, WantedFile)
 from .game import (GameData, load_game, load_games)
 from .gog import GOG
 from .steam import parse_acf
@@ -336,18 +336,18 @@ class Template:
         return self.add_hashed_file(path, hf,
             out_name=out_name, lang=lang,
             parent_unpacker=parent_unpacker, size=size,
-            is_plain_file=is_plain_file, unpack=unpack, opened=opened)
+            is_plain_file=is_plain_file, unpack=unpack, opened=opened,
+            ignorable=ignorable)
 
     def add_hashed_file(self, path, hf, *, out_name=None, lang=None,
             parent_unpacker=None, size=None, unpack=False,
-            is_plain_file=False, opened=None):
+            is_plain_file=False, opened=None, ignorable=False):
         if out_name is None:
             out_name = path
 
         result = None
         existing = None
         match_path = '/' + path.lower()
-        ignorable = False
 
         # TODO: This resembles PackagingTask.consider_file()
         # and PackagingTask.use_file()
@@ -414,9 +414,6 @@ class Template:
             if ignorable:
                 result.ignorable = True
 
-            if ignorable:
-                result.ignorable = True
-
             self.game.files[result.name] = result
 
         for lf in result.look_for:
@@ -442,8 +439,6 @@ class Template:
                     unpacker = automatic_unpacker(path)
                 else:
                     unpacker = automatic_unpacker(path, opened)
-
-        ext = path.lower().split('.')[-1]
 
         if result is not existing and ignorable:
             result.ignorable = True
