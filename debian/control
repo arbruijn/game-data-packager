@@ -31,11 +31,11 @@ Homepage: https://wiki.debian.org/Games/GameDataPackager
 
 Package: game-data-packager
 Depends:
- ${misc:Depends},
- ${python3:Depends},
  dpkg (>= 1.19.0) | fakeroot,
  python3-debian,
  python3-yaml,
+ ${misc:Depends},
+ ${python3:Depends},
 Recommends:
  game-data-packager-runtime,
 Suggests:
@@ -75,7 +75,8 @@ Suggests:
 	xdelta,
 # for Unreal
 	gir1.2-gdkpixbuf-2.0,
-Breaks: lgogdownloader (<< 2.26-1~)
+Breaks:
+ lgogdownloader (<< 2.26-1~),
 Architecture: all
 Multi-Arch: foreign
 Description: Installer for game data files
@@ -292,11 +293,11 @@ Description: dedicated server for Enemy Territory: Quake Wars
 
 Package: game-data-packager-runtime
 Depends:
- ${python3:Depends},
- ${misc:Depends},
- python3-gi,
  gir1.2-gtk-3.0,
  gir1.2-pango-1.0,
+ python3-gi,
+ ${misc:Depends},
+ ${python3:Depends},
 Breaks:
  game-data-packager (<< 46~),
 Replaces:
