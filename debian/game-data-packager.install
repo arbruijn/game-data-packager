@@ -11,5 +11,5 @@ usr/share/games/game-data-packager/changelog.gz
 usr/share/games/game-data-packager/copyright
 usr/share/games/game-data-packager/game_data_packager
 usr/share/games/game-data-packager/vfs.zip
-usr/share/man/man6/game-data-packager.6
 usr/share/man/*/man6/game-data-packager.6
+usr/share/man/man6/game-data-packager.6
