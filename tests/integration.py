@@ -96,4 +96,8 @@ class IntegrationTestCase(unittest.TestCase):
         pass
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    if 'DEB_BUILD_TIME_TESTS' in os.environ:
+        print('# SKIP: not doing test that requires network access at '
+              'build-time')
+    else:
+        unittest.main(verbosity=2)

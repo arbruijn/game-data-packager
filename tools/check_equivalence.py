@@ -58,6 +58,10 @@ def compare(
 if __name__ == '__main__':
     games = '*'
 
+    if 'DEB_BUILD_TIME_TESTS' in os.environ:
+        print('# SKIP: not doing memory-hungry test at build-time')
+        sys.exit(0)
+
     if len(sys.argv) > 1:
         assert len(sys.argv) == 2
         games = sys.argv[1]
