@@ -30,9 +30,9 @@ import argparse
 import os
 import urllib
 
-from game_data_packager.build import (choose_mirror)
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
+from game_data_packager.download import (Downloader)
 from game_data_packager.game import (load_games)
 from game_data_packager.util import (AGENT)
 
@@ -58,7 +58,7 @@ for gamename, game in load_games().items():
         elif not file.download:
             continue
 
-        url = choose_mirror(file)[0]
+        url = Downloader.choose_mirror(file)[0]
         if '?' not in url:
             destname = os.path.basename(url)
         elif '?' not in filename:
