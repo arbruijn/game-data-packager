@@ -76,6 +76,18 @@ files:
     - book_of_patterns.pdf
     - manual.pdf
 
+  loomup.zip:
+    download: https://www.vogons.org/download/file.php?id=14201&sid=06eb7cd0dfb5a58bd6521c994a686873
+    unpack:
+      format: zip
+    provides:
+    - loomup.exe
+  loomup.exe:
+    unpack:
+      format: zip
+    provides:
+    - EGA patch
+
 groups:
  default: |
   8307      5d88b9d6a88e6f8e90cded9d01b7f082 000.lfl
@@ -91,6 +103,9 @@ groups:
   201588784 a8d45197a7f81ff96ff622e182d16e80 setup_loom_2.0.0.4.exe
   269133336 f7e57762e4dc15202f2bd5b98d875c48 gog_loom_2.0.0.6.sh
   201405970 e710481f2267253bca3f36656fedb009 gog_loom_1.0.0.5.deb
+  # linked from https://www.vogons.org/viewtopic.php?f=29&t=38767
+  76897     2fab1151d5faf0bec973f4d984925244 loomup.zip
+  89346     34453be331a96ed5dead48504c83cc8d loomup.exe
 
  VGA assets: |
   2613      6642640c52ac20a413d00ca4eb0a7144 901.lfl
@@ -273,4 +288,6 @@ sha1sums: |
   9ccd52be9a54799dcdb4dd0bf0eaca699adad753  86.lfl
   77f82acf7b2adc413535d2c4979db0067beca0f6  87.lfl
   ca34089373d2bca70e88a350052f86b2b0d67308  99.lfl
+  a869eefe0a50d64ad9a825977c90ea5304b261e0  loomup.zip
+  562ef8509f1cbf4566516e0955c0eacc037e0951  loomup.exe
 ...
