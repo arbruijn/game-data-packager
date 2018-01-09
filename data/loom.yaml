@@ -104,6 +104,11 @@ packages:
     - 86.lfl
     - 87.lfl
     - 99.lfl
+    optional:
+    - 82.lfl
+    - 83.lfl
+    - 84.lfl
+    - 85.lfl
 
 files:
   000.lfl_provider:
@@ -248,6 +253,10 @@ size_and_md5: |
   9111      8224f7c320b65381372242a23655669d 70.lfl
   6515      e6dddf862f076402cb0aa6aa28b35405 79.lfl
   11889     c517db260ad1a6ee41587fa41b1e4485 81.lfl
+  58677     edfec46dbb56745d70fb5dac03e2932e 82.lfl
+  59241     7b82e55ce13e122d9e5d5a2b768b48c7 83.lfl
+  30506     f5a74452ad47646400751dc7567ea7b3 84.lfl
+  26279     3fc123f25d0bf0d68ec736d40dcf7c04 85.lfl
   22466     dfd77f697ed8e79b138d993c33069ed7 86.lfl
   4203      4370a15190d7261ddcffd894f0f78c85 87.lfl
   1160      6c4cfdd9f82efa8e381e600c84dac940 99.lfl
@@ -339,6 +348,10 @@ sha1sums: |
   fcbfb0f674d87c399d25cfa271708dcd08eb5e3b  70.lfl
   38e8829ffad5c26c55263cdbe1ff29f48c2bea7e  79.lfl
   91258d6c5183d5bef4484baaf666f0755dbcfcc7  81.lfl
+  2901259e5534dfad0f0cf98bcc92636de20e4c12  82.lfl
+  8275c0e709fbb7b50a7d5bfc476c38dd6ecf2c9e  83.lfl
+  b119bee8aa3cd6d022891492fb0f3d5a0dbbf605  84.lfl
+  f0576cdd405a32ee0c5bd14bb32e14e22989f486  85.lfl
   9ccd52be9a54799dcdb4dd0bf0eaca699adad753  86.lfl
   77f82acf7b2adc413535d2c4979db0067beca0f6  87.lfl
   ca34089373d2bca70e88a350052f86b2b0d67308  99.lfl
