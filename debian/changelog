@@ -9,6 +9,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
   * Enhancements and bug fixes:
     - brokensword25: Mark as a fan-made game [smcv]
     - loom: add support for MT-32 update [Dmitry Eremin-Solenikov]
+      (Closes: #886699)
     - quake3: Drop Recommends for xmessage|zenity|kdialog, no longer
       invoked directly from code in this package [smcv]
     - Fix a typo in previous changelog entry [adetiste]
