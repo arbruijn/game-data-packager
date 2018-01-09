@@ -16,10 +16,7 @@ packages:
       path: common/LOOM
     install:
     - 000.lfl_provider
-    - 901.lfl
-    - 902.lfl
-    - 903.lfl
-    - 904.lfl
+    - VGA assets
     - cdda.sou
     - disk01.lec
     doc:
@@ -30,85 +27,9 @@ packages:
     provides: loom-data
     longname: "Loom (EGA)"
     install:
-    - 00.lfl
-    - 01.lfl
-    - 02.lfl
-    - 03.lfl
-    - 04.lfl
-    - 05.lfl
-    - 06.lfl
-    - 07.lfl
-    - 08.lfl
-    - 09.lfl
-    - 10.lfl
-    - 11.lfl
-    - 12.lfl
-    - 13.lfl
-    - 14.lfl
-    - 15.lfl
-    - 16.lfl
-    - 17.lfl
-    - 18.lfl
-    - 19.lfl
-    - 20.lfl
-    - 22.lfl
-    - 23.lfl
-    - 24.lfl
-    - 25.lfl
-    - 26.lfl
-    - 27.lfl
-    - 28.lfl
-    - 29.lfl
-    - 30.lfl
-    - 31.lfl
-    - 32.lfl
-    - 33.lfl
-    - 34.lfl
-    - 35.lfl
-    - 36.lfl
-    - 37.lfl
-    - 38.lfl
-    - 39.lfl
-    - 40.lfl
-    - 41.lfl
-    - 42.lfl
-    - 43.lfl
-    - 44.lfl
-    - 45.lfl
-    - 46.lfl
-    - 47.lfl
-    - 49.lfl
-    - 50.lfl
-    - 51.lfl
-    - 52.lfl
-    - 53.lfl
-    - 54.lfl
-    - 55.lfl
-    - 56.lfl
-    - 57.lfl
-    - 58.lfl
-    - 59.lfl
-    - 60.lfl
-    - 61.lfl
-    - 62.lfl
-    - 63.lfl
-    - 64.lfl
-    - 65.lfl
-    - 66.lfl
-    - 67.lfl
-    - 68.lfl
-    - 69.lfl
-    - 70.lfl
-    - 79.lfl
-    - 81.lfl
-    - 86.lfl
-    - 87.lfl
-    - 99.lfl
+    - EGA assets
     optional:
-    - 82.lfl
-    - 83.lfl
-    - 84.lfl
-    - 85.lfl
+    - EGA patch
 
 files:
   000.lfl_provider:
@@ -128,10 +49,7 @@ files:
       format: innoextract
     provides:
     - 000.lfl
-    - 901.lfl
-    - 902.lfl
-    - 903.lfl
-    - 904.lfl
+    - VGA assets
     - cdda.sou
     - disk01.lec
     - book_of_patterns.pdf
@@ -141,10 +59,7 @@ files:
       format: zip
     provides:
     - 000.lfl
-    - 901.lfl
-    - 902.lfl
-    - 903.lfl
-    - 904.lfl
+    - VGA assets
     - cdda.sou
     - disk01.lec
     - book_of_patterns.pdf
@@ -155,33 +70,35 @@ files:
       format: deb
     provides:
     - 000.lfl
-    - 901.lfl
-    - 902.lfl
-    - 903.lfl
-    - 904.lfl
+    - VGA assets
     - cdda.sou
     - disk01.lec
     - book_of_patterns.pdf
     - manual.pdf
 
-size_and_md5: |
+groups:
+ default: |
   8307      5d88b9d6a88e6f8e90cded9d01b7f082 000.lfl
-  2613      6642640c52ac20a413d00ca4eb0a7144 901.lfl
-  4193      211bb92795b77f5782bcab5ff4cdd9c2 902.lfl
-  2019      0c60481ff858c0e8ab136adab5fa5bdc 903.lfl
-  4388      6b26151489c428be7c45c25a16e7c902 904.lfl
   289808802 e444985cc1aa65780d912b4fe21a6043 cdda.sou
   4059462   a2be3d9b4c9fceae8033a455d690c0ba disk01.lec
   # Steam version (000.lfl is inside loom.exe)
   # https://github.com/scummvm/scummvm/blob/master/engines/scumm/detection.cpp#L213
   585728    0354ee0d14cde1264ec762261c04c14a loom.exe
-
-  201588784 a8d45197a7f81ff96ff622e182d16e80 setup_loom_2.0.0.4.exe
-  269133336 f7e57762e4dc15202f2bd5b98d875c48 gog_loom_2.0.0.6.sh
-  201405970 e710481f2267253bca3f36656fedb009 gog_loom_1.0.0.5.deb
   4919785   7e8bcb85ea4ab8b8a6238c4512b2b0e1 book_of_patterns.pdf
   3297273   45b248c029ff6173ad9a944fd5f0baa3 manual.pdf
 
+ archives: |
+  201588784 a8d45197a7f81ff96ff622e182d16e80 setup_loom_2.0.0.4.exe
+  269133336 f7e57762e4dc15202f2bd5b98d875c48 gog_loom_2.0.0.6.sh
+  201405970 e710481f2267253bca3f36656fedb009 gog_loom_1.0.0.5.deb
+
+ VGA assets: |
+  2613      6642640c52ac20a413d00ca4eb0a7144 901.lfl
+  4193      211bb92795b77f5782bcab5ff4cdd9c2 902.lfl
+  2019      0c60481ff858c0e8ab136adab5fa5bdc 903.lfl
+  4388      6b26151489c428be7c45c25a16e7c902 904.lfl
+
+ EGA assets: |
   5748      37f56ceb13e401a7ac7d9e6b37fecaf7 00.lfl
   55324     e2938e2d7aacea68ba131e2a52272bff 01.lfl
   58744     373afba4b2d59363f71e9ecdce96bc27 02.lfl
@@ -253,13 +170,14 @@ size_and_md5: |
   9111      8224f7c320b65381372242a23655669d 70.lfl
   6515      e6dddf862f076402cb0aa6aa28b35405 79.lfl
   11889     c517db260ad1a6ee41587fa41b1e4485 81.lfl
+  22466     dfd77f697ed8e79b138d993c33069ed7 86.lfl
+  4203      4370a15190d7261ddcffd894f0f78c85 87.lfl
+  1160      6c4cfdd9f82efa8e381e600c84dac940 99.lfl
+ EGA patch: |
   58677     edfec46dbb56745d70fb5dac03e2932e 82.lfl
   59241     7b82e55ce13e122d9e5d5a2b768b48c7 83.lfl
   30506     f5a74452ad47646400751dc7567ea7b3 84.lfl
   26279     3fc123f25d0bf0d68ec736d40dcf7c04 85.lfl
-  22466     dfd77f697ed8e79b138d993c33069ed7 86.lfl
-  4203      4370a15190d7261ddcffd894f0f78c85 87.lfl
-  1160      6c4cfdd9f82efa8e381e600c84dac940 99.lfl
 
 sha1sums: |
   366ce8bb2c7876a445c870f6b19f8d56cbf91f47  000.lfl
