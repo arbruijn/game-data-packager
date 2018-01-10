@@ -313,6 +313,8 @@ class Template:
 
     def add_file(self, path, out_name=None, opened=None, size=None,
             lang=None, parent_unpacker=None, unpack=False):
+        ignorable = False
+
         if out_name is None:
             out_name = path
 
