@@ -50,6 +50,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
       --fail-missing [smcv]
     - d/control: Wrap and sort Suggests [smcv]
     - d/copyright: Fix some lintian warnings [smcv]
+    - d/control: Change Vcs-* to salsa.debian.org [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
