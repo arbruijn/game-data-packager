@@ -1503,9 +1503,9 @@ class PackagingTask(object):
     def run_command_line(self, args):
         if logging.getLogger().isEnabledFor(logging.DEBUG):
             logger.debug('package description:\n%s',
-                    yaml.safe_dump(self.game.to_data(expand=False)))
+                    yaml.dump(self.game.to_data(expand=False)))
             logger.debug('package description after expansion:\n%s',
-                    yaml.safe_dump(self.game.to_data(expand=True)))
+                    yaml.dump(self.game.to_data(expand=True)))
 
         self.verbose = getattr(args, 'verbose', False)
 
