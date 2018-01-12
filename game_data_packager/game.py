@@ -411,6 +411,10 @@ class GameData(object):
                 if v:
                     ret[k] = sort_set_values(v)
 
+            if self.rip_cd_packages:
+                names = [p.name for p in self.rip_cd_packages]
+                ret['rip_cd_packages'] = sorted(names)
+
         unknown_md5s = set()
         unknown_sha1s = set()
         unknown_sha256s = set()
