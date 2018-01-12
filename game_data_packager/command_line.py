@@ -88,6 +88,21 @@ def run_command_line():
             description='Package game files.',
             add_help=False,
             argument_default=argparse.SUPPRESS)
+
+    group = base_parser.add_mutually_exclusive_group()
+    group.add_argument('--verbose', action='store_true',
+            help='show output from external tools')
+    group.add_argument('--no-verbose', action='store_false',
+            dest='verbose', help='hide output from external '
+             'tools (default)')
+
+    class DebugAction(argparse.Action):
+        def __call__(self, parser, namespace, values, option_string=None):
+            logging.getLogger().setLevel(logging.DEBUG)
+
+    base_parser.add_argument('--debug', action=DebugAction, nargs=0,
+            help='show debug messages')
+
     game_parser = argparse.ArgumentParser(prog='game-data-packager',
             description='Package game files.',
             add_help=False,
@@ -157,20 +172,6 @@ def run_command_line():
     group.add_argument('--no-search', action='store_false',
         dest='search',
         help='only look in paths provided on the command line')
-
-    group = base_parser.add_mutually_exclusive_group()
-    group.add_argument('--verbose', action='store_true',
-            help='show output from external tools')
-    group.add_argument('--no-verbose', action='store_false',
-            dest='verbose', help='hide output from external '
-             'tools (default)')
-
-    class DebugAction(argparse.Action):
-        def __call__(self, parser, namespace, values, option_string=None):
-            logging.getLogger().setLevel(logging.DEBUG)
-
-    base_parser.add_argument('--debug', action=DebugAction, nargs=0,
-            help='show debug messages')
 
     class DumbParser(argparse.ArgumentParser):
         def error(self, message):
