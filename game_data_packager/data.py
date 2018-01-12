@@ -960,14 +960,11 @@ class Package(object):
 
         for k in (
                 'copyright',
-                'copyright_notice',
-                'description',
                 'disks',
                 'engine',
                 'expansion_for',
                 'expansion_for_ext',
                 'longname',
-                'long_description',
                 'short_description',
                 'url_misc',
                 'wiki',
@@ -975,5 +972,14 @@ class Package(object):
             v = getattr(self, k)
             if v is not None:
                 ret[k] = v
+
+        for k in (
+                'copyright_notice',
+                'description',
+                'long_description',
+                ):
+            v = getattr(self, k)
+            if v is not None:
+                ret[k] = YamlLiteral(v)
 
         return ret
