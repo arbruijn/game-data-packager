@@ -15,6 +15,9 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - Fix a typo in previous changelog entry [adetiste]
     - Add missing bug reference for #876321 in previous changelog entry
       [adetiste]
+    - Fix a regression where g-d-p could no longer rip CD audio. Thanks
+      to Paul Preuss for locating the relevant commit.
+      (Closes: #886965) [smcv]
     - `g-d-p make-template` now appears in --help output [smcv]
     - Make `g-d-p make-template` able to merge new versions into existing
       games (the result is very rough and will usually need editing, but

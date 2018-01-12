@@ -898,6 +898,12 @@ class GameData(object):
             if f.sha256 is not None:
                 self.known_sha256s.setdefault(f.sha256, set()).add(filename)
 
+        for package in self.packages.values():
+            if package.rip_cd:
+                # we only support Ogg Vorbis for now
+                assert package.rip_cd['encoding'] == 'vorbis', package.name
+                self.rip_cd_packages.add(package)
+
         if not check:
             return
 
@@ -914,11 +920,6 @@ class GameData(object):
 
         # consistency check
         for package in self.packages.values():
-            if package.rip_cd:
-                # we only support Ogg Vorbis for now
-                assert package.rip_cd['encoding'] == 'vorbis', package.name
-                self.rip_cd_packages.add(package)
-
             # there had better be something it wants to install, unless
             # specifically marked as empty
             if package.empty:
