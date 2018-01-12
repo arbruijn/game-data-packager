@@ -10,6 +10,11 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - brokensword25: Mark as a fan-made game [smcv]
     - loom: add support for MT-32 update [Dmitry Eremin-Solenikov]
       (Closes: #886699)
+    - maniacmansion: Mark as available on Steam (if you have this game
+      on Steam, please tell us which directory in steamapps/common it
+      uses) [adetiste]
+    - morrowind: Normalize case of single-letter directory names, so
+      that files that should be together stay together [smcv]
     - quake3: Drop Recommends for xmessage|zenity|kdialog, no longer
       invoked directly from code in this package [smcv]
     - Fix a typo in previous changelog entry [adetiste]
@@ -33,6 +38,9 @@ game-data-packager (56) UNRELEASED; urgency=medium
       [smcv]
     - Add autopkgtests [smcv]
   * Internal changes:
+    - Move GameData object to g_d_p.game to avoid an interpreter
+      warning [smcv]
+    - doom, laura-bow2: Reformat data files [smcv, adetiste]
     - Declare compliance with Debian Policy 4.1.3 [smcv]
     - Use debhelper compat level 11 [smcv]
       + Override dh_installsystemd instead of dh_installinit,
@@ -41,8 +49,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - d/rules: Use dh_missing --fail-missing instead of dh_install
       --fail-missing [smcv]
     - d/control: Wrap and sort Suggests [smcv]
-    - d/copyright: Use Comment for dual-license grant to avoid lintian
-      warnings about a license being redefined [smcv]
+    - d/copyright: Fix some lintian warnings [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
 
