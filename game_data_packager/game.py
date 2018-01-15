@@ -923,6 +923,9 @@ class GameData(object):
                 all_lf |= self.files[f].look_for
 
         # consistency check
+        packages_might_install = {}
+        package_excludes = {}
+
         for package in self.packages.values():
             # there had better be something it wants to install, unless
             # specifically marked as empty
@@ -975,6 +978,7 @@ class GameData(object):
                     assert package.version != GAME_PACKAGE_VERSION, package.name
 
             might_install = {}
+            packages_might_install[package.name] = might_install
 
             no_packaging = NoPackaging()
 
@@ -1020,6 +1024,63 @@ class GameData(object):
                     batch_might_install[install_to] = installable
 
                 might_install.update(batch_might_install)
+
+            excludes = set()
+
+            for rel in package.relations['conflicts']:
+                excludes.add(rel.package)
+
+            for rel in package.relations['replaces']:
+                excludes.add(rel.package)
+
+            if package.mutually_exclusive:
+                for name in package.demo_for:
+                    excludes.add(name)
+
+                for name in package.better_versions:
+                    excludes.add(name)
+
+                for rel in package.relations['provides']:
+                    excludes.add(rel.package)
+
+            package_excludes[package.name] = excludes
+
+        for name, package in self.packages.items():
+            might_install = packages_might_install[name]
+
+            for other_name, other in self.packages.items():
+                if package is other:
+                    continue
+
+                if other_name in package_excludes[name]:
+                    continue
+
+                if name in package_excludes[other_name]:
+                    continue
+
+                excluded = False
+
+                for r in package.relations['provides']:
+                    if r.package in package_excludes[other_name]:
+                        excluded = True
+
+                for r in other.relations['provides']:
+                    if r.package in package_excludes[name]:
+                        excluded = True
+
+                if excluded:
+                    continue
+
+                other_might_install = packages_might_install[other_name]
+
+                for m in might_install:
+                    if m in other_might_install:
+                        raise AssertionError(
+                                'Package {} tries to install {} as {} '
+                                'but {} tries to install {} there '
+                                'and they are not mutually exclusive'.format(
+                                    name, might_install[m].name, m,
+                                    other_name, other_might_install[m].name))
 
         for filename, wanted in self.files.items():
             if wanted.unpack:

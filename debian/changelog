@@ -6,6 +6,9 @@ game-data-packager (57) UNRELEASED; urgency=medium
       co-installation [smcv]
     - quake: Only try to install one instance of licinfo.txt [smcv]
     - sam-and-max: Only try to install one instance of manual.pdf [smcv]
+    - core: Improve consistency checks so we verify that all packages
+      are co-installable, or have metadata indicating that they are
+      not co-installable [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 15 Jan 2018 23:17:59 +0000
 
