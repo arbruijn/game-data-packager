@@ -17560,7 +17560,6 @@ groups:
         2479      82a998a956b828b6067206d1e8609d1c Meshes/a/A_fur_cuirass_GND.nif
         14422     0952d50cf8b73e7996a074f83ccf9e23 Meshes/a/A_molecrab_helm.nif
         2419      a255e7a098794f2d5d897c24811a75ca Meshes/a/A_silver_duke_GND.nif
-        20120     85b4dcd85bae0736e851bebd4addd925 Meshes/a/EB_Helm of Tohan.NIF
         16406     ffbde5eb076c115e691158d99ec66346 Meshes/a/Shield_Art_Auriel.nif
         13421     6bc9bbf65dbb4e9a1887cdb838549713 Meshes/a/Shield_Chitin.nif
         29546     ab488f13117492cd5129e9d8a47e6239 Meshes/a/Shield_Daedric.nif
@@ -24443,7 +24442,6 @@ groups:
         16428     9b970a8b1cce5637d3d6d03d5697a6d1 Textures/TX_Death_Blight01.tga
         16428     38d88fe978350ab569403eb5c4fd368c Textures/TX_Death_blight00.tga
         16428     d1e5ef23bb0870e678a800fa54552d19 Textures/TX_Dremora_bluecloud.tga
-        196662    828c27e862d7f275a15023eb5248e337 Textures/TX_EB_Helm of Tohan.BMP
         65580     b3f060d2d34d2f272eff01423d3eafc4 Textures/TX_Frostalpha00.tga
         1048620   bb6f9bf06d0497709db0c74890f417cf Textures/TX_Ghostward_tunic.tga
         196643    284bc63bfa8ca9f12c41f054cc577ebc Textures/TX_GuarW_Body.tga
@@ -24866,9 +24864,6 @@ groups:
         196652    cffcbc0f105ad8d041e9f7cf515183d0 Textures/Tx_AR_rib_01b.tga
         196652    4515180db36d03dd58b18f5d2ca32801 Textures/Tx_AR_shell_01.tga
         196652    946add90f2f89fb2cc17150357fb681a Textures/Tx_AR_spots_01.tga
-        43808     a05632d0caffcedf0557eaf7ffadc0f3 Textures/Tx_A_Domina_C.dds
-        11040     d20603fdcbcf7479f01bd0b55122c55f Textures/Tx_A_Domina_UA.dds
-        21952     d877bd9ad10b333153947a5b27cc6c9a Textures/Tx_A_Domina_glove.dds
         196664    2ccd4c3d5712510132a09af5a2c5edbc Textures/Tx_A_Dreugh_C.bmp
         98360     37a65ea0e96224e99fe8187370759cb3 Textures/Tx_A_Dreugh_C01.bmp
         98360     79fe11fc58bf81856a780efa7bcf8b65 Textures/Tx_A_Dreugh_Helm.bmp
