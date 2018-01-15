@@ -1,4 +1,4 @@
-game-data-packager (56) UNRELEASED; urgency=medium
+game-data-packager (56) unstable; urgency=medium
 
   * Support for new languages and versions:
     - Laura Bow2 - The Dagger of Amon Ra: add description
@@ -52,7 +52,7 @@ game-data-packager (56) UNRELEASED; urgency=medium
     - d/copyright: Fix some lintian warnings [smcv]
     - d/control: Change Vcs-* to salsa.debian.org [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Thu, 21 Dec 2017 22:43:38 +0100
+ -- Simon McVittie <smcv@debian.org>  Mon, 15 Jan 2018 10:22:11 +0000
 
 game-data-packager (55) unstable; urgency=medium
 
