@@ -999,7 +999,7 @@ class GameData(object):
                 for installable in batch:
                     if installable.install_to is not None:
                         install_to = no_packaging.substitute(
-                                installable.install_to, installable.name,
+                                installable.install_to, package.name,
                                 install_to=install_to)
 
                     if install_as == '$alternative':
