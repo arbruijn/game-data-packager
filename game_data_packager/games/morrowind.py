@@ -32,6 +32,9 @@ class MorrowindTask(PackagingTask):
     def fill_extra_files(self, package, destdir):
         super(MorrowindTask, self).fill_extra_files(package, destdir)
 
+        if package.expansion_for:
+            return
+
         install_to = self.packaging.substitute(package.install_to,
                                                package.name)
 
