@@ -57,8 +57,7 @@ packages:
     - quake manual.pdf
     license:
     - comexp.txt?101_cd
-    - licinfo.txt?101_cd
-    - licinfo.txt?gog
+    - licinfo.txt?registered
     - rlicnse.txt?101_cd
     install_to: $assets/quake
 
@@ -410,6 +409,11 @@ files:
 
   Credits.txt?aopfm:
     distinctive_name: false
+
+  licinfo.txt?registered:
+    alternatives:
+      - licinfo.txt?101_cd
+      - licinfo.txt?gog
 
   aopfm_v2.zip:
     download:
