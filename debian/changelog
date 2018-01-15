@@ -5,6 +5,7 @@ game-data-packager (57) UNRELEASED; urgency=medium
       that are already in morrowind-complete-en-plugins, preventing
       co-installation [smcv]
     - quake: Only try to install one instance of licinfo.txt [smcv]
+    - sam-and-max: Only try to install one instance of manual.pdf [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 15 Jan 2018 23:17:59 +0000
 

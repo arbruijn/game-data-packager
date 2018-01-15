@@ -28,8 +28,7 @@ packages:
     - samnmax.001
     doc:
     - hintbook.pdf
-    - manual.pdf
-    - manual.pdf?cd
+    - manual.pdf?en
     license:
     - end user license agreement.txt
 
@@ -81,14 +80,19 @@ packages:
     - samnmax.001?it
     doc:
     - hintbook.pdf
-    - manual.pdf
+    - manual.pdf?en
     license:
     - end user license agreement.txt
 
 files:
   hintbook.pdf:
     look_for: [hintbook.pdf,sam & max hit the road - hintbook.pdf]
-  manual.pdf:
+
+  manual.pdf?en:
+    alternatives:
+      - manual.pdf?gog
+      - manual.pdf?cd
+  manual.pdf?gog:
     look_for: [manual.pdf,sam & max hit the road - english manual.pdf]
   manual.pdf?cd:
     look_for: [manual.pdf,Sam & Max Manual.pdf]
@@ -101,7 +105,7 @@ files:
     - samnmax.000
     - samnmax.001
     - hintbook.pdf
-    - manual.pdf
+    - manual.pdf?gog
     - end user license agreement.txt
 
   setup_sam_and_max_hit_the_road_2.0.0.7.exe:
@@ -112,7 +116,7 @@ files:
     - samnmax.000
     - samnmax.001
     - hintbook.pdf
-    - manual.pdf
+    - manual.pdf?gog
 
   ##########
   # GERMAN #
@@ -206,7 +210,7 @@ files:
     - samnmax.000?it
     - samnmax.001?it
     - hintbook.pdf
-    - manual.pdf
+    - manual.pdf?gog
     - end user license agreement.txt
 
   setup_sam_and_max_hit_the_road_italian_2.0.0.7.exe:
@@ -217,14 +221,14 @@ files:
     - samnmax.000?it
     - samnmax.001?it
     - hintbook.pdf
-    - manual.pdf
+    - manual.pdf?gog
 
 size_and_md5: |
   183195967 995205d23d65417890677e8043b4622b monster.sou
   9080      d917f311a448e3cc7239c31bddb00dd2 samnmax.000
   13790685  54f9df39a2387638516fac7dc0b44e2f samnmax.001
   19156919  ee6aec9c6090004d74b18b36c5eb2cd2 hintbook.pdf
-  684082    08a3ba314fae9964e411883c997af776 manual.pdf
+  684082    08a3ba314fae9964e411883c997af776 manual.pdf?gog
   657355    4a6a8444524acc6ae127674098cb6e4a manual.pdf?cd
   39517     01dc5c6216071cf48313eb98439c7cd8 end user license agreement.txt
   120530380 f383ac0db144128a3cc8f8215337e2dd gog_sam_and_max_hit_the_road_1.0.0.6.deb
