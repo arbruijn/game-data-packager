@@ -872,8 +872,10 @@ class Package(object):
                 'aliases',
                 'better_versions',
                 'demo_for',
+                'empty',
                 'gog',
                 'lintian_overrides',
+                'mutually_exclusive',
                 'origin',
                 'rip_cd',
                 'specifics',
@@ -958,6 +960,9 @@ class Package(object):
             if docs:
                 ret['doc'] = sorted(docs)
 
+        if expand or self.langs != ['en']:
+            ret['langs'] = self.langs
+
         for k in (
                 'copyright',
                 'disks',
@@ -981,5 +986,8 @@ class Package(object):
             v = getattr(self, k)
             if v is not None:
                 ret[k] = YamlLiteral(v)
+
+        # TODO: data_type should also be here, but its default is
+        # complicated
 
         return ret
