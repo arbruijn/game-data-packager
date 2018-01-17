@@ -1,0 +1,111 @@
+---
+# Version reference:
+# http://doomwiki.org/wiki/HEXEN.WAD
+longname: "Hexen: Beyond Heretic"
+franchise: Heretic
+copyright: © 1995 Raven Software
+
+help_text: |
+  hexen-wad requires HEXEN.WAD from Hexen v1.1.
+
+  Patching older versions is not currently supported. If you have
+  an older version, it might be possible to patch it manually using dosbox.
+
+  hexen-deathkings-wad requires HEXDD.WAD from the Deathkings of the
+  Dark Citadel expansion.
+
+  hexen-demo-wad requires HEXEN.WAD from the Hexen demo v1.0, which
+  will be downloaded automatically if necessary. It will be renamed to
+  hexendemo.wad to avoid colliding with the full version of Hexen.
+
+plugin: doom_common
+wiki: Hexen
+engine:
+  deb: "chocolate-hexen | hexen-engine"
+  generic: chocolate-doom
+
+packages:
+  hexen-wad:
+    breaks:
+      - deb: chocolate-doom (<< 2)
+    steam:
+      id: 2360
+      path: "common/Hexen"
+    install:
+    - hexen.wad
+
+  hexen-deathkings-wad:
+    longname: "Hexen: Deathkings of the Dark Citadel"
+    wiki: Hexen:_Deathkings_of_the_Dark_Citadel
+    breaks:
+      - deb: chocolate-doom (<< 2)
+    replaces: hexen-deathkings-data
+    steam:
+      id: 2370
+      path: "common/Hexen Deathkings of the Dark Citadel"
+    expansion_for: hexen-wad
+    install:
+    - hexdd.wad
+
+  hexen-demo-wad:
+    longname: "Hexen: Beyond Heretic (demo)"
+    replaces: hexen-demo-data
+    breaks:
+      - deb: chocolate-doom (<< 2.2.0)
+    demo_for: hexen-wad
+    install:
+    - hexendemo.wad
+
+files:
+  hexen.wad:
+    alternatives:
+    - hexen.wad?1.1
+
+  hexdd.wad:
+    alternatives:
+    - hexdd.wad?1.1
+    - hexdd.wad?1.0
+
+  hexendemo.wad:
+    look_for: [hexen.wad, hexendemo.wad]
+
+  hexen.wad?demo_beta:
+    look_for: [hexen.wad, hexendemo.wad]
+    unsuitable: Hexen 1.0 (demo) is required
+
+  hexen.wad?1.0:
+    unsuitable: Hexen 1.1 (registered) is required
+
+  hexen.wad?beta:
+    unsuitable: Hexen 1.1 (registered) is required
+
+  hexndemo.zip:
+    download:
+      idstuff-mirrors:
+        path: hexen
+    md5: b30672df8b41fd35fafe40ce0c3855c3
+    sha1: 02c3a8ac4417e17a3519524d96696111fe1c278c
+    sha256: 469ee3a254959d2fca624aec7391292fbd1ac3ebd9074b65f05cbc74de3c4572
+    size: 5664734
+    provides: [hexendemo.wad]
+    unpack:
+      format: zip
+
+groups:
+  default: |
+    10615976  9178a32a496ff5befebfe6c47dac106c hexen.wad?demo_beta
+    10644136  876a5a44c7b68f04b3bb9bc7a5bd69d6 hexendemo.wad
+    20428208  c88a2bb3d783e2ad7b599a8e301e099e hexen.wad?beta
+    20128392  b2543a03521365261d0a0f74d5dd90f0 hexen.wad?1.0
+    20083672  abb033caf81e26f12a2103e1fa25453f hexen.wad?1.1
+    4429700   1077432e2690d390c256ac908b5f4efa hexdd.wad?1.0
+    4440584   78d5898e99e220e4de64edaa0e479593 hexdd.wad?1.1
+
+sha1sums: |
+  fa89a2475855e43c7f7e3198d6e4c4bee23bfab9  hexendemo.wad
+  4b53832f0733c1e29e5f1de2428e5475e891af29  hexen.wad?1.1
+  c3065527d62b05a930fe75fe8181a64fb1982976  hexdd.wad?1.0
+  081f6a2024643b54ef4a436a85508539b6d20a1e  hexdd.wad?1.1
+
+...
+# vim:set sw=2 sts=2 et:

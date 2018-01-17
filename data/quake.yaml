@@ -1,0 +1,639 @@
+---
+longname: Quake
+franchise: Quake
+copyright: © 1996 id Software
+engine: quake | quake-server
+genre: First-person shooter
+wikibase: http://quake.wikia.com/wiki/
+wiki: Quake
+
+help_text: |
+  For quake-registered, you must provide id1/pak1.pak or a directory
+  containing it, or the mount point for a Quake CD-ROM. The Quake 1.06
+  shareware version will be downloaded if necessary to provide the equivalent
+  of the 1.06 patch, but you can avoid the download by providing version
+  1.06 of id1/pak0.pak.
+
+  For quake-shareware, all necessary files can be downloaded automatically.
+
+  For the mission packs quake-armagon and quake-dissolution, you must
+  provide hipnotic/pak0.pak or rogue/pak0.pak or a directory containing it,
+  such as a Quake installation with the mission pack installed or the mount
+  point for one of these mission packs' CD-ROMs.
+
+  For quake-music, quake-armagon and quake-dissolution, either provide
+  a directory containing pre-ripped audio named like id1/music/track02.ogg,
+  hipnotic/music/track02.ogg or rogue/music/track02.ogg, or use syntax
+  like "game-data-packager quake --package=quake-music /dev/cdrom"
+  to rip and encode CD audio tracks.
+
+packages:
+  quake-shareware:
+    demo_for: quake-registered
+    mutually_exclusive: True
+    longname: Quake (shareware)
+    component: non-free
+    provides: quake-data
+    install:
+    - id1/pak0.pak?106
+    license:
+    - licinfo.txt?shareware
+    - slicnse.txt
+    install_to: $assets/quake
+
+  quake-registered:
+    provides: quake-data
+    steam:
+      id: 2310
+      path: common/Quake
+    gog:
+      url: quake_the_offering
+      game: quake_the_offering_game
+    install:
+    - id1/pak0.pak?106
+    - id1/pak1.pak
+    doc:
+    - manual.txt?101_cd
+    - quake manual.pdf
+    license:
+    - comexp.txt?101_cd
+    - licinfo.txt?registered
+    - rlicnse.txt?101_cd
+    install_to: $assets/quake
+
+  quake-armagon:
+    aliases: [armagon, hipnotic, mp1, "1"]
+    expansion_for: quake-registered
+    longname: "Quake Mission Pack 1: Scourge of Armagon"
+    wiki: "Quake_Mission_Pack_1:_Scourge_of_Armagon"
+    copyright: © 1997 Hipnotic Interactive
+    steam:
+      id: 9040
+      path: "common/Quake/hipnotic"
+    install:
+    - hipnotic/pak0.pak
+    doc:
+    - armagon/manual.htm
+    - armagon/manual.txt
+    license:
+    - license.txt?mp12_cd
+    install_to: $assets/quake
+
+  quake-dissolution:
+    aliases: [dissolution, eternity, rogue, mp2, "2"]
+    expansion_for: quake-registered
+    longname: "Quake Mission Pack 2: Dissolution of Eternity"
+    wiki: "Quake_Mission_Pack_2:_Dissolution_of_Eternity"
+    copyright: © 1997 Hipnotic Interactive
+    steam:
+      id: 9030
+      path: "common/Quake/rogue"
+    install:
+    - rogue/pak0.pak
+    doc:
+    - eternity/ctf.htm
+    - eternity/ctf.txt
+    - eternity/manual.htm
+    - eternity/manual.txt
+    license:
+    - license.txt?mp12_cd
+    install_to: $assets/quake
+
+  quake-dopa:
+    aliases: [ep5]
+    # FIXME: or the demo? licensing is unclear
+    expansion_for: quake-registered
+    longname: "Quake Episode 5: Dimensions of the Past"
+    wiki: "Episode_5:_Dimensions_of_the_Past"
+    copyright: © 2016 MachineGames
+    install_to: $assets/quake/dopa
+    install:
+    - pak0.pak?dopa
+    - AUTOEXEC.CFG?dopa
+    - config.cfg?dopa
+    activated_by:
+    - dopa.rar
+    - pak0.pak?dopa
+    doc:
+    - dopa_readme.txt
+    symlinks:
+      $install_to/tryexec: $bindir/quake
+
+  quake-aopfm:
+    aliases:
+      - aop
+      - aopfm
+    expansion_for: quake-registered
+    longname: "Abyss of Pandemonium - The Final Mission"
+    wiki: Abyss_of_Pandemonium
+    copyright: © 1997-2008 Impel Development Team / AoPFM v2.0 Resurrection Team
+    install_to: $assets/quake
+    install:
+      - AoPFM content
+    activated_by:
+      - AoPFM content
+      - aopfm_v2.zip
+    doc:
+      - AoPFM docs
+    symlinks:
+      $install_to/tryexec: $bindir/quake
+
+  quake-music:
+    copyright: © 1996 id Software
+    aliases: [music]
+    expansion_for: quake-registered
+    install_to: $assets/quake
+    copyright_notice: |
+      This package contains the Quake soundtrack by Trent Reznor,
+      copied from the CD-ROM and encoded in Ogg Vorbis.
+    description: |
+      This package contains the Quake soundtrack by Trent Reznor,
+      copied from the CD-ROM and encoded in Ogg Vorbis.
+      Many modified Quake engines can play this version of the soundtrack
+      during gameplay without requiring the CD-ROM to be present.
+      The original game would play these tracks from the CD, but many modern
+      machines either do not have the necessary analogue pass-through cable
+      from the CD drive to the sound card, or do not have an optical drive
+      at all.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "id1/music/track%02d.ogg"
+      first_track: 2
+
+  quake-armagon-music:
+    copyright: © 1997 Hipnotic Interactive
+    aliases: [mp1-music]
+    expansion_for: quake-armagon
+    install_to: $assets/quake
+    copyright_notice: |
+      This package contains the Quake - Scourge of Armagon (Mission Pack 1)
+      soundtrack by Jeehun Hwang and Rob Patterson, copied from the CD-ROM and
+      encoded in Ogg Vorbis.
+    short_description: Quake - Scourge of Armagon soundtrack
+    description: |
+      This package contains the Quake - Scourge of Armagon (Mission Pack 1)
+      soundtrack by Jeehun Hwang and Rob Patterson, copied from the CD-ROM and
+      encoded in Ogg Vorbis.
+      .
+      Many modified Quake engines can play this version of the soundtrack
+      during gameplay without requiring the CD-ROM to be present.
+      The original game would play these tracks from the CD, but many modern
+      machines either do not have the necessary analogue pass-through cable
+      from the CD drive to the sound card, or do not have an optical drive
+      at all.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "hipnotic/music/track%02d.ogg"
+      first_track: 2
+
+  quake-dissolution-music:
+    copyright: © 1997 Hipnotic Interactive
+    aliases: [mp2-music]
+    expansion_for: quake-dissolution
+    install_to: $assets/quake
+    copyright_notice: |
+      This package contains the Quake - Dissolution of Eternity (Mission Pack 2)
+      soundtrack by Jeehun Hwang and Rob Patterson, copied from the CD-ROM and
+      encoded in Ogg Vorbis.
+    short_description: Quake - Dissolution of Eternity soundtrack
+    description: |
+      This package contains the Quake - Dissolution of Eternity (Mission Pack 2)
+      soundtrack by Jeehun Hwang and Rob Patterson, copied from the CD-ROM and
+      encoded in Ogg Vorbis.
+      .
+      Many modified Quake engines can play this version of the soundtrack
+      during gameplay without requiring the CD-ROM to be present.
+      The original game would play these tracks from the CD, but many modern
+      machines either do not have the necessary analogue pass-through cable
+      from the CD drive to the sound card, or do not have an optical drive
+      at all.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "rogue/music/track%02d.ogg"
+      first_track: 2
+
+files:
+  id1/pak0.pak?101:
+    unsuitable: version 1.01, should be replaced by v1.06 automatically
+    look_for:
+    - pak0.pak
+
+  id1/pak0.pak?106:
+    look_for:
+    - pak0.pak
+
+  manual.txt?101_cd:
+    distinctive_name: false
+
+  armagon/manual.htm:
+    install_as: manual.html
+    alternatives:
+    - manual.htm?mp1_cd
+    - armagon/manual.htm?mp12_cd
+
+  manual.htm?mp1_cd:
+    distinctive_name: false
+    look_for:
+    - manual.html
+    - manual.htm
+
+  armagon/manual.txt:
+    install_as: manual.txt
+    alternatives:
+    - manual.txt?mp1_cd
+    - armagon/manual.txt?mp12_cd
+
+  manual.txt?mp1_cd:
+    distinctive_name: false
+
+  eternity/manual.htm:
+    install_as: manual.html
+    alternatives:
+    - manual.htm?mp2_cd
+    - eternity/manual.htm?mp12_cd
+
+  eternity/ctf.htm:
+    install_as: ctf.html
+    alternatives:
+    - eternity/ctf.htm?mp12_cd
+
+  eternity/manual.htm?mp12_cd:
+    distinctive_name: false
+    look_for:
+    - manual.htm
+    - manual.html
+
+  eternity/ctf.htm?mp12_cd:
+    distinctive_name: false
+    look_for:
+    - ctf.htm
+    - ctf.html
+
+  manual.htm?mp2_cd:
+    distinctive_name: false
+    look_for:
+    - manual.html
+    - manual.htm
+
+  eternity/manual.txt:
+    install_as: manual.txt
+    alternatives:
+    - manual.txt?mp2_cd
+    - eternity/manual.txt?mp12_cd
+
+  eternity/ctf.txt:
+    install_as: ctf.txt
+    alternatives:
+    - eternity/ctf.txt?mp12_cd
+
+  eternity/manual.txt?mp12_cd:
+    distinctive_name: false
+    look_for: [manual.txt]
+
+  eternity/ctf.txt?mp12_cd:
+    distinctive_name: false
+    look_for: [ctf.txt]
+
+  manual.txt?mp2_cd:
+    distinctive_name: false
+
+  hipnotic/pak0.pak:
+    alternatives:
+    - hipnotic/pak0.pak?orig
+    - hipnotic/pak0.pak?qdq_glquake_compat
+
+  hipnotic/pak0.pak?orig:
+    look_for:
+    - pak0.pak
+
+  hipnotic/pak0.pak?qdq_glquake_compat:
+    look_for:
+    - pak0.pak
+
+  rogue/pak0.pak:
+    alternatives:
+    - rogue/pak0.pak?mp12_cd
+    - rogue/pak0.pak?mp2_cd
+    - rogue/pak0.pak?steam
+
+  rogue/pak0.pak?mp12_cd:
+    look_for:
+    - pak0.pak
+
+  rogue/pak0.pak?mp2_cd:
+    look_for:
+    - pak0.pak
+
+  rogue/pak0.pak?steam:
+    look_for:
+    - pak0.pak
+
+  quake106.zip:
+    download:
+      idstuff-mirrors:
+        path: quake
+    unpack:
+      format: zip
+    provides:
+    - resource.1?106_demo
+
+  resource.1?106_demo:
+    distinctive_name: false
+    unpack:
+      format: lha
+      unpack:
+        - id1/pak0.pak
+        - licinfo.txt
+        - slicnse.txt
+    provides:
+    - id1/pak0.pak?106
+    - licinfo.txt?shareware
+    - slicnse.txt
+
+  # found on retail Quake v1.06 CDROM according to #718688
+  resource.1?106_cd:
+    distinctive_name: false
+    unpack:
+      format: lha
+      unpack:
+      - ID1/PAK0.PAK
+      - ID1/PAK1.PAK
+    provides:
+    - id1/pak0.pak?106
+    - id1/pak1.pak
+
+  q101_int.1:
+    provides:
+    - q101_int.exe
+    unpack:
+      format: cat
+      other_parts: [q101_int.2]
+
+  q101_int.exe:
+    provides:
+    - comexp.txt?101_cd
+    - licinfo.txt?101_cd
+    - manual.txt?101_cd
+    - rlicnse.txt?101_cd
+    - id1/pak1.pak
+    # also id1/pak0.pak?101 but that's of little use to us
+    unpack:
+      format: lha
+
+  quake manual.pdf:
+    alternatives:
+    - quake manual.pdf?steam
+    - quake manual.pdf?gog
+
+  setup_quake_the_offering_2.0.0.6.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - id1/pak0.pak?106
+    - id1/pak1.pak
+    - comexp.txt?101_cd
+    - licinfo.txt?gog
+    - quake manual.pdf?gog
+    - hipnotic/pak0.pak?orig
+    - rogue/pak0.pak?mp12_cd
+
+  dopa.rar:
+    download: https://cdn.bethsoft.com/quake/dopa.rar
+    unpack:
+      format: unar
+    provides:
+      - DOPA content
+
+  config.cfg?dopa:
+    distinctive_name: false
+
+  Credits.txt?aopfm:
+    distinctive_name: false
+
+  licinfo.txt?registered:
+    alternatives:
+      - licinfo.txt?101_cd
+      - licinfo.txt?gog
+
+  aopfm_v2.zip:
+    download:
+      https://www.quaddicted.com/filebase/aopfm_v2.zip
+    unpack:
+      format: zip
+    provides:
+      - AoPFM content
+      - AoPFM docs
+
+unknown_sizes:
+  - hipnotic/pak0.pak?qdq_glquake_compat
+  - resource.1?106_cd
+
+groups:
+ default: |
+  # Quake 1.01 CD (skitt@)
+  # http://musicbrainz.org/release-group/ece43805-d8d4-4052-9cc7-806036633e32
+  15323555   752f49131bb3ba832346e873c1bcfdc6 q101_int.1
+  09228516   9ed67b39020575771e29645d977c9216 q101_int.2
+  # q101_int.[12] concatenate to...
+  24552071   00ec83fe931371ddae30f9b7c83d414c q101_int.exe
+  # which contains:
+  25462      0575bbd0df753f6e44b7a0f67ffc1413 comexp.txt?101_cd
+  4031       f1a3b7c5c163059345d7507ad1324e3d licinfo.txt?101_cd
+  44326      beaa9e3a9a8ef071d876d59fe35817ce manual.txt?101_cd
+  10862      c19fec3ec138ee39868a021acaa34d65 rlicnse.txt?101_cd
+  18276119   85fc9cee2035b66290da1e33be2ac86b id1/pak0.pak?101
+  34257856   d76b3e5678f0b64ac74ce5e340e6a685 id1/pak1.pak
+
+  # Scourge of Armagon CD (skitt@)
+  # http://musicbrainz.org/release/318a45be-5d92-4397-a157-7d052bf73824
+  40564      d571f4e25c39a6ee1aa5e71dd7219838 manual.htm?mp1_cd
+  29551      9e5a6f56047e1b586be108c0598cbe5e manual.txt?mp1_cd
+  35527205   0ab83681aaf841c4320269e02941a14a hipnotic/pak0.pak?orig
+
+  # The CD has eight audio tracks (2 to 9) with the following lengths:
+  # track 2: 3m:10.840s
+  # track 3: 3m:11.173s
+  # track 4: 3m:03.706s
+  # track 5: 3m:12.293s
+  # track 6: 3m:13.066s
+  # track 7: 3m:06.653s
+  # track 8: 3m:03.240s
+  # track 9: 3m:03.400s
+
+  # Dissolution of Eternity CD (skitt@)
+  # http://musicbrainz.org/release/7a7647e8-6eee-4f2e-9061-832cb5a64bd6
+  43702      6d258cb6d042c10b0f638b4dbf7b242d manual.htm?mp2_cd
+  30664      7d9d3fad75c0ee581a8265e59151ee2c manual.txt?mp2_cd
+  37875279   f8898a483b131de21581656c94f3c1a4 rogue/pak0.pak?mp2_cd
+  # The CD has eight audio tracks as follows:
+  # track 2: 3m:12.000s
+  # track 3: 3m:09.680s
+  # track 4: 3m:06.813s
+  # track 5: 3m:09.213s
+  # track 6: 3m:17.346s
+  # track 7: 3m:04.013s
+  # track 8: 3m:06.573s
+  # track 9: 3m:09.466s
+
+  # combined SoA/DoE CD (smcv@)
+  # http://musicbrainz.org/release/eca51545-8548-4324-ac0b-2f8a7f8c8b7c
+  # /dev/cdrom: UUID="1998-09-21-19-14-40-00" LABEL="QPACKS" TYPE="iso9660"
+  14554      be58e6beab67da309eabc3a4048e943f license.txt?mp12_cd
+  35527205   0ab83681aaf841c4320269e02941a14a hipnotic/pak0.pak?orig
+  54994      4cbb8fd26b83631eaa79f4e8e5161293 armagon/manual.htm?mp12_cd
+  44547      f0e5b60a8af31b40603faca2d831a5a2 armagon/manual.txt?mp12_cd
+  21077      _                                armagon/readme.htm?mp12_cd
+  6089       a82c063881a57f3ddeaccb2da285da19 eternity/ctf.htm?mp12_cd
+  5951       4b041f0feaa269e8c056e55673351a77 eternity/ctf.txt?mp12_cd
+  58113      29500c8bd2b0359eb258a4987319fadd eternity/manual.htm?mp12_cd
+  44840      9f9e2f2f14093d25f116a8a68c139251 eternity/manual.txt?mp12_cd
+  37875279   c38a4e04219c317cd1b02f386bdfe11f rogue/pak0.pak?mp12_cd
+  # Track listing (MM:SS:FF where FF is a 1/75s CD audio frame):
+  #  1      DATA    4      00:00:00(     0)     14:35:19( 65644)
+  #  2      AUDIO   0      14:35:19( 65644)     03:10:63( 14313)
+  #  3      AUDIO   0      17:46:07( 79957)     03:03:53( 13778)
+  #  4      AUDIO   0      20:49:60( 93735)     03:13:05( 14480)
+  #  5      AUDIO   0      24:02:65(108215)     03:03:18( 13743)
+  #  6      AUDIO   0      27:06:08(121958)     03:05:27( 13902)
+  #  7      AUDIO   0      30:11:35(135860)     03:06:61( 14011)
+  #  8      AUDIO   0      33:18:21(149871)     03:09:16( 14191)
+  #  9      AUDIO   0      36:27:37(164062)     03:02:01( 13651)
+  # Leadout AUDIO   0      39:29:38(177713)
+
+  # "MD5 sum for glQuake-compatible version (see
+  # http://speeddemosarchive.com/quake/qdq/movies/sds.html for more info)"
+  _          f05b7452ae725e060fb3d14f7731fb00 hipnotic/pak0.pak?qdq_glquake_compat
+  _          959e4bd69d817ee0cbea6ddbf4f3af37 resource.1?106_cd
+
+  # demo, free to download
+  9094045    8cee4d03ee092909fdb6a4f84f0c1357 quake106.zip
+  # unpacks into:
+  9086574    994d127ea51ba4bae1030cb7242806aa resource.1?106_demo
+  # unpacks into:
+  10036      5450cdeca31e270a64fc64e1b52a25a6 slicnse.txt
+  9311       2b63fd0623b86b22ef915c7c0fca8ff2 licinfo.txt?shareware
+  18689235   5906e5998fc3d896ddaf5e6a62e03abb id1/pak0.pak?106
+
+  # GOG.com & Steam
+  9308       0f77362a55b35e623d9f4710ed86cda7 licinfo.txt?gog
+  37875279   f71428763229bdb373f00a547296efe3 rogue/pak0.pak?steam
+  717202     785290e6e42c94934c3044851e380b64 quake manual.pdf?gog
+  727612     0eb0ce3c6244dce91e68eec572cbd67e quake manual.pdf?steam
+  1233689072 c8acba92fca95b8ba67111fa81730141 setup_quake_the_offering_2.0.0.6.exe
+
+  # happy 20th birthday, Quake
+  5596734    375e09b69b6d692e54dde23641a02436 dopa.rar
+
+  17315781   e50a94a4b62cf05e20d171fad1da2d2a aopfm_v2.zip
+
+ DOPA content: |
+  10         b0aa17c25f68b8cc3cb2f9f09d634781 AUTOEXEC.CFG?dopa
+  2225       f6395423d1a9dda35d5cd0cac109ac84 config.cfg?dopa
+  27         4073452b73b90708c8735ef0f7d5cbc8 dopa.bat
+  1209       c235f8d0cd09198e3d37e366fe1d68ba dopa_readme.txt
+  18556973   607a5d9f0fc778cad37889a093dc593e pak0.pak?dopa
+
+ AoPFM content:
+  group_members: |
+     6880135   1dd2d31488851c9f06d140ceaf608c7b aopfm_v2/pak0.pak
+     18734972  57aa0c804775d96d0eb2113f238f432d aopfm_v2/pak1.pak
+     3826080   2ecc5abb4d65c35113a7aa86eaa288c9 aopfm_v2/pak2.pak
+     8756414   8907c758d3bccdd6e7078f3a2e68dabc aopfm_v2/pak3.pak
+     10027992  74f37108a7b4808a9c30ee8e2c79f73c aopfm_v2/pak4.pak
+
+ AoPFM docs:
+  doc: true
+  group_members: |
+    5733      c966f687df6f5b3c9aff02f070b6645e Abyss of Pandemonium (Retail) - The Final Mission.txt
+    2312      b9446ee5491a959af8695e4e9cdce855 Credits.txt?aopfm
+    3539      a24d6af56559d9aac41588136032b174 Read Me First AOP - The Final Mission v 2.0.txt
+
+sha1sums: |
+  36b42dc7b6313fd9cabc0be8b9e9864840929735  id1/pak0.pak?106
+  6fd0d1643047612f41afb2001b972d830c792921  id1/pak1.pak
+  1b089a41dd0cf9268668a5072acfb858a7fb8cc2  hipnotic/pak0.pak?orig
+  78df8ce771d1bef5eb9da3d51c7628b11b4ae2c8  rogue/pak0.pak?mp12_cd
+  f8a1a509b094ccdbed3c54b96f7d9b351c0898f5  quake106.zip
+  5301abe61da5876aac74f8a112e0e66ff1ce1aea  resource.1?106_demo
+  cb4c93b3b3715d228628452700aa5210319819b1  q101_int.1
+  0635481600468265453eb1f22e7ac12303cdab94  q101_int.2
+  05c914478ac19e19561916c18b2327343b825dbb  q101_int.exe
+  606c21d258d58823a605fc20f5c45600d9b0ffb0  comexp.txt?101_cd
+  1ee3fef4440431a26235f7375632a523c1776466  licinfo.txt?101_cd
+  1296dc25be9412b7a09eb7fbf6883638895fa402  manual.txt?101_cd
+  26767c3ee16d16c36031789f851644afa79fbca4  rlicnse.txt?101_cd
+  f856211bbd001fdd45ef6723471bb821b39271f9  manual.htm?mp1_cd
+  d843e899db57630c612ff71207cd1c52f7415850  manual.txt?mp1_cd
+  25b37eb5a420ffef67ce23b52a086464e4d6b18e  manual.htm?mp2_cd
+  fa3365bc72459409f87b370a5ccf3b0a143bb7ff  manual.txt?mp2_cd
+  cc81b8f6acde6dde148a91f2f34ef172192c2036  rogue/pak0.pak?mp2_cd
+  202c682a486bbfe1f0d8f2526d64a4974fcbce5e  slicnse.txt
+  af53bc70e4d1a2ae9fa7921744292aa9d8590e4a  licinfo.txt?shareware
+  5154fe8f92a174b273152bfbe24aad6668ffb980  license.txt?mp12_cd
+  0e8e91db4b334dd9a35e2ccbae5d46d3ceb9852a  armagon/manual.htm?mp12_cd
+  7e1788170c2c8f3c7d9d3518e82528c631b87114  armagon/manual.txt?mp12_cd
+  f888bd69b315515284c84ec8e805c798abe1393a  eternity/ctf.htm?mp12_cd
+  09f5bd9d54985afce030ece22aa020786aab6110  eternity/ctf.txt?mp12_cd
+  03c040d7a296b726a5b088784c4fc0db608fd635  eternity/manual.htm?mp12_cd
+  083f5c4e1dbdb8cc7c105aa9e2d145cd42f9b86c  eternity/manual.txt?mp12_cd
+  482866072af20cd730b3ce7fc69606a63db83cad  setup_quake_the_offering_2.0.0.6.exe
+  43a87db1606714093e602abcf1f73857b03f0a4a  AUTOEXEC.CFG?dopa
+  4ce8711b032c14e957fe85017ecb60e0fa1d8474  config.cfg?dopa
+  5fb84d0c0c6fea897eafbdc2bb91f38403b0935a  dopa.bat
+  6ba7b53136ea4591875ded06f20d2cc0e2aafbf3  dopa_readme.txt
+  f519ae4935cf18a1f6fecb07b34f5cfbcdacc7fd  pak0.pak?dopa
+  af97054fe758642256e33e60ec354f4cd910bf10  Abyss of Pandemonium (Retail) - The Final Mission.txt
+  8e9b66636e61c4343ff5e76f50545ebbd75580cf  Credits.txt?aopfm
+  91f065b6e8356a8c4116e949a8db97b3b98963ee  Read Me First AOP - The Final Mission v 2.0.txt
+  c7b9c1e33d7445e76cc63d8e49a729024b8381b8  aopfm_v2.zip
+  43a58c4459f5986aad0ee6b77c9f2cb2b07f99d0  aopfm_v2/pak0.pak
+  b3b0210b1d27b5ac4fc5ffc0ff6f80abff8db1fa  aopfm_v2/pak1.pak
+  f501c5a8eb5839e93a2ee4c440c7c7dd9e4c93c8  aopfm_v2/pak2.pak
+  46127507204d7954a7e988c296d8f95a0478623c  aopfm_v2/pak3.pak
+  413b93107d9ff79729a459c16555c14a5be6bb9c  aopfm_v2/pak4.pak
+
+sha256sums: |
+  35a9c55e5e5a284a159ad2a62e0e8def23d829561fe2f54eb402dbc0a9a946af  id1/pak0.pak?106
+  94e355836ec42bc464e4cbe794cfb7b5163c6efa1bcc575622bb36475bf1cf30  id1/pak1.pak
+  62b83569ba975015535be73407796ce0829ebcfa75a68fb29c67514649dc655f  hipnotic/pak0.pak?orig
+  c3c40408f953e2de99f241dd85bf7854b69f1ae264b4e55a5657ef2ab12201a7  rogue/pak0.pak?mp12_cd
+  ec6c9d34b1ae0252ac0066045b6611a7919c2a0d78a3a66d9387a8f597553239  quake106.zip
+  c192c9c71bee41750dd7d14c99378766d61e077977b9d13d1a457b8d9eabe34a  resource.1?106_demo
+  9069aa9e6e421520419621df06ee2464d912d37f456544e01b99dce95e96d603  q101_int.1
+  7386c8dfc0479b96a509b8f910923482a460812dc286bff1027745b2342cbad2  q101_int.2
+  49754ddfe94e186ce8f9d6ecdf0bcfcda1d9f77f8b661622ee6a1d056a174862  q101_int.exe
+  82e2d4eefc220d3b595a74317155c3159d758d5fda288f039a9371ed13e5a11a  comexp.txt?101_cd
+  52952e005f5bcd9bca0813eb8d3b2b4ce860ff6b48ee17e30bd8be872c3268ae  licinfo.txt?101_cd
+  aaec528149360af828c499b3e3a53b0bccf31778876f159b532888bf33df54ad  manual.txt?101_cd
+  c16e5944f9fa873444458923622654b49f51b8064e081d01c0894ebf22fe3abe  rlicnse.txt?101_cd
+  ee1ac8bd99e3e8a3dbf4692b5563d24300f6041bcbb59944bd834084631b07b8  manual.htm?mp1_cd
+  2cc953802c9b6d5ac680438b4f88213a8657ece4f2ab7b67b51a590b125d4d88  manual.txt?mp1_cd
+  e1a0117c8f97305b72da97fd34873669836eb48702f7272abe42bd53c129024a  manual.htm?mp2_cd
+  ffdb37e124bf1f35d149a63a2b5cdc8ddd31c3b571c39003d986111450c91584  manual.txt?mp2_cd
+  51b861f617f280cf02b78b7f867f5e9522f82d12d9b28d5bfad6b554834f40e3  rogue/pak0.pak?mp2_cd
+  070cdf6a6410adef8fb5f83a4e5ccdb9e2301d2e48d460bb3a67a0f5ba9d70a8  slicnse.txt
+  8d654834d085c088d603fb6879a874799e8b4cc6ae9317bbf826afd83bc72e31  licinfo.txt?shareware
+  876fb4cda48e3a02e53045ba8a3bf1a6dd2cdbff66702ccf22c1d6eacd5d1dcb  license.txt?mp12_cd
+  56b9e84c70f204349baa822e24986796e43e33ffbaa3f70b873c60976c0697cf  armagon/manual.htm?mp12_cd
+  e2f41d9e6cc3f47e89051b66141204d3282615074e247d779cd427b51dc0f1af  armagon/manual.txt?mp12_cd
+  5dca3811a0b7885b205220a5bff30fa404329a4832c45cc05189465a998e843e  eternity/ctf.htm?mp12_cd
+  06166db2b6eaacdb9757b922f8480a151873ccdc3a4cc80508d733708f4ba681  eternity/ctf.txt?mp12_cd
+  439059faedded5a970ae30f4791a2939225f7934bb5c1a5e1ffbd7d273a4628d  eternity/manual.htm?mp12_cd
+  4975e10d0088078aff29770f19499e657e9e71d15b4a36c4018cf02167605feb  eternity/manual.txt?mp12_cd
+  1c15074b28daf2c2929126152bb8c82da21a5f6bab79b7a1d27c34ebccfaa109  AUTOEXEC.CFG?dopa
+  92fbe7fde704ea13041d42bb0e4dc3475f54ceacda89384c3c5879844135b93e  config.cfg?dopa
+  742ae21deb9daa66337732c0e4bce4adba1590195031da7bae4d8cb46a6fbc80  dopa.bat
+  705058efe607f38f87a6f0bf0dbf8ebd7a6544b29bda6f6f42ea5d9a05ec138d  dopa_readme.txt
+  6a7762484eed059a431989e58ec774c819212ee8237edaa292b03ed0900c9f72  pak0.pak?dopa
+  2438ff345fe7ad1ad874cd416546aa8217f743d9a860f10db10d8fb1e5e959b5  Abyss of Pandemonium (Retail) - The Final Mission.txt
+  5b40611dc0ad9c80784f3cc36e209efd2d84f2c8f83abde1027a5940cb32b4b3  Credits.txt?aopfm
+  96708c1b6bb9a22f80ffe33f5b663c6dfa69b5b06a5a2a7693493229428595c1  Read Me First AOP - The Final Mission v 2.0.txt
+  5fbb5cae02a3616932c61f17351f886d345039822ff75e0f4a14d506ba48eb16  aopfm_v2.zip
+  8dafb37efb862e5a0fd3badd29562cd8f60aa00c7a36c83a448e9a613788e290  aopfm_v2/pak0.pak
+  b5a61a1bccf392fac25778baa3d9df192bd196eb66c1e70aa993307887b6d210  aopfm_v2/pak1.pak
+  b1012014e98def52c98364577f5ffe813717fee7ce32e806b9accb41fbed9660  aopfm_v2/pak2.pak
+  a61f61eb687d6abfa1d8137d96144bb999e053dcbf84157cb1c84616391e74ee  aopfm_v2/pak3.pak
+  c0fdbfeadc8e9b3c2385be82728d0dfe980c0466b1b782fa5edee9faff0676b1  aopfm_v2/pak4.pak
+
+...
+# vim:set sw=2 sts=2 et:

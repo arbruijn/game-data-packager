@@ -1,0 +1,287 @@
+---
+longname: Dračí Historie
+copyright: © 1995 NoSense
+plugin: scummvm_common
+wiki: Draci
+
+# TODO:
+#
+# - .ico -> .png
+# - music too loud ?
+
+help_text: | 
+  Dragon History is a Czech adventure game developed in 1995.
+
+  The main hero is a little dragon called Bert,
+  who is searching for his father that disappeared a short time ago,
+  and remedy the mischiefs that he committed with evil magic wand Eveline.
+
+  Dragon History was released the under the GPL2 license in 2006.
+
+  http://www.ucw.cz/draci-historie/index-en.html
+
+packages:
+  draci-en-data:
+    # .zip file is missing a license
+    # component: main
+    provides: draci-data
+    install:
+    # dub-mp3.zzz not avaible in English
+    - big.fon
+    - small.fon
+    - shared assets
+    - midi files
+    - english dub
+
+  draci-cz-data:
+    # .zip file is missing a license
+    # component: main
+    lang: cs
+    # cs_CZ.UTF-8
+    provides: draci-data
+    install:
+    - big.fon
+    - small.fon
+    - shared assets
+    - midi files
+    - czech original version
+    doc:
+    - readme.txt?cz
+
+  draci-de-data:
+    # .zip file is missing a license
+    # component: main
+    lang: de
+    provides: draci-data
+    install:
+    # dub-mp3.zzz not avaible in German
+    - shared assets
+    - midi files
+    - german dub
+
+  draci-pl-data:
+    # .zip file is missing a license
+    # component: main
+    lang: pl
+    provides: draci-data
+    install:
+    - shared assets
+    - midi files
+    - polish dub
+
+files:
+  dh-en-2012.zip:
+    download: http://www.ucw.cz/draci-historie/binary/dh-en-2012.zip
+    unpack:
+      format: zip
+    provides:
+    - big.fon
+    - small.fon
+    - shared assets
+    - midi files
+    - english dub
+
+  dh-cz-2012.zip:
+    download: http://www.ucw.cz/draci-historie/binary/dh-cz-2012.zip
+    unpack:
+      format: zip
+    provides:
+    - big.fon
+    - small.fon
+    - shared assets
+    - midi files
+    - czech original version
+    - readme.txt?cz
+
+  dh-de-2012.zip:
+    download: http://www.ucw.cz/draci-historie/binary/dh-de-2012.zip
+    unpack:
+      format: zip
+    provides:
+    - shared assets
+    - midi files
+    - german dub
+
+  dh-pl-2012.zip:
+    download: http://www.ucw.cz/draci-historie/binary/dh-pl-2012.zip
+    unpack:
+      format: zip
+    provides:
+    - shared assets
+    - midi files
+    - polish dub
+
+groups:
+  archives: |
+    3310860   b3f16d4e8a96739a4353617bdeb2c749 dh-en-2012.zip
+    29293879  fec186b4e9e3465cdfee2ba956ed4415 dh-cz-2012.zip
+    3316443   f2fd923cefa2ab89d27d0dbacf5f4fc7 dh-de-2012.zip
+    36041498  a14c144eb30597d8e6d1af5af3217b04 dh-pl-2012.zip
+  default group: |
+    2818      2ec6d47094c78faa67d4e2ab78d8605d readme.txt?cz
+    21392     e80f22efad64761ac52fcb68935eb64b big.fon
+    13802     9aede4daadcee9d25e278ffa33182469 small.fon
+  shared assets: |
+    16384     ce338fe6899778aacfc28414f2d9498b cd.sam
+    1329698   3cf24eadd3f9a60c88efa5d09b73a179 cd2.sam
+    2048      e69cc2c00db24ecd20c3bb7223fdf118 cmf.ins
+    126330    98c6c080833d56b1e62454e45bd0c3a4 anim.dfw
+    58300     be767044e7acb7b5bd6aea109891555b hra.dfw
+    24642     42cd95a98c68ed820e2a130e2d44ee93 mapy.dfw
+    5728598   35d658de2de220c67ab0985fa1691cb0 obr_an.dfw
+    31882     c9a7290e3c3e86fb2b0118c9989159d1 obr_ik.dfw
+    2463585   6e796a9225a0692a8d8edbee2038edbb obr_mas.dfw
+    35802     097a4765dd39f0de562a9383bcf79374 palety.dfw
+    56        f27eaff5e30a89116a17d43d95d068a2 rozh1.dfw
+    506       b11fd333bfe00e7037b516480046cb6d rozh4.dfw
+    140       9f2e3a94099b50a13cbee0d528ab0138 rozh5.dfw
+    144       4110f5db28cc86660757426fccefe376 rozh6.dfw
+    1554      5ae72211274ffbbb4713116c95102805 rozh7.dfw
+    1050      9267be47621dd659528a13c4d53a6914 rozh8.dfw
+    1670      e660b548ae31436556dac45445a7718b rozh13.dfw
+    110       0dec4ffa38abdd92c1183202df8a273b rozh19.dfw
+    88        9ad951f9732429119207591275114af6 rozh20.dfw
+    184       2477bf7c8236fed85dc83de82a1d7804 rozh21.dfw
+    256       a1d9a93880b3a060941c6d1179bfd12d rozh23.dfw
+    116       1b4b0bffe5281b60e1e38aba6778b4db rozh25.dfw
+    442       f7bcd11cd571565f179b68ed7f0cc58b rozh27.dfw
+    96        25f50441a2135844eb64fd16e6eeac3c rozh30.dfw
+    594       ef9d7b3009aab74b7a540bd9237d5a29 rozh32.dfw
+    1024      6b10a82c7771ea6fa056ba6f5f84e215 rozh34.dfw
+    252       28288b0166f90d2350e1fb7b59c13457 rozh35.dfw
+    272       6f8474175ffc643321b578bbab2de715 rozh36.dfw
+    328       052e383f094ab797738fa0f79dde468e rozh37.dfw
+    134       b469a7c8a596c835830d04374c00dceb rozh38.dfw
+    96        cd891c609e4b2f4baeee7614c83a5281 rozh39.dfw
+    198       58454d5cbfcc963fe1cbfc5273ba94e8 rozh40.dfw
+    78        35be6bcfd7d4e317e6847eb2b5e05cab rozh41.dfw
+    742       e457348925fe98cb8c90ac7a71d55ee0 rozh42.dfw
+    270       a24715bc1a222c347d1cdc2b1f18e5a7 rozh43.dfw
+    238       e07a52a4b73be55b9682399c8f0528e9 rozh44.dfw
+    284       3983b27d78a7e04afaecb94f5daab71f rozh45.dfw
+    3774      7feff36e180aadde660b8085b2b152f3 bert.ico
+  english dub: |
+    3845      8d595f5495d28a6368a03ba1d9de244a ikony.dfw
+    906       b890a5aeebaf16af39219cba2416b0a3 init.dfw
+    11425     89f144328de399fe9e4ea79fede4f86b mist.dfw
+    45539     afb8f5e3a3ae665834c2d054a043f527 objekty.dfw
+    127807    ccabdfb7023d56dc65878a9bc845dffb retezce.dfw
+    1337      a3d81ad491244510542e111c28b97bf5 rozh2.dfw
+    2959      f3e567176b1c54aee49b2639306da797 rozh3.dfw
+    1467      61466dd3ac1ac8b7172fabc876c8b1de rozh9.dfw
+    1714      bcca7de0e2028b3990172b439af3389d rozh10.dfw
+    3347      9a46df1c17ea6edfc46aec6102fe1b17 rozh11.dfw
+    3013      9fd34131843e849e68207c8ae0e0cab6 rozh12.dfw
+    2515      f33f46229f0aad87957e26591f6dc0bf rozh14.dfw
+    2400      8622cce4582e4bd9c22c3cfc091ef553 rozh15.dfw
+    3106      6956ee9cb8150748293e78c228087847 rozh16.dfw
+    2753      2ea9ca32c1df243d1a2718bd05c39982 rozh17.dfw
+    684       9e6f9cd4568468c2206d1b64d6468f12 rozh18.dfw
+    2435      2cb03319128e9346eb3659b617674e74 rozh22.dfw
+    3468      079ffddfded3b43a4b0315c45fdabe19 rozh24.dfw
+    2530      3fbeaa37fd3ec55b255c683a2733fe9f rozh26.dfw
+    485       f2f88644cf95984343c7db22963e00bd rozh28.dfw
+    2869      1b60a8645d741e0991ccc1851198220c rozh29.dfw
+    2240      1408cf2b862c85dcbadc75b44af73d5a rozh31.dfw
+    3533      9f4efeccbd64e5f3d1d3878778297612 rozh33.dfw
+  czech original version: |
+    27215140  734f68463a6f4a1e5bdf95377efcaa50 dub-mp3.zzz?cz
+    3719      67beacd5cf427c22e2d1d272f0214b83 ikony.dfw?cz
+    906       9921c8f0045679a8f37eca8d41c5ec02 init.dfw?cz
+    11425     9a8e7f516e4f740a17eda3541a53ee94 mist.dfw?cz
+    44806     4c2929f9b2d9434dfe4f73d7f615da58 objekty.dfw?cz
+    118916    c96125c0db027b9ed1509dac696be420 retezce.dfw?cz
+    1322      d41f03887f35a640b6e647bb7b96976b rozh2.dfw?cz
+    2980      5c46665c6ee8e365e95543966a1756de rozh3.dfw?cz
+    1444      72f7004113daf489166bb799307801d0 rozh9.dfw?cz
+    1714      da185cd93340b39973b8fac3e90bc81f rozh10.dfw?cz
+    3378      419e64211b4d5c03990f3af40a56a71a rozh11.dfw?cz
+    2962      12761fae7c69e5a62212aec3364f40ef rozh12.dfw?cz
+    2467      b1ea725b3714ad3281a5506c4eb6d0b0 rozh14.dfw?cz
+    2425      232f7cd16efa5f0e7d718dc5ac136e0d rozh15.dfw?cz
+    3126      d5bddab0ab1f875e6a742b7a968710a9 rozh16.dfw?cz
+    2732      7b5148bbbaf98a2eef58c493301bf887 rozh17.dfw?cz
+    682       aaec2b4eb51bf943b14e754a13a88653 rozh18.dfw?cz
+    2419      fcc8aa72b3085d8e54e32b3324fcc121 rozh22.dfw?cz
+    3398      ec28d5548df869ca3d0c351c122a19ab rozh24.dfw?cz
+    2530      77df1d46aee8ab6c4799ff522c84ba35 rozh26.dfw?cz
+    480       2b9e671e00ef1caae0eb0f90a456fe89 rozh28.dfw?cz
+    2817      255b34deaebd4a4546df5930eef5791c rozh29.dfw?cz
+    2263      c7bfd293a462d499a0b598b4b2135e65 rozh31.dfw?cz
+    3515      9a044008e61fafa45e3241c7b3cb9306 rozh33.dfw?cz
+  german dub: |
+    21392     c9dad7683140d87ac8236ff9ba9f2a64 big.fon?de
+    13802     4553de374da5950736d15adc5f625917 small.fon?de
+    3730      cecd2f3bb29e7a9ff26db996980e2505 ikony.dfw?de
+    906       9a7115b91cdea361bcaff3e046ac7ded init.dfw?de
+    11425     6e8b428a521564c32083bfbfc18fe62b mist.dfw?de
+    45049     14e96e7d52d4cb6361b14200c0828e19 objekty.dfw?de
+    139255    ed2ff7befc86f44a003e7745e4268bdc retezce.dfw?de
+    1345      c4885ad8e0df8448b2edb57496980b63 rozh2.dfw?de
+    3054      c2c223182a2e1f4d6c4a252e8b6c392a rozh3.dfw?de
+    1472      a5765c52d5eb940df68a0e792ed1a387 rozh9.dfw?de
+    1719      40a983f892f3514f552ca232e5096acc rozh10.dfw?de
+    3379      15f62f1a9cf1dcde4b8cfddf4c4bdd6b rozh11.dfw?de
+    2985      b5c6d594cff8b4eafed65ce4dd6679c4 rozh12.dfw?de
+    2504      b9d92ae83f5160b4474f6b7b8ea70b8f rozh14.dfw?de
+    2420      2be6f0807efbe5603d6734413bef3a0f rozh15.dfw?de
+    3135      dba9c090104513975f95b13c58d8bb92 rozh16.dfw?de
+    2733      f6da9e5200bb40e0cd8c2ec8b1b0bec1 rozh17.dfw?de
+    687       40445a517086f38ba29113f2668b777e rozh18.dfw?de
+    2435      1e30313ceccef709e212875d2ea88602 rozh22.dfw?de
+    3471      e5f154cc7b351b972bcdf58c17d1d5f3 rozh24.dfw?de
+    2563      96ae4e29cca9ad0846e86a1a416c9f19 rozh26.dfw?de
+    488       fc27b28dc9656d79535f712fd1d99ed0 rozh28.dfw?de
+    2868      c7122777a778d7bdea73017f8ec741d6 rozh29.dfw?de
+    2256      6fb8e6132b774b2d7675f008e7f056fd rozh31.dfw?de
+    3545      ee8dfddd4199839a3aca216c78a1d89a rozh33.dfw?de
+  polish dub: |
+    34112925  1b407fc830d4158755e2ce9473d938ae dub-mp3.zzz?pl
+    21392     57cbb0227e536b3046b594792d6a75b8 big.fon?pl
+    13802     f44746b3a58686caf43b2a5d96728210 small.fon?pl
+    3765      276d6a64377ae3c6f49d971f089b5619 ikony.dfw?pl
+    906       76b9b78a8a8809a240acc395df4d0715 init.dfw?pl
+    11425     865dc1b3df70ac0f2f4626f7a3063b8b mist.dfw?pl
+    45221     4931e72814f558245e80cf03f4031cfd objekty.dfw?pl
+    123790    fd0038001726c511280d244914d50629 retezce.dfw?pl
+    1321      498b9fea785c82b65351eb8e2645a072 rozh2.dfw?pl
+    2943      aa9be17a214e5dc6e2d180a8c84e923f rozh3.dfw?pl
+    1464      85711eae0784d9eecb8c4fd728565a98 rozh9.dfw?pl
+    1682      ce3ab333c632bbbd01de0db4dda01427 rozh10.dfw?pl
+    3322      44f78691574262f11c13a3d3fd98242b rozh11.dfw?pl
+    2956      007e53268d722812a6091ece8460e3b7 rozh12.dfw?pl
+    2449      c7332920c8aed70201c9851bfada9c95 rozh14.dfw?pl
+    2399      46e3d33e140aff6462afdf6cca134b98 rozh15.dfw?pl
+    3099      2d58933057bb9875cb3ef3ab5bd22292 rozh16.dfw?pl
+    2722      a742e2a14c64e063a406d49a925fd275 rozh17.dfw?pl
+    684       69cf40838649ef0cad3687ff34db0c79 rozh18.dfw?pl
+    2427      bc187c1203094b9df9767208f2ce070b rozh22.dfw?pl
+    3391      d5d0a47c18d0d871f135042c5edfa654 rozh24.dfw?pl
+    2515      e3a54fb29eb7562e42c259777f4989d5 rozh26.dfw?pl
+    482       70a2b1f480d04d9731df1c854559edf8 rozh28.dfw?pl
+    2805      31ddcd9186a2b874724449d43e943fcd rozh29.dfw?pl
+    2253      111808d1e2bb68c2f03d1c8c4d4e49f1 rozh31.dfw?pl
+    3529      0eafd528c68b390242689a9dbb8df28c rozh33.dfw?pl
+  midi files: |
+    10379     884f755ec671ab1b14f76ab1bd5897b3 hudba1.mid
+    11357     41941e6a01d715a45259ac7a72bc678f hudba2.mid
+    6784      92dbe4542bf485d84c458fad4b34cef0 hudba3.mid
+    8416      11c14f864c612d0a06ffb83cae677e43 hudba4.mid
+    2515      6e038e5fe9573c64f55f2177ab2b532e hudba5.mid
+    5284      9f7acb3d3cd7dca9ffa4b84f77cc6156 hudba6.mid
+    9243      3ca0f4e75a00f585d2e6bdac788df127 hudba7.mid
+    15219     25429b5fd1bba74b2cd44aa4760a380b hudba8.mid
+    11409     e9048aff4d65b2d9194bc7262de1be6c hudba9.mid
+    3966      b2e604fbabc66af9cfd1253b7f2dabba hudba10.mid
+    11839     8536e6746105a9a112925771a7e5f083 hudba11.mid
+    5177      0f4ba1cec8f905f734fac5bcc160a75b hudba12.mid
+    18982     09d6a1acedb3f0cb0b4b8d3abf0dcbb6 hudba13.mid
+    4362      4d50589fc5e13008f5aae043416d9c5c hudba14.mid
+    3937      b6aae5dc2c6754fadec452d0d61ca369 hudba15.mid
+
+sha1sums: |
+  5132d355c708bfdcd12255c8437c7bf05802a455  dh-en-2012.zip
+  35b2dc56d40dc28e7097c06b6d1ca66588a47e2b  dh-cz-2012.zip
+  a01f131b14b78e4a5cd028bdbbf1b53c374b01e1  dh-de-2012.zip
+  01e512494bc27e431a19c2c08422321bf7db59b7  dh-pl-2012.zip
+...

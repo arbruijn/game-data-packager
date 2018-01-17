@@ -1,0 +1,181 @@
+---
+longname: "Space Quest IV: Roger Wilco and the Time Rippers"
+franchise: Space Quest
+copyright: © 1991 Sierra
+plugin: scummvm_common
+wiki: Space_Quest_IV
+gameid: sq4
+missing_langs: [de,es,it,ja]
+
+packages:
+  spacequest4-dos-en-data:
+    version: '1.052'
+    # yes, version 1.0 is better than 1.052
+    better_version: spacequest4-win-data
+    provides: spacequest4-data
+    install:
+    - dos version
+
+  spacequest4-win-data:
+    copyright: © 1992 Sierra
+    version: '1.0'
+    provides: spacequest4-data
+    gog:
+      url: space_quest_4_5_6
+      game: space_quest_4_roger_wilco_and_the_time_rippers
+    install:
+    - windows version
+    doc:
+    - manual.pdf
+
+  spacequest4-de-data:
+    provides: spacequest4-data
+    langs: [de,en]
+    DISABLED: missing data
+
+  spacequest4-es-data:
+    provides: spacequest4-data
+    langs: [es,en]
+    DISABLED: missing data
+
+  spacequest4-fr-data:
+    longname: "Space Quest IV: Roger Wilco et les Voyageurs dans le Temps"
+    version: '1.00'
+    lang: fr
+    provides: spacequest4-data
+    install:
+    - french version
+
+  spacequest4-it-data:
+    provides: spacequest4-data
+    langs: [it,en]
+    DISABLED: missing data
+
+  spacequest4-ja-data:
+    provides: spacequest4-data
+    longname: "スペースクエストIV"
+    langs: [ja,en]
+    DISABLED: missing data
+
+files:
+  setup_space_quest.exe:
+    unpack:
+      format: innoextract
+      prefix: "Space Quest 4"
+    provides:
+    - windows version
+
+  setup_space_quest4_2.1.0.15.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - windows version
+    - manual.pdf
+
+groups:
+ windows version: |
+  2846      588ebf5e4572bf34d73b111bc39d621e 335.hep
+  3160      94bdbc66efa2e4e25d9842dc3c8e232d 335.scr
+  2314      1df0e5eeea41b23b7920bf5e576ff982 390.hep
+  4858      f3482dd0ab79f52963884e510aa0190e 390.scr
+  2176      032c6e4377f703a7a323c7f5ed3e2c80 410.hep
+  6992      ead88494474f62e04ada0762a7c2ade2 410.scr
+  746       d60d268238ca1cec8d0214f5ed6d9c02 555.hep
+  544       5078861110e9c438e59b53dd2e5043f7 555.scr
+  1936      063023bbfb7daf6f0f281df38d52bd20 610.hep
+  5954      1dfb97351c4cb473b4602d067911f30f 610.scr
+  1704      e8a70e1551567f09d7127faf8d2afd3b 701.hep
+  3884      0ae01f449de83438d3553388b25e20ba 701.scr
+  5157378   33a9e16a2bbe59ce52504e758e08082f resource.000
+  168882321 b983f06438b45297a2c8af534d47a1fa resource.aud
+  7054      bd29d3fb8ea4a8ee638edaf40aa5f5ed resource.map
+  5         07f863c37a2ce25df345667e0cfaf63a version
+ dos version: |
+  173330    b0fd6032e789321f5c3a60d8bf3d9431 resource.000?dos
+  1247215   3739053944c2b9f921a86c22275ea3d7 resource.001
+  1218373   23d4c18f693823f821fadb02e10ce061 resource.002
+  1240130   4841fcc5643305b25da109bac17a5946 resource.003
+  1200631   7ca0a3722b2a51686fbfe576a3415349 resource.004
+  1053294   2bb5e789e9d18b5171c4acab6d9d2f49 resource.005
+  5928      6ea4f337d8d9a5c306f343e86861e9d8 resource.map?dos
+  13702     8ae526b127371cd7fcd60c1711d2b31f script.000
+  762       b101aef83fa0deaec997e9b47413c7a1 script.119
+  410       3a2f3311b5ac633e1769f28448c9d176 script.120
+  10450     26b95a02d4db47e227096284ff8aeed5 script.405
+  10334     fab1c7f2ad1537619759e7049ff11b34 script.410
+  1668      ed1b5b427985d1e3b8c26d76fd14be3f text.000
+  53        a6a2456ab79492026755e9529860aba0 text.405
+  53        9d4805b0941eb48d7317ca15bc8927b9 text.410
+  7         7233646488ab8085557a4b56de9b1bd9 version?dos
+  5613      de92a199b251f9b9cd261cebbf1e1458 view.992
+  5482      2f704aaff9a616347fd4f03befd1ad49 view.993
+  2245      0fefac7c1cf28c33b112522c982e5047 view.994
+ french version: |
+  12518     71ce6270f0a3c09618f6be2ad55979c1 391.scr
+  19209     957bc83815128ed16ce0939a30f9c5c3 391.tex
+  10186     6b8d7afa3cd5bdc4e9e5ef96113a840e 514.scr
+  8070      17d8b93b78fd383230b21a46fa920d89 530.scr
+  1111      cb166571529ca04b3e2c4ad0f4b37703 530.tex
+  10896     8e4b8f80c761a0afa8525812eab4f1ec 541.scr
+  432       0811e3c7c812f50d4be0a1c812fc79f1 541.tex
+  8102      dbaa64ab76970639e70e38e7e1ca812b 704.scr
+  593       733d32eb8d66c04df72815f7e655e9c3 704.tex
+  7296      d06d34433eae5c4f1424393769c9b51a 815.scr
+  950       1df6552482269f57974f751d7189bca0 815.tex
+  26188     16c16b166edc766f0d5b68d53d2cba20 871.snd
+  205287    981e7d16220efada9c0ddd7982594157 resource.000?fr
+  1269850   41163fe0ba568172abd5ba51a43ee5f9 resource.001?fr
+  1242668   65db03ca33ebc9dd1fe79f557476d657 resource.002?fr
+  1323083   227791470967b5f709c6ba34521f3418 resource.003?fr
+  1254353   0c7227339123e4bb29df1256eb003846 resource.004?fr
+  1098814   4e4c192444ada50f6ec22ba13a3c02c0 resource.005?fr
+  6159      f77e31ce11d309c47e11e2482ea1c866 resource.map?fr
+  7         fa5ccbff55174b9e9881db1aa6126c62 version?fr
+ gog archives: |
+  536147110 d1909145d2b4007b25c27c4afbb3feac setup_space_quest.exe
+  83374312  6196c966b24eefa7141ac8259a031868 setup_space_quest4_2.1.0.15.exe
+  5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
+
+sha1sums: |
+  eb63cfd2f02078ce2b26217e65b2df2eed27310d  resource.000?dos
+  950295fa00d84c02b5d327d207dfd30e3aaf7768  resource.001
+  a6e1d0e7a64c981273dcdc8b33cc88c314b810d7  resource.002
+  e6f262d2b97b26249893d9e91e8fd3c9287ea5bd  resource.003
+  8279e17ec960f1eb47e5f288571b72a83ea83777  resource.004
+  66f85f4013e51fb13a5a15b442358246d333da8b  resource.005
+  eb6ba6bdc5258fda436fbc71a117b96e354c5276  resource.map?dos
+  edc0156c7cff391e91e65a8990c2fac931b09682  script.000
+  fccae6759b4763598c530cf8419317275a4ebc7d  script.119
+  883324ce2f1ff2f8a4f0fe6e37602a5fa7a545fa  script.120
+  f840ef9041ee8775809ccde290af122f2960f199  script.405
+  2e7403d49ef37888c9945b5e626b2733fdd4ca84  script.410
+  a730007962867fe4449aa06a9e1aaf09ffed1790  view.992
+  8fbad7e32391993383b2f86ed2522e4b36ff82f1  view.993
+  fdd16e054a51a8fda492505074b0ca4ec0b122d0  view.994
+
+  7a7fe399e51f46d5f1f445fde466a725df293113  resource.000?fr
+  dcc46570eb6bda0f03dbe8e4b72b875f770f47e1  resource.001?fr
+  540260a5bfaf746992849b5a06ad455c1791e7b9  resource.002?fr
+  3ea86ad97a1160cd1f6be2187cf80c4395f41f4b  resource.003?fr
+  ca3789423e968ebc65ef3daf04f2b39657068b91  resource.004?fr
+  7ba64e247e07914dc17f9930ad0d280d16428cf7  resource.005?fr
+  adf7d3030a72d61a31e148fde5eaf33dcbe7a09d  resource.map?fr
+
+  2a2ce2807ad71675dd5c2d2fbcf87def8d54dfee  setup_space_quest.exe
+  001efda7f6508546e351df57349d558267b1a7b9  setup_space_quest4_2.1.0.15.exe
+  55267358d2ac997af65914cafe6f312d19aa46c2  335.hep
+  9996b4296687eb98c2649bfc50a297de100266d8  335.scr
+  d2dfaba29fe3971b8fe2a792ea69f58cfbdb15de  390.hep
+  facf90baee05cc8b80b72a2fb771c82c97212a93  390.scr
+  64896d75e7fcdfbce9baa507969476cb931b7ec1  410.hep
+  36a7cb5b797178a8b723282f5496ad2ff9bf4976  410.scr
+  d3ed0076bb44daf2fe21aa36c682dbfd2c48afed  555.hep
+  c1b3e6b31b76884e2817d84476f07f0b88f8c66a  555.scr
+  03be7231f116492c2826c75af4addad3e4542401  610.hep
+  58907df2c17d0fe5104366d762f556e800433008  610.scr
+  e887be4b66495b866b33ad84ce1d0a4a672f07d8  701.hep
+  2c5b1e07837d8f455c535c596fd8d9e392fb2467  701.scr
+  2caecd07abd928bc9625b6efced020f35b76c6f2  resource.000
+  5d688842e8286c79d6aa59401a20cfe4bec0820c  resource.aud
+  5917d566075a5ab634cefb03801e90d3b196508e  resource.map
+...

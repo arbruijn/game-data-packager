@@ -1,0 +1,1686 @@
+---
+longname: Theme Hospital
+copyright: © 1997 Bullfrog Productions
+engine: corsix-th
+genre: Simulation
+
+help_text: |
+  For the full version, provide a Theme Hospital installation,
+  or the gog.com installer setup_theme_hospital_2.1.0.8.exe.
+
+  Run the game once and then edit your ~/.config/CorsixTH/config.txt
+  to choose your language from [en,da,de,es,fi,fr,it,nb,nl,pt,sv].
+
+  For russian you'll need to provide a extra font file.
+
+  ----
+
+  game-data-packager can download the demo version automatically.
+
+  A different demo version can be manually downloaded here:
+  http://www.fileplanet.com/11380/download/Theme-Hospital-Demo
+  or here (click 'Télécharger'):
+  http://www.jeuxvideo.com/telecharger/jeux-et-demos/00002576-theme-hospital-pc.htm
+
+packages:
+  theme-hospital-data:
+    langs: [en,da,de,es,fi,fr,it,nb,nl,pt,sv]
+    replaces: theme-hospital-full-data
+    gog:
+      url: theme_hospital
+    origin:
+      path: Theme Hospital
+    url_misc: https://www.origin.com/en-be/store/buy/theme-hospital-origin/pc-download/base-game/standard-edition
+    license:
+    - gog_eula.txt
+    - eula.txt
+    - en_US_eula.rtf
+    doc:
+    - EN.pdf
+    - FR.pdf
+    - GE.pdf
+    - IT.pdf
+    - manual.pdf
+    install:
+    - full game
+    - levels/full00.sam
+
+  theme-hospital-demo-data:
+    install_to: $assets/theme-hospital
+    demo_for: theme-hospital-data
+    mutually_exclusive: True
+    conflicts: theme-hospital-full-data
+    install:
+    - demo version
+    symlinks:
+      $install_to/qdata/shot1.pal: $install_to/data/mpalette.dat
+      $install_to/qdata/shot2.pal: $install_to/data/mpalette.dat
+      $install_to/qdata/shot3.pal: $install_to/data/mpalette.dat
+      $install_to/qdata/shot4.pal: $install_to/data/mpalette.dat
+
+files:
+  levels/full00.sam:
+    alternatives:
+      - levels/full00.sam?cd
+      - levels/full00.sam?gog
+
+  Demo.zip:
+    download:
+      theme-hospital-mirrors:
+        path: .
+    unpack:
+      format: zip
+    provides:
+    - demo version
+
+  hospital.zip:
+    unpack:
+      format: zip
+    provides:
+    - demo version
+
+  setup_theme_hospital_2.1.0.8.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - full game
+    - levels/full00.sam?gog
+    - manual.pdf
+
+  setup_theme_hospital_2.0.0.5.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - full game
+    - levels/full00.sam?gog
+    - manual.pdf
+
+groups:
+  default group: |
+    31801     9b2e0ebc8a38340e8717968db40504ac levels/full00.sam?gog
+    31802     6b5085e24a0edfc74e05ce461dd32848 levels/full00.sam?cd
+
+    # gog.com
+    23897     a9aa90b9e9af4685a668f143f6462692 eula.txt
+    7505      3ca819220a3269e314c601a2333501f7 gog_eula.txt
+    1123270   115f65922bb0e845a9f585b424bab45b manual.pdf
+
+    # Origin
+    224382    6f02a3dbdfed6e1938d4708ec046de38 en_US_eula.rtf
+
+    4514818   61c5337dd5d371b57bdf9ccdc95b4960 EN.pdf
+    3192246   2df86ca7026808d8ddc0cf349796d0c3 FR.pdf
+    7656323   5c9ea61edc4334264f2f1aa52e28f3d7 GE.pdf
+    1028644   0a8b2534c4c6cfa31815ec75b3877996 IT.pdf
+
+  archives: |
+    172101616 c1dc6cd19a3e22f7f7b31a72957babf7 setup_theme_hospital_2.1.0.8.exe
+    167653008 88806c2c2f9376b696dc282939afd8cf setup_theme_hospital_2.0.0.5.exe
+    12878920  d62f3be55a625b99b6a655e37bdb5df7 Demo.zip
+    12816405  1393a0676c0f6e3046cdc485b580fc68 hospital.zip
+
+  full game: |
+    872896    4d0c496b10b1b451e91775b11d836f75 anims/320x2401.smk
+    1122228   2482104ac9d185994dc31ac4eecb1fb1 anims/320x2402.smk
+    1447988   241a38b84de945e52af66acfceeeb4ea anims/320x2403.smk
+    1652564   cac991cb86962b70401a3c6722911c10 anims/320x2404.smk
+    2370144   3abafe170e38df1328b46de6d8b5557a anims/320x2405.smk
+    2118136   dc28d06cc94511eb60e2991dce8055c3 anims/320x2406.smk
+    251572    418c37b21abb838da7ed177dc58cfc45 anims/area01v.smk
+    250832    cd37e94f786a8e93c55be2f8ae0d7b0c anims/area02v.smk
+    254060    703f95bd357c7def52fd685248a1b1fb anims/area03v.smk
+    242564    369b93f872b7be880160fd5441580058 anims/area04v.smk
+    252496    1ef9f28b07a2f328aba7cee63b5e872d anims/area05v.smk
+    240456    234ea556ba5f3a683233dedaa3ef497b anims/area06v.smk
+    242760    dd0b8e9b3cfd545c9dade86973f7e232 anims/area07v.smk
+    249620    582ed9b17ddeea60e0f537f89a552185 anims/area08v.smk
+    244604    a7869a354753214290a0ac1d1b62f442 anims/area09v.smk
+    248996    2a5a9406a3594d3c30cb95a3be88e378 anims/area10v.smk
+    243736    b8e7d45a3b0173444d259177e10ec130 anims/area11v.smk
+    284220    ed46f581d2aca167dafe2caa114baae0 anims/area12v.smk
+    327336    fd49324840bcf4e0bb24bff094cee059 anims/area13v.smk
+    368080    625ade4e866efdaeb9d8a1e169fcc46c anims/area14v.smk
+    5046768   f5012250aab9844ca41346a8651dcf94 anims/attract.smk
+    150344    48cb59596caed2e4a309686f6bc53394 anims/lopaper.smk
+    1009728   844be5d66f842101d96726f1a69e10c3 anims/lose1.smk
+    1165724   fe3010b2a74822d1fca46be00d4db307 anims/lose2.smk
+    1674096   92dd1273563847e2d8345f406a1e0fd2 anims/lose3.smk
+    1411008   35653bec56aac35006ea50ea7e143218 anims/lose4.smk
+    2429792   8976d0f82938281498e9d1eab50a33d2 anims/lose5.smk
+    2093180   b30fcad0a7ca654e74d5825bdd5d449a anims/lose6.smk
+    1784340   e6923850b74703c48a056fbc9c52431f anims/mmenu1-0.smk
+    898052    7594c2c37bec795e4f89f19fb415fe98 anims/mmenu2-0.smk
+    2066656   8fd881cf9f39cbf4923e4d331ef1b2ef anims/wingame.smk
+    335220    ad06e8010536d1776bf83e1b7d5a8a13 anims/winlevel.smk
+    6301936   ad4bff04dfb64bc4216d821b4cf3d303 intro/attract.smk
+    16354880  ad5a79ad8df98292220b16e6a29422c1 intro/intro.sm2
+    33616520  93eeb6c1bb704b976268e87d2a72067d intro/intro.sm4
+
+    95149     e1b04c90ea072c768bdb648e7c75231e data/lang-0.dat
+    95576     a148d6403794d86c3bc45db5763fef7f data/lang-1.dat
+    111690    a62db7842fb5c69b8656a2dbb37b5747 data/lang-2.dat
+    98933     6d8aaa1b2e4c1d321bdc11d44c084511 data/lang-3.dat
+    100080    af7192b738eb0464e021b782085e2407 data/lang-4.dat
+    95518     a8835fa97141de8c77bb8711c2c879d6 data/lang-5.dat
+    212       b4e03651694c7ea26e9b97abb99b15ad data/money01v.dat
+    57        904f99f403f303d848a55a971edc10a8 data/money01v.tab
+    746       31f3128f5b353063af1287af7941a677 data/mpalette.dat
+    1886      6fbf1b6bc1e98d5e13f35b000db55635 data/mpointer.dat
+    113       bcf33ced656f0dbd9828cbb482478e0d data/mpointer.tab
+    311       e2a8c9767c2538cc1db5a05d5c26051a data/p_comp.lex
+    11268     991073052f933cb672341317d640b5b0 data/panel02v.dat
+    234       a23debd4e0bad44397910fdab8857e6d data/panel02v.tab
+    5327      4c15322a6202197cb31db9d6d1f1b253 data/panel04v.dat
+    131       cf8fc8a7a2a6fd939db5c039af4d166e data/panel04v.tab
+    462       4b5a73d7ae77e7d1bcad8a8acceab7a4 data/pulldv.dat
+    78        b1154a2cb69d2db9ed6e258a51763ae7 data/pulldv.tab
+    672       39998f4fed528333aa17d5d6925a12cb data/s_comp.lex
+    68214     ee846ad07b04255df493640779bfe28b data/vblk-0.dat
+    696       d2e5b1a4bed91f378b204f39c4657537 data/vblk-0.tab
+    104696    94850b3e9488c241237e570d422a50a3 data/vele-1.ani
+    51849     d73b64c0a068d36b38ddfb6e1d187c7f data/vfra-1.ani
+    90850     9e0c2a70b327d003e1f9a6c690f9bd81 data/vlist-1.ani
+    941398    78b6d11e78f12b7ffa4aaeac05618d94 data/vspr-0.dat
+    17897     900752d24c1830c7e2bee8cfbb7935e3 data/vspr-0.tab
+    2243      b721a25b1c5b354c60d8d8aeb050b174 data/vsta-0.ani
+    6049      909edeb6597d0bfceddc610f48febc87 data/vstart-1.ani
+    2316      e239f965c0c1cba1eea80b577d6f3b27 data/watch01v.dat
+    81        18ed5ee75e9232c459c6eb4b457a42e4 data/watch01v.tab
+    79261     7117f43351671959a2c87c7e1a5c6974 datam/mblk-0.dat
+    1356      cd49595f435305b109b5d13bac795d7d datam/mblk-0.tab
+    149898    1e421f5d913c90379d85eaa7a93bc931 datam/mele-1.ani
+    116430    cc697f06f76e607148ed06bf65364fca datam/mfra-1.ani
+    217212    a90aa5d56dadc3dfee1ad0c52b71fe8c datam/mlist-1.ani
+    298       05241c021d32d95637278400852b4df2 datam/money01m.dat
+    72        9d7e4f885993297f09107dde705b2fab datam/money01m.tab
+    1753      3e6c8733825ff944e37fbc86b31298c8 datam/mpointer.dat
+    120       8fa46d7beb7fb18a3884f3f3d1b8108e datam/mpointer.tab
+    763663    d4f7ab9800ad54e89d6f780f137d528e datam/mspr-0.dat
+    26382     503178a94612bfae23c120a2a829d03a datam/mspr-0.tab
+    20744     2110e662a5af0d11ad01eeae95a482c1 datam/mstart-1.ani
+    102724    9fd1a7e4ddf83c8886365e889cb8f48b datam/mutton01.dat
+    2472      795d355a70cc03c317a7e5f174144a1e datam/mutton01.tab
+    12518     77d285410ce11b9c392a32f359cbbac9 datam/panel02m.dat
+    378       cec4cba6ed84aee16ff8ad67e179cfa6 datam/panel02m.tab
+    478       582ec1657f8b2c1803ba49136b03ba23 datam/pulldm.dat
+    126       701c4f1a56b07876532f77883501d34f datam/pulldm.tab
+    2719      0d6fb81f8927757041b2ba4b76d9df0c datam/watch01m.dat
+    108       5af60d73d8fae836ba2b04df552085ce datam/watch01m.tab
+    31804     210eccc40d0e1eb9bebf2d44ee9b2871 levels/easy00.sam
+    3517      726fe6c07e1a83de8198f09c9535ccd4 levels/easy01.sam
+    5025      4512962ea57cbb08648d2224c580d988 levels/easy02.sam
+    7294      a249fec37fbe74dec8ad0d89988250da levels/easy03.sam
+    7538      70490478dbabda4968d18a25a4511016 levels/easy04.sam
+    8050      a5242d700ce4e2ce007294254bf8c411 levels/easy05.sam
+    8827      f07dbdd0a22e78a864f1a1e3b2aa1a0e levels/easy06.sam
+    9191      da7b2c01cf3513445edf663930d6d755 levels/easy07.sam
+    10456     76b1b9217a9fa4392df6f66a34a20af5 levels/easy08.sam
+    11124     78eb59f2e7938b326511e64c0aa2c3f4 levels/easy09.sam
+    11235     047ee39a6c6b6342648c047e815a3166 levels/easy10.sam
+    12415     35c1a8073403d057a912a2b9564bff2b levels/easy11.sam
+    12726     2d8caa87a6af7fe248c3f1a5f494869e levels/easy12.sam
+    3517      6225e4953597aa92772da2be1eacdc33 levels/full01.sam
+    5024      bc241898707921e9903f1bd766181a4f levels/full02.sam
+    7296      366dc05c3e3251a9eb78077c91cccbc2 levels/full03.sam
+    7539      ed4b99ce88bc069e6d8b908f00d5b3d3 levels/full04.sam
+    8283      c231651ed76c7834a02c11c08b7b8c94 levels/full05.sam
+    8826      11467cdef349b7ead0f15c1550413800 levels/full06.sam
+    9191      fbdd8d1c878964dcbc830a24c197216c levels/full07.sam
+    10452     4a6903dd23853add101a363bb532906e levels/full08.sam
+    11122     a73f0500ebbe391e4d8db382b48fb694 levels/full09.sam
+    11228     163187da4431503fde2f3e712147620d levels/full10.sam
+    12407     424691d8acc95c6dfb742f9bf57ff23d levels/full11.sam
+    12722     502005685e47e5ade1eb8ed2576ec58b levels/full12.sam
+    31836     8806034f9468bb6ba370562e8ed08ded levels/hard00.sam
+    3517      6225e4953597aa92772da2be1eacdc33 levels/hard01.sam
+    5025      78b2cd674f8ec4ad7967a6e384ae640f levels/hard02.sam
+    7296      b25fb0a5fd515b97b27640ecdd503e26 levels/hard03.sam
+    7540      dd5ec31e8d0dcd325e85fc98f03a9701 levels/hard04.sam
+    8283      49883c42f2cad6fd67dc5dbf778fda04 levels/hard05.sam
+    8826      37df072c66bd4dae02b036dcd1b77ed1 levels/hard06.sam
+    9191      b2d6d5a8145161631d28a2a0f1d30d8c levels/hard07.sam
+    10452     1015bfa4037f8cc4aa91593e88f6fdea levels/hard08.sam
+    11122     4b788207e9a2a7d4067c7308344d6e0a levels/hard09.sam
+    11228     4a373a37996bdc15405338716a90a2b6 levels/hard10.sam
+    12407     6b4c4f48176ddc22a957c06d38e4a2ad levels/hard11.sam
+    12722     915dccd9a2c300040b2e59adaee6a021 levels/hard12.sam
+    2875      dcfa87d1dd192a661f6223fbb862e637 levels/level.l1
+    2487      086c3ba4fe082e72c302fab9bbd27164 levels/level.l2
+    3055      6146fdeaaaa73a416867352db2651b09 levels/level.l3
+    3375      011a3d9b26e4d04a5e811041c5861e6a levels/level.l4
+    3436      0181bb817b877c04ecfecfb6948296da levels/level.l5
+    3426      86eae6e2f8b5b707abf44e157d80583c levels/level.l6
+    3681      130f14ebe22c22e342ba6eca00ad19ad levels/level.l7
+    3068      9294d8e57489d5e9b24ef51d9e80094a levels/level.l8
+    3940      8a757a46aa31bde5bc8d51288d5d4a5c levels/level.l9
+    3606      f55ee4611d6a39c512f6ebce5d643fa6 levels/level.l10
+    3906      ba29eb37a54d590f8ed4ee08e189ebc6 levels/level.l11
+    5045      d715fcb405f106954032447f07c647ae levels/level.l12
+    2321      020fc3d3272a4127b35ef109fa828320 levels/level.l13
+    2425      9d5754993d85241a8ebe6f4916645e0a levels/level.l14
+    4371      aae50bf25dc54bc462794f5de42050b0 levels/level.l20
+    3619      e50a2e5145700cea35ad0179c3190f3b levels/level.l21
+    3046      27973add04f1d26167813de143b2ca12 levels/level.l22
+    3349      112a8a05a5922b4d0526ca1986e357ed levels/level.l23
+    3460      ebc5bb66af863c234562ebc76dc11743 levels/level.l24
+    4141      e701a7ce7cbd6d0e851c7cc01566933b levels/level.l30
+    5402      3678c1bf7a2f3af8ec2f853a12284175 levels/level.l31
+    4525      793f2b978ef106d1bd8bab7c5f28738a levels/level.l32
+    4429      18425d74dcf5e0b784967008e5161cdf levels/level.l33
+    3735      a27975193ded3e1cd7f570ec35bcc5ba levels/level.l34
+    5473      a3ba3e619676556380cb7d9df8d3ea59 levels/level.l40
+    5924      25761a9d170e178662abb195c3fe8ed3 levels/level.l41
+    5635      04b8b80429d3a652362db0a51bddac18 levels/level.l42
+    8027      e42659bdc4850f311876d32b0b321a13 levels/level.l43
+    5826      ffe12cabf68ff152be166ce7fdf53499 levels/level.l44
+    33979     3b68e623449e08fb15650e95a1d9ee94 levels/net00.sam
+    617       2b12ce71416553b6619c5668cb7f1fc8 levels/net2.dat
+    617       d1b4bc8ff79ae5fb200d5dbac8a019d6 levels/net3.dat
+    619       5e3ecfa66bb25185c2e0bd12aea0eaa2 levels/net4.dat
+    11210     197986941df787f3afed56cff4fc005c levels/net20.sam
+    6658      8f6a0f798d4584711c4fcf9dc63e6bf2 levels/net21.sam
+    7492      346a74c0f3db0c3d604cfc4fe91ffc05 levels/net22.sam
+    6281      8b6fa784e4aa82e27d851e155e67e2c2 levels/net23.sam
+    3922      0f7b49428a891a83ef418a12fb4d656e levels/net24.sam
+    11551     750a2b0cf26b5a5de84e32866712144e levels/net30.sam
+    6719      a5752ae4fd5de44f4a30be6c3546cf61 levels/net31.sam
+    7572      c767ae1c9ec3b9b3547129d35b23a8d2 levels/net32.sam
+    6795      b83b9641808d75414ac614f9daed4c6e levels/net33.sam
+    4448      a107d304188113312dd079e5bfd1b3d6 levels/net34.sam
+    11531     0bf1c76f9b885ed49852b20bc553c251 levels/net40.sam
+    6714      f5a8db7e5b605231165c3c03bdbc87dd levels/net41.sam
+    7572      c9930e2b5183877cdeec24341c24d569 levels/net42.sam
+    7245      6e4cb1f0dbef8f257cdb9e4a86110523 levels/net43.sam
+    4637      8e31590086370abc070a9cf26faff8f7 levels/net44.sam
+    132344    3ffd2c0dac1d87e08e822fa7d48d0452 qdata/area01v.dat
+    749       c1514c17f2fdbaa088d377c76d41b7a5 qdata/area01v.pal
+    158527    c3ded29011134b38b52a00762971b637 qdata/award01v.dat
+    745       9aebe688c1827409b7d340864ac0c73e qdata/award01v.pal
+    147659    bd678ffff71ce57f8da592fa27b47d2f qdata/award02v.dat
+    745       9aebe688c1827409b7d340864ac0c73e qdata/award02v.pal
+    85036     a8640c81f8f359824e8f4842b2b93d2a qdata/award03v.dat
+    140       dbbbca3ec199eeafea29398fbe675cda qdata/award03v.tab
+    125482    9f7a29643706cd0ae77cf6b94fb7267f qdata/bank01v.dat
+    760       a0db31e12403a6548ed32bef4293e6bd qdata/bank01v.pal
+    13573     d88d92b1218b154a0e6a7e62e70fb901 qdata/bank02v.dat
+    84        ca3f9251a4aeb1cf68a2ce7b824b47f0 qdata/bank02v.tab
+    120623    c891aca4aa7fff63e7fdf50260cdfe3a qdata/bid01v.dat
+    634       61e4141c8c2c16b734b8e94a4254d88c qdata/bid01v.pal
+    11195     71c539f38e5afbd30dc262ea5c8af0af qdata/bid02v.dat
+    66        c16a5d80b43214a9bb4dd50362996d59 qdata/bid02v.tab
+    143819    55d7ed2c1fcc55e3ab4fb3a1cb23d995 qdata/brief01v.dat
+    749       c1514c17f2fdbaa088d377c76d41b7a5 qdata/brief01v.pal
+    71540     a3eb0fed2cccd029e2f8c621a6334046 qdata/cred01v.dat
+    724       f54604e176313eb3bf4bab2e1f5fa848 qdata/cred01v.pal
+    110836    44242621e3febaf0758705d76b2f19a6 qdata/drugn01v.dat
+    673       bd36e68ae5e29554b1bdf67d7ca944d5 qdata/drugn01v.pal
+    6055      ad3c95d3527f949ed94ec6d4676ff4a6 qdata/drugn02v.dat
+    74        0348f5687b91a839f5839e1add1b2247 qdata/drugn02v.tab
+    87750     83aae4808861d19671acb29fcc8f6b68 qdata/face01v.dat
+    158477    efcd19fbfa361547302a9b0b6bc852fe qdata/fame01v.dat
+    745       9aebe688c1827409b7d340864ac0c73e qdata/fame01v.pal
+    206       c00104618ac9fd5b4cef95e5ff22138e qdata/fame02v.dat
+    18        ee605e50cfaaaeeadb364e39faaa4813 qdata/fame02v.tab
+    64285     5844ad75dedd5a750d5781a7ef95aca5 qdata/fax01v.dat
+    659       ba301983a58d537458e87043ba63b729 qdata/fax01v.pal
+    8213      da4279b508b37dd60a7ed91f8d2a62b9 qdata/fax02v.dat
+    110       a0e8b14c4b8dd536502dbf98ec578b63 qdata/fax02v.tab
+    1024      c549b73cb5f2989d41f5b0bbf00f32f1 qdata/font00v.dat
+    531       1f927bb40de6254b08051e3de8ce894f qdata/font00v.tab
+    1331      22fa30a58c68c565a38c88f8568d86fd qdata/font01v.dat
+    524       8785ff51dbf8ccf2c91cf700eb827bf8 qdata/font01v.tab
+    1331      e25b409b8ff348e0fd44033ee4ab778d qdata/font02v.dat
+    524       8785ff51dbf8ccf2c91cf700eb827bf8 qdata/font02v.tab
+    1489      2545efeb25820506a1564d1b758edbd5 qdata/font04v.dat
+    540       e1d26d5719c40dbc08452b5f70fcb3d9 qdata/font04v.tab
+    596       82830e1a76b6d39734f5798a58bcc4ab qdata/font05v.dat
+    289       c3969eae5b050823446955ae32a11fde qdata/font05v.tab
+    1094      8996fe2beddc6b094bb86ace68031c3f qdata/font09v.dat
+    481       cfdd3ad7760f09a77ae3332e57fb195a qdata/font09v.tab
+    3322      8e2aa67481c9be7f6cf6e8b05c5d6592 qdata/font16v.dat
+    529       d365efb992da491211e02272a6e720a5 qdata/font16v.tab
+    4119      c6e4e74c651a469d5a9f7187b5b18883 qdata/font18v.dat
+    568       256d2964236e2f45abad3181b41886be qdata/font18v.tab
+    4073      fd43557d13965e12eb4fa981ca937211 qdata/font19v.dat
+    576       86cdb567e00e1d1fd6cd63d59bf64b81 qdata/font19v.tab
+    121       c5b02b392ddee461d544a03527cc65b7 qdata/font24v.dat
+    272       704bc086d8d4c65f72a00b077d390913 qdata/font24v.tab
+    4200      64f521766953878d33d99586232f483d qdata/font25v.dat
+    537       030c6746d3133c605e9cad11bfd514f2 qdata/font25v.tab
+    3657      6e6202b6fa8ea8e6175acbd84ef6dd0b qdata/font26v.dat
+    541       9dce7d0b1e5812ce9180e72939d4057e qdata/font26v.tab
+    2543      7ac7d24f04310bdf4da619ec7023c816 qdata/font31v.dat
+    540       fad2ae06a9dc8fb096c62b2937e8a4a6 qdata/font31v.tab
+    763       13aae752f920e8fb61e2234a335b17c0 qdata/font34v.dat
+    292       3734198b4b2b3db5ddf66a9fa731bc18 qdata/font34v.tab
+    2771      8a1409fad87026292dec582d28afe322 qdata/font35v.dat
+    514       57799435fcc0429b5c11c9f751a814b9 qdata/font35v.tab
+    3134      7e0d7aced57073a24490542cb9e88098 qdata/font36v.dat
+    554       30dc1d010f7a7ec01419e11a6ae432eb qdata/font36v.tab
+    3067      451672af08b004dc60e37b3b8742f551 qdata/font37v.dat
+    515       e45bed3e34eafd272673efce4bfbc4fc qdata/font37v.tab
+    597       007e78b4051d5f18b9b479098694951c qdata/font38v.dat
+    289       c3969eae5b050823446955ae32a11fde qdata/font38v.tab
+    32385     cf9c34b6e76dd6a1fad3ec4a0854cb6a qdata/font39v.dat
+    638       9102c16c7a1ad595281dbc2fba93a727 qdata/font39v.tab
+    30780     7d875be40634df56b51d6be21a54103e qdata/font40v.dat
+    639       f2a93f9b37284e1ad7f227b8887e98dd qdata/font40v.tab
+    5901      3519e44b3ff2a46f432b008b1b60173e qdata/font43v.dat
+    577       378f9583bd075d95b5c3cbe5030beb78 qdata/font43v.tab
+    820       6d6b16efc1606e1296481f359043ae3e qdata/font44v.dat
+    494       7112432946b7369102b4a68109dbed8e qdata/font44v.tab
+    3553      39bb279338d0347e0eb049a1b4e50fb6 qdata/font45v.dat
+    514       5c67862e336d808059dc22fc79a382e2 qdata/font45v.tab
+    6279      1167380a8f0d78957d6f5889259c1f94 qdata/font46v.dat
+    586       9b0894abb72a902f64f71c6dd1dc8275 qdata/font46v.tab
+    4821      c94434f69bb3448a7228ec1bd0768973 qdata/font47v.dat
+    565       c95cd63e403637010470192a00bc5b5e qdata/font47v.tab
+    1138      e19a397d6676775b020bf0bd09edcf5c qdata/font50v.dat
+    518       be6c2c911bb1f314bd9915b14d1bdcd4 qdata/font50v.tab
+    4273      033dd7db16083a6bbde9b31ea35f3c2c qdata/font51v.dat
+    510       5a338f0f64dfafee19e2ceb43a7715fb qdata/font51v.tab
+    5476      e79bafccadb1924ef9bc96c290b09f2a qdata/font60v.dat
+    598       66728bc5dd00f8c9e4b58a6958f6675d qdata/font60v.tab
+    3332      80b410ba3b181950b0836618bf8ef4ca qdata/font74v.dat
+    1170      7c85d5c6df6b9f84993517356c334273 qdata/font74v.tab
+    3429      59fda34d47185a2ec9baa868aa991618 qdata/font100v.dat
+    547       f7e5c2e00d0007bffb8d6e62da60658f qdata/font100v.tab
+    3214      8eaeb2d4bd5fee13342119a3716dccf9 qdata/font101v.dat
+    551       59ac12f1f782ba5fe8e8ca80247086f6 qdata/font101v.tab
+    3597      c0453fb9e303c113ca347fb746914c42 qdata/font102v.dat
+    1170      b0d9d011b1c065cbfe327ab88440507b qdata/font102v.tab
+    4546      cf8b65c7666c57bcf22e0e75194ce876 qdata/font105v.dat
+    539       3d5649a40ec98af02c694ea975fb8c0d qdata/font105v.tab
+    392       ef2c7cae4fd5d7af17788c89b7d40dde qdata/font106v.dat
+    415       4929184d50ff420f758231508992eca0 qdata/font106v.tab
+    323       fa724d6de582ab0afc2f8147c5870739 qdata/font110v.dat
+    111       058f3417c95fb4eb10de238be68e839c qdata/font110v.tab
+    191       30da24b495ad4b6cd0d872f68cce9c69 qdata/font111v.dat
+    106       7aad62ff1219873830c5303ee723a0ef qdata/font111v.tab
+    6510      f2356345a4d8c31ddb3508dac8631c5a qdata/font112v.dat
+    600       da1350e1a47bfe2e53693c2507b5ea62 qdata/font112v.tab
+    6730      8c05654ac35faab8bdeecd0b6c9f3991 qdata/font113v.dat
+    600       36f72ed7b788056f769c58490200e820 qdata/font113v.tab
+    5658      d76a98c9765856fb8f8fcd2554cdf37e qdata/font115v.dat
+    586       5e7bab53c675d9a3ee805a1ee6e74b5f qdata/font115v.tab
+    4565      8548599583a55933a8e717df0aeae173 qdata/font120v.dat
+    569       85f830e348563315113f3ddd00487121 qdata/font120v.tab
+    12177     5dfe0e7ab4937bc06946700be6dcbc99 qdata/font121v.dat
+    614       2dfbcc9b92111f5c940f65b30e22c49d qdata/font121v.tab
+    21475     4268e456e0fbbdc09538476e68d914b2 qdata/font122v.dat
+    653       916a398ebbb909b83910a45cfcb4ec92 qdata/font122v.tab
+    3473      956071f917057674251e5e4ca28fab93 qdata/font124v.dat
+    552       767a078a2c49f8d879d9f180d43d1536 qdata/font124v.tab
+    4917      25a50a9c0a4399a6d4065206e703a5ee qdata/font250v.dat
+    591       d6f721e7f9c7c98ed3d1211a9ecf29bf qdata/font250v.tab
+    32384     218fb08713b9a9b5247c8b214faa599e qdata/font500v.dat
+    638       9102c16c7a1ad595281dbc2fba93a727 qdata/font500v.tab
+    30782     edbc68da5131d933ebadfe9e20823c33 qdata/font501v.dat
+    639       f2a93f9b37284e1ad7f227b8887e98dd qdata/font501v.tab
+    217       11b5c23577a27543b7d07ab4846f1ef3 qdata/font502v.dat
+    487       ef3d595f0b3899f8347d956e60296940 qdata/font502v.tab
+    27047     9567525210c6aaee79d0ad5eaeb90135 qdata/ghost1.dat
+    26873     85da384d02ec6b4d12fa95575afe39c4 qdata/ghost2.dat
+    37180     f5235b346a019695f096d82041bad2a3 qdata/ghost66.dat
+    31930     8f27bec415b06db10a0ead5a69e2cca5 qdata/graph01v.dat
+    750       808cb4006cd5639fe17c0383d4ce526a qdata/graph01v.pal
+    1138      5e1b1c5ccf71bbc4d31b07f02a02c308 qdata/graph02v.dat
+    24        545339ef4af39a51fca2497f6a144b34 qdata/graph02v.tab
+    1602      9708c95b9977a7572d598e6032694efe qdata/lettr02v.dat
+    30        a2c040117d0f21fdb2e48628e7054c21 qdata/lettr02v.tab
+    38228     3640221fb4b28563408032ac5cde2587 qdata/load01v.dat
+    768       9575b52c4303489d97dcaacab778beff qdata/load01v.pal
+    113       052cf3f6b0e9296789ed6521611326ed qdata/load02v.dat
+    36        8c6434cf2b6e1ce5b6002a77bd9e4dff qdata/load02v.tab
+    24415     19bc1c7730cb5970212f73d709dcfebd qdata/main01m.dat
+    711       034f0ebf8ea537b6233e77a1e92aece2 qdata/main01m.pal
+    30711     e4dc8946dbb1c05a2d0a333c69356674 qdata/main02m.dat
+    67        429932219b286eacb28b3cec1c7b3cbf qdata/main02m.tab
+    168222    2a938992b33dffcac1dc87f505d233c9 qdata/pol01v.dat
+    653       ad237413dc9a136d9a54344cc8e6d6a1 qdata/pol01v.pal
+    1870      3b5752e472de16cfd003222af87bcd75 qdata/pol02v.dat
+    42        2b6487a29ec0d34dc6c8ef2032c10073 qdata/pol02v.tab
+    114939    bcae8e5afc654181b03ff27c2ccc14e2 qdata/pref01v.dat
+    759       54b755cbc1b91cacdd0edcf8254809a4 qdata/pref01v.pal
+    304       e878e7cedb76d1b406d6e2b9edab9cf3 qdata/pref02v.dat
+    18        1e7c7c1161588f74b0f118ae3a6f2ddb qdata/pref02v.tab
+    100447    62e06ef04f241db7ddc72a7ae74824cd qdata/rep01v.dat
+    686       702cd5d7d65791890977c160a8d76c7c qdata/rep01v.pal
+    2438      97b9e1a179640e6d2706c2b86a05a2aa qdata/rep02v.dat
+    81        8be7660487e3eca3d170862e964413a1 qdata/rep02v.tab
+    8088      d545710335cd519b8768ff2f6d6212e5 qdata/req00v.dat
+    828       1d3346ff53946635d5e07cc66fe0586b qdata/req00v.tab
+    10765     f97a18e9b9f7091f7b6308b40a1672db qdata/req01v.dat
+    846       9d022dfd64f046fa2068a9fdab962be9 qdata/req01v.tab
+    9348      d058c496f9a4bd11e023d382a479f203 qdata/req02v.dat
+    821       986ab5e5fceb9cf483f8c0a51e631933 qdata/req02v.tab
+    3972      3a80296bcba8c3baf0d2f46fe11b6a88 qdata/req03v.dat
+    800       38556edb3c568e1e382cf9db4d1953bf qdata/req03v.tab
+    2086      6a045c0686a3eb89d6482e6125e81fd5 qdata/req04v.dat
+    792       f27dc815f679c2acaf7a2e7d71c3ec62 qdata/req04v.tab
+    4632      7e0e884cf7da3a713293066b9f0fc429 qdata/req05v.dat
+    820       acf1dfab5772a2148d57df0647bbd578 qdata/req05v.tab
+    6719      d983284baf6ca76752f48809df4c114e qdata/req06v.dat
+    820       3bda826b803bb2838c39defb082ea577 qdata/req06v.tab
+    3528      f7cdd21fd17f4cc5b9b91ae609557a7d qdata/req09v.dat
+    808       c9fd62ef8ef13f416754a8043e632d28 qdata/req09v.tab
+    4486      780944f7d988d69f2bf19a91b334a261 qdata/req10v.dat
+    822       a55719ae7b8b872b1734fac6ddb7acb3 qdata/req10v.tab
+    9657      d0e98809739645e397f2bee933162bbb qdata/req11v.dat
+    854       6be9f7d0c764af1d059e12505db5ae7f qdata/req11v.tab
+    6124      db4d2fb77f149faa937967b57f5de721 qdata/req12v.dat
+    819       25f05625b0bf0bfbd5973adf178fb354 qdata/req12v.tab
+    2602      5c1296da1dd8e460b9a77ea88e0e93ef qdata/req13v.dat
+    831       4d2cd0b39b05d807264235da1225e85d qdata/req13v.tab
+    76929     6ff592a707a432a7a506b1690aa67b50 qdata/res01v.dat
+    737       14b50dbd1a82918ffd680877af3fec2d qdata/res01v.pal
+    74434     ff6dbde64231806286c85a8c1db47c9c qdata/res02v.dat
+    98        ed33388b53f2a1cee294e83052c9aea9 qdata/res02v.tab
+    30015     08b8ba1c8feb0f0b245119f9ed489c97 qdata/score01v.dat
+    768       447fc20471245010ea274f106b1af28c qdata/score01v.pal
+    2506      7789c6d78fcf1886721dc6b39e1b783f qdata/spointer.dat
+    152       cfeb0596cf5e7f0d77c8d9769cafe3b7 qdata/spointer.tab
+    9559      2363a96fae76bc109ba2f28ccb78e1f6 qdata/staff01v.dat
+    746       31f3128f5b353063af1287af7941a677 qdata/staff01v.pal
+    4952      e2d8c461dec2efc4ae787880e610e3d2 qdata/staff02v.dat
+    111       7bff7374d9b4a4880f60f579b5f652f3 qdata/staff02v.tab
+    85877     6b511258c33ee759dd13d9fe58b2b166 qdata/stat01v.dat
+    747       fe61735557d950d1993e89897b26d05d qdata/stat01v.pal
+    163       34db9cec265d35251846f504c524e549 qdata/stat02v.dat
+    12        9599d88d8b01471e05afe7cab1f348cf qdata/stat02v.tab
+    72988     ab05ba8a415195bb6a9dbf96650e7e5a qdata/title01v.dat
+    724       f54604e176313eb3bf4bab2e1f5fa848 qdata/title01v.pal
+    48552     84a25104a26c480acc2fc86ea986e789 qdata/town.dat
+    127878    c179061fa4dfc0cd04ee0a882a4033e4 qdata/town01v.dat
+    759       c758a3252fd7c6bf953dd38599d38e9a qdata/town01v.pal
+    6504      e1319e493f4fdc77694896c61bdb90f1 qdata/town02v.dat
+    110       434e3cb090aa8604aca15a2422230285 qdata/town02v.tab
+    771       d1b01a9cd9540f637281a63c4509b4f0 qdata/ver00v.dat
+    12        72faa0c4cb7be637d2ae44fc010a0b21 qdata/ver00v.tab
+    21280     7e1981f98982604a322fda7f834160cf qdatam/face01m.dat
+    2134      9479f69b9e48beecf72b56ec7ce8002e qdatam/font100m.dat
+    162       0a55e8c9e850284c5597e0be1d831e29 qdatam/font100m.tab
+    4324      9d272dff16c22e5b544c777e4f679f96 qdatam/font101m.dat
+    1170      842ec2a333222b60c99acc31c89f46ad qdatam/font101m.tab
+    4545      164e846c11d81286383f5a88a306fb1b qdatam/font130m.dat
+    1170      82acd51326313b36441d84d3b33bfb54 qdatam/font130m.tab
+    4545      f862fd2fe161c83ea622c04ea87752c0 qdatam/font131m.dat
+    1170      82acd51326313b36441d84d3b33bfb54 qdatam/font131m.tab
+    4545      65aca70b3b6c20e21e54b8cbe23a37da qdatam/font132m.dat
+    1170      82acd51326313b36441d84d3b33bfb54 qdatam/font132m.tab
+    16634862  58bfe6434a194b8b34c612a890c376e4 sound/data/sound-0.dat
+    13205518  d05a46fcb73e55751b54734290f65247 sound/data/sound-1.dat
+    13601374  eac6ae01dda24c16c56494b40b4b4637 sound/data/sound-2.dat
+    13665998  551d2d229ab546f4dbd5f0fb69d66f99 sound/data/sound-3.dat
+    14453406  4723d5c3b04fcfd5ba5b41a23643ba37 sound/data/sound-4.dat
+    13797662  efe0b5b707af8aaf30f3c476ca75460e sound/data/sound-5.dat
+    24784     721d2335497252560be9a3f338562e7c sound/midi/atlantis.xmi
+    8094      f6c9d9f6fd75510210f66ea807dcefc5 sound/midi/candy.xmi
+    3066      d14136d6b242452f0811eca1554208eb sound/midi/doctor.xmi
+    7728      da94d098fcc4a9a906c5646c5be9f9aa sound/midi/fortune.xmi
+    11936     8b2fe7f5772be2cdd5778c4f4278fad9 sound/midi/mend.xmi
+    204       c8f7d6def34d1aa0c3c43b22cd7ea855 sound/midi/midi.txt
+    14402     4d927f3195922ca016a93574ab9350fc sound/midi/nightsh.xmi
+    461       446753de20c7dc346a192318886dc4a9 sound/midi/readme.txt
+    22156     70a117fe26cb17ff34658adf1bd4d048 sound/midi/sixseven.xmi
+    12490     676f960b27fe8030f86db863fc936da8 sound/midi/steady.xmi
+
+  demo version: |
+    243188    0e7459b5c4b4792234aef5c4acf25327 anims/winlevel.smk?demo
+    203890    300fad279101d2f395f198d5eab29a7b data/award03v.dat
+    144       cc977b1678382ec17ae260b8998fc659 data/award03v.tab
+    37833     4ef1cd7f44f525a61db499b083d6bf16 data/bank02v.dat
+    90        90a6896601998ed59e57a7abd8ba5c20 data/bank02v.tab
+    23471     fd12c24fbd85673987a630c2ae76528c data/bid02v.dat
+    66        28fc09de9f4a66419b7b98f41e55a597 data/bid02v.tab
+    7707      6b187c2a689879a82da2dc6971825082 data/border01.dat
+    108       c12d52fc2c6c102262b2925af9cf0d67 data/border01.tab
+    252811    c89037c833b55765a1b0fe32334a21df data/button01.dat
+    2490      4606e82307868d0090a3aec25f7584d1 data/button01.tab
+    15201     9d5b79fb1775c39128e7283e8ff538a3 data/drugn02v.dat
+    78        25bbf8ae790a16fe47e718f85dd4f2e1 data/drugn02v.tab
+    73143     5e79c672f552ee7a8acb39d71584b3b7 data/face01v.dat
+    330       55668efde786b76ce62e737c3aaa94b2 data/face01v.tab
+    116569    6b4b42b48024db06c7876c13bd5b89b2 data/face02v.dat
+    372       1dbca0f358dee2308f6b2a00614d5e3c data/face02v.tab
+    1060      c5785a7e143f644e5f6d6b39b163e291 data/fame02v.dat
+    18        ef6cb23abda54f0abf627533d6b9322a data/fame02v.tab
+    17393     f4f97536701da34e83904133be469bf8 data/fax02v.dat
+    126       990027a17cf17762464501f280299f22 data/fax02v.tab
+    3988      4d2503bb1b68cc3dfc720dd73705979e data/graph02v.dat
+    24        62e4ec9391eb4dca0645956547463e34 data/graph02v.tab
+    85598     c7e05a3dfa77efddbec592a46097006f data/ham01v.dat
+    54        5162a5e417f44ba7441c20355e348024 data/ham01v.tab
+    98406     6d111187822271e81b4a734795679494 data/lang-0.dat?demo
+    98742     2692c5a0ac6eb308284b1b016409df5d data/lang-1.dat?demo
+    115490    5d57bfc4ada67b02ce2cd14427dc135d data/lang-2.dat?demo
+    102489    ea3fd75651d4d2db2c47a5913c74ea4d data/lang-3.dat?demo
+    103737    24d55bad078d4138765eea9a91faa64e data/lang-4.dat?demo
+    98610     245198de4dc871dafabfa1d4c4af0519 data/lang-5.dat?demo
+    5734      9071c8a5d0210a632b22af3b5b74486f data/lettr02v.dat
+    30        d1d84312c426a48b7010f9a477f6d9a0 data/lettr02v.tab
+    91726     c948d0f702437b31e72ebb7d68c417fb data/liq01v.dat
+    54        255490b25d2c4603f6b37ac22502896c data/liq01v.tab
+    455       9a9043a9e389c35c7f5ba62fa35cf1a0 data/load02v.dat
+    36        f12c74f632478b0ec9e7fe70fbe83f72 data/load02v.tab
+    58432     a68538eefc27247a8eaf7a0921c55f92 data/main02m.dat
+    72        403aa3d0f0c89294c16144512a5e29be data/main02m.tab
+    974       961725e2ee5014f4658852c962bb5dd0 data/money01v.dat?demo
+    72        5b92d44e4775fc5573b031044685b47f data/money01v.tab?demo
+    768       7dcd97c3ace710b07bfe58508393b2ae data/mpalette.dat?demo
+    4748      4acf34b03eaa7cb84150a188ab8dcf92 data/mpointer.dat?demo
+    132       005824605e9314ec5469fc987949da9d data/mpointer.tab?demo
+    311       e2a8c9767c2538cc1db5a05d5c26051a data/p_comp.lex
+    39862     4eb4409d2a11b7b17707e07277fc3394 data/panel02v.dat?demo
+    366       68e17c770496766a72591e8d456eb3ca data/panel02v.tab?demo
+    52678     06e92de469fdfd1c8a24269d7b71abf7 data/panel03v.dat
+    126       af2b9eb3c6483898fb6a4bd9baf0b583 data/panel03v.tab
+    14941     5c4ac86b1c9b87a95bcb3727e3b115b7 data/panel04v.dat?demo
+    168       1d951a05a4c78a5ebe3854e55e0fcdb6 data/panel04v.tab?demo
+    7223      4925000ce1895c7fc84e84668a8f585d data/pol02v.dat
+    42        2456b46c3eb09ab27787704b436dd508 data/pol02v.tab
+    1460      80b879d7b71f76f5e4027b47e0c70c7c data/pref02v.dat
+    18        75a3c5d0fa993423006055d89fa5b7a1 data/pref02v.tab
+    976       9d977a8e9aeda7f74e27b5827e2f2470 data/pulldv.dat?demo
+    126       d730056338837282f5a6453a89302469 data/pulldv.tab?demo
+    634       12eee3b17dab6233552e060a328d0eed data/pulldx.dat
+    66        25be6b3cd7fadb40b45784713f97af78 data/pulldx.tab
+    7030      0d0ceb80844c16f804945793b7b8e69c data/rep02v.dat
+    90        9eeeaadc025c735b9e6cd7a4ce3f94d9 data/rep02v.tab
+    158263    cbf07a33ba9ed9e9ecc1ebc5b6029400 data/res02v.dat
+    114       babb34bde91093e3c66b29553e9d0bc8 data/res02v.tab
+    672       39998f4fed528333aa17d5d6925a12cb data/s_comp.lex
+    18289     afb2dd5fab7068a4efe381cd00171e65 data/staff02v.dat
+    138       ea0fc1a225060e7cf1bb98f6f8d525e4 data/staff02v.tab
+    731       5afd88ea1aaf17460ec6f48d16228e11 data/stat02v.dat
+    12        218169fcb8a5ed6a8da59fee723c047b data/stat02v.tab
+    15828     9451b3f63209359c38f5d881eb94fab9 data/town02v.dat
+    120       09a2b13ee7b7ddbd32315dc2aa741040 data/town02v.tab
+    266978    163c3b13a30031282ee09cb3c9825d46 data/vblk-0.dat?demo
+    1356      fddd902bf626d602bf5a7b4a88b7d96b data/vblk-0.tab?demo
+    104300    b1ffc5428d8eb17c3726ea73f0c9cbb7 data/vele-1.ani?demo
+    51819     3011b3869a8240bed72bb216e40602b0 data/vfra-1.ani?demo
+    90583     ab1cec28671deb140ad5e414b4663b6d data/vlist-1.ani?demo
+    941398    78b6d11e78f12b7ffa4aaeac05618d94 data/vspr-0.dat
+    17897     900752d24c1830c7e2bee8cfbb7935e3 data/vspr-0.tab
+    6048      ab1fc606b90e73cc392b8c48fd894750 data/vstart-1.ani?demo
+    5284      a8b33f6e0f5be3014d99c85848d8f1c2 data/watch01v.dat?demo
+    108       14c15d82ab1d053c77e015953b45c106 data/watch01v.tab?demo
+    3         bc949ea893a9384070c31f083ccefd26 datam/demo.dat
+    163948    7d63fd3651a16a353b6dde818294b44b levels/level.l1?demo
+    149635    a873f26e2462133e99d9bb14372c991c qdata/area01v.dat?demo
+    757       6bf34242449536f1fbc7b71fec47a1d9 qdata/area01v.pal?demo
+    158527    c3ded29011134b38b52a00762971b637 qdata/award01v.dat
+    745       9aebe688c1827409b7d340864ac0c73e qdata/award01v.pal
+    150017    db25af2f1dd00ee2a27975349a493370 qdata/award02v.dat?demo
+    745       9aebe688c1827409b7d340864ac0c73e qdata/award02v.pal
+    157694    86fb970032efeef08cafdf3ee0cfbd97 qdata/award03v.dat?demo
+    140       c9b0e7d06122d9040733c2a8c546f13a qdata/award03v.tab?demo
+    203890    300fad279101d2f395f198d5eab29a7b qdata/awardx3v.dat
+    144       cc977b1678382ec17ae260b8998fc659 qdata/awardx3v.tab
+    13573     d88d92b1218b154a0e6a7e62e70fb901 qdata/bank02v.dat
+    84        ca3f9251a4aeb1cf68a2ce7b824b47f0 qdata/bank02v.tab
+    37833     4ef1cd7f44f525a61db499b083d6bf16 qdata/bankx2v.dat
+    90        90a6896601998ed59e57a7abd8ba5c20 qdata/bankx2v.tab
+    120623    c891aca4aa7fff63e7fdf50260cdfe3a qdata/bid01v.dat
+    634       61e4141c8c2c16b734b8e94a4254d88c qdata/bid01v.pal
+    11195     71c539f38e5afbd30dc262ea5c8af0af qdata/bid02v.dat
+    66        c16a5d80b43214a9bb4dd50362996d59 qdata/bid02v.tab
+    143819    55d7ed2c1fcc55e3ab4fb3a1cb23d995 qdata/brief01v.dat
+    749       c1514c17f2fdbaa088d377c76d41b7a5 qdata/brief01v.pal
+    71540     a3eb0fed2cccd029e2f8c621a6334046 qdata/cred01v.dat
+    724       f54604e176313eb3bf4bab2e1f5fa848 qdata/cred01v.pal
+    6055      ad3c95d3527f949ed94ec6d4676ff4a6 qdata/drugn02v.dat
+    74        0348f5687b91a839f5839e1add1b2247 qdata/drugn02v.tab
+    15201     9d5b79fb1775c39128e7283e8ff538a3 qdata/drugnx2v.dat
+    78        25bbf8ae790a16fe47e718f85dd4f2e1 qdata/drugnx2v.tab
+    87750     83aae4808861d19671acb29fcc8f6b68 qdata/face01v.dat
+    158477    efcd19fbfa361547302a9b0b6bc852fe qdata/fame01v.dat
+    745       9aebe688c1827409b7d340864ac0c73e qdata/fame01v.pal
+    206       c00104618ac9fd5b4cef95e5ff22138e qdata/fame02v.dat
+    18        ee605e50cfaaaeeadb364e39faaa4813 qdata/fame02v.tab
+    1060      c5785a7e143f644e5f6d6b39b163e291 qdata/famex2v.dat
+    18        ef6cb23abda54f0abf627533d6b9322a qdata/famex2v.tab
+    64285     5844ad75dedd5a750d5781a7ef95aca5 qdata/fax01v.dat
+    659       ba301983a58d537458e87043ba63b729 qdata/fax01v.pal
+    8213      da4279b508b37dd60a7ed91f8d2a62b9 qdata/fax02v.dat
+    110       a0e8b14c4b8dd536502dbf98ec578b63 qdata/fax02v.tab
+    17393     f4f97536701da34e83904133be469bf8 qdata/faxx2v.dat
+    126       990027a17cf17762464501f280299f22 qdata/faxx2v.tab
+    6776      602452d92715ea323b3b2d4955ac3ce3 qdata/font00v.dat?demo
+    1170      b95396d10543075a03882589dd90482c qdata/font00v.tab?demo
+    7830      09f681a41b5331885bafa7d31c2aa179 qdata/font01v.dat?demo
+    1170      015c91e00b2c9320d69531a0fcbffb24 qdata/font01v.tab?demo
+    7830      398b8b76229c3a3dd3af26cac0378b6f qdata/font02v.dat?demo
+    1170      015c91e00b2c9320d69531a0fcbffb24 qdata/font02v.tab?demo
+    9732      9bd3b800aba4b63717932e654582e3cf qdata/font04v.dat?demo
+    1170      3c0e2c54e5bed8e831e028e93c1c747d qdata/font04v.tab?demo
+    2559      af2e732e8890be409b41586d6ca60084 qdata/font05v.dat?demo
+    582       dac1c863261d5a75920e297b4de2118f qdata/font05v.tab?demo
+    7286      314e2ef76c618dd23cfebe6e4cd08f40 qdata/font09v.dat?demo
+    1170      a30cab61419e9430799226fb382a5859 qdata/font09v.tab?demo
+    11202     a9b4f52e6f855f29bdb7f21358781d70 qdata/font16v.dat?demo
+    1170      c825f503e20fe221d89120b7da6820d3 qdata/font16v.tab?demo
+    13556     480b2546d1bd5ff5933dbcdac57b2f3d qdata/font18v.dat?demo
+    1170      d48e57a125a0235eb988ab7e02c60deb qdata/font18v.tab?demo
+    13484     901deb97884b2b5142ff67f501e26822 qdata/font19v.dat?demo
+    1170      c9967f8fed62b8039e49f92a4e8ba923 qdata/font19v.tab?demo
+    1524      baa2b0f608b3e3b0015389793835fbd7 qdata/font24v.dat?demo
+    582       f6cb25b8acdce7f59c4e218ad13d827c qdata/font24v.tab?demo
+    11776     cbceed7f463e80d434a856cf2678a2eb qdata/font25v.dat?demo
+    1170      37171509cccd14f963d7cf1b1f1d5318 qdata/font25v.tab?demo
+    10844     3d5f2f3994cc5d167ea8e8f5c0e5c233 qdata/font26v.dat?demo
+    1170      019d2f90e66113a6be4e0f5ca3a2bc5e qdata/font26v.tab?demo
+    8081      bc6b15db27ea44beb6d79066b5ebb758 qdata/font31v.dat?demo
+    1170      cba702a4455820f06fb1e03058f7cdad qdata/font31v.tab?demo
+    2676      339b3f511b2b51851ef6fd7aeef05eff qdata/font34v.dat?demo
+    582       a71ccf135befd0993e92034a0d19bbd5 qdata/font34v.tab?demo
+    7896      210e7bdb2503b72cd209a2495e82e330 qdata/font35v.dat?demo
+    1170      fd6e1409ac8e52974a2da3d8457bb276 qdata/font35v.tab?demo
+    9105      1f98f067b3a07a09ceddce89ab232ebf qdata/font36v.dat?demo
+    1170      b1cadc7ae6ef591b07f8da9722cb966f qdata/font36v.tab?demo
+    8101      1b3ea1887d681318e65faab82e35ef69 qdata/font37v.dat?demo
+    1170      85e833cb6421f1405ae70a5c0d615f59 qdata/font37v.tab?demo
+    2559      2a4a04703f93fb39f48e82f7c845144b qdata/font38v.dat?demo
+    582       dac1c863261d5a75920e297b4de2118f qdata/font38v.tab?demo
+    70391     7b5921e056ac1ce87cba58f3b0c33c36 qdata/font39v.dat?demo
+    1170      ee4bdffc4a413c8b16e771312fd1a481 qdata/font39v.tab?demo
+    64366     1adc35b620511002676990392c997e37 qdata/font40v.dat?demo
+    1164      c6eb57494a2251c570740a4724a316d2 qdata/font40v.tab?demo
+    15539     ad1e0513aed7ba6ffdfc6d8c9c6e5686 qdata/font43v.dat?demo
+    1170      c5efc9f26d6702572070dd2aafdf8a3a qdata/font43v.tab?demo
+    5731      63ee7794658bb5a92dd984097656a9a0 qdata/font44v.dat?demo
+    1170      06eda6e7d9f14f7a06d63375c0f8c367 qdata/font44v.tab?demo
+    8277      0e34939242efa7872ba2d97997e5f6fa qdata/font45v.dat?demo
+    1170      d54f36bf37c05dd5a2dca4f97c420736 qdata/font45v.tab?demo
+    16105     383dc7a2ebb749b2f764abd000cb8001 qdata/font46v.dat?demo
+    1170      460752b72d7da8cd867087537a19f548 qdata/font46v.tab?demo
+    12983     a442123055316463251a175b4429f808 qdata/font47v.dat?demo
+    1170      74a55f07f7c0ac9ea071907302720418 qdata/font47v.tab?demo
+    7299      eea1b2d5c6c7e210adad698b6294f935 qdata/font50v.dat?demo
+    1170      aae06cb47b301585a78d6a238fd7b161 qdata/font50v.tab?demo
+    9835      4e0bc05136f67facea40346d583cd0c8 qdata/font51v.dat?demo
+    1170      709ac096d4da09b38a2313735e821a9f qdata/font51v.tab?demo
+    17799     58b0983b047485eee7f4e4e6be969182 qdata/font60v.dat?demo
+    1170      ae162a7e0a57b0dbf5f7822eff15ca20 qdata/font60v.tab?demo
+    3342      8de147ac841bd5bbab71a4d9b506289e qdata/font74v.dat?demo
+    1176      06b3b964691750e68ab166863e182d60 qdata/font74v.tab?demo
+    11071     80fb7e14bbc68de3a591406fefcd4ae5 qdata/font100v.dat?demo
+    1170      d21f2c25561131106892ec5561c638fd qdata/font100v.tab?demo
+    11062     df547942fedec78eb6c944a69036577b qdata/font101v.dat?demo
+    1170      2c2116a3fa7d527986aa0b9de03b704d qdata/font101v.tab?demo
+    3607      4327045fe252176dc4e14bbfa07ce8a7 qdata/font102v.dat?demo
+    1176      7d646513327f2ea61d09dc61adb415aa qdata/font102v.tab?demo
+    14315     c9b3955d88586dffcec2438121d7020b qdata/font105v.dat?demo
+    1170      de7b1adfc97a945fc537a883ec37e3cc qdata/font105v.tab?demo
+    3021      f1ccf873fe880cae26d54ad0d2edefbc qdata/font106v.dat?demo
+    1170      ae4b31d29d8b4b1493b5fbe922058f1d qdata/font106v.tab?demo
+    3393      d1c372c88f873692c71a1c6344c0b254 qdata/font110v.dat?demo
+    204       0acde65fd0abc9ea22a1373012f5482f qdata/font110v.tab?demo
+    2475      e9c3518c0af9771b87b776036f2b7dee qdata/font111v.dat?demo
+    204       b7df0088cdd136636ea71c28b4a2ff41 qdata/font111v.tab?demo
+    21044     aefc5f330a59d28bb4adfa5803746652 qdata/font112v.dat?demo
+    1170      efd9dc468af7ce353a4d78e5b5129c4c qdata/font112v.tab?demo
+    21048     5ef558497fe87d3cc7ae46c7da27e221 qdata/font113v.dat?demo
+    1170      35578c573ebe736110e133053b589dab qdata/font113v.tab?demo
+    18194     65555461719cceaeb6a12fcf46c01a93 qdata/font115v.dat?demo
+    1170      f8c249de6c83755ebb9264e707977da0 qdata/font115v.tab?demo
+    14183     c15e21e38af027218786b2e24ecb5ad2 qdata/font120v.dat?demo
+    1170      4b3b44c59654152aff3407a47a3bb3bd qdata/font120v.tab?demo
+    40205     5cb312e3faf07c237486caf9614b24c1 qdata/font121v.dat?demo
+    1170      c1154779832a4727c97f12b85fc9027b qdata/font121v.tab?demo
+    84664     77758625c01c56bb374184324f131236 qdata/font122v.dat?demo
+    1170      ccaa7b509feba89711f44566b08901fc qdata/font122v.tab?demo
+    18656     e7a20e43bc245926d1a53d8d78348e78 qdata/font123v.dat
+    1170      21ddd246831cc72cbb8ca1b68756738d qdata/font123v.tab
+    11777     e32977ebd3c26928da26a4f550b1600b qdata/font124v.dat?demo
+    1170      e98b0c75d0dc724a2a3a052fc409b463 qdata/font124v.tab?demo
+    41698     f45fa50a9b4393bb1d8d9590204ce5b3 qdata/font125v.dat
+    1170      05f3a78f9d942e1b54c3ddde90726468 qdata/font125v.tab
+    41698     bcf0151c3143a43513a1e7a6445b54f2 qdata/font126v.dat
+    1170      aa164101352f033736984cc083e3a590 qdata/font126v.tab
+    307200    f973e5f158d87ed087a3633fc662eb63 qdata/gbank.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gbank.pal
+    307200    dd5dc3e8195637dc8e19e1c2e810364c qdata/gcasebk.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gcasebk.pal
+    307200    308a7e65e90773b34dc1c2ce2dec1e71 qdata/ggraph.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/ggraph.pal
+    27047     9567525210c6aaee79d0ad5eaeb90135 qdata/ghost1.dat
+    26873     85da384d02ec6b4d12fa95575afe39c4 qdata/ghost2.dat
+    37180     f5235b346a019695f096d82041bad2a3 qdata/ghost66.dat
+    307200    ecd34d6aaf96c0987ce5a8b8d615d612 qdata/gpolicy.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gpolicy.pal
+    1138      5e1b1c5ccf71bbc4d31b07f02a02c308 qdata/graph02v.dat
+    24        545339ef4af39a51fca2497f6a144b34 qdata/graph02v.tab
+    307200    21846cd934624cd8863737f70ab83692 qdata/gres.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gres.pal
+    307200    ba922f65761579c975e156250f2c1583 qdata/gstaff.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gstaff.pal
+    307200    498941800dff7b6cb542e1885a92f864 qdata/gstat.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gstat.pal
+    307200    761d26ce94fc1ad3240a0ad978d40cf5 qdata/gstatus.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gstatus.pal
+    307200    f96d3470664b88a4d46e0573dcbc1eaf qdata/gtitle.dat
+    768       ecbfb590b7573b58d349ac84d07f21dd qdata/gtitle.pal
+    307200    f589f8ba0457a4855f7421e2d25b19c5 qdata/gtown.dat
+    768       a157347895d51a6c7712bca53ad6010e qdata/gtown.pal
+    1602      9708c95b9977a7572d598e6032694efe qdata/lettr02v.dat
+    30        a2c040117d0f21fdb2e48628e7054c21 qdata/lettr02v.tab
+    5734      9071c8a5d0210a632b22af3b5b74486f qdata/lettrx2v.dat
+    30        d1d84312c426a48b7010f9a477f6d9a0 qdata/lettrx2v.tab
+    38228     3640221fb4b28563408032ac5cde2587 qdata/load01v.dat
+    768       9575b52c4303489d97dcaacab778beff qdata/load01v.pal
+    113       052cf3f6b0e9296789ed6521611326ed qdata/load02v.dat
+    36        8c6434cf2b6e1ce5b6002a77bd9e4dff qdata/load02v.tab
+    455       9a9043a9e389c35c7f5ba62fa35cf1a0 qdata/loadx2v.dat
+    36        f12c74f632478b0ec9e7fe70fbe83f72 qdata/loadx2v.tab
+    64000     7b13f8309c26c2d2fafcc3dec08e496c qdata/main01m.dat?demo
+    768       ef75f07c3479bf7313e351daca46bf1a qdata/main01m.pal?demo
+    49160     5daeb1b9ca923192b19265e9b5ff5a51 qdata/main02m.dat?demo
+    72        68b0d2899b1d1f1fc16a8c1ae52be7b0 qdata/main02m.tab?demo
+    58432     a68538eefc27247a8eaf7a0921c55f92 qdata/mainx2m.dat
+    72        403aa3d0f0c89294c16144512a5e29be qdata/mainx2m.tab
+    1870      3b5752e472de16cfd003222af87bcd75 qdata/pol02v.dat
+    42        2b6487a29ec0d34dc6c8ef2032c10073 qdata/pol02v.tab
+    7223      4925000ce1895c7fc84e84668a8f585d qdata/polx2v.dat
+    42        2456b46c3eb09ab27787704b436dd508 qdata/polx2v.tab
+    114939    bcae8e5afc654181b03ff27c2ccc14e2 qdata/pref01v.dat
+    759       54b755cbc1b91cacdd0edcf8254809a4 qdata/pref01v.pal
+    304       e878e7cedb76d1b406d6e2b9edab9cf3 qdata/pref02v.dat
+    18        1e7c7c1161588f74b0f118ae3a6f2ddb qdata/pref02v.tab
+    18        75a3c5d0fa993423006055d89fa5b7a1 qdata/prefx2v.tab
+    2461      c16312443352534c4f6f0061a7d3648c qdata/rep02v.dat?demo
+    84        6fb917c9dcfe2cb1016d04620112bbd5 qdata/rep02v.tab?demo
+    7030      0d0ceb80844c16f804945793b7b8e69c qdata/repx2v.dat
+    90        9eeeaadc025c735b9e6cd7a4ce3f94d9 qdata/repx2v.tab
+    26382     d450662d4bb2bb45572f31a023116388 qdata/req00v.dat?demo
+    2490      e2935bebb3455e4684deb2cbc3d31471 qdata/req00v.tab?demo
+    35873     f121d8b016a60db36b60e41c4e0405da qdata/req01v.dat?demo
+    846       9d022dfd64f046fa2068a9fdab962be9 qdata/req01v.tab
+    9348      a63914f1236fb2b52772cf64e732c4e2 qdata/req02v.dat?demo
+    821       986ab5e5fceb9cf483f8c0a51e631933 qdata/req02v.tab
+    3972      3a80296bcba8c3baf0d2f46fe11b6a88 qdata/req03v.dat
+    800       38556edb3c568e1e382cf9db4d1953bf qdata/req03v.tab
+    2086      6a045c0686a3eb89d6482e6125e81fd5 qdata/req04v.dat
+    792       f27dc815f679c2acaf7a2e7d71c3ec62 qdata/req04v.tab
+    4632      7e0e884cf7da3a713293066b9f0fc429 qdata/req05v.dat
+    820       acf1dfab5772a2148d57df0647bbd578 qdata/req05v.tab
+    6719      d983284baf6ca76752f48809df4c114e qdata/req06v.dat
+    820       3bda826b803bb2838c39defb082ea577 qdata/req06v.tab
+    3528      f7cdd21fd17f4cc5b9b91ae609557a7d qdata/req09v.dat
+    808       c9fd62ef8ef13f416754a8043e632d28 qdata/req09v.tab
+    4486      780944f7d988d69f2bf19a91b334a261 qdata/req10v.dat
+    822       a55719ae7b8b872b1734fac6ddb7acb3 qdata/req10v.tab
+    9657      d0e98809739645e397f2bee933162bbb qdata/req11v.dat
+    854       6be9f7d0c764af1d059e12505db5ae7f qdata/req11v.tab
+    6124      db4d2fb77f149faa937967b57f5de721 qdata/req12v.dat
+    819       25f05625b0bf0bfbd5973adf178fb354 qdata/req12v.tab
+    2602      5c1296da1dd8e460b9a77ea88e0e93ef qdata/req13v.dat
+    831       4d2cd0b39b05d807264235da1225e85d qdata/req13v.tab
+    74434     ff6dbde64231806286c85a8c1db47c9c qdata/res02v.dat
+    98        ed33388b53f2a1cee294e83052c9aea9 qdata/res02v.tab
+    30015     08b8ba1c8feb0f0b245119f9ed489c97 qdata/score01v.dat
+    768       447fc20471245010ea274f106b1af28c qdata/score01v.pal
+    32164     ebecf290e31e2b4766e32e7f569b7294 qdata/sfont39v.dat
+    636       2c75edd66ae4b478eaf928ac6c315625 qdata/sfont39v.tab
+    307200    587a779c02b7da79348fa6bc7e156592 qdata/shot1.dat
+    307200    784c2beabfc2d8b7243721e9a7eb0cc4 qdata/shot2.dat
+    307200    2e3f53e38022dfea6c2c9c9b230f8e78 qdata/shot3.dat
+    307200    82117b7e2902175bc7cf9abe68e1ce52 qdata/shot4.dat
+    6555      36fcf40d0138abd68216e1ddc439a091 qdata/spointer.dat?demo
+    216       88f3748cefcaf9573960d322ee926431 qdata/spointer.tab?demo
+    4952      e2d8c461dec2efc4ae787880e610e3d2 qdata/staff02v.dat
+    111       7bff7374d9b4a4880f60f579b5f652f3 qdata/staff02v.tab
+    39829     654efcc8b99fd7a62c5b843426344c8f qdata/staffx2v.dat
+    138       402daf7efcb422bfef59bc7c71a2e56d qdata/staffx2v.tab
+    163       34db9cec265d35251846f504c524e549 qdata/stat02v.dat
+    12        9599d88d8b01471e05afe7cab1f348cf qdata/stat02v.tab
+    731       5afd88ea1aaf17460ec6f48d16228e11 qdata/statx2v.dat
+    12        218169fcb8a5ed6a8da59fee723c047b qdata/statx2v.tab
+    48552     84a25104a26c480acc2fc86ea986e789 qdata/town.dat
+    6504      e1319e493f4fdc77694896c61bdb90f1 qdata/town02v.dat
+    110       434e3cb090aa8604aca15a2422230285 qdata/town02v.tab
+    15828     9451b3f63209359c38f5d881eb94fab9 qdata/townx2v.dat
+    120       09a2b13ee7b7ddbd32315dc2aa741040 qdata/townx2v.tab
+    3         bc949ea893a9384070c31f083ccefd26 qdatam/demo.dat
+    4647422   e1d100e2ad1e405661334b6735cc7097 sound/data/sound-0.dat?demo
+    24784     87a0b53d2419364b9a47c0eddecbea59 sound/midi/atlantis.xmi?demo
+    78        b1861bc38ea5f8849420e4eb517eca67 sound/midi/mididem.txt
+    14402     4d927f3195922ca016a93574ab9350fc sound/midi/nightsh.xmi
+    12490     676f960b27fe8030f86db863fc936da8 sound/midi/steady.xmi
+
+sha1sums: |
+  cdc8d8db5f52c95ba19efd04b3e5e28a40b53967  anims/320x2401.smk
+  959bd1438315ae34ffd32c8cdf139a6adc46d1ba  anims/320x2402.smk
+  f4077b0a0a24d2efe0c3fdb9c2841fd4c472125b  anims/320x2403.smk
+  9a6f0c115834e4bd477d4f50f76059c5748f8ca2  anims/320x2404.smk
+  5e347b7e1596ab5f0577f27f6bb8a759d9e22351  anims/320x2405.smk
+  0f787044f20078d77c7cb264c78163ffd620f980  anims/320x2406.smk
+  aaf7c67209329e71e1461a284d659d575ef9b64e  anims/area01v.smk
+  867d73df3aee4d353f1daec40bc7f27d507841f6  anims/area02v.smk
+  250d9e8a64c75885cdab2aa2f90f921cc030e3b5  anims/area03v.smk
+  220b4a6c849e771f338e31921e1892671123908f  anims/area04v.smk
+  d9e54415c59f398198068fdbe09d12e6706c0569  anims/area05v.smk
+  c8b249a631df2f53f07956d6725e9ebc6b0c1b30  anims/area06v.smk
+  e9baa2ca0bb58f7725dd3eb5eff9531a60d2db20  anims/area07v.smk
+  c81914e6d665e72517279e08d899ccf723a360fb  anims/area08v.smk
+  ff2ecb257dbd6dc86d5eb85b8ccf1aa29f779e7a  anims/area09v.smk
+  7410694e2b7dd0296ded2a00a621d71a17deba2d  anims/area10v.smk
+  8a3458e8f5dd56f2a88672d39e2c735add8e1883  anims/area11v.smk
+  4c3fec72d115c71c274d3a16a0621e80a21c2897  anims/area12v.smk
+  32dd8d205fcbb8b1d4894fe07073890df5770976  anims/area13v.smk
+  390ee5c5c2ce3c5e508200129acff6cdd66d0119  anims/area14v.smk
+  356c124d981b86689737cbb28c4250d050dd3070  anims/attract.smk
+  0398756eb988708b962bb0b2fce77fec55856ae9  anims/lopaper.smk
+  8f4d01983ab9a15dff42763118bf5f432faec2d0  anims/lose1.smk
+  b1faf256866eb5162f414e1826af2cee61c9b497  anims/lose2.smk
+  ff03355efbc788ac3078b933178cd575a31ffff6  anims/lose3.smk
+  410bc7667f21e3fa5372e38b8dab27a896ca2bf2  anims/lose4.smk
+  778b38ad5ff84c8c797c702334e51d85bf7c1fc7  anims/lose5.smk
+  ccb18d31a582b3d3e348e33a2f0c299df38d1235  anims/lose6.smk
+  b678796ba88725ab64e2a7bd2e4adcf74f45911e  anims/mmenu1-0.smk
+  3abe05e7b6a4918cd313d9611c90a4b8ebf0c435  anims/mmenu2-0.smk
+  bf4cfe87bc77ba7c1589a85e7247763a6ebd200e  anims/wingame.smk
+  623a9b36385fadc048930cd55e69a4d1eaf02600  anims/winlevel.smk
+  a82974b2acb924ebe21f66705266440c6d066047  anims/winlevel.smk?demo
+  269b57de66148554de4b26597aa742e53b41b72b  data/lang-0.dat
+  7fb94050d383d73c0b13acf2a0b7d0c1546f719a  data/lang-1.dat
+  773d236fb95e80bcd9d4b464ff1d6f5186988e42  data/lang-2.dat
+  7310852d2d512ff48a8a051abab041232d8a1493  data/lang-3.dat
+  6b0d7d0de4c291a82fb6d3cd467bc967e413c8a6  data/lang-4.dat
+  ba5747f4e58b08b6ae7b57b82aa170d43fae0383  data/lang-5.dat
+  976241ffa2b37ca9bae0c398402548d4db449dcd  data/money01v.dat
+  612d3cdebfd3e0c07601f5d79a11983f2ca15a37  data/money01v.tab
+  6c258ee38a1b878c0800d402228c3856329f3cff  data/mpalette.dat
+  5f19c24582815a56d85f2e5c2253d3e353da2dac  data/mpointer.dat
+  4721d9dde2f8f6b789d40d6f37117216d12618cd  data/mpointer.tab
+  5900e1d23afeeedb836e7881a1f7536c6b2a905b  data/p_comp.lex
+  65f28c0abbe866ad08d140be90186d5430939982  data/panel02v.dat
+  8e40f5e524c5f9d1ade7fdfcd64e97cc6cef881e  data/panel02v.tab
+  0287ed082ab86c1bca5413635ec8d4b7d835807c  data/panel04v.dat
+  c00aa0d55aa78181deac21e9e98bc66c9db1b62b  data/panel04v.tab
+  677c7c089ed29bfa5317f78c5b215881781fe83d  data/pulldv.dat
+  ccc8f68cbb1dccdc62db5314fa46537942dfb9fd  data/pulldv.tab
+  49e78e97c4f1a8f5b3fdaa0e56bc560e7c9f84e7  data/s_comp.lex
+  a940541cd7ebb696048a51e40dcef22e861c81d3  data/vblk-0.dat
+  2adff45e11c92e4b70b4eb1ac4d4604c55046b76  data/vblk-0.tab
+  90ab4448eb7c1bd492174efce8bf6e577b345d11  data/vele-1.ani
+  f6017d68b753ba2e13b2101bdde4fa926c474c19  data/vfra-1.ani
+  64f6c86bf3e8d2f4279f697491bbc2cd735b58e2  data/vlist-1.ani
+  ab9900afc174f7ea774713ae2080c0e85487cfcc  data/vspr-0.dat
+  883091aab74368e5eaeb488d7e8630e0c3df4197  data/vspr-0.tab
+  e5f3e44c9e7c4c6e82546c22a5f298fb73436db3  data/vsta-0.ani
+  cbf8b9ab5269732bcd94ca472b5df04605e2525a  data/vstart-1.ani
+  0b79889fe293fef349dd7e4e2094a66ce9ea008e  data/watch01v.dat
+  9a641fc19c72b6e0254bc8cc621dfcda780f5f67  data/watch01v.tab
+  cd110ea7f3653992bf0e469be32cb2d119adf2f1  datam/mblk-0.dat
+  5ca6c289d1c838dc2284902a817ca182b0d1cfcf  datam/mblk-0.tab
+  1fe976878ff7797bb156811cdcd9dfda219f92e5  datam/mele-1.ani
+  ce291458d2c2f0e01daa8bab0ed35225953e9d95  datam/mfra-1.ani
+  63ba6329cb3421a0dc42d8b886faed22b37386c7  datam/mlist-1.ani
+  d0b52f5fc9cf00fa7e76f50f92c0b2987c90db4d  datam/money01m.dat
+  2bd40b07c5ae54559bf6a583f3487b8b680883b0  datam/money01m.tab
+  8b4ab507f210a6089400494f1be5cccedb7980e9  datam/mpointer.dat
+  0f80d71d5ac8a75c6631aae8ba58da77100f22d5  datam/mpointer.tab
+  c33150baecb2ab22d46a0b38eab024bc15c5075b  datam/mspr-0.dat
+  b218d486d6ffa3ba4099f96fb4306f44d7a6c209  datam/mspr-0.tab
+  3044824d92c782c68ce7a4742ad723aef1864ace  datam/mstart-1.ani
+  dac213e92ece6acc11fad964cc85bb15f013db2b  datam/mutton01.dat
+  360c36c049d32f57ff01d63bf5cd96041a5667a3  datam/mutton01.tab
+  d9f4c8ca079f650397c8e95344686a4b8ffa55cf  datam/panel02m.dat
+  9a99e64c7da1249fb7b7d982ce0d74ffe90e3ce8  datam/panel02m.tab
+  ec84a409825ec95599614a7cb5c494942fb01383  datam/pulldm.dat
+  a4ceb7c5eb01a5754d31a76401a809a5de814f35  datam/pulldm.tab
+  807a3ca105ebdc6e1c6a30ef63f1f40d1b549622  datam/watch01m.dat
+  6788ceabe63020c34acf912a785a2021398006ab  datam/watch01m.tab
+  bd9206cd72a3b27525fc290816d3819bdda55d27  intro/attract.smk
+  68722a9189bd85f9453a09ac9b6ecc34b5bd096e  intro/intro.sm2
+  5b2f7186c2e0588150abfa739db90cf8c3d8ccb7  intro/intro.sm4
+  bcf7b3e035c485705aceb42e920445b6f26def4b  levels/easy00.sam
+  81682c06ebdfc0414ba69544b4dd8c67b3879650  levels/easy01.sam
+  36a81ded26f68b70f939cc2c9999ac623bd617e2  levels/easy02.sam
+  9214bc865c9735664da256ab03285c86fb9c0079  levels/easy03.sam
+  00e6ed6179f23e66c83f27363624c3d71233446a  levels/easy04.sam
+  99fb9f0d57a47b71f3661226d280308bb90365c6  levels/easy05.sam
+  8358bfda787a30be94670041f51ec3b587e66866  levels/easy06.sam
+  ac4d29566f403ac3d7f471bdc76ab975524ce78f  levels/easy07.sam
+  f2acced195adf249a4e1b68d815bda089c97cf0b  levels/easy08.sam
+  00d1089c8423bcfb15b250c5be8d26795c7c1f67  levels/easy09.sam
+  e983f37434a536819d743146055492917898a77c  levels/easy10.sam
+  3cbcf802832f09282f064192b3ff0e75f8b43c20  levels/easy11.sam
+  ed6e428f36fcbf21322a66897d696cef8e3d4609  levels/easy12.sam
+  102053fafea0e9920e3021b7cbd65cc93611770c  levels/full00.sam?cd
+  4189eead6b3dac31fb19ca445710273ab4854f86  levels/full01.sam
+  a4ef413f916ce97624978c78b943422f2e9ef79f  levels/full02.sam
+  24012e6a192f7172b2f0b2dc97216077b9b32538  levels/full03.sam
+  08c09b25bf870acfc60c9077d8168715122b2c20  levels/full04.sam
+  9d9ecca986006b4e8d1bc8f330299ae1b6db78bf  levels/full05.sam
+  4329d7e7519bb989e650983ac71e20a3b68aaf2c  levels/full06.sam
+  0db6a7ed7638180a1d5bece0a59cd8b5cb627088  levels/full07.sam
+  c79124b6bf6b694220c468fc4301c5533d31b2fd  levels/full08.sam
+  8ee352c27d7614c7e7aac6106c64b2c41ad0f2be  levels/full09.sam
+  a33811c1ac19141db0a9bc8963f67c4845fade9d  levels/full10.sam
+  ffdf768b653bead4bf91f1b6e4c4b7adc26168f6  levels/full11.sam
+  6b8e9f81e9a43a5e7448dc451908de0b267a6b23  levels/full12.sam
+  df0ec6264265a4e427e84ff398164097f55548c3  levels/hard00.sam
+  4189eead6b3dac31fb19ca445710273ab4854f86  levels/hard01.sam
+  68a3474cc9ae80d5d5a87cc18cf27dc900e12bd4  levels/hard02.sam
+  eb86a26b2b1ff696664b356323f397ac0d2c7b9b  levels/hard03.sam
+  c309299407c94e4ced99b91d30ba76f23921a974  levels/hard04.sam
+  850dcfef95fe7aa43dd180b21681222a140ddb7e  levels/hard05.sam
+  41523cd21b9ce08f7f27c78d482d6161784dca57  levels/hard06.sam
+  22ad0d8390cd8242c554b2f037e0e88e9f5a9ab4  levels/hard07.sam
+  9741c80baf670c523763f69d61cd6bba8ed5f779  levels/hard08.sam
+  02deab02ad272ddfffc01aa0b2c37cba60886e5e  levels/hard09.sam
+  4c0744b225a38e6a98bae87188ff4ba13ab801d2  levels/hard10.sam
+  a884df4ae7efce938943d92c84cc49ed7cc24f73  levels/hard11.sam
+  8b401c45224e68980d765406bc695f7bb0bdc4cb  levels/hard12.sam
+  e7c303083a50987cf9ab77d32c81d120cc03e1b4  levels/level.l1
+  6767915725b509e4ea799c9a85bce5f0afe0247a  levels/level.l10
+  e6a0f28b10d60fa8bf7d42fd1857fbc7b945b77a  levels/level.l11
+  27a7e8569fe32096cf77b3e9a1de4e379a43dbd7  levels/level.l12
+  c501782e50824a006cac59c82176872a41178022  levels/level.l13
+  0be5d8eaecd502bdb53211363961f51cb2082f61  levels/level.l14
+  b25769fba0499cfc95f4704ee9d060b85d6f36db  levels/level.l2
+  6efa87daacbe4e0b2925ca547b6e305781c1f0ed  levels/level.l20
+  8a1d224328fe3843701b3b5a4f1a6dcb79552217  levels/level.l21
+  57909c33e8f43aa44e71ab63f06627bad9658f1a  levels/level.l22
+  3fcabdbe8f3ae3b95d91d8c5b116ce9ebaf33d4e  levels/level.l23
+  d175a7efd1dced594be1be65f3a475b56f7ad3c0  levels/level.l24
+  1ae7b9d8800a69a291e75248271fe577ea492ffa  levels/level.l3
+  fae7d16224a94bd6e8e9827f7bf32f25038f1e47  levels/level.l30
+  94f46c2ae3a53f1189988ad3cc658169451e4a5c  levels/level.l31
+  bd08777f6192ef20bd5c6aa54c43a562adc37c94  levels/level.l32
+  24d53e398deec9bc038ea02aec49092ad02f2f02  levels/level.l33
+  33a27b727717082856307a1b6ef7f62c6e2ed734  levels/level.l34
+  cb16b86685819d0aa30f30ad76200f97082215cc  levels/level.l4
+  35984dac8cbf12fed1516084886204d7cfc74a3b  levels/level.l40
+  e9082cd8e98da0d2188f01fd5c301552de767ca9  levels/level.l41
+  46fa2ad27a46593ebd34ae039383c663a08a4e95  levels/level.l42
+  6be078e73e4c9fad5e069d9c0b2f90e6da4edf49  levels/level.l43
+  7bce978d9f9da6d778b65a43a047b9563e46ff85  levels/level.l44
+  3df1f037c231c6b4c05dc2a7abadf2ec37afe3a3  levels/level.l5
+  87b6ed0559e994aab7da89b131014f9027f374a8  levels/level.l6
+  18b29f2e71f98fb35d96309139a6a8b2361c6228  levels/level.l7
+  1ae75eec052ef0b6920aa12b366a58c3d33e7581  levels/level.l8
+  9ff38d85b9942d1f7893e36250cdd422453224b6  levels/level.l9
+  0b71e33bcf24f3413bfa4ea2a2344fc328ef16e8  levels/net00.sam
+  6bef7d8cf4bda5869c8d83d182f0fab61aaa19b8  levels/net2.dat
+  7a20384c2011b1c349fb67fbf5b1c1646adcd5f0  levels/net20.sam
+  b4bdfdb9931eb2925407769a2c80c8db2c1fb42b  levels/net21.sam
+  bb7e62d43b625b436bd51a38bfa0782545b5fdbb  levels/net22.sam
+  9eb4594d6770709b874bfc4775fd74a6414ea439  levels/net23.sam
+  f755b004ed07271cb7ff43b0b7eb30f94b426aec  levels/net24.sam
+  30e8516a821919abc031c2315d1f7cc927f705dd  levels/net3.dat
+  4d35ea4ca4b442a3703ac367cccaa1518426a1fb  levels/net30.sam
+  8d7dd959c444a5b1e22fc66bc6264f29448423b9  levels/net31.sam
+  78061120330ef2cecf82670d60ca66b9bbb34ca4  levels/net32.sam
+  96a33a1cff23512a51d94cf4f61add0c2a9620e5  levels/net33.sam
+  ecb835d68f5ba35e974080c024e4b64c6ba0777f  levels/net34.sam
+  e8621f01c810127c2da73b527faf5e414f323f8b  levels/net4.dat
+  a115d11cfe47491705f1fda0dd0f034b7bdfae3c  levels/net40.sam
+  83734676cc4de2259e6d121e72944a34cde4d337  levels/net41.sam
+  ef3d7f27f1043dea73620e13639116acf19c9ed7  levels/net42.sam
+  9a6472694405737262c9b47c7b8c08e1d423bea7  levels/net43.sam
+  445a41ec024865c1e997d1d6a4075085218e5ed2  levels/net44.sam
+  d4c6967aa34fcf3bf38426c87a73e5acacaef8a9  qdata/area01v.dat
+  47805cb2f8bcc3fe30172f71f9356fe7292959b1  qdata/area01v.pal
+  c6bade4a7685f98f4a967ecd92c58712f2dc7b40  qdata/award01v.dat
+  bee13ef1cb9689730674db0707f538a505ba4189  qdata/award01v.pal
+  06cd7280dd8db0dc3c82e1434b82cb3ca778e816  qdata/award02v.dat
+  bee13ef1cb9689730674db0707f538a505ba4189  qdata/award02v.pal
+  d15f8b7d64ce877e53fe14d73ff8ca77e5a5b6f8  qdata/award03v.dat
+  39d793ed91e4f5c64adf9b303b4eb59c4025dbcd  qdata/award03v.tab
+  beaa46024931a74fe944185696d9953a64e5712f  qdata/bank01v.dat
+  58132da13ba8aa6d40627cd30b14866c7552641a  qdata/bank01v.pal
+  a7dbf83eb22381b7ffafbeefdaae34158bbf4851  qdata/bank02v.dat
+  e27c3aff21c1d5004f763e282e5aa23ac6e06baa  qdata/bank02v.tab
+  d7c7698259fa1bdf11ee7e49fac5530c98170f53  qdata/bid01v.dat
+  68a8e0b9d881dfa62882409d9887b9374e958cae  qdata/bid01v.pal
+  8e991fb4804683c54df42dd0a3f0711f8165b1d2  qdata/bid02v.dat
+  caaf96c230e1078c70a8e7ce6f67d8f8a338d488  qdata/bid02v.tab
+  33e7f54f9505b28d2d558debbaf96e672fab1aad  qdata/brief01v.dat
+  47805cb2f8bcc3fe30172f71f9356fe7292959b1  qdata/brief01v.pal
+  317fef8e2af416e3af882308b0b0adbb8d88caf5  qdata/cred01v.dat
+  7ebf4e15317794cda361ddbf39478686a9747f08  qdata/cred01v.pal
+  c1cf905c6457294f8c6dda7c5ef76c059cfbc530  qdata/drugn01v.dat
+  42259e0fb9b16417054efb4a5e0b272abea180b2  qdata/drugn01v.pal
+  a50036a15431d2569f9a448a6842f71e67b87dc6  qdata/drugn02v.dat
+  ee116e7968a889b066abebf348aa10f42b91fb2e  qdata/drugn02v.tab
+  84d160cbb801e492c83a2d6b99a44596f773300b  qdata/face01v.dat
+  7336b6fa3921b925eb0615f2144c9d8f9ae37714  qdata/fame01v.dat
+  bee13ef1cb9689730674db0707f538a505ba4189  qdata/fame01v.pal
+  9c2d7f2786f7f4c035b932e80e7dbacbc94dc5f0  qdata/fame02v.dat
+  123eba5f38daa6909a3afc231bf33e1831bd906f  qdata/fame02v.tab
+  7b478c2656a30ad74fab24a6e66bd815809e86a5  qdata/fax01v.dat
+  d799b6cf1cb82d763663ac71f90d92044bd36083  qdata/fax01v.pal
+  9f0b44cf659bb70531a45cd0acfedc5e27bf1a16  qdata/fax02v.dat
+  878acf08cf411bba5c1ff4708b72892de12be899  qdata/fax02v.tab
+  635dfe69dca52ee56aee68830e6abdec47d18126  qdata/font00v.dat
+  bab60543d691b69ff7a8c953d9a5ff11785b6df3  qdata/font00v.tab
+  3775969928ddb029a9e322cd38825194f89e5ac5  qdata/font01v.dat
+  fe86ba44b916ea08d3089e310025dad34202f2e1  qdata/font01v.tab
+  1b2f621174cbf984164a69ab2364702af0eaadb3  qdata/font02v.dat
+  fe86ba44b916ea08d3089e310025dad34202f2e1  qdata/font02v.tab
+  50b6935ef9e6c3d1659f3ac9aadf9614ccf3c591  qdata/font04v.dat
+  19ff8f59c892d43e5d516e7a7f486596eb8cae1e  qdata/font04v.tab
+  953ec220d6ee842af8d0d391deb2de4f4a52100a  qdata/font05v.dat
+  4429a2d9570f7fed7144c15cf73efd896c843268  qdata/font05v.tab
+  67bee67a958f963a367c83575e0bf9c25e4e95b7  qdata/font09v.dat
+  2930e36d294c018863e019cbbc8ea50affbd03f9  qdata/font09v.tab
+  24c4960fc1f7892c29f540115dcb0331165b56b8  qdata/font100v.dat
+  77276a4fb6db15118eeed4fb97f2529bbfdf25da  qdata/font100v.tab
+  6859bfd276eb2bced8dfa95d49cacf5c6abdb5cb  qdata/font101v.dat
+  acfa0d1e32d984c24c1d533c3695fabdcbc999da  qdata/font101v.tab
+  3ee9d7cd1583922a88065d4661aecb101f10ec62  qdata/font102v.dat
+  496b5c3f75bc446a46ec06f17d3c85874ee1a266  qdata/font102v.tab
+  9e0d3a02a1ba4afa994960363284b0d957de50a7  qdata/font105v.dat
+  9f2394e4fbae62457f485f0ecfbb510a936079dd  qdata/font105v.tab
+  f4982cc77d48a4b11b81bb40a522a65768956088  qdata/font106v.dat
+  df805bdcd4740dc74ac30fd4a58a9ec812953f12  qdata/font106v.tab
+  95ec6d0d58b8312cf898a138ceb494eacd8a5acf  qdata/font110v.dat
+  93e6277f8aa9c92f86ddd7b347da8661a8a3f52f  qdata/font110v.tab
+  f149ecd3780f16fe12f4f3c9142ab5816011ed96  qdata/font111v.dat
+  e3bf87e18f496cb3859aaf961a24b3c97e23017c  qdata/font111v.tab
+  04f0b4728de7613634b40446ae05455b3e8b030c  qdata/font112v.dat
+  b63c5df8efc5a689458afd46010de738152c1ceb  qdata/font112v.tab
+  34873341f7391612c6622bf33a0bc988beb69f72  qdata/font113v.dat
+  ac76b8801643f10cc2192d66bfabd4e19c9c830b  qdata/font113v.tab
+  46b2d038188d850fd64aad6035d1906266e9987b  qdata/font115v.dat
+  77eebe98bcf035134e651fcd4760ffa1a307d7cb  qdata/font115v.tab
+  e85b3dc53179b0b947ebbc540bd53b4eb123c357  qdata/font120v.dat
+  ffa640fc9021d47412a4ab19f9dc775b650b9342  qdata/font120v.tab
+  54f70e9cec2e0d8fe824a207e43c8de76d50df41  qdata/font121v.dat
+  ffa964ba2caa18bbc6d6d47b347a04867333a30a  qdata/font121v.tab
+  1881a88b49e37b0f630df49ab01af10c62aa5dd5  qdata/font122v.dat
+  25ec96087015939cf7b7d9f2c0bfcdae5bab179d  qdata/font122v.tab
+  0ef49da9fe9b7b53ec517bc64b52a3ea51bbfbf4  qdata/font124v.dat
+  ca5292b73b88e3fe69ff051d10d870de76cfe7bc  qdata/font124v.tab
+  3b4cf3158b0fcf7a0473b3d66ac6e654b3aa0b80  qdata/font16v.dat
+  10399b6b9627b5a6935b9605efdce4f8a7afd1c3  qdata/font16v.tab
+  f7954cdda697667bdb5814ae994d4b706346c52a  qdata/font18v.dat
+  e2d67c3688893fd4d6f4325a9981b0a4332fe830  qdata/font18v.tab
+  b726d8da8f462f27326d0527cc231237142d775c  qdata/font19v.dat
+  b9346c1b64f3a0acf48adb0123b4ed4956173da4  qdata/font19v.tab
+  cecfb573cf774c68d90473009ca2df2cc5628d2e  qdata/font24v.dat
+  56fd85fd8703811d01fa7a0769518fc454ce30c5  qdata/font24v.tab
+  9d0b8f0853561163c735b0c1847abf135d33fe75  qdata/font250v.dat
+  b828f975bd65bfa4d378b7b5d6c0ca5f71b85360  qdata/font250v.tab
+  b93fa416360c05219cd2860b79a97a8257a5cebd  qdata/font25v.dat
+  087558591940649d3ec22fb73db0cff328735c44  qdata/font25v.tab
+  10cb3812fa7a711a759635f45ee16243b10c0c65  qdata/font26v.dat
+  11f65443f1873b97d405d08558b2ba5456680e04  qdata/font26v.tab
+  a090062aea519119c5bacdeae4ea2a0edc7a38f5  qdata/font31v.dat
+  be87e45f5f29378bd55828d82f8367db4a64ada0  qdata/font31v.tab
+  ce21073f00ac42c52c56a35d1425e136e65aaf72  qdata/font34v.dat
+  1044aadb4c3cc3746f7a9c5d87f56683b2fcc2c5  qdata/font34v.tab
+  8eadaf27ff881803d9a784decc2f5e4e4b3bb7d5  qdata/font35v.dat
+  b12962785edff6174331f2ca7c6a668d694e042d  qdata/font35v.tab
+  516b44555f752772ac912d32072c881ba380fa43  qdata/font36v.dat
+  56389cc9104dd978d7c340f8d82aa15d4bfb3680  qdata/font36v.tab
+  2e44bd7e942b8e54503463f68c4da2a0132e19fa  qdata/font37v.dat
+  c46cd568d4595e3e902df267eee3eead313921dd  qdata/font37v.tab
+  c7cbe3a91d13ee996f484d660d4d8e244ce83b03  qdata/font38v.dat
+  4429a2d9570f7fed7144c15cf73efd896c843268  qdata/font38v.tab
+  fca02bf962ead8c803580ae59569cda012db5fba  qdata/font39v.dat
+  af8527711e03f308624c5c6d6589f2996007d6fc  qdata/font39v.tab
+  556c8a254163af4a702d0e7c968b7d558d7646ad  qdata/font40v.dat
+  e350633466b675544b9462ef59ff6b2d51cda1e5  qdata/font40v.tab
+  ec8420fd3806c4febe2267935c83efef22203e87  qdata/font43v.dat
+  06ecda154dd5c3285ddc29d5ad3ca1a67778a587  qdata/font43v.tab
+  25d34a505877519dfce1501752ca9e5f5f12670a  qdata/font44v.dat
+  705820e226154862de90fdec44789226ad92fb3b  qdata/font44v.tab
+  8b014df93ea934eddb65dd86ba7645ef684f221a  qdata/font45v.dat
+  69bfb5f58ee6bf8ba8c663d474bbfdbc5bcc1bf8  qdata/font45v.tab
+  49af16f74b1713abd0706fa56d80324d1f43e95f  qdata/font46v.dat
+  c6541e419cca0dc65568940049c4b8892375d86d  qdata/font46v.tab
+  45ae435e722f024846fec65dcc1a8e20416b93ec  qdata/font47v.dat
+  f61a14cf3fa6bbf9d15c222f64043a9ec86b3033  qdata/font47v.tab
+  2f15cab2d2a389a399f1baa482f94f98f0fa2b46  qdata/font500v.dat
+  af8527711e03f308624c5c6d6589f2996007d6fc  qdata/font500v.tab
+  6a2951766753cd04b53d7cb7345efc5df9e96c63  qdata/font501v.dat
+  e350633466b675544b9462ef59ff6b2d51cda1e5  qdata/font501v.tab
+  7421c49436ce92da275a2c7ecb612e5c16940525  qdata/font502v.dat
+  9646d63d489ad362e482c0cd8a9a5b3bd6046099  qdata/font502v.tab
+  037f6c915c019ce456cb007307dff1d67b9e4799  qdata/font50v.dat
+  957591cc12bd4598cb9cbde68671a74fb2ce53e7  qdata/font50v.tab
+  7b6347846d3471b86f1dfc5cb9425444ae942fc1  qdata/font51v.dat
+  e2de79b8cc2bd9f50852ce82de64446b0f493622  qdata/font51v.tab
+  f7bb76ada58f2b01875d1dac6f90970ed3afa696  qdata/font60v.dat
+  acd62b5c5003562cb7d5e9d5743aec693eaa5d97  qdata/font60v.tab
+  a24ac79f458d63eae2629ef36c039f64d5f1eb6b  qdata/font74v.dat
+  8a26832ed301f5260fbed087b06a4d4a5e4e1cc0  qdata/font74v.tab
+  89cdb7f2d3de4d638b053135fecb9243e05953f2  qdata/ghost1.dat
+  7eddbd624b6efbb5cde823703c0518252c3e71bf  qdata/ghost2.dat
+  d6d23522a135ffd1a4a255358e3b96943828a983  qdata/ghost66.dat
+  9d4cdc4890d0e9972272618da5f4d51632802456  qdata/graph01v.dat
+  1c93186c295085a305f8e3761a6d4a457ff33690  qdata/graph01v.pal
+  5084163b20e43acfa175a294c4faf576adfed66e  qdata/graph02v.dat
+  4839f6eecec7b80fe54bb70b71dccd7c47c97c32  qdata/graph02v.tab
+  44dd4c33ab3bb3e7cf67023ecbe6f7f292c758dc  qdata/lettr02v.dat
+  ec8e6d98df985a9f0d84c078c362c987838c05e3  qdata/lettr02v.tab
+  630e1765e95e91c2983c0d10034874e9b88bb96e  qdata/load01v.dat
+  12c2bcbf49c52df7410e36cb5367b8c7743cb0dc  qdata/load01v.pal
+  d46c8415c93c4a3f01dcc422e381fb0c22d1be6f  qdata/load02v.dat
+  6709810e2cc1779dace6eb76b1744c15ba7b7217  qdata/load02v.tab
+  ecf6fede24dbb46832e6575d81974a4469a8e75e  qdata/main01m.dat
+  175695d9d8a03e30478872c96feeccb0772f7e97  qdata/main01m.pal
+  72d5a77fd442dbcd45d24d93d3df74dc39bb40ce  qdata/main02m.dat
+  81b915557bc43305a57d4c0d7dcf8b328d1dcd36  qdata/main02m.tab
+  103a26c0f1e0099c4ed3d7809db92ea0c3a826f6  qdata/pol01v.dat
+  5b5cda5bd1108c1d4fe931336df42b78d5491dc8  qdata/pol01v.pal
+  fd86bf0d2e1f8075a5f421ee38bdcc92535a1c8c  qdata/pol02v.dat
+  9b4fac8311e0bf851e7f09c7fdda9d7835af2936  qdata/pol02v.tab
+  6fa10e4b713d3f2be580937ef34be29beb7ea361  qdata/pref01v.dat
+  87cd91e1cb6e4adbd125d6b95a0c9ed56859c13b  qdata/pref01v.pal
+  417dd35d9feef4e9b6d67b5e5c51d34ca8ae3664  qdata/pref02v.dat
+  7ef8e930c74567c3ddbee6909a5b25d3028751fb  qdata/pref02v.tab
+  067bd8276ebf2d149280110b422f1adc6d077a18  qdata/rep01v.dat
+  45f65a62f1de84397959b8cc5e0c16c60e125e44  qdata/rep01v.pal
+  ef54723ebef0ba935d93aecba7b525043c570a62  qdata/rep02v.dat
+  2e754690364291922be318b2b813b779c669832b  qdata/rep02v.tab
+  d32a9277ebbf76e0df913a6c5d209924449b2f5a  qdata/req00v.dat
+  fe2c7cae906b6dba8d0d79ff458a21be80089979  qdata/req00v.tab
+  1b2c936847c6b7df969178153e60699f0382ea43  qdata/req01v.dat
+  7063f9c8c27e2b8e9f0d958db2bf12d5e94574dd  qdata/req01v.tab
+  c2796d1836db6a0a8ed60eda2ca4b84c5ca501d2  qdata/req02v.dat
+  7e570277303612bf35feabdfbe9658de47d30523  qdata/req02v.tab
+  ca27e1d1c0ff14e482dedd6c543575a241d19e32  qdata/req03v.dat
+  82a41ce8ed74549f464e1066b107a4191ff68b1a  qdata/req03v.tab
+  cb0dbc4e4d0475091ccd56d9d5daab63804d571a  qdata/req04v.dat
+  6b01553e38cb65997d3f2f651e3912d34c3d6b10  qdata/req04v.tab
+  8c7fe4f0f76d9aced8a0abea0d0388e7a73d2399  qdata/req05v.dat
+  ad5bd3d7f519d45443d81e87a9a41c0496cfda8e  qdata/req05v.tab
+  bc543f01a38cfd4cc62bf467afcdfeb0420eb565  qdata/req06v.dat
+  7f18182d0effda14bc8dbbf435f1865c5c1d6367  qdata/req06v.tab
+  e47b5eacdadb181dd3b1e469f0c4f51a17647b60  qdata/req09v.dat
+  76b1aa3a918b21ce75924c593aa6bc50b95cb425  qdata/req09v.tab
+  3812f172e8328681436070eb0a01549560518d26  qdata/req10v.dat
+  f27d05c9825a3844dc7b6f3426d71019b164ee9a  qdata/req10v.tab
+  4f223e5c24a5dc857bab153cd04faf4afc9f9c37  qdata/req11v.dat
+  df885cf9e2420bd75cc6bc1fed62bf6d555f3f5f  qdata/req11v.tab
+  78d5d6689c55e8bf881f2b612897791b784b4454  qdata/req12v.dat
+  29c6df6586a97adf2b6475aa3d47a6a6dc023156  qdata/req12v.tab
+  350abe46178f82e24a8056464f2d30044e6ea673  qdata/req13v.dat
+  c3d3b0a4b8db296b3ca4a4fb3425b4e7b6e5ecb7  qdata/req13v.tab
+  217a4f1c945b154a99d7ad448671afd7cc4624b3  qdata/res01v.dat
+  d36b24adeb91105cb9bb0eae9f929a8e144a342f  qdata/res01v.pal
+  f0d136fcb942cfba77a8c69a4bc8cc3c6ad7de28  qdata/res02v.dat
+  0794bc0fb29c369b7cfbfbbdf0bf3c800630aacc  qdata/res02v.tab
+  f185f902e8b40a8e6c8e138691f0b22a0eccbdca  qdata/score01v.dat
+  e093a64326e6a77ece0ed533cfdd5eb344e73ae8  qdata/score01v.pal
+  4ba8e4c52928c5eeddd226f097f277f65926d6a0  qdata/spointer.dat
+  0a4bbf9e91d8f64f85152e44ad081ff0028bb777  qdata/spointer.tab
+  ca95b1f449287d5f38f798595c4c5e9af2c41f83  qdata/staff01v.dat
+  6c258ee38a1b878c0800d402228c3856329f3cff  qdata/staff01v.pal
+  61e9dca330d2cdf1ca6cf0db6e5b2035a502bb5b  qdata/staff02v.dat
+  520883d3e030ab09977134b01f16eda57a47ccb3  qdata/staff02v.tab
+  652bb795ad3075d49275cc065d1e2a57da163730  qdata/stat01v.dat
+  e189d4121dd49778d58a6571b38a260fee83f469  qdata/stat01v.pal
+  79adb78903236f39cf9cc2e29972aafec338255c  qdata/stat02v.dat
+  5cfc6520071515ed777ac95d6cc11bad149c9319  qdata/stat02v.tab
+  f7fce6523b21cdf48c5f75038a1bd55282208185  qdata/title01v.dat
+  7ebf4e15317794cda361ddbf39478686a9747f08  qdata/title01v.pal
+  60d50554d73ab67614b7cdc25aa861fc3a387545  qdata/town.dat
+  946feb416d77e2eab2a027a7dcbe44649d7771bd  qdata/town01v.dat
+  0467743a872c929322b78bd5da1aee8a888c9ec1  qdata/town01v.pal
+  09ef0237fe5694c053651600560f45d54b08a4dd  qdata/town02v.dat
+  ad05a25fcf40793cc3779bfb2b2788ae1e7c8fc5  qdata/town02v.tab
+  9933f9bb97180cd6487cccd1fc0ffaf93037e9f7  qdata/ver00v.dat
+  1159a3c33182046ee65f86a4a2e98b2bbd758e5c  qdata/ver00v.tab
+  124cf1c4b4fb08a7490d06724738b975a79e6bf4  qdatam/face01m.dat
+  403ec3fb67727f7e490e0eed5c6731c95a2f6967  qdatam/font100m.dat
+  64c68c839b4ee75a6f03f8eebcab7bf20a7b1075  qdatam/font100m.tab
+  e652afe4b266f8530312fa9958c4f3f0392de15c  qdatam/font101m.dat
+  85b9702153625ba5bef8668c84dab341160ec6b1  qdatam/font101m.tab
+  301c9da546a7261652a2effa84775e27d619baa2  qdatam/font130m.dat
+  b4ec5b310f67f839ce49c0ab9de6895d57c00d0d  qdatam/font130m.tab
+  832b3b57b7fb4b9923dca729a338c115af4d8041  qdatam/font131m.dat
+  b4ec5b310f67f839ce49c0ab9de6895d57c00d0d  qdatam/font131m.tab
+  f8b4d93c80c8cece5f429a8e8c1b5693035bbd57  qdatam/font132m.dat
+  b4ec5b310f67f839ce49c0ab9de6895d57c00d0d  qdatam/font132m.tab
+  00a65d3a3e24262b6438e101c90d81e0e6dd0bf7  sound/data/sound-0.dat
+  5688a595515bc69186a2f64b9bb95182bb480267  sound/data/sound-1.dat
+  2f00c86016391b539267f2b64dede5c56b963206  sound/data/sound-2.dat
+  d4a0a42248b0f3d95c011356bd4fdf90382c7314  sound/data/sound-3.dat
+  10622af0a1f032514e03ea4d1a12c511b10a3328  sound/data/sound-4.dat
+  13df71335f63f8e992329c9b75e5689a0afa0df0  sound/data/sound-5.dat
+  0123d48c80befd7acb48bde4e64d4149aa82501a  sound/midi/atlantis.xmi
+  3ddfb4a0cb5ebcd62b16a4f503bed8c4f1259b56  sound/midi/candy.xmi
+  a53cfae33d6f15a40f7110e670b478550df8ff17  sound/midi/doctor.xmi
+  23c9f13f65853d45063e0820b845d9e15c108d92  sound/midi/fortune.xmi
+  f8580cca701b64634110867105fb6c4d68b9e60e  sound/midi/mend.xmi
+  20446b46f86fdebce9c054f3bcf18d239a30ed59  sound/midi/midi.txt
+  c29fff2865bc0be93fda315d5251a7ef3702936d  sound/midi/nightsh.xmi
+  aa9e33005a7a738b6de7483c20acd9d060c07bdf  sound/midi/readme.txt
+  53027a040e8d9be18d581e7da8cd33700e7d3c90  sound/midi/sixseven.xmi
+  580169ab5ec1a8e356ca16ce4f21f7ddff4c5805  sound/midi/steady.xmi
+  # demo
+  38fe80a03a2425b44a988be8bdd5940c4cdef89d  Demo.zip
+  71e1718bfbd2fd10a26a4eb0825a1a5db40b0f05  hospital.zip
+  # gog.com
+  ce7b2e51aa99aad66736732d35966db2f36a9ea4  eula.txt
+  2acb1ec04139af2cc39d4253ca557c9571a4d15c  gog_eula.txt
+  42abb8d01e1b79e683a8ea85c962e44838954f3e  setup_theme_hospital_2.1.0.8.exe
+  9860016a76883c9a15dee8fac5b810c0eea601c9  setup_theme_hospital_2.0.0.5.exe
+  c96d0b7a79dd4a2dde61f595f4d2fd5d238f28de  manual.pdf
+  98e886f214951b3ba5cebe43621532325044d534  levels/full00.sam?gog
+  # Origin
+  72928584b845a43a920e09c7a0838a63af4ee248  en_US_eula.rtf
+
+sha256sums: |
+  f89a16e589e92cdb0340b391e8b7ed0901d0b009479895d2770dd69208c4b361  anims/320x2401.smk
+  e0b391c08ec14454cc4261b40133affed8ddc78ad9ead57671b48aac6478a3de  anims/320x2402.smk
+  dc93cc290a838034c56d5f993dc95b4f1f0b22248b7429a326c59d41513f99a2  anims/320x2403.smk
+  d65edd2ee11120e91abb112e93be533e44dc645ddaea7567edd5fe9059a39166  anims/320x2404.smk
+  21844f429f0b08d3dc438da0e1cb4557da22dc735f55a7559e398c187e25b2ed  anims/320x2405.smk
+  082f0e29936c183a67e73ed8a592af5dea702dd675d692d97dfcda5b93fcaba6  anims/320x2406.smk
+  9386ffe2662068780abaef239f3576bbb7607f6c7206017ec9eb78a7f5f11e4b  anims/area01v.smk
+  0638562d0478142e2643be4b329a0d8f5666ef6492a7feecfda4d1ff0f4e61db  anims/area02v.smk
+  c931ced5d689eb062778956a32870382939c84dad07b28709738e1710b4ac15a  anims/area03v.smk
+  31d7ba5099627c05fbc5b3f19cb95aa7de4e64cc423306fb6e1e5ea18dd6eb6a  anims/area04v.smk
+  d741206043eae4451f296a88d5059fa88d1aea56434c0003a863696831290b4a  anims/area05v.smk
+  9bd5b7cf789aed3bd5fdaff9354d963e54d9df29b4eb590af7e7e68c836f5111  anims/area06v.smk
+  ff50e13e8acbe40249fcc7f2b44de06958d182c24cfcb7c3f539a0ed07144f95  anims/area07v.smk
+  69ec923bfcbee1f359e9b4371b6b57001441879f324a9e38975175b498876c0f  anims/area08v.smk
+  63b6c02ea64825528b62557b5001293095127db2c7a9720d3631934a678da926  anims/area09v.smk
+  90d0988ec20a5289050171d63d3d1469eebbbfb8ceeb84fd8bf41de802a231fa  anims/area10v.smk
+  25cac63f6954a7ad19c4e0202a8fb87050c216f4017b3c2d3eff6b4b5342c288  anims/area11v.smk
+  a9ee4a2a626db4d275885d483f04b8a90b2b51bda23d74683f6a049e34f7f67f  anims/area12v.smk
+  0f0c0c9ed80536eb9881a8a21b3a1a7d90abbb90d6963aeebace6ae98658c95f  anims/area13v.smk
+  a4a9e4332084a93e31e7d930422692ba5145aa43dbf22b2a4fa2ebc6ee820983  anims/area14v.smk
+  badc4c80e76b3ccdd27cd92cf9a6a7cefa4c02f5a94068ac4b5211ec13c9a219  anims/attract.smk
+  8bf559d9e43623a02f47956de4e3e03ce4ebab04c3ed3485532a6dba9af36179  anims/lopaper.smk
+  60d31d3d14ce56c86aaecd9017a7824cf62d49a3aa33423d3908cdadba6c84d2  anims/lose1.smk
+  3b84a0ed883d23917d067aea2a3d79253d1d39df4030caf59a22fddb33668a04  anims/lose2.smk
+  324b862db58d28ae296e2fa138cf6639d26bfa93de3550783007310c306c24d1  anims/lose3.smk
+  16abd72b41bfa0d4449d71dadaffb7e5239cba219ff0f661e4318cd0dbfae4c6  anims/lose4.smk
+  60143b3f3420f2310abc7db90b7971a3cc950f3fd527a184ed29fb55297d2b53  anims/lose5.smk
+  c046408aa7818fbb1a8fefb7164659550d5feb062ca0a2ce1db498938f31ed09  anims/lose6.smk
+  64197456f816ae61eb30a7dfd54c0d7afad7f0efcb08e58a7e059c1759d48bb2  anims/mmenu1-0.smk
+  4c3927f879f7915ae325ac2311bb43e80de346edf0e9113b121b8b976048e0e3  anims/mmenu2-0.smk
+  bf5b9a29c5c1adc92e7909fe784682d247c333f2720769f7c9971e89efd40906  anims/wingame.smk
+  927261ee30477ecd5dd4cebc649f4487c10dbc38ac8c68513f55b2ded923e95e  anims/winlevel.smk
+  911a8ff6cbd930e6179d1fcb0ecc2a96878bc06f46b17d9e58e2875c60752c88  data/lang-0.dat
+  44e066e8818d5ce7cd5d90a02cef00ee3ecdd6ea7c2da5774b91966935ebe390  data/lang-1.dat
+  58c583e8fb829a86a1a8f2002a1b34b83125bc8112834d446b66a45bc9529626  data/lang-2.dat
+  afa62bb2ca5d85f7df4c0256e6a92816bb9dd933fc0670920780b35c1604d590  data/lang-3.dat
+  b98e834cd62cd3a2f4fd14377aff098ceb29b2c9c7e7d933bda99b8fcf345b2a  data/lang-4.dat
+  dd6a59f8830782319f4a2a24067e7729512b87dba938e41bb1f68714cee2ce3b  data/lang-5.dat
+  b52ab61fa8fcffdf5fc7964697b22b474c08fb0f0a19001e5427365900eb758d  data/money01v.dat
+  756e3056341225afe768f4d071f52afb812c14c1c4ccc7bd69e2d6d9995cb2e8  data/money01v.tab
+  40294c68332060961f894c0df9b690893358308621177243a7c4c5af8069d9ae  data/mpalette.dat
+  91e76e31d1f6e53671302b26333cf0ab0c604a134be4b8a1ec3dbb68bf04af45  data/mpointer.dat
+  f7d5e304b40ba760d540c7512aa6aca1adb35816e77cd8376bb9dcc06fc13dcb  data/mpointer.tab
+  0fa48d835d3f7fc6d09b9681df322a90b9bda2c9e0081173802c1839470046c1  data/p_comp.lex
+  c2d0dcf16e8d83d035252e6976bfc5ce0b2a8f251693fb47549bac6782d55adb  data/panel02v.dat
+  873bd6877db5ab62136488c81161ce1b82c7c194ea134b3b9a82bd849e21f572  data/panel02v.tab
+  f1d19458d2b55e4156fc29474f3410893860a9917f5a51f40b1ba7b80122526b  data/panel04v.dat
+  fe2804693def462b4e22d0068b0c78f7478908c2a6ad1c1d44585632f6f396af  data/panel04v.tab
+  ba4d9a78847ab337e79e14d98b6bcf715dfac7cab472841c6b04ef004f413d4a  data/pulldv.dat
+  7451bd0b6548089f11af323cf970407b2c8f0c54faeee236c59e494c41ddc913  data/pulldv.tab
+  ddfc4540086ada4bdeb5437f45e2c9e4413721e6ea09091753f522908da515c2  data/s_comp.lex
+  88bbe33ca296a439c0650b4b4ca7784cfcf0b59770065ea9ac8d3ca87334a92b  data/vblk-0.dat
+  713787f4ca89eb19635d6c45b9ea115548b5e20c8d2f66471bc1306836d122f1  data/vblk-0.tab
+  8bb4ebbe8839bf49caca3ce5ec2cf22996b1714eef289015a4c5708ac8858e96  data/vele-1.ani
+  c39f6984da5d21e0fc4ed7820a8e0a3afef61c9cb9b9fe402a55a3456880f59b  data/vfra-1.ani
+  0f643fe9a56fa488528da16b79abc02efd15b8d6268db1b109f94d9cadef0c0b  data/vlist-1.ani
+  b4b7bc790d17c1642318209e8199e271356c4b9ec8e14660e7a4c0b05f5e8bba  data/vspr-0.dat
+  7e54edae5fb2887b8a9844f5594bb140635259786fa3a775b0d5b073bc7e24ac  data/vspr-0.tab
+  5d7489727da85699704d59862edd3f84459b1dbf7f7ec8e71a896272c5002fc0  data/vsta-0.ani
+  ff8f6770d4c2e5ad3d5a737fc791106dba6c09eff1243ac7bb4105b5b6e24234  data/vstart-1.ani
+  ab17521bf53920ee55a929dfebd7328c138fd06cd4ee6fc63a0bac4cc11f75fd  data/watch01v.dat
+  31b80c6ae9ab3a6759192db4e79c76d75e94098eabb957dc4cf951f687388501  data/watch01v.tab
+  2c129c8895ddb50155f64c009ff7292cb60eec44363330027dea991d80cef899  datam/mblk-0.dat
+  cda21e71201306a3f55f7aef1475830e5dac91c8d8f2da5001030a46999e225f  datam/mblk-0.tab
+  cc51c4a2fdb52c79fa4a4408322c1c9a940ec4a7e0568dc00d49294dd0465acb  datam/mele-1.ani
+  7b75fe27f7feb8cb88fc042c64505d3260b94432c30b407c4e1d597b416ef12e  datam/mfra-1.ani
+  98aeda45320a7fc88a3d7ea1f4a84392a2851b4342daebd371fd9d74716beadf  datam/mlist-1.ani
+  cd8a1a2ec625d318089d465b2c6836d411216603d5ed56ec4c50d9444fcb014f  datam/money01m.dat
+  f094fc02f4cfa81ef202de6cf7dbf8b4b027071b507fcf25a74a5a7343797f09  datam/money01m.tab
+  c42854e4fe2a3d620eba98422ee60e6d998ea56a924bf06bfa12b6a83fb90c62  datam/mpointer.dat
+  7a96588b0f96c2860524dac0453466247e3cc03d0bf8ba9dcdcf40bad9bb2c38  datam/mpointer.tab
+  386731b51e2532b07f6331d1a16e31dab52c9821894132b1807fbbcf302919f5  datam/mspr-0.dat
+  30037c973293e1d4466cc55177a925509c409cf9a0d62ab0f16918f37d9c9624  datam/mspr-0.tab
+  ef02680b601bf57847051e299f5e5e177f5088b20648c3eba4330a2b35f7d585  datam/mstart-1.ani
+  875bf97573e03896b75c013dba7619b30142797c829ea10610423df49130527b  datam/mutton01.dat
+  82f72c677db3046015ac3208f99000b1f0f9db4fe3a0072a1ea3878f38ad1fed  datam/mutton01.tab
+  4d4affd1ad932fcffdbcda711f4d8649710761dd324dcb0b161a90d9de898767  datam/panel02m.dat
+  a56141ca93d7bec815bf5831ee31c40f3d0b2acd0a771602f78136dd4a39933a  datam/panel02m.tab
+  8a2562b5caf302ad0e139c396bb06c15c09b84cf9112264f374bd84aa11f70ee  datam/pulldm.dat
+  07cc1028525e363fdcf3dbb952d6fb8d8fda4fbe92595b0a7de1aa11f9ba1db4  datam/pulldm.tab
+  5b14a0ba924aa3ae09eb00fca50eb72baf98c850eec202236c9726b69821966c  datam/watch01m.dat
+  b3cfaf10fef608c56b4e05abf6ee1f4b201831e9f9acf8bc1271144a3299388c  datam/watch01m.tab
+  a81a2f3d37e4c444b8379fa2f3db6a9e4d30fde22ab72ff5c9f91e7112012ad5  intro/attract.smk
+  e22c4851d3321ef3bd679f918549dde69fb83b094952d91e9ce88e3b2e2c1b6d  intro/intro.sm2
+  1c1d3ecae9d2af5fd8dc2656b96a8d8ad73369fe2aafbfa2a07ec05efb5fa839  intro/intro.sm4
+  c699f1b51435e18c0253667d35219f56b179dfff3121fa8695d5f7fe1dfa0c87  levels/easy00.sam
+  91ee759e2c5439496d8f93bb2238fc486c52ae1ee3b08138d386299f9102c5b7  levels/easy01.sam
+  a0d45a62f13887f8c3c61e8db8aa3cefcddb66a16ec71fa19e3d5eb8b32e6152  levels/easy02.sam
+  dbf4832a647567402cec24fba674732a32b1b9d5a0182b1ee6fd0bd8544a30a4  levels/easy03.sam
+  05a81b807384c162f7bccb684ebf38f1ce1207b0b3071562a8368e6e8fd6e774  levels/easy04.sam
+  249e676143cf3db5a18830608b5ba8c798e956a69ac66b62634f1273425b7cef  levels/easy05.sam
+  fb01b8f4867644411858c5203517c54194254180a9a4b29ca975d3375d052909  levels/easy06.sam
+  bf62843f5caf93aef062662cc26ddb73f1c28c907f65740149eb00bb47021913  levels/easy07.sam
+  604682be10fc189c34f31dcb4e4f0c7e0900fabe3f7691a35a08d77796b92142  levels/easy08.sam
+  64b6513949085a154236d53e3c291ecec96a108624078e6b4c7dd93ba413526f  levels/easy09.sam
+  5e8494f2cdcef2c54cda6b96e05ec506be1b34363300e54007625a22e999f830  levels/easy10.sam
+  b2fcf6839cac63fcd9bc3b1bd14d427248f72075d15cc7cbafa69e1ec3039da0  levels/easy11.sam
+  c17e8fd6afb3133b509f8ba439e09b89889dc9b051e95b790304c654de5412bf  levels/easy12.sam
+  29b4575c425002c02413b93ddb9ec05cd1a1599c1bee593439f04f4e673bae66  levels/full00.sam?cd
+  202cd582171f0f2ed06863275a965f115bc726cce037e3ee0983b6bf19c7beae  levels/full01.sam
+  3d337b72c8b48ff06d2af33bde84851b4cebf03a31354d40fa5b3e5fa7268d35  levels/full02.sam
+  70193dcd5ec18a6d77cd18b4b8feefa67175010689b5aec6b5e49a395c3408f3  levels/full03.sam
+  eb6350dd0dfbd7382b33b1716b0fbd3cacfd74e5f153308b7bea3f07df64690b  levels/full04.sam
+  496ddab137cb279d5d72a7a5544bfd1d14e9aafd272ee398b9c40799896e1b91  levels/full05.sam
+  21f6cd192371eec1d93af2f888f9354692f13eeda53d2e837f2098b352161546  levels/full06.sam
+  11b9d152edd5aa625ad5203910ec873887c1208a3d5c8af61bccd5596d342d07  levels/full07.sam
+  307a52ba9130bc48309f07aeb46e5a6e4e1307a1d577f59ad553bed881df0de5  levels/full08.sam
+  7e564b283fd17299a26494fdf2dabda86e85312fc0dcf4ac76f8e1c09e59c578  levels/full09.sam
+  f25440ed1e0cde42debffda6c996574fdb451bb33e79e35650bd37ead9cc0502  levels/full10.sam
+  ad5d7f18ab4dfdb542bb2cae2e710fca2963e5b4c9e670d819d049fec7cb8a6d  levels/full11.sam
+  38beafde190313e57034bc8295a07660921c4d7c67568850a57a3f6c4cc27f0b  levels/full12.sam
+  ee4dfc17365e5faf563cf4a0305bb420e26962273516ef09d486838165d583c5  levels/hard00.sam
+  202cd582171f0f2ed06863275a965f115bc726cce037e3ee0983b6bf19c7beae  levels/hard01.sam
+  6e3570807e59db42390a82d9f0be3611eae0755b2580cbfe8070ad5bcfd6d0b7  levels/hard02.sam
+  e72d31927ac644482893c2b60743d8cbfc009f04b49f50c687cc2c70703e5a78  levels/hard03.sam
+  b531dfdaada7b26fce96819d80ecb74f2b94ec5ea973ee3a2069634f994e1ef0  levels/hard04.sam
+  e2372a57730d437d574f8eb186cfb3975fa4707ad699617f8763504b4740907f  levels/hard05.sam
+  a7f14fdad0efd8aed7547a4a90c903ce773d1dd089709823105489f9bf651899  levels/hard06.sam
+  c546471582d0dfbb5ed24d8bc7322bcf82676bd9ffedca2b79bb87cf42557ff4  levels/hard07.sam
+  685a47fbac68641629fd5b556eb95045b859c697868b8aedebb34113dbf6fcc2  levels/hard08.sam
+  bcbb8aa11c4e5b2a43726251b5ad1a168162002d1e54e565b1413d9b92c21ac2  levels/hard09.sam
+  2ca5b99aa534d8b2d0578e36f49574ca19133516ce6a68d8f91558ba2dd4f5cb  levels/hard10.sam
+  214b25f3ea35fecb2357162708ba5c6259fc8f00d7a71772fb1358069f1ec27f  levels/hard11.sam
+  37adc8a040ebeeb0afc0e270fcb9245bca3a05cd3ba061c3b75e9b03a14f199a  levels/hard12.sam
+  c792571dfaeee2b44fca9f3d5100e3baf878580657d471c10f24ba23ff032253  levels/level.l1
+  a612fb090d6b844aa47348e7f4c7d4ef214908edb0864a9220072bd0055f3cdc  levels/level.l10
+  4de62f0be122be4bedabcf01e61f1782871c122e52ab027c1adee231f5c503ea  levels/level.l11
+  e0c70a7c5d7034b63063901487b94c7b2924b6cf972c7a773f70175e89b407d8  levels/level.l12
+  cec2f75dbc162737115cdceaeef3c9f03e51af249f06b584a99fb8cb831894fd  levels/level.l13
+  ca3ee73fc2b2796f7296c0157e3aa47efeb0b57d391b743f253e7cdbd35aae45  levels/level.l14
+  8af22d602187b5e6eea881f3bda1e5d7c422c0757c18ca3e9033d9c7d51576a1  levels/level.l2
+  94dfa81ea68a77ccaf13754abff1c95153bf942664cb657fe00dcf548661023f  levels/level.l20
+  6d0b26484e9a80905de75c396b253f7b19b8fb8a966016c5e737c5af716213ba  levels/level.l21
+  c6b5ff5a7590a8fdbbd4c695184ead8ac7dde3d67fd168ddefbd706b1f4a2b4e  levels/level.l22
+  b584008dd9194b87dcc3a8c74c98b5861a1e1e53e130e28622e1d84b030e70b1  levels/level.l23
+  7c10797f898ca3f7b746612c3346568a50aec1862dfb13c2729535fd554c9148  levels/level.l24
+  404df684631be745b4bbea290bf4b55994c9beef0506a4dfd8d6cb450edc31f7  levels/level.l3
+  e004d6e04c7433efb4e3928a6a3881fae7b7659b5bfc7c05c2915d3af7e10f24  levels/level.l30
+  3c97cccaa535e548389128303e2ed9d8612ee4f94b4f98c7d05baf281bc87907  levels/level.l31
+  600c4e5f23ce77ca37cac397b77dec9955e81a707c71e2501ed02ae7f1feff49  levels/level.l32
+  87f5f68e9111e7bdd5ab2912062c49b5d97cd2df249d54ec6dc0e232b5e305a5  levels/level.l33
+  ced11bf059146f38d6230ea99de30fd9583b3e8b988499e4991be29a45dac833  levels/level.l34
+  ea1d5f7cf76f0865b6bb8050b108b44f10d33177fff9d23b28f81722699c9fb5  levels/level.l4
+  cdf7558090b421c8dff01f25220d386d0e7a04d1b223c652a6e027f135fc2aa1  levels/level.l40
+  29c32f03c408af0e47780d9a75c7520097b6704531cc5c2258371e709c311b79  levels/level.l41
+  f14cba7609b9a25a90b139465f324739da48c4c13775dd16f430702b2e295831  levels/level.l42
+  348e0892d95c8e0854d6d337873c2d467a25f01815ab9545a2782ea02b2658d8  levels/level.l43
+  cc23d6e3e5c215517789ea4e7ed96ab4e83157b7f59e4e74b3950cad3bba70d5  levels/level.l44
+  cee722ddb4a82b407fdff516cdb6cc449c5a4cf7567a6280fea8a6bc91b64f27  levels/level.l5
+  462c08694f4a8f42144444d2592772d69373de39cae2ed0c61fc31ddac9f90c1  levels/level.l6
+  de7e4e0cc0d71bcefade208654ddc7e3ec34e663784c032e0ce01121e4795735  levels/level.l7
+  55b285323761f3a5749761582e55a5c50295d6de2e2149bc1aa9a328ea032c9d  levels/level.l8
+  e8e68db953072ad41e20794c013d48e76ab8a0aac5aab0a8877b9369613f9f00  levels/level.l9
+  5062d1a9692bf391cf7faf01eea36026e3b047a8a3bb4f1d3ff5724ecfbc8e50  levels/net00.sam
+  d702ef78b9149eea80d664029f6978b88450c6809404bb12d0187a59a0922671  levels/net2.dat
+  4b215a2f2d63672fc7719369e61ee332041fdc305d3cb974bfc222c573aee0ff  levels/net20.sam
+  bf471093fb1a12854b105339914c351572dc237a2e3bf8a5af8e7431af0b6a2e  levels/net21.sam
+  c95f1eb3adaaf394d30794131ef47d1d82648b6a363a9253f333343254a1e152  levels/net22.sam
+  37b6817d37ba6d803b22f4085c44934d001ab09cceb5e7bd070714a3d554cc8d  levels/net23.sam
+  425fda672d44a22a9148d92d4d1aaa1eacbb8b50aa558b99b8294b1aeff39200  levels/net24.sam
+  10a3e1c2e990373cc387b3aae5d716a92799b1fd10fa3d2ace059df807f46a74  levels/net3.dat
+  49f261faaf738be64c62f0bd441cd445944a1d12dd4b7461edf32098ff069402  levels/net30.sam
+  bfa97de7df4bc9dc71f8d5eafa0463e8540c8afc63cc5e41ca4f62d240bd5127  levels/net31.sam
+  3d6f4fa196351f321833af14988a905e2a95ad2648521508045046cb65c8cfc2  levels/net32.sam
+  e93422c221ea831c5ebead76f0295a29e6975e9521587a0799a9cb201a20c5d4  levels/net33.sam
+  44bbda88123f9c6d4171f2906edb8748b2dd197bf6a5fca2483789f28b43c5f9  levels/net34.sam
+  9a794b500efb76d015d957823f02efa3ffce2fec91282ee9b3c631e3f1be36bf  levels/net4.dat
+  715f62c3895e0abc0143020bf31641a71316bd6cfb5a32e6cdfe328f2587e89d  levels/net40.sam
+  7db1151785873d06881f5376c84fd48614343e8d846b7e20c1f5b6fcc581a6eb  levels/net41.sam
+  f0c2ee852ff7b56f83f8b19e5d22dbaa63d346c203d0918461459fd7a1e2f667  levels/net42.sam
+  e17ef4efdfa8154d3f04ff716240092d6c457d6526ee057b7c27aba3fb8954cf  levels/net43.sam
+  254ec72d2de6dd858a0c834ac13ab0e4085c214f8902b375e63f6c737a825c1a  levels/net44.sam
+  3dce68735802f56651ef346973303dce95a99c16760740f34bbea2963307a60c  qdata/area01v.dat
+  33c4c88baf5ed39fc0a088d1bdee94cba5648367c25b26bc350cf2d7efa489f7  qdata/area01v.pal
+  a96a2b5aa00779af3be7bcfb7dde65de8587a3dfa47b8648fef3c469b4c12333  qdata/award01v.dat
+  8f519ca33070e4b00f77a190899f3284bbacc9f7c3c9e4b58b810e4e05f76180  qdata/award01v.pal
+  853f07fd231814018b27cba455f3cfad4cc8b001e003e998384212fee05317f0  qdata/award02v.dat
+  8f519ca33070e4b00f77a190899f3284bbacc9f7c3c9e4b58b810e4e05f76180  qdata/award02v.pal
+  bc0c36e3f5360cc63785380870764974fe689475142df30068fcf281353b77a4  qdata/award03v.dat
+  34c80e07e4a1ca3b11bd6b47d021c94473cce1569cc6543b6fd6a9c5a8d089a2  qdata/award03v.tab
+  38c3f725d78163dddc525a7fa3d7876ed9ecd2d559e1a87662a4781c0df70228  qdata/bank01v.dat
+  3d2ee31636e3617af11fc9c2132b3131669e25bcdeed6c3f8a12c12e995249d5  qdata/bank01v.pal
+  62a30d178fd8926f1e54aea5b3bc1ccdca2d07acdff5470c65123da1665b717c  qdata/bank02v.dat
+  f48c39f46afc069cccb2f81d327caac609609d8e0e376f8974794ce4168ffec8  qdata/bank02v.tab
+  a91baaccbe53fc621fd5ddfbdd50b610edd7fa66efbd2a3539ccf50bb60132c1  qdata/bid01v.dat
+  f691ce0daba375a4219081741d3f0e769f3085d7320e74df870888fa4b2ef8ec  qdata/bid01v.pal
+  27bc53c1783809106b4b44028a50ed4a83b35202eda4df0b496dfda8ba0cbe7f  qdata/bid02v.dat
+  3cdbf96e666350796079566022201495195aa459bde434cd297c3173c2d00c1f  qdata/bid02v.tab
+  73bacfcf4b84309334decdc6d2763bb6e0a12ce9191f00ae3672c6c7056d7357  qdata/brief01v.dat
+  33c4c88baf5ed39fc0a088d1bdee94cba5648367c25b26bc350cf2d7efa489f7  qdata/brief01v.pal
+  c3175e120674df68416deab95a91383ae91125eae8762e6833ec335950813608  qdata/cred01v.dat
+  30f234aa098fba44212993c856f343ada7afe55b033e6a4490db36226b5cb7c7  qdata/cred01v.pal
+  6da65ce9a5a9d1666ebd1f56b36f205ee71346b74d48c2cc7d7048943de58077  qdata/drugn01v.dat
+  cd8e5439ffc8bf5c320add552c323303b017c5ff2ec5100f1720964f6019ce59  qdata/drugn01v.pal
+  bfa1c66625a8f7c1d7322fbbaae6d40cad0144eb57873ef4dedf296788145c7f  qdata/drugn02v.dat
+  d6703d10ea3a828353294cfd26efb7ddddca5dde585d116eb37bc11d8e8ab9ab  qdata/drugn02v.tab
+  3e9f76973785ba0435ae7bd3ac409a39507bd9eed7fd8ebd0c9d6692a1ffa944  qdata/face01v.dat
+  98c8d693cd2fe630e9544fc86ca48f2ff702f2fc0d5e047c4eb1e22af2f4ae98  qdata/fame01v.dat
+  8f519ca33070e4b00f77a190899f3284bbacc9f7c3c9e4b58b810e4e05f76180  qdata/fame01v.pal
+  6d6567e9f5d7cbc567e6c6e373cc0a72e585f69d948d62c9b85f9e983d3c244e  qdata/fame02v.dat
+  04f69a9ddf0191c5b9a0a3550f6136546de05797ad5d25426057cb7541070d98  qdata/fame02v.tab
+  b2b0b6a9f491dff1fc91b081f0b3f00997049ae9d4c4186db9acb183fb53d02b  qdata/fax01v.dat
+  40c7e11b25fbabcee1d7be48badff91ae0f821dd37e2fb9fa1e2433a35b6fa11  qdata/fax01v.pal
+  2ae8b2df38f7899c728edb520a173afc6dd363d99e67f6c20b647db9ba88ffd5  qdata/fax02v.dat
+  02baa16f5c778a41002714e8c1459d67147dea873de34d234aa6b405da88473b  qdata/fax02v.tab
+  98be5867fe039498e6e8588275d2f6cafa0210de30cb3923b2e68f0182715b42  qdata/font00v.dat
+  ed1275666b14ecd8a0283034ba004cee832cff8eab5f5d32beed8ae5acd847d7  qdata/font00v.tab
+  bd1daddb44cf2c63ea5f8b824ac473ce33e5afc7e81f8251cbba24ae2e2ba122  qdata/font01v.dat
+  bde01975eaa85f831a5611692661e7e16c8a595a615f980462e0eb909a7a0b36  qdata/font01v.tab
+  99094a55d5f7ac922840f228bb5c714917eea188dec56685236a8ca1a1fe8e46  qdata/font02v.dat
+  bde01975eaa85f831a5611692661e7e16c8a595a615f980462e0eb909a7a0b36  qdata/font02v.tab
+  91d373d1d8019d5483f65bb385235221c9a44c53f583ceef60a3e7eb78362121  qdata/font04v.dat
+  6ca7d83ee6149945134ecd7f09a0bbae14ece04e63245d0f2df37265a1100ac2  qdata/font04v.tab
+  1db2c52ea1f19fc572b1a49ab93fc5bfd54028b1b00cfd4cbec60c7b17bc299c  qdata/font05v.dat
+  6b6eec3262ece566c902ac7efd69c6835fd8724da1572c7302e629af81bc688d  qdata/font05v.tab
+  d7f41f6ba686deba726b4c58310d8db49141077615b325e72156849b7876a842  qdata/font09v.dat
+  d290d041fb99de5b969386195c02179f5a5650a12ea3e270b2d926f4012f81ed  qdata/font09v.tab
+  2abeae7ce55a36435a1042898574e8cec2275167bc77dbc402ebcefb6b9c6750  qdata/font100v.dat
+  3365409dcf6bf382b234891a1d8d8b8a0deec5980baab1c45cbc8d9db3517ee2  qdata/font100v.tab
+  506cffe2b5ee8dfd79be38ed7450ca13b38360b72d6be7f7fb803f43932ebee4  qdata/font101v.dat
+  b5b6d9995a8e397b73d9119cd5aa418dd983498476238eaf58fa1156ae6e2b26  qdata/font101v.tab
+  bd722bb5a1defe633b6095bfcacf6b0da07f8562ea04874317f47ba7bd8535f7  qdata/font102v.dat
+  b71660904d8427ca32ccb78392d4f5f5d30a2519d781d552b41e1cd9710b3124  qdata/font102v.tab
+  7e9b9076e3b0f3aa7e461697f89a6dbb48f60eca6d91e56266b478fbb5fcf68d  qdata/font105v.dat
+  0d0b0b65fd693713cf994bb9d5d1e529747294709b9bd5836cce30754ec208a8  qdata/font105v.tab
+  a456b7aa9b08a0630d1f36613e1a3fdecb08ca88b6d673fa4a59a91b8f05a67f  qdata/font106v.dat
+  cdc7a46da830b2f6843283ade923f1b3c4716bf9e25ce5777db17eb583e7f0ab  qdata/font106v.tab
+  a874ffa062e73fd6e604613753c7551918b409a792199f8661ab5cc34e10541b  qdata/font110v.dat
+  071339389e088afb7a58d40d062df0a5b0c5bc379c719c732c72cd8379f6e16f  qdata/font110v.tab
+  73d7b2595081018512bf4e5fc9547f42d6dcfe7281a7f6b301be66eac4a2722f  qdata/font111v.dat
+  c370e555866d8892fd85e15665e6edc815d36f1609ed283a185785c5691dce4f  qdata/font111v.tab
+  eb1d3aeb57123f67d56707f4aefe34232edf4f88b862c845152a6009c91d3b3e  qdata/font112v.dat
+  b3dbefeddee1f19f7313322657547b68539cfa54ba2c5f5246fabe57ba28a6df  qdata/font112v.tab
+  3331a8338dcacc77f1f18bbc20b6c91774b3538daf4e48b3ba9048844667ca8d  qdata/font113v.dat
+  a7b8f351151cfedd30278081d81f6b7933b3ed9ce299a748800daab1bd19b4ed  qdata/font113v.tab
+  d854c12682fed232487354e096ede0418c720d8ff2319c683655c293c2b32f67  qdata/font115v.dat
+  c8c826fe2058cf584b9572a48730da4266f1a8d56b827af00ac8daae650e391a  qdata/font115v.tab
+  1c4cbcd6f6806e0b789e5a2d4e81ecaa97e1733af0c624f36a4a722b794a2bef  qdata/font120v.dat
+  d54348e8f8f5b6559cf2d14bf3b076077fc446006ae827209b9e5f743bf0231b  qdata/font120v.tab
+  a9e6cad4564aacf8eeb3cb4f51ce278af25198cfdf6ff02d0bdf82d15601c79d  qdata/font121v.dat
+  544ae25b9c1a64855c918dcc84edba16a61d234bfb70987bf8d1798f99cf1197  qdata/font121v.tab
+  7adbf73824a720d7ce99f254c3a764f5e74be2ae5004f27dc8eab749600fa960  qdata/font122v.dat
+  165bff8ba83bdb7ef661e14abfb08c3197c1a8f0daa585d4816152303d01920b  qdata/font122v.tab
+  dfad6db33e42f18a3de135ae88ef24dac2f58c2012016700645747432fd190e0  qdata/font124v.dat
+  65f7af39ae20f5275f1a2817b991e07a897ad6182008c2bedbf58e72fa33e444  qdata/font124v.tab
+  a8d054c7f2c4526222b3d84aeb2a717c3a2314f883cd16fa0c2fb9b7183aec8d  qdata/font16v.dat
+  2bd853b9ff14995bd049fab788a09388cb54effb0c6f6cf89af2e18d28505aee  qdata/font16v.tab
+  b39eed8726bd27cc0aff4fe143c3a7e4b7a6a3d79c965d067016087f65ab72bb  qdata/font18v.dat
+  787eb00d252c5150158f6964837883ee936d1128b0ab732dcf3044e3522d8dfa  qdata/font18v.tab
+  92599d31714e76488ec202446b90315dd973d3ddd6e82559c5dd285851ed1e7c  qdata/font19v.dat
+  df7aea777cd3f00d43f49ac618a771113b2ad181f4ad43d7c47fb8643664cf63  qdata/font19v.tab
+  3419b7c2b305306a6113d856310d929b89fb837dcf7e5195de6c6f259585acfd  qdata/font24v.dat
+  12ffec7668d245acf65a2282065861b5621b77bcd39a9324c1f98a03d92d1e52  qdata/font24v.tab
+  1edec99fce974668840d53c9b9a82979e2bf9bcb51fa3aa5d39999322c420880  qdata/font250v.dat
+  e46fae3d4800dcaca5343554f9fcd836fc8efae475c7a5eefe0148f33e766e8b  qdata/font250v.tab
+  eb0a6b9d49d48b3f6a47272442211afe54e290118ba69fd5cfd64776f29d451b  qdata/font25v.dat
+  ec1ead8eedc855561578271f39d79be173b5071f546b49ccf36875643339a072  qdata/font25v.tab
+  37bc19e0f5cf1744be7cb1a2dc543fc94024d0c1fe6fa7625adb7b8dc4fb5d78  qdata/font26v.dat
+  ed901c48f92d09598fd59b2a7c296ff2896f47db127259fca77942f15f92a3c0  qdata/font26v.tab
+  024ecfc3c0b6eaed8266f3b21fa3379144a23fb442e7be0a833ccf7cccb9335d  qdata/font31v.dat
+  a493d285f7453b86ea151cc40e26b9a32a2de9e44a7a14a1d438acaa82dd2751  qdata/font31v.tab
+  b64cbf2a058012d7c4d6f24dc0ea44da20f5d2d59edeac14388d87849fd9decb  qdata/font34v.dat
+  da079c0c7de8e4a9b313253e98128969de61f2738d4671fa88985ca3d7fc7f22  qdata/font34v.tab
+  7fb59ab412b2b5a0b3d889f961b7feba170f1ee268977a7b109af545ec127f2c  qdata/font35v.dat
+  524955de80211a94ed144e3b3c0028084120cd9557a00583d8c0d1ac20c549af  qdata/font35v.tab
+  0183e58386e074e4a1e3d20e92c157952474251a383ad1dbb36ea188db97f195  qdata/font36v.dat
+  f3028d556808a8f435cfb33cb677f60ed47de96a885b7a452006157c98879daa  qdata/font36v.tab
+  02f212c9976c0c5f70f78ee86765d4075c23a5f898b72a886f77565fe24450ea  qdata/font37v.dat
+  ea5e3a64b04f3c75d8f25df342b20927e2515b9ea2f2c9c853adf786230bf407  qdata/font37v.tab
+  439611469cd60b239a6f4efaff14afb79f9226412f8ca704b802a4c3395029eb  qdata/font38v.dat
+  6b6eec3262ece566c902ac7efd69c6835fd8724da1572c7302e629af81bc688d  qdata/font38v.tab
+  9bfb9f61b58d28ba2a1c03de684dded567302c015eac94980a3adbec4c869335  qdata/font39v.dat
+  1b3c935310658244f7e2c47d38f01b75e1d92856fc2b4b037fcd50ce4d17c990  qdata/font39v.tab
+  cf2bc2f5b0569a3bc089dc2b5914268386fc48b299a6c372222dec089faea2aa  qdata/font40v.dat
+  1c7d5831f0ff0c57aef7671688c275bcd31357915cf43627dacd0bd509bfbecf  qdata/font40v.tab
+  48431470a81e7dc1a6ebbba9ff082b4fb06262a22fcb69cbcb0a1bafa0d6e16b  qdata/font43v.dat
+  151671194323fe8fa63d1b226c3451c6cc492b8f0d62ad7939389b36a81f32ff  qdata/font43v.tab
+  f46ffa8fe7e654d5ddb4a18ba22419584ab9292c1145149914bd7cc192aacd5a  qdata/font44v.dat
+  06d53ebe29a22ed7bac7f66def35116bd4c234468fdc8c605e70e3beb33eb325  qdata/font44v.tab
+  c2efaaf787c2ff2c62877242331d90f8ea531a2f36f6921d1713b052445c19f5  qdata/font45v.dat
+  9327255be1df040079b9a4e4b2d4a707da9c09fd99e6fba9808de5981c1daf88  qdata/font45v.tab
+  748f32712300b61cb26bd1d19560b0e03d68dfc9655f82fb2c1a09526a7c2629  qdata/font46v.dat
+  4f96d8b0e1c970e48acc3876e3140323a61bd5a825223d9e560cc338855d576a  qdata/font46v.tab
+  776f60a51cd47c8894db2781fc268d2d19eca438f3aed3f3ce040aaefa965732  qdata/font47v.dat
+  b26c0f08bdc18725253c3330d4cfa735a3cb35facbd9bec00be139f0adb87b43  qdata/font47v.tab
+  3decc429cc218ffec6ec75ff943eab6f44fbc907155b3f2687b75c33961723ae  qdata/font500v.dat
+  1b3c935310658244f7e2c47d38f01b75e1d92856fc2b4b037fcd50ce4d17c990  qdata/font500v.tab
+  27321b7ab10d992e417ec3c1170ea05246f7288fa12d1f6cd6be38374e866996  qdata/font501v.dat
+  1c7d5831f0ff0c57aef7671688c275bcd31357915cf43627dacd0bd509bfbecf  qdata/font501v.tab
+  43c69f76e3741e86f89b9551f215f7cd70f174521c68710acab7d5ceb9495e37  qdata/font502v.dat
+  4260fdf9ac89ece8fd005a7193fb7d44121407deeefb98741c3f1903fc626483  qdata/font502v.tab
+  ee19687d56d272221db4634236c9d26667005cc43f8bb3375eb1872460b61f1f  qdata/font50v.dat
+  ca95702f078c9ffa4ed68afa5a6a36d6ad3c43c294a8c27982bda7d0f6a9e2e9  qdata/font50v.tab
+  8282a81310ea0750c28c53833b9ec9e739428671b7ef5390b2bf09011a19d6ca  qdata/font51v.dat
+  454871a1d872d94c404e8eb9650e0f89783a179e9cec7211497c28e5f1e13b0d  qdata/font51v.tab
+  7a987752f784565875f3844a31d61a10e497745777667ede2c24b95a94f302d3  qdata/font60v.dat
+  2455866a2f654edba4bb0800688a652524e9d9a1bb2d6a2b782295d04b1ec04c  qdata/font60v.tab
+  1a17c68833540bd03ce171a2dcc225c29f240a94ea390f9303cd864f9c85002a  qdata/font74v.dat
+  bb085c096b55b8160141f864802eee0e7de66bfd89b41a36ae7e2a6730de2d2a  qdata/font74v.tab
+  788511d281a00f09259c27345266ae1b39a94d6e288a71871ae672d2cb18ec7c  qdata/ghost1.dat
+  5361105077df7db4fdaa1ea067f512c5565bbedf5ce7f624297fca5fd4dfc8d3  qdata/ghost2.dat
+  3c687d92de8dee6c875ea94f79acef15e48698ba6265651715c010050a316ae4  qdata/ghost66.dat
+  7d75331943252cc0dd91a035c433962b9a2eb51c9f35736c5878526b6cf070b1  qdata/graph01v.dat
+  3a61ea9b53f40d65d2510761c01f3c180fce9abc2de56a6e739cf6dc3180b680  qdata/graph01v.pal
+  805d46500f3029626af65073bf056b50979f6389fc0cb0e8e76274b6463aef01  qdata/graph02v.dat
+  7f6837f84420ba6e805644cdc6e55d8403eb7f4987c271d0b8074a7847364b0b  qdata/graph02v.tab
+  ec2a0371e1708c07e3872869dfb1bbc37dfcf3130ac8e74d94877bfded887d3f  qdata/lettr02v.dat
+  d8f69ca38c64182ea984356e7681fdb581f1069274cde008269e9e69998bdf45  qdata/lettr02v.tab
+  9bf7b2b7cae16f9fdf1edaaf54d0c907586c41ab191305db154667cf6bf111be  qdata/load01v.dat
+  eaa52cf2041edd98ba3ca2874d36ebc6aec508dabfdfcc2e75503f1c6401d481  qdata/load01v.pal
+  befd16e2baa636b9c2d38398b64d38e60009b9b537decc86714dabf049ff80b8  qdata/load02v.dat
+  96f5f53023b4d1783d2c605db18641466bda0ad84dcfa01f5b345f6c32c577c3  qdata/load02v.tab
+  d55b81127f923f5b2926529dcb8b7f6f9736369d4a0f4834f27b3249ac44a772  qdata/main01m.dat
+  6a0a186a7325b36dafb1290dcd77d334b851f75d94a6f834a3d9d1a45313aa21  qdata/main01m.pal
+  9fe89f01f319a3aae0fbf890b04a622a7cbca6723b45344547d8b5d80afb52e5  qdata/main02m.dat
+  ee9b125e3b55690701ee8b60a0839273eadd9f93efbcee398d86b53bb6db7a8d  qdata/main02m.tab
+  7924579d39d51849b669c88d4a51163cd6d6b06d75503a6f80689c449d8b373d  qdata/pol01v.dat
+  ba12e9ce2b6213927decef90b2445eb2061deb0f4044afa9ae2e64f43105c311  qdata/pol01v.pal
+  46598feaed68e8ed36645157916d19ef68d6c5bb0b500a6fd3e9f1454a646d79  qdata/pol02v.dat
+  21843bbd1245f02921d0f7e49688c9f0677291798bf7c25e811276245b0fe941  qdata/pol02v.tab
+  8a6b2b8f150a3ac87984a43408b73a7eb994429ecc6d556b72a48335d3a98ab3  qdata/pref01v.dat
+  d8379f3b4217efbbed4a91f8af90a1d8a7117fb4e3bca89ff1ebaa18f636a898  qdata/pref01v.pal
+  4a53060ed0d988abd4e86f1e7ef7668751b608af02af4f0ad40eaf4a03f12edb  qdata/pref02v.dat
+  48fd2ef2f4d9fb84a584d33f6da721a269020dfb29227c6ee48724b1a0972eef  qdata/pref02v.tab
+  a09015c97cd079da42534d9d50b017ca462f658d4f8204a702222031f0dec8c7  qdata/rep01v.dat
+  524387bb70bbbe57a96c34e8053339cdcbf8885e0b111540beca61f221bd477f  qdata/rep01v.pal
+  7c5dce8639656c6702e274abe67cef68cb8046260c0067c687478f07f7a6664f  qdata/rep02v.dat
+  99f7bba449b18e26d89827060cc0add198bfe27b342b71af2714d67781e15e36  qdata/rep02v.tab
+  ae77f132aba737fa2fe217056b678354966690cfadb68db629d83d4849ccb7da  qdata/req00v.dat
+  f962fde1044325df75af7a54bf20cd94457f1058c16ef6cab332af495e9ab1d8  qdata/req00v.tab
+  0362be983dff872c84f146aa2f54784e0feba960f23c5d5d2c05f864a31a650f  qdata/req01v.dat
+  22af0b5698496869a32b261ac3d5b04d5aa9b008e8b0c37cdc7100990d67490b  qdata/req01v.tab
+  e1db89a265398472b8ff4e3f893a1fa2d74f96b9c5722ccbc4cb81b255074ecf  qdata/req02v.dat
+  07a9e9f9b05ed571c05c6af9904941fa27b1df23930ef5eaf5fe0ea5966046e2  qdata/req02v.tab
+  eeef6c89490160be897f33363c7305122719541fd3b768b618427319bb1f27da  qdata/req03v.dat
+  fed0ce64806adeab7da3fdb531a0e6a5b37fa38f0046890ed03e840dccb682ab  qdata/req03v.tab
+  6b1e017e52e29951060da2d4fc3cb7a5ec6d5317a170570a130ce7a9c60141e8  qdata/req04v.dat
+  67cabe3d6ccbc6eaa8cf3a4053cdb290332706ca2eddc1896c10a2450d508bd0  qdata/req04v.tab
+  46f3e310251a558eb75872a8851a1530d9ba71a2667cd3891b166e1f5b6f8f19  qdata/req05v.dat
+  e491e345c86493213a9c2b9066ef904e4aec942ca82914bd6105dbe616119619  qdata/req05v.tab
+  4707c00ecaa30600b373e9bb5223d7b6a3669b9ff6ef8ffee4eb0a8dddec45d7  qdata/req06v.dat
+  ee939ebb08a43e5febb348fddd1f0fab8fd93dc38fb3d5470902d2440ef401b3  qdata/req06v.tab
+  935dbca69f494591c1c7ccb8555901d72cb6795a54162a471188aff65f7eed9f  qdata/req09v.dat
+  c150960df8637419c3286910b13f2d3206870c21c9f8e3f3a3b6161c2eb2f5d9  qdata/req09v.tab
+  a9c734dce1311797a80b7c8a3a940c77f2956e1891fe5948294adc6ab7125ecb  qdata/req10v.dat
+  bc02472c9df476713495c9c2007649341e820c1cc2feeb1a0a86c3edbe37e245  qdata/req10v.tab
+  b071b28c536b9b06da231e75d19e26cc6b1cad7aa46f08072a47ccf1c655c3e8  qdata/req11v.dat
+  0822e034c939edf380d12fd54802368774d266a1204942c2dad7b44928ae3c74  qdata/req11v.tab
+  d8cdea8edbbddf0174b4565f4981382817f0a0103aa50c1b98d31d70321ab50e  qdata/req12v.dat
+  f956a345749dfc4a165716519d01bf95bb41490052c8ad135d95a9162a8adf7f  qdata/req12v.tab
+  16545dbf4566e35ddef581e9be87529c4925012cbd8775abe8ac62fc0f51269a  qdata/req13v.dat
+  504d2c6d9dc8d5ade3d4ee22ec65e2de9212fbe861bddbff410ac75465ca0e58  qdata/req13v.tab
+  02a83d299557643dd8af6e78457e5c29a89fb12ff0447ee594f32a5acb1777a3  qdata/res01v.dat
+  74cce07d7907934c4b9b6d7f538f6df8d0c27bfa3e05a1a7574e4a7967bf652b  qdata/res01v.pal
+  e387c3b50e3a30ded2210f81ba8f1e3c32f6c934e52f0b7cf238e97cd42de739  qdata/res02v.dat
+  cf135986c7b029b423994853c3a021774d83fe02574b652cf41b3813beea5d4c  qdata/res02v.tab
+  2f058a87a8361b860788d4d158cff58c26f4878a33cd2f4d6ad2bb90b525d042  qdata/score01v.dat
+  8843cf6a61f075edf1837b34f815e781420b7716c9f82eadd1ac0d027aa1a332  qdata/score01v.pal
+  867d256f3e26625553cfe22785721ee7264891023058d7fa3f7208ddf4033882  qdata/spointer.dat
+  63cc0bd936bb39d54244e366b0db1c4f0cb9c247e63fb79169e8fca0e10a95b2  qdata/spointer.tab
+  d9ae8f86f04b617a810aa36ceb396d979929b37b27a87b1a703cb6dff53e0983  qdata/staff01v.dat
+  40294c68332060961f894c0df9b690893358308621177243a7c4c5af8069d9ae  qdata/staff01v.pal
+  deca86c512a074aa050330a579d9570a09895b3f53e49a4aae1bf9a587b73478  qdata/staff02v.dat
+  87b111419704b4e3e216884462101c190e98076c8e72989019483f614fc05e3c  qdata/staff02v.tab
+  f4116ab93cc74903f41cc24eea5d86b10432bc9f8dcd5c870fd08f026cd0d799  qdata/stat01v.dat
+  5902897fc65efb18876364a5c530d6ad2f6bc2e29d12f19277eafde4894e8495  qdata/stat01v.pal
+  3fb2c8d0ee4a673b6b9673735c4c443bc34f9421aad3afd04bfbff82df42044d  qdata/stat02v.dat
+  8ec9c9a3d8b339525db8de9e1c32221cc8c38b8c7b8ddc91b206169195ec8ce7  qdata/stat02v.tab
+  ff681ef5ff245a99e4bcb22043898a7c15af5c2a5cf134d7f31d3c647912c254  qdata/title01v.dat
+  30f234aa098fba44212993c856f343ada7afe55b033e6a4490db36226b5cb7c7  qdata/title01v.pal
+  253a4503933ed7728cbd651afddb3b55061a20790eca9cd25e10c78ac10ef6a8  qdata/town.dat
+  fa4c933805cc86ed2d53cb627fafa06cf3e475ebcd2c0a2904f867695825d839  qdata/town01v.dat
+  76c39068bf84466e7ed56258e62a90a5b98d690cd8da5b8e3bf0bab42f057440  qdata/town01v.pal
+  8cc5ef0e2f9433d9f50bbe0756c0c0d7a9c137748e502241e581b5072cab3430  qdata/town02v.dat
+  d0b74aedfa5d1b93bc2bb33592377213219186491632be2ab5649657ebcf90ae  qdata/town02v.tab
+  3d1614e8346d76b50a432cdb3dadf6564b4917b1f772d642add43c940a30bb9c  qdata/ver00v.dat
+  38fff5ba8385ecc4814eb5b3a3466c01a5c0671f0d25f7a15326cdcfaea1048b  qdata/ver00v.tab
+  3d0723a56f76ec15a08fc097d68c404a4f9e7c59fb8b526f05793650411a2913  qdatam/face01m.dat
+  ca646be2465ca3153e4279c2dd75821e3016fe5086d4fc2953d38c72b73d45b8  qdatam/font100m.dat
+  f7549424f480f12f112052088e80daa3971c39d5f296c519ad795e6e5f8f0ab0  qdatam/font100m.tab
+  f78e35538c0a4dbcf29c2e44a59c19ad7fe1bda620a917185592efcfc6b0858b  qdatam/font101m.dat
+  da9600fe77c6e7506413a3efa1ac052f787aa727bebf75b035763df8aaa2941a  qdatam/font101m.tab
+  b54177d866592a4a2bf2fbeba01f004c15e2d46a803df8275da8ace584b94d6e  qdatam/font130m.dat
+  a9ea441a9a89a3d264255a6fc1b74e6991acc7417aaceae5cbbd816a3afb4d59  qdatam/font130m.tab
+  31a86cf7feb21dee0ddf75b45e26a03527bc349114bea5628682d999d1724e10  qdatam/font131m.dat
+  a9ea441a9a89a3d264255a6fc1b74e6991acc7417aaceae5cbbd816a3afb4d59  qdatam/font131m.tab
+  c33162cfa9e9846cfd018193ebca085a40bd2bd2892d8f107445f4b0c5d1c138  qdatam/font132m.dat
+  a9ea441a9a89a3d264255a6fc1b74e6991acc7417aaceae5cbbd816a3afb4d59  qdatam/font132m.tab
+  ed93e9310fd83a7e71837c50f22c63c05605c118ffd84e74b91c4a928bd8c051  sound/data/sound-0.dat
+  a8c3bdaaa741911ee8d4a43bd6e5892fefa683e3673eedaddc1f5102e389e4be  sound/data/sound-1.dat
+  c4e750c8adf6ee06614ff29b549d3aa04edd7f408bc7d16d349de55f770859e5  sound/data/sound-2.dat
+  3b4e243373bf3fc0a30d4b9351cd513dc832a2c00bab12ac7be8ceef61e2508e  sound/data/sound-3.dat
+  4fcfbe9fc41856c2aea7c3f7d228215f1998097fde85816621e3c201a81378f0  sound/data/sound-4.dat
+  336ed5db62a2694242249aafa3142c3f933aca084e9851f2bf7d38a7e2c4f4d0  sound/data/sound-5.dat
+  f54976dde3f40c5e865ab0ecca59719646d6d8c7b64cca829115adef3ccdacaf  sound/midi/atlantis.xmi
+  ee2b06f5bd80f5e1a149bb01869276458216ffd29c568b4bdbc51bb2b10357d1  sound/midi/candy.xmi
+  6ef9bb09c95b865b6e89033520c94d280bd5078530538e3e50ffcf49b25d9fe3  sound/midi/doctor.xmi
+  be8929411ea8e03583998e222a6f4a69acd6aaecfb7840703a92736cc269adb0  sound/midi/fortune.xmi
+  313c86cddee0df71f5bf6abaa4f96b94feec1d81334f2c4e48f9ed7f9777e968  sound/midi/mend.xmi
+  55d2214c1d9a2b958accc8d61c9457eba76c9ea46d971cb3a1104354e53fe90d  sound/midi/midi.txt
+  96454e0e8683d7a805074c96c363c75acad890bbd8c584f5350989f8eadaa56d  sound/midi/nightsh.xmi
+  0df6026eec2dbecaafa69b956a59cf77a482311b5c9888ace6429b2e509cbada  sound/midi/readme.txt
+  3c7131dd1b707b24f4a5b26bf969d0d365c40b6f9e689c3d7b6c0cf8d6eb2ed1  sound/midi/sixseven.xmi
+  dd78cdf4ec2a80930d419376a03e805234fc2ec1eb13ee928293261072104c8e  sound/midi/steady.xmi
+  d6b79b6f76e91413ecbf552a397e283e124a223263491cb08f803ae0b660f897  Demo.zip
+  89ee9ea02437f4819d8a9c957656c2fcc279d665e3ad39fa0966075fd674ccfb  hospital.zip
+  91216efce09b12a101149d6689c00a4c2afad8fd3c4c38bd8d70d2cf0ba29c6b  eula.txt
+  17314b556b82b7b0378223324f53a94af343fe731ce93fc67ad750ff656cbcb7  gog_eula.txt
+  8e4f35ca9751866f48a81cd53c54aeed85e1fb5f9212339b2a3e849a0022df65  setup_theme_hospital_2.1.0.8.exe
+  c41a77632ca1c33389b57d7210936eb5151ceb6d540707420a4de2d55bd47497  setup_theme_hospital_2.0.0.5.exe
+  fdf943a36ec066a8f0dcdd2f3a2d3f9573a0a367dbefabc18c28536dc41ecfde  manual.pdf
+  03ef32ce27867196ac5991025de59d658254e3287cf4c9dd73a7c3824bddfd2b  levels/full00.sam?gog
+
+...
+# vim:set sw=2 sts=2 et:
