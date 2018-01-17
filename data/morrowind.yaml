@@ -239,16 +239,19 @@ files:
       - Morrowind.ini.gog
 
   Vo/Misc/tr_almaend_4a.mp3?en:
+    install_to: $install_to/Sound
     alternatives:
       - Vo/Misc/tr_almaend_4a.mp3?cd
       - Vo/Misc/tr_almaend_4a.mp3?gog
 
   Vo/Misc/tr_almgreet1.mp3?en:
+    install_to: $install_to/Sound
     alternatives:
       - Vo/Misc/tr_almgreet1.mp3?cd
       - Vo/Misc/tr_almgreet1.mp3?gog
 
   Vo/Misc/tr_almgreet2.mp3?en:
+    install_to: $install_to/Sound
     alternatives:
       - Vo/Misc/tr_almgreet2.mp3?cd
       - Vo/Misc/tr_almgreet2.mp3?gog

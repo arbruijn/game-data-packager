@@ -4,6 +4,8 @@ game-data-packager (57) UNRELEASED; urgency=medium
     - morrowind: Exclude a few files from morrowind-complete-gog-extras
       that are already in morrowind-complete-en-plugins, preventing
       co-installation [smcv]
+    - morrowind: Install Vo/Misc/tr_alm*.mp3 into Sounds/Vo/Misc/, fixing
+      a regression in v56 [smcv]
     - quake: Only try to install one instance of licinfo.txt [smcv]
     - sam-and-max: Only try to install one instance of manual.pdf [smcv]
     - core: Improve consistency checks so we verify that all packages
