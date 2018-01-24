@@ -62,6 +62,7 @@ Suggests:
  unzip,
  vorbis-tools,
  xdelta,
+ xdelta3,
 Breaks:
  lgogdownloader (<< 2.26-1~),
 Architecture: all

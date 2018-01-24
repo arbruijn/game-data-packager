@@ -47,6 +47,7 @@ Recommends: innoextract
 Suggests: lha
 Suggests: p7zip-plugins
 Suggests: xdelta
+Suggests: xdelta3
 Suggests: unar
 Suggests: unrar
 Suggests: unshield

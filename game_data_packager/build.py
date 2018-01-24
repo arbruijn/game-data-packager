@@ -1043,7 +1043,7 @@ class PackagingTask(object):
                 elif fmt == 'cat':
                     self.cat_files(package, provider, wanted)
 
-                elif fmt == 'xdelta':
+                elif fmt in ('xdelta', 'xdelta3'):
                     # provider (found_name) is the delta
                     # other_parts contains only the base (unpatched) file
                     # wanted is the patched file
@@ -1053,8 +1053,16 @@ class PackagingTask(object):
                         out_path = os.path.join(self.get_workdir(), 'tmp',
                                 wanted.name)
                         mkdir_p(os.path.dirname(out_path))
-                        check_call(['xdelta', 'patch', found_name,
-                            self.found[basis.name], out_path])
+
+                        if fmt == 'xdelta':
+                            check_call(['xdelta', 'patch', found_name,
+                                self.found[basis.name], out_path])
+                        else:
+                            check_call([
+                                'xdelta3', '-d', '-s',
+                                self.found[basis.name], found_name,
+                                out_path])
+
                         orig_time = os.stat(found_name).st_mtime
                         os.utime(out_path, (orig_time, orig_time))
                         self.use_file(wanted.name, (wanted,), out_path)

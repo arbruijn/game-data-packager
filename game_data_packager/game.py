@@ -1094,7 +1094,7 @@ class GameData(object):
                             list), filename
                     for other_part in wanted.unpack['other_parts']:
                         assert other_part in self.files, (filename, other_part)
-                elif wanted.unpack['format'] == 'xdelta':
+                elif wanted.unpack['format'] in ('xdelta', 'xdelta3'):
                     assert len(wanted.provides) == 1, filename
                     assert len(wanted.unpack['other_parts']) == 1, filename
                     assert isinstance(wanted.unpack['other_parts'][0], str), filename
