@@ -1,5 +1,8 @@
 game-data-packager (58) UNRELEASED; urgency=medium
 
+  * Support for new languages and versions:
+    - hexen2: Support patching version 1.03 to 1.11 (Closes: #733750)
+      [smcv]
   * Bug fixes:
     - make-template: Don't crash on encountering README.txt in a
       tarball [smcv]

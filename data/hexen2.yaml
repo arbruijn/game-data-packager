@@ -35,8 +35,8 @@ packages:
       id: 9060
       path: "common/Hexen 2"
     install:
-    - data1/pak0.pak
-    - data1/pak1.pak
+    - data1/pak0.pak?v1.11
+    - data1/pak1.pak?v1.11
 
   hexen2-portals-data:
     longname: "Hexen II Mission Pack: Portal of Praevus"
@@ -62,6 +62,30 @@ files:
     download: http://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hexenworld-pakfiles/hexenworld-pakfiles-0.15.tgz?r=http%3A%2F%2Fuhexen2.sourceforge.net%2Fdownload.html
     unpack:
       format: tar.gz
+
+  gamedata-all-1.29a.tgz:
+    download: http://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/gamedata-1.29a/gamedata-all-1.29a.tgz?r=http%3A%2F%2Fuhexen2.sourceforge.net%2Fdownload.html
+    unpack:
+      format: tar.gz
+    provides:
+      - patchdat/data1/data1pk0.xd3
+      - patchdat/data1/data1pk1.xd3
+
+  patchdat/data1/data1pk0.xd3:
+    unpack:
+      format: xdelta3
+      other_parts:
+        - data1/pak0.pak?v1.03
+    provides:
+      - data1/pak0.pak?v1.11
+
+  patchdat/data1/data1pk1.xd3:
+    unpack:
+      format: xdelta3
+      other_parts:
+        - data1/pak1.pak?v1.03
+    provides:
+      - data1/pak1.pak?v1.11
 
   # Timestamps comes from here:
   # tar xzvfO hexen2demo_nov1997-linux-i586.tgz hexen2demo_nov1997/docs/CHANGES | head
@@ -93,8 +117,10 @@ files:
     install_as: hexen_II_sublicense.doc
 
 size_and_md5: |
-  22704056 c9675191e75dd25a3b9ed81ee7e05eff data1/pak0.pak
-  75601170 c2ac5b0640773eed9ebe1cda2eca2ad0 data1/pak1.pak
+  21714275 b53c9391d16134cb3baddc1085f18683 data1/pak0.pak?v1.03
+  22704056 c9675191e75dd25a3b9ed81ee7e05eff data1/pak0.pak?v1.11
+  76958474 9a2010aafb9c0fe71c37d01292030270 data1/pak1.pak?v1.03
+  75601170 c2ac5b0640773eed9ebe1cda2eca2ad0 data1/pak1.pak?v1.11
   49089114 77ae298dd0dcd16ab12f4a68067ff2c3 portals/pak3.pak
   10780245 88109ee385d9723ac5f1015e034a44dd hw/pak4.pak
   4948641  9ac598a80765daa0862893bd0aac765a hexenworld-pakfiles-0.15.tgz
@@ -103,10 +129,15 @@ size_and_md5: |
   15334912 d058ecd35e419a5b8bdf17003a006843 h2demoupd.exe
   19585198 b486f7b7a01b359ad801eac9486ba25f hexen2demo_nov1997-linux-i586.tgz?20130315
   13419798 7257d7b5f366c7bbf7328c6fb8160008 hexen2demo_nov1997-linux-i586.tgz?20160110
+  3703846  4efd730fdd7d0496f320c40caa19b8b7 gamedata-all-1.29a.tgz
+  1712606  651875f3aae22893050846f9b1cb4449 patchdat/data1/data1pk0.xd3
+  1422024  3b7f2bb3ae64ac1cfa8ad7e3084efc8b patchdat/data1/data1pk1.xd3
 
 sha1sums: |
-  7c6b19d76ce85771026ea8dbdc397cd1109355b7  data1/pak0.pak
-  34c17f508bb6cd9ae4401307d0930a6f00761826  data1/pak1.pak
+  15358c105f88f8099fe889150a83022992c7357b  data1/pak0.pak?v1.03
+  7c6b19d76ce85771026ea8dbdc397cd1109355b7  data1/pak0.pak?v1.11
+  bd7d83349f8718ae5f16614ae99857b06a22fdd0  data1/pak1.pak?v1.03
+  34c17f508bb6cd9ae4401307d0930a6f00761826  data1/pak1.pak?v1.11
   84aaba667060e1f9c50fb4d140fb301ac7e81cb7  portals/pak3.pak
   b21ecc51b15785b7d468dd353bce67cc13e7615a  hw/pak4.pak
   a7600b80b4205788b64fb57191e194c28b55b522  hexenworld-pakfiles-0.15.tgz
@@ -114,10 +145,13 @@ sha1sums: |
   1aadeaf00dc72726e03bcfeb2fa0af93107852a7  HEXEN II SUBLICENSE.doc
   dcb5ab7c92352a8af4975151bd089354723d9417  h2demoupd.exe
   1633010f5c33afcf00931425d7d190eaffeed579  hexen2demo_nov1997-linux-i586.tgz?20130315
+  75c6476fdb91ce8e56ca7e4f7f3068fc671477e0  gamedata-all-1.29a.tgz
+  d14ee80d5c0224230888bd27f697ad59a78a441b  patchdat/data1/data1pk0.xd3
+  e9cc009c8ac2b9795e7fcd3f60f794470e0c7f56  patchdat/data1/data1pk1.xd3
 
 sha256sums: |
-  57936acc4cd9abed7acb480dd9c6d59c7c98e96e4eca4e2d04f390d2dfa5ffde  data1/pak0.pak
-  6940cc03dc731f9c19f4e8a21259d7f191bd60a7487b50ceed3f8268e0d32a56  data1/pak1.pak
+  57936acc4cd9abed7acb480dd9c6d59c7c98e96e4eca4e2d04f390d2dfa5ffde  data1/pak0.pak?v1.11
+  6940cc03dc731f9c19f4e8a21259d7f191bd60a7487b50ceed3f8268e0d32a56  data1/pak1.pak?v1.11
   f5f53e360d49af9d7f8bd3b136a0ebab70e9ddcace13cf8aa5e182d986a0a48c  portals/pak3.pak
   140664a9a1c0b38d1dd9fc7cd1b9b051e0132d33ed5bf17117c1fc831eea0741  hw/pak4.pak
   49462cdf984deee7350d03c7d192d1c34d682647ffc9d06de4308e0a7c71c4d9  hexenworld-pakfiles-0.15.tgz
@@ -125,6 +159,9 @@ sha256sums: |
   b9841c4b9c2de220d393ab06650779782cdb905f4721367607abf1dd56316da4  HEXEN II SUBLICENSE.doc
   b349824ba09ddf0e95ca8a0f1783640d745c560b67da20a9cc31d1e816e63ab8  h2demoupd.exe
   f1f5ec95a33ca6a81eb27034b82b3c76d29004585baf6cfa2a1a21ab089b7ae1  hexen2demo_nov1997-linux-i586.tgz?20130315
+  f3a8e43d786176599c5b9b1651315f76a6d4391b181d694657796b6e2c6ed646  gamedata-all-1.29a.tgz
+  deba9d41e95ad76e2d4623b99125f3fea01f48bd9fb55ff168caa717afa04189  patchdat/data1/data1pk0.xd3
+  731e2c81541d246c6d7fc2e8972f1c021dfc75479ea70dc1b62f773d6ec42aa7  patchdat/data1/data1pk1.xd3
 
 ...
 # vim:set sw=2 sts=2 et:
