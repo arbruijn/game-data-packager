@@ -118,7 +118,7 @@ def is_doc(file):
 
     return False
 
-def is_dosbox(file):
+def is_dosbox(file, opened=None):
     '''check if DOSBox assests are just dropped in games assets directory'''
     basename = os.path.basename(file)
     if basename in ('dosbox.conf',  'dosbox.exe',
@@ -130,9 +130,17 @@ def is_dosbox(file):
          return True
     if basename not in ('AUTHORS.txt', 'README.txt'):
          return False
-    with open(file, 'r', encoding='latin1') as txt:
-         line = txt.readline()
-         return 'dosbox' in line.lower()
+
+    if opened is None:
+        txt = open(file, 'rb')
+    else:
+        txt = opened
+
+    # We can't use a TextIOWrapper because tarfile's _Stream objects
+    # don't implement seekable(), which breaks _FileInFile's
+    # implementation of seekable().
+    line = txt.readline()
+    return 'dosbox' in line.decode('latin1').lower()
 
 def is_runtime(path):
     dir_l = path.lower()
@@ -318,7 +326,7 @@ class Template:
         if out_name is None:
             out_name = path
 
-        if is_dosbox(path):
+        if is_dosbox(path, opened):
             self.has_dosbox = True
             ignorable = True
         elif os.path.splitext(path.lower())[1] in ('.exe', '.exe$0', '.ovl',
