@@ -62,6 +62,12 @@ class FillResult(Enum):
     UPGRADE_NEEDED = 4
     DEACTIVATED = 5
 
+    @property
+    def is_possible(self):
+        return self in (
+            FillResult.COMPLETE, FillResult.DOWNLOAD_NEEDED
+        )
+
     def __and__(self, other):
         if other is FillResult.UNDETERMINED:
             return self
@@ -784,7 +790,7 @@ class PackagingTask(object):
                     download=download, log=log)
 
             # ... and it's other parts
-            if (provider_status is FillResult.COMPLETE
+            if (provider_status.is_possible
                 and provider.unpack
                 and 'other_parts' in provider.unpack):
                 for p in provider.unpack['other_parts']:
@@ -1077,7 +1083,7 @@ class PackagingTask(object):
                     return FillResult.COMPLETE
             elif wanted.size == 0:
                 self.use_file(wanted.name, (wanted,), '/dev/null')
-            elif self.file_status[provider_name] is FillResult.DOWNLOAD_NEEDED:
+            elif provider_status is FillResult.DOWNLOAD_NEEDED:
                 # we don't have it, but we can get it
                 self.file_status[wanted.name] |= FillResult.DOWNLOAD_NEEDED
             # else impossible, but try next provider

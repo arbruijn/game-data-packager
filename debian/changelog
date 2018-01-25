@@ -4,6 +4,10 @@ game-data-packager (58) UNRELEASED; urgency=medium
     - hexen2: Support patching version 1.03 to 1.11 (Closes: #733750)
       [smcv]
   * Bug fixes:
+    - build: If an xdelta/xdelta3 delta (or the first part of a
+      multi-part archive) is downloadable, but the file to patch
+      (or a subsequent part) isn't, correctly work out that the result
+      of patching (or the archive contents) cannot be obtained [smcv]
     - make-template: Don't crash on encountering README.txt in a
       tarball [smcv]
   * Internal changes:
