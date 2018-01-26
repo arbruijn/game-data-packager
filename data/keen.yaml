@@ -67,6 +67,7 @@ files:
     - gamemaps.ck4
 
   4keen.zip:
+    download: ftp://ftp.3drealms.com/share/4keen.zip
     unpack:
       format: zip
     provides:
@@ -75,7 +76,6 @@ files:
     - CK4SW14.SHR
 
   CK4SW14.SHR:
-    download: ftp://ftp.3drealms.com/share/4keen.zip
     unpack:
       format: id-shr-extract
     provides:

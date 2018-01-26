@@ -10,6 +10,7 @@ game-data-packager (58) UNRELEASED; urgency=medium
       of patching (or the archive contents) cannot be obtained [smcv]
     - make-template: Don't crash on encountering README.txt in a
       tarball [smcv]
+    - keen4: fix fallback download URL [adetiste]
   * Internal changes:
     - build: Add support for xdelta3 patches [smcv]
 
