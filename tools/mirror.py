@@ -67,7 +67,9 @@ for gamename, game in load_games().items():
             destname = os.path.basename(url)
             destname = destname[0:len(destname)-len('?download')]
         else:
-            exit("Can't compute filename for %s = %s" % (filename, url))
+            print("Can't compute filename for %s = %s" % (filename, url))
+            # bothersome hexen2demo_nov1997-linux-i586.tgz
+            continue
         archives.append({
              'filename': filename,
              'name': destname,
@@ -96,15 +98,20 @@ for a in archives:
            print('out of space, can not download %s' % a['name'])
            continue
 
-       rf = urllib.request.urlopen(urllib.request.Request(a['download'],
-               headers={'User-Agent': AGENT}))
+       try:
+           rf = urllib.request.urlopen(urllib.request.Request(a['download'],
+                   headers={'User-Agent': AGENT}))
+       except urllib.error.HTTPError as e:
+           print(e, a['name'], a['download'])
+           continue
+
        if rf is None:
            continue
 
        wf = open(archive, 'wb')
        hf = HashedFile.from_file(a['download'], rf, wf, size=a['size'],
-               progress=TerminalProgress(info='downloading %s' %
-                   a['download']))
+               progress=TerminalProgress(info='downloading %s as %s' %
+                  (a['download'], a['name'])))
        wf.close()
        rf.close()
    else:
