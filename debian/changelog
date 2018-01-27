@@ -20,6 +20,7 @@ game-data-packager (58) UNRELEASED; urgency=medium
     - build: Add support for xdelta3 patches [smcv, adetiste]
     - data: Blank lines in help text don't need escaping with a dot
       [smcv]
+    - descent1: Remove dots from blank lines in copyright text [smcv]
     - tools: Improve robustness of mirror.py [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Wed, 24 Jan 2018 23:54:22 +0000
