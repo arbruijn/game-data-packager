@@ -1,4 +1,4 @@
-game-data-packager (58) UNRELEASED; urgency=medium
+game-data-packager (58) unstable; urgency=medium
 
   * Support for new languages and versions:
     - hexen2: Support patching version 1.03 to 1.11 (Closes: #733750)
@@ -25,7 +25,7 @@ game-data-packager (58) UNRELEASED; urgency=medium
     - descent1: Remove dots from blank lines in copyright text [smcv]
     - tools: Improve robustness of mirror.py [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 24 Jan 2018 23:54:22 +0000
+ -- Simon McVittie <smcv@debian.org>  Sat, 27 Jan 2018 18:39:44 +0000
 
 game-data-packager (57) unstable; urgency=medium
 
