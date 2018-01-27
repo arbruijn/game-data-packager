@@ -6,8 +6,8 @@ engine: "uhexen2 | hexen2-engine"
 genre: First-person shooter
 
 help_text: |
-  For hexen2-data, you must provide the version 1.11 patched versions
-  of data1/pak0.pak and data1/pak1.pak, or a directory containing them.
+  The hexen2-data package requires data1/pak0.pak and data1/pak1.pak from
+  version 1.11 (patched) or version 1.03 (retail CD-ROM).
 
   For the mission pack, Portal of Praevus, you must also provide
   portals/pak3.pak.
