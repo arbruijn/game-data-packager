@@ -298,6 +298,7 @@ class DnfPackaging(RpmPackaging):
                   'id-shr-extract': None,
                   '7z': 'p7zip-plugins',
                   'unrar-nonfree': 'unrar',
+                  'xdelta3': 'xdelta',
                   }
 
     def __init__(self, distro='fedora'):
