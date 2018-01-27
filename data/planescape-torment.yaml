@@ -8,7 +8,7 @@ missing_langs: [de,fr,pl]
 help_text: |
   Data for Planescape Torment can be downloaded from gog.com automatically.
   You can skip the download by providing setup_planescape_torment_1.01_(a)_(10597).exe.
-  .
+
   Please use /usr/share/gemrb/planescape-torment-en as GamePath and
   /usr/share/gemrb/planescape-torment-en/data as value for CD1 in your
   /etc/gemrb/*.conf files.

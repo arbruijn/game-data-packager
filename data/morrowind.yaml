@@ -20,16 +20,15 @@ gog:
 
 help_text: |
   game-data-packager currently supports English and French.
-  .
+
   Both GOG and Steam sell English, German & French versions.
-  .
+
   To let OpenMW know of this data package,
   you must run these commands in a shell.
-  .
+
   $ mkdir -p ~/.config/openmw/
   $ cp /usr/share/games/morrowind-*/openmw.cfg ~/.config/openmw/
-  .
-  .
+
   Alternatively, you can point the openmw-wizard graphical tool
   provided by the openmw-launcher package to the
   /usr/share/games/morrowind-* directory.

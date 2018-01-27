@@ -9,7 +9,7 @@ genre: First-person shooter
 help_text: |
   The GOG.com & Steam packages don't include
   the first - shareware - episode "The HUNT begins".
-  .
+
   HUNTBGIN.WAD will be downloaded if not supplied.
 
 steam:

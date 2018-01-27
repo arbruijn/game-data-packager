@@ -13,12 +13,11 @@ help_text: |
   Data for Baldur's Gate 2 can be downloaded from gog.com. Please download the
   English Linux installer and run it manually. Copy all files into a directory
   of your choice and then run
-  .
+
   game-data-packager baldurs-gate-2 <path-to-your-directory>
-  .
+
   Please use /usr/share/gemrb/baldurs-gate-2-en as GamePath in your
   /etc/gemrb/*.conf files.
-
 
 packages:
   baldurs-gate-2-en-data:
