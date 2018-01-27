@@ -81,7 +81,7 @@ class GameData(object):
         self.missing_langs = []
 
         # The game genre, as seen in existing .desktop files or
-        # http://en.wikipedia.org/wiki/List_of_video_game_genres
+        # https://en.wikipedia.org/wiki/List_of_video_game_genres
         self.genre = None
 
         # binary package name => Package
