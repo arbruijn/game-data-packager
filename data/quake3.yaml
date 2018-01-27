@@ -200,6 +200,7 @@ packages:
     - Help/BotCommands.html
 
   quake3-threewave-ctf-data:
+    longname: Threewave CTF for Quake III Arena
     copyright: © 2001-2004 Threewave
     install_to: $assets/quake3
     activated_by:
