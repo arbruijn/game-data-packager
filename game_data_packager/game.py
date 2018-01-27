@@ -273,7 +273,7 @@ class GameData(object):
         if steam_id:
             self.url_steam = 'http://store.steampowered.com/app/%s/' % min(steam_id)
         if gog_url and not gog_removed:
-            self.url_gog = 'http://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
+            self.url_gog = 'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
 
     def edit_help_text(self):
         help_text = ''

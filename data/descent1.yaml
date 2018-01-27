@@ -34,7 +34,7 @@ packages:
   descent1-data:
     replaces: descent1-full-data
     gog:
-      # http://www.gog.com/game/${url}?pp=${pp}
+      # https://www.gog.com/game/${url}?pp=${pp}
       url: descent_1_descent_2
       game: descent
       removed: 2015/12/30
