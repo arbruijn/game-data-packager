@@ -90,10 +90,10 @@ packages:
     description: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
       and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
-      .
+
       Many modified Quake II engines can play this version of the soundtrack
       during gameplay without requiring the CD-ROM to be present.
-      .
+
       The original game would play these tracks from the CD, but many modern
       machines either do not have the necessary analogue pass-through cable
       from the CD drive to the sound card, or do not have an optical drive
@@ -110,7 +110,7 @@ packages:
     description: |
       The game-code in this package was compiled from a version maintained
       by the author of yamagi-quake2, derived from the Quake II mod SDK.
-      .
+
       To play Quake II using this data, install the quake2 package and pass
       "+set game xatrix" as arguments.
     symlinks:
@@ -168,7 +168,7 @@ packages:
     description: |
       The game-code in this package was compiled from a version maintained
       by the author of yamagi-quake2, derived from the Quake II mod SDK.
-      .
+
       To play Quake II using this data, install the quake2 package and pass
       "+set game rogue" as arguments.
     steam:

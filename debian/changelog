@@ -18,6 +18,8 @@ game-data-packager (58) UNRELEASED; urgency=medium
     - data: Use https in more places [smcv]
   * Internal changes:
     - build: Add support for xdelta3 patches [smcv, adetiste]
+    - Apply Debianisms to package descriptions while building packages,
+      not in the source data [smcv]
     - data: Blank lines in help text don't need escaping with a dot
       [smcv]
     - descent1: Remove dots from blank lines in copyright text [smcv]

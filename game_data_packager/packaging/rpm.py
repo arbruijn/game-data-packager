@@ -217,7 +217,7 @@ class RpmPackaging(PackagingSystem):
             elif compress == ['-Zgzip', '-z1']:
                 spec.write('%define _binary_payload w1.gzdio\n')
             spec.write('%description\n')
-            spec.write('%s\n' % long_desc)
+            spec.write('%s\n' % '\n'.join(long_desc))
             spec.write('%files\n')
             spec.write('\n'.join(files))
             spec.write('\n\n')

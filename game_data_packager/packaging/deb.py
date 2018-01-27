@@ -341,7 +341,8 @@ class DebPackaging(PackagingSystem):
 
         if 'Description' not in control:
             short_desc, long_desc = self.generate_description(game, package)
-            control['Description'] = short_desc + '\n ' + long_desc.replace('\n', '\n ')
+            control['Description'] = (short_desc + '\n ' +
+                '\n '.join([(line or '.') for line in long_desc]))
 
         return control
 

@@ -234,54 +234,57 @@ class PackagingSystem(metaclass=ABCMeta):
             short_desc = longname
 
         if package.long_description is not None:
-            long_desc = package.long_description
-            long_desc = long_desc.rstrip('\n')
-            return (short_desc, long_desc)
+            return (short_desc, package.long_description.splitlines())
 
-        long_desc =  'This package was built using game-data-packager.\n'
+        long_desc = []
+        long_desc.append('This package was built using game-data-packager.')
+
         if component == 'local':
-            long_desc += 'It contains proprietary game data and must not be redistributed.\n'
-            long_desc += '.\n'
+            long_desc.append(
+                'It contains proprietary game data and must not be redistributed.')
         elif component == 'non-free':
-            long_desc += 'It contains proprietary game data that may be redistributed\n'
-            long_desc += 'only under some conditions.\n'
-            long_desc += '.\n'
+            long_desc.append(
+                'It contains proprietary game data that may be redistributed')
+            long_desc.append('only under some conditions.')
         else:
-            long_desc += 'It contains free game data and may be redistributed.\n'
-            long_desc += '.\n'
+            long_desc.append('It contains free game data and may be redistributed.')
+
+        long_desc.append('')
 
         if package.description:
             for line in package.description.splitlines():
-                line = line.rstrip() or '.'
-                long_desc += (line + '\n')
-            long_desc += '.\n'
+                long_desc.append(line.rstrip())
+
+        long_desc.append('')
 
         if game.genre:
-            long_desc += ' Genre: ' + game.genre + '\n'
+            long_desc.append(' Genre: ' + game.genre)
 
         if package.section == 'doc':
-            long_desc += ' Documentation: ' + longname + '\n'
+            long_desc.append(' Documentation: ' + longname)
         elif package.expansion_for and package.expansion_for in game.packages:
             game_name = (game.packages[package.expansion_for].longname
                          or game.longname)
             if game_name not in long_desc:
-                long_desc += ' Game: ' + game_name + '\n'
+                long_desc.append(' Game: ' + game_name)
             if longname != game_name:
-                long_desc += ' Expansion: ' + longname + '\n'
+                long_desc.append(' Expansion: ' + longname)
         else:
-            long_desc += ' Game: ' + longname + '\n'
+            long_desc.append(' Game: ' + longname)
 
         copyright = package.copyright or game.copyright
         copyright = copyright.split(' ', 2)[2]
         if copyright not in long_desc:
-            long_desc += ' Published by: ' + copyright
+            long_desc.append(' Published by: ' + copyright)
 
         engine = self.substitute(
                 package.engine or game.engine,
                 package.name)
 
         if engine and package.data_type not in ('music', 'documentation'):
-            long_desc += '\n.\n'
+            if long_desc[-1] != '':
+                long_desc.append('')
+
             if '|' in engine:
                 virtual = engine.split('|')[-1].strip()
                 has_virtual = (virtual.split('-')[-1] == 'engine')
@@ -291,13 +294,16 @@ class PackagingSystem(metaclass=ABCMeta):
             if engine.startswith('gemrb'):
                 engine = 'gemrb'
             if has_virtual:
-                long_desc += 'Intended for use with some ' + virtual + ',\n'
-                long_desc += 'such as for example: ' + engine
+                long_desc.append('Intended for use with some ' + virtual + ',')
+                long_desc.append('such as for example: ' + engine)
             else:
-                long_desc += 'Intended for use with: ' + engine
+                long_desc.append('Intended for use with: ' + engine)
 
         if package.used_sources:
-            long_desc += '\nBuilt from: ' + ', '.join(package.used_sources)
+            if long_desc[-1] != '':
+                long_desc.append('')
+
+            long_desc.append('Built from: ' + ', '.join(package.used_sources))
 
         return (short_desc, long_desc)
 
