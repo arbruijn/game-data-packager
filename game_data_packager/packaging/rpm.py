@@ -174,6 +174,10 @@ class RpmPackaging(PackagingSystem):
                 spec.write('Group: Amusements/Games\n')
             spec.write('BuildArch: %s\n' % architecture)
 
+            if package.mutually_exclusive:
+                for p in package.demo_for | package.better_versions:
+                    spec.write('Conflicts: %s\n' % p)
+
             for p in self.merge_relations(package, 'provides'):
                 spec.write('Provides: %s\n' % p)
 
