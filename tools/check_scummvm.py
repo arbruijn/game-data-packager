@@ -18,7 +18,6 @@
 # GDP_UNINSTALLED=1 python3 -m tools.check_scummvm
 
 import re
-import os
 from bs4 import BeautifulSoup
 
 from game_data_packager.game import load_games
@@ -56,8 +55,6 @@ for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
     print('## ' +table.find_previous('span').text)
     for row in table.find_all('tr'):
         game = None
-        gog_id = None
-        steam_id = None
         for link in row.find_all('a'):
             url = link['href']
             if url == 'http://www.scummvm.org/games/':
