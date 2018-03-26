@@ -1,3 +1,19 @@
+game-data-packager (59) UNRELEASED; urgency=medium
+
+  * Support for new languages and versions:
+    - BrokenSword1: add GOG.com url [adetiste]
+    - Maniac Mansion: add GOG.com url [adetiste]
+    - The Curse of Monkey Island: add Steam and GOG.com url [adetiste]
+  * Bug fixes:
+    - Simon1&2: update GOG.com URL for automatic download
+                (Closes: #893909) [Dmitry Eremin-Solenikov]
+    - Pajama Sams Sock Works: fix SteamID for autodetection [adetiste]
+  * Internal changes:
+    - tools: add a new toolcompare YAML database
+             against ScummVM wiki [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 26 Mar 2018 14:04:55 +0200
+
 game-data-packager (58) unstable; urgency=medium
 
   * Support for new languages and versions:
@@ -16,10 +32,6 @@ game-data-packager (58) unstable; urgency=medium
     - rpm: Write out Conflicts tag for mutually exclusive packages
       [adetiste]
     - data: Use https in more places [smcv]
-    - Simon1&2: update GOG.com URL for automatic download
-                (Closes: #893909) [Dmitry Eremin-Solenikov]
-    - Pajama Sams Sock Works: fix SteamID for autodetection [adetiste]
-    - BrokenSword1: add GOG.com url [adetiste]
   * Internal changes:
     - build: Add support for xdelta3 patches [smcv, adetiste]
     - Apply Debianisms to package descriptions while building packages,
@@ -28,8 +40,6 @@ game-data-packager (58) unstable; urgency=medium
       [smcv]
     - descent1: Remove dots from blank lines in copyright text [smcv]
     - tools: Improve robustness of mirror.py [adetiste]
-    - tools: add a new toolcompare YAML database
-             against ScummVM wiki [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Sat, 27 Jan 2018 18:39:44 +0000
 
