@@ -13,7 +13,7 @@ packages:
     demo_for:
     - homm3-en-data
     - homm3-fr-data
-    install_to: usr/share/vcmi
+    install_to: $assets/vcmi
     install:
     - demo assets
 
