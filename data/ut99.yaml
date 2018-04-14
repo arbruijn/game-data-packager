@@ -63,6 +63,7 @@ packages:
     install_to: usr/lib/ut99
     version: "451"
     depends:
+      - game-data-packager-runtime (>= 50~)
       - libc.so.6
       - ut99-data
     recommends:

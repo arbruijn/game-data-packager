@@ -8,6 +8,8 @@ game-data-packager (59) UNRELEASED; urgency=medium
     - Simon the Sorcerer 1 and 2: update GOG.com URL for automatic download
       (Closes: #893909) [Dmitry Eremin-Solenikov]
     - Pajama Sam's Sock Works: fix SteamID for autodetection [adetiste]
+    - Unreal Tournament (1999): Add missing dependency on
+      gdp-runtime (>= 50~) (Closes: #890612) [smcv]
   * Internal changes:
     - Arch Linux: Automatically upgrade backport-friendly dependencies
       like foo (>= 1.0~) to foo (>= 1.0) since Arch Linux does not support
