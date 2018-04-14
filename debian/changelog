@@ -10,7 +10,7 @@ game-data-packager (59) UNRELEASED; urgency=medium
     - Pajama Sam's Sock Works: fix SteamID for autodetection [adetiste]
     - Unreal Tournament (1999): Add missing dependency on
       gdp-runtime (>= 50~) (Closes: #890612) [smcv]
-    - Quake series: Version dependencies on gdp-runtime [smcv]
+    - Quake series, Unreal: Version dependencies on gdp-runtime [smcv]
     - debian: Add versioned Recommends/Breaks to gdp so gdp-runtime
       is upgraded in lockstep [smcv]
   * Internal changes:
