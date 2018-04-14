@@ -9,6 +9,9 @@ game-data-packager (59) UNRELEASED; urgency=medium
       (Closes: #893909) [Dmitry Eremin-Solenikov]
     - Pajama Sam's Sock Works: fix SteamID for autodetection [adetiste]
   * Internal changes:
+    - Arch Linux: Automatically upgrade backport-friendly dependencies
+      like foo (>= 1.0~) to foo (>= 1.0) since Arch Linux does not support
+      the dpkg/rpm meaning for '~' [smcv]
     - tools: add a new tool to compare the YAML database with the
       ScummVM wiki [adetiste]
 
