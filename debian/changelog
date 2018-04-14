@@ -9,8 +9,8 @@ game-data-packager (59) UNRELEASED; urgency=medium
       (Closes: #893909) [Dmitry Eremin-Solenikov]
     - Pajama Sam's Sock Works: fix SteamID for autodetection [adetiste]
   * Internal changes:
-    - tools: add a new toolcompare YAML database
-             against ScummVM wiki [adetiste]
+    - tools: add a new tool to compare the YAML database with the
+      ScummVM wiki [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 26 Mar 2018 14:04:55 +0200
 
