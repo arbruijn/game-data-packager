@@ -423,7 +423,7 @@ yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
 class FileGroup:
     RECURSIVELY_APPLIED = (
         'doc', 'executable', 'ignorable', 'install_to', 'license',
-        'unsuitable',
+        'unsuitable', 'distinctive_name',
     )
 
     def __init__(self, name):
