@@ -1,13 +1,13 @@
 game-data-packager (59) UNRELEASED; urgency=medium
 
   * Support for new languages and versions:
-    - BrokenSword1: add GOG.com url [adetiste]
+    - Broken Sword 1: add GOG.com url [adetiste]
     - Maniac Mansion: add GOG.com url [adetiste]
     - The Curse of Monkey Island: add Steam and GOG.com url [adetiste]
   * Bug fixes:
-    - Simon1&2: update GOG.com URL for automatic download
-                (Closes: #893909) [Dmitry Eremin-Solenikov]
-    - Pajama Sams Sock Works: fix SteamID for autodetection [adetiste]
+    - Simon the Sorcerer 1 and 2: update GOG.com URL for automatic download
+      (Closes: #893909) [Dmitry Eremin-Solenikov]
+    - Pajama Sam's Sock Works: fix SteamID for autodetection [adetiste]
   * Internal changes:
     - tools: add a new toolcompare YAML database
              against ScummVM wiki [adetiste]
