@@ -965,9 +965,6 @@ class PackagingTask(object):
                         prefix = provider.unpack.get('prefix', '')
                         if prefix and not prefix.endswith('/'):
                             prefix += '/'
-                        if '$provides' in to_unpack:
-                            to_unpack.remove('$provides')
-                            to_unpack += [f.name for f in provider.provides_files]
                         for i in to_unpack:
                             cmdline.append('-I')
                             if prefix and i[0] != '/':
