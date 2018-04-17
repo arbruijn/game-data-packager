@@ -918,3 +918,5 @@ sha1sums: |
   195ca64a5b24e11c3327cafa4f39230b5ad5ad19  Mods/vcmi/Sprites/SYSOB12.DEF
   2212d012e95db45bc78129a5b523a1c7800bf337  Mods/vcmi/Sprites/chftke.def
 ...
+
+# vim:set sw=2 sts=2 et:
