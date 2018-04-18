@@ -162,7 +162,6 @@ groups:
     15247056  bc706e3de2c9ccd8a1065444882e3c51 Data/Heroes3.snd?cd1
     #28510380 + 15247056 = 43757436... what are those 4 extra bytes ?
     43757432  cad42b1c627c2dd509fb473a54d97ec2 Data/Heroes3.snd?concatenated
-    32659     4cdd1429ff94db4f8a5b66e971bc7a31 Maps/Faeries.h3m?gog
     32735     0f1f35bdf1c36ed1e8ac8ec149324fe1 Maps/Faeries.h3m?alt
     21582     fe4cfb248483334c39f70e299905e46f Maps/One Bad Day - Allied.h3m?gog
     21559     e91626e48753187b289ce292a6675fa8 Maps/One Bad Day - Allied.h3m?alt
@@ -275,6 +274,7 @@ groups:
     4996      41f6ec3f425337bd0bdabb8c4d0e377c Maps/Elbow Room.h3m
     14600     4d2f246662402017b35837b8c325ba13 Maps/Emerald Isles.h3m
     14618     e90258993e2845965747be048595af90 Maps/Emerald IslesA.h3m
+    32659     4cdd1429ff94db4f8a5b66e971bc7a31 Maps/Faeries.h3m?gog
     8434      929141206e981554f02b947174a4ce29 Maps/For Sale.h3m
     11752     98bbf28feb1daca0f425748e140c0bb0 Maps/Fort Noxis.h3m
     45364     1691d61099ed6004498b1104dc67c380 Maps/Free for All.h3m
@@ -322,7 +322,9 @@ groups:
     41558     70a7683316597e0881f732cc0a7dd9ca Maps/Middletown.h3m
     50601     56333244c33f3fed10387e8c35838063 Maps/Monk's Retreat Allied.h3m
     50575     5359f2ea1ff8d0c8ace5f522a7078552 Maps/Monk's Retreat.h3m
+    123343    ef51e9b6ec1740b7c8c61d4f8284028a Maps/Myth and Legend.h3m
     38907     a6846d75f0b976ee08b18a8a0818d7b2 Maps/Noahs Ark.h3m
+    21582     fe4cfb248483334c39f70e299905e46f Maps/One Bad Day - Allied.h3m?gog
     27119     38ff0349cc6df83e15150f3ec03e40a3 Maps/Overthrow Thy Neighbors.h3m
     122892    bf8bcc1bd2c66b7a3c925d1e30bd4e58 Maps/Pandora's Box .h3m
     44116     cff8e036ff2f1517c55b299d79b04d6a Maps/Peaceful Ending - Allied.h3m
