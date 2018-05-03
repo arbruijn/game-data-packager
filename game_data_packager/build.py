@@ -501,6 +501,26 @@ class PackagingTask(object):
             # is activated, or the user specifically asked for it.
             deactivated = True
 
+            if package.rip_cd:
+                cd_tracks = self.cd_tracks.get(package.name, {})
+
+                if 'last_track' in package.rip_cd:
+                    first_track = package.rip_cd.get('first_track', 2)
+                    last_track = package.rip_cd['last_track']
+                    filename_format = package.rip_cd['filename_format']
+
+                    for i in range(first_track, last_track + 1):
+                        install_as = filename_format % i
+
+                        if install_as not in cd_tracks:
+                            break
+                    else:
+                        logger.debug('... yes (all CD tracks found)')
+                        deactivated = False
+                elif cd_tracks:
+                    logger.debug('... yes (CD tracks found, total unknown)')
+                    deactivated = False
+
             for wanted in package.activated_by_files:
                 logger.debug('Checking for %s', wanted.name)
 
