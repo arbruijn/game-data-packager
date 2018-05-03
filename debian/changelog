@@ -11,9 +11,18 @@ game-data-packager (59) UNRELEASED; urgency=medium
     - Unreal Tournament (1999): Add missing dependency on
       gdp-runtime (>= 50~) (Closes: #890612) [smcv]
     - Quake series, Unreal: Version dependencies on gdp-runtime [smcv]
+    - Heroes of Might and Magic III: Replace the Windows demo (which does
+      not work with vcmi) with the Mac demo (which can be made to work)
+      [Johannes Schauer, adetiste]
     - debian: Add versioned Recommends/Breaks to gdp so gdp-runtime
       is upgraded in lockstep [smcv]
   * Internal changes:
+    - Heroes of Might and Magic III: Install to /usr/share/games/vcmi
+      [Johannes Schauer]
+    - innoextract: Remove special handling of '$provides' in to_unpack;
+      games should set the look_for attribute on files instead [adetiste]
+    - Add distinctive_name to the list of attributes that are propagated
+      from file groups to files [smcv]
     - Arch Linux: Automatically upgrade backport-friendly dependencies
       like foo (>= 1.0~) to foo (>= 1.0) since Arch Linux does not support
       the dpkg/rpm meaning for '~' [smcv]
