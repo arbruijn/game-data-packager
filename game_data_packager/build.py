@@ -326,7 +326,8 @@ class PackagingTask(object):
                 basedir = audio[:len(audio) - len(look_for)]
 
                 # The CD audio spec says we can't go beyond track 99.
-                for i in range(p.rip_cd.get('first_track', 2), 100):
+                for i in range(p.rip_cd.get('first_track', 2),
+                        p.rip_cd.get('last_track', 99) + 1):
                     audio = os.path.join(basedir,
                             p.rip_cd['filename_format'] % i)
                     if not os.path.isfile(audio):
@@ -1687,7 +1688,8 @@ class PackagingTask(object):
 
         self.cd_tracks[package.name] = {}
 
-        for i in range(package.rip_cd.get('first_track', 2), 100):
+        for i in range(package.rip_cd.get('first_track', 2),
+                package.rip_cd.get('last_track', 99) + 1):
             track = os.path.join(self.get_workdir(), 'tmp', '%d.ogg' % i)
             if subprocess.call(['cdparanoia', '-d', cd_device, str(i),
                     tmp_wav]) != 0:

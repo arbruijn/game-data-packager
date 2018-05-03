@@ -159,6 +159,7 @@ packages:
       encoding: vorbis
       filename_format: "id1/music/track%02d.ogg"
       first_track: 2
+      last_track: 11
 
   quake-armagon-music:
     copyright: © 1997 Hipnotic Interactive
@@ -185,6 +186,7 @@ packages:
       encoding: vorbis
       filename_format: "hipnotic/music/track%02d.ogg"
       first_track: 2
+      last_track: 9
 
   quake-dissolution-music:
     copyright: © 1997 Hipnotic Interactive
@@ -211,6 +213,7 @@ packages:
       encoding: vorbis
       filename_format: "rogue/music/track%02d.ogg"
       first_track: 2
+      last_track: 9
 
 files:
   id1/pak0.pak?101:
