@@ -11,6 +11,11 @@ game-data-packager (59) UNRELEASED; urgency=medium
     - Unreal Tournament (1999): Add missing dependency on
       gdp-runtime (>= 50~) (Closes: #890612) [smcv]
     - Quake series, Unreal: Version dependencies on gdp-runtime [smcv]
+    - Quake: Download pre-ripped CD tracks from qaddicted.com if requested
+      (Closes: #886996) [smcv]
+    - Quake II: Install pre-ripped CD tracks from gog.com (Closes: #800622)
+      or from Steam Community if downloaded separately with a
+      browser (#886996) [smcv]
     - Heroes of Might and Magic III: Replace the Windows demo (which does
       not work with vcmi) with the Mac demo (which can be made to work)
       [Johannes Schauer, adetiste]
@@ -23,6 +28,7 @@ game-data-packager (59) UNRELEASED; urgency=medium
       games should set the look_for attribute on files instead [adetiste]
     - Add distinctive_name to the list of attributes that are propagated
       from file groups to files [smcv]
+    - quake, quake2: Refactor how CD tracks are dealt with [smcv]
     - Arch Linux: Automatically upgrade backport-friendly dependencies
       like foo (>= 1.0~) to foo (>= 1.0) since Arch Linux does not support
       the dpkg/rpm meaning for '~' [smcv]
