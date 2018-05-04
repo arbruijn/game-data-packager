@@ -771,7 +771,26 @@ class Package(object):
         if 'rip_cd' in data:
             self.data_type = 'music'
 
+            assert isinstance(self.rip_cd.get('first_track', 2), int), self.name
+            assert isinstance(self.rip_cd.get('last_track', 99), int), self.name
+            assert isinstance(self.rip_cd['filename_format'], str), self.name
+            self.rip_cd['filename_format'] % 1
+            # we only support Ogg Vorbis for now
+            assert self.rip_cd['encoding'] == 'vorbis', self.name
+
+            if 'known_rips' in self.rip_cd:
+                assert 'last_track' in self.rip_cd, self.name
+
+                for rip in self.rip_cd['known_rips']:
+                    assert 'filename_format' in rip, self.name
+                    rip['filename_format'] % 1
+                    assert isinstance(rip.get('offset', 0), int), self.name
+
             if 'reuse' in self.rip_cd:
+                assert 'last_track' in self.rip_cd, self.name
+                assert 'package' in self.rip_cd['reuse'], self.name
+                assert 'tracks' in self.rip_cd['reuse'], self.name
+
                 # Make the keys of tracks be integers, which doesn't seem
                 # to work well in YAML
                 tracks = {}

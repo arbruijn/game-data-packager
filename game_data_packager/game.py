@@ -904,8 +904,9 @@ class GameData(object):
 
         for package in self.packages.values():
             if package.rip_cd:
-                # we only support Ogg Vorbis for now
-                assert package.rip_cd['encoding'] == 'vorbis', package.name
+                if 'reuse' in package.rip_cd:
+                    assert package.rip_cd['reuse']['package'] in self.packages
+
                 self.rip_cd_packages.add(package)
 
         if not check:
