@@ -770,6 +770,16 @@ class Package(object):
 
         if 'rip_cd' in data:
             self.data_type = 'music'
+
+            if 'reuse' in self.rip_cd:
+                # Make the keys of tracks be integers, which doesn't seem
+                # to work well in YAML
+                tracks = {}
+                for k, v in self.rip_cd['reuse']['tracks'].items():
+                    assert isinstance(v, int)
+                    tracks[int(k)] = v
+                self.rip_cd['reuse']['tracks'] = tracks
+
         elif self.section == 'doc':
             self.data_type = 'documentation'
 
