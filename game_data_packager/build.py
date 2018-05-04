@@ -191,7 +191,7 @@ class PackagingTask(object):
         self.package_components = {}
 
         # Found CD tracks
-        # e.g. { 'quake-music': { 2: '/usr/.../id1/music/track02.ogg' } }
+        # e.g. { 'quake-music': { 'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg' } }
         self.cd_tracks = {}
 
         # If true, be more verbose
@@ -317,7 +317,7 @@ class PackagingTask(object):
             look_for = '/' + (p.rip_cd['filename_format'] %
                     p.rip_cd.get('first_track', 2))
             if match_path.endswith(look_for):
-                self.cd_tracks[p.name] = {}
+                self.cd_tracks.setdefault(p.name, {})
                 # make sure it is at least as long as look_for
                 # (corner-case: g-d-p quake id1/music)
                 audio = path
@@ -328,11 +328,13 @@ class PackagingTask(object):
                 # The CD audio spec says we can't go beyond track 99.
                 for i in range(p.rip_cd.get('first_track', 2),
                         p.rip_cd.get('last_track', 99) + 1):
-                    audio = os.path.join(basedir,
-                            p.rip_cd['filename_format'] % i)
+                    track = p.rip_cd['filename_format'] % i
+                    audio = os.path.join(basedir, track)
                     if not os.path.isfile(audio):
                         break
-                    self.cd_tracks[p.name][i] = audio
+                    logger.debug(
+                        'Found CD track %i for %s at %s', i, p.name, audio)
+                    self.cd_tracks[p.name][track] = audio
                 return
 
         # if a file (as opposed to a directory) is specified on the
@@ -1350,10 +1352,13 @@ class PackagingTask(object):
             os.symlink(target, os.path.join(destdir, symlink))
 
         if package.rip_cd and self.cd_tracks.get(package.name):
-            for i, copy_from in self.cd_tracks[package.name].items():
-                logger.debug('Found CD track %d at %s', i, copy_from)
-                install_as = package.rip_cd['filename_format'] % i
+            for install_as, copy_from in self.cd_tracks[package.name].items():
                 copy_to = os.path.join(destdir, install_to.strip('/'), install_as)
+
+                if os.path.exists(copy_to):
+                    continue
+
+                logger.debug('Found CD track %s at %s', install_as, copy_from)
                 assert copy_to.startswith(destdir + '/'), (copy_to, destdir)
                 copy_to_dir = os.path.dirname(copy_to)
                 if not os.path.isdir(copy_to_dir):
@@ -1690,12 +1695,13 @@ class PackagingTask(object):
 
         for i in range(package.rip_cd.get('first_track', 2),
                 package.rip_cd.get('last_track', 99) + 1):
+            install_as = package.rip_cd['filename_format'] % i
             track = os.path.join(self.get_workdir(), 'tmp', '%d.ogg' % i)
             if subprocess.call(['cdparanoia', '-d', cd_device, str(i),
                     tmp_wav]) != 0:
                 break
             check_call(['oggenc', '-o', track, tmp_wav])
-            self.cd_tracks[package.name][i] = track
+            self.cd_tracks[package.name][install_as] = track
             if os.path.exists(tmp_wav):
                 os.remove(tmp_wav)
 
