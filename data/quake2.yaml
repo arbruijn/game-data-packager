@@ -83,6 +83,17 @@ packages:
     aliases: [music]
     expansion_for: quake2-full-data
     # http://musicbrainz.org/release/06727a29-435d-423e-90a8-1a4fed5edb54
+    # 01 [data]
+    # 02 3:31 Sonic Mayhem - Operation Overlord
+    # 03 2:20 Sonic Mayhem - Rage
+    # 04 2:34 Sonic Mayhem - Kill Ratio
+    # 05 2:53 Sonic Mayhem - March of the Stroggs
+    # 06 2:37 Sonic Mayhem - The Underworld
+    # 07 3:37 Sonic Mayhem - Quad Machine
+    # 08 3:06 Sonic Mayhem - Big Gun
+    # 09 2:38 Sonic Mayhem - Descent into Cerberon
+    # 10 2:02 Jer Sypult - Climb
+    # 11 2:01 Bill Brown - Final Showdown
     install_to: $assets/quake2
     copyright_notice: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
@@ -102,6 +113,19 @@ packages:
       encoding: vorbis
       filename_format: "baseq2/music/%02d.ogg"
       first_track: 2
+      last_track: 11
+      known_rips:
+        - filename_format: "music/track%02d.ogg?gog"
+        - filename_format: "track%02d.ogg?bloodshed"
+      reuse:
+        package: quake2-reckoning-music
+        tracks:
+          # Q2 track 2 "Operation Overlord" is Q2R track 7, etc.
+          2: 7    # Operation Overlord
+          3: 9    # Rage
+          4: 10   # Kill Ratio
+          7: 5    # Quad Machine
+          9: 2    # Descent into Cerberon
 
   quake2-reckoning-data:
     data_type: data and binaries
@@ -148,6 +172,17 @@ packages:
     copyright: © 1998 Xatrix Entertainment
     expansion_for: quake2-reckoning-data
     # http://musicbrainz.org/release/a1eb0af4-6348-4aa6-a586-4f41a33c5dea
+    # 01 [data]
+    # 02 2:38 Descent Into Cerberon (repeat of Quake II 09)
+    # 03 2:35 Gravity Well (repeat of Ground Zero 03)
+    # 04 3:13 Counter Attack (repeat of Ground Zero 04)
+    # 05 3:37 Quad Machine (repeat of Quake II 07)
+    # 06 3:00 Stealth Frag (repeat of Ground Zero 06)
+    # 07 3:31 Operation Overlord (repeat of Quake II 02)
+    # 08 2:56 Crashed Up Again (same as Ground Zero 05 "One Bloodbath")
+    # 09 2:20 Rage (repeat of Quake II 03)
+    # 10 2:34 Kill Ratio (repeat of Quake II 04)
+    # 11 2:52 Adrenaline Junkie (repeat of Ground Zero 08)
     install_to: $assets/quake2
     copyright_notice: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
@@ -156,6 +191,7 @@ packages:
       encoding: vorbis
       filename_format: "xatrix/music/%02d.ogg"
       first_track: 2
+      last_track: 11
 
   quake2-groundzero-data:
     data_type: data and binaries
@@ -204,6 +240,17 @@ packages:
     copyright: © 1998 Rogue Entertainment
     aliases: [mp2music]
     # http://musicbrainz.org/release/7590e38c-f203-425a-b726-37a55b6d2937
+    # 01 [data]
+    # 02 2:56 ETF
+    # 03 2:35 Gravity Well
+    # 04 3:14 Counter Attack
+    # 05 2:57 One Bloodbath
+    # 06 3:00 Stealth Frag
+    # 07 2:59 Complex 13
+    # 08 2:54 Adrenaline Junkie
+    # 09 3:05 Pressure Point
+    # 10 2:29 Pressure Point Huh Again
+    # 11 4:34 Ground Zero Theme Song
     install_to: $assets/quake2
     copyright_notice: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
@@ -212,6 +259,21 @@ packages:
       encoding: vorbis
       filename_format: "rogue/music/%02d.ogg"
       first_track: 2
+      last_track: 11
+      known_rips:
+        - filename_format: "music/track%02d.ogg?gog"
+          offset: 10
+        - filename_format: "track%02d.ogg?bloodshed"
+          offset: 10
+      reuse:
+        package: quake2-reckoning-music
+        tracks:
+          # Q2GZ track 8 "Adrenaline Junkie" is Q2R track 11, etc.
+          3: 3    # Gravity Well
+          4: 4    # Counter Attack
+          5: 8    # One Bloodbath aka Crashed Up Again
+          6: 6    # Stealth Frag
+          8: 11   # Adrenaline Junkie
 
 files:
   q2-314-demo-x86.exe:
@@ -527,11 +589,20 @@ files:
     - xatrix docs
     - xatrix licenses
     - updated documentation
+    - gog.com music
 
     - baseq2/pak0.pak?1dd586a
 
     # + action, arena, capture, chaos, eraser, jail, kick, pb2 & rover:
     # -> can not supported without source for a native game.so
+
+  "Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed":
+    # https://steamcommunity.com/app/2320/discussions/0/864974467511619676/
+    # (download from Google Drive, browser required)
+    unpack:
+      format: zip
+    provides:
+    - "contents of Quake II + Mission Packs Soundtracks - ogg.zip"
 
 groups:
   baseq2 videos: |
@@ -1217,6 +1288,114 @@ groups:
       10121     40adc537d74bffd613fbbe364eb17b7d quake2_manual/multiplayer.html?3.20
       4327      a2a13d58e49c100c0488121918710e75 3.20_changes.txt
 
+  gog.com music:
+    distinctive_name: False
+    # 02 3:31 Sonic Mayhem - Operation Overlord
+    # 03 2:20 Sonic Mayhem - Rage
+    # 04 2:34 Sonic Mayhem - Kill Ratio
+    # 05 2:53 Sonic Mayhem - March of the Stroggs
+    # 06 2:37 Sonic Mayhem - The Underworld
+    # 07 3:37 Sonic Mayhem - Quad Machine
+    # 08 3:06 Sonic Mayhem - Big Gun
+    # 09 2:38 Sonic Mayhem - Descent into Cerberon
+    # 10 2:02 Jer Sypult - Climb
+    # 11 2:01 Bill Brown - Final Showdown
+
+    group_members: |
+      # Q2 02 Sonic Mayhem - Operation Overlord (should be 3:31)
+      7902511   8188df81b08d88c4904541cf38386255 music/track02.ogg?gog
+      # Q2 03 Sonic Mayhem - Rage (should be 2:20)
+      5294180   7e130f1bcf3faf7633d52e684a7a622b music/track03.ogg?gog
+      # Q2 04 Sonic Mayhem - Kill Ratio (should be 2:34)
+      5638393   bfdb0e8c31e2b13ebdc282c50b88d72a music/track04.ogg?gog
+      # Q2 05 Sonic Mayhem - March of the Stroggs (should be 2:53)
+      6555382   54ea24196b19809160d107c7145666d0 music/track05.ogg?gog
+      # Q2 06 Sonic Mayhem - The Underworld (should be 2:37)
+      5509968   4785cf0b43747d5547870651494ace69 music/track06.ogg?gog
+      # Q2 07 Sonic Mayhem - Quad Machine (should be 3:37)
+      7769109   98dd7d054493a2a59c249941a4c034ed music/track07.ogg?gog
+      # Q2 08 Sonic Mayhem - Big Gun (should be 3:06)
+      6287224   973e46f209220d2418f6a0b66a748e4a music/track08.ogg?gog
+      # Q2 09 Sonic Mayhem - Descent into Cerberon (should be 2:38)
+      5623199   c4784dc4c3fe7736aee19bcd57764449 music/track09.ogg?gog
+      # Q2 10 Jer Sypult - Climb (should be 2:02)
+      4832644   bc36c5a8e902dc099e9b5d449cb9a031 music/track10.ogg?gog
+      # Q2 11 Bill Brown - Final Showdown (should be 2:01)
+      4361908   bef2a54a7fdb44fe4e1a5ae136cf5bbe music/track11.ogg?gog
+
+      # "I listened to Ground Zero and The Reckoning soundtracks online, and it
+      # appears that track12.ogg to track21.ogg map to the Ground Zero
+      # soundtrack as described here:
+      # https://musicbrainz.org/release/7590e38c-f203-425a-b726-37a55b6d2937"
+      # File sizes also seem consistent with the lengths quoted there.
+      # Q2GZ 02 ETF (should be 2:56)
+      6352644   74262d210ec7c99101dc3f8466d0a5d8 music/track12.ogg?gog
+      # Q2GZ 03 Gravity Well (should be 2:35)
+      5358398   f5701e21fe242bd6c90cb317a194b8ce music/track13.ogg?gog
+      # Q2GZ 04 Counter Attack (should be 3:14)
+      6842206   f10d8ed163b98ca0133f6c6f12cdfb11 music/track14.ogg?gog
+      # Q2GZ 05 One Bloodbath (should be 2:57)
+      6237025   78165242e1773a2fe95849f34c663d0a music/track15.ogg?gog
+      # Q2GZ 06 Stealth Frag (should be 3:00)
+      6386897   913fadcf7ad6ce28d5b431f11af91e65 music/track16.ogg?gog
+      # Q2GZ 07 Complex 13 (should be 2:59)
+      6538533   f9f4938fd6fc3a6da14c0823ce327ca6 music/track17.ogg?gog
+      # Q2GZ 08 Adrenaline Junkie (should be 2:54)
+      6431112   ab268fc24421cb0f99048c63c596d725 music/track18.ogg?gog
+      # Q2GZ 09 Pressure Point (should be 3:05)
+      6202429   220e40a38e694eed7ba1f738f36c121f music/track19.ogg?gog
+      # Q2GZ 10 Pressure Point Huh Again (should be 2:29)
+      5188567   7f5b6a9be7bf96fcb79fa56f822349b6 music/track20.ogg?gog
+      # Q2GZ 11 Ground Zero Theme Song (should be 4:34)
+      9982066   65cb64e63781a505cfb69de3d5cbe64f music/track21.ogg?gog
+
+  "contents of Quake II + Mission Packs Soundtracks - ogg.zip":
+    distinctive_name: False
+    group_members: |
+      # These are mostly 2 seconds shorter than what's listed on
+      # MusicBrainz, which is within normal variation for CD rips.
+      # 02 3:29 Sonic Mayhem - Operation Overlord
+      5276944   72c59f54287e6212e71b337df920c43f track02.ogg?bloodshed
+      # 03 2:18 Sonic Mayhem - Rage
+      3440974   b1b952e29f357d6f31cc4d7baec39e49 track03.ogg?bloodshed
+      # 04 2:32 Sonic Mayhem - Kill Ratio
+      3667484   d190f9df0efa3e1384c43fdf7ad4d19e track04.ogg?bloodshed
+      # 05 2:51 Sonic Mayhem - March of the Stroggs
+      4276085   662a9cb831684292913998b808cc4444 track05.ogg?bloodshed
+      # 06 2:35 Sonic Mayhem - The Underworld
+      3710970   f2610fcdb52da17977f8d75b84acb8cd track06.ogg?bloodshed
+      # 07 3:35 Sonic Mayhem - Quad Machine
+      5144535   fa5578fa73fc8df12687f4f0e20c3f48 track07.ogg?bloodshed
+      # 08 3:04 Sonic Mayhem - Big Gun
+      4325547   c0a627ee360ec5d3fa18228fe5c47162 track08.ogg?bloodshed
+      # 09 2:36 Sonic Mayhem - Descent into Cerberon
+      3851014   51b40924a5e2d8fae553a04fb7ad01e1 track09.ogg?bloodshed
+      # 10 2:01 Jer Sypult - Climb
+      3164566   58c9fd895f458bffac83726f50830c0b track10.ogg?bloodshed
+      # 11 2:01 Bill Brown - Final Showdown
+      2852901   fce08127d875b901b1317382da571d33 track11.ogg?bloodshed
+
+      # 02 2:56 ETF
+      4189667   8f84cae24eb5a253bd68ea4c9cb1193b track12.ogg?bloodshed
+      # 03 2:35 Gravity Well
+      3515340   ab3970eb9dbaf24d1a223328f6fbc916 track13.ogg?bloodshed
+      # 04 3:14 Counter Attack
+      4609828   04161d2adc169d87d18b798518e51972 track14.ogg?bloodshed
+      # 05 2:57 One Bloodbath
+      4134456   004af2e1fc50c80f159ff7bc451cd35f track15.ogg?bloodshed
+      # 06 3:00 Stealth Frag
+      4298165   5b40daad768a8c39d6bdebef6f2ed7ea track16.ogg?bloodshed
+      # 07 2:59 Complex 13
+      4518504   cf47ac6c84039c564da7e9521b8450ee track17.ogg?bloodshed
+      # 08 2:54 Adrenaline Junkie
+      4416270   2a01d24b9ba7c8a683021fdcc3c9e9c3 track18.ogg?bloodshed
+      # 09 3:05 Pressure Point
+      4108503   553b1b35b7fad9a9cc3645eea396bb63 track19.ogg?bloodshed
+      # 10 2:29 Pressure Point Huh Again
+      3444938   f71e7a5f8c8159c7a31e37ea0b93369e track20.ogg?bloodshed
+      # 11 4:36 Ground Zero Theme Song
+      6729398   05edde6e333be23affe784ec7b12fa09 track21.ogg?bloodshed
+
   misc: |
     240436    b89ee067b8fbbb11afdabfaedd1035a4 quake2-rogue-2.04.tar.xz
     189888    3a0cb883c67c30748f62c9658ff6f225 quake2-xatrix-2.05.tar.xz
@@ -1229,6 +1408,7 @@ groups:
     183997730 1ec55a724dc3109fd50dde71ab581d70 baseq2/pak0.pak?1dd586a
     # pak0.pak as seen in Fabian Greffrath's copy (#776059)
     194965474 4f7dafbfb99c30d5455bc63003da8357 baseq2/pak0.pak?6be3f40
+    83678791  f17182a2addfca438b13ccad8d88f3be Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
 
   misc licenses:
     license: true
@@ -1637,6 +1817,48 @@ sha1sums: |
   4a4e5445e3038f549e5a086c87e4fd12a7fd79a7  quake2_manual/images/sights.gif
 
   95692ee89f3a4376ca447266044e114ed0c5339c  setup_quake2_quad_damage_2.0.0.3.exe
+  9297f48c45217b8441c6dfd1ba8735058a2c44d3  music/track02.ogg?gog
+  5692344396576a914d62c54577d7c23607877dbc  music/track03.ogg?gog
+  aa2ed4a4aae8e5f01d02e59cfe2ac1316cc88b7d  music/track04.ogg?gog
+  1f0368718dc63be99b4e843b64f87684345db1ee  music/track05.ogg?gog
+  b3339b688238233e1637807f6e72dfdc3506fcbf  music/track06.ogg?gog
+  86446f983bdfa003c3cd6e8ef8cb74e842ebe37f  music/track07.ogg?gog
+  d9d6dd647049436d9a0382703c77c530e84768f7  music/track08.ogg?gog
+  2f2d147b8e2b74214cf23e9471db7ff8ccb8780d  music/track09.ogg?gog
+  a7ecaf9f82d6f2882c4beee42f966c5ac3a9d936  music/track10.ogg?gog
+  263ff8c5f9aa62327f5f6db84da3c6099d15a734  music/track11.ogg?gog
+  16550e8ccfe096e649d23374d9903623545e3c63  music/track12.ogg?gog
+  7de1a97d114a8fdc799fad63bb654862d955d607  music/track13.ogg?gog
+  837fd1f146425e4902b1cbebb1bce58e406c4266  music/track14.ogg?gog
+  60be9612a2d0891237edccba2a60361b1c368dfa  music/track15.ogg?gog
+  53caec79f74bb6621661c1525889c0c18911e584  music/track16.ogg?gog
+  7654c30cc4c9a84be9ac095f40a59442f8137be1  music/track17.ogg?gog
+  3eb4c7e70540bf80745ea96971a66aac7ce9cd73  music/track18.ogg?gog
+  bf6061c2a50b22600cddd2a070950b3e9d5b84fa  music/track19.ogg?gog
+  8d55869c48ae9b71a7439de394fd0108e2466f93  music/track20.ogg?gog
+  22e1816e81ddf8ae7a5fcfac9c7cec5c4c2f70f4  music/track21.ogg?gog
+
+  fc28c8a00a7a39ed5a3f895a92cdc0db4cdec103 Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+  93bd3384efb0f45f76ab4fcb021501897b87ae7b track02.ogg?bloodshed
+  ec6009db7837d808736f5271217ce93653573373 track03.ogg?bloodshed
+  fb846d741058b25e943772a2a8a6e16744852252 track04.ogg?bloodshed
+  b1e3959dbde090e428a82b9252082cbd27c5edcf track05.ogg?bloodshed
+  57f62f7e05a1dd687e7c373be4095596ef24d995 track06.ogg?bloodshed
+  7babb63dc77afd8c40969d5f21c3ae2bbcff6db0 track07.ogg?bloodshed
+  1b280b9da35fd7446d5b6f42fe0e87cdf7b8eb2d track08.ogg?bloodshed
+  3c0da4e295731e53cfe76457941d123468c38b90 track09.ogg?bloodshed
+  b90e0d811d295027b77753547fc25a68535aaa2d track10.ogg?bloodshed
+  5778e740721ca35ed58e09f1fb372a492c26dd78 track11.ogg?bloodshed
+  919c739b4fd6345ee11f5053403027271478fe1c track12.ogg?bloodshed
+  971b6b48c5da412dbeaea72ff3afd23d699e6ac6 track13.ogg?bloodshed
+  b41fbab7cad0cfbd75d32e9993fa855193abcb5b track14.ogg?bloodshed
+  fb2b423ca2f363eb845935e4c794ef04f41a2a10 track15.ogg?bloodshed
+  6f237af8f98b641d6c08b74c21387fa8d71cc4e3 track16.ogg?bloodshed
+  450d936b37996ce4e009528a03100d03bc874a3c track17.ogg?bloodshed
+  6b996eb491977db4b6ac2cc14d3408081757b5b6 track18.ogg?bloodshed
+  bd7ac3b0c002dc208cd7c9a1e3cb26b852fc233e track19.ogg?bloodshed
+  377f3a1f8b3aa8c356d50e1b3bbe80293255895a track20.ogg?bloodshed
+  088ca1c8acde23a5b32624ff82efc0c81c0f228c track21.ogg?bloodshed
 
 sha256sums: |
   87d742f5f80011f5feb164f5cc7eb3f1efe5d3b6782f19b483801a66137ea47b  quake2-rogue-2.04.tar.xz
@@ -2030,5 +2252,27 @@ sha256sums: |
   e48de92a79a1bc1fe8a49a698ffb0349b99b6ca76c0c5937e8f5d46a99596246  quake2_manual/images/invisibility.gif
   49b0b5cca0e8bb1a60ad421e7350ec9240c61725b9cb0304e70a7ee7060275cd  quake2_manual/images/scope.gif
   591268000b5f50f4b06c22f119720580371bad0b932f269aec6cd732335802dd  quake2_manual/images/sights.gif
+
+  b6baa357eb0e3720a5af1e38140d88da43ee8cf09c5cd19eeb5d103a1cc21e95 Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+  e857f6a4db6dcb642397e23316db3a2b3dabea60bcb78e6879af8e5242e3f898 track02.ogg?bloodshed
+  9d1d4f55ef9595e8ccb46837a6e2d3c7ba8ca755405a72c9f32d71a8513390bc track03.ogg?bloodshed
+  0f78ec207e630254158ca6745928d172c5acd6780499f3f0a9bc98e23e814dfe track04.ogg?bloodshed
+  f9157ba72176e69f8ae9892843dd14d6c076b24cd3ed6ced438947805f46bdb1 track05.ogg?bloodshed
+  988dd3cbab131f243528e4a68664219815bc7ece51b6b3985404974d60e32955 track06.ogg?bloodshed
+  fa94b4f1da62315f5918d2ff1d5c58c89a00470e2a500d16757f700551e09f3b track07.ogg?bloodshed
+  bad72317976327b70ee039655e8fefd10213240e54681d29a5a2d142dc2e9a8e track08.ogg?bloodshed
+  0ff151c91fb29837bae4d4c1d28224f463938e5ac9690d512a4d276ab3990ad0 track09.ogg?bloodshed
+  63a50a776942e4e2b471dbfeeded574f4e507319ac0ac6f1115c38897e0110bf track10.ogg?bloodshed
+  61c4f7562d994d5c55cbb1d95457a789dda7d0f8616155f893b46e53085140fe track11.ogg?bloodshed
+  20693947a228dcb34659e971a9bfef6edb279f64f484145858e5cbbdc334e5ab track12.ogg?bloodshed
+  a9a2b0ca2fbd3dcfaff9ed1272dd02b4185dce9dc2145b3bb6477755d7602e61 track13.ogg?bloodshed
+  1f572deb09f673fd33e00f423c39e02711d1441918a17a90532ab96933c5402b track14.ogg?bloodshed
+  7f662a6b503f0958233fe5ff339534d94bb512b3b41bf4447aa4205ab46a6029 track15.ogg?bloodshed
+  3a7d693308be09da73cdb9d24d1de8df8b3fa6839b9c2ec872c4acf231154ed5 track16.ogg?bloodshed
+  8cc674316356184928f64bbb660ba3644269e21084d7b9a5606ea4eface8cf88 track17.ogg?bloodshed
+  5fd761fe551695a8f9d85a97d273ab67c89d7def85ea3b4a03eea545eeb638bc track18.ogg?bloodshed
+  d4eaab491788177f8182ecad73afc44e304f31ae13e2150596350d9ad2cc6a5f track19.ogg?bloodshed
+  7246cedd202e4c34e04f246399e3e7e363aa155d25ad0712f44c0ce741e701d8 track20.ogg?bloodshed
+  4e0a14757d815923da3282b4b7929cc62dffbd36d74ffc54cbc1573de7dc18fa track21.ogg?bloodshed
 ...
 # vim:set sw=2 sts=2 et:
