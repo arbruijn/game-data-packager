@@ -561,16 +561,20 @@ class PackagingTask(object):
         # to avoid extraneous downloads
         unique_provider = list()
         multi_provider = list()
+        unimportant = list()
         for wanted in (package.install_files | package.optional_files):
-            if len(self.game.providers.get(wanted.name,[])) == 1:
+            if wanted.doc:
+                unimportant.append(wanted)
+            elif len(self.game.providers.get(wanted.name,[])) == 1:
                 unique_provider.append(wanted)
             else:
                 multi_provider.append(wanted)
 
-        for wanted in unique_provider + multi_provider:
+        for wanted in unique_provider + multi_provider + unimportant:
             if wanted.name not in self.found:
                 # updates file_status as a side-effect
-                self.fill_gap(package, wanted, download=download,
+                self.fill_gap(package, wanted,
+                        download=(download and wanted not in unimportant),
                         recheck=recheck,
                         log=(log and wanted in package.install_files))
 
