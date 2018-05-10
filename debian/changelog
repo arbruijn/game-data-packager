@@ -1,4 +1,4 @@
-game-data-packager (59) UNRELEASED; urgency=medium
+game-data-packager (59) unstable; urgency=medium
 
   * Support for new languages and versions:
     - Broken Sword 1: add GOG.com url [adetiste]
@@ -35,7 +35,7 @@ game-data-packager (59) UNRELEASED; urgency=medium
     - tools: add a new tool to compare the YAML database with the
       ScummVM wiki [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 26 Mar 2018 14:04:55 +0200
+ -- Simon McVittie <smcv@debian.org>  Thu, 10 May 2018 10:48:35 +0100
 
 game-data-packager (58) unstable; urgency=medium
 
