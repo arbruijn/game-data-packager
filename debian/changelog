@@ -3,6 +3,8 @@ game-data-packager (60) UNRELEASED; urgency=medium
   * Internal changes:
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
+    - d/copyright: Add Disclaimer describing why this package is not
+      part of Debian [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 10 May 2018 11:39:20 +0100
 

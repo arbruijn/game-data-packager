@@ -3,6 +3,18 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 # Please edit one of those files instead
 Source: https://salsa.debian.org/games-team/game-data-packager.git
 License: GPL-2
+Disclaimer:
+ The game-data-packager package is Free Software but cannot be part of
+ Debian. Its purpose is to repack specific non-free and non-distributable
+ data files, so it depends on software (data) outside Debian to function.
+ As a result, it is distributed in the 'contrib' archive area (see Debian
+ Policy §2.2.2 for details).
+ .
+ Similarly, the game-data-packager-runtime package and the quake* and
+ etqw* families of packages are not useful without the appropriate
+ proprietary data files, and in some cases also game engines that require
+ non-free content and are found in the 'contrib' archive area. As a result,
+ these packages are also distributed in the 'contrib' archive area.
 
 Files: *
 Copyright:
