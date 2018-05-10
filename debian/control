@@ -310,6 +310,7 @@ Description: Launcher for proprietary games
   * Quake series
   * Unreal
   * Unreal Gold
+  * Unreal Tournament
 
 Package: quake
 Architecture: all

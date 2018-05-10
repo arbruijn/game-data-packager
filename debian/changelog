@@ -1,5 +1,8 @@
 game-data-packager (60) UNRELEASED; urgency=medium
 
+  * Bug fixes:
+    - d/control: Update gdp-runtime Description to reflect that ut99
+      also requires it [smcv]
   * Internal changes:
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
