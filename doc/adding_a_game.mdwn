@@ -2,7 +2,7 @@
 
 ### Step 0: working with the git tree
 
-$ git clone https://anonscm.debian.org/git/pkg-games/game-data-packager.git
+$ git clone https://salsa.debian.org/games-team/game-data-packager.git
 $ make
 
 Then the `./run` command can be used instead of the
