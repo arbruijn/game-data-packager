@@ -21,10 +21,13 @@ help_text: |
   such as a Quake installation with the mission pack installed or the mount
   point for one of these mission packs' CD-ROMs.
 
-  For quake-music, quake-armagon and quake-dissolution, either provide
-  a directory containing pre-ripped audio named like id1/music/track02.ogg,
-  hipnotic/music/track02.ogg or rogue/music/track02.ogg, or use syntax
-  like "game-data-packager quake --package=quake-music /dev/cdrom"
+  For quake-music, quake-armagon-music and quake-dissolution-music,
+  either use syntax like "game-data-packager quake --package=quake-music" or
+  "game-data-packager quake --everything" to download pre-ripped audio
+  tracks, or provide a directory containing pre-ripped audio named like
+  id1/music/track02.ogg, hipnotic/music/track02.ogg or
+  rogue/music/track02.ogg, or use syntax like
+  "game-data-packager quake --package=quake-music /dev/cdrom"
   to rip and encode CD audio tracks.
 
 packages:

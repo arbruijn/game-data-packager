@@ -26,8 +26,12 @@ help_text: |
   For quake2-demo-data, all necessary files can be downloaded automatically.
 
   For quake2-music, quake2-reckoning-music and quake2-groundzero-music, either
-  provide a directory containing pre-ripped audio named like
-  baseq2/music/02.ogg, xatrix/music/02.ogg or rogue/music/02.ogg, or use
+  use a web browser to download
+  "Quake II + Mission Packs Soundtracks - ogg.zip" from
+  <https://steamcommunity.com/app/2320/discussions/0/864974467511619676/>
+  and provide that, or use the version downloaded from gog.com, or provide a
+  directory containing pre-ripped audio named like baseq2/music/02.ogg,
+  xatrix/music/02.ogg or rogue/music/02.ogg, or use
   syntax like "game-data-packager quake2 --package=quake2-music /dev/cdrom"
   to rip and encode CD audio tracks.
 
