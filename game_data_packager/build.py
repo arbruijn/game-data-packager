@@ -404,7 +404,7 @@ class PackagingTask(object):
                 mkdir_p(tmpdir)
 
                 with InnoSetup(path, verbose=self.verbose) as unpacker:
-                    unpacker.extractall(tmpdir, members=['/app'])
+                    unpacker.extractall(tmpdir)
 
                 self.consider_file_or_dir(tmpdir)
         elif really_should_match_something:
