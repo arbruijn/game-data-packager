@@ -4,13 +4,17 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - larry7: Add untested description for Leisure Suit Larry 7: Love
       for Sail. Thanks to Рома Тенцер (Closes: #902651) [smcv]
   * New languages and versions:
-    - larry2, larry3, larry5: Add details of GOG Linux installers.
-      Thanks to Рома Тенцер (Closes: #902583, #902584, #902586) [smcv]
+    - Leisure Suit Larry series: Add details of GOG Linux installers.
+      Thanks to Рома Тенцер (Closes: #902580, #902581, #902583, #902584,
+      #902586, #902656) [smcv]
   * Bug fixes:
     - d/control: Update gdp-runtime Description to reflect that ut99
       also requires it [smcv]
     - innoextract: Don't fail on space + git hash after version number
       (Closes: #902610) [smcv]
+    - make_template, build: Don't limit innoextract to /app. This is
+      less efficient, but some GOG installers now have useful contents
+      outside /app (see #897594) [smcv]
   * Internal changes:
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
@@ -19,7 +23,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - unpack, util: Adjust whitespace, mostly with autopep8 [smcv]
     - build, make_template: Factor out InnoSetup unpacker [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 29 Jun 2018 10:17:22 +0100
+ -- Simon McVittie <smcv@debian.org>  Fri, 29 Jun 2018 10:58:12 +0100
 
 game-data-packager (59) unstable; urgency=medium
 
