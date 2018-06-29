@@ -95,6 +95,15 @@ files:
     - Leisure Suit Larry 1 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
+  leisure_suit_larry_en_gog_2_20270.sh:
+    provides:
+      - ega english assets
+      - LSL1 Answers.txt
+      - Leisure Suit Larry 1 - Manual.pdf
+      - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+    unpack:
+      format: zip
+
 groups:
  ega english assets: |
   177       1fe764e66857e7f305a5f03ca3f4971d logdir
@@ -119,6 +128,7 @@ groups:
   25963136  f99018e5cb4caccd5271def3ff35ce92 setup_leisure_suit_larry_2.2.0.19.exe
   26725608  22c1089852291ce42af2715c88f53e55 setup_leisure_suit_larry_vga_2.2.0.20.exe
   28915848  6c717c16ac591ceceaf2eeb146bd69e3 setup_leisure_suit_larry_vga_2.2.0.21.exe
+  45595719  bfd706b6e10333f538e30df3ccc572a4 leisure_suit_larry_en_gog_2_20270.sh
 
  documentation: |
   7211      9e7eb68fa7836217b2b000f09fa3e1d9 LSL1 VGA Answers.txt
@@ -141,6 +151,7 @@ sha1sums: |
   104728bd0cbaba43b4399a0c94c4b0cbe82df0f5  LSL1 Answers.txt
   addcb935efef34c53b956b0420bbd72256b1722a  Leisure Suit Larry 1 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+  f0c524ee65322e71458bfcd2be70436d508976bb  leisure_suit_larry_en_gog_2_20270.sh
 
   4a8386656deceddd4d8fc13cd62dd37f16e34c32  resource.000
   a3c1611c8ebe6a7e6675068a4c11a11870780443  resource.001
@@ -150,5 +161,8 @@ sha1sums: |
   8221455d825c65df09ec80af0394767a15ae799a  setup_leisure_suit_larry_vga_2.2.0.20.exe
   9a44e7454bee6f32d384cba66360b3fc0e5ccf87  setup_leisure_suit_larry_vga_2.2.0.21.exe
   b9533fe27cb6e9b8b86ece1287f0e5ec2f0a7ca0  LSL1 VGA Answers.txt
-...
 
+sha256sums: |
+  a186f1324a427d177ec5cae4bd8c12415bfb34e19773c75a4104c700a74c72a9 leisure_suit_larry_en_gog_2_20270.sh
+
+...
