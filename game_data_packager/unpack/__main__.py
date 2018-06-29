@@ -21,8 +21,8 @@ from .auto import automatic_unpacker
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', '-o', help='extract to OUTPUT',
-            default=None)
+    parser.add_argument(
+        '--output', '-o', help='extract to OUTPUT', default=None)
     parser.add_argument('archive')
     args = parser.parse_args()
 

@@ -26,6 +26,7 @@ import tarfile
 import time
 import zipfile
 
+
 class UnpackableEntry(metaclass=ABCMeta):
     """An entry in a StreamUnpackable.
     """
@@ -92,6 +93,7 @@ class UnpackableEntry(metaclass=ABCMeta):
             ret += '-'
 
         return ret
+
 
 class StreamUnpackable(metaclass=ABCMeta):
     """An archive in which entries can be inspected and extracted
@@ -170,18 +172,20 @@ class StreamUnpackable(metaclass=ABCMeta):
                 size = '%9s' % entry.size
 
             if entry.mtime is not None:
-                mtime = time.strftime('%Y-%m-%d %H:%M:%S',
-                        time.gmtime(entry.mtime))
+                mtime = time.strftime(
+                    '%Y-%m-%d %H:%M:%S', time.gmtime(entry.mtime))
             else:
                 mtime = '????-??-?? ??:??:??'
 
-            print('%s %s %s %s' % (entry.type_indicator, size, mtime,
+            print('%s %s %s %s' % (
+                entry.type_indicator, size, mtime,
                 shlex.quote(entry.name)))
 
     def seekable(self):
         """Return True if the unpacker is able to seek.
         """
         return False
+
 
 class WrapperUnpacker(StreamUnpackable):
     """Base class for a StreamUnpackable that wraps a TarFile-like object."""
@@ -212,6 +216,7 @@ class WrapperUnpacker(StreamUnpackable):
     def open(self, entry):
         assert self._is_entry(entry)
         return self._impl.open(entry.impl)
+
 
 class TarEntry(UnpackableEntry):
     __slots__ = 'impl'
@@ -264,6 +269,7 @@ class TarEntry(UnpackableEntry):
 
         return ret
 
+
 class DpkgDebUnpacker(WrapperUnpacker):
     def __init__(self, path):
         self._path = path
@@ -302,6 +308,7 @@ class DpkgDebUnpacker(WrapperUnpacker):
     def _wrap_entry(self, entry):
         return TarEntry(entry)
 
+
 class TarUnpacker(WrapperUnpacker):
     def __init__(self, name, reader=None, compression='*', skip=0):
         super(TarUnpacker, self).__init__()
@@ -315,8 +322,8 @@ class TarUnpacker(WrapperUnpacker):
             discard = reader.read(skip)
             assert len(discard) == skip
 
-        self._impl = tarfile.open(name, mode='r|' + compression,
-                fileobj=reader)
+        self._impl = tarfile.open(
+            name, mode='r|' + compression, fileobj=reader)
 
     @property
     def format(self):
@@ -331,6 +338,7 @@ class TarUnpacker(WrapperUnpacker):
 
     def _wrap_entry(self, entry):
         return TarEntry(entry)
+
 
 class ZipEntry(UnpackableEntry):
     __slots__ = 'impl'
@@ -357,6 +365,7 @@ class ZipEntry(UnpackableEntry):
     @property
     def size(self):
         return self.impl.file_size
+
 
 class ZipUnpacker(WrapperUnpacker):
     def __init__(self, file_or_name):
