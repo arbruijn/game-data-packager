@@ -40,6 +40,7 @@ from .gog import GOG
 from .packaging import (get_native_packaging_system)
 from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
+from .unpack.innoextract import (InnoSetup)
 from .unpack.umod import (Umod)
 from .util import (TemporaryUmask,
         check_call,
@@ -394,22 +395,17 @@ class PackagingTask(object):
                 with ZipUnpacker(path) as unpacker:
                     self.consider_stream(path, unpacker)
             elif basename.startswith('setup_') and extension == '.exe':
-                version = check_output(['innoextract', '-v', '-s'],
-                        universal_newlines=True)
-                args = ['-I', '/app'] if Version(version.split('-')[0]) >= Version('1.5') else []
                 if not self.verbose:
-                    args.append('--silent')
-                    args.append('--progress')
                     logger.info('extracting %s (%d bytes) with InnoExtract...'
                                     % (basename, size))
+
                 tmpdir = os.path.join(self.get_workdir(), 'tmp',
                             basename + '.d')
                 mkdir_p(tmpdir)
-                check_call(['innoextract',
-                    '--language', 'english',
-                    '-T', 'local',
-                    '-d', tmpdir,
-                    path] + args)
+
+                with InnoSetup(path, verbose=self.verbose) as unpacker:
+                    unpacker.extractall(tmpdir, members=['/app'])
+
                 self.consider_file_or_dir(tmpdir)
         elif really_should_match_something:
             logger.warning('file "%s" does not match any known file', path)
@@ -1053,26 +1049,26 @@ class PackagingTask(object):
                     tmpdir = os.path.join(self.get_workdir(), 'tmp',
                                           provider_name + '.d')
                     mkdir_p(tmpdir)
-                    cmdline = ['innoextract',
-                               '--language', 'english',
-                               '-T', 'local',
-                               '-d', tmpdir,
-                               os.path.abspath(found_name)]
-                    if not self.verbose:
-                        cmdline.append('--silent')
-                        cmdline.append('--progress')
-                    version = check_output(['innoextract', '-v', '-s'],
-                            universal_newlines=True)
-                    if Version(version.split('-')[0]) >= Version('1.5'):
-                        prefix = provider.unpack.get('prefix', '')
-                        if prefix and not prefix.endswith('/'):
-                            prefix += '/'
-                        for i in to_unpack:
-                            cmdline.append('-I')
-                            if prefix and i[0] != '/':
-                                i = prefix + i
-                            cmdline.append(i)
-                    check_call(cmdline)
+
+                    members = []
+
+                    prefix = provider.unpack.get('prefix', '')
+
+                    if prefix and not prefix.endswith('/'):
+                        prefix += '/'
+
+                    for i in to_unpack:
+                        if prefix and i[0] != '/':
+                            i = prefix + i
+
+                        members.append(i)
+
+                    with InnoSetup(
+                        os.path.abspath(found_name),
+                        verbose=self.verbose,
+                    ) as unpacker:
+                        unpacker.extractall(tmpdir, members=members)
+
                     self.consider_file_or_dir(tmpdir, provider=provider)
                 elif fmt == 'unzip' and which('unzip'):
                     logger.debug('Extracting %r from %s',

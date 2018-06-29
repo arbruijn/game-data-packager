@@ -28,10 +28,8 @@ import zipfile
 import yaml
 try:
     from debian.deb822 import Deb822
-    from debian.debian_support import Version
     ON_DEBIAN = True
 except ImportError:
-    from distutils.version import LooseVersion as Version
     ON_DEBIAN = False
 
 from .data import (HashedFile, PackageRelation, WantedFile)
@@ -40,6 +38,7 @@ from .gog import GOG
 from .steam import parse_acf
 from .unpack import (DpkgDebUnpacker, TarUnpacker)
 from .unpack.auto import automatic_unpacker
+from .unpack.innoextract import (InnoSetup)
 from .util import (
         check_output,
         rm_rf,
@@ -639,19 +638,12 @@ class Template:
         tmp = tempfile.mkdtemp(prefix='gdptmp.')
 
         result = self.add_archive(exe, lower, unpack=False)
+        logger.info('Unpacking "%s" with innoextract...', exe)
 
-        command = ['innoextract', os.path.realpath(exe)]
-        version = check_output(['innoextract', '-v', '-s'], universal_newlines=True)
-        if Version(version.split('-')[0]) >= Version('1.5'):
-            command.append('-I')
-            command.append('app')
-            command.append('--collisions=rename')
+        with InnoSetup(os.path.realpath(exe)) as unpacker:
+            log = unpacker.extractall(
+                tmp, capture_output=True, rename_collisions=True)
 
-        logger.info('running "%s" ...' % ' '.join(command))
-        log = check_output(command,
-                 stderr=subprocess.DEVNULL,
-                 universal_newlines=True,
-                 cwd=tmp)
         self.game.longname = log.split('\n')[0].split('"')[1]
 
         self.add_one_dir(os.path.join(tmp, 'app'), game=game,

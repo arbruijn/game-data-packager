@@ -95,7 +95,33 @@ class UnpackableEntry(metaclass=ABCMeta):
         return ret
 
 
-class StreamUnpackable(metaclass=ABCMeta):
+class SimpleUnpackable(metaclass=ABCMeta):
+    """An archive in which entries can be inspected and extracted,
+    but only all at once.
+    """
+
+    @property
+    @abstractmethod
+    def format(self):
+        """Return the YAML "format" entry for this file.
+        """
+        raise NotImplementedError
+
+    @abstractmethod
+    def extractall(self, path, members=None):
+        """Extract all or most members of this archive to path.
+        members is merely a hint: extracting more members than desired
+        is allowed.
+        """
+        raise NotImplementedError
+
+    def seekable(self):
+        """Return True if the unpacker is able to seek.
+        """
+        return False
+
+
+class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
     """An archive in which entries can be inspected and extracted
     by iteration.
     """
@@ -103,13 +129,6 @@ class StreamUnpackable(metaclass=ABCMeta):
     @abstractmethod
     def __iter__(self):
         """Iterate through UnpackableEntry objects."""
-        raise NotImplementedError
-
-    @property
-    @abstractmethod
-    def format(self):
-        """Return the YAML "format" entry for this file.
-        """
         raise NotImplementedError
 
     @abstractmethod
