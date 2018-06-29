@@ -15,6 +15,7 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
+import re
 import subprocess
 
 try:
@@ -23,6 +24,9 @@ except ImportError:
     from distutils.version import LooseVersion as Version
 
 from . import (SimpleUnpackable)
+
+
+_INNOEXTRACT_VERSION_RE = re.compile(r'^([0-9.]+)')
 
 
 class InnoSetup(SimpleUnpackable):
@@ -51,10 +55,6 @@ class InnoSetup(SimpleUnpackable):
         capture_output=False,
         rename_collisions=False,
     ):
-        version = subprocess.check_output(
-            ['innoextract', '-v', '-s'],
-            universal_newlines=True)
-
         argv = [
             'innoextract',
             '--language', 'english',
@@ -63,7 +63,17 @@ class InnoSetup(SimpleUnpackable):
             self.path,
         ]
 
-        if Version(version.split('-')[0]) >= Version('1.5'):
+        match = _INNOEXTRACT_VERSION_RE.match(
+            subprocess.check_output(
+                ['innoextract', '-v', '-s'], universal_newlines=True))
+
+        if match:
+            version = match.group(1)
+        else:
+            # unknown version, assume old
+            version = '0'
+
+        if Version(version) >= Version('1.5'):
             if members is not None:
                 for member in members:
                     argv.append('-I')
