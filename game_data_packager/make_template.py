@@ -646,8 +646,8 @@ class Template:
 
         self.game.longname = log.split('\n')[0].split('"')[1]
 
-        self.add_one_dir(os.path.join(tmp, 'app'), game=game,
-                lang=guess_lang(exe), lower=lower, group_stem=result.name)
+        self.add_one_dir(
+            tmp, lang=guess_lang(exe), lower=lower, group_stem=result.name)
         rm_rf(tmp)
 
         result.unpack = dict(format='innoextract')
