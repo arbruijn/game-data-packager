@@ -50,7 +50,7 @@ packages:
     section: doc
     expansion_for: larry1-data
     depends:
-      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 

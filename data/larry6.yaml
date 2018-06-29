@@ -7,15 +7,6 @@ wiki: Leisure_Suit_Larry_6
 gameid: lsl6-cd
 genre: Adult Humor
 
-help_text: |
-  Only the 320x200 low-res version is currently supported
-  by ScummVM.
-  
-  If you prefer to play the 640x480 high-res version,
-  you can play it with DOSBox.
-  
-  http://wiki.scummvm.org/index.php/Leisure_Suit_Larry_6
-
 packages:
   larry6-data:
     version: '1.000.000'
@@ -24,42 +15,45 @@ packages:
       url: leisure_suit_larry
       game: leisure_suit_larry_6_vga_shape_up_or_slip_out
     install:
+    - assets
     - vga assets
+    doc:
+    - Leisure Suit Larry 6 - Manual.pdf
+
+  larry6-svga-data:
+    gameid: lsl6hires
+    engine: scummvm (>= 2.0.0)
+    version: '1.000.000'
+    install:
+    - assets
+    - svga assets
     doc:
     - Leisure Suit Larry 6 - Manual.pdf
 
   larry-doc:
     longname: "Leisure Suit Larry Hits and Misses booklet"
     copyright: © 1987-1994 Sierra On-Line
-    expansion_for: larry6-data
     section: doc
     depends:
-      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
 files:
-  setup_leisure_suit_larry6_2.2.0.18.exe:
-    unsuitable: "ScummVM only support the VGA version (320x200x256), not the SVGA one (640x480x256)"
-  resource.000?svga:
-    unsuitable: "ScummVM only support the VGA version (320x200x256), not the SVGA one (640x480x256)"
-  resource.map?svga:
-    unsuitable: "ScummVM only support the VGA version (320x200x256), not the SVGA one (640x480x256)"
-
-  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf:
-    install_to: $pkgdocdir
-
   setup_leisure_suit_larry6_vga_2.2.0.18.exe:
     unpack:
       format: innoextract
     provides:
+    - assets
     - vga assets
     - Leisure Suit Larry 6 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+
   setup_leisure_suit_larry6_vga_2.2.0.19.exe:
     unpack:
       format: innoextract
     provides:
+    - assets
     - vga assets
     - Leisure Suit Larry 6 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
@@ -68,12 +62,20 @@ files:
     unpack:
       format: zip
     provides:
+    - assets
     - vga assets
     - Leisure Suit Larry 6 - Manual.pdf
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
+  gog_leisure_suit_larry_6_2.0.0.1.sh:
+    provides:
+      - assets
+      - svga assets
+      - Leisure Suit Larry 6 - Manual.pdf
+      - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+
 groups:
- vga assets: |
+ assets: |
   675       d519cbd80f99f4c018678a0b73aaccd9 aud/0.map
   108       e6c1edea1759964888541ab86e085e4e aud/130.map
   318       f2f7d4cf894640456bd7800bfe506e39 aud/140.map
@@ -139,12 +141,14 @@ groups:
   794       f00a2f50fbbfa03a404c9d32fdb0f73e aud/860.map
   507859930 217d9e460a4a9ff03aa73e3e2e1544e5 aud/resource.aud
   5973      be6b9872a2da486b58beb331697087f6 patches/93.msg
-  5754790   3434f03c74ae136ce8cb6b8f2ae87b78 resource.000
-  7263      c18d3dd21b5637344f407604bc06d006 resource.map
   377       cbbe51830655cd8abe8dc2cfdb3cb025 resource.mtb
   384       ff96016b21e92df672abe3ca57901fe2 resource.nol
   7482184   8d284d70d11327ec6f6acee8bd4ca0fb sfx/resource.sfx
   11        275dbe1cec69850722da197284b57f86 version
+
+ vga assets: |
+  5754790   3434f03c74ae136ce8cb6b8f2ae87b78 resource.000
+  7263      c18d3dd21b5637344f407604bc06d006 resource.map
   2387      17cd1603be97afff56b6ca6b07688a1d readme
 
  svga assets: |
@@ -158,6 +162,7 @@ groups:
   407138320 2acfe2b839162036710b6759e66da9ac setup_leisure_suit_larry6_vga_2.2.0.19.exe
   415305696 49b574db89248fa813505bc1aee216a3 setup_leisure_suit_larry6_2.2.0.18.exe
   484022760 d5e1973d126bc7750550729cbec4379f leisure_suit_larry_6_vga_en_gog_2_20240.sh
+  465631999 09f667d1230974bd6321bde648de687b gog_leisure_suit_larry_6_2.0.0.1.sh
 
 sha1sums: |
   d7c4779ec96dce3acf1c30d62bf953cba4dff06f  aud/0.map
@@ -235,6 +240,7 @@ sha1sums: |
   f007409ce463da8a1355850570becc2a1761c24e  Leisure Suit Larry 6 - Manual.pdf
   f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   f8fc30281f859d1793255c0dda5bc46f7877540b  leisure_suit_larry_6_vga_en_gog_2_20240.sh
+  7a2a3a301eb7c20662dec4201f510c02e064b6c6  gog_leisure_suit_larry_6_2.0.0.1.sh
 
   2c9fcad0253cfafdbea218111ab83fc0949ad45e  setup_leisure_suit_larry6_2.2.0.18.exe
   4b0d6c04541fdd433e1722ebb4ea30ec4beb0925  resource.000?svga
@@ -242,6 +248,7 @@ sha1sums: |
 
 sha256sums: |
   a66e51f1293ecb57a149d6ba1c4ef3ff4c97209d6fb9fccae4d49cd4a4e92ae8 leisure_suit_larry_6_vga_en_gog_2_20240.sh
+  f8b7b93d5aae0e29227c24bfcb22790cec359fe065793942950a07d58c3a76b5 gog_leisure_suit_larry_6_2.0.0.1.sh
 
 ...
 
