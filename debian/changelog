@@ -4,6 +4,9 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - larry7: Add untested description for Leisure Suit Larry 7: Love
       for Sail. Thanks to Рома Тенцер (Closes: #902651) [smcv]
   * New languages and versions:
+    - rott, wolf3d: Add support for downloading and unpacking the
+      Apogee shareware versions [smcv]
+    - rott: Uncomment 3D Realms mirror [smcv]
     - Leisure Suit Larry series: Add details of GOG Linux installers.
       Thanks to Рома Тенцер (Closes: #902580, #902581, #902583, #902584,
       #902586, #902656) [smcv]
@@ -17,6 +20,11 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - make_template, build: Don't limit innoextract to /app. This is
       less efficient, but some GOG installers now have useful contents
       outside /app (see #897594) [smcv]
+    - freespace2: Host a copy of the necessary extra files on
+      game-data-packager.debian.net [smcv]
+    - Remove details of defunct mirrors on Alioth [smcv]
+    - integration test: Correctly skip tests if file was not
+      downloaded and no mirror was provided [smcv]
   * Internal changes:
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
@@ -24,8 +32,11 @@ game-data-packager (60) UNRELEASED; urgency=medium
       part of Debian [smcv]
     - unpack, util: Adjust whitespace, mostly with autopep8 [smcv]
     - build, make_template: Factor out InnoSetup unpacker [smcv]
+    - Rename rott-mirrors to 3drealms-mirrors [smcv]
+    - game: Assert that all files that provide other files can be unpacked
+    - descent1: Remove unnecessary provides directive
 
- -- Simon McVittie <smcv@debian.org>  Fri, 29 Jun 2018 11:34:11 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 12:57:19 +0100
 
 game-data-packager (59) unstable; urgency=medium
 
