@@ -25,6 +25,13 @@ files:
     - assets
     - manual.pdf
 
+  setup_legend_of_kyrandia_-_malcolms_revenge_1.0_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
 groups:
  assets: |
   266271    03f98f45ca93aed90acf1f5db75379d8 album.pak
@@ -205,8 +212,10 @@ groups:
  archives: |
   7266836   f37094707c94db818ee5426832254896 manual.pdf
   281610968 58ba47db47bce7427e7618e2fc9d16e8 setup_legend_of_kyrandia3_2.1.0.6.exe
+  337881864 b620563543daf659f12e69ce1245fd4d setup_legend_of_kyrandia_-_malcolms_revenge_1.0_(20270).exe
 
 sha1sums: |
   3f2cb068f5b09e7c89874ec910257f28a73cfb1d  setup_legend_of_kyrandia3_2.1.0.6.exe
+  d91e5251a9b8fddf3400959228647690db58f44c  setup_legend_of_kyrandia_-_malcolms_revenge_1.0_(20270).exe
 ...
 

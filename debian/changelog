@@ -14,6 +14,8 @@ game-data-packager (60) UNRELEASED; urgency=medium
       Thanks to Рома Тенцер (Closes: #902654) [smcv]
     - Loom: Add details of latest GOG Linux installer. (Closes: #902747)
       [skitt]
+    - The Legend of Kyrandia: Add details of latest GOG installers.
+      (Closes: #897594) [skitt]
   * Bug fixes:
     - d/control: Update gdp-runtime Description to reflect that ut99
       also requires it [smcv]
