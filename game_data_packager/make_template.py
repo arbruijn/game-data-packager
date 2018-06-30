@@ -260,6 +260,7 @@ class Template:
             for _, _, g in weighted:
                 intersecting_group = self.new_group('%s in %s' % (g.name, stem))
                 intersecting_group.group_members = g.group_members & names
+                groups_found[g.name] = g
                 disjoint_group = self.new_group('%s not in %s' % (g.name, stem))
                 disjoint_group.group_members = g.group_members - names
 
