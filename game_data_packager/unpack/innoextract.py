@@ -82,7 +82,7 @@ class InnoSetup(SimpleUnpackable):
             if rename_collisions:
                 argv.append('--collisions=rename')
 
-        if not self.verbose:
+        if not self.verbose and not capture_output:
             argv.append('--silent')
             argv.append('--progress')
 
