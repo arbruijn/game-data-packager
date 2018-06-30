@@ -16,7 +16,7 @@
 # /usr/share/common-licenses/GPL-2.
 
 
-# Online at http://pkg-games.alioth.debian.org/game-data/
+# Online at https://game-data-packager.debian.net/available.html
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
