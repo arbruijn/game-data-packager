@@ -53,7 +53,7 @@ class InnoSetup(SimpleUnpackable):
         members=None,
         *,
         capture_output=False,
-        rename_collisions=False,
+        rename_collisions=False
     ):
         argv = [
             'innoextract',
