@@ -395,8 +395,7 @@ class GameData(object):
         if groups:
             ret['groups'] = groups
 
-        if packages:
-            ret['packages'] = packages
+        ret['packages'] = packages
 
         if expand:
             for k in (
