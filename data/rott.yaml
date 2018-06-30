@@ -100,8 +100,6 @@ files:
     download:
       3drealms-mirrors:
         path: .
-      alioth-mirrors:
-        path: .
     unpack:
       format: zip
     provides:
