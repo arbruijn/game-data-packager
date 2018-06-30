@@ -57,7 +57,7 @@ class IntegrationTestCase(unittest.TestCase):
             os.environ['GDP_MIRROR'] = 'file://' + self.downloads
 
     def _test_one(self, game, files):
-        if 'GDP_MIRROR' not in os.environ:
+        if self.downloads is not None:
             for filename in files:
                 if not os.path.exists(os.path.join(self.downloads, filename)):
                     self.skipTest('download {} into {}'.format(filename,
