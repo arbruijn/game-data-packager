@@ -29,6 +29,8 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - Remove details of defunct mirrors on Alioth [smcv]
     - integration test: Correctly skip tests if file was not
       downloaded and no mirror was provided [smcv]
+    - make-template: Fix various issues around --template, which imports
+      an existing template [smcv]
   * Internal changes:
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
@@ -37,10 +39,13 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - unpack, util: Adjust whitespace, mostly with autopep8 [smcv]
     - build, make_template: Factor out InnoSetup unpacker [smcv]
     - Rename rott-mirrors to 3drealms-mirrors [smcv]
-    - game: Assert that all files that provide other files can be unpacked
-    - descent1: Remove unnecessary provides directive
+    - game: Assert that all files that provide other files can be
+      unpacked [smcv]
+    - descent1: Remove unnecessary provides directive [smcv]
+    - tests: Re-test with Python 3.5 if available, to avoid breaking
+      the ability to run g-d-p on Debian stable [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 12:57:19 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 18:51:01 +0100
 
 game-data-packager (59) unstable; urgency=medium
 
