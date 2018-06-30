@@ -511,7 +511,7 @@ class Template:
                 self.reconcile_groups(members,
                         stem='files provided by "%s" in %s' % (
                             name, os.path.basename(template)),
-                        provider=f)
+                        provider=files[f.name])
 
             for g in template_game.groups.values():
                 if name in g.group_members:
