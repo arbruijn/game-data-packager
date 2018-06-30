@@ -858,25 +858,25 @@ class GameData(object):
         for package in self.packages.values():
             d = self.data['packages'][package.name]
 
-            for f in self._iter_expand_groups(
+            for f in self.iter_expand_groups(
                     d.get('doc', ()), include_groups=True):
                 # WantedFile and FileGroup both have this
                 assert hasattr(f, 'doc')
                 f.doc = True
 
-            for f in self._iter_expand_groups(
+            for f in self.iter_expand_groups(
                     d.get('license', ()), include_groups=True):
                 # WantedFile and FileGroup both have this
                 assert hasattr(f, 'license')
                 f.license = True
 
-            package.install_files = set(self._iter_expand_groups(package.install))
-            package.optional_files = set(self._iter_expand_groups(package.optional))
-            package.activated_by_files = set(self._iter_expand_groups(package.activated_by))
+            package.install_files = set(self.iter_expand_groups(package.install))
+            package.optional_files = set(self.iter_expand_groups(package.optional))
+            package.activated_by_files = set(self.iter_expand_groups(package.activated_by))
 
-        # _iter_expand_groups could change the contents of self.files
+        # iter_expand_groups could change the contents of self.files
         for filename, f in list(self.files.items()):
-            f.provides_files = set(self._iter_expand_groups(f.provides))
+            f.provides_files = set(self.iter_expand_groups(f.provides))
 
         for filename, f in self.files.items():
             for provided in f.provides_files:
@@ -1125,7 +1125,7 @@ class GameData(object):
             for member_name in group.group_members:
                 assert member_name in self.files or member_name in self.groups
 
-    def _iter_expand_groups(self, grouped, *, include_groups=False):
+    def iter_expand_groups(self, grouped, *, include_groups=False):
         """Given a set of strings that are either filenames or groups,
         yield the WantedFile instances for those names or the members of
         those groups, recursively.
@@ -1139,7 +1139,7 @@ class GameData(object):
                 if include_groups:
                     yield group
 
-                for x in self._iter_expand_groups(
+                for x in self.iter_expand_groups(
                         group.group_members, include_groups=include_groups):
                     yield x
             else:

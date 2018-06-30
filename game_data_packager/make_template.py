@@ -311,6 +311,9 @@ class Template:
                 if g.group_members:
                     provider.provides.add(name)
 
+            provider.provides_files = set(
+                self.game.iter_expand_groups(provider.provides))
+
         if package:
             for name, g in groups_found.items():
                 if g.group_members:
