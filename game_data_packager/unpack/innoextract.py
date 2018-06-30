@@ -78,7 +78,7 @@ class InnoSetup(SimpleUnpackable):
     def printdir(self):
         subprocess.check_call([
             'innoextract',
-            '--language', 'english',
+            '--default-language', 'english',
             '-T', 'local',
             '--list',
             self.path,
