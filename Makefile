@@ -341,7 +341,7 @@ clean:
 distclean: clean
 	rm -f configure.mk config.status
 
-check:
+check-tests:
 	set -e; \
 	for x in tests/*.py tools/check_equivalence.py tools/check_syntax.py; do \
 		case "$$x" in \
@@ -358,6 +358,13 @@ check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tests/umod.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_syntax.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_equivalence.py
+
+check: check-tests
+	# Re-test with Python 3.5 if installed, since that's what's in
+	# Debian stable
+	if command -v python3.5 >/dev/null; then \
+		$(MAKE) check-tests PYTHON=python3.5; \
+	fi
 
 manual-check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_gog.py
