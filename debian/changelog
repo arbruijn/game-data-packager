@@ -31,7 +31,11 @@ game-data-packager (60) UNRELEASED; urgency=medium
       downloaded and no mirror was provided [smcv]
     - make-template: Fix various issues around --template, which imports
       an existing template [smcv]
+    - innoextract: Only limit to one language if asked to do so, which
+      should allow archives with language not "english" to be unpacked
+      [smcv]
   * Internal changes:
+    - Drop support for innoextract < 1.5
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
     - d/copyright: Add Disclaimer describing why this package is not
@@ -45,7 +49,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - tests: Re-test with Python 3.5 if available, to avoid breaking
       the ability to run g-d-p on Debian stable [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 18:51:01 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 19:19:20 +0100
 
 game-data-packager (59) unstable; urgency=medium
 
