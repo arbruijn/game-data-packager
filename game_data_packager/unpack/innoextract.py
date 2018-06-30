@@ -15,18 +15,9 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-import re
 import subprocess
 
-try:
-    from debian.debian_support import Version
-except ImportError:
-    from distutils.version import LooseVersion as Version
-
 from . import (SimpleUnpackable)
-
-
-_INNOEXTRACT_VERSION_RE = re.compile(r'^([0-9.]+)')
 
 
 class InnoSetup(SimpleUnpackable):
@@ -63,24 +54,13 @@ class InnoSetup(SimpleUnpackable):
             self.path,
         ]
 
-        match = _INNOEXTRACT_VERSION_RE.match(
-            subprocess.check_output(
-                ['innoextract', '-v', '-s'], universal_newlines=True))
+        if members is not None:
+            for member in members:
+                argv.append('-I')
+                argv.append(member)
 
-        if match:
-            version = match.group(1)
-        else:
-            # unknown version, assume old
-            version = '0'
-
-        if Version(version) >= Version('1.5'):
-            if members is not None:
-                for member in members:
-                    argv.append('-I')
-                    argv.append(member)
-
-            if rename_collisions:
-                argv.append('--collisions=rename')
+        if rename_collisions:
+            argv.append('--collisions=rename')
 
         if not self.verbose and not capture_output:
             argv.append('--silent')

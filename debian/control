@@ -47,7 +47,7 @@ Suggests:
  gcc,
  gdebi | gdebi-kde,
  gir1.2-gdkpixbuf-2.0,
- innoextract,
+ innoextract (>= 1.5),
  lgc-pg,
  lgogdownloader,
  lhasa | jlha-utils | lzh-archiver,
