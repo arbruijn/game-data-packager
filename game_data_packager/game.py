@@ -1084,6 +1084,9 @@ class GameData(object):
                                     other_name, other_might_install[m].name))
 
         for filename, wanted in self.files.items():
+            if wanted.provides:
+                assert wanted.unpack is not None, filename
+
             if wanted.unpack:
                 assert 'format' in wanted.unpack, filename
                 assert wanted.provides_files, filename
