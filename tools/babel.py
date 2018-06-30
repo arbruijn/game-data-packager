@@ -215,7 +215,7 @@ for game in games:
         html.write('<td>&nbsp;</td>')
     else:
         html.write('<td><a href="https://salsa.debian.org/games-team/game-data-packager/tree/master/data/%s.yaml">'
-                   '<img src="gear.png" alt="gear icon"></a></td>' % game['shortname'])
+                   '⌨</a></td>' % game['shortname'])
 
     for lang in langs_order:
         count = game.get(lang,None)
