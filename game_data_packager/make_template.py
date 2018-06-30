@@ -519,6 +519,9 @@ class Template:
             else:
                 ungrouped.append(files[name])
 
+            if f.unpack:
+                files[name].unpack = f.unpack
+
         self.reconcile_groups(ungrouped,
             stem='no particular group in ' + os.path.basename(template))
 
