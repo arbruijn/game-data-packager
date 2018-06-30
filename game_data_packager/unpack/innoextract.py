@@ -24,13 +24,14 @@ class InnoSetup(SimpleUnpackable):
     """Object representing an InnoSetup installer.
     """
 
-    def __init__(self, path, verbose=False):
+    def __init__(self, path, verbose=False, language=None):
         """Constructor.
 
         path may be a string or bytes object.
         """
         self.path = path
         self.verbose = verbose
+        self.language = language
 
     def __enter__(self):
         return self
@@ -48,7 +49,6 @@ class InnoSetup(SimpleUnpackable):
     ):
         argv = [
             'innoextract',
-            '--language', 'english',
             '-T', 'local',
             '-d', path,
             self.path,
@@ -66,6 +66,10 @@ class InnoSetup(SimpleUnpackable):
             argv.append('--silent')
             argv.append('--progress')
 
+        if self.language is not None:
+            argv.append('--language')
+            argv.append(self.language)
+
         if capture_output:
             return subprocess.check_output(
                 argv,
@@ -78,7 +82,7 @@ class InnoSetup(SimpleUnpackable):
     def printdir(self):
         subprocess.check_call([
             'innoextract',
-            '--default-language', 'english',
+            '--default-language', (self.language or 'english'),
             '-T', 'local',
             '--list',
             self.path,

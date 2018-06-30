@@ -1066,6 +1066,7 @@ class PackagingTask(object):
                     with InnoSetup(
                         os.path.abspath(found_name),
                         verbose=self.verbose,
+                        language=provider.unpack.get('language'),
                     ) as unpacker:
                         unpacker.extractall(tmpdir, members=members)
 
