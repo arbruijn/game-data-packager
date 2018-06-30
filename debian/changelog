@@ -12,6 +12,8 @@ game-data-packager (60) UNRELEASED; urgency=medium
       #902586, #902656) [smcv]
     - Leisure Suit Larry 6: Add details of SVGA version.
       Thanks to Рома Тенцер (Closes: #902654) [smcv]
+    - Loom: Add details of latest GOG Linux installer. (Closes: #902747)
+      [skitt]
   * Bug fixes:
     - d/control: Update gdp-runtime Description to reflect that ut99
       also requires it [smcv]

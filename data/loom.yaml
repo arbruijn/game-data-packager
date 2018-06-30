@@ -64,6 +64,16 @@ files:
     - disk01.lec
     - book_of_patterns.pdf
     - manual.pdf
+  loom_en_gog_2_20099.sh:
+    unpack:
+      format: zip
+    provides:
+    - 000.lfl
+    - VGA assets
+    - cdda.sou
+    - disk01.lec
+    - book_of_patterns.pdf
+    - manual.pdf
   # Deprecated, not downloadable anymore
   gog_loom_1.0.0.5.deb:
     unpack:
@@ -103,6 +113,7 @@ groups:
   201588784 a8d45197a7f81ff96ff622e182d16e80 setup_loom_2.0.0.4.exe
   269133336 f7e57762e4dc15202f2bd5b98d875c48 gog_loom_2.0.0.6.sh
   201405970 e710481f2267253bca3f36656fedb009 gog_loom_1.0.0.5.deb
+  281714165 225706d082ebf907170ca899fe1dbe1c loom_en_gog_2_20099.sh
   # linked from https://www.vogons.org/viewtopic.php?f=29&t=38767
   76897     2fab1151d5faf0bec973f4d984925244 loomup.zip
   89346     34453be331a96ed5dead48504c83cc8d loomup.exe
@@ -207,6 +218,7 @@ sha1sums: |
   682cf1400410db4a9e2a280afba001b3361b69d9  setup_loom_2.0.0.4.exe
   c6ca03d01d1808394fed6e468b95e745eb317cb2  gog_loom_2.0.0.6.sh
   2be126c64489928345e6d5ccd64a89d6a82bc868  gog_loom_1.0.0.5.deb
+  fafe3434913f57f945eb5295a1447b4b58b55516  loom_en_gog_2_20099.sh
   054c74f7cc194b21f342a0c79c6dcd06dabc7e6c  book_of_patterns.pdf
   bf12e5fbb0a11b1c2fd27f0f370e9092b645f747  manual.pdf
 
