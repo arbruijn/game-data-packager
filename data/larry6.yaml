@@ -68,6 +68,8 @@ files:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
   gog_leisure_suit_larry_6_2.0.0.1.sh:
+    unpack:
+      format: zip
     provides:
       - assets
       - svga assets
