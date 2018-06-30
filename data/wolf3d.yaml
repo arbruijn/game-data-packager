@@ -162,7 +162,7 @@ files:
   # demo
   1wolf14.zip?3drealms:
     download:
-      rott-mirrors:
+      3drealms-mirrors:
         path: .
     unpack:
       format: zip

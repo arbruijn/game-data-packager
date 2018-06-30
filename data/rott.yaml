@@ -98,7 +98,7 @@ files:
 
   1rott13.zip?3drealms:
     download:
-      rott-mirrors:
+      3drealms-mirrors:
         path: .
       alioth-mirrors:
         path: .
