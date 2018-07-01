@@ -1,8 +1,8 @@
 game-data-packager (60) UNRELEASED; urgency=medium
 
   * New games:
-    - larry7: Add untested description for Leisure Suit Larry 7: Love
-      for Sail. Thanks to Рома Тенцер (Closes: #902651) [smcv]
+    - larry7: Add Leisure Suit Larry 7: Love for Sail.
+      Thanks to Рома Тенцер (Closes: #902651) [smcv]
   * New languages and versions:
     - rott, wolf3d: Add support for downloading and unpacking the
       Apogee shareware versions [smcv]
@@ -48,8 +48,9 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - descent1: Remove unnecessary provides directive [smcv]
     - tests: Re-test with Python 3.5 if available, to avoid breaking
       the ability to run g-d-p on Debian stable [smcv]
+    - Automatically fall back to SafeLoader if yaml has no CSafeLoader
 
- -- Simon McVittie <smcv@debian.org>  Sat, 30 Jun 2018 19:19:20 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 01 Jul 2018 15:50:36 +0100
 
 game-data-packager (59) unstable; urgency=medium
 
