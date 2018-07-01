@@ -151,11 +151,11 @@ groups:
   11        275dbe1cec69850722da197284b57f86 version
 
  vga assets: |
+  2387      17cd1603be97afff56b6ca6b07688a1d readme
   5754790   3434f03c74ae136ce8cb6b8f2ae87b78 resource.000
   7263      c18d3dd21b5637344f407604bc06d006 resource.map
   377       cbbe51830655cd8abe8dc2cfdb3cb025 resource.mtb
   384       ff96016b21e92df672abe3ca57901fe2 resource.nol
-  2387      17cd1603be97afff56b6ca6b07688a1d readme
 
  svga assets: |
   18520872  699958e370a81cdddb4ac8289f10398d resource.000?svga
@@ -200,6 +200,8 @@ groups:
   465631999 09f667d1230974bd6321bde648de687b gog_leisure_suit_larry_6_2.0.0.1.sh
 
 sha1sums: |
+  f007409ce463da8a1355850570becc2a1761c24e  Leisure Suit Larry 6 - Manual.pdf
+  f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   d7c4779ec96dce3acf1c30d62bf953cba4dff06f  aud/0.map
   3dd081d59734520be3f7a3dac34676d09ae5fff6  aud/130.map
   d4b200651acb44d74b8995cee8ed19b4233886ba  aud/140.map
@@ -264,6 +266,8 @@ sha1sums: |
   a2af422ede14bbf6fcacb84eedd337e0704010fa  aud/850.map
   1df6db9ba81666e89d651620ac66e8e896470c0f  aud/860.map
   e97f735a829e9c09f9dbad521c39798694b3cf76  aud/resource.aud
+  7a2a3a301eb7c20662dec4201f510c02e064b6c6  gog_leisure_suit_larry_6_2.0.0.1.sh
+  f8fc30281f859d1793255c0dda5bc46f7877540b  leisure_suit_larry_6_vga_en_gog_2_20240.sh
   14844cd9eae5cd2363711a4c020cc80f98d2e6b1  patches/0.hep
   e794e4aee965f84bebd4465a305498f1a36e13b1  patches/0.scr
   73b005aae8a136560dbbfac6dcc95237eea297c7  patches/140.hep
@@ -293,25 +297,19 @@ sha1sums: |
   02e25b60a5f16e90ad0f8f3bbd94f6d591ffb77b  patches/860.scr
   2c2b9ce9c4f54483eceee8d6356e7d43b2dde7e0  patches/93.msg
   a22488268b8ed1373df93385d50cb277757bf958  resource.000
+  4b0d6c04541fdd433e1722ebb4ea30ec4beb0925  resource.000?svga
   ab2716c62c28d67713ae1d447fa3ce2ef0a3a04f  resource.cfg
   889374ef008ac1d65c88e66ffa455cf470d5cb27  resource.map
-  72f39aa29c220db4bd53a4a2833ef8e0db08d7de  version
-
+  e391d3b382ff803faa6b38c8ebfbdd6329b2220c  resource.map?svga
   8a694e251d5f68e89cc78726f8bfc9836aaffbe2  resource.sfx
+  2c9fcad0253cfafdbea218111ab83fc0949ad45e  setup_leisure_suit_larry6_2.2.0.18.exe
   d0f08649e3f890550b62476f1c7ca39557f22745  setup_leisure_suit_larry6_vga_2.2.0.18.exe
   53739296cee3bc44ccb489cfdbf5830eae9939b4  setup_leisure_suit_larry6_vga_2.2.0.19.exe
-  f007409ce463da8a1355850570becc2a1761c24e  Leisure Suit Larry 6 - Manual.pdf
-  f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
-  f8fc30281f859d1793255c0dda5bc46f7877540b  leisure_suit_larry_6_vga_en_gog_2_20240.sh
-  7a2a3a301eb7c20662dec4201f510c02e064b6c6  gog_leisure_suit_larry_6_2.0.0.1.sh
-
-  2c9fcad0253cfafdbea218111ab83fc0949ad45e  setup_leisure_suit_larry6_2.2.0.18.exe
-  4b0d6c04541fdd433e1722ebb4ea30ec4beb0925  resource.000?svga
-  e391d3b382ff803faa6b38c8ebfbdd6329b2220c  resource.map?svga
+  72f39aa29c220db4bd53a4a2833ef8e0db08d7de  version
 
 sha256sums: |
-  a66e51f1293ecb57a149d6ba1c4ef3ff4c97209d6fb9fccae4d49cd4a4e92ae8 leisure_suit_larry_6_vga_en_gog_2_20240.sh
   f8b7b93d5aae0e29227c24bfcb22790cec359fe065793942950a07d58c3a76b5 gog_leisure_suit_larry_6_2.0.0.1.sh
+  a66e51f1293ecb57a149d6ba1c4ef3ff4c97209d6fb9fccae4d49cd4a4e92ae8 leisure_suit_larry_6_vga_en_gog_2_20240.sh
   b8fb228cdbaf838ccf9d4fb1c8df1b5fe2e6b056cabb54991f455e0b167e1bb2 patches/0.hep
   8f91179fa898127c426f041bb94d2f4da1fc60be679649a777b7d0e4fa110ff1 patches/0.scr
   089a7f3bf6336de1074f77a2e79af215490fd5deac603eb2e4ce8f6cbce3a64f patches/140.hep
