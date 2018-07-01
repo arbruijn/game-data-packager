@@ -24,6 +24,12 @@ import shutil
 import stat
 import subprocess
 import sys
+import yaml
+
+try:
+    from yaml import CSafeLoader as SafeLoader
+except ImportError:
+    from yaml import SafeLoader
 
 from .paths import DATADIR
 from .version import (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE)
@@ -56,6 +62,10 @@ class TemporaryUmask(object):
 
     def __exit__(self, et, ev, tb):
         os.umask(self.saved_mask)
+
+
+def load_yaml(stream):
+    return yaml.load(stream, Loader=SafeLoader)
 
 
 def mkdir_p(path):

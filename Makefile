@@ -79,7 +79,7 @@ $(copyright) $(dot_in): out/%: data/% out/CACHEDIR.TAG
 
 $(json_from_data): out/vfs/%.json: data/%.yaml tools/compile_yaml.py out/CACHEDIR.TAG
 	@mkdir -p out/vfs
-	$(PYTHON) tools/compile_yaml.py $< $@
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/compile_yaml.py $< $@
 
 out/vfs.zip: $(json_from_data)
 	rm -f out/vfs.zip
@@ -325,7 +325,7 @@ $(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-gro
 		$<
 
 $(launcher_json): out/launch-%.json: out/launch-%.yaml
-	$(PYTHON) tools/yaml2json.py $< $@
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/yaml2json.py $< $@
 
 $(desktop) $(patsubst %.json,%.yaml,$(launcher_json)): out/%: runtime/%.in out/CACHEDIR.TAG
 	PYTHONPATH=. $(PYTHON) tools/expand_vars.py $< $@

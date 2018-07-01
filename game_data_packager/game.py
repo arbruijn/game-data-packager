@@ -28,13 +28,11 @@ import re
 import sys
 import zipfile
 
-import yaml
-
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
 from .packaging import (NoPackaging)
 from .paths import (DATADIR)
-from .util import ascii_safe
+from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
 
 logger = logging.getLogger(__name__)
@@ -735,9 +733,7 @@ class GameData(object):
         logger.debug('loading full data')
 
         if self.yaml_file is not None:
-            data = yaml.load(
-                open(self.yaml_file, encoding='utf-8'),
-                Loader=yaml.CSafeLoader)
+            data = load_yaml(open(self.yaml_file, encoding='utf-8'))
 
             for group_name, group_data in sorted(
                     data.get('groups', {}).items()):
@@ -1237,11 +1233,9 @@ def load_game(progress, filename, content, name=None, yaml_file=None):
                 name = name[:len(name) - 5]
 
             if yaml_file is not None:
-                data = yaml.load(
-                    open(yaml_file, encoding='utf-8'),
-                    Loader=yaml.CSafeLoader)
+                data = load_yaml(open(yaml_file, encoding='utf-8'))
             elif filename.endswith('.yaml'):
-                data = yaml.load(content, Loader=yaml.CSafeLoader)
+                data = load_yaml(content)
             else:
                 data = json.loads(content)
 
