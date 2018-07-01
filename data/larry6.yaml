@@ -31,6 +31,7 @@ packages:
     - svga assets
     doc:
     - Leisure Suit Larry 6 - Manual.pdf
+    - README.TXT
 
   larry-doc:
     longname: "Leisure Suit Larry Hits and Misses booklet"
@@ -77,6 +78,7 @@ files:
       - svga assets
       - Leisure Suit Larry 6 - Manual.pdf
       - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+      - README.TXT
 
 groups:
  assets: |
@@ -158,8 +160,37 @@ groups:
  svga assets: |
   18520872  699958e370a81cdddb4ac8289f10398d resource.000?svga
   8872      278d4b7b548a805ba5fbfaea04d61d63 resource.map?svga
+  4786      187f649b8043de244db794718ad6264a patches/0.hep
+  8460      699fb56dba3e7e58c42f064b1635871b patches/0.scr
+  2102      6d8f439a86d2c4ff1c0e639001705c97 patches/140.hep
+  6552      583b5fd5fe9d45cc0a0ab72ff148d4d8 patches/140.scr
+  1352      52cda791c1fb82b8bbbb77d1de7d01b8 patches/260.hep
+  1040      0c4613340bab22c00105a34bd48ce3bb patches/260.scr
+  2976      a61377445a727aee1db3ddc0c4a59ccb patches/280.hep
+  4428      597311eaba4595553e30eb86891fd3c3 patches/280.scr
+  348       19b42d31b308154f352c58900581ce35 patches/3250.snd
+  6110      9761c10d2c3f892d4099261526c5fb27 patches/330.hep
+  14898     84871feac1c9056662110369fe84891f patches/330.scr
+  314       a2f6f4a39adc09fe01e5ec836402f5e8 patches/331.hep
+  1336      dad6da8154089d78b3172afed5f95f9e patches/331.scr
+  4392      b7b7880cd720bc205dbe49642bf3a2a5 patches/380.hep
+  8758      de8c4dfa9d0d115291691176cd7139ef patches/380.scr
+  4786      ac8ece9f046bc9054602400072e22fac patches/510.hep
+  14888     c386a11f43d120fd607f280a819c5909 patches/510.scr
+  2754      8fecb90c4333393a56948b783e0939b7 patches/600.hep
+  7458      8c03e9492905728da99fab67786d97b5 patches/600.scr
+  4038      2f19a255f6702ae069c00615117bce08 patches/620.hep
+  13412     e69ff3fb3878428e9fa72e4340ee1498 patches/620.scr
+  1256      41353e1421f406609f365680ebf9a0de patches/650.hep
+  3370      c136d21c413c5970f1ff61592c4d15fb patches/650.scr
+  1526      1d30e8b77c8d016f952f782dd5742b2e patches/840.hep
+  3282      7a00fb5985031d240e1eaeaac365364e patches/840.scr
+  2862      0855f9f4243fb467ddd33fd6d24eeefa patches/860.hep
+  9512      4ca223cac19191c46ecd803d928c9a59 patches/860.scr
+  340       26aaeca64a886568865b967113249c9a resource.cfg
 
  gog packaging: |
+  5503      a745e4ac750f27fff9905ce1160c6fae README.TXT
   964895    bcf41711544685c9b5365311f839619f Leisure Suit Larry 6 - Manual.pdf
   8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
   404934784 373cc731980938602a79bd9220a56040 setup_leisure_suit_larry6_vga_2.2.0.18.exe
@@ -233,8 +264,36 @@ sha1sums: |
   a2af422ede14bbf6fcacb84eedd337e0704010fa  aud/850.map
   1df6db9ba81666e89d651620ac66e8e896470c0f  aud/860.map
   e97f735a829e9c09f9dbad521c39798694b3cf76  aud/resource.aud
+  14844cd9eae5cd2363711a4c020cc80f98d2e6b1  patches/0.hep
+  e794e4aee965f84bebd4465a305498f1a36e13b1  patches/0.scr
+  73b005aae8a136560dbbfac6dcc95237eea297c7  patches/140.hep
+  ee21e79a3d61f141b327f30de7d1024a513a0f3b  patches/140.scr
+  25c0bfd37dbfc2694a5dfe8cd9c2b8f3140fc308  patches/260.hep
+  41f005512858afc79eb31074eb9b126c1147f629  patches/260.scr
+  5d5ff5ab570ba71dd1b0f7adb82326b8978b816e  patches/280.hep
+  9e120a69144b18bcd4d92e58aeea775f48896535  patches/280.scr
+  a9120679881018f8497add2a795eebbadbdfa9b0  patches/3250.snd
+  bc32e1be893152a10e3b5364bf9a1596e4170520  patches/330.hep
+  1509923f3e486be7f122a61bfb2a4e712c3fcd9d  patches/330.scr
+  51a20bb29ac48173a3c9fce823017cd477e92178  patches/331.hep
+  7450205474e1a947c23bd354162cf0755cd8940a  patches/331.scr
+  6e5b644e031dd7366c69157daeffc6160b2525dc  patches/380.hep
+  1c4e783bc83393846528f691a14bd503f25115cc  patches/380.scr
+  76b496b3ee33fd3ab9c8364be7c721cf610b3ba6  patches/510.hep
+  32acc08db2a8cc2865b52df14c189fd6ba2afe14  patches/510.scr
+  a02034f0377b1f743bdc5c2036ec12f717cb487b  patches/600.hep
+  31af7e3ba54176a49c7214207d3e864657fc502f  patches/600.scr
+  dc44483f7372791865ed7571468c6499e3a8ce32  patches/620.hep
+  b73b516f853d378f91a1e761ddc20657af640c4a  patches/620.scr
+  8429501d5ff02660004c0b539024ac99dd18e581  patches/650.hep
+  259ec9ee22c915e23dba5dad0b4a2304c41b73b1  patches/650.scr
+  bd68186b0cb1272399aa6179e677035e8c15c461  patches/840.hep
+  d2f9a344dd24eb92e2e373a0bb368efe587c1174  patches/840.scr
+  b1bfbe33a8e26736d4b9536bf7856f00d22d97d7  patches/860.hep
+  02e25b60a5f16e90ad0f8f3bbd94f6d591ffb77b  patches/860.scr
   2c2b9ce9c4f54483eceee8d6356e7d43b2dde7e0  patches/93.msg
   a22488268b8ed1373df93385d50cb277757bf958  resource.000
+  ab2716c62c28d67713ae1d447fa3ce2ef0a3a04f  resource.cfg
   889374ef008ac1d65c88e66ffa455cf470d5cb27  resource.map
   72f39aa29c220db4bd53a4a2833ef8e0db08d7de  version
 
@@ -253,6 +312,35 @@ sha1sums: |
 sha256sums: |
   a66e51f1293ecb57a149d6ba1c4ef3ff4c97209d6fb9fccae4d49cd4a4e92ae8 leisure_suit_larry_6_vga_en_gog_2_20240.sh
   f8b7b93d5aae0e29227c24bfcb22790cec359fe065793942950a07d58c3a76b5 gog_leisure_suit_larry_6_2.0.0.1.sh
+  b8fb228cdbaf838ccf9d4fb1c8df1b5fe2e6b056cabb54991f455e0b167e1bb2 patches/0.hep
+  8f91179fa898127c426f041bb94d2f4da1fc60be679649a777b7d0e4fa110ff1 patches/0.scr
+  089a7f3bf6336de1074f77a2e79af215490fd5deac603eb2e4ce8f6cbce3a64f patches/140.hep
+  c6993dc58e9967eb700acf985fbb014bb1fde5fdb4715d51e0ebd34938fa950e patches/140.scr
+  99cd2f685044869e8ab4d51fc42757853d9db15ca24d0869f70326a4e1998754 patches/260.hep
+  fa1662cd57ececf7a072f0753151eedcc8e8eb981909b030e30b7dbeefa58ac7 patches/260.scr
+  1ecfa043f18a692e7b71b301264b95c42c4a81e351f529e81be4abd14030027c patches/280.hep
+  b8f60688e67d3a0aa38a12eaf55e41af717c60776aa225e9a5692243c97b7362 patches/280.scr
+  a2868962ab674d1eea532eeb19bdddf22c2b079588a78c5e41752113bc07fb8a patches/3250.snd
+  7f7a3a767ec33704f682b9c535e5222225478765d6690304f345dce00e71d1e3 patches/330.hep
+  ace32e36be4f1ebc206460d63f6c4477c60d0243a20030a374ffa816711d27b5 patches/330.scr
+  e61fd69ae3cff13ba1a7bf07d0f5926998347b96121293d16bec67ac03aaa8f6 patches/331.hep
+  c9bc5340902cf71454ac590b0869f6938868bf1e8ce73764531a9609f6040212 patches/331.scr
+  0ccf99d2405694c5b4299b803153cb4f34c19716fe27a594a9bcff8ffa76a92f patches/380.hep
+  2b8bdb43141e8519b68299c47ce957266ece52e8fcf1c0e293329016f765a0df patches/380.scr
+  31cd26bfc793c28dddea8472da8fbeb28eec7714e4f31f01a7378ccc10f14730 patches/510.hep
+  9c6d53cdca2286c4e2f62b6a063c1e37a029a3b68147c3c3f0886845b3fa9f22 patches/510.scr
+  6f0766948e0527af0957af20beb65d018382880353c2e94767915db1fe07020b patches/600.hep
+  2927666a23253fadb72da101a26911de0a43358dbbfdcbbd23400916ea594e3d patches/600.scr
+  a90649b51e270826db42e8c77e452df9b93fb555915b50c3cbf73aa7aeab4938 patches/620.hep
+  2ab1b856fc4247ae30fd052446cf7e200869a369eb952fb1e85af7565f9e0ed0 patches/620.scr
+  6f231cb44b81f98f96e99099b55a131490994d6546ee2a5d8d3f729af88720ad patches/650.hep
+  f9d152ddb2b0555e18af0ff82d6a8892695652777db1c300036b3523a95e3df4 patches/650.scr
+  f69b621bb8957bd7eef652592be5209c109f08343208f90c2d3331365ff0326f patches/840.hep
+  d0045fdaee5f8885917237c472a73ecf01d722e6db2cd8cef244ad29131a0f56 patches/840.scr
+  634f1284ca003d97ee6b893bfaa518ce785bd841c770bb38c933293a63a0d064 patches/860.hep
+  3203ccdca31cc4c73fb14a11f340da38c9857214b136a2ad83310930b08b9410 patches/860.scr
+  fe81e85bd12486937ea6267a9e2edb93d66881466d74b59212d3542a1abdacba patches/93.msg
+  fc8634c8d014f122e5a444889bcbbb184e9748eb6ed4032ea1c2037d2af6b4c4 resource.cfg
   624897a0e82a7de0bad84bd49f80d812cad235365d85432b4f3b20bee2f5557f resource.sfx
 
 ...
