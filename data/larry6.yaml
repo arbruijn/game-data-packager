@@ -17,6 +17,8 @@ packages:
     install:
     - assets
     - vga assets
+    symlinks:
+      $install_to/sfx/resource.sfx: $install_to/resource.sfx
     doc:
     - Leisure Suit Larry 6 - Manual.pdf
 
@@ -145,7 +147,7 @@ groups:
   5973      be6b9872a2da486b58beb331697087f6 patches/93.msg
   377       cbbe51830655cd8abe8dc2cfdb3cb025 resource.mtb
   384       ff96016b21e92df672abe3ca57901fe2 resource.nol
-  7482184   8d284d70d11327ec6f6acee8bd4ca0fb sfx/resource.sfx
+  7482184   8d284d70d11327ec6f6acee8bd4ca0fb resource.sfx
   11        275dbe1cec69850722da197284b57f86 version
 
  vga assets: |
@@ -234,9 +236,9 @@ sha1sums: |
   2c2b9ce9c4f54483eceee8d6356e7d43b2dde7e0  patches/93.msg
   a22488268b8ed1373df93385d50cb277757bf958  resource.000
   889374ef008ac1d65c88e66ffa455cf470d5cb27  resource.map
-  8a694e251d5f68e89cc78726f8bfc9836aaffbe2  sfx/resource.sfx
   72f39aa29c220db4bd53a4a2833ef8e0db08d7de  version
 
+  8a694e251d5f68e89cc78726f8bfc9836aaffbe2  resource.sfx
   d0f08649e3f890550b62476f1c7ca39557f22745  setup_leisure_suit_larry6_vga_2.2.0.18.exe
   53739296cee3bc44ccb489cfdbf5830eae9939b4  setup_leisure_suit_larry6_vga_2.2.0.19.exe
   f007409ce463da8a1355850570becc2a1761c24e  Leisure Suit Larry 6 - Manual.pdf
@@ -251,6 +253,7 @@ sha1sums: |
 sha256sums: |
   a66e51f1293ecb57a149d6ba1c4ef3ff4c97209d6fb9fccae4d49cd4a4e92ae8 leisure_suit_larry_6_vga_en_gog_2_20240.sh
   f8b7b93d5aae0e29227c24bfcb22790cec359fe065793942950a07d58c3a76b5 gog_leisure_suit_larry_6_2.0.0.1.sh
+  624897a0e82a7de0bad84bd49f80d812cad235365d85432b4f3b20bee2f5557f resource.sfx
 
 ...
 
