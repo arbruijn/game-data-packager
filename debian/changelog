@@ -36,7 +36,8 @@ game-data-packager (60) UNRELEASED; urgency=medium
       should allow archives with language not "english" to be unpacked
       [smcv]
   * Internal changes:
-    - Drop support for innoextract < 1.5
+    - Drop support for innoextract < 1.5, which is older than Debian
+      stable [smcv]
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.1.4 [smcv]
     - d/copyright: Add Disclaimer describing why this package is not
@@ -50,6 +51,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - tests: Re-test with Python 3.5 if available, to avoid breaking
       the ability to run g-d-p on Debian stable [smcv]
     - Automatically fall back to SafeLoader if yaml has no CSafeLoader
+      [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 01 Jul 2018 15:50:36 +0100
 
