@@ -27,7 +27,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - freespace2: Host a copy of the necessary extra files on
       game-data-packager.debian.net [smcv]
     - quake4 AppArmor profile: Sync up with quake3 [smcv]
-    - Remove details of defunct mirrors on Alioth [smcv]
+    - Remove details of defunct mirrors on Alioth (Closes: #911788) [smcv]
     - integration test: Correctly skip tests if file was not
       downloaded and no mirror was provided [smcv]
     - make-template: Fix various issues around --template, which imports
