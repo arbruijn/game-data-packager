@@ -83,11 +83,18 @@ files:
     provides:
       - data1/pak1.pak?v1.11
 
+  hexen2demo_nov1997-linux-i586.tgz?20181104:
+    download: http://sourceforge.net/project/downloading.php?group_id=124987&filename=hexen2demo_nov1997-linux-i586.tgz
+    provides:
+      - data1/pak0.pak?demo
+      - HEXEN II SUBLICENSE.doc
+    unpack:
+      format: tar.gz
+
   # Timestamps comes from here:
   # tar xzvfO hexen2demo_nov1997-linux-i586.tgz hexen2demo_nov1997/docs/CHANGES | head
 
   hexen2demo_nov1997-linux-i586.tgz?20160110:
-    download: http://sourceforge.net/project/downloading.php?group_id=124987&filename=hexen2demo_nov1997-linux-i586.tgz
     provides:
     - data1/pak0.pak?demo
     - HEXEN II SUBLICENSE.doc
@@ -123,6 +130,7 @@ size_and_md5: |
   27750257 8e598d82bf53436ed7a0e133aa4b9f09 data1/pak0.pak?demo
   30208    f610eb93304c4cd2cdce97bdb9140e4e HEXEN II SUBLICENSE.doc
   15334912 d058ecd35e419a5b8bdf17003a006843 h2demoupd.exe
+  13422252 a783d37b21863fb0190af234edb1c050 hexen2demo_nov1997-linux-i586.tgz?20181104
   19585198 b486f7b7a01b359ad801eac9486ba25f hexen2demo_nov1997-linux-i586.tgz?20130315
   13419798 7257d7b5f366c7bbf7328c6fb8160008 hexen2demo_nov1997-linux-i586.tgz?20160110
   3703846  4efd730fdd7d0496f320c40caa19b8b7 gamedata-all-1.29a.tgz
@@ -141,6 +149,7 @@ sha1sums: |
   1aadeaf00dc72726e03bcfeb2fa0af93107852a7  HEXEN II SUBLICENSE.doc
   dcb5ab7c92352a8af4975151bd089354723d9417  h2demoupd.exe
   1633010f5c33afcf00931425d7d190eaffeed579  hexen2demo_nov1997-linux-i586.tgz?20130315
+  7e850c6a28fe44a2cd4890fcab045486463bfcba  hexen2demo_nov1997-linux-i586.tgz?20181104
   75c6476fdb91ce8e56ca7e4f7f3068fc671477e0  gamedata-all-1.29a.tgz
   d14ee80d5c0224230888bd27f697ad59a78a441b  patchdat/data1/data1pk0.xd3
   e9cc009c8ac2b9795e7fcd3f60f794470e0c7f56  patchdat/data1/data1pk1.xd3
@@ -155,6 +164,7 @@ sha256sums: |
   b9841c4b9c2de220d393ab06650779782cdb905f4721367607abf1dd56316da4  HEXEN II SUBLICENSE.doc
   b349824ba09ddf0e95ca8a0f1783640d745c560b67da20a9cc31d1e816e63ab8  h2demoupd.exe
   f1f5ec95a33ca6a81eb27034b82b3c76d29004585baf6cfa2a1a21ab089b7ae1  hexen2demo_nov1997-linux-i586.tgz?20130315
+  2df15cde0128b7a036e71995e068ca853f13be8e2b591caac140025d66643fc0  hexen2demo_nov1997-linux-i586.tgz?20181104
   f3a8e43d786176599c5b9b1651315f76a6d4391b181d694657796b6e2c6ed646  gamedata-all-1.29a.tgz
   deba9d41e95ad76e2d4623b99125f3fea01f48bd9fb55ff168caa717afa04189  patchdat/data1/data1pk0.xd3
   731e2c81541d246c6d7fc2e8972f1c021dfc75479ea70dc1b62f773d6ec42aa7  patchdat/data1/data1pk1.xd3
