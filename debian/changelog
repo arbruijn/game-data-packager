@@ -39,7 +39,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - Drop support for innoextract < 1.5, which is older than Debian
       stable [smcv]
     - Replace more anonscm.debian.org URLs with salsa.debian.org [smcv]
-    - Declare compliance with Debian Policy 4.1.4 [smcv]
+    - Declare compliance with Debian Policy 4.2.1 [smcv]
     - d/copyright: Add Disclaimer describing why this package is not
       part of Debian [smcv]
     - unpack, util: Adjust whitespace, mostly with autopep8 [smcv]
