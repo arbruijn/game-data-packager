@@ -1,4 +1,4 @@
-game-data-packager (60) UNRELEASED; urgency=medium
+game-data-packager (60) unstable; urgency=medium
 
   * New games:
     - larry7: Add Leisure Suit Larry 7: Love for Sail.
@@ -53,7 +53,7 @@ game-data-packager (60) UNRELEASED; urgency=medium
     - Automatically fall back to SafeLoader if yaml has no CSafeLoader
       [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 01 Jul 2018 15:50:36 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 04 Nov 2018 20:18:38 +0000
 
 game-data-packager (59) unstable; urgency=medium
 
