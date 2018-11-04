@@ -2,7 +2,7 @@ game-data-packager (61) UNRELEASED; urgency=medium
 
   * New languages and versions:
     - hexen2: Add yet another repacked version of
-      hexen2demo_nov1997-linux-i586.tgz [smcv]
+      hexen2demo_nov1997-linux-i586.tgz (LP: #1781449) [smcv]
   * Bug fixes:
     - lgeneral: Fix arguments of prepare_packages() [smcv]
 
