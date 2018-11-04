@@ -1,3 +1,12 @@
+game-data-packager (62) UNRELEASED; urgency=medium
+
+  * New games:
+    - jazz-jackrabbit: Add the Jazz Jackrabbit Collection, as published
+      on GOG, for use with the openjazz package.
+      Thanks to Fabian Greffrath (Closes: #902775) [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Sun, 18 Nov 2018 11:25:42 +0000
+
 game-data-packager (61) unstable; urgency=medium
 
   * New languages and versions:
