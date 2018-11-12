@@ -5,3 +5,7 @@ Restrictions: allow-stderr, x-gdp-memory-hungry
 Tests: check-syntax deb hashed-file integration rpm umod
 Depends: game-data-packager
 Restrictions: allow-stderr
+
+Tests: integration
+Depends: game-data-packager, python3-gi
+Restrictions: allow-stderr
