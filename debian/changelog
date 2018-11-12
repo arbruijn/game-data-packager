@@ -1,4 +1,4 @@
-game-data-packager (61) UNRELEASED; urgency=medium
+game-data-packager (61) unstable; urgency=medium
 
   * New languages and versions:
     - hexen2: Add yet another repacked version of
@@ -10,7 +10,7 @@ game-data-packager (61) UNRELEASED; urgency=medium
     - d/control: Suggest python3-gi, required (along with
       gir1.2-gdkpixbuf-2.0) to resize icons for some games [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 04 Nov 2018 23:12:15 +0000
+ -- Simon McVittie <smcv@debian.org>  Mon, 12 Nov 2018 20:58:10 +0000
 
 game-data-packager (60) unstable; urgency=medium
 
