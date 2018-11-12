@@ -7,6 +7,8 @@ game-data-packager (61) UNRELEASED; urgency=medium
     - lgeneral: Fix arguments of prepare_packages() [smcv]
     - quake: Fix detection of aopfm when launching Quake [smcv]
     - d/tests/integration: Require python3-gi [smcv]
+    - d/control: Suggest python3-gi, required (along with
+      gir1.2-gdkpixbuf-2.0) to resize icons for some games [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 04 Nov 2018 23:12:15 +0000
 

@@ -53,6 +53,7 @@ Suggests:
  lhasa | jlha-utils | lzh-archiver,
  make,
  p7zip-full,
+ python3-gi,
  steam,
  steamcmd,
  unace-nonfree,
