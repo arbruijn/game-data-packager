@@ -31,6 +31,7 @@ packages:
     - map.pdf
     - manual.pdf
     - manual_addon.pdf
+    - multilingual documentation
     - readme_patch.txt
     license:
     - readme.txt
@@ -44,9 +45,19 @@ files:
     - assets
     - documentation
 
+  baldur_s_gate_the_original_saga_gog_3_23532.sh:
+    unpack:
+      format: zip
+    provides:
+      - assets
+      - documentation
+      - license
+      - multilingual documentation
+
 groups:
  archives: |
   2093289167 db423fb2d41ea1f844cec141e6396a9b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
+  2137740939 f1750a05b52a5c8bb4810f0dbdb92091 baldur_s_gate_the_original_saga_gog_3_23532.sh
  assets: |
   842       e5526c907bb56ec72f8e6cf4eb30fc2e Baldur.ini
   1324      aac81dc6e797e52c86090027b266f355 Characters/cleric.chr
@@ -889,11 +900,31 @@ groups:
   45793     36e0eb32a9ce74e3460280637e0b9516 readme.txt
   15758     30a075eef52f6edc315655ef25a7a50e readme_totsc.txt
   79681     0629deab9d54b90c35860b962bf256da readme_patch.txt
+ multilingual documentation:
+    doc: true
+    group_members: |
+      1760738   4ab07d80d11ecdf8d44b36cde3b45d33 french/MANUAL.PDF
+      3193649   7b5a79a696155b4ef9e23bd0c61e94aa french/MANUAL_addon.PDF
+      53915     ec4a465b8cf4426b8c66128e1f27ba62 french/Readme.txt
+      18826     c9dde5f20b01fd9e770e272538880c19 french/Readme_totsc.txt
+      101888    1cfed68618188a8542dd50a2b22c9ab9 german/Manual.doc
+      35361     a9a9d138496ed13ad54815d8131fe155 german/Readme.txt
+      24725     39a08d9e2064454ffa10c1c0519c06f0 german/Readme_totsc.txt
+      194       d2877454468d6d05c3f1f986d104a487 installer_readme.txt
+      10367375  4125a9162e7e542999a6d9fd27dc8564 polish/MANUAL.PDF
+      1485558   7c19e0219077ff44e7e6badedb8263a9 polish/MANUAL_addon.PDF
+      39488     fc708bbc8d584d6c21463616b5af9e68 polish/Readme.txt
+      11845     2d3055bb3cb422a5c660178be8c98eaf polish/Readme_totsc.txt
+      6545      65502ea21ed0997b0594095811e138d8 russian/README_TOTSC.TXT
+      57076     bdcc219a6b56aa2e0dd566407fe0e303 russian/Readme.txt
+      57066     d96382ac06ea51bd4aa5dcb6240f6328 russian/Readme_patch.txt
+      10580569  08ad97674801aeecdb8485854b40200f russian/manual.pdf
  license: |
   84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
   389       dc9b6ecd19a14a54a628edaaf23733bf LICENSE
 
 sha1sums: |
+  3f77d56c2ccf18236d230b2d69df93edce8c02a4  baldur_s_gate_the_original_saga_gog_3_23532.sh
   ba6b0f1cb1eec8e8fcba96d71f6eba066de3254b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
   dc9b2590ae6a7576a4e12d9b8ab5ade231517e09  Chitin.key
   eb5366c89188bf3c87408287850bd1330da9c389  MPSave/888888888-Mission-Pack-Save/Baldur.bmp
@@ -1576,5 +1607,25 @@ sha1sums: |
   2d0c3d821b426caba088f8e143f692e145921916  readme_totsc.txt
   748712fb9565db4091022ac96778ba827c72b640  readme_patch.txt
   9bbbd95ea69603f499205f191935bc0581523067  End User License Agreement.txt
+  ad11a8fa92d8a29ca62c8b22aa8533fdb7ee90fe french/MANUAL.PDF
+  6a37d472c3c67cea59b41667dfcadb4b0e5a687b french/MANUAL_addon.PDF
+  6bc94063b055e2bf28c1fee9599e1d87de81bc90 french/Readme.txt
+  9a16c45fb7aed00bc038958b8f7d4433d240436e french/Readme_totsc.txt
+  53c7d599abfdb943f32beabc158cfcff6254bd46 german/Manual.doc
+  c48dee89839630ad2cd0f0691b5fbb08dcc0a93c german/Readme.txt
+  408922fb7c230f5447f0550b1fde07127191bf53 german/Readme_totsc.txt
+  f0e12877315b3a0d80b9fbc19a427480a7e82fa7 installer_readme.txt
+  c0ce238c54c818d201e87c88e32d1a66f2400f6c polish/MANUAL.PDF
+  b8abeb1db4e2491d788cb898201fa6f0fbe54498 polish/MANUAL_addon.PDF
+  65cacfa81c88d5b8577a42ddbc18af9d14b7d7c6 polish/Readme.txt
+  e5dc1df1fccbb6b83927840226b3d4c098e20c2d polish/Readme_totsc.txt
+  99372ee1ccb9004dd018c64dd4dd930118ddfbbc russian/README_TOTSC.TXT
+  3229fdf124c411049334fb491206814fe2f81608 russian/Readme.txt
+  e534135c0c59cbf19acdf466eba116f303252046 russian/Readme_patch.txt
+  9c410d33ec58c224e20a8204ff9da3705a52e77e russian/manual.pdf
+
+sha256sums: |
+  64f5b2274bd0ffc2fdfa307444ac3a8b6e21774341d947c8bc75a2bc9f25a5dd baldur_s_gate_the_original_saga_gog_3_23532.sh
+
 ...
 # vim:set sw=2 sts=2 et:
