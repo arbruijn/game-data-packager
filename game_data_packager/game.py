@@ -273,6 +273,13 @@ class GameData(object):
         if gog_url and not gog_removed:
             self.url_gog = 'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
 
+    def __repr__(self):
+        return '<%s.%s %r>' % (
+            __name__,
+            self.__class__.__name__,
+            self.shortname,
+        )
+
     def edit_help_text(self):
         help_text = ''
 
