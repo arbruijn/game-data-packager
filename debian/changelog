@@ -5,8 +5,8 @@ game-data-packager (62) UNRELEASED; urgency=medium
       on GOG, for use with the openjazz package.
       Thanks to Fabian Greffrath (Closes: #902775) [smcv]
   * New languages and versions:
-    - teenagent: Add support for new GOG installer.
-      Thanks to Roma Tentser (Closes: #913931) [smcv]
+    - planescape-torment, teenagent: Add support for new GOG installers.
+      Thanks to Roma Tentser (Closes: #913931, #913938) [smcv]
   * Bug fixes:
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
