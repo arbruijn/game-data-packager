@@ -4,6 +4,9 @@ game-data-packager (62) UNRELEASED; urgency=medium
     - jazz-jackrabbit: Add the Jazz Jackrabbit Collection, as published
       on GOG, for use with the openjazz package.
       Thanks to Fabian Greffrath (Closes: #902775) [smcv]
+  * Bug fixes:
+    - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
+      [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 18 Nov 2018 11:25:42 +0000
 

@@ -173,10 +173,10 @@ files:
     download:
       apogee-mirrors:
         path: .
-      unpack:
-        format: zip
-      provides:
-        - WOLF.1
+    unpack:
+      format: zip
+    provides:
+      - WOLF.1
 
   WOLF.1:
     unpack:
