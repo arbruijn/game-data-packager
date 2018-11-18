@@ -189,7 +189,7 @@ class WantedFile(HashedFile):
         self.doc = False
         self._distinctive_name = None
         self.distinctive_size = False
-        self.download = None
+        self._download = None
         self.executable = False
         self.filename = name.split('?')[0]
         self.ignorable = False
@@ -216,6 +216,28 @@ class WantedFile(HashedFile):
     @distinctive_name.setter
     def distinctive_name(self, value):
         self._distinctive_name = value
+
+    @property
+    def download(self):
+        return self._download
+    @download.setter
+    def download(self, value):
+        if isinstance(value, dict):
+            for mirror_list, details in value.items():
+                for k in details:
+                    assert k in ('path', 'name'), (self, value, k)
+
+        elif isinstance(value, str):
+            assert value.startswith(
+                ('http://', 'https://', 'ftp://')
+            ), (self, value)
+
+        elif value is not None:
+            raise AssertionError(
+                '%r.download not None, str or dict: %r',
+                self, value)
+
+        self._download = value
 
     @property
     def install_to(self):
