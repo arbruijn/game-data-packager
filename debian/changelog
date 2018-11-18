@@ -5,9 +5,10 @@ game-data-packager (62) UNRELEASED; urgency=medium
       on GOG, for use with the openjazz package.
       Thanks to Fabian Greffrath (Closes: #902775) [smcv]
   * New languages and versions:
-    - baldurs-gate-1, planescape-torment, teenagent: Add support for
-      new GOG installers.
-      Thanks to Roma Tentser (Closes: #913931, #913938, #913939) [smcv]
+    - baldurs-gate-1, baldurs-gate-2, planescape-torment, teenagent:
+      Add support for new GOG installers.
+      Thanks to Roma Tentser
+      (Closes: #913931, #913937, #913938, #913939) [smcv]
   * Bug fixes:
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
