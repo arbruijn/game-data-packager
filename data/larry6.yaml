@@ -9,6 +9,7 @@ genre: Adult Humor
 
 packages:
   larry6-data:
+    provides: larry-series-data
     version: '1.000.000'
     gameid: lsl6-cd
     gog:
@@ -23,6 +24,7 @@ packages:
     - Leisure Suit Larry 6 - Manual.pdf
 
   larry6-svga-data:
+    provides: larry-series-data
     gameid: lsl6hires
     engine: scummvm (>= 2.0.0)
     version: '1.000.000'
@@ -37,8 +39,7 @@ packages:
     longname: "Leisure Suit Larry Hits and Misses booklet"
     copyright: © 1987-1994 Sierra On-Line
     section: doc
-    depends:
-      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
+    expansion_for: larry-series-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 

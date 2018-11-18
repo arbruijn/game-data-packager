@@ -19,7 +19,9 @@ help_text: |
 
 packages:
   larry1-ega-data:
-    provides: larry1-data
+    provides:
+      - larry1-data
+      - larry-series-data
     better_version: larry1-en-data
     gog:
       url: leisure_suit_larry
@@ -31,7 +33,9 @@ packages:
     - Leisure Suit Larry 1 - Manual.pdf
 
   larry1-en-data:
-    provides: larry1-data
+    provides:
+      - larry1-data
+      - larry-series-data
     longname: "Leisure Suit Larry in the Land of the Lounge Lizards (VGA)"
     version: '2.0'
     gameid: lsl1sci
@@ -48,9 +52,7 @@ packages:
     longname: "Leisure Suit Larry Hits and Misses booklet"
     copyright: © 1987-1994 Sierra On-Line
     section: doc
-    expansion_for: larry1-data
-    depends:
-      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
+    expansion_for: larry-series-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
