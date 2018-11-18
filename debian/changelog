@@ -7,6 +7,7 @@ game-data-packager (62) UNRELEASED; urgency=medium
   * Bug fixes:
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
+    - rott, wolf3d: Fix download of shareware versions [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 18 Nov 2018 11:25:42 +0000
 
