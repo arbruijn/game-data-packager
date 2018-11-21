@@ -10,11 +10,18 @@ game-data-packager (62) UNRELEASED; urgency=medium
       Thanks to Roma Tentser
       (Closes: #913931, #913937, #913938, #913939) [smcv]
   * Bug fixes:
+    - larry series: Stop treating larry-doc as an expansion; add a new
+      documentation package type instead, and don't create .desktop files
+      for those (Closes: #913911)
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
     - rott, wolf3d: Fix download of shareware versions [smcv]
+  * Internal changes:
+    - tests/integration: Start to add a self-contained integration test.
+      The old integration test is still present for now, but has been
+      renamed to download_shareware. [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 18 Nov 2018 11:25:42 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 21 Nov 2018 10:43:44 +0000
 
 game-data-packager (61) unstable; urgency=medium
 
