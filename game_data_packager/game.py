@@ -295,7 +295,7 @@ class GameData(object):
                     longname += ' (%dCD)' % disks
                 game_type = { 'demo' : 1,
                               'full' : 2,
-                              'expansion' : 3}.get(package.type)
+                              'expansion' : 3 }.get(package.type, 4)
                 help.append({ 'type' : game_type,
                               'year' : package.copyright or self.copyright,
                               'name' : package.name,
