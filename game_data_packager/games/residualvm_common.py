@@ -70,7 +70,7 @@ class ResidualvmTask(PackagingTask):
 
     def fill_extra_files(self, package, destdir):
         super(ResidualvmTask, self).fill_extra_files(package, destdir)
-        if package.type == 'expansion':
+        if package.type not in ('demo', 'full'):
             return
 
         icon = package.name
