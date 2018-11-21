@@ -10,8 +10,6 @@ game-data-packager (62) UNRELEASED; urgency=medium
       Thanks to Roma Tentser
       (Closes: #913931, #913937, #913938, #913939) [smcv]
   * Bug fixes:
-    - larry6: Don't create a .desktop file for larry-doc
-      (Closes: #913911) [smcv]
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
     - rott, wolf3d: Fix download of shareware versions [smcv]

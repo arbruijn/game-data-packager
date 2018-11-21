@@ -9,7 +9,6 @@ genre: Adult Humor
 
 packages:
   larry2-data:
-    provides: larry-series-data
     gog:
       url: leisure_suit_larry
       game: leisure_suit_larry_2_looking_for_love_in_several_wrong_places
@@ -23,7 +22,9 @@ packages:
     longname: "Leisure Suit Larry Hits and Misses booklet"
     copyright: © 1987-1994 Sierra On-Line
     section: doc
-    expansion_for: larry-series-data
+    expansion_for: larry2-data
+    depends:
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 

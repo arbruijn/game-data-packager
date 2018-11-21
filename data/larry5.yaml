@@ -14,9 +14,7 @@ help_text: |
 packages:
   larry5-en-data:
     version: '1.000'
-    provides:
-      - larry5-data
-      - larry-series-data
+    provides: larry5-data
     gog:
       url: leisure_suit_larry
       game: leisure_suit_larry_5_passionate_patti_does_a_little_undercover_work
@@ -26,9 +24,7 @@ packages:
     - Leisure Suit Larry 5 - Manual.pdf
 
   larry5-de-data:
-    provides:
-      - larry5-data
-      - larry-series-data
+    provides: larry5-data
     langs: [de,en]
     DISABLED: info is missing
 
@@ -36,9 +32,7 @@ packages:
     langs: [fr,en]
     longname: "Leisure Suit Larry 5: Passionate Patti se fait détective privée"
     version: '1.000'
-    provides:
-      - larry5-data
-      - larry-series-data
+    provides: larry5-data
     install:
     - assets french
     doc:
@@ -48,8 +42,10 @@ packages:
   larry-doc:
     longname: "Leisure Suit Larry Hits and Misses booklet"
     copyright: © 1987-1994 Sierra On-Line
-    expansion_for: larry-series-data
+    expansion_for: larry5-en-data
     section: doc
+    depends:
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
     install:
     - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
 
