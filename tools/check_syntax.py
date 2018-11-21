@@ -31,7 +31,7 @@ if __name__ == '__main__':
 
         try:
             game.load_file_data()
-        except Exception as e:
+        except Exception:
             sys.stderr.write('While loading %s:\n' % game)
             raise
 
