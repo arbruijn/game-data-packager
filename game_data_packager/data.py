@@ -871,16 +871,22 @@ class Package(object):
 
     @property
     def type(self):
-        """type of package: full, demo or expansion
+        """type of package: full, demo, expansion or doc
 
         full packages include quake-registered, quake2-full-data, quake3-data
         demo packages include quake-shareware, quake2-demo-data
         expansion packages include quake-armagon, quake-music, quake2-rogue
+        doc packages include larry-doc
         """
         if self.demo_for:
             return 'demo'
+
         if self.expansion_for or self.expansion_for_ext:
             return 'expansion'
+
+        if self.section == 'doc':
+            return 'doc'
+
         return 'full'
 
     @property
