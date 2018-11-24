@@ -9,6 +9,8 @@ game-data-packager (62) UNRELEASED; urgency=medium
       Add support for new GOG installers.
       Thanks to Roma Tentser
       (Closes: #913931, #913937, #913938, #913939) [smcv]
+    - kyrandia1: Add support for new GOG installer
+      (Closes: #914528) [cacatoès]
   * Bug fixes:
     - larry series: Stop treating larry-doc as an expansion; add a new
       documentation package type instead, and don't create .desktop files
@@ -21,7 +23,7 @@ game-data-packager (62) UNRELEASED; urgency=medium
       The old integration test is still present for now, but has been
       renamed to download_shareware. [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 21 Nov 2018 10:43:44 +0000
+ -- Simon McVittie <smcv@debian.org>  Sat, 24 Nov 2018 14:54:48 +0000
 
 game-data-packager (61) unstable; urgency=medium
 
