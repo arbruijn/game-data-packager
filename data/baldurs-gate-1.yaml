@@ -54,12 +54,18 @@ files:
       - license
       - multilingual documentation
 
+  setup_baldurs_gate_2.0.0.20.exe:
+    unpack:
+      format: innoextract
+    provides:
+      - assets
+
 groups:
  archives: |
   2093289167 db423fb2d41ea1f844cec141e6396a9b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
   2137740939 f1750a05b52a5c8bb4810f0dbdb92091 baldur_s_gate_the_original_saga_gog_3_23532.sh
+  1907188720 99b455501a9aa211b713ab32b395b18d setup_baldurs_gate_2.0.0.20.exe
  assets: |
-  842       e5526c907bb56ec72f8e6cf4eb30fc2e Baldur.ini
   1324      aac81dc6e797e52c86090027b266f355 Characters/cleric.chr
   1180      31fcd439edd0bb9b2492ad97a713568e Characters/fighter.chr
   1216      756cfa6335b7ac1130e85aaec40e7e69 Characters/mage.chr
@@ -926,6 +932,7 @@ groups:
 sha1sums: |
   3f77d56c2ccf18236d230b2d69df93edce8c02a4  baldur_s_gate_the_original_saga_gog_3_23532.sh
   ba6b0f1cb1eec8e8fcba96d71f6eba066de3254b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
+  5858713e4659997734483e64b79727489bcee992  setup_baldurs_gate_2.0.0.20.exe
   dc9b2590ae6a7576a4e12d9b8ab5ade231517e09  Chitin.key
   eb5366c89188bf3c87408287850bd1330da9c389  MPSave/888888888-Mission-Pack-Save/Baldur.bmp
   db775e677a4646dbdcaa55422b4da294a3fb30ef  MPSave/888888888-Mission-Pack-Save/Baldur.gam
@@ -1626,6 +1633,6 @@ sha1sums: |
 
 sha256sums: |
   64f5b2274bd0ffc2fdfa307444ac3a8b6e21774341d947c8bc75a2bc9f25a5dd baldur_s_gate_the_original_saga_gog_3_23532.sh
-
+  58802999ea28d3c905a6b859c0be34113bf8c41638d855b7eeb2205349d4d387 setup_baldurs_gate_2.0.0.20.exe
 ...
 # vim:set sw=2 sts=2 et:
