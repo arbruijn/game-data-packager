@@ -9,6 +9,8 @@ game-data-packager (62) UNRELEASED; urgency=medium
       Add support for new GOG installers.
       Thanks to Roma Tentser
       (Closes: #913931, #913937, #913938, #913939) [smcv]
+    - baldurs-gate-1: Add support for another GOG installer
+      (Closes: #914548) [cacatoès]
     - kyrandia1: Add support for new GOG installer
       (Closes: #914528) [cacatoès]
     - xcom-ufo: Accept original GEODATA and original(?) ROLAND.CAT files
@@ -18,7 +20,7 @@ game-data-packager (62) UNRELEASED; urgency=medium
   * Bug fixes:
     - larry series: Stop treating larry-doc as an expansion; add a new
       documentation package type instead, and don't create .desktop files
-      for those (Closes: #913911)
+      for those (Closes: #913911) [smcv]
     - wolf3d: Fix metadata describing how to unpack Apogee 1wolf14.zip
       [smcv]
     - rott, wolf3d: Fix download of shareware versions [smcv]
