@@ -28,6 +28,7 @@ game-data-packager (62) UNRELEASED; urgency=medium
     - tests/integration: Start to add a self-contained integration test.
       The old integration test is still present for now, but has been
       renamed to download_shareware. [smcv]
+    - Declare compliance with Debian Policy 4.3.0 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sat, 24 Nov 2018 14:54:48 +0000
 
