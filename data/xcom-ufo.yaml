@@ -16,6 +16,12 @@ packages:
     install:
     - assets
     - openxcom patch
+    - GEODATA/BIGLETS.DAT
+    - GEODATA/ENGLISH.DAT
+    - GEODATA/FRENCH.DAT
+    - GEODATA/GERMAN.DAT
+    - GEODATA/SMALLSET.DAT
+    - SOUND/ROLAND.CAT
     optional:
     - midi music
     # dubious files
@@ -25,11 +31,42 @@ packages:
     - VAR
 
 files:
+  GEODATA/BIGLETS.DAT:
+    alternatives:
+    - GEODATA/BIGLETS.DAT?updated
+    - GEODATA/BIGLETS.DAT?orig
+
+  GEODATA/ENGLISH.DAT:
+    alternatives:
+    - GEODATA/ENGLISH.DAT?updated
+    - GEODATA/ENGLISH.DAT?orig
+
+  GEODATA/FRENCH.DAT:
+    alternatives:
+    - GEODATA/FRENCH.DAT?updated
+    - GEODATA/FRENCH.DAT?orig
+
+  GEODATA/GERMAN.DAT:
+    alternatives:
+    - GEODATA/GERMAN.DAT?updated
+    - GEODATA/GERMAN.DAT?orig
+
+  GEODATA/SMALLSET.DAT:
+    alternatives:
+    - GEODATA/SMALLSET.DAT?updated
+    - GEODATA/SMALLSET.DAT?orig
+
+  SOUND/ROLAND.CAT:
+    alternatives:
+    - SOUND/ROLAND.CAT?93853
+    - SOUND/ROLAND.CAT?gog
+
   setup_xcom_ufo_defense_2.0.0.4.exe:
     unpack:
       format: innoextract
     provides:
     - assets
+    - original geodata
     # lacks *.MID
 
   # GEODATA/ not in patch ???
@@ -256,7 +293,7 @@ groups:
   6         762a970deade229eb40df7dbf1e2b99d UFOC.D
   3         ff3520ae6812842626aa9941f92b8dec VAR
 
- obsolete: |
+ original geodata: |
   32768     9f20ed66008a2fbc055c10db74c44307 GEODATA/BIGLETS.DAT?orig
   46608     a28031075f0e531d5896ffca8125d7bc GEODATA/ENGLISH.DAT?orig
   52679     1538fc2f7d85aa81d06b4bff319d9902 GEODATA/FRENCH.DAT?orig
@@ -385,12 +422,6 @@ groups:
   126       cf7f5d0aa294b514e40ce935fefd6ffa TERRAIN/XBASE2.TAB
 
  assets: |
-  44288     6a2b1ec8182f5025ee505c6949356925 GEODATA/BIGLETS.DAT
-  46601     1770cf9f3a18350c7afa54b0e271c359 GEODATA/ENGLISH.DAT
-  52672     eacbbca8d2de655cda7aa403702bec46 GEODATA/FRENCH.DAT
-  53587     1cd8dd5069970d0f2a6983339057a34b GEODATA/GERMAN.DAT
-  12456     5ae490e16959e1961071f0172c793c94 GEODATA/SMALLSET.DAT
-
   384       667aefa3e14317e9504cccdd2b8522ad GEODATA/BACKPALS.DAT
   5762      1d5646c5e6884a46f2ad2b00b52c1740 GEODATA/COS.DAT
   2272      da7cbe5d5ff2761f08569bf2355ede3f GEODATA/ENGLISH2.DAT
@@ -809,7 +840,6 @@ groups:
   231774    93d0b58b4ad90c521b177a253a4c957f SOUND/INTRO.CAT
   1068      7c26cc92de6e2acf406691163e83842f SOUND/LAPC1.PAT
   14429     f0163b0a3c9c1eff1ce1dfb9c049afc1 SOUND/RINTRO.CAT
-  93853     7194c1480e6ce2d3e188133ece4fdefb SOUND/ROLAND.CAT
   155009    07cbd4d42bfaa9de6d0d8edb8f8a4ff9 SOUND/SAMPLE.CAT
   562867    ba2c300b2fee5b508254cc07aabc6643 SOUND/SAMPLE2.CAT
   436432    670c10f725d92b8261606289d97e4195 SOUND/SAMPLE3.CAT
@@ -1029,6 +1059,17 @@ groups:
   30646     5b79584785abef1a63d8f66cccecea46 UNITS/ZOMBIE.PCK
   180       df99de4cb437e18ab49e0586b8739bd9 UNITS/ZOMBIE.TAB
 
+ alternatives: |
+  93853     7194c1480e6ce2d3e188133ece4fdefb SOUND/ROLAND.CAT?93853
+  143866    8421cdcbe91b1b3e4818d470f32ca859 SOUND/ROLAND.CAT?gog
+
+ updated geodata: |
+  44288     6a2b1ec8182f5025ee505c6949356925 GEODATA/BIGLETS.DAT?updated
+  46601     1770cf9f3a18350c7afa54b0e271c359 GEODATA/ENGLISH.DAT?updated
+  52672     eacbbca8d2de655cda7aa403702bec46 GEODATA/FRENCH.DAT?updated
+  53587     1cd8dd5069970d0f2a6983339057a34b GEODATA/GERMAN.DAT?updated
+  12456     5ae490e16959e1961071f0172c793c94 GEODATA/SMALLSET.DAT?updated
+
  midi music: |
   5812      4982e0bb29f414678126b41fd3fc8192 SOUND/GMDEFEND.MID
   12928     0a110ec57a2328589f1f07678b5dc16f SOUND/GMENBASE.MID
@@ -1052,4 +1093,8 @@ groups:
 sha1sums: |
   6cf8f2548305f5d1d4f2e79d0381b81468f36c44  universal-patch.zip
   9e3e5945c0ea8a306aef56bc167e979fc4627d94  setup_xcom_ufo_defense_2.0.0.4.exe
+  14a236be4e16b7040367dea87e25549d6ff290ba  SOUND/ROLAND.CAT?gog
+
+sha256sums: |
+  6d98825b620eedb563f664161f86a391d60a0102c811400382ff1d9685913836  SOUND/ROLAND.CAT?gog
 ...

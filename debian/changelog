@@ -11,6 +11,10 @@ game-data-packager (62) UNRELEASED; urgency=medium
       (Closes: #913931, #913937, #913938, #913939) [smcv]
     - kyrandia1: Add support for new GOG installer
       (Closes: #914528) [cacatoès]
+    - xcom-ufo: Accept original GEODATA and original(?) ROLAND.CAT files
+      from gog.com package, as an alternative to patched(?) files
+      from Steam. Thanks to Timothy Allen
+      (Closes: #916496) [smcv]
   * Bug fixes:
     - larry series: Stop treating larry-doc as an expansion; add a new
       documentation package type instead, and don't create .desktop files
