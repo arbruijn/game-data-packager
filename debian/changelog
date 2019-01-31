@@ -1,4 +1,4 @@
-game-data-packager (62) UNRELEASED; urgency=medium
+game-data-packager (62) unstable; urgency=medium
 
   * New games:
     - jazz-jackrabbit: Add the Jazz Jackrabbit Collection, as published
@@ -30,7 +30,7 @@ game-data-packager (62) UNRELEASED; urgency=medium
       renamed to download_shareware. [smcv]
     - Declare compliance with Debian Policy 4.3.0 [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sat, 24 Nov 2018 14:54:48 +0000
+ -- Simon McVittie <smcv@debian.org>  Thu, 31 Jan 2019 10:32:50 +0000
 
 game-data-packager (61) unstable; urgency=medium
 
