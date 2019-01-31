@@ -33,6 +33,8 @@ packages:
     - manual_addon.pdf
     - multilingual documentation
     - readme_patch.txt
+    optional:
+    - Baldur.ini?e5526
     license:
     - readme.txt
     - readme_totsc.txt
@@ -44,6 +46,7 @@ files:
     provides:
     - assets
     - documentation
+    - Baldur.ini?e5526
 
   baldur_s_gate_the_original_saga_gog_3_23532.sh:
     unpack:
@@ -53,6 +56,7 @@ files:
       - documentation
       - license
       - multilingual documentation
+      - Baldur.ini?e5526
 
   setup_baldurs_gate_2.0.0.20.exe:
     unpack:
@@ -928,6 +932,11 @@ groups:
  license: |
   84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
   389       dc9b6ecd19a14a54a628edaaf23733bf LICENSE
+
+ misc: |
+    842       e5526c907bb56ec72f8e6cf4eb30fc2e Baldur.ini?e5526
+    708       e6c77799b857169c250846a509242324 Baldur.ini?e6c77
+    677       bc524069b8922b031c97702fe46db879 Baldur.ini?bc524
 
 sha1sums: |
   3f77d56c2ccf18236d230b2d69df93edce8c02a4  baldur_s_gate_the_original_saga_gog_3_23532.sh
