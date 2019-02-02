@@ -58,7 +58,7 @@ files:
 
   SOUND/ROLAND.CAT:
     alternatives:
-    - SOUND/ROLAND.CAT?93853
+    - SOUND/ROLAND.CAT?v1.4
     - SOUND/ROLAND.CAT?gog
 
   setup_xcom_ufo_defense_2.0.0.4.exe:
@@ -1060,7 +1060,9 @@ groups:
   180       df99de4cb437e18ab49e0586b8739bd9 UNITS/ZOMBIE.TAB
 
  alternatives: |
-  93853     7194c1480e6ce2d3e188133ece4fdefb SOUND/ROLAND.CAT?93853
+  # present in the v1.4 official patch and the Steam release
+  93853     7194c1480e6ce2d3e188133ece4fdefb SOUND/ROLAND.CAT?v1.4
+  # present in the GOG release, presumably v1.0?
   143866    8421cdcbe91b1b3e4818d470f32ca859 SOUND/ROLAND.CAT?gog
 
  updated geodata: |
