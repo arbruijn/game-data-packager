@@ -304,6 +304,15 @@ class Template:
                 if g.group_members:
                     groups_found[g.name] = g
 
+        # Check that the set of names hasn't changed during this process
+        union = set()
+
+        for g in groups_found.values():
+            for f in g.group_members:
+                union.add(f)
+
+        assert union == names
+
         if provider:
             provider.provides = set()
 
