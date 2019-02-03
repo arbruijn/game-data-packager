@@ -1,3 +1,13 @@
+game-data-packager (63) unstable; urgency=medium
+
+  * Bug fixes:
+    - make_template: Correct 'provides' for partially-present groups
+  * Internal changes:
+    - xcom-ufo: Make SOUND/ROLAND.CAT optional and add more version info.
+      Thanks to Timothy Allen.
+
+ -- Simon McVittie <smcv@debian.org>  Sun, 03 Feb 2019 19:47:29 +0000
+
 game-data-packager (62) unstable; urgency=medium
 
   * New games:
