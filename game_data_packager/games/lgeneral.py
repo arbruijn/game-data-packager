@@ -39,8 +39,11 @@ class LGeneralGameData(GameData):
         return LGeneralTask(self, **kwargs)
 
 class LGeneralTask(PackagingTask):
-    def prepare_packages(self, packages, build_demos=False, download=True,
-                    search=True, log_immediately=True):
+    def prepare_packages(
+        self, packages=None, build_demos=False, download=True,
+        search=True, log_immediately=True, everything=False,
+        requested_packages=()
+    ):
         # don't bother even trying if it isn't going to work
         if which('lgc-pg') is None:
             logger.error('The "lgc-pg" tool is required for this package.')
@@ -51,8 +54,15 @@ class LGeneralTask(PackagingTask):
                          'to run in some graphical environment.')
             raise NoPackagesPossible()
 
-        ready = super(LGeneralTask, self).prepare_packages(packages,
-                build_demos=build_demos, download=download)
+        ready = super(LGeneralTask, self).prepare_packages(
+            packages,
+            build_demos=build_demos,
+            download=download,
+            search=search,
+            log_immediately=log_immediately,
+            everything=everything,
+            requested_packages=requested_packages,
+        )
 
         # would have raised an exception if not
         assert self.game.packages['lgeneral-data-nonfree'] in ready

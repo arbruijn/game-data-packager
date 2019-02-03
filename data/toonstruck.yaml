@@ -95,9 +95,6 @@ files:
   setup_toonstruck_2.0.0.2.exe:
     unpack:
       format: innoextract
-      unpack:
-      - $provides
-      - 'toonstruck - manual.pdf'
     provides:
     - music
     - act1/roboshow/brc169.mus
@@ -128,9 +125,6 @@ files:
   setup_toonstruck_german_2.0.0.2.exe:
     unpack:
       format: innoextract
-      unpack:
-      - $provides
-      - toonstruck.pdf
     provides:
     - music
     - act1/roboshow/brc169.mus
@@ -157,9 +151,6 @@ files:
   setup_toonstruck_spanish_2.0.0.2.exe:
     unpack:
       format: innoextract
-      unpack:
-      - $provides
-      - manual_toonstruck.pdf
     provides:
     - manual.pdf?es
     - music
@@ -186,9 +177,6 @@ files:
   setup_toonstruck_french_2.0.0.2.exe:
     unpack:
       format: innoextract
-      unpack:
-      - $provides
-      - 'toonstruck (manuel français).pdf'
     provides:
     - manual.pdf?fr
     - music

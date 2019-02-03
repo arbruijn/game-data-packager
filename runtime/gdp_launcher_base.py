@@ -77,6 +77,14 @@ def expand(path, **kwargs):
     return os.path.expanduser(string.Template(path).substitute(os.environ,
         **kwargs))
 
+
+def force_list(x):
+    if isinstance(x, str):
+        return x.split()
+    else:
+        return list(x)
+
+
 class Launcher:
     def __init__(self, argv=None):
         name = os.path.basename(sys.argv[0])
@@ -130,7 +138,7 @@ class Launcher:
         self.package = self.data.get('package', self.id)
         self.binary_only = self.data.get('binary_only', False)
         logger.debug('Binary-only: %r', self.binary_only)
-        self.required_files = self.data['required_files']
+        self.required_files = force_list(self.data['required_files'])
         logger.debug('Checked files: %r', sorted(self.required_files))
 
         self.dot_directory = expand(self.data.get('dot_directory',
@@ -216,7 +224,7 @@ class Launcher:
                     []))) + self.base_directories
 
                 if self.check_required_files(base_directories,
-                        data.get('extra_required_files', [])):
+                        force_list(data.get('extra_required_files', []))):
                     self.symlink_into_dot_directory = (
                             self.symlink_into_dot_directory +
                             data.get('symlink_into_dot_directory', []))
@@ -232,9 +240,8 @@ class Launcher:
                         extra_argv = extra_argv.split()
                     self.argv = self.argv + extra_argv
 
-                    extra_required_files = data.get('extra_required_files', [])
-                    if isinstance(extra_required_files, str):
-                        extra_required_files = extra_required_files.split()
+                    extra_required_files = force_list(
+                            data.get('extra_required_files', []))
                     self.required_files = (self.required_files +
                             extra_required_files)
 

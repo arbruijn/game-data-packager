@@ -5,7 +5,7 @@ copyright: © 1993 Adventure Soft
 plugin: scummvm_common
 wiki: Simon_the_Sorcerer
 gog:
-  url: simon_the_sorcerer
+  url: simon_the_sorcerer_legacy
 
 packages:
   simon-the-sorcerer1-en-data:

@@ -20,8 +20,6 @@ import subprocess
 import sys
 import time
 
-today = time.strftime('%Y%m%d')
-
 #BASE = '/home/tchet/git'
 #GDP = os.path.join(BASE, 'game-data-packager')
 
@@ -37,6 +35,19 @@ subprocess.check_call(['git', 'checkout', 'debian/compat'],
 subprocess.check_call(['git', 'checkout', 'debian/control'],
                        cwd = GDP)
 
+from debian.changelog import Changelog
+with open('debian/changelog', encoding='utf-8') as log:
+    cl = Changelog(log, strict=False)
+
+assert cl.distributions in ('unstable','UNRELEASED'), cl.distributions
+
+if cl.distributions == 'unstable':
+   build_type = 'Backport to PPA'
+   build_number = 'release+'
+else:
+   build_type = 'Git snapshot'
+   build_number = time.strftime('git%Y%m%d+')
+
 with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
     for line in data.readlines():
        version, _, release, _, date, _ = line.split(',', 5)
@@ -51,10 +62,7 @@ with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
        current = release
        if 'LTS' in version:
           lts = release
-version = subprocess.check_output(['dpkg-parsechangelog',
-                                  '-l', os.path.join(GDP, 'debian/changelog'),
-                                  '-S', 'Version'],
-                                  universal_newlines = True).strip()
+
 releases = sorted(set([lts, current]))
 
 with open('debian/compat', 'r') as compat:
@@ -78,11 +86,11 @@ for release in sorted(releases):
                                'debian/control'],
                               cwd = GDP)
 
-    snapshot = version + '~git' + today + '+' + release
+    snapshot = str(cl.version) + '~' + build_number + release
     subprocess.check_call(['dch', '-b',
                            '-D', release,
                            '-v', snapshot,
-                           "Git snapshot"],
+                           build_type],
                           cwd = GDP)
 
     # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=853795

@@ -299,7 +299,10 @@ class DebPackaging(PackagingSystem):
         # user may need to dig again for the original media....
         if package.engine:
             dep['recommends'].add(engine)
-        elif not package.expansion_for and game.engine:
+        elif game.engine and (
+            package.section != 'doc'
+            and not package.expansion_for
+        ):
             dep['recommends'].add(engine)
 
         if package.expansion_for:

@@ -28,10 +28,8 @@ import zipfile
 import yaml
 try:
     from debian.deb822 import Deb822
-    from debian.debian_support import Version
     ON_DEBIAN = True
 except ImportError:
-    from distutils.version import LooseVersion as Version
     ON_DEBIAN = False
 
 from .data import (HashedFile, PackageRelation, WantedFile)
@@ -40,6 +38,7 @@ from .gog import GOG
 from .steam import parse_acf
 from .unpack import (DpkgDebUnpacker, TarUnpacker)
 from .unpack.auto import automatic_unpacker
+from .unpack.innoextract import (InnoSetup)
 from .util import (
         check_output,
         rm_rf,
@@ -261,6 +260,7 @@ class Template:
             for _, _, g in weighted:
                 intersecting_group = self.new_group('%s in %s' % (g.name, stem))
                 intersecting_group.group_members = g.group_members & names
+                groups_found[intersecting_group.name] = intersecting_group
                 disjoint_group = self.new_group('%s not in %s' % (g.name, stem))
                 disjoint_group.group_members = g.group_members - names
 
@@ -304,12 +304,24 @@ class Template:
                 if g.group_members:
                     groups_found[g.name] = g
 
+        # Check that the set of names hasn't changed during this process
+        union = set()
+
+        for g in groups_found.values():
+            for f in g.group_members:
+                union.add(f)
+
+        assert union == names
+
         if provider:
             provider.provides = set()
 
             for name, g in groups_found.items():
                 if g.group_members:
                     provider.provides.add(name)
+
+            provider.provides_files = set(
+                self.game.iter_expand_groups(provider.provides))
 
         if package:
             for name, g in groups_found.items():
@@ -508,13 +520,16 @@ class Template:
                 self.reconcile_groups(members,
                         stem='files provided by "%s" in %s' % (
                             name, os.path.basename(template)),
-                        provider=f)
+                        provider=files[f.name])
 
             for g in template_game.groups.values():
                 if name in g.group_members:
                     break
             else:
                 ungrouped.append(files[name])
+
+            if f.unpack:
+                files[name].unpack = f.unpack
 
         self.reconcile_groups(ungrouped,
             stem='no particular group in ' + os.path.basename(template))
@@ -639,23 +654,16 @@ class Template:
         tmp = tempfile.mkdtemp(prefix='gdptmp.')
 
         result = self.add_archive(exe, lower, unpack=False)
+        logger.info('Unpacking "%s" with innoextract...', exe)
 
-        command = ['innoextract', os.path.realpath(exe)]
-        version = check_output(['innoextract', '-v', '-s'], universal_newlines=True)
-        if Version(version.split('-')[0]) >= Version('1.5'):
-            command.append('-I')
-            command.append('app')
-            command.append('--collisions=rename')
+        with InnoSetup(os.path.realpath(exe)) as unpacker:
+            log = unpacker.extractall(
+                tmp, capture_output=True, rename_collisions=True)
 
-        logger.info('running "%s" ...' % ' '.join(command))
-        log = check_output(command,
-                 stderr=subprocess.DEVNULL,
-                 universal_newlines=True,
-                 cwd=tmp)
         self.game.longname = log.split('\n')[0].split('"')[1]
 
-        self.add_one_dir(os.path.join(tmp, 'app'), game=game,
-                lang=guess_lang(exe), lower=lower, group_stem=result.name)
+        self.add_one_dir(
+            tmp, lang=guess_lang(exe), lower=lower, group_stem=result.name)
         rm_rf(tmp)
 
         result.unpack = dict(format='innoextract')

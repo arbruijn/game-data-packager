@@ -19,10 +19,10 @@ import json
 import os
 import sys
 
-import yaml
+from game_data_packager.util import load_yaml
 
 def main(f, out):
-    data = yaml.load(open(f, encoding='utf-8'), Loader=yaml.CSafeLoader)
+    data = load_yaml(open(f, encoding='utf-8'))
     game = f[5:].split('.')[0]
 
     with open('data/wikipedia.csv', 'r', encoding='utf8') as csv:

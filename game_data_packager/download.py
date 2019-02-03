@@ -86,7 +86,7 @@ class Downloader:
                         url = url + details['path']
                     if not url.endswith('/'):
                         url = url + '/'
-                    url = url + details.get('name', wanted.name)
+                    url = url + details.get('name', wanted.filename)
                     mirrors.append(url)
             except:
                 logger.warning('Could not open mirror list "%s"', mirror_list,

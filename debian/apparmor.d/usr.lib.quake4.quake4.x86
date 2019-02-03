@@ -26,28 +26,38 @@
 
   # used by PulseAudio
   /etc/machine-id r,
+  /var/lib/dbus/machine-id r,
 
   # the audio and X abstractions don't allow mmapping these
   /dev/dri/* m,
   owner /{run,dev}/shm/pulse-shm* m,
 
-  # udev device enumeration
-  /dev/dri/ r,
+  # udev device enumeration, input devices, video
   /etc/udev/udev.conf r,
-  /run/udev/data/+pci:* r,
+  /run/udev/data/** r,
   /sys/bus/ r,
   /sys/class/ r,
   /sys/class/drm/ r,
+  /sys/class/input/ r,
+  /sys/class/sound/ r,
+  /sys/devices/**/drm/** r,
+  /sys/devices/**/input/** r,
+  /sys/devices/**/sound/**/input*/** r,
+  /sys/devices/**/sound/timer/uevent r,
   /sys/devices/pci*/**/config r,
-  /sys/devices/pci*/**/device r,
   /sys/devices/pci*/**/revision r,
+
+  # Can be replaced by abstractions/dri-common, abstractions/dri-enumerate
+  # when we depend on apparmor >= 2.13
+  /dev/dri/ r,
+  /sys/devices/pci*/**/device r,
   /sys/devices/pci*/**/subsystem_device r,
   /sys/devices/pci*/**/subsystem_vendor r,
   /sys/devices/pci*/**/uevent r,
   /sys/devices/pci*/**/vendor r,
 
-  # character devices 226:x are DRI
-  /run/udev/data/c226:* r,
+  # Mesa
+  owner @{HOME}/.cache/mesa_shader_cache/{,**} rwk,
 
   /usr/bin/xdg-open Cxr -> xdgopen,
   /usr/share/games/game-data-packager-runtime/gdp-openurl Cxr -> xdgopen,
@@ -89,20 +99,38 @@
 
   # used by PulseAudio
   /etc/machine-id r,
+  /var/lib/dbus/machine-id r,
 
   # the audio and X abstractions don't allow mmapping these
   /dev/dri/* m,
   owner /{run,dev}/shm/pulse-shm* m,
 
-  # udev device enumeration
+  # udev device enumeration, input devices, video
   /etc/udev/udev.conf r,
-  /run/udev/data/+pci:* r,
+  /run/udev/data/** r,
   /sys/bus/ r,
   /sys/class/ r,
   /sys/class/drm/ r,
-  /sys/devices/pci[0-9]*/**/uevent r,
-  # character devices 226:x are DRI
-  /run/udev/data/c226:* r,
+  /sys/class/input/ r,
+  /sys/class/sound/ r,
+  /sys/devices/**/drm/** r,
+  /sys/devices/**/input/** r,
+  /sys/devices/**/sound/**/input*/** r,
+  /sys/devices/**/sound/timer/uevent r,
+  /sys/devices/pci*/**/config r,
+  /sys/devices/pci*/**/revision r,
+
+  # Can be replaced by abstractions/dri-common, abstractions/dri-enumerate
+  # when we depend on apparmor >= 2.13
+  /dev/dri/ r,
+  /sys/devices/pci*/**/device r,
+  /sys/devices/pci*/**/subsystem_device r,
+  /sys/devices/pci*/**/subsystem_vendor r,
+  /sys/devices/pci*/**/uevent r,
+  /sys/devices/pci*/**/vendor r,
+
+  # Mesa
+  owner @{HOME}/.cache/mesa_shader_cache/{,**} rwk,
 
   /usr/bin/xdg-open Cxr -> xdgopen,
   /usr/share/games/game-data-packager-runtime/gdp-openurl Cxr -> xdgopen,

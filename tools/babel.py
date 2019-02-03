@@ -16,7 +16,7 @@
 # /usr/share/common-licenses/GPL-2.
 
 
-# Online at http://pkg-games.alioth.debian.org/game-data/
+# Online at https://game-data-packager.debian.net/available.html
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
@@ -129,7 +129,7 @@ html.write('''<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "ht
 <head>
 <title>Game-Data-Packager</title>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-<meta name="generator" content="http://anonscm.debian.org/cgit/pkg-games/game-data-packager.git/tree/tools/babel.py">
+<meta name="generator" content="https://salsa.debian.org/games-team/game-data-packager/tree/master/tools/babel.py">
 <style type="text/css">
 '''
 )
@@ -214,8 +214,8 @@ for game in games:
     if 'todo' in game:
         html.write('<td>&nbsp;</td>')
     else:
-        html.write('<td><a href="http://anonscm.debian.org/cgit/pkg-games/game-data-packager.git/tree/data/%s.yaml">'
-                   '<img src="gear.png" alt="gear icon"></a></td>' % game['shortname'])
+        html.write('<td><a href="https://salsa.debian.org/games-team/game-data-packager/tree/master/data/%s.yaml">'
+                   '⌨</a></td>' % game['shortname'])
 
     for lang in langs_order:
         count = game.get(lang,None)

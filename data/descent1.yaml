@@ -74,9 +74,7 @@ files:
 
   d1xr-hires.dxa:
     download: http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
-    provides:
-    - d1xr-hires.dxa
-    
+
   descent.pig?demo_p1:
     provides: ['descent.pig?demo']
     unpack:

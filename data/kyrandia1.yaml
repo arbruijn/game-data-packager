@@ -56,7 +56,31 @@ files:
     - assets english
     - manual.pdf
 
+  setup_legend_of_kyrandia_2.0.0.11.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - manual.pdf
+
+  setup_legend_of_kyrandia_1.1_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - manual.pdf
+
   setup_legend_of_kyrandia_german_2.1.0.14.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets german
+    - manual.pdf
+
+  setup_legend_of_kyrandia_1.1_(german)_(20270).exe:
     unpack:
       format: innoextract
     provides:
@@ -72,11 +96,23 @@ files:
     - assets french
     - manual.pdf
 
+  setup_legend_of_kyrandia_1.1_(french)_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets french
+    - manual.pdf
+
 groups:
  archives: |
   53747640  562a149d31069f70c3ab92f05aca96e0 setup_legend_of_kyrandia_2.1.0.14.exe
+  55844432  0001370b8b5555b598b9a9289a2c3d29 setup_legend_of_kyrandia_2.0.0.11.exe
+  54434128  03b283612879edeb4eecfd111662d0ee setup_legend_of_kyrandia_1.1_(20270).exe
   53761456  087261e9ec6de9b395fee90b028f6e8b setup_legend_of_kyrandia_german_2.1.0.14.exe
+  54438336  49d9bd9f8cc0476e6477dc69253fd2f4 setup_legend_of_kyrandia_1.1_(german)_(20270).exe
   53759328  766aa416cb980d9a4cd2c36236f73b06 setup_legend_of_kyrandia_french_2.1.0.14.exe
+  54436488  d12eacd490730038b4b53915a6748b4b setup_legend_of_kyrandia_1.1_(french)_(20270).exe
   2570969   2981b5b2f8f2f21b1d74e1fe9b69f60c manual.pdf
  assets common: |
   241255    947289d401b7b3496bb1cc79bcd2ad8d adl.pak
@@ -718,6 +754,9 @@ groups:
 
 sha1sums: |
   b043982972f76670ea49619e44ae0cb9cd9f5e5f  setup_legend_of_kyrandia_2.1.0.14.exe
+  d17ef39574a3c5e1472af42f4910022c9e6520ba  setup_legend_of_kyrandia_1.1_(20270).exe
   854efd93afd88e3887ec7d48c6c7fb8a9db454c5  setup_legend_of_kyrandia_german_2.1.0.14.exe
+  de8d7421e083d1ba5750705e2e4f2923789f0d0d  setup_legend_of_kyrandia_1.1_(german)_(20270).exe
   189c7a1d1a17b721f77aaf4c9a77bf67a4d8820a  setup_legend_of_kyrandia_french_2.1.0.14.exe
+  a7248407bbeecfbf7674d916d8c4692b80f93109  setup_legend_of_kyrandia_1.1_(french)_(20270).exe
 ...

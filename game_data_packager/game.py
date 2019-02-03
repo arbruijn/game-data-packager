@@ -28,13 +28,11 @@ import re
 import sys
 import zipfile
 
-import yaml
-
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
 from .packaging import (NoPackaging)
 from .paths import (DATADIR)
-from .util import ascii_safe
+from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
 
 logger = logging.getLogger(__name__)
@@ -275,6 +273,13 @@ class GameData(object):
         if gog_url and not gog_removed:
             self.url_gog = 'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
 
+    def __repr__(self):
+        return '<%s.%s %r>' % (
+            __name__,
+            self.__class__.__name__,
+            self.shortname,
+        )
+
     def edit_help_text(self):
         help_text = ''
 
@@ -290,7 +295,7 @@ class GameData(object):
                     longname += ' (%dCD)' % disks
                 game_type = { 'demo' : 1,
                               'full' : 2,
-                              'expansion' : 3}.get(package.type)
+                              'expansion' : 3 }.get(package.type, 4)
                 help.append({ 'type' : game_type,
                               'year' : package.copyright or self.copyright,
                               'name' : package.name,
@@ -395,8 +400,7 @@ class GameData(object):
         if groups:
             ret['groups'] = groups
 
-        if packages:
-            ret['packages'] = packages
+        ret['packages'] = packages
 
         if expand:
             for k in (
@@ -736,9 +740,7 @@ class GameData(object):
         logger.debug('loading full data')
 
         if self.yaml_file is not None:
-            data = yaml.load(
-                open(self.yaml_file, encoding='utf-8'),
-                Loader=yaml.CSafeLoader)
+            data = load_yaml(open(self.yaml_file, encoding='utf-8'))
 
             for group_name, group_data in sorted(
                     data.get('groups', {}).items()):
@@ -859,25 +861,25 @@ class GameData(object):
         for package in self.packages.values():
             d = self.data['packages'][package.name]
 
-            for f in self._iter_expand_groups(
+            for f in self.iter_expand_groups(
                     d.get('doc', ()), include_groups=True):
                 # WantedFile and FileGroup both have this
                 assert hasattr(f, 'doc')
                 f.doc = True
 
-            for f in self._iter_expand_groups(
+            for f in self.iter_expand_groups(
                     d.get('license', ()), include_groups=True):
                 # WantedFile and FileGroup both have this
                 assert hasattr(f, 'license')
                 f.license = True
 
-            package.install_files = set(self._iter_expand_groups(package.install))
-            package.optional_files = set(self._iter_expand_groups(package.optional))
-            package.activated_by_files = set(self._iter_expand_groups(package.activated_by))
+            package.install_files = set(self.iter_expand_groups(package.install))
+            package.optional_files = set(self.iter_expand_groups(package.optional))
+            package.activated_by_files = set(self.iter_expand_groups(package.activated_by))
 
-        # _iter_expand_groups could change the contents of self.files
+        # iter_expand_groups could change the contents of self.files
         for filename, f in list(self.files.items()):
-            f.provides_files = set(self._iter_expand_groups(f.provides))
+            f.provides_files = set(self.iter_expand_groups(f.provides))
 
         for filename, f in self.files.items():
             for provided in f.provides_files:
@@ -904,8 +906,9 @@ class GameData(object):
 
         for package in self.packages.values():
             if package.rip_cd:
-                # we only support Ogg Vorbis for now
-                assert package.rip_cd['encoding'] == 'vorbis', package.name
+                if 'reuse' in package.rip_cd:
+                    assert package.rip_cd['reuse']['package'] in self.packages
+
                 self.rip_cd_packages.add(package)
 
         if not check:
@@ -1083,6 +1086,9 @@ class GameData(object):
                                     other_name, other_might_install[m].name))
 
         for filename, wanted in self.files.items():
+            if wanted.provides:
+                assert wanted.unpack is not None, filename
+
             if wanted.unpack:
                 assert 'format' in wanted.unpack, filename
                 assert wanted.provides_files, filename
@@ -1122,7 +1128,7 @@ class GameData(object):
             for member_name in group.group_members:
                 assert member_name in self.files or member_name in self.groups
 
-    def _iter_expand_groups(self, grouped, *, include_groups=False):
+    def iter_expand_groups(self, grouped, *, include_groups=False):
         """Given a set of strings that are either filenames or groups,
         yield the WantedFile instances for those names or the members of
         those groups, recursively.
@@ -1136,7 +1142,7 @@ class GameData(object):
                 if include_groups:
                     yield group
 
-                for x in self._iter_expand_groups(
+                for x in self.iter_expand_groups(
                         group.group_members, include_groups=include_groups):
                     yield x
             else:
@@ -1234,11 +1240,9 @@ def load_game(progress, filename, content, name=None, yaml_file=None):
                 name = name[:len(name) - 5]
 
             if yaml_file is not None:
-                data = yaml.load(
-                    open(yaml_file, encoding='utf-8'),
-                    Loader=yaml.CSafeLoader)
+                data = load_yaml(open(yaml_file, encoding='utf-8'))
             elif filename.endswith('.yaml'):
-                data = yaml.load(content, Loader=yaml.CSafeLoader)
+                data = load_yaml(content)
             else:
                 data = json.loads(content)
 

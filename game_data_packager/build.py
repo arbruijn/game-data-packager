@@ -40,6 +40,7 @@ from .gog import GOG
 from .packaging import (get_native_packaging_system)
 from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
+from .unpack.innoextract import (InnoSetup)
 from .unpack.umod import (Umod)
 from .util import (TemporaryUmask,
         check_call,
@@ -191,7 +192,7 @@ class PackagingTask(object):
         self.package_components = {}
 
         # Found CD tracks
-        # e.g. { 'quake-music': { 2: '/usr/.../id1/music/track02.ogg' } }
+        # e.g. { 'quake-music': { 'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg' } }
         self.cd_tracks = {}
 
         # If true, be more verbose
@@ -317,7 +318,7 @@ class PackagingTask(object):
             look_for = '/' + (p.rip_cd['filename_format'] %
                     p.rip_cd.get('first_track', 2))
             if match_path.endswith(look_for):
-                self.cd_tracks[p.name] = {}
+                self.cd_tracks.setdefault(p.name, {})
                 # make sure it is at least as long as look_for
                 # (corner-case: g-d-p quake id1/music)
                 audio = path
@@ -326,13 +327,20 @@ class PackagingTask(object):
                 basedir = audio[:len(audio) - len(look_for)]
 
                 # The CD audio spec says we can't go beyond track 99.
-                for i in range(p.rip_cd.get('first_track', 2), 100):
-                    audio = os.path.join(basedir,
-                            p.rip_cd['filename_format'] % i)
+                for i in range(p.rip_cd.get('first_track', 2),
+                        p.rip_cd.get('last_track', 99) + 1):
+                    track = p.rip_cd['filename_format'] % i
+                    audio = os.path.join(basedir, track)
                     if not os.path.isfile(audio):
                         break
-                    self.cd_tracks[p.name][i] = audio
-                return
+                    logger.debug(
+                        'Found CD track %i for %s at %s', i, p.name, audio)
+                    self._add_cd_track(p, i, audio)
+
+                # Continue processing - maybe we can match it to a
+                # known-good rip, which is useful information -
+                # but don't warn if it doesn't match a known-good rip
+                really_should_match_something = False
 
         # if a file (as opposed to a directory) is specified on the
         # command-line, try harder to match it to something
@@ -387,22 +395,17 @@ class PackagingTask(object):
                 with ZipUnpacker(path) as unpacker:
                     self.consider_stream(path, unpacker)
             elif basename.startswith('setup_') and extension == '.exe':
-                version = check_output(['innoextract', '-v', '-s'],
-                        universal_newlines=True)
-                args = ['-I', '/app'] if Version(version.split('-')[0]) >= Version('1.5') else []
                 if not self.verbose:
-                    args.append('--silent')
-                    args.append('--progress')
                     logger.info('extracting %s (%d bytes) with InnoExtract...'
                                     % (basename, size))
+
                 tmpdir = os.path.join(self.get_workdir(), 'tmp',
                             basename + '.d')
                 mkdir_p(tmpdir)
-                check_call(['innoextract',
-                    '--language', 'english',
-                    '-T', 'local',
-                    '-d', tmpdir,
-                    path] + args)
+
+                with InnoSetup(path, verbose=self.verbose) as unpacker:
+                    unpacker.extractall(tmpdir)
+
                 self.consider_file_or_dir(tmpdir)
         elif really_should_match_something:
             logger.warning('file "%s" does not match any known file', path)
@@ -498,6 +501,26 @@ class PackagingTask(object):
             # is activated, or the user specifically asked for it.
             deactivated = True
 
+            if package.rip_cd:
+                cd_tracks = self.cd_tracks.get(package.name, {})
+
+                if 'last_track' in package.rip_cd:
+                    first_track = package.rip_cd.get('first_track', 2)
+                    last_track = package.rip_cd['last_track']
+                    filename_format = package.rip_cd['filename_format']
+
+                    for i in range(first_track, last_track + 1):
+                        install_as = filename_format % i
+
+                        if install_as not in cd_tracks:
+                            break
+                    else:
+                        logger.debug('... yes (all CD tracks found)')
+                        deactivated = False
+                elif cd_tracks:
+                    logger.debug('... yes (CD tracks found, total unknown)')
+                    deactivated = False
+
             for wanted in package.activated_by_files:
                 logger.debug('Checking for %s', wanted.name)
 
@@ -534,20 +557,95 @@ class PackagingTask(object):
 
         result = FillResult.COMPLETE
 
+        if package.rip_cd and 'last_track' in package.rip_cd:
+            first_track = package.rip_cd.get('first_track', 2)
+            last_track = package.rip_cd['last_track']
+            filename_format = package.rip_cd['filename_format']
+
+            for i in range(first_track, last_track + 1):
+                install_as = filename_format % i
+                cd_tracks = self.cd_tracks.setdefault(package.name, {})
+
+                if install_as in cd_tracks:
+                    continue
+
+                status = FillResult.IMPOSSIBLE
+
+                for rip in package.rip_cd.get('known_rips', ()):
+                    name = rip['filename_format'] % (
+                        i + rip.get('offset', 0))
+
+                    if name not in self.game.files:
+                        continue
+
+                    wanted = self.game.files[name]
+
+                    self.fill_gap(
+                        package, wanted, download=download,
+                        recheck=recheck, log=log)
+                    status |= self.file_status[name]
+
+                    if name in self.found:
+                        logger.debug(
+                            'CD track %d for %s: using %s',
+                            i, package.name, self.found[name])
+                        self._add_cd_track(package, i, self.found[name])
+
+                for other in self.game.rip_cd_packages:
+                    if (other.rip_cd.get('reuse', {}).get('package', '') !=
+                            package.name):
+                        continue
+
+                    for theirs, ours in other.rip_cd['reuse']['tracks'].items():
+                        if ours != i:
+                            continue
+
+                        for rip in other.rip_cd.get('known_rips', ()):
+                            name = rip['filename_format'] % (
+                                theirs + rip.get('offset', 0))
+
+                            if name not in self.game.files:
+                                continue
+
+                            wanted = self.game.files[name]
+                            self.fill_gap(
+                                package, wanted, download=download,
+                                recheck=recheck, log=log)
+                            status |= self.file_status[name]
+
+                            if name in self.found:
+                                logger.debug(
+                                    'CD track %d for %s: using %s',
+                                    i, package.name, self.found[name])
+                                self._add_cd_track(
+                                    package, i, self.found[name])
+
+                logger.debug(
+                    'CD track %d for %s: %s', i, package.name, status)
+                result &= status
+        elif package.rip_cd and not self.cd_tracks.get(package.name):
+            logger.debug('no CD tracks found for %s', package.name)
+            result = FillResult.IMPOSSIBLE
+            return
+
         # search first for files that have only one provider,
         # to avoid extraneous downloads
         unique_provider = list()
         multi_provider = list()
+        unimportant = list()
         for wanted in (package.install_files | package.optional_files):
-            if len(self.game.providers.get(wanted.name,[])) == 1:
+            if wanted.doc:
+                unimportant.append(wanted)
+            elif len(self.game.providers.get(wanted.name,[])) == 1:
                 unique_provider.append(wanted)
             else:
                 multi_provider.append(wanted)
 
-        for wanted in unique_provider + multi_provider:
+        for wanted in unique_provider + multi_provider + unimportant:
             if wanted.name not in self.found:
                 # updates file_status as a side-effect
-                self.fill_gap(package, wanted, download=download,
+                self.fill_gap(package, wanted,
+                        download=(download and wanted not in unimportant),
                         recheck=recheck,
                         log=(log and wanted in package.install_files))
 
@@ -951,29 +1049,27 @@ class PackagingTask(object):
                     tmpdir = os.path.join(self.get_workdir(), 'tmp',
                                           provider_name + '.d')
                     mkdir_p(tmpdir)
-                    cmdline = ['innoextract',
-                               '--language', 'english',
-                               '-T', 'local',
-                               '-d', tmpdir,
-                               os.path.abspath(found_name)]
-                    if not self.verbose:
-                        cmdline.append('--silent')
-                        cmdline.append('--progress')
-                    version = check_output(['innoextract', '-v', '-s'],
-                            universal_newlines=True)
-                    if Version(version.split('-')[0]) >= Version('1.5'):
-                        prefix = provider.unpack.get('prefix', '')
-                        if prefix and not prefix.endswith('/'):
-                            prefix += '/'
-                        if '$provides' in to_unpack:
-                            to_unpack.remove('$provides')
-                            to_unpack += [f.name for f in provider.provides_files]
-                        for i in to_unpack:
-                            cmdline.append('-I')
-                            if prefix and i[0] != '/':
-                                i = prefix + i
-                            cmdline.append(i)
-                    check_call(cmdline)
+
+                    members = []
+
+                    prefix = provider.unpack.get('prefix', '')
+
+                    if prefix and not prefix.endswith('/'):
+                        prefix += '/'
+
+                    for i in to_unpack:
+                        if prefix and i[0] != '/':
+                            i = prefix + i
+
+                        members.append(i)
+
+                    with InnoSetup(
+                        os.path.abspath(found_name),
+                        verbose=self.verbose,
+                        language=provider.unpack.get('language'),
+                    ) as unpacker:
+                        unpacker.extractall(tmpdir, members=members)
+
                     self.consider_file_or_dir(tmpdir, provider=provider)
                 elif fmt == 'unzip' and which('unzip'):
                     logger.debug('Extracting %r from %s',
@@ -1352,10 +1448,13 @@ class PackagingTask(object):
             os.symlink(target, os.path.join(destdir, symlink))
 
         if package.rip_cd and self.cd_tracks.get(package.name):
-            for i, copy_from in self.cd_tracks[package.name].items():
-                logger.debug('Found CD track %d at %s', i, copy_from)
-                install_as = package.rip_cd['filename_format'] % i
+            for install_as, copy_from in self.cd_tracks[package.name].items():
                 copy_to = os.path.join(destdir, install_to.strip('/'), install_as)
+
+                if os.path.exists(copy_to):
+                    continue
+
+                logger.debug('Found CD track %s at %s', install_as, copy_from)
                 assert copy_to.startswith(destdir + '/'), (copy_to, destdir)
                 copy_to_dir = os.path.dirname(copy_to)
                 if not os.path.isdir(copy_to_dir):
@@ -1690,13 +1789,16 @@ class PackagingTask(object):
 
         self.cd_tracks[package.name] = {}
 
-        for i in range(package.rip_cd.get('first_track', 2), 100):
+        for i in range(package.rip_cd.get('first_track', 2),
+                package.rip_cd.get('last_track', 99) + 1):
             track = os.path.join(self.get_workdir(), 'tmp', '%d.ogg' % i)
             if subprocess.call(['cdparanoia', '-d', cd_device, str(i),
                     tmp_wav]) != 0:
                 break
             check_call(['oggenc', '-o', track, tmp_wav])
-            self.cd_tracks[package.name][i] = track
+
+            self._add_cd_track(package, i, track)
+
             if os.path.exists(tmp_wav):
                 os.remove(tmp_wav)
 
@@ -1704,6 +1806,20 @@ class PackagingTask(object):
             logger.error('Did not rip any CD tracks successfully for "%s"',
                     package.name)
             raise CDRipFailed()
+
+    def _add_cd_track(self, package, number, filename):
+        install_as = package.rip_cd['filename_format'] % number
+        self.cd_tracks.setdefault(package.name, {})[install_as] = filename
+
+        if 'reuse' in package.rip_cd:
+            their_number = package.rip_cd['reuse']['tracks'].get(number)
+
+            if their_number is not None:
+                other_name = package.rip_cd['reuse']['package']
+                logger.debug(
+                    'Also using for %s track %d', other_name, their_number)
+                other = self.game.packages[other_name]
+                self._add_cd_track(other, their_number, filename)
 
     def prepare_packages(self, packages=None, build_demos=False, download=True,
             search=True, log_immediately=True, everything=False,
@@ -1730,9 +1846,7 @@ class PackagingTask(object):
         for package in packages:
             gog_id = self.game.gog_download_name(package)
             steam_id = package.steam.get('id') or self.game.steam.get('id')
-            if package.rip_cd and not self.cd_tracks.get(package.name):
-                logger.debug('no CD tracks found for %s', package.name)
-            elif self.fill_gaps(package,
+            if self.fill_gaps(package,
                     requested=(everything or package in requested_packages),
                     log=log_immediately) not in (FillResult.IMPOSSIBLE,
                         FillResult.DEACTIVATED):

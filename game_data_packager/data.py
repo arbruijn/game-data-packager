@@ -189,7 +189,7 @@ class WantedFile(HashedFile):
         self.doc = False
         self._distinctive_name = None
         self.distinctive_size = False
-        self.download = None
+        self._download = None
         self.executable = False
         self.filename = name.split('?')[0]
         self.ignorable = False
@@ -216,6 +216,28 @@ class WantedFile(HashedFile):
     @distinctive_name.setter
     def distinctive_name(self, value):
         self._distinctive_name = value
+
+    @property
+    def download(self):
+        return self._download
+    @download.setter
+    def download(self, value):
+        if isinstance(value, dict):
+            for mirror_list, details in value.items():
+                for k in details:
+                    assert k in ('path', 'name'), (self, value, k)
+
+        elif isinstance(value, str):
+            assert value.startswith(
+                ('http://', 'https://', 'ftp://')
+            ), (self, value)
+
+        elif value is not None:
+            raise AssertionError(
+                '%r.download not None, str or dict: %r',
+                self, value)
+
+        self._download = value
 
     @property
     def install_to(self):
@@ -423,7 +445,7 @@ yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
 class FileGroup:
     RECURSIVELY_APPLIED = (
         'doc', 'executable', 'ignorable', 'install_to', 'license',
-        'unsuitable',
+        'unsuitable', 'distinctive_name',
     )
 
     def __init__(self, name):
@@ -770,6 +792,35 @@ class Package(object):
 
         if 'rip_cd' in data:
             self.data_type = 'music'
+
+            assert isinstance(self.rip_cd.get('first_track', 2), int), self.name
+            assert isinstance(self.rip_cd.get('last_track', 99), int), self.name
+            assert isinstance(self.rip_cd['filename_format'], str), self.name
+            self.rip_cd['filename_format'] % 1
+            # we only support Ogg Vorbis for now
+            assert self.rip_cd['encoding'] == 'vorbis', self.name
+
+            if 'known_rips' in self.rip_cd:
+                assert 'last_track' in self.rip_cd, self.name
+
+                for rip in self.rip_cd['known_rips']:
+                    assert 'filename_format' in rip, self.name
+                    rip['filename_format'] % 1
+                    assert isinstance(rip.get('offset', 0), int), self.name
+
+            if 'reuse' in self.rip_cd:
+                assert 'last_track' in self.rip_cd, self.name
+                assert 'package' in self.rip_cd['reuse'], self.name
+                assert 'tracks' in self.rip_cd['reuse'], self.name
+
+                # Make the keys of tracks be integers, which doesn't seem
+                # to work well in YAML
+                tracks = {}
+                for k, v in self.rip_cd['reuse']['tracks'].items():
+                    assert isinstance(v, int)
+                    tracks[int(k)] = v
+                self.rip_cd['reuse']['tracks'] = tracks
+
         elif self.section == 'doc':
             self.data_type = 'documentation'
 
@@ -820,16 +871,22 @@ class Package(object):
 
     @property
     def type(self):
-        """type of package: full, demo or expansion
+        """type of package: full, demo, expansion or doc
 
         full packages include quake-registered, quake2-full-data, quake3-data
         demo packages include quake-shareware, quake2-demo-data
         expansion packages include quake-armagon, quake-music, quake2-rogue
+        doc packages include larry-doc
         """
         if self.demo_for:
             return 'demo'
+
         if self.expansion_for or self.expansion_for_ext:
             return 'expansion'
+
+        if self.section == 'doc':
+            return 'doc'
+
         return 'full'
 
     @property

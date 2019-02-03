@@ -34,6 +34,8 @@ packages:
     doc:
     - manual.pdf
     - readme.txt
+    gog:
+      url: broken_sword_directors_cut
     steam:
       id: 57640
       path: common/Broken Sword Shadow of the Templars/Original

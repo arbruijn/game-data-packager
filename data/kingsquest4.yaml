@@ -22,9 +22,6 @@ files:
     unpack:
       format: innoextract
       prefix: "Kings Quest 4"
-      unpack:
-      - $provides
-      - /app/manual.pdf
     provides:
     - assets
     - manual.pdf

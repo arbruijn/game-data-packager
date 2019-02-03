@@ -27,10 +27,21 @@ packages:
     install:
     - game assets
     license:
+    - End User License Agreement.txt
     - Readme.txt
     - license.txt
+    - german/license.txt
     doc:
     - documentation
+    - extra documentation
+
+files:
+  baldur_s_gate_2_complete_gog_3_23651.sh:
+    provides:
+      - game assets
+      - documentation
+    unpack:
+      format: zip
 
 groups:
  documentation: |
@@ -42,6 +53,30 @@ groups:
   1637277   8e21973f5faa31391cf5f0d93a6de9ee manual.pdf
   84214     f1f2d79651bc8d832e5180e759fa42ac readme_addon.txt
   3850      d7892c9c00723a5e6275f68403dc66c9 license.txt
+
+ extra documentation:
+    group_members: |
+      84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
+      6703      773d2ee0a51793b294c568903f13b99f french/BG2-ToBPatchReadMe.txt
+      10043280  9ec7de42b765798bad5b5f98778ef2e9 french/Manual.pdf
+      20005     23a24035bcf6d6938f508ae409fb8371 french/Power Users.txt
+      823738    555baaf3904c6c792b2206ff9b392096 french/manual_addon.pdf
+      85462     baa2aeea3f7ea37f1e79840593c33483 french/readme.txt
+      6015      310892038e634a8879d88894ab1af060 german/BG2-ToBPatchReadMe.txt
+      4712      ccb0329f6c948a48ba1648c3eb61c02e german/license.txt
+      9603270   3d7f39565945a2350b972a47c17a5f5a german/manual.pdf
+      92834     e599d80c47ad06a7c974b60d49d1af62 german/readme.txt
+      5560      723723a325ab8396868e1240d4195c79 polish/Patch.txt
+      20183     40329b59d34b84518f683c17a3b06243 polish/Power Users.txt
+      54634     9f2fe158de523e11715a58fa24202df1 polish/Readme.txt
+      1405977   5e78c0a77883d5fbaf38ae2f3cfb41f7 polish/manual.pdf
+      607278    627f0e8744067ee9d8823e03c92abed8 polish/manual_addon.pdf
+      4296748   d8e97c2ba85b8dcf11fddc5266027aa5 russian/manual.pdf
+      1654051   7da4534b775b095bd5e4a4ef95eebaa0 russian/manual_addon.pdf
+      29785     c7a897273a4bdb4daf47c12e13d60f3c russian/readme.txt
+      2570609   a4ba3418ca5791d2b639f2dd2a0927fd russian/refcard.pdf
+      90112     3e1c7cfeded9aadd809fbb9e88263382 Scripting Quick Reference.doc
+
  game assets: |
   1452      b7bda11d13abe2e62476da84bb370780 Autorun.ini
   590551    4d91fa62e36685c7d7bb9ce62cad1441 CHITIN.KEY
@@ -1844,6 +1879,10 @@ groups:
   7493      0c1016d66bdc2064ca93f91cbe9eb88e sounds/Male005y.wav
   9231      2fc1fbdca06977f72e0040620abfd0f0 sounds/Male005z.wav
 
+ archives:
+    group_members: |
+      2804694994 030a61ce961ac88cd9506f1fd42135d6 baldur_s_gate_2_complete_gog_3_23651.sh
+
 sha1sums: |
   ffb6e27d9e207fcda903f2aebc558247e4f02ae7  CHITIN.KEY
   d189e61312ab2e78f080613c6c8f8b5d734ee1c7  Keymap.ini
@@ -2972,5 +3011,10 @@ sha1sums: |
   0fbbf3685184cd01b55a93a71711a39263c6f992  Readme.txt
   2109469763e94ea421648c62ccdd325d8223e440  manual.pdf
   8fb7f3ac15254e7168b082df769fc4bc0cfce76e  readme_addon.txt
+  b851c4da86da18e747344a7438e63cc9ae137a5a  baldur_s_gate_2_complete_gog_3_23651.sh
+
+sha256sums: |
+  6aaf903c2a531e89402c4373b7b8d22bb33a844892f0e4352f38136a4208ef66 baldur_s_gate_2_complete_gog_3_23651.sh
+
 ...
 # vim:set sw=2 sts=2 et:

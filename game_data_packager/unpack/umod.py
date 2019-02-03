@@ -28,8 +28,10 @@ logger = logging.getLogger(__name__)
 # Arbitrary limit to avoid reading too much binary data if something goes wrong
 MAX_LINE_LENGTH = 1024
 
+
 class UmodSection(object):
     """Base class for [Sections] in a umod's manifest."""
+
     def __init__(self, name):
         # The name of the section, e.g. UTRequirement
         self.name = name
@@ -38,11 +40,13 @@ class UmodSection(object):
         # Stuff we didn't parse
         self.unparsed = []
 
+
 class UmodEntryFile(io.BufferedIOBase):
     """File-like object allowing an embedded file to be read from a umod.
 
     Each Umod can currently have at most one UmodEntryFile open at a time.
     """
+
     def __init__(self, umod, entry, offset, length):
         assert isinstance(umod.reader, io.BufferedIOBase)
         self.__umod = umod
@@ -88,8 +92,10 @@ class UmodEntryFile(io.BufferedIOBase):
         line = line[:-2].decode('windows-1252')
         return line
 
+
 class UmodEntry(UnpackableEntry):
     """Base class for files and edit instructions in a umod."""
+
     def __init__(self, name, size, offset, toc_flags, manifest_flags):
         self._name = name.replace('\\', '/')
         self._size = size
@@ -99,8 +105,8 @@ class UmodEntry(UnpackableEntry):
 
     def __repr__(self):
         return '<%s "%s" size=%d offset=%d toc_flags=%d manifest_flags=%d>' % (
-                self.__class__.__name__, self.name, self.size, self.offset,
-                self.toc_flags, self.manifest_flags)
+            self.__class__.__name__, self.name, self.size, self.offset,
+            self.toc_flags, self.manifest_flags)
 
     def __str__(self):
         return repr(self)
@@ -128,13 +134,15 @@ class UmodEntry(UnpackableEntry):
                 return '-%d' % self.toc_flags
             else:
                 return '-{toc=%d manifest=%d}' % (self.toc_flags,
-                        self.manifest_flags)
+                                                  self.manifest_flags)
         else:
             return '-r'
+
 
 class UmodFileEntry(UmodEntry):
     """A file that can be unpacked from a umod."""
     pass
+
 
 class UmodEditEntry(UmodEntry):
     """An instruction to edit a file by merging in content from the umod."""
@@ -147,23 +155,30 @@ class UmodEditEntry(UmodEntry):
     def type_indicator(self):
         return 'e' + super(UmodEditEntry, self).type_indicator[1:]
 
-_FILE_RE = re.compile(r'^[(]'
-        r'Src="?([^,"]+)"?,'
-        r'(?:Master="?[^,"]+"?,)?'
-        r'(?:Lang=[a-z][a-z]t,)?'
-        r'Size=([0-9]+)'
-        r'(?:,Flags=([0-9]+))?'
-        r'[)]$')
-_COPY_RE = re.compile(r'^[(]'
-        r'Src="?([^,"]+)"?,'
-        r'(?:Master="?([^,"]+)"?)?,?'
-        r'(?:Size=([^,]+))?,?'
-        r'(?:Flags=([0-9]+))?,?'
-        r'[)]$')
+
+_FILE_RE = re.compile(
+    r'^[(]'
+    r'Src="?([^,"]+)"?,'
+    r'(?:Master="?[^,"]+"?,)?'
+    r'(?:Lang=[a-z][a-z]t,)?'
+    r'Size=([0-9]+)'
+    r'(?:,Flags=([0-9]+))?'
+    r'[)]$'
+)
+_COPY_RE = re.compile(
+    r'^[(]'
+    r'Src="?([^,"]+)"?,'
+    r'(?:Master="?([^,"]+)"?)?,?'
+    r'(?:Size=([^,]+))?,?'
+    r'(?:Flags=([0-9]+))?,?'
+    r'[)]$'
+)
+
 
 class UmodGroup(UmodSection):
     """A group of files and edit instructions.
     """
+
     def __init__(self, name):
         super(UmodGroup, self).__init__(name)
         self.entries = []
@@ -185,8 +200,9 @@ class UmodGroup(UmodSection):
                 manifest_flags = 0
 
             # replace placeholder
-            umod.entries[name] = UmodFileEntry(name, entry.size,
-                    entry.offset, entry.toc_flags, manifest_flags)
+            umod.entries[name] = UmodFileEntry(
+                    name, entry.size, entry.offset, entry.toc_flags,
+                    manifest_flags)
             self.entries.append(umod.entries[name])
 
         elif k == 'Copy':
@@ -209,23 +225,25 @@ class UmodGroup(UmodSection):
                 manifest_flags = 0
 
             # replace placeholder
-            umod.entries[name] = UmodEditEntry(name,
-                    entry.size, entry.offset, entry.toc_flags, manifest_flags)
+            umod.entries[name] = UmodEditEntry(
+                name, entry.size, entry.offset, entry.toc_flags,
+                manifest_flags)
             self.entries.append(umod.entries[name])
 
         elif k in ('AddIni',
-                'Backup',
-                'Delete',
-                'Ini',
-                'MasterPath',
-                'Optional',
-                'Selected',
-                'Visible',
-                'WinRegistry'):
+                   'Backup',
+                   'Delete',
+                   'Ini',
+                   'MasterPath',
+                   'Optional',
+                   'Selected',
+                   'Visible',
+                   'WinRegistry'):
             self.unparsed.append((k, v))
 
         else:
             raise ValueError('Unexpected key in group: %r (value %r)' % (k, v))
+
 
 class UmodRequirement(UmodSection):
     def __init__(self, name):
@@ -239,18 +257,20 @@ class UmodRequirement(UmodSection):
         elif k == 'Version':
             self.version = v
         elif k in ('DLLCheck',
-                'OldVersionNumber',
-                'OldVersionInstallCheck',
-                'MapCheck',
-                'TextureCheck',
-                'UCheck'):
+                   'OldVersionNumber',
+                   'OldVersionInstallCheck',
+                   'MapCheck',
+                   'TextureCheck',
+                   'UCheck'):
             self.unparsed.append((k, v))
         else:
             raise ValueError('Unexpected key in requirement: %r (value %r)' %
-                    (k, v))
+                             (k, v))
+
 
 class NotUmod(ValueError):
     pass
+
 
 def _open(path_or_file):
     if isinstance(path_or_file, (str, bytes, int)):
@@ -277,20 +297,24 @@ def _open(path_or_file):
     block = reader.read(20)
 
     if len(block) != 20:
-        raise NotUmod('"%s" is not a .umod: unable to read 20 bytes at end' %
-                name)
+        raise NotUmod(
+            '"%s" is not a .umod: unable to read 20 bytes at end' % name)
 
-    magic, toc_offset, eof_offset, flags, checksum = struct.unpack('<IIIII',
-            block)
+    magic, toc_offset, eof_offset, flags, checksum = struct.unpack(
+        '<IIIII', block)
 
     if magic != 0x9fe3c5a3:
-        raise NotUmod('"%s" is not a .umod: magic number does not match' % name)
+        raise NotUmod(
+            '"%s" is not a .umod: magic number does not match' % name)
 
     if reader.tell() != eof_offset:
-        raise NotUmod('"%s" is not a .umod: length field does not match' % name)
+        raise NotUmod(
+            '"%s" is not a .umod: length field does not match' % name)
 
-    return (reader, name, toc_offset, trailer_offset, flags, checksum, \
-            close_file)
+    return (
+        reader, name, toc_offset, trailer_offset, flags, checksum,
+        close_file)
+
 
 class Umod(StreamUnpackable):
     """Object representing an Unreal Tournament modification package,
@@ -318,7 +342,7 @@ class Umod(StreamUnpackable):
         self.unparsed = []
 
         self.reader, self.name, toc_offset, trailer_offset, flags, \
-                checksum, self.__close_file = _open(path_or_file)
+            checksum, self.__close_file = _open(path_or_file)
 
         self.reader.seek(toc_offset)
 
@@ -366,17 +390,17 @@ class Umod(StreamUnpackable):
                 self.groups[v] = section
                 expected_sections[v] = section
             elif k in ('Archive',
-                    'CdAutoPlay',
-                    'Exe',
-                    'IsMasterProduct',
-                    'Language',
-                    'Patch',
-                    'PatchCdCheck',
-                    'RefPath',
-                    'SrcPath',
-                    'Tree',
-                    'MasterPath',
-                    'Visible'):
+                       'CdAutoPlay',
+                       'Exe',
+                       'IsMasterProduct',
+                       'Language',
+                       'Patch',
+                       'PatchCdCheck',
+                       'RefPath',
+                       'SrcPath',
+                       'Tree',
+                       'MasterPath',
+                       'Visible'):
                 self.unparsed.append((k, v))
             else:
                 raise ValueError('Unknown Umod [Setup] key: %r' % k)
@@ -495,6 +519,7 @@ class Umod(StreamUnpackable):
 
         super(Umod, self).printdir()
 
+
 def is_umod(path_or_file):
     try:
         _open(path_or_file)
@@ -502,12 +527,13 @@ def is_umod(path_or_file):
     except:
         return False
 
+
 if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', '-o', help='extract to OUTPUT',
-            default=None)
+    parser.add_argument(
+        '--output', '-o', help='extract to OUTPUT', default=None)
     parser.add_argument('umod')
     args = parser.parse_args()
 

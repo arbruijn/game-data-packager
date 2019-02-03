@@ -17,7 +17,9 @@ simplified_svg := $(patsubst ./data/%.svg,./out/%.svg,$(filter-out ./data/quake1
 # in all GTK-based environments.
 svgz      := $(patsubst ./out/%.svg,./out/%.svgz,$(filter-out ./out/memento-mori-2.svg,$(simplified_svg)))
 in_yaml   := $(wildcard ./data/*.yaml)
+test_yaml   := $(wildcard ./tests/data/*.yaml)
 json_from_data := $(patsubst ./data/%.yaml,./out/vfs/%.json,$(in_yaml))
+json_from_tests := $(patsubst ./tests/data/%.yaml,./out/tests/vfs/%.json,$(test_yaml))
 copyright := $(patsubst ./data/%,./out/%,$(wildcard ./data/*.copyright) ./data/copyright)
 dot_in    := $(patsubst ./data/%,./out/%,$(wildcard ./data/*.in))
 desktop   := $(patsubst ./runtime/%.in,./out/%,$(wildcard ./runtime/*.desktop.in))
@@ -61,8 +63,10 @@ quake_icons = \
 
 all: $(png) $(svgz) $(json_from_data) $(launcher_json) \
       $(copyright) $(dot_in) $(desktop) $(quake_icons) \
+      $(json_from_tests) \
       out/bash_completion out/changelog.gz \
-      out/game-data-packager out/vfs.zip out/memento-mori-2.svg
+      out/game-data-packager out/vfs.zip out/memento-mori-2.svg \
+      out/tests/changelog.gz out/tests/vfs.zip out/tests/copyright
 
 configure.mk: configure game_data_packager/version.py
 	./config.status
@@ -79,15 +83,28 @@ $(copyright) $(dot_in): out/%: data/% out/CACHEDIR.TAG
 
 $(json_from_data): out/vfs/%.json: data/%.yaml tools/compile_yaml.py out/CACHEDIR.TAG
 	@mkdir -p out/vfs
-	$(PYTHON) tools/compile_yaml.py $< $@
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/compile_yaml.py $< $@
+
+$(json_from_tests): out/tests/vfs/%.json: tests/data/%.yaml tools/compile_yaml.py out/CACHEDIR.TAG
+	@mkdir -p out/tests/vfs
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/compile_yaml.py $< $@
 
 out/vfs.zip: $(json_from_data)
-	rm -f out/vfs.zip
+	rm -f $@
 	chmod 0644 out/vfs/*
 	if [ -n "$(SOURCE_DATE_EPOCH)" ]; then \
 		touch --date='@$(SOURCE_DATE_EPOCH)' out/vfs/*; \
 	fi
 	cd out/vfs && ls -1 | LC_ALL=C sort | \
+		env TZ=UTC zip ../vfs.zip -9 -X -q -@
+
+out/tests/vfs.zip: $(json_from_tests)
+	rm -f $@
+	chmod 0644 out/tests/vfs/*
+	if [ -n "$(SOURCE_DATE_EPOCH)" ]; then \
+		touch --date='@$(SOURCE_DATE_EPOCH)' out/tests/vfs/*; \
+	fi
+	cd out/tests/vfs && ls -1 | LC_ALL=C sort | \
 		env TZ=UTC zip ../vfs.zip -9 -X -q -@
 
 out/bash_completion: $(in_yaml) out/CACHEDIR.TAG
@@ -97,6 +114,10 @@ out/bash_completion: $(in_yaml) out/CACHEDIR.TAG
 out/changelog.gz: debian/changelog out/CACHEDIR.TAG
 	gzip -nc9 debian/changelog > ./out/changelog.gz
 	chmod 0644 ./out/changelog.gz
+
+out/tests/changelog.gz out/tests/copyright: out/tests/%: out/%
+	@mkdir -p out/tests
+	cp -a $< $@
 
 out/game-data-packager: run out/CACHEDIR.TAG
 	install run out/game-data-packager
@@ -325,7 +346,7 @@ $(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-gro
 		$<
 
 $(launcher_json): out/launch-%.json: out/launch-%.yaml
-	$(PYTHON) tools/yaml2json.py $< $@
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/yaml2json.py $< $@
 
 $(desktop) $(patsubst %.json,%.yaml,$(launcher_json)): out/%: runtime/%.in out/CACHEDIR.TAG
 	PYTHONPATH=. $(PYTHON) tools/expand_vars.py $< $@
@@ -341,7 +362,7 @@ clean:
 distclean: clean
 	rm -f configure.mk config.status
 
-check:
+check-tests:
 	set -e; \
 	for x in tests/*.py tools/check_equivalence.py tools/check_syntax.py; do \
 		case "$$x" in \
@@ -358,6 +379,14 @@ check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tests/umod.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_syntax.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_equivalence.py
+	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tests/download_shareware.py
+
+check: check-tests
+	# Re-test with Python 3.5 if installed, since that's what's in
+	# Debian stable
+	if command -v python3.5 >/dev/null; then \
+		$(MAKE) check-tests PYTHON=python3.5; \
+	fi
 
 manual-check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_gog.py
@@ -473,6 +502,6 @@ install:
 
 html: $(DIRS) $(json)
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. python3 -m tools.babel
-	rsync out/index.html alioth.debian.org:/var/lib/gforge/chroot/home/groups/pkg-games/htdocs/game-data/ -e ssh -v
+	rsync -P -e ssh out/index.html illusion.pseudorandom.co.uk:/srv/game-data-packager.debian.net/www/available.html -e ssh
 
 .PHONY: all clean distclean check install html

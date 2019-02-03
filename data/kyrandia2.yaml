@@ -27,6 +27,14 @@ files:
     - manual.pdf
     - manualde.pdf
 
+  setup_legend_of_kyrandia_-_hand_of_fate_1.0_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+    - manualde.pdf
+
 groups:
  assets: |
   200696    fe35f12bac8257ffefec7297f32b84ed alley.pak
@@ -154,8 +162,10 @@ groups:
   646485    41cb07f18897b4db3fcb9dd0eeb4cc43 manual.pdf
   643525    2829a1fab661b307675280d0d3b6064f manualde.pdf
   107016808 801049d3b32259cce5d0fcdc336728ea setup_legend_of_kyrandia2_2.1.0.7.exe
+  145206928 a0993f5a3006c81cfc5ee116d1b5031b setup_legend_of_kyrandia_-_hand_of_fate_1.0_(20270).exe
 
 sha1sums: |
   8806e90841044ec8040ac1d74aa453f81bac59f2  setup_legend_of_kyrandia2_2.1.0.7.exe
+  af7b77ffb60c3cc7856c18bf6c98202ade155482  setup_legend_of_kyrandia_-_hand_of_fate_1.0_(20270).exe
 ...
 

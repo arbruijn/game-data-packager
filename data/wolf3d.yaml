@@ -160,14 +160,36 @@ packages:
 
 files:
   # demo
-  1wolf14.zip:
+  1wolf14.zip?3drealms:
     download:
-      alioth-mirrors:
+      3drealms-mirrors:
         path: .
     unpack:
       format: zip
     provides:
     - W3DSW14.SHR
+
+  1wolf14.zip?apogee:
+    download:
+      apogee-mirrors:
+        path: .
+    unpack:
+      format: zip
+    provides:
+      - WOLF.1
+
+  WOLF.1:
+    unpack:
+      format: zip
+    provides:
+      - audiohed.wl1
+      - audiot.wl1
+      - gamemaps.wl1
+      - maphead.wl1
+      - vgadict.wl1
+      - vgagraph.wl1
+      - vgahead.wl1
+      - vswap.wl1
 
   W3DSW14.SHR:
     unpack:
@@ -315,7 +337,9 @@ size_and_md5: |
   471       61bf1616e78367853c91f2c04e2c1cb7 vgahead.wl1
   742912    6efa079414b817c97db779cecfb081c9 vswap.wl1
   7641      eccc7fc421f3d1f00e6eabd6848637f6 vendor.doc
-  856401    a29432cd4a5184d552d8e5da8f80a531 1wolf14.zip
+  856401    a29432cd4a5184d552d8e5da8f80a531 1wolf14.zip?3drealms
+  728992    b9cbb08d192d1e4bf00c5982ff4f3cbf 1wolf14.zip?apogee
+  709658    798d23b2ef98b2176f55a024ce717ab9 WOLF.1
   790409    229402f7d893b91beb15c8794f2d6fdf W3DSW14.SHR
 
   # v1.1 shareware
@@ -348,7 +372,9 @@ sha1sums: |
   a9ba5551f54f88d810b9aa82a15caae623509a4c  vgahead.wl1
   63134a2e3165b5291ece7b8a4145d2bd67d4f787  vswap.wl1
   6b066ff8a8ae6537f97b4b0af7e11c8c326ca995  vendor.doc
-  a4553d7ec4216061b9486c40be90b066862ea8e0  1wolf14.zip
+  a4553d7ec4216061b9486c40be90b066862ea8e0  1wolf14.zip?3drealms
+  f327307b71ea617333f5100174369daea7f11092  1wolf14.zip?apogee
+  1d5bc59850488bf02c677ae4b951c2bdbbf2092d  WOLF.1
 
   0b32b8c05754f5bba19be58eedcd722e345fa5ed  setup_wolfenstein3d_2.0.0.4.exe
   2a8407cd436250b6df9d6022c971030882ae37ca  audiohed.wl6
@@ -406,7 +432,9 @@ sha256sums: |
   f4cc800dc8444373092d4eaa5d6ab59d63d23a510a9d38b73ca9b3dbb700d18b  vgahead.wl1
   698f217257e2cbb951a4d110ba09140291f38d0121b3784d1d6be59c03a6b47b  vswap.wl1
   fc1f4c23122702198eaa0df09a12af135801bdc835317638f2b895e948a33710  vendor.doc
-  cb2a2ef7ecef14152c65ff93cc3b84fbd3e8eb0c5c1de41a6fc8cdef559451a8  1wolf14.zip
+  cb2a2ef7ecef14152c65ff93cc3b84fbd3e8eb0c5c1de41a6fc8cdef559451a8  1wolf14.zip?3drealms
+  c3d355ed9f887a94239140070b15d4042ec68a4a456171c2853edc04727b1171  1wolf14.zip?apogee
+  ce042aeb2a6b32f7651b318d78203376baf72151e6f95d3cc3da212f693959e7  WOLF.1
 
   16e21eab17af2062019cc85cc271f887191301d1aa6de04b1afac5998aad9d9c  audiohed.wl6
   2cc23cb811df16e656f1fea25cd2629859c1ec9997d35bc3b1776594094b67ef  audiot.wl6

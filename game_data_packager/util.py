@@ -24,6 +24,12 @@ import shutil
 import stat
 import subprocess
 import sys
+import yaml
+
+try:
+    from yaml import CSafeLoader as SafeLoader
+except ImportError:
+    from yaml import SafeLoader
 
 from .paths import DATADIR
 from .version import (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE)
@@ -35,7 +41,8 @@ MEBIBYTE = KIBIBYTE * KIBIBYTE
 
 AGENT = ('Debian Game-Data-Packager/%s%s (%s %s;'
          ' +http://wiki.debian.org/Games/GameDataPackager)' %
-        (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE, os.uname()[0], os.uname()[4]) )
+         (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE, os.uname()[0], os.uname()[4]))
+
 
 class TemporaryUmask(object):
     """Context manager to set the umask. Not thread-safe.
@@ -56,14 +63,21 @@ class TemporaryUmask(object):
     def __exit__(self, et, ev, tb):
         os.umask(self.saved_mask)
 
+
+def load_yaml(stream):
+    return yaml.load(stream, Loader=SafeLoader)
+
+
 def mkdir_p(path):
     if not os.path.isdir(path):
         with TemporaryUmask(0o022):
             os.makedirs(path)
 
+
 def rm_rf(path):
     if os.path.exists(path):
         shutil.rmtree(path)
+
 
 def which(exe):
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
@@ -77,6 +91,7 @@ def which(exe):
 
     return None
 
+
 def human_size(size):
     # 0.0 KiB up to 1024.0 KiB
     if size < MEBIBYTE:
@@ -85,11 +100,13 @@ def human_size(size):
     # 1.0 MiB or more
     return '%.1f MiB' % (size / (MEBIBYTE))
 
+
 def copy_with_substitutions(from_, to, **kwargs):
     for line in from_:
         for k, v in kwargs.items():
             line = line.replace(k, v)
         to.write(line)
+
 
 def prefered_langs():
     if prefered_langs.langs is not None:
@@ -115,7 +132,9 @@ def prefered_langs():
 
     return prefered_langs.langs
 
+
 prefered_langs.langs = None
+
 
 def lang_score(lang):
     langs = prefered_langs()
@@ -129,19 +148,21 @@ def lang_score(lang):
 
     return 0
 
+
 def ascii_safe(string, force=False):
     if sys.stdout.encoding != 'UTF-8' or force:
         string = string.translate(str.maketrans('àäçčéèêëîïíôöōłñù§┏┛',
                                                 'aacceeeeiiiooolnu***'))
     return string
 
+
 def run_as_root(argv, gain_root=''):
     if not gain_root and which('pkexec') is not None:
-            # Use pkexec if possible. It has desktop integration, and will
-            # prompt for the user's password if they are administratively
-            # privileged (a member of group sudo), or root's password
-            # otherwise.
-            gain_root = 'pkexec'
+        # Use pkexec if possible. It has desktop integration, and will
+        # prompt for the user's password if they are administratively
+        # privileged (a member of group sudo), or root's password
+        # otherwise.
+        gain_root = 'pkexec'
 
     if not gain_root and which('sudo') is not None:
         # Use sudo as the next choice after pkexec, but only if we're in
@@ -163,17 +184,19 @@ def run_as_root(argv, gain_root=''):
             pass
         else:
             if (admin_group.gr_gid in os.getgroups() and
-                    os.path.exists(os.path.join(DATADIR,
-                        'is-ubuntu-derived'))):
+                    os.path.exists(
+                        os.path.join(DATADIR, 'is-ubuntu-derived'))):
                 gain_root = 'sudo'
 
     if not gain_root:
         # Use su if we don't have anything better.
         gain_root = 'su'
 
-    if gain_root not in ('su', 'pkexec' ,'sudo', 'super', 'really'):
-        logger.warning(('Unknown privilege escalation method %r, assuming ' +
-            'it works like sudo') % gain_root)
+    if gain_root not in ('su', 'pkexec', 'sudo', 'super', 'really'):
+        logger.warning(
+            'Unknown privilege escalation method %r, assuming it works '
+            'like sudo',
+            gain_root)
 
     if gain_root == 'su':
         print('using su to obtain root privileges and install the package(s)')
@@ -185,19 +208,23 @@ def run_as_root(argv, gain_root=''):
     else:
         # this code path works for pkexec, sudo, super, really;
         # we assume everything else is the same
-        print('using %s to obtain root privileges and install the package(s)' %
-                gain_root)
+        print(
+            'using %s to obtain root privileges and install the package(s)' %
+            gain_root)
         subprocess.call([gain_root] + list(argv))
+
 
 def check_call(command, *args, **kwargs):
     """Like subprocess.check_call, but log what we will do first."""
     logger.debug('%r', command)
     return subprocess.check_call(command, *args, **kwargs)
 
+
 def check_output(command, *args, **kwargs):
     """Like subprocess.check_output, but log what we will do first."""
     logger.debug('%r', command)
     return subprocess.check_output(command, *args, **kwargs)
+
 
 def recursive_utime(directory, orig_time):
     """Recursively set the access and modification times of everything
@@ -212,6 +239,7 @@ def recursive_utime(directory, orig_time):
         for fn in filenames:
             full = os.path.join(dirpath, fn)
             os.utime(full, orig_time)
+
 
 def normalize_permissions(directory):
     for dirpath, dirnames, filenames in os.walk(directory):

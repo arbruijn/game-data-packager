@@ -106,13 +106,18 @@ class ArchPackaging(PackagingSystem):
         assert not pr.alternatives
 
         if pr.version is not None:
+            assert '+' not in pr.version, pr.version
             op = pr.version_operator
 
             if op in ('<<', '>>'):
                 op = op[0]
 
+            # Arch Linux doesn't support the dpkg/rpm meaning for ~
+            v = pr.version.rstrip('~')
+            assert '~' not in pr.version, pr.version
+
             # foo>=1.0
-            return '%s%s%s' % (self.rename_package(pr.package), op, pr.version)
+            return '%s%s%s' % (self.rename_package(pr.package), op, v)
 
         return self.rename_package(pr.package)
 

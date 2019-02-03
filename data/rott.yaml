@@ -96,16 +96,48 @@ files:
   manual.pdf?gog:
     look_for: [manual.pdf,UserManual.pdf]
 
-  1rott13.zip:
+  1rott13.zip?3drealms:
     download:
-      rott-mirrors:
-        path: .
-      alioth-mirrors:
+      3drealms-mirrors:
         path: .
     unpack:
       format: zip
     provides:
     - ROTTSW13.SHR
+
+  1rott13.zip?apogee:
+    download:
+      apogee-mirrors:
+        path: .
+    unpack:
+      format: zip
+    provides:
+      - ROT13BBS._1
+      - ROT13BBS._2
+      - ROT13BBS._3
+
+  ROT13BBS._1:
+    provides:
+      - ROT13BBS.zip
+    unpack:
+      format: cat
+      other_parts:
+        - ROT13BBS._2
+        - ROT13BBS._3
+
+  ROT13BBS.zip:
+    unpack:
+      format: zip
+    provides:
+      - DEMO1_3.DMO?huntbgin
+      - DEMO2_3.DMO?huntbgin
+      - DEMO3_3.DMO?huntbgin
+      - DEMO4_3.DMO?huntbgin
+      - HUNTBGIN.RTC
+      - HUNTBGIN.RTL
+      - HUNTBGIN.WAD
+      - REMOTE1.RTS
+      - VENDOR.DOC?apogee
 
   ROTTSW13.SHR:
     unpack:
@@ -119,7 +151,7 @@ files:
     - HUNTBGIN.RTL
     - HUNTBGIN.WAD
     - REMOTE1.RTS
-    - VENDOR.DOC
+    - VENDOR.DOC?3drealms
 
   DEMO1_3.DMO:
     alternatives:
@@ -140,6 +172,11 @@ files:
     alternatives:
     - DEMO4_3.DMO?huntbgin
     - DEMO4_3.DMO?darkwar
+
+  VENDOR.DOC:
+    alternatives:
+    - VENDOR.DOC?apogee
+    - VENDOR.DOC?3drealms
 
   setup_rise_of_the_triad_2.0.0.5.exe:
     unpack:
@@ -210,7 +247,12 @@ files:
 
 size_and_md5: |
   # shareware episode
-  3668139  0fafd6b629eab80278fc726e31f9cf41 1rott13.zip
+  3741577  6040bd5bcef010fad286852c5d6ac1b9 1rott13.zip?apogee
+  798720   0f7e3451e5c5578847ad92452b55e3c0 ROT13BBS._1
+  1457152  5b51984e3101e81a94ee30fca10e707c ROT13BBS._2
+  1456318  0901ea44bd934d4d90a09778cda2cd42 ROT13BBS._3
+  3712190  b33303e6b58c3c8fc0222452a0e168a9 ROT13BBS.zip
+  3668139  0fafd6b629eab80278fc726e31f9cf41 1rott13.zip?3drealms
   3595834  770356b78619e0566efaffdc1806bae0 ROTTSW13.SHR
   27028    001a2aafefe4f5394655f735ee60c326 DEMO1_3.DMO?huntbgin
   34360    e8fd589799adecca76a4bb32577df464 DEMO2_3.DMO?huntbgin
@@ -220,7 +262,8 @@ size_and_md5: |
   103316   b9b0a3be46a4f7fccabb1c1e8cf5455f HUNTBGIN.RTL
   6436871  37793500e3b1de2125a98604b69838e3 HUNTBGIN.WAD
   110484   190c69835af502e4d8f08ee733c3fcc5 REMOTE1.RTS
-  7752     37aef7c2eacd84c7b5914389b496af78 VENDOR.DOC
+  7752     37aef7c2eacd84c7b5914389b496af78 VENDOR.DOC?3drealms
+  8120     aca26feb6bfee8911862cba119590c26 VENDOR.DOC?apogee
 
   # commercial episode, re-use same REMOTE1.RTS
   12548    5686a95fa42a5e7eb32eaaed5f35ce30 DEMO1_3.DMO?darkwar
@@ -246,7 +289,12 @@ size_and_md5: |
   9521526  34c7f39c23482a7ecab464a2dd76ef8f manual.pdf?gog
 
 sha1sums: |
-  c1548f0dc0280eb40e31fe25d770921782aaa16d  1rott13.zip
+  c1548f0dc0280eb40e31fe25d770921782aaa16d  1rott13.zip?3drealms
+  104788357c33a6bface29293cfa6f131c9a48d67  1rott13.zip?apogee
+  f121bdaac115100d3cab734a305e35211a1adaa0  ROT13BBS._1
+  81115281ce7092287d253e0f9f474f60d341bc8e  ROT13BBS._2
+  4b73b30e2dfbefe3cd3a3c66ec769475fbaf7f2e  ROT13BBS._3
+  19299bc3562f9026446b83cad5d741a2bf01d951  ROT13BBS.zip
   5c9c8217f0ece1dd03022b29cc3fcc143e488486  ROTTSW13.SHR
   9dea7c8e1ae32628ce8ee39750a6fcde73ae29c1  DEMO1_3.DMO?huntbgin
   91e28745ef367ae2ef64524575abc094d2dada4a  DEMO2_3.DMO?huntbgin
@@ -256,7 +304,8 @@ sha1sums: |
   9a2bcd49a6a9710f95158edee5f3111baca0cea2  HUNTBGIN.RTL
   faa232a2078c209c7d4ba125655a55213369c8de  HUNTBGIN.WAD
   945f1c126de553cd6e11b9c40e9dd05a103ee25a  REMOTE1.RTS
-  3f5e9334057fc278289b9b020f6ee4367cd67c4a  VENDOR.DOC
+  3f5e9334057fc278289b9b020f6ee4367cd67c4a  VENDOR.DOC?3drealms
+  da0ba9766cf1e4c52f9a3455c8bbd11ff0f43705  VENDOR.DOC?apogee
   a975da7f844811d38aaa10fe1a70ddec122102ce  DEMO1_3.DMO?darkwar
   35d76cb1741727ec55a4fff047342f88bfb817d4  DEMO2_3.DMO?darkwar
   8a1dbe3728e6226b361add363933c18c6b8dd112  DEMO3_3.DMO?darkwar
@@ -278,7 +327,12 @@ sha1sums: |
   a49f283110d5eb479ac8baf794e8a9d865c0d796  gog_rise_of_the_triad_dark_war_1.0.0.7.deb
 
 sha256sums: |
-  eea67a85845d52fa0ee7272e3ae24b79769ed1e8bdff7b1360904078bc51ad1e  1rott13.zip
+  eea67a85845d52fa0ee7272e3ae24b79769ed1e8bdff7b1360904078bc51ad1e  1rott13.zip?3drealms
+  d039a26a47673df6b48f0e547f34a99c217b6d05e9f9ce0cda32e0ca6dfe36fc  1rott13.zip?apogee
+  600bb5f49ff37bd05323df7321fcc2cfd9efc172e7299326048741a91cfd48af  ROT13BBS._1
+  5a0d895e4d564f5f585aeb60f227ab8b16acf23c0d23a6797e93c1487aae8d94  ROT13BBS._2
+  5dec7a66e7e9619f84dd89d984a97f1c73a03f1de85ebe2ab5964979d23b2bd9  ROT13BBS._3
+  7e2ae530c10f8937c47ce16bc2b1fbcd0746ff03cef4f4963bff9e0f595bdaaa  ROT13BBS.zip
   e49b53722410d2e11a78c5715652cca3fbfdbaac2c27956f4a8e7739200a563c  ROTTSW13.SHR
   b57b2a1d5c72f6a9b2761537340969b297af16b14dbc284794a71163bc6c50a0  DEMO1_3.DMO?huntbgin
   ed18246749adb5f3834ff8043028c25e0c1059f37679dd86756338e4ef5d90f3  DEMO2_3.DMO?huntbgin
@@ -288,7 +342,8 @@ sha256sums: |
   96fd5f16735b75151a7a1878ad77b653883fb53f0462b5dd231f6e841a35bfee  HUNTBGIN.RTL
   863212c2c9af490271f32487e333c44de71f4f368d93e887181d4f7d9525e893  HUNTBGIN.WAD
   7901e0102436b3d153a747e1d7b7fe18a4af113701e4dc9ba4764fb997d7d88b  REMOTE1.RTS
-  a8a73af0f5f46e975d005becfac692c48c097dc43b9230a32c0734801c9df701  VENDOR.DOC
+  a8a73af0f5f46e975d005becfac692c48c097dc43b9230a32c0734801c9df701  VENDOR.DOC?3drealms
+  bb43d0bf8389197f5f0cf3195340e5a9fe1a063e66adfb5dfcea235f846e9bac  VENDOR.DOC?apogee
   520c90c0f37c8fbebc796de46cfa6e969e56314aa4029d28a1530b07e34ca376  DEMO1_3.DMO?darkwar
   ecac18cd3e2447610edbc3f007c398f632bc6395ed6caa25c4e0614835e4cb63  DEMO2_3.DMO?darkwar
   fef7db860a6e24840168235486693a725879b5408b3acad9d4a3eeb49b3b96e2  DEMO3_3.DMO?darkwar

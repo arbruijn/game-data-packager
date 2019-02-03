@@ -106,10 +106,10 @@ files:
 
   # these should be shipped in/handled by freespace2 package
   mod.ini:
-    download: http://anonscm.debian.org/cgit/users/onlyjob/freespace2.git/plain/debian/packages/freespace2-data-gog/debian/mod.ini
+    download: https://game-data-packager.debian.net/freespace2/mod.ini
     distinctive_name: false
   FS2.bmp:
-    download: http://anonscm.debian.org/cgit/users/onlyjob/freespace2.git/plain/debian/packages/freespace2-data-gog/debian/FS2.bmp
+    download: https://game-data-packager.debian.net/freespace2/FS2.bmp
 
   tango1_fs2.vp:
     distinctive_name: false

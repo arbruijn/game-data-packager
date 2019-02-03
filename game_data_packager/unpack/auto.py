@@ -21,6 +21,7 @@ import zipfile
 
 from . import (TarUnpacker, ZipUnpacker)
 
+
 def get_makeself_offset(archive, reader=None):
     """Sniff Makeself archives, returning the offset to the embedded
     tar file, or 0 if not a makeself archive.
@@ -61,6 +62,7 @@ def get_makeself_offset(archive, reader=None):
 
     return 0
 
+
 def automatic_unpacker(archive, reader=None):
     if reader is None:
         is_plain_file = True
@@ -73,8 +75,8 @@ def automatic_unpacker(archive, reader=None):
 
         if skip > 0:
             reader.seek(0)
-            return TarUnpacker(archive, reader=reader, skip=skip,
-                    compression='gz')
+            return TarUnpacker(
+                archive, reader=reader, skip=skip, compression='gz')
 
         if zipfile.is_zipfile(reader):
             return ZipUnpacker(reader)

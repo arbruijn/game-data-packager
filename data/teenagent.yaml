@@ -22,6 +22,12 @@ files:
     provides:
     - assets
 
+  setup_teenagent_1.0_(15595).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+
 groups:
   assets: |
     712500    a5b2dda315ea82748201bdfe1892469a advert.res
@@ -36,8 +42,10 @@ groups:
     14665     45a12561f17fe0143f52201fdfcf1d02 sdr.res
     202880    ac505f7117d577140e3ae14f19a32f1c unlogic.res
     216683    554699904d1469b32d11ae731003f8fc varia.res
-  gog archive: |
+
+  archives: |
     19429296  f55bde36b2c8184033df8ba7cd39e046 setup_teenagent_2.1.0.16.exe
+    19323376  95126a8eba61b60e12535ebaa020c01b setup_teenagent_1.0_(15595).exe
 
 sha1sums: |
   4bde9aee3c38500b70f8d80ff0ceea485b010aee  advert.res
@@ -53,4 +61,21 @@ sha1sums: |
   bf52813eae9c6e9264e6d57e4626c93b455ec11f  unlogic.res
   d8fdcbf25daf71c07f4ad968d40dfe7c268cd7f1  varia.res
   165fa63774c072f7d913853c61ef829d6ee7b06c  setup_teenagent_2.1.0.16.exe
+  869ba59001b8a6baa48b3934435f7c0962d4ae41 setup_teenagent_1.0_(15595).exe
+
+sha256sums: |
+  85195067580cab63048c7910ff34514e5ad895c97f631ad930c084e9a4c2814f advert.res
+  a3cbb20b946250a5bf2cf544b1a46c6dfe80ae5a6ef5dae3f415b9f2c7f81490 lan_000.res
+  493f01cf6bf1e742d615b4486766fa73802ffc6f1103f1ad5ee2a497961954b8 lan_500.res
+  2ea181cee63d1a136ff0b84f4a062b1a97ba6758312094f207066b65ccb5c45b mmm.res
+  f9e0c559f6962a0a0db1fb30e00473d98bd6baba4b0f8a16de954b459077d9f7 off.res
+  07dab510c55a569c69a74ecc476ba7cbb1d182bcf5fb832c7e9740a4dd11a298 on.res
+  e8583941e44e270dd37105352755748106d4404a2a3d477b344f3cceae6f0281 ons.res
+  70e469a71d406421143cc17ed9b2af95c356c0c3b3e664b7e9e6b2420e47fec6 sam_mmm.res
+  f8e95102abed855ca7c0d0162bec8f08e0a101477c9d39e38452db9559a833ad sam_sam.res
+  37291e47f009efc4409f06bfadde422ab0eceb972e80f89647619d8397400b7b sdr.res
+  3ebd803d8c315d23792e361a6f247c49c36fb8ac27bf71099bd1246109ccc1d0 unlogic.res
+  43297516aa37e229d67bd9929d15236a313aaadc618baac167d8d9c0c07ebe82 varia.res
+  c13042f8f763d3b6f6b9939ee66c787bd6402c7edf006119af203726034eb211 setup_teenagent_1.0_(15595).exe
+
 ...

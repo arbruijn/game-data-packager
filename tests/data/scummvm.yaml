@@ -1,0 +1,53 @@
+---
+longname: "A ScummVM test vaguely resembling Leisure Suit Larry 6"
+plugin: scummvm_common
+gameid: lsl6-cd
+copyright: © 1970 nobody
+wiki: Nope
+
+packages:
+  larry6-data:
+    version: '1.000.000'
+    gameid: lsl6-cd
+    install:
+    - assets
+    - vga assets
+    doc:
+    - manual.pdf
+
+  larry6-svga-data:
+    gameid: lsl6hires
+    engine: scummvm (>= 2.0.0)
+    version: '1.000.000'
+    install:
+    - assets
+    - svga assets
+    doc:
+    - manual.pdf
+
+  larry-doc:
+    section: doc
+    depends:
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
+    install:
+      - booklet.pdf
+
+files:
+  booklet.pdf:
+    install_to: $pkgdocdir
+
+groups:
+  assets: |
+    1024      0f343b0931126a20f133d67c2b018a3b 1K.0
+
+  vga assets: |
+     4096     620f0b67a91f7f74151bc5be745b7110 4K.0
+
+  svga assets: |
+    1048576   b6d81b360a5672d80c27430f39153e2c 1M.0
+
+  documentation: |
+    18        d6b51e59f0c72bfd033c1cac4751efd1 manual.pdf
+    25        0b6ea18e1593530423c681e55eb2a393 booklet.pdf
+...
+

@@ -10,7 +10,7 @@ packages:
   simon-the-sorcerer2-en-data:
     provides: simon-the-sorcerer2-data
     gog:
-      url: simon_the_sorcerer_2
+      url: simon_the_sorcerer_2_legacy
     url_misc: http://www.adventuresoft.com/acatalog/Simon_the_Sorcerer_games.html
     install:
     - gsptr30
@@ -26,7 +26,7 @@ packages:
     lang: de
     provides: simon-the-sorcerer2-data
     gog:
-      url: simon_the_sorcerer_2
+      url: simon_the_sorcerer_2_legacy
     install:
     - gsptr30?de
     - icon.dat
@@ -41,7 +41,7 @@ packages:
     lang: fr
     provides: simon-the-sorcerer2-data
     gog:
-      url: simon_the_sorcerer_2
+      url: simon_the_sorcerer_2_legacy
     install:
     - gsptr30?fr
     - icon.dat

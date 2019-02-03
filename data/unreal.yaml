@@ -227,7 +227,7 @@ packages:
     architecture: i386
     install_to: $prefix/lib/unreal-gold
     depends:
-      - game-data-packager-runtime
+      - game-data-packager-runtime (>= 53~)
       - unreal-data
       - unreal-gold-data
       - unreal-libfmod

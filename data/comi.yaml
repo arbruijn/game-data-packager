@@ -44,6 +44,10 @@ packages:
   curse-of-monkey-island-de-data:
     lang: de
     provides: curse-of-monkey-island-data
+    steam:
+      id: 6040
+    gog:
+      url: the_curse_of_monkey_island
     install:
     - shared assets
     - german assets
