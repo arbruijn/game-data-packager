@@ -25,39 +25,39 @@ packages:
     - GEODATA/FRENCH.DAT
     - GEODATA/GERMAN.DAT
     - GEODATA/SMALLSET.DAT
-    - SOUND/ROLAND.CAT
     optional:
     - midi music
     # dubious files
     - INTR.O
     - MVOL.DAT
+    - SOUND/ROLAND.CAT
     - UFOC.D
     - VAR
 
 files:
   GEODATA/BIGLETS.DAT:
     alternatives:
-    - GEODATA/BIGLETS.DAT?updated
+    - GEODATA/BIGLETS.DAT?collectors
     - GEODATA/BIGLETS.DAT?orig
 
   GEODATA/ENGLISH.DAT:
     alternatives:
-    - GEODATA/ENGLISH.DAT?updated
+    - GEODATA/ENGLISH.DAT?collectors
     - GEODATA/ENGLISH.DAT?v1.2
 
   GEODATA/FRENCH.DAT:
     alternatives:
-    - GEODATA/FRENCH.DAT?updated
+    - GEODATA/FRENCH.DAT?collectors
     - GEODATA/FRENCH.DAT?v1.2
 
   GEODATA/GERMAN.DAT:
     alternatives:
-    - GEODATA/GERMAN.DAT?updated
+    - GEODATA/GERMAN.DAT?collectors
     - GEODATA/GERMAN.DAT?v1.2
 
   GEODATA/SMALLSET.DAT:
     alternatives:
-    - GEODATA/SMALLSET.DAT?updated
+    - GEODATA/SMALLSET.DAT?collectors
     - GEODATA/SMALLSET.DAT?orig
 
   SOUND/ROLAND.CAT:
@@ -73,7 +73,7 @@ files:
     - v1.1 patch
     - v1.1 geodata
     - v1.2 patch
-    - original geodata
+    - v1.0 geodata
     # lacks *.MID
 
   # http://www.strategycore.co.uk/files/ufo-enemy-unknown/patches/
@@ -133,10 +133,6 @@ groups:
   6         762a970deade229eb40df7dbf1e2b99d UFOC.D
   3         ff3520ae6812842626aa9941f92b8dec VAR
 
- original geodata: |
-  32768     9f20ed66008a2fbc055c10db74c44307 GEODATA/BIGLETS.DAT?orig
-  9216      3943027ebeab34adfa3d31c04adc886d GEODATA/SMALLSET.DAT?orig
-
  v1.1 superseded: |
   4803      4b65739bea09acaede79086bc87e0edb MAPS/DESERT09.MAP?v1.1
   2403      d489a494938bb33c741faefcefcb583d MAPS/LIGHTNIN.MAP?v1.1
@@ -152,7 +148,11 @@ groups:
   53594     342570230da352242219d6fea289d8b1 GEODATA/GERMAN.DAT?v1.2
   496       3986072b72f002414df8a63809f6de55 TERRAIN/U_BITS.MCD?v1.2
 
- superseded: |
+ v1.0 geodata: |
+  32768     9f20ed66008a2fbc055c10db74c44307 GEODATA/BIGLETS.DAT?orig
+  9216      3943027ebeab34adfa3d31c04adc886d GEODATA/SMALLSET.DAT?orig
+
+ v1.0 superseded: |
   48        75e5f45de6f135cbb7c29ab559fcf7f6 ROUTES/CULTA05.RMP?orig
   48        4e840146ac2e4925d48b2fd2aebedd85 ROUTES/CULTA06.RMP?orig
   96        5379937f0662380292550016b91ec720 ROUTES/CULTA13.RMP?orig
@@ -919,15 +919,15 @@ groups:
  alternatives: |
   # present in the v1.4 official patch and the Steam release
   93853     7194c1480e6ce2d3e188133ece4fdefb SOUND/ROLAND.CAT?v1.4
-  # present in the GOG release, presumably v1.0?
+  # Roland music data from v1.3 repackaged in v1.4 format
   143866    8421cdcbe91b1b3e4818d470f32ca859 SOUND/ROLAND.CAT?gog
 
- updated geodata: |
-  44288     6a2b1ec8182f5025ee505c6949356925 GEODATA/BIGLETS.DAT?updated
-  46601     1770cf9f3a18350c7afa54b0e271c359 GEODATA/ENGLISH.DAT?updated
-  52672     eacbbca8d2de655cda7aa403702bec46 GEODATA/FRENCH.DAT?updated
-  53587     1cd8dd5069970d0f2a6983339057a34b GEODATA/GERMAN.DAT?updated
-  12456     5ae490e16959e1961071f0172c793c94 GEODATA/SMALLSET.DAT?updated
+ "Collector's Edition geodata": |
+  44288     6a2b1ec8182f5025ee505c6949356925 GEODATA/BIGLETS.DAT?collectors
+  46601     1770cf9f3a18350c7afa54b0e271c359 GEODATA/ENGLISH.DAT?collectors
+  52672     eacbbca8d2de655cda7aa403702bec46 GEODATA/FRENCH.DAT?collectors
+  53587     1cd8dd5069970d0f2a6983339057a34b GEODATA/GERMAN.DAT?collectors
+  12456     5ae490e16959e1961071f0172c793c94 GEODATA/SMALLSET.DAT?collectors
 
  midi music: |
   5812      4982e0bb29f414678126b41fd3fc8192 SOUND/GMDEFEND.MID
