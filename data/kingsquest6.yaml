@@ -1,0 +1,191 @@
+---
+longname: "King's Quest VI: Heir Today, Gone Tomorrow"
+franchise: "King's Quest"
+copyright: © 1992 Sierra Entertainment
+plugin: scummvm_common
+wiki: King%27s_Quest_VI
+gameid: kq6
+
+packages:
+  kingsquest6-data:
+    version: '1.034'
+    gog:
+      url: kings_quest_4_5_6
+      game: kings_quest_6_heir_today_gone_tomorrow
+    install:
+    - assets
+    optional:
+    - disk2
+    - kq6cd
+    doc:
+    - manual.pdf
+
+files:
+  setup_kings_quest_4_5_6.exe:
+    unpack:
+      format: innoextract
+      prefix: "Kings Quest 6"
+    provides:
+    - assets
+    - disk2
+    - kq6cd
+    - manual.pdf
+
+  setup_kings_quest6_2.1.0.18.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - disk2
+    - kq6cd
+    - manual.pdf
+
+groups:
+  default: |
+    305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
+    257288336 6da5e0cd12fd5f87fa1942c2b5d214ea setup_kings_quest6_2.1.0.18.exe
+    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
+    7         fd30617b81e46074ac3cfad1133eba2c disk2
+    9         a18b828becfb3d3436f417bad7ba1890 kq6cd
+  assets: |
+    1472      dde8709ca90893b3ac55cc7b3d008ef7 420.hep
+    5862      1c549b41410190bcfef7727bf8ca65b8 420.scr
+    758       9ea45b5dca54afa3be708aecdbb09bcc 425.hep
+    2320      52fdc1f1db366ad975a4038f6fa1d36f 425.scr
+    3250      aa3d125575ac76dd1843f6c627b060b3 460.hep
+    9308      03d4e8bc4741ce865dc000b56b8558f9 460.scr
+    3352      4b8ece6a491775af124ed2acae59301e 470.hep
+    11578     4f07d39caa7ae155bb12ea350e8a11f0 470.scr
+    622       82e4cc43b2773fcaa76970fef543aafa 65535.map
+    440       cb0f269d9d322c89c3d8f6ec002288c0 message.map
+    8376352   e5357240096ceab0909e817cad42105a resource.000
+    350789703 bdc8c58646fbfe1ef542c48a0db0e9e8 resource.aud
+    9215      8ac79732f6f759158cda43e0b8b1988e resource.map
+    259510    f0a3201d01313f10b61f7a7fe21d69a3 resource.msg
+    6574524   1da1077233d71b1137f28ff322e9b992 resource.sfx
+    45        c1c0a978082b41ee8fdea67f34896cd8 version
+
+    134005    cff22e12dc8d208e278de65cca4f9c74 actors/alex.bin
+    29889     5956d5ecca2a2f36bd4cd3c692fdce20 actors/allaria.bin
+    65241     9184ef85b2a33f3c1bdebc7c6818b96a actors/allariad.bin
+    108765    8ac1b442c3734d45c103e511260ea916 actors/beast.bin
+    28033     c86d4dded61ee9288ddea02685e2347d actors/beautess.bin
+    29845     2fef49f37b31eb6c6fe57bc338415f71 actors/beautpea.bin
+    74269     376ca9f64fa16b778dcb8f24e83cf069 actors/booksh.bin
+    84937     9a250f70004cdbb64ee163b60860a4f3 actors/bookworm.bin
+    71349     572c7c6321c9d811b9d2abdc533707a1 actors/caliphid.bin
+    45377     ab01c4ea40c5d94d11fbd147f7d12cb3 actors/caliphim.bin
+    51449     bc3cef71da4c2a3c65fb77861bf172d3 actors/cassima.bin
+    35157     e088c61a2112c7ecec1acfba2ffcdc97 actors/celeste.bin
+    79209     4fd5045a30c7d8f43d24b2d06c4f9063 actors/ferrym.bin
+    196241    cb6da6eb54094facd73e1da7a1414399 actors/gnomes.bin
+    36965     efa0ec61c86262fb57c9dde020d33702 actors/graham.bin
+    103917    734c5635f9299b3ed0510e88acfc87df actors/headdru.bin
+    122523    321d43bff4a993f5e4acf29680668059 actors/jollo.bin
+    71025     eb20dda0ec29ca9d11e6950ba7118409 actors/lampsell.bin
+    70025     331ad9c2dc18291a79d535ba9cde3cb7 actors/pawnshop.bin
+    39857     f7ed085cd9c00408e560829be704b4ff actors/prince.bin
+    34929     ea19b280eee9c4270d8a40943b3c5ae9 actors/rosella.bin
+    86039     63e9669e4ebe55fcc42a6c61e146d32b actors/saladin.bin
+    49531     32e84c020cdfafe19ddf776af365e3ae actors/sight.bin
+    67015     40f81e7b018c7d11e2242889b7f8f2bf actors/smell.bin
+    66355     3194693afea26344a253406e8094b28b actors/smellno.bin
+    38773     704b6e6e57526f5ad64b0a2a271a0a5b actors/sound.bin
+    38773     37daafa08fd61edf0c896218aba4cd57 actors/soundno.bin
+    136253    5b888081aab7a44e5e6e3457c6998fad actors/taste.bin
+    127783    68fc09f5281689f0788d9777fa86558a actors/touch.bin
+    34097     d575b41e7c18861ec7b926f3caeddd33 actors/valanice.bin
+    50335     749bfcb92dccb5bebe0758007b48d51b actors/vizier.bin
+    61083     30b9b3fcb23b7519b556805453d923dc actors/wingg.bin
+
+    7511866   deae62a6d43f9aeb200f6204d1492412 seq/birds.seq
+    3217234   94bddff322d2d44c15c0f7b0bfea6a8d seq/boat.seq
+    3344865   26b5bd74529720e4384147d23ada62d9 seq/cd1.seq
+    3512028   82e38ca050667597ccfa95b0a232c08a seq/cd6.seq
+    832262    d974262257ad979533e958f4d523e2ee seq/close.seq
+    2030233   8fc1418945f3fec037954b50e8d4e034 seq/cloud.seq
+    1079442   a4e3a5a1f3f31f94ee8c1c33de89d864 seq/fpan.seq
+    625866    752c9e1989daa92894de839223bbb407 seq/fs1.seq
+    124440    e0d066fec559eaf2388b069a6966267b seq/fs2y.seq
+    333563    70b7b6433bd1e5c77e05dbee40eed413 seq/fs2z.seq
+    580742    a0e11c05027f5f822fb5ec993077b830 seq/land.seq
+    3139935   1c9e8fc3299c0aa18234d9bd46afc925 seq/nshp.seq
+    2500543   b0742a814cf0da2cfa308718e9a853f5 seq/open.seq
+    2114190   ce7434f56b888693b59d3dd3442765c0 seq/open2.seq
+    1207440   d74c28703133a8511eda2c9802e45830 seq/scan.seq
+    1023651   d3b1da8793ae204285fb4b1ba5c43bec seq/scop.seq
+
+sha1sums: |
+  87591b74ec985c21c09da8b0f2773448af07d86b  420.hep
+  b207269ffea467eddbc5898edbdcaecebddaaf48  420.scr
+  d3e96a03382357262c75408ff1244db1b28edaa0  425.hep
+  3dba51ec4a45b4bb8cb7a38a175365ba2ba506d1  425.scr
+  9169413816e8e4413bcfbdaeee1f720178898ed2  460.hep
+  cae4c4cc63fb86ed51ecad430dde9d2cecf73368  460.scr
+  dd426dd62cf24b9c0269bc867665131359383778  470.hep
+  8d7281e33ccb73e3028acf3a46198853e47d048e  470.scr
+  8ee58465bd578843eebafda1f9e3c12354e30262  65535.map
+  79cfd5f347a902949cc66dd03ae2891745b3c4e8  disk2
+  646b3e946bc71de4cf8d8be50b01ef8f5372f77e  kq6cd
+  43e5f5c93ec445f6a75378b1dfe31d7e3227fabe  message.map
+  a8f145c3c708a216f6b789ff91b95cb353524aa6  resource.000
+  9fbc6e9e576209211fbdeafc7b73a8db212895ad  resource.aud
+  acfa427670352958d5485b56c09bf3df0a772d5d  resource.map
+  7a49693930b6649ee894f89798ae76527ee8b0e4  resource.msg
+  bf97e51c36eacc2d2cf82a618a52a63fc36b3d82  resource.sfx
+  6f06a7615b761815d0e9d46d183e5b96915508f1  version
+
+  0f0c98b8d3e4fcdb0ffac94cc038e86549a43006  actors/alex.bin
+  f7730895c51b9ccb75474575ff419769612a0936  actors/allaria.bin
+  721b514399f3fd8537146b311ad26c79d0682861  actors/allariad.bin
+  555dbf173a256f70b637fc536c3bf64b3f269292  actors/beast.bin
+  c6a2bacc2635fd9e0c0da081d63faa7d3511edfc  actors/beautess.bin
+  c3e153ba04614932a2c56d4bdff902c6fde1694d  actors/beautpea.bin
+  42f290f42b30553d5141276f4a13435a5765f06c  actors/booksh.bin
+  23608c60bd8b8b63e791e90f22118cadcd4a93f0  actors/bookworm.bin
+  2991d4868e3e28a6e3fa9b268acd7a6ad8fb68ba  actors/caliphid.bin
+  bf20c084ec89b3ca21a5b7667adafd51650d9e4f  actors/caliphim.bin
+  4fabe3f116a17ee8dc98938e157e6c866ec81c4d  actors/cassima.bin
+  9f070199366fbadb5b58df740e68576e3eab21b8  actors/celeste.bin
+  c5ace938d86b4ea229155ee29b43a34876be4ca3  actors/ferrym.bin
+  3dc4324510c9b8a4b4c0f97f8d4b1bb9e9017c73  actors/gnomes.bin
+  c12a683068e67f3f2f4eaa8b6189b1f5c3bb1155  actors/graham.bin
+  25b9067f4ea985ff614a54e286cc325a81de7178  actors/headdru.bin
+  b2507edaabcff1e7749305e6c9f484c47a7a2db0  actors/jollo.bin
+  e797dfd9250b7b176dd2a9ccedd1f245b97cb0c1  actors/lampsell.bin
+  8f748df744ca9d6dd49f19413f2a2695d1017b7a  actors/pawnshop.bin
+  6835829a86360e03679f07fd84e24773f7ef46e3  actors/prince.bin
+  1cb6dc4a48e92b7eb2d096578d961129b464a714  actors/rosella.bin
+  57bf80d645e3f4383b25ecc719914bf82349fd2d  actors/saladin.bin
+  555b22cd7cbaab964ea80b78c503cc4beed2b59c  actors/sight.bin
+  e89d42434dac63e5738898e3c03452aebb4f5612  actors/smell.bin
+  86d3f92cb14353f96e2253e1372a83e8691dc2c0  actors/smellno.bin
+  754531434df29e057401028d1b1437ee58839ca6  actors/sound.bin
+  078d523a54a93e4dcfca5c097c8691955a03d185  actors/soundno.bin
+  57437097ba650c0998d545d1459b9c1026d32668  actors/taste.bin
+  f1df9d009157ec4b8fb348f887977ad1b7551650  actors/touch.bin
+  b7d3b242dc42286549635e1b1933a0d875f1a17f  actors/valanice.bin
+  661aca8a3b098e423ed6b329dcbf67ab6d7a647e  actors/vizier.bin
+  a247c3cdb03de6cf4fb7867c6ed8d30655bfcdca  actors/wingg.bin
+
+  8dfd8fe3473c4ab3837399eff7ea97edb29381d4  seq/birds.seq
+  fb74b4540fdca0f39d7ba6ddfe839f670ebe5b98  seq/boat.seq
+  f1feac19ea2b94f2c544c1e25919427f72fa474f  seq/cd1.seq
+  da6c48e655e18dee70dfa5c729608c2a3757a4ed  seq/cd6.seq
+  b77c67a1889c8319c63eee058b1ef42efc7a858d  seq/close.seq
+  574a5a7ca68d3faf93792e79735ca51ce25e1eed  seq/cloud.seq
+  25e5b4b4202be6282dbc218791bdd3d2550c7891  seq/fpan.seq
+  6be10539a8c6644a4b9f015d04312b936e034193  seq/fs1.seq
+  621f98ba279e1851d1feb14f624f13535c63c1a9  seq/fs2y.seq
+  4148771cb049163198f16beeed61e0dd81c9be87  seq/fs2z.seq
+  6f3f07a86adb52bf0f5d0a751aa3eff59b750502  seq/land.seq
+  41ef6d3f68c9a05332fb99d605dc191a667f31b0  seq/nshp.seq
+  be6dd54187cb6e9592ba882c3900bf0e709e1e79  seq/open.seq
+  50c0f7ea591368ce238584de51ec6eb19f57a739  seq/open2.seq
+  089335f22496838eaf4452b7f05d0f3bab234de0  seq/scan.seq
+  64cddbf29967f37f58b7b565f3df0d1451404d11  seq/scop.seq
+
+  c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
+  93cc1f3778073843c2cdf031ba5cbaeccbf84800  setup_kings_quest6_2.1.0.18.exe
+...
+

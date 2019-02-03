@@ -1,0 +1,307 @@
+---
+longname: Blake Stone Episodes 1&2
+copyright: © 1993 JAM Productions
+engine: bstone
+genre: First-person shooter
+
+help_text: |
+  The 'bstone' engine supports all versions of Blake Stone.
+
+  The 'ecwolf' engine only aims to support the newest version (2.1,
+  as sold by Steam and GOG.com), but provides an enhanced engine
+  with easy modding facilities.
+
+  Choose wisely (or choose both).
+
+  Blake Stone v3.0 is merely a discount re-release of v2.1.
+
+packages:
+  blakestone-v10-data:
+    longname: "Blake Stone: Aliens of Gold (v1.0)"
+    better_version: blakestone-data
+    install:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+
+    - maphead.bs6?1.0
+    - maptemp.bs6?1.0
+    - svswap.bs6?1.0
+    - vgadict.bs6?1.0
+    - vgagraph.bs6?1.0
+    - vgahead.bs6?1.0
+    - vswap.bs6?1.0
+    doc:
+    - manual.pdf
+    license:
+    - license.doc
+
+  blakestone-v20-data:
+    longname: "Blake Stone: Aliens of Gold (v2.0)"
+    better_version: blakestone-data
+    install:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+    - maphead.bs6
+    - maptemp.bs6
+    - svswap.bs6
+    - vgadict.bs6?2.0
+    - vgagraph.bs6?2.0
+    - vgahead.bs6?2.0
+    - vswap.bs6
+
+  blakestone-data:
+    longname: "Blake Stone: Aliens of Gold (v2.1)"
+    engine: bstone | ecwolf
+    gog:
+      url: blake_stone_aliens_of_gold
+    steam:
+      id: 358190
+      path: common/The Apogee Throwback Pack/Blake Stone
+    url_misc: https://3drealms.com/catalog/blake-stone_15/
+    install:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+
+    - maphead.bs6
+    - maptemp.bs6
+    - svswap.bs6
+    - vgadict.bs6
+    - vgagraph.bs6
+    - vgahead.bs6
+    - vswap.bs6
+    doc:
+    - manual.pdf
+    license:
+    - license.doc
+
+  blakestone-v30-data:
+    longname: "Blake Stone: Aliens of Gold (v3.0)"
+    better_version: blakestone-data
+    install:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+    - maphead.bs6
+    - maptemp.bs6
+    - svswap.bs6
+    - vgadict.bs6?3.0
+    - vgagraph.bs6?3.0
+    - vgahead.bs6?3.0
+    - vswap.bs6
+
+  planetstrike-data:
+    longname: "Blake Stone: Planet Strike"
+    engine: bstone | ecwolf
+    copyright: © 1994 JAM Productions
+    install_to: $assets/blakestone
+    gog:
+      url: blake_stone_planet_strike
+    steam:
+      id: 358310
+      path: common/The Apogee Throwback Pack/Planet Strike
+    url_misc: https://3drealms.com/catalog/planet-strike_21/
+    install:
+    - audiohed.vsi
+    - audiot.vsi
+    - eanim.vsi
+    - ianim.vsi
+    - maphead.vsi
+    - maptemp.vsi
+    - vgadict.vsi
+    - vgagraph.vsi
+    - vgahead.vsi
+    - vswap.vsi
+    doc:
+    - manual.pdf?planetstrike
+
+files:
+  gog_blake_stone_aliens_of_gold_2.0.0.5.sh:
+    unpack:
+       format: zip
+    provides:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+    - maphead.bs6
+    - maptemp.bs6
+    - svswap.bs6
+    - vgadict.bs6
+    - vgagraph.bs6
+    - vgahead.bs6
+    - vswap.bs6
+    # not sure about these 2 ones
+    - manual.pdf
+    - license.doc
+
+  setup_blake_stone_aliens_of_gold_2.0.0.2.exe:
+    unpack:
+       format: innoextract
+    provides:
+    - audiohed.bs6
+    - audiot.bs6
+    - eanim.bs6
+    - ganim.bs6
+    - ianim.bs6
+    - sanim.bs6
+
+    - maphead.bs6
+    - maptemp.bs6
+    - svswap.bs6
+    - vgadict.bs6
+    - vgagraph.bs6
+    - vgahead.bs6
+    - vswap.bs6
+
+    - manual.pdf
+    - license.doc
+
+  gog_blake_stone_planet_strike_2.0.0.4.sh:
+    unpack:
+      format: zip
+    provides:
+    - audiohed.vsi
+    - audiot.vsi
+    - eanim.vsi
+    - ianim.vsi
+    - maphead.vsi
+    - maptemp.vsi
+    - vgadict.vsi
+    - vgagraph.vsi
+    - vgahead.vsi
+    - vswap.vsi
+    - manual.pdf?planetstrike
+
+  setup_blake_stone_planet_strike_2.0.0.2.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - audiohed.vsi
+    - audiot.vsi
+    - eanim.vsi
+    - ianim.vsi
+    - maphead.vsi
+    - maptemp.vsi
+    - vgadict.vsi
+    - vgagraph.vsi
+    - vgahead.vsi
+    - vswap.vsi
+    - manual.pdf?planetstrike
+
+size_and_md5: |
+  # version 1.0
+  834       6cf51fb5cdece6b03c90feb6c94cc7ff maphead.bs6?1.0
+  520920    897af42e172bf6d68954c111d1625bd8 maptemp.bs6?1.0
+  2878696   d9dbfb903478cf6c7ede6af9afe3b4d3 svswap.bs6?1.0
+  1024      b303d9155baaa1c126917053a93f054a vgadict.bs6?1.0
+  596336    6089a1cbe454cdf5022b3c115bcd2e9d vgagraph.bs6?1.0
+  639       095d7c737e1c31d7674e1ed2160b676c vgahead.bs6?1.0
+  2767592   5e7d5862fda72a1b2874301c01491aac vswap.bs6?1.0
+
+  # version 2.0
+  1024      2d8ff4c7093938725008a3afe8fea6f0 vgadict.bs6?2.0
+  599393    be3a4feef03166fecbe4e15dcde28189 vgagraph.bs6?2.0
+  672       2cede32a19a97eae9fff284112d6d79d vgahead.bs6?2.0
+
+  # version 2.1 (best version)
+  1280      52a203285041846c9fd73e8947a64522 audiohed.bs6
+  267636    144a201ef4bd5bd9989dc61d9250eeac audiot.bs6
+  186221    d4e0c268ec2464b92286bb75b355e5f7 eanim.bs6
+  219918    93dcd6239fff3f454b341108523bca80 ganim.bs6
+  18977     b13edd1c227806dc1bc4874ea1bd606c ianim.bs6
+  276784    24848d1955e61d7d5d88ece1e9aa1557 sanim.bs6
+  834       028dbaabf4202936209787abb8e9dc18 maphead.bs6
+  526196    9b259747340ffedd37eb5eae898e95c1 maptemp.bs6
+  2878696   010795801970218db880fe6904da77d5 svswap.bs6
+  1024      1eae0e4c8a8de62d6acb034f5dbc3f40 vgadict.bs6
+  599397    81b7807e965e72dccb1f812a7d534e65 vgagraph.bs6
+  672       a4f74495bffc4f8930a29c6cd4e8335f vgahead.bs6
+  2767080   7288f8acec83da317fca3a6d1895dc2a vswap.bs6
+
+  # version 3.0
+  1024      7ff0dae42ea839b425c3b3a801df226b vgadict.bs6?3.0
+  709440    5fb43bf55b58313be585bb2b06927534 vgagraph.bs6?3.0
+  678       e0de008dba2580709cfa49442424ab51 vgahead.bs6?3.0
+
+  16557534  ccb9410dfaf0e58e09e7b7b9f8c3fe45 gog_blake_stone_aliens_of_gold_2.0.0.5.sh
+  26888888  b1686e263da9e836e67b64a2946a3222 setup_blake_stone_aliens_of_gold_2.0.0.2.exe
+  2642      360fd990223b6c7d10d6d89517dad4ce license.doc
+  8299535   4e092f5c9f8503f2bab7adbd1f9c6c19 manual.pdf
+
+  # Blake Stone Episode 2: Planet Strike
+  1288      47c42494b67c14e93c7f3e90aed41a9a audiohed.vsi
+  304415    ce0ba53c4c41d0256896b1075653366e audiot.vsi
+  370212    b9b3a25f54c3fb99fabb247e3713bb9a eanim.vsi
+  18977     b13edd1c227806dc1bc4874ea1bd606c ianim.vsi
+  834       3c073394635250e348f6c1da6330069a maphead.vsi
+  167158    9dcbeab5d5c123455ae3c24964956b22 maptemp.vsi
+  1024      e20c862256e504194c5a9a68526a1beb vgadict.vsi
+  710699    ad57bd602ac4e571dd4101fe52b35807 vgagraph.vsi
+  747       31c0301eb320718029efaa3b275f689c vgahead.vsi
+  3195112   24827f8b2920acc60bab0e57b6e9937e vswap.vsi
+
+  11444448  870c8c037e3fd5fd08484363c4f6498d gog_blake_stone_planet_strike_2.0.0.4.sh
+  21659584  2230bde51bc598440c14c978669209eb setup_blake_stone_planet_strike_2.0.0.2.exe
+  4082123   fca4caf88fcb2057b1f7ac52a5661087 manual.pdf?planetstrike
+
+sha1sums: |
+  e2c101f9fd4bc7e22ddbfa3f019c9303877de4e2  audiohed.bs6
+  b79e7afcb4e4b29e59660ec261f72ff1ab4d3a25  audiot.bs6
+  af5af59ad7ed17517d87b3ece3c0cac23ade535b  eanim.bs6
+  9b2418a1a1f34abdcf6fcd9ed3344a49912c9b5e  ganim.bs6
+  ba1fa5b0bc34f148deffb4977a3cd1e718e91bbd  ianim.bs6
+  22bf818465da0f32eef9611de936cba9966b14aa  sanim.bs6
+
+  028f624e150f84ffc8336336cb0ecea0932cc22d  maphead.bs6
+  8b48e7eb859382a4c84948c5a62899194288e853  maptemp.bs6
+  09005d29336f800c38ca8f4cc6571264abc061d6  svswap.bs6
+  e4ae3ef9a3ac158a832092b7b5487227337c6f13  vgadict.bs6
+  6868e6cc4f8cb9160a218c5bce680a11f64c675a  vgagraph.bs6
+  1a3864cd12de4b8fd6be023b73d2d79e91b9018d  vgahead.bs6
+  6fcc6e007b02b2e55892cfa7acfd42966ef9c9fb  vswap.bs6
+
+  6f19a144d8985e90f096fc1c67ade58e9051235c  maphead.bs6?1.0
+  4d00c5f5c843f99a266bd938648192a6eff17b5a  maptemp.bs6?1.0
+  75b54b5ec566ef62a42d22062426e78a79c95ef3  svswap.bs6?1.0
+  d4f81ace1701a7338d43ce07723c2adaafdc837c  vgadict.bs6?1.0
+  02dc27d4810e3ffa26540b310eac6091f5e16de0  vgagraph.bs6?1.0
+  639ec9e7a81ad83fc5b5c557cf4fc5fa28b9676b  vgahead.bs6?1.0
+  0a700732ccbc72f95318a6226a7e1ad78ac713bb  vswap.bs6?1.0
+
+  224747bd673ba20a14ca6f68663ebc2f5e75da43  gog_blake_stone_aliens_of_gold_2.0.0.5.sh
+  911ca4507713b091767664ef1d10a5850c573ffe  setup_blake_stone_aliens_of_gold_2.0.0.2.exe
+  9065277d9964595fc491b71c6f536cd20b39b524  license.doc
+  3922e1608678dabbdf6b539d6aacb7b1e680ac42  manual.pdf
+
+  2ed9a587926b2b455f8176788f595d03f6359171  audiohed.vsi
+  ecac8a800c5d021c8b68d170066c8859df9bd79a  audiot.vsi
+  b668330e56ceb069c1b972cefddd8a3d618a14af  eanim.vsi
+  ba1fa5b0bc34f148deffb4977a3cd1e718e91bbd  ianim.vsi
+  c3fb0a9b81e0240d12c952fe5b57b78c1108aa48  maphead.vsi
+  acd03031d526eeaee64072518adf6814f96e2a37  maptemp.vsi
+  061692d166f68d7e0b81568725439078cc728f33  vgadict.vsi
+  e619a3e6245f79888da5436df138d63204d2caba  vgagraph.vsi
+  ad5fed9de5d1d82145df3ff2286e4bc62cb80e2a  vgahead.vsi
+  4113ce83c42e69dc5cb20de79f41971a100f876e  vswap.vsi
+
+  236dcb41053d94ed04a99d900b24bd7ecd2f1fb1  gog_blake_stone_planet_strike_2.0.0.4.sh
+  5171c5855d0df6ae38893aa80a072045efe5e06c  setup_blake_stone_planet_strike_2.0.0.2.exe
+  58a5199af8cc7ce984d3b133e4174fed4a057218  manual.pdf?planetstrike
+...

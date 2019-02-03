@@ -1,0 +1,282 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://salsa.debian.org/games-team/game-data-packager.git
+License: GPL-2
+Disclaimer:
+ The game-data-packager package is Free Software but cannot be part of
+ Debian. Its purpose is to repack specific non-free and non-distributable
+ data files, so it depends on software (data) outside Debian to function.
+ As a result, it is distributed in the 'contrib' archive area (see Debian
+ Policy §2.2.2 for details).
+ .
+ Similarly, the game-data-packager-runtime package and the quake* and
+ etqw* families of packages are not useful without the appropriate
+ proprietary data files, and in some cases also game engines that require
+ non-free content and are found in the 'contrib' archive area. As a result,
+ these packages are also distributed in the 'contrib' archive area.
+
+Files: *
+Copyright:
+ © 2005-2014 Jonathan Dowland <jmtd@debian.org>
+ © 2009-2017 Simon McVittie
+ © 2011-2016 Stephen Kitt
+ © 2012-2015 Markus Koschany
+ © 2014-2017 Alexandre Detiste
+License: GPL-2
+
+Files:
+ debian/etqw*
+ debian/q?/*
+ debian/quake*
+ game_data_packager/*.py
+ game_data_packager/*/*.py
+ runtime/*
+ tools/*.py
+Copyright:
+ © 2006 Damien Laniel
+ © 2008 Jack Coulter
+ © 2008 Peter Eisentraut
+ © 2010-2017 Simon McVittie
+ © 2011-2013 David Banks
+ © 2015-2016 Alexandre Detiste
+ © 2016 Stephen Kitt
+License: GPL-2+
+
+Files: data/quake3-tango.xcf
+Copyright:
+  © 2007 mister fork <f0rqu3 at gmail.com>
+License: GPL-2+
+Comment:
+  Taken from the ioquake3 source release.
+  .
+  Relevant snippets of ioquake3 mailing list thread:
+  .
+  <http://icculus.org/pipermail/quake3/2007-September/001979.html>:
+    http://f0rqu3.deviantart.com/art/quake3-icon-64264660
+    this is the one I made from the original logo
+    and there is another in ioquake3 svn
+  <http://icculus.org/pipermail/quake3/2007-September/001980.html>:
+    This is awesome, can I use it?
+  <http://icculus.org/pipermail/quake3/2007-September/001981.html>:
+    I think he ment to use it under the GPL in ioq3 :)
+    For normal use there is no need to ask...
+    http://creativecommons.org/licenses/by-nc-sa/2.5/
+  <http://icculus.org/pipermail/quake3/2007-September/001984.html>:
+    yes. I cant choose GPL as license in DA so I use CC :/
+
+Files: data/quake3-teamarena-tango.xcf
+Copyright:
+  © 2007 mister fork
+  © 2013 Simon McVittie
+License: GPL-2+
+Comment: Based on quake3-tango.xcf
+
+Files:
+ data/quake1+2.svg
+ debian/apparmor.d/*
+ etc/apparmor.d/*
+ runtime/openurl.py
+Copyright:
+ © 2011-2016 Simon McVittie
+License: ikiwiki-basewiki
+  Redistribution and use in source and compiled forms, with or without
+  modification, are permitted under any circumstances. No warranty.
+
+Files:
+ data/draci.xpm
+Copyright:
+ © 1995 NoSense
+License: GPL-2
+Comment:
+ From http://www.ucw.cz/draci-historie/index-en.html:
+ .
+ In 2006, I (Robert Špalek) released the source codes
+ under the GNU GPL2 license.
+ .
+ The game has been released under the GNU GPL license version 2,
+ hence you can download it for free including full source codes.
+
+Files:
+ data/soltys.png
+ data/sfinx.xpm
+Copyright:
+ © 1994-2014 Laboratorium Komputerowe Avalon
+License: LK_Avalon
+ 1) You may distribute this game for free on any medium, provided this license
+ and all associated copyright notices and disclaimers are left intact.
+ .
+ 2) You may charge a reasonable copying fee for this archive, and may distribute
+ it in aggregate as part of a larger & possibly commercial software distribution
+ (such as a Linux distribution or magazine coverdisk). You must provide proper
+ attribution and ensure this license and all associated copyright notices, and
+ disclaimers are left intact.
+ .
+ 3) You may not charge a fee for the game itself. This includes reselling the
+ game as an individual item.
+ .
+ 4) You may modify the game as you wish.  You may also distribute modified
+ versions under the terms set forth in this license, but with the additional
+ requirement that the work is marked with a prominent notice which states that
+ it is a modified version.
+ .
+ 5) All game content is (C) Laboratorium Komputerowe Avalon.
+ .
+ 6) THE GAMEDATA IN THIS ARCHIVE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
+ IMPLIED WARRANTIES, INCLUDING AND NOT LIMITED TO ANY IMPLIED WARRANTIES OF
+ MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+
+Files:
+ data/doom-common.xpm
+Copyright:
+ © 2006 Fredrick Johansson
+ © 2007 Jon Dowland
+License: GPL-2
+Comment:
+ Based on the Doom Wikia logo by Fredrik Johansson
+ <http://doom.wikia.com/wiki/Image:Wikilogo.png>
+ .
+ Separate GPL licence granted:
+ <http://doom.wikia.com/index.php?title=User_talk:Fredrik&oldid=38426#wiki_logo_.2F_cute_caco_copyright>
+ .
+ >> I'd like to use the cute hissy/caco from the doom wiki logo as
+ >> the basis of an icon for doom in Debian. Unfortunately Debian doesn't
+ >> like the GFDL. Would you be willing to grant me a GPL licence for the
+ >> graphic? -- [jdowland] 15:58, 3 December 2007 (UTC)
+ >
+ > Absolutely. Fredrik 16:11, 3 December 2007 (UTC)
+
+Files:
+ data/wolf-common.svg
+Copyright:
+ © 2013, Fabian Greffrath <fabian+debian@greffrath.com>
+License: GPL-2+
+
+Files:
+ data/zork-inquisitor.svg
+Copyright:
+ © 2015, Sri Kadimisetty
+License: CC-BY-3.0-US
+Comment:
+ Taken from https://thenounproject.com/term/kerosene-lantern-lamp/64456/
+ and modified to remove extraneous text, place it in a square page and
+ add metadata.
+
+Files:
+ data/spacequest.svg
+Copyright:
+ © 2015, theSquid.ink
+License: CC-BY-3.0-Unported
+Comment:
+ Taken from https://www.iconfinder.com/icons/416398/aliens_exploration_fuel_nasa_rocket_space_spaceship_icon
+
+Files:
+ data/comi.svg
+ data/zork-nemesis.svg
+Copyright:
+ © 2005-2009, The people from the Tango! project
+   Ulisse Perusin <uli.peru@gmail.com>
+   Steven Garrity <sgarrity@silverorange.com>
+   Lapo Calamandrei <calamandrei@gmail.com>
+   Ryan Collier <rcollier@novell.com>
+   Rodney Dawes <dobey@novell.com>
+   Andreas Nilsson <nisses.mail@home.se>
+   Tuomas Kuosmanen <tigert@tigert.com>
+   Garrett LeSage <garrett@novell.com>
+   Jakub Steiner <jimmac@novell.com>
+License: Tango-Public-Domain
+ The icons in this repository are herefore released into the Public Domain.
+Comment:
+ comi.svg is a repurposed monkey emoticon. Metadata in the file
+ marks it as made by Ulisse Perusin and initially
+ licensed under CC-BY-SA-2.5, but it was later released
+ into the public domain as part of the Tango project.
+ .
+ zork-nemesis.svg is based on Weather-clear.svg. Metadata in the file
+ marks it as made by Ryan Collier and Garrett LeSage and initially
+ licensed under CC-BY-SA-2.0, but it was later released into
+ the public domain as part of the Tango project.
+
+Files:
+ data/inherit.svg
+Copyright: none
+License: wikimedia-Public-Domain
+Comment:
+ Taken from https://commons.wikimedia.org/wiki/File:Emblem-earth.svg
+ Metadata in the file marks it as made by Jakub Steiner and Tuomas Kuosmanen
+ and initially licensed under CC-BY-SA-2.0, but it was later released as PD
+ as part of the Tango project (see above). It was subsequently modified by
+ Wikimedia user "Inductiveload" and again released as PD.
+
+Files:
+ data/kyrandia2.svg
+Copyright: none
+License: wikimedia-Public-Domain
+Comment:
+ Taken from https://commons.wikimedia.org/wiki/File:Conical_flask_blue.svg
+ Metadata in the file marks it as made by André Wyrwa and Frederic Bellaiche
+ and initially licensed under GPL-2, but it was later released as PD
+ by the copyright holders as part of the Tango project (see above).
+ It was subsequently modified by Wikimedia user "Inductiveload" and again
+ released as PD.
+
+Files:
+ data/kingsquest.svg
+Copyright:
+ © 2007-2014 Jakub Steiner <jimmac@novell.com>
+  Lapo Calamandrei <calamandrei@gmail.com>
+License: CC-BY-SA-3.0-US or LGPL-3
+Comment:
+ This work is licenced under the terms of either the GNU LGPL v3 or
+ Creative Commons Attribution-Share Alike 3.0 United States License.
+ .
+ To view a copy of the CC-BY-SA licence, visit
+ http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative
+ Commons, 171 Second Street, Suite 300, San Francisco, California 94105, USA.
+ .
+ When attributing the artwork, using "GNOME Project" is enough.
+ Please link to http://www.gnome.org where available.
+ .
+ See below for the complete text of the CC-BY-SA-3.0-US license.
+
+# ---- License text below this point -------------------------------
+
+License: GPL-2
+ This package is distributed under the terms of version 2 of the GNU
+ general public licence (GPL). On Debian systems the GNU General Public
+ License (GPL) version 2 is located on the filesystem at
+ /usr/share/common-licenses/GPL-2.
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License
+ as published by the Free Software Foundation; either version 2
+ of the License, or (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ .
+ You can find the GPL license text on a Debian system under
+ /usr/share/common-licenses/GPL-2.
+
+License: LGPL-3
+ On Debian GNU/Linux systems, the complete text of the GNU Lesser General
+ Public License can be found in `/usr/share/common-licenses/LGPL-3'.
+
+License: wikimedia-Public-Domain
+ I, the copyright holder of this work, release this work into the
+ public domain. This applies worldwide.
+
+License: CC-BY-3.0-Unported
+  <https://creativecommons.org/licenses/by/3.0/>
+ .
+Include-License: debian/CC-BY-3.0-Unported.license
+
+License: CC-BY-3.0-US
+  <https://creativecommons.org/licenses/by/3.0/us/>
+ .
+Include-License: debian/CC-BY-3.0-US.license
+
+License: CC-BY-SA-3.0-US
+  <https://creativecommons.org/licenses/by-sa/3.0/us/>
+ .
+Include-License: debian/CC-BY-SA-3.0-US.license

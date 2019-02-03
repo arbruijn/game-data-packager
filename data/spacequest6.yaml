@@ -1,0 +1,177 @@
+---
+longname: "Space Quest 6: Roger Wilco in The Spinal Frontier"
+franchise: Space Quest
+copyright: © 1995 Sierra
+plugin: scummvm_common
+engine: scummvm (>= 2.0.0)
+gameid: sq6
+wiki: Space_Quest_6
+gog:
+  url: space_quest_4_5_6
+  game: space_quest_6_roger_wilco_in_the_spinal_frontier
+
+packages:
+  spacequest6-data:
+    version: '1.0'
+    install:
+    - 102.snd
+    - 120.snd
+    - 217.snd
+    - 250.snd
+    - 251.snd
+    - 280.snd
+    - 370.hep
+    - 370.scr
+    - 390.snd
+    - 455.hep
+    - 455.scr
+    - 620.hep
+    - 620.scr
+    - resource.000
+    - resource.aud
+    - resource.map
+    - resource.mdt
+    - resource.sfx
+    - version
+    - robots/410.rbt
+    - robots/475.rbt
+    - robots/4751.rbt
+    - robots/4752.rbt
+    - robots/4901.rbt
+    - robots/4902.rbt
+    - robots/4903.rbt
+    - robots/4904.rbt
+    - robots/545.rbt
+    - robots/600.rbt
+    - robots/643.rbt
+    - robots/670.rbt
+    - robots/700.rbt
+    - robots/748.rbt
+    - robots/7480.rbt
+    - robots/7740.rbt
+    - robots/7741.rbt
+    - robots/776.rbt
+    - movies/1075.vmd
+    - movies/1090.vmd
+    - movies/1450.vmd
+    - movies/1490.vmd
+    - movies/1491.vmd
+    - movies/1492.vmd
+    - movies/1500.vmd
+    - movies/1540.vmd
+    - movies/450.vmd
+    - movies/490.vmd
+    - movies/491.vmd
+    - movies/492.vmd
+    - movies/500.vmd
+    - movies/540.vmd
+    - movies/75.vmd
+    - movies/90.vmd
+    - movies/torin.avi
+    - movies/woodruff.avi
+
+files:
+  setup_space_quest6_2.1.0.14.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+
+groups:
+  archives: |
+    462669648 943a1b901a4f83e27baef6508c135568 setup_space_quest6_2.1.0.14.exe
+  licenses:
+    license: true
+    group_members: |
+      15869     5c797d134fd1a26ece19c4e9d01a33b3 license.txt
+  assets: |
+    5         07f863c37a2ce25df345667e0cfaf63a version
+    41150806  781bf188a1ae3b213a5adeb48f19b710 resource.000
+    435838311 e22139511fef18f906cbfb73e15d7601 resource.aud
+    10528     ed5ad1dfcfcae482072634c9a69c6a53 resource.map
+    10528     250e910dd56384990e9e9677f6a1f461 resource.mdt
+    36011811  1da3fc522057a06542f0adf351306761 resource.sfx
+    42972     3cb4174e2d2b5ac72a7bb507d267c4c0 102.snd
+    39020     c27c2ea653db60e1a9e7bc316cfc45ee 120.snd
+    29990     97d085d9502b56a4976bd008b64d4f46 217.snd
+    9494      5b19e882eb55e108c45aa8c4a4d5780c 250.snd
+    7518      54a840986935f0790522fdcc481bb721 251.snd
+    29132     235b0929a060b7771ff0fefba97cff0b 280.snd
+    5402      2e2562d5c4d6bea0bd7479c9c61eadc3 370.hep
+    26242     a2c01b7a107148af5dca20c7592da31b 370.scr
+    39868     58465e92da271a08e7f058e8881d6a0a 390.snd
+    2780      bfee9664e0e27f345d06bae688ce873a 455.hep
+    2170      26b690a97f598e4188aadbe7faf50b93 455.scr
+    6118      f7a3abed15714f035cceb361c0a1d890 620.hep
+    21556     5f40632c5f89864018889f2085511f2a 620.scr
+    2196926   461875b563b789a18106e620dc43df40 movies/1075.vmd
+    7654353   f521dc41611b0646370302c026f3cff2 movies/1090.vmd
+    3311244   bd516532b5a99df977b4b56696e6bfbd movies/1450.vmd
+    2078329   3f8a24682774027bc0b017c8ddc162d7 movies/1490.vmd
+    894981    e0c03141dd9bb055bdaf8f527101f347 movies/1491.vmd
+    889065    55b3e917b6138d68764311174cf7ea4e movies/1492.vmd
+    2368280   5f4cfc149715bb4ff38937cf83eb7e8c movies/1500.vmd
+    4190829   dcf74fcb886398b07fe1c50256ef99cd movies/1540.vmd
+    5045356   75b37779b9170d141426d9c28a10a1b5 movies/450.vmd
+    2970704   151add87f5c50954f1008b6fb3e4d473 movies/490.vmd
+    1145834   92b263ec9d578d065b64ba3d5427005a movies/491.vmd
+    1151000   7ccbcc943895c76ac6ffbd4c7abb511e movies/492.vmd
+    2742491   af0af2fa122fc6461527659ad62dadbc movies/500.vmd
+    6882345   cddbb1a14df7883dcc8dd09da4724202 movies/540.vmd
+    3730588   27458c173c49b3aa406d49d4dbb74d6c movies/75.vmd
+    10022256  ef133d97627532d7a205e4cc6aaf945e movies/90.vmd
+    15572194  4e4703717e1e34cc5b18ad6544407f21 movies/torin.avi
+    9249078   a8119849ee196bd8e9cec7fe3210eaae movies/woodruff.avi
+    2477394   f41273420247ab47bcd249c03e6b749a robots/410.rbt
+    444179    cec4fa1fb035552a47144b6a27076fc4 robots/475.rbt
+    295549    c44cbcf8ab9eba6225d513683e96d1c8 robots/4751.rbt
+    774349    720f2bbd463a2100cb4eede23e6f99af robots/4752.rbt
+    2407293   8352ddf056c7775a89cd472834d98399 robots/4901.rbt
+    2502731   810e46f17497379b7fcffff69692a0bc robots/4902.rbt
+    2372929   eb2bf0c77c82286d9abf0702771829e1 robots/4903.rbt
+    792034    bdc86104fd9edc4be3df8fd79eb65bf0 robots/4904.rbt
+    2014046   13f7b823d673d532217524499e2716cd robots/545.rbt
+    1582642   dcc2711ffefc428178d5e6ca0841440e robots/600.rbt
+    626342    f7cd439102222fc0aa1fe0c68dcd1847 robots/643.rbt
+    4194080   b35f1e78daec25f29a18a37a52f74263 robots/670.rbt
+    2608880   deb9799c048b0259e5954221f5f91078 robots/700.rbt
+    467722    49461571af2a67c08f6bcdbc719c18fc robots/748.rbt
+    1686526   5a7f79ce2b4df98ed3c85b686b2d298b robots/7480.rbt
+    130001    9ec436ad369d6e823d1fc3b00026e8b9 robots/7740.rbt
+    841872    ae4eec4785d510a0e0cb50c7c25691ce robots/7741.rbt
+    159298    1d6d0d81175cd046ab11ecd592926461 robots/776.rbt
+
+    # not if first packaging attempt
+    3114656   a66560f5c230f7ae516f86710142e988 musicwav/300.wav
+    221383    2976bc28d464b556a60d0de4e254e4ce wave/flush.wav
+    60460     6d86a5d9125a0fcea56147a715d21eaf wave/goodthnk.wav
+    129836    ed0a6b8b3ad5b0a2eeffe758eee402da wave/hangon.wav
+    149048    022bf1714a83021f103832dc34b12407 wave/improve.wav
+    48408     09f3c85e0052de59575063d5b6b41fbb wave/loser.wav
+    72748     d9b6741bb46203e54a2d4cc9f53b8533 wave/nicetry.wav
+    115628    9c87ad1add09315abba35c73927143ee wave/nolips.wav
+    45314     09270b218927cecc00f9551becb2e6ab wave/not.wav
+    77448     93746db86c03f370e65aff9f781a8dd8 wave/ohjoy.wav
+    92774     7b2b464a98b86a24c97915b900683d2b wave/onscreen.wav
+    127788    68e100a01c9122c4a2e041b544e57d96 wave/soclose.wav
+    212768    5a791d747a42c1b2cd93258fa5e7e8cd wave/sq6.wav
+    61372     69fed035cfb4b6891536381cd3909eb9 wave/whatsup.wav
+    162574    bb5abe09b2920fc7af56ad9fdbcb1663 wave/yougonow.wav
+    228884    9162cee06e681da5de5e599df7ed6406 wave/youvdone.wav
+    308278    24a26ff9d6e39e28cc502019936c929c bitmap/clean.bmp
+    308278    33081bd9aa0a004674f3910f0d5ceb9f bitmap/crashlnd.bmp
+    308278    a1b7ca16e98e06d8853190f6da32c2b8 bitmap/deep1.bmp
+    308278    903993e76f56c75df43a05beae83a581 bitmap/deep2.bmp
+    308278    47df9b0dd2d1bc96f12204170dba5b72 bitmap/delta.bmp
+    308278    986781cf29c115bea42f24e4590f081d bitmap/docbel.bmp
+    308278    c5dbdf6d20d5e6fdd1b7214e42d60acb bitmap/escape.bmp
+    308278    2d70f3135b789707cf4c05b59043d539 bitmap/hideout.bmp
+    308278    f09cb2ecd7f1fa1d8484bcad4b43072a bitmap/ourhero.bmp
+    308278    476d16777fcf1139fe245fd698c6b188 bitmap/roger.bmp
+    308278    9e1ddde96f10ff55bf1f29c67bc3b71c bitmap/rogstel.bmp
+    308278    9a6e512ddaabeb874681a2672b79e9bc bitmap/shuttle1.bmp
+    308278    fccb2c913fb071e3b01b5ff20b0a397d bitmap/sunset1.bmp
+
+sha1sums:
+  1e7bb730b138aced084d7c89462fe40daa72c3dd setup_space_quest6_2.1.0.14.exe
+...

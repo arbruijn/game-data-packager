@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Doom 2: Master Levels
+GenericName=First Person Shooter Game
+Exec=doom2-masterlevels
+TryExec=$assets/doom2-masterlevels-tryexec
+Icon=doom2-masterlevels
+Terminal=false
+Type=Application
+Categories=Game;Shooter;
+Keywords=launcher;doomit;

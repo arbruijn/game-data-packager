@@ -1,0 +1,1283 @@
+---
+longname: "Broken Sword: The Shadow of the Templars"
+copyright: © 1996 Revolution Software
+plugin: scummvm_common
+gameid: sword1
+wiki: Broken_Sword_1
+disks: 2
+franchise: Broken Sword
+
+# http://wiki.scummvm.org/index.php/Datafiles#Broken_Sword:_The_Shadow_of_the_Templars
+
+help_text: |
+  As stated in README [1], video cutscenes were not available
+  in all releases, but replacement videos are provided on the ScummVM website.
+
+  [1] https://github.com/scummvm/scummvm/blob/master/README §3.8
+  [2] http://www.scummvm.org/games/#sword1
+
+packages:
+  brokensword1-data:
+    url_misc: http://www.mastertronic.com/product/broken-sword-trilogy-download
+    install:
+    - base assets
+    - speech1
+    - speech2
+    - compacts.clu
+    - general.clu
+    - paris2.clu
+    - scotland.clu
+    - spain.clu
+    - scripts.clu
+    - swordres.rif
+    - text.clu
+    doc:
+    - manual.pdf
+    - readme.txt
+    gog:
+      url: broken_sword_directors_cut
+    steam:
+      id: 57640
+      path: common/Broken Sword Shadow of the Templars/Original
+
+  brokensword1-orig-music:
+    longname: 'Broken Sword 1 - music'
+    expansion_for: brokensword1-data
+    install_to: $assets/brokensword1
+    better_version: brokensword1-flac-music
+    install:
+    - music wav
+    - music/2m29.wav
+
+  brokensword1-flac-music:
+    longname: 'Broken Sword 1 - music compressed with FLAC'
+    expansion_for: brokensword1-data
+    install_to: $assets/brokensword1
+    install:
+    - music flac
+
+  brokensword1-orig-video:
+    expansion_for: brokensword1-data
+    longname: "Broken Sword 1 - original cutscenes"
+    install_to: $assets/brokensword1/video
+    install:
+    - original videos
+
+files:
+  # different versions in smackslo/ and smackshigh/
+  credits.smk:
+    distinctive_name: false
+  ferrari.smk:
+    distinctive_name: false
+  finale.smk:
+    distinctive_name: false
+  intro.smk:
+    distinctive_name: false
+  ireland.smk:
+    distinctive_name: false
+  tapestry.smk:
+    distinctive_name: false
+  truck.smk:
+    distinctive_name: false
+  well.smk:
+    distinctive_name: false
+
+  speech1:
+    alternatives:
+    - speech1.clu
+    - speech1.clf
+    install_as: $alternative
+  speech1.clu:
+    install_as: speech/speech1.clu
+    look_for: [speech.clu,speech1.clu]
+  speech1.clf:
+    install_as: speech/speech1.clf
+
+  speech2:
+    alternatives:
+    - speech2.clu
+    - speech2.clf
+    install_as: $alternative
+  speech2.clu:
+    install_as: speech/speech2.clu
+    look_for: [speech.clu,speech2.clu]
+  speech2.clf:
+    install_as: speech/speech2.clf
+
+  # Steam Original game variants
+  compacts.clu:
+    alternatives:
+      - compacts.clu?cd
+      - compacts.clu?steam
+  general.clu:
+    alternatives:
+      - general.clu?cd
+      - general.clu?steam
+  paris2.clu:
+    alternatives:
+      - paris2.clu?cd
+      - paris2.clu?steam
+  scotland.clu:
+    alternatives:
+      - scotland.clu?cd
+      - scotland.clu?steam
+  scripts.clu:
+    alternatives:
+      - scripts.clu?cd
+      - scripts.clu?steam
+  spain.clu:
+    alternatives:
+      - spain.clu?cd
+      - spain.clu?steam
+  swordres.rif:
+    alternatives:
+      - swordres.rif?cd
+      - swordres.rif?steam
+  text.clu:
+    alternatives:
+      - text.clu?cd
+      - text.clu?steam
+
+  # http://forums.scummvm.org/viewtopic.php?t=9088&highlight=2m29
+  #
+  # ... but even though they're not identical, it's the same piece of music.
+  # The one on disc one is about twice the size of the one on disc two
+  # becauses it uses a higher sample rate
+  music/2m29.wav:
+    alternatives:
+    - music/2m29.wav?cd1
+    - music/2m29.wav?cd2
+  music/2m29.wav?cd1:
+    look_for: [music/2m29.wav]
+  music/2m29.wav?cd2:
+    look_for: [music/2m29.wav]
+
+groups:
+  default: |
+    348216568 2a36888b6b45cbb945dd45b1aecf02a3 speech1.clu
+    239164273 71786b786e8299e282315ca726cc6faa speech1.clf
+    339493006 75ad0248c9a0a5aa65c471f459a58c71 speech2.clu
+    234461479 d74bbef61c11046cfd9e69b18d2e5e78 speech2.clf
+    2313548   9bef836679250f627de89e2a8f8736d7 music/2m29.wav?cd1
+    1108450   aaabf7e11ef44b2450a7d17b280358af music/2m29.wav?cd2
+    6095439   df0ec2b7cde59d71bb2908d12cdc062d manual.pdf
+    15751     bc9f6b5401ffc288ffb2581238680885 readme.txt
+
+  base assets: |
+    14011396  62337167c67fada0d0689e0e45584ac5 ireland.clu
+    4686025   4640fc95cc73ea2956a516f25aecd107 maps.clu
+    13623206  6c85a3dc5c3f7b4a3e11ac22cb183cc2 paris1.clu
+    15276938  205db4a3a86262fa93ce13cc785be0a6 paris3.clu
+    13466367  bfe0e1020272e9ce639981de909826c1 paris4.clu
+    17354333  2595fd92d91bbaa604a820b9bf6d20ad syria.clu
+    8247053   d3df148f058f4280e6166c8649aa5a1c train.clu
+
+  cd: |
+    200852    7072952037a5e240c868d441ca4a6da9 compacts.clu?cd
+    6295679   1990da4bf81a6402884bd72c5fe7a3b2 general.clu?cd
+    23981648  db1dab88dfed88091e20aa38e968426d paris2.clu?cd
+    22290335  9a78e8fc591a4f482bffca7083653361 scotland.clu?cd
+    1088292   9a8aa5e562672f9d7a4fbc430d6d3576 scripts.clu?cd
+    12543771  e053954d122ecbce89a58030fbcd1e40 spain.clu?cd
+    59788     003f4dc09692592d3a8347bc84ded39f swordres.rif?cd
+    3193159   4edc865fa00933c7d7c9cf761ee3efb1 text.clu?cd
+
+  steam: |
+    200852    0502c541a978785aac089d0b04bd0db9 compacts.clu?steam
+    6003454   02d991529bd234d5397f82670ccf4647 general.clu?steam
+    23981648  26641ac15beab23c72479d8a1297e5be paris2.clu?steam
+    22290335  3b5fc6a9f6a309bf7a1ff3fa1866b52a scotland.clu?steam
+    1087240   c12b537ad3b03abf8b655ef9aea0c77d scripts.clu?steam
+    12543791  30d8b84e9ccebc1087c499bdd339ce62 spain.clu?steam
+    58916     fd70c6278bad24fb25acd2562e6fee29 swordres.rif?steam
+    2704592   15f1028f0c337f02eb768749c5eda930 text.clu?steam
+
+  original videos: |
+    1199032   0a82d2a778daecd481c08d3561a68961 candle.smk
+    16315740  194c0853c1bf17643486eb0b6dd2dfa7 credits.smk
+    4191376   4667ab2fe6392ace5670c16a197f156d ferrari.smk
+    3513540   314720bbf8e53851d5f24e261a1f26ff finale.smk
+    293244    19208187cfd38da7db5d786353374a66 geodrop.smk
+    879560    cb488c18ad7275e8b1521296f4cce560 grave.smk
+    3382800   23f74e7408e45f86978119a1e97947ef history.smk
+    13233268  1534a2a18783d7bbefe020bb2a7821a9 intro.smk
+    1543716   bd7492d06bcf95b6773fdfb8c8d8140b ireland.smk
+    1232800   a47ce38bdf4c492a1d7999f8cb6daf09 ladder.smk
+    1253304   2a02740095838cda16c92b5d8a91096d montfcon.smk
+    400548    2c66b04763476a365f4d2f039d12f204 river.smk
+    481348    43f1a44b3604eda3eb79a2de48ccb549 sewer.smk
+    614252    e7bd3292cfd7d8010c1f2e13498b6755 spanish.smk
+    770568    1e38ad94414de0176b690349dc55daf2 steps.smk
+    1681456   3880dbc2b39ddd66b412b4c321e0a923 tapestry.smk
+    9896516   1c2fc402ae89684cabad36319a5542e0 truck.smk
+    556588    52326045999a24bf853a86a34c13db6f vulture.smk
+    1881572   04862d68f73930528090c44fc267b233 well.smk
+
+  music wav: |
+    846792    6b7ec16b0dccd62a08658d9b2af1a9ed music/1m2.wav
+    1458060   4cea3e8f8e7ac1a9f217678b9d12ca33 music/1m3.wav
+    543796    2f2428975eb2cd938f14911462d6ee15 music/1m4.wav
+    355854    77bf02e8a72e6bb0d4006d02afd6c3e6 music/1m6.wav
+    363248    13456f33c4130d0319bc253b93f3ace1 music/1m7.wav
+    453098    dc51c32f94bd0af673da847a268bad8a music/1m8.wav
+    869066    99a9107572871929f21dcbe13a203c88 music/1m9.wav
+    1511724   8c02a28d5da528c9c1c07b07d578280a music/1m10.wav
+    239492    4fb1c93b4615b7e06ca357e06e097202 music/1m11.wav
+    379712    a6c12ff30b6d25ff4ab26663201f1184 music/1m12.wav
+    973932    2b1c9c2514bb69cae360c088b1c20415 music/1m13.wav
+    658844    3e9ae5c42c24ecbd9a8ce2721a14cb76 music/1m14.wav
+    625208    970ee55d1c9028e47d64ab8f4af4a48e music/1m15.wav
+    604024    91ecee1b43c3dc1bb72d721a1420db5d music/1m16.wav
+    342620    30221784f1fc5393a73f118630268e14 music/1m17.wav
+    402278    49de3bfc1c4a4b0c0f23af9999c1b2fb music/1m18.wav
+    457194    8878aa88f75bf990fa40beb3cc5c36c2 music/1m19.wav
+    1070092   e89d1350c8abe245fc005acc4556fd6e music/1m20.wav
+    1286974   8339c687b46fc012d462c177331f4a98 music/1m21.wav
+    938478    7c54a27f10e67cb2b601e98f763d4909 music/1m22.wav
+    424164    9379aeb2f1ce92e3e48d1d04355a0aef music/1m23.wav
+    2449724   76e11eda97cfa7ebfa0733c8b12ede8e music/1m24.wav
+    1247624   626cdcbf69b3a50b2aad80a8423d047e music/1m25.wav
+    674820    7e0d3d20349b75cbfb52f19b206da4d0 music/1m26.wav
+    332384    e5f1da5383c2af55f4fb2b5406cd7a85 music/1m27.wav
+    599368    76d0c3f3d136dacecbd16de73ab3af10 music/1m28.wav
+    530034    ad431063e9871151176ba07556611ae5 music/1m28a.wav
+    1001328   a47e6738ce41313132e28e35d7db3971 music/1m29.wav
+    617444    91763c113b7d1cbc97c06737148a828f music/1m30.wav
+    830738    50fac63e6ca5e06a5aa7422a6ada609b music/1m31.wav
+    353722    08a4930304572606c98142a3ffe9951d music/1m32.wav
+    650498    3d7818d09bfd1398224ba191bce533dc music/1m34.wav
+    535472    98feaa3155d7032ec26109813165cb2a music/1m35.wav
+
+    336556    d42e902e28bc36c3c2174951e1825f93 music/2m1.wav
+    420716    1893cdb829a516a92e954594e476e4a4 music/2m2.wav
+    2180508   21ab5e0696b34945340a6dc171c249ba music/2m3.wav
+    428890    d2c2a5dc86a07f9896c67a89cc244107 music/2m4.wav
+    970856    203b7979aff19d52c782166144335758 music/2m5.wav
+    205058    2277b2eca3a77c4fec7b76bacf301ffe music/2m6.wav
+    300992    bb901470d7cad88f4ab696a50402b819 music/2m7.wav
+    902288    42301571c97f66afc9e487c33e17858c music/2m8.wav
+    450324    e4d9a29c770667b171ed0dea77e8ba22 music/2m9.wav
+
+    585944    8501202bb37dc6e296c6663cc61149fe music/2m10.wav
+    589934    3afd16115e961c389885da505d6d3e83 music/2m11.wav
+    517680    c4b2d879cebad04ce697b1f191d000f1 music/2m12.wav
+    231062    f0ecc551a6e4d56e69fd68f315c58663 music/2m13.wav
+    461250    60fa711e378819153196050fb92a1df2 music/2m14.wav
+    513452    5563741362919dbc70bd6fac74ebbf73 music/2m15.wav
+    438884    1b9b25d28289042412aedbd4611159b2 music/2m16.wav
+    1096476   5affee1f928f46f445b95b1cf3d1cd37 music/2m17.wav
+    294744    a111bfe014975242bc8942c62b84ddb0 music/2m18.wav
+    2119020   b2a1ac411201bca7cb8528b25e63368f music/2m19.wav
+    608372    23b1d2490bf1114fe3c45f3f0de703e6 music/2m20.wav
+    134092    58c90de589440b405209aa4cf141ff51 music/2m21.wav
+    1596760   8d3605920cc3385b5dbff2525223ec62 music/2m22.wav
+    422984    09ff61ae1cc13020ae49947242e0b9f7 music/2m23.wav
+    422642    8f764c356ddb2d24d8a2b71baf3ad267 music/2m24.wav
+    1274716   09d5fd7d1ca768b1b728e5e13e7acc3b music/2m25.wav
+    1532644   d7fc994ea60680fedb5f89b918d662aa music/2m26.wav
+    193084    bf05591354721d4a0afa16f2427f860f music/2m27.wav
+    485448    e8e7e9fdd9ab8264e3ccacbd70087b50 music/2m28.wav
+    144616    0f39c0f113cbf91113b8f19b4dcb0187 music/2m30.wav
+    703130    7e5bb17861d196a5e1f8fe236352d594 music/2m31.wav
+    536430    b40631517d7d03c358ea40f7fd74848b music/2m32.wav
+    789790    8f630b0eb57abd12e5f8909c748d3367 music/2m33.wav
+    859240    2158d5da53c61e9f117fe231b3aa5b5b music/2m38.wav
+    835488    0cae716091ec9f634ddd77dc93bffd07 music/2m39.wav
+    660374    3d932b7f6326dfbc5b7a17d03614bf37 music/2m40.wav
+
+    782688    70d91535851e0e1f6486fb21336e60bb music/3m1.wav
+    1163908   6bf90bb40577b2058ca5569a65a5f6f9 music/3m2.wav
+    341540    6e29e58241bd9eae4a3dbe9365a89b49 music/3m3.wav
+    694892    fff6dd751dd7a6449c555cd11205c483 music/3m4.wav
+    530980    8d5464be16c2ff79832ecd5a3029bed1 music/3m7.wav
+    856532    0c97a6ab37800b030ff3baf20c1c3b4d music/3m8.wav
+    406268    faed8adf94506061869b83d46ec271e2 music/3m10.wav
+    859580    846006d7a4461db9f2c72eee6edc6173 music/3m12.wav
+    958640    43de0a89cee893b11b1f04c3c9abc0bc music/3m13.wav
+    1014566   398bc498beb2db882cc04b0645bf6290 music/3m14.wav
+    749532    c3151d473a0569c112bdbc20b667b68c music/3m17.wav
+    488604    c605af4d79c8a931c0c5590f8b92513a music/3m18.wav
+    765708    b2de2b82d6ca51fbe159447c6f98f28c music/3m19.wav
+    242594    87f7c91d8e0d6992ad3f9f3606ab4aff music/3m20.wav
+    460918    05ea4b7230f8f4fc2d1f51e89ff3439c music/3m21.wav
+    595394    e7ecf6667877670fb4bacff733345d57 music/3m22.wav
+    754226    f0226ba6eab4ccc8a156c2343151b275 music/3m24.wav
+    569394    eeac9092a58218560fd26e85ff460706 music/3m26.wav
+    570348    53f87ee6adfebbe82cace40850e593a4 music/3m27.wav
+    628184    a29a11dd172bb790fb1a6b5f9eb200d1 music/3m29.wav
+    518284    5280c3f4c590d5fec5ee839be9e89364 music/3m30.wav
+    3770594   97c2360f15aab008c380b5138e63f23e music/3m32.wav
+    1631338   11ee30cea1ccbaf14b0343e9a26d5972 music/3m33.wav
+    465108    ed994ae02e3dc0a80bd6e017cbc5c43a music/4m3.wav
+    1622724   9295072e61654a158f526c3bd3e1a9d4 music/4m4.wav
+    242748    65f393ad3512bbbddd7ebbdffd58b9f0 music/4m5.wav
+    1251068   0e6233afe3169421b3857a9fbe2b6be8 music/4m6.wav
+    477196    44ae3484d30d8c8038534ff4eed3d659 music/4m8.wav
+    1380204   1488ec950730e8eeaa400e6231eef2d1 music/4m9.wav
+    1063964   588be1e43e40f8f50e6a889f3201e896 music/4m10.wav
+    533874    7d46a42bd8e198de9b376ed8ea885d74 music/4m11.wav
+    548436    40769503f38783a57dceefecac1d9978 music/4m12.wav
+    1029236   b41a9c97ad455a929c0eeed72c08808f music/4m13.wav
+    1067264   ecd57afc71782726603785332629241e music/4m14.wav
+    1382696   9e561831c458ea4a0ca98fd892d969f4 music/4m15.wav
+    778316    0ca457940f846018862be229c7a900e6 music/4m17.wav
+    963230    8dab14a11eb1d04dca16a9222725f59d music/4m18.wav
+    649420    842e5fc7cca1d6b93e996f81c354dfd6 music/4m19.wav
+    638276    452b47a9560e67656737b7cca293cc91 music/4m20.wav
+    475028    18148816769e254da6838767ffc0ea1c music/4m21.wav
+    289214    6ce22023d6887dc4ccea69302dd32167 music/4m22.wav
+    1514588   abf19c4893f8cc90a2086013a6424ac2 music/4m24.wav
+    1181324   ca8db8bfaecd31a2642315902ccc3caa music/4m25.wav
+    794624    0c061187a6d859e915245e785dc566e1 music/4m28.wav
+    1184772   dc1267dc730f1cccb5e90f6af1d64382 music/4m29.wav
+    740708    3c7a895ca0ffe35dd50fb11669796d10 music/4m31.wav
+    805744    33177e638189bf2f7ef1ba773ec8397c music/4m32.wav
+    550790    72105e7a87cba3d3b3a60714d85efd5d music/5m1.wav
+    1080152   d1d6f3b15fedd57ba109dbbfa668e1ca music/5m3.wav
+    1058444   fbe4b6c059de8181fdeac032150206d0 music/5m4.wav
+    318308    4f126e48fdd18b3420c21da90597c053 music/5m5.wav
+    445310    c9127eb04d7418af7a4d93a25058e86f music/5m6.wav
+    477056    6b8d5e834be9364e424998856953bd5d music/5m8.wav
+    308744    c0f2f8fbdfbe0ba9aecee352c2d1391e music/5m9.wav
+    1193794   1bba3c232a758678bbab80f6974a011d music/5m10.wav
+    515138    8e82e45ade087052dbca21f86fd8854d music/5m11.wav
+    770506    75974bc105ebb24f120046342f633190 music/5m12.wav
+    350666    95c18a1b0a4cfd25c6e8d6096d6e1acd music/5m13.wav
+    543800    6facda92c0f95898949ccbf2937f239c music/5m14.wav
+    203978    1ce7ad08619c0764189e7db596a238e4 music/5m17.wav
+    680500    b0b5cf0ff58a635b30b456a62c54724f music/5m18.wav
+    1518334   1c84e863d8956f0829555369f2dbc8d8 music/5m23.wav
+    295020    7402d72f792ab2a2cfb330731017a99e music/5m24.wav
+    346084    c31ddb1bb73be62383599f49c879c1fa music/6m1.wav
+    693836    cf852f913ce450b5de392c2af83b349f music/6m2.wav
+    743128    90f5830498529c74f1f16b08eaed554c music/6m3.wav
+    277190    87cb9f9708782a86b0259c518b9f9b16 music/6m4.wav
+    1580228   74c9b933d4572687faa30bec141d63be music/6m5.wav
+    1863952   6d46382c83b1f75c73ecb09406d06b71 music/6m6.wav
+    1937474   101d681109ad723d2e77e8b8bf5e5b9e music/6m7.wav
+    2574722   d72664cdc1da679dc64491a724ce7dad music/6m8.wav
+    450956    43ed04120ba423f2b161c2fe1300d449 music/6m11.wav
+    353874    aae9bcce3a1a086ee033f15276212e5c music/6m13.wav
+    457412    048bf3697f784e3a4fab3a98965948cf music/6m15.wav
+    358556    ffeebc879b1b9f1b4787f62f78838d83 music/7m1.wav
+    311450    e6d3d19f5506d3c29d08d3807dc1d160 music/7m2.wav
+    961034    2fa33427d01e9f266d3ce5358d9a6aa4 music/7m4.wav
+    1341254   f83bf228d9e3edc8a49326b5d48177ec music/7m5.wav
+    598124    d2c7073f3975cbda8460a71326570afc music/7m6.wav
+    1079878   530c4f599b5fb91451b892e8a003556f music/7m7.wav
+    352844    8532be16bbb96fd7a6d922cd264b0e35 music/7m8.wav
+    139600    0d6e2028e8cbb60a72749678afcd43b1 music/7m11.wav
+    538732    3cbfc2a0b0b89f3ecff4cb7efe82b690 music/7m14.wav
+    459104    c48111c1d2c2932a8409d104585e0418 music/7m15.wav
+    593766    7df8b065d9a03ec23801823dce0e1515 music/7m17.wav
+    678512    6f6ddfc755d38233e79eb0b967dc3fbd music/7m18.wav
+    651548    b88a3eb143e6723f054cc347b61139a7 music/7m19.wav
+    1168828   95f222474d5ffbb890d83bde3ec05dbb music/7m20.wav
+    503036    2a4b783d52bdff248c2d0a65008cf007 music/7m21.wav
+    366796    1938cb2783d44e6ddb81a5eb31e3f0f9 music/7m22.wav
+    154394    bbd466b50f970fd3678396c67b29c11d music/7m23.wav
+    374264    6bfbbe65f92d3e82fc7552c454edc918 music/7m28.wav
+    376928    11a35a5560725e014ed6ea5ded09ae5a music/7m30.wav
+    992294    c05a1d4fb5feb963215df4a993127b98 music/7m31.wav
+    181708    b4e6b9af0e453e46f9b9ccb87497fc7d music/7m32.wav
+    677774    a93107884578f6c26b3cc2bf7d4dac27 music/7m33.wav
+    1818784   7bc363186a498bdc0de9625a6bd447ed music/7m34.wav
+    1954264   6df4784956482d58129588b20fc1a6e9 music/8m1.wav
+    1286350   a9dba94caa5c477c2f80681091d94a84 music/8m2.wav
+    164162    0c7c031ddc7c6ee865ac9a07a3ca42a2 music/8m4.wav
+    418748    047d9ec90f9ba5b5c3e91edd0e064346 music/8m7.wav
+    907636    fd4c6c6a1e3c2e97e0cb0dae143ae5a6 music/8m10.wav
+    606524    39ecb5595f4244970a5fbf57b7390526 music/8m11.wav
+    238940    46ba76d8357ccc9179386fea13d3b955 music/8m12.wav
+    110294    0fda2417425f79d40695264a57d247e5 music/8m13.wav
+    249120    7347a424bd93ec71991a7dd107b76136 music/8m14.wav
+    275542    ee3ff99a6b8a41c317c4fc8aa9536c26 music/8m15.wav
+    272294    2c5e41bb902507f2d374f5ac77297349 music/8m16.wav
+    2144312   becfc51a755f5f20aac33c43233651c9 music/8m18.wav
+    333372    2bc80eec3b04987bf21f038e33144286 music/8m19.wav
+    354842    9ad1804daabf521a9f34cd9e33458761 music/8m20.wav
+    348146    01f58dc5f4eef9f0a96eb3dc6a0f6d1e music/8m21.wav
+    1169944   70a828645e8a2c781665019bd55f993a music/8m22.wav
+    279568    3d2884f66dfdc78cf4c7fa912b4711b9 music/8m24.wav
+    596948    479b686e6e4c22eca1f3f94d3de720ba music/8m26.wav
+    500656    4e94dc712d05ce4ec905b335246f26eb music/8m28.wav
+    463094    eac80ba8200a758cd212d4217d1a2bba music/8m29.wav
+    365164    b3cf07e7f5f47410852fba0bb05c5a8f music/8m30.wav
+    1190764   c428b86680793f4b1ce72b46a8e6ddb5 music/8m31.wav
+    762092    223856560dedcd085eb050a2041f503d music/8m38.wav
+    1252982   21424ae2cc267cf6f13fc450741393b1 music/8m39.wav
+    434756    0656e032921e23f96ad9b904fef639e9 music/8m40.wav
+    518744    575e49e203f9ab304d25e1713a1524ad music/8m41.wav
+    759740    474034cc95f3b5d4bc6f5a67a6c951ef music/9m1.wav
+    931532    a5e1c6a053d2593c6f6a13e1359612d6 music/9m2.wav
+    549484    eb7fa53f284a65b0b319b94d6f4a134d music/9m3.wav
+    605516    3b744d2d6a3b096c4b3547b344929d95 music/9m5.wav
+    1063700   9bc22f1bb68eea42e2b0019c2edee9f1 music/9m6.wav
+    297894    3638749cbef474cea99986efa223cd62 music/9m7.wav
+    810732    c35428fe807f8a67351be066eeef9ea4 music/9m8.wav
+    555452    731213d135cfea95680f49b3755cc662 music/9m9.wav
+    353874    aae9bcce3a1a086ee033f15276212e5c music/9m10.wav
+    906668    7ec4c94c6dcf11aedb397846708ca0f3 music/9m11.wav
+    531134    6afe07234b14a439b25eaae3a8f52dac music/9m13.wav
+    469084    a8e6733d914158deb3ed5fb850ba84e3 music/9m14.wav
+    356404    b36efac60bd62eba8107da7839ba8236 music/9m15.wav
+    1028204   970ccda395a1540fde758a77cba70a0a music/9m17.wav
+    1023544   ed96394e02a1d110a8e0ccfe44f7c159 music/9m18.wav
+    1150348   1ef3d74caa3ecb0c76367dc7b210e380 music/9m19.wav
+    1155392   47a4b87c19ff3d15b56d097f61d2aafa music/9m20.wav
+    655944    8a7c55d9db082197a375e594780fc13c music/9m21.wav
+    671652    e35b410fe344e1e5b3ba9cd887f5d0cd music/9m22.wav
+    715912    f1a6ec3980c15aebb952f26f37968b46 music/9m23.wav
+    626494    3fccfc50d42ad96b0157205e4048f70b music/9m24.wav
+    730642    f3827fb5aa87fca490e41acf4e0ad2a8 music/9m25.wav
+    3191114   066d0c9048a74b55b3d5b85ad5f5e5bd music/10m1.wav
+    2364450   aef97dace01833399b1da8f9b81aa161 music/10m2.wav
+    5920692   f17b8d805af8adfd144c33c94f572423 music/10m3.wav
+    1337188   81035520c4ec5323734ac4eab14d61f8 music/10m4.wav
+    753324    f417c791e1b8ebb9b5680a1692926caf music/11m1.wav
+    1524336   51bf7cc85f8fc606f35fd08653ac0dd9 music/11m2.wav
+    1660480   7f0e6afb1a4e4019c7bc2f20ecb69e0a music/11m3.wav
+    1690406   05e1c6368875264af6b66a82f2d97b39 music/11m4.wav
+    463682    5bc7e95da436abc9ebb901af5f7ee4ab music/11m7.wav
+    823724    5338aefd7dc23be44bb2cdeb139ab052 music/11m8.wav
+    1716960   12666fab95df7f2c527a242bece61125 music/12m1.wav
+    1884274   5c0b5297e3e01222a209ff782517845b music/marquet.wav
+    1623592   193a9941a7439746fb19de041496a650 music/rm3a.wav
+    2844312   2f313a9efa702005072366853a72c378 music/rm3b.wav
+    1170920   e98fa81cd96e09e2f5b7d5f1c5bbe006 music/rm3c.wav
+    3058632   38da080ff082168c3e9d587549168c71 music/rm3d.wav
+    304236    f9a46f7e442749bc59423eb5ac78078a music/rm4.wav
+    714902    eabce8e91bb2aef81c48fc4e802076e7 music/rm5.wav
+    753684    56cc835616015b4c3f86ad584d75e85a music/rm6.wav
+    2223700   0d3d91b6ba336a1c6d5c22257ade2495 music/rm7.wav
+    2291556   9ad3e1b19ca6d8b72974b5dd5b6fdec9 music/rm8.wav
+    1268696   d60c708b64de5871157cc7f9d10a306d music/scm1.wav
+    1015144   f69e60318cc32d79bbf2de838934584a music/scm2.wav
+    853756    492dd5df1f952c1efe7f69267ae3f8f5 music/scm3.wav
+    1080494   27a93b3bde2eb4e59dcc3bc53be93e93 music/scm4.wav
+    1068272   b6303085ec67df8733c3d3c74a5ccc28 music/scm5.wav
+    1109988   4e176023f10b340ae66054ada18b6219 music/scm6.wav
+    690152    207ce80a278df93f11034f23b479c3b8 music/scm7.wav
+    769752    0658975581e384262ac6e4d435129b16 music/scm8.wav
+    654164    f40663db75265e4ff906f2ad1823f610 music/scm11.wav
+    1726018   e058cbcd5811d5854e24d40eaf9d8dc4 music/scm16.wav
+    1534990   bef5d6965afe7f1371187ee76e0cf93e music/scm1b.wav
+    2571308   9f1c1d4999f2b03041cb84cc78ad8ace music/spm2.wav
+    2645428   e216f1a7d1e645860088254ef2d76138 music/spm3.wav
+    1809736   7aaf47beb59efab909a9d653d9f07f81 music/spm4.wav
+    2372836   42a16bfc2bc9899b58f2e96abb21f8bb music/spm5.wav
+    1441990   ec884819862678747b802739af7d8bcc music/spm6.wav
+    264822    5cbe5d85af68278b7f463741f1763e8a music/spm6b.wav
+
+  music flac: |
+    481352    c2a390671db908d83f0df957cb8ea23c music/1m2.fla
+    899842    368daddf49428c4f71dad9e7d1382e17 music/1m3.fla
+    333657    301803ae748d54c865121613c5b27352 music/1m4.fla
+    193670    b59dead01d34eb8ccd8f0039d7a200a9 music/1m6.fla
+    201774    ce7438da607d37450c6e353aeda2d125 music/1m7.fla
+    256251    2113c7c28105c2e9fd3dbfbee661b351 music/1m8.fla
+    513863    885f2f4e8fddb8e6d4d2e33401b2b0ef music/1m9.fla
+    829030    82fa3fb6959591360568998e998c0b63 music/1m10.fla
+    104208    e091572681b2f2b3095adae8b2cc60c3 music/1m11.fla
+    196601    2f95ff47dd2c708b873db6c2ebe8b458 music/1m12.fla
+    515253    e0b4490ff7b25149d434614b99d9b618 music/1m13.fla
+    302841    dc037e539431d6894a8b69fa8f2c57c1 music/1m14.fla
+    297742    667761427078d8767433f6d73bc204c1 music/1m15.fla
+    245962    c8c276ecfa5e66b6b8e4bb63e56cb7fd music/1m16.fla
+    166996    3eebe5a62b3b36f69d9cef9be981790a music/1m17.fla
+    208052    4b030d3441b69d9b91dc13264ec5727d music/1m18.fla
+    292297    f1faeb64ebb89c7bdb97af8f8fe48eea music/1m19.fla
+    641932    7e1b1e914276e9de0cce9a17b7f38f5d music/1m20.fla
+    630359    6f96562e6c7862a552d1a7fa371e3c45 music/1m21.fla
+    371445    edd151969c46eded8a62436e79b7ed3a music/1m22.fla
+    215258    0ef5652714d34c2cc84a36e17af3ea73 music/1m23.fla
+    1177017   d0c2cbe58124e7b366fcb83d455f559b music/1m24.fla
+    682390    6cc741ab4fafaa9bfdb5ebd7a32fba76 music/1m25.fla
+    329102    d58a27e7ba8d67fdac7e69037aabbf65 music/1m26.fla
+    161230    4de0f78f13d95a2384b081cd577a3125 music/1m27.fla
+    304614    9c2e594568edd4602ae2ff012c52f1c5 music/1m28.fla
+    275039    b65b6e71c0cfe8f9ef68032e55f78e78 music/1m28a.fla
+    556280    c017d44f37a20d666d2ccb523cd89ae5 music/1m29.fla
+    318034    f0c0f0ed6c69ae8782be86e3383bde85 music/1m30.fla
+    473247    73d524c85c6e005e639b33b40d757e0e music/1m31.fla
+    166967    06d6875224298bf6f8cde4a065f9b9ac music/1m32.fla
+    331892    f8fc347dc77a361291e0567dcde783a2 music/1m34.fla
+    297841    d53804e93aa3184b619e34ac96a59a85 music/1m35.fla
+    186643    a085b71dd203664454e0d1b60d86d733 music/2m1.fla
+    235858    73d12dcd512e53780ac048920745ca8e music/2m2.fla
+    1355931   eba3cb963099df1af664138379e651f9 music/2m3.fla
+    194674    d62e11afa5de724b36a3d7657821544c music/2m4.fla
+    599696    4960780919700586136cba2251e40fa1 music/2m5.fla
+    101354    14ffa2b14d01f2cacf7ffc540a94906f music/2m6.fla
+    177534    ea28c7f4fcf6689d8c5856f5df5fbe97 music/2m7.fla
+    491844    c1f62b1bf18fd70fe9e2b5c0fe1ae445 music/2m8.fla
+    254602    217af519665f5d00a3895521d0d797a6 music/2m9.fla
+    343007    21e28f483c510285da9ec3818a4f010d music/2m10.fla
+    368363    ecc099c79154b6c94f56e15845545b03 music/2m11.fla
+    335565    7bb472f2a5b44edc606029aee53389ec music/2m12.fla
+    124956    011892491bbf6eb594db65840db0a3bb music/2m13.fla
+    244222    2bceab769f09b1b9eaf7b87d57f844e6 music/2m14.fla
+    309571    956749a8266ef6eb882ad487857d38cc music/2m15.fla
+    227504    924a303ef51ca24dc8f50b667e9070f1 music/2m16.fla
+    686415    00e6f21900d1893fc1b8e50ac3c31370 music/2m17.fla
+    171393    c64dc127f52ce78539209f50b64a7634 music/2m18.fla
+    1163209   0381d2e36bf50cf55a311b9902b4794f music/2m19.fla
+    373550    1635ea7a333b5ab353d5a1a212d0588c music/2m20.fla
+    71988     0439ce196948af8438c6989ea80e7294 music/2m21.fla
+    916010    e62018806fbc356aeb0cf9ec93a2cfcf music/2m22.fla
+    250849    845856e0d985a237cd8ebc27021e4e99 music/2m23.fla
+    271192    d7c1c97fc0d833179ba7ff54af83731e music/2m24.fla
+    862594    96feda5a8e7bc8f48e3da8cc3ec1645b music/2m25.fla
+    1001955   8a2e3dddbf7dde1f032622b19006f467 music/2m26.fla
+    76774     9fadf28ac6800857550d2643e081491e music/2m27.fla
+    246322    8a9bf547509fb45569fc1272aa121e23 music/2m28.fla
+    636974    ae241431d4774f3e656d5a62c45cfbdf music/2m29.fla
+    61477     b54e4dcf205c5b368518bb15e0f4e699 music/2m30.fla
+    461674    4e42bfe51c5159d6a48c429eaf1ed0ea music/2m31.fla
+    280314    24320c2f3442f5350c76ac0715cab89d music/2m32.fla
+    378820    f7a59cee1f5e27ff4332d353b8fa354f music/2m33.fla
+    426930    3ffa1a8aa9e17c665d877a49a1b47289 music/2m38.fla
+    465603    f486041498195a69497f1df69c226e80 music/2m39.fla
+    413014    043b10946593910ef012dfb04920f570 music/2m40.fla
+    464360    e166eaa92b897b49e5244cf29c5c9ffe music/3m1.fla
+    711417    395a0b663ca9339f625b965653a43efd music/3m2.fla
+    194056    89693a98bbbcfd28527547b6fdd81ac4 music/3m3.fla
+    387425    0d393f0d554ffa242ade84c51893f2ca music/3m4.fla
+    301096    efdbb89029b3d48cbcb34cfc0a01f155 music/3m7.fla
+    526657    e4abd5a0ba57a424f473715c89d594fe music/3m8.fla
+    209582    e8061c5541bda1bf72858dc30d90c645 music/3m10.fla
+    389572    018521b4d308ffd726cac312fb6fd31b music/3m12.fla
+    558833    a464af5794bd8b237238d8e823395e6e music/3m13.fla
+    621546    a45cdf19ff22a1032f453696187e8a69 music/3m14.fla
+    436708    c30ee6833c2608f3a11e716de9a61eb0 music/3m17.fla
+    231401    c3c2ab2a11b5fa8db27f07ebc3351950 music/3m18.fla
+    445084    235f1a2a3ea3dd28f51c2e4eeea8e4db music/3m19.fla
+    157084    1e0f565a2500982dd5ca816494866b26 music/3m20.fla
+    265743    1248179747cec1da89d8ecb5a5a9a270 music/3m21.fla
+    392013    44ec0dde16161a0cc9d10d141e26ab45 music/3m22.fla
+    476554    23858c49fac2fdeec6e51a0eb543b340 music/3m24.fla
+    318031    22096de4f3d0b665e7bed062edc89fdb music/3m26.fla
+    343589    59e60fb397581918ab511ec26145848c music/3m27.fla
+    374799    0b390c0f4f2d9509e78df30d704a6c19 music/3m29.fla
+    243098    913c631c436768631703c305165d94c4 music/3m30.fla
+    2352277   3503652afe14600c7a2a0f3d5a6ee2bc music/3m32.fla
+    985647    5e397d5d88b7a1a1e2c157721929cf42 music/3m33.fla
+    277905    6a8c166b2e0e8033a69675cc91bff7b0 music/4m3.fla
+    968025    db72bd62b369d4dac23f193b9cc746df music/4m4.fla
+    109034    31619e90ddc4cefa232f9935133cd6e0 music/4m5.fla
+    683500    645cffa6df6393976847bf5dd4e0a2c0 music/4m6.fla
+    225348    e225af4f08a143a77acf93fe7d23cb96 music/4m8.fla
+    788192    c2b5866a834e1a20a763f74d61eb52f1 music/4m9.fla
+    563863    2de736b4ffed6e22b58e69f7bac28fb9 music/4m10.fla
+    359776    cff9cbdf9b30230d832a7c2910188a37 music/4m11.fla
+    293911    71786e579046dd2500bdfbb86512cd35 music/4m12.fla
+    480429    ec7953c3fdf5d9ccaa427305b800f973 music/4m13.fla
+    633168    c81c4c3ad8aebac46c53035c3b80d06e music/4m14.fla
+    777364    36ba0a56805a81e7908ecfee96b96da1 music/4m15.fla
+    453204    cfbdf612fe767890bf754b98c87ec17a music/4m17.fla
+    634956    fc8910e02e4789c56fb008f9ab523851 music/4m18.fla
+    435126    d335ccbeaf199272a02b0a2866fe6226 music/4m19.fla
+    344605    7c8e75f5a12ac423c4ae87e038b5ca3e music/4m20.fla
+    245741    44aeb30bb9899febd2ad2657cfa2d3dc music/4m21.fla
+    171771    7ced31215930bf3661ed4c2d619298a3 music/4m22.fla
+    968961    0a28876ada8471ccf7215dde6516ed60 music/4m24.fla
+    745410    5db65058031a8d5d2d49ff116afae1f4 music/4m25.fla
+    462604    8caabda20e0e8cba89c8be005e32501a music/4m28.fla
+    892441    6c80657b93cf3e9fe26fbec0d3cc8607 music/4m29.fla
+    468090    97b7e53d0638889347d6e226da5c5a3e music/4m31.fla
+    475803    e6e24353bf7e7ff6d6cee6736efec20a music/4m32.fla
+    315989    06abf90aff1b75a0c9e042f057203dc0 music/5m1.fla
+    682249    d49ca6613ad7f978de9add943e736ebe music/5m3.fla
+    591570    606f654826c48aead38720b8752d135a music/5m4.fla
+    142011    2d18ca2af0f309ae062d4d3c01ef8095 music/5m5.fla
+    316145    39b1de73edf76fa31a86bc9ee51b69d2 music/5m6.fla
+    286695    076b3268a5d436e6ec79e8512da4957d music/5m8.fla
+    150058    b51cf2b2984c583849dfee0bcb36ff6d music/5m9.fla
+    778628    9f2cada5e0b8c3f7f090740373c91c55 music/5m10.fla
+    346310    4efe47707efe824ae9b9377220512e89 music/5m11.fla
+    459079    a3968948e648c44ad9cdcd85883d4c69 music/5m12.fla
+    203575    2243cb942d367a08a430cb98b9a64a36 music/5m13.fla
+    327709    a32a335bb8e0d3afce23039f99a7dfa1 music/5m14.fla
+    134305    d6b2f024fb86d7d2a4af7b4e5876337b music/5m17.fla
+    463067    d391e0f85e72d658b1ef941e2d2c7ea0 music/5m18.fla
+    880455    e0fa549655738cba390597efb91f01ac music/5m23.fla
+    155510    49647e60457530f488b56e92d155cccd music/5m24.fla
+    187582    382de9a1603943eb232e822d497117c0 music/6m1.fla
+    427679    ce221c3a4a067737e083c60a6547ebb0 music/6m2.fla
+    393353    e3280f5ccbe560ca19a02be8b061a3c5 music/6m3.fla
+    141999    e2e975a4f4e4c049cea094871c3a71a5 music/6m4.fla
+    969561    cb57df8d6d6ad76a3aca132199c9eecf music/6m5.fla
+    1193527   8f3a6645000ac8d4f7218448de15bcbd music/6m6.fla
+    1194775   e9955d78a50d7c6f8a7c10c2943af317 music/6m7.fla
+    1620237   3848bcb664e8bedc60a6c398cad45036 music/6m8.fla
+    254049    8a60eff8680a0ec28a67ba6920e3ec06 music/6m11.fla
+    236341    4d3459b1ebf3c653fbda18a33afc65ba music/6m15.fla
+    184044    c46ef03822c3c45e032fefd6ca55f74e music/7m1.fla
+    186831    0ba45cfdd8e2a63313a59289fa670da9 music/7m2.fla
+    584046    39c44922ef0b73baa0de04e86cd114c4 music/7m4.fla
+    708600    92b77e5b2cbe3c721191252c22e2cad3 music/7m5.fla
+    336949    0e423305f755518de08f79ea3ae0c40e music/7m6.fla
+    724076    ff5ac5e99e752b999b484474367cae16 music/7m7.fla
+    224628    281bc26283c33ebce5635707f2e78ca4 music/7m8.fla
+    74983     e32c33e49cdd745c8eeba9c7b71d5454 music/7m11.fla
+    352215    1f6c077b58f6558cf54e15b6d145ade1 music/7m14.fla
+    256792    d9489d1117b31d07a3a334eb76bbe987 music/7m15.fla
+    351355    5970a3e7ff6885cbba9c1f924abf53c5 music/7m17.fla
+    409495    1ac95bd313c1f3988893984479dd4e0c music/7m18.fla
+    374375    ef27c5f603f0a024ccbcfa7889e56089 music/7m19.fla
+    638337    f214ace570d017f8237015a67bcecdef music/7m20.fla
+    265447    a5322fdff8a2cf6a6084c38928b0ae84 music/7m21.fla
+    220786    57483b50acc45bbcd336e44e50495a89 music/7m22.fla
+    56585     25358ef7ac61f3b630fb598554d18ad4 music/7m23.fla
+    206058    95283988e4278ae661f4104d45d665a7 music/7m28.fla
+    135779    3cf219765b438c7ebe4890be019cbc81 music/7m30.fla
+    536781    12fca0f2f141dc9e3a4d37f0a77319b5 music/7m31.fla
+    57090     b1378051cb531d9fc7dc800a1fbe2ee0 music/7m32.fla
+    325201    f1c41d2835a3b10bfc2f3601c1080dbf music/7m33.fla
+    999800    9981ae8e8134fe8ffd3bf0dec6fdda8f music/7m34.fla
+    1021143   7e7d127db70c6142019cf458f08c5901 music/8m1.fla
+    491473    747f57a5e525867d68c8213b7619d31d music/8m10.fla
+    762304    866488505327727c46f78179188d6f5e music/8m2.fla
+    78364     b5550af27c0befae16ee6f71eaefa4ec music/8m4.fla
+    190065    07850a0e5c027cffb750bfb0381446d0 music/8m7.fla
+    350776    8da4dc42ef8414cf37dc36b9f3bcdb76 music/8m11.fla
+    136306    adcf4c40310d5f6d6c2a09feb6009096 music/8m12.fla
+    52333     f2591260a5f87a625902da30f1604316 music/8m13.fla
+    138968    8014ace61883a1fab6acd0290d281502 music/8m14.fla
+    149010    e7e973a3a6c339834f6a0c94a33a1f07 music/8m15.fla
+    143764    2fb1ef3cd0610ef079b62e96d5ce61ba music/8m16.fla
+    1078582   4c0100350fa23d69fee30bd44ca639a9 music/8m18.fla
+    156271    fe26453b2b2660c1bffadd0462b6dbbb music/8m19.fla
+    173820    1bcdd01db9d2c33aceba101e5a98f8db music/8m20.fla
+    177746    0c250b0d336b2b6f0c86270ccfd436e5 music/8m21.fla
+    770440    cb4d38173d604b2e3f2c1b58dcca58a9 music/8m22.fla
+    182936    c44234e02f962c5c983ee744a9008a93 music/8m24.fla
+    369955    81ab9f72da7455b870eb9811c09e8f28 music/8m26.fla
+    302948    a9db846bbf230e552130913cb896a7c4 music/8m28.fla
+    287854    f848b494689493b58c935e87ab71b7d6 music/8m29.fla
+    237196    1454f58483132af44c9c2ccd7eb03b86 music/8m30.fla
+    740471    594fa3e89a9ed80b5b762a4438673017 music/8m31.fla
+    420096    750f63852ff14cc58276f794ecb8cbd9 music/8m38.fla
+    728184    ed3fe0ba988e9e6833fcd04f4bb3a935 music/8m39.fla
+    221328    ae300c74b4d2077945ae496d295102c6 music/8m40.fla
+    296087    9396f009ab2e092bd1d524ef98fb76d7 music/8m41.fla
+    467714    19299a0a34b977b38352951e90700282 music/9m1.fla
+    574222    17ea8854c3d76fd7760b60de0441c7af music/9m2.fla
+    305670    985f376ac3a676a4109eb80b827c25ac music/9m3.fla
+    421689    3095397a921baf136ed3ed91a74277c2 music/9m5.fla
+    665527    e1137b8f8fc0db7b7c16056f5b30f258 music/9m6.fla
+    152631    d97f7dd298abf68a03a8c249c55c4f14 music/9m7.fla
+    527265    e47cee637dbb86328cc100cbb21abc2b music/9m8.fla
+    295125    632d859d759b4b297ce7d5c74c9a7f9b music/9m9.fla
+    250216    b0e6d71aa2125b101f6a6b80d8b82915 music/9m10.fla
+    492063    363cf0432597fffd80528efc036cb0e3 music/9m11.fla
+    339482    2cac286b797099060cdf3f977edca0f5 music/9m13.fla
+    260399    11d1630feb3b6cfd8f641a6e49bcc70d music/9m14.fla
+    220220    4414bc838ef7e4355e7b1dd896c93f00 music/9m15.fla
+    746846    c89029150100e614bacdea57770ec166 music/9m17.fla
+    629592    1505b5c98eb6757f70823002f7dc7a76 music/9m18.fla
+    759724    cfaaeef29914281d5056f46b92dd568b music/9m19.fla
+    792462    3fb9a61fa2961c905d516412c3df2ada music/9m20.fla
+    337165    9b407456d1530d7fd47173b78aa20910 music/9m21.fla
+    370213    8ffa51db918f26e8a687519889262f75 music/9m22.fla
+    430086    6f532038c003d75e3a7251081a02968a music/9m23.fla
+    424487    497aa4e833962a10decb0d448d431334 music/9m24.fla
+    385548    5216d28ee867bc6fb4432ff60033da72 music/9m25.fla
+    2213014   aaa4b13f4bc3a163ae50d0b6a4bb6a1e music/10m1.fla
+    1543190   794da08727c36b34241cfa2cf4166f44 music/10m2.fla
+    3615961   f3695b4bf61c062cebb5b61cf4760ccc music/10m3.fla
+    876821    5c71e4ca168933cd5bb6a8ffaa8f8745 music/10m4.fla
+    542734    52c7c0c1c087de4deb911312deb8dc53 music/11m1.fla
+    1009372   eb663929dc6022702e6d938b8049aeaf music/11m2.fla
+    1027959   02a8647ed4d8add37b301972ae23be7e music/11m3.fla
+    323764    7d3cedc6b38f5e15d640bc764b47218c music/11m4.fla
+    253073    85684d71931495ebdcee963fb3f74d21 music/11m7.fla
+    499079    7b11cbea86ddfc3b8ffa46e47dd60a16 music/11m8.fla
+    1117926   f0737e7d49f4e6d2a5f892f187c2355a music/12m1.fla
+    1071615   141dd34cbce5b1e6062b3748be17c39f music/marquet.fla
+    872623    417f659cb4b4c528b4cd21a9ef239ce3 music/rm3a.fla
+    1511976   b32d2e13a689455fe885c9dc8911f76d music/rm3b.fla
+    768927    635f886a66075f3684cc53ff785d5848 music/rm3c.fla
+    1752198   de7ee9a68d460a2236963cfcffaeedb1 music/rm3d.fla
+    187965    50e1f7f65ff7da2d004213b1b8294a81 music/rm4.fla
+    500730    c611c77bd9874f4d90579dbcb7c068c7 music/rm5.fla
+    517097    945b21bd9ffa6f229c8bb9b473ff9ed4 music/rm6.fla
+    1541988   17c115f8a57bdf276247346b5e5262fe music/rm7.fla
+    1171301   64ba66ee727d7beb5106d5b8fd660506 music/rm8.fla
+    962105    f70b9fccf3f663874815f4df3919efb5 music/scm1.fla
+    735564    534ee5ca002442d96e841ce4d9ebac51 music/scm2.fla
+    581997    9c1c8cb87e07e6d9b3731e55eb3a0988 music/scm3.fla
+    627569    2229ff82be70386aabff588ded9002f6 music/scm4.fla
+    715874    0a5ec0ff1c5443e704b3f39df798fdbe music/scm5.fla
+    709876    5c3dc764c8f10d47ff11574e89ce2c55 music/scm6.fla
+    502411    0b59f29d0491e4c99022c85d32f6283c music/scm7.fla
+    458827    2ce19d75597094b8e00f8961096d4f11 music/scm8.fla
+    1607417   593641c48c35cdad8ebe4fd7ad58d792 music/spm2.fla
+    1804556   6e3030f106e6e6256fd4198fcd183a6f music/spm3.fla
+    1180365   48b0b979524a82f386e82b958d63a6b2 music/spm4.fla
+    1485841   657b824eb268b9b4475b298565883df2 music/spm5.fla
+    823816    6f6d8a7c7fe62b59a94d38baa681ae67 music/spm6.fla
+    173528    53ca4ecfceff01e70196c421aedde603 music/spm6b.fla
+    424335    b7bd83669d652179392add0817e8d52c music/scm11.fla
+    1337789   892c49b8c41bda7b97cda1d361badf68 music/scm16.fla
+    1148702   18536af8863dad71dc766b0a1d9f126f music/scm1b.fla
+
+sha1sums: |
+  1cc60b0ab2dd97edca35d6ff9ab623b649930635  manual.pdf
+  202d48dbad1900e32afb2296e205f1ded771877b  readme.txt
+  40e00051ccec2a728da2d93bece5bac1a9139abd  compacts.clu?cd
+  251ee86b352e3a6fc092d7069ad95b0ea6767c49  compacts.clu?steam
+  68be4f0ff45806616d1c5409898695cff75c3790  general.clu?cd
+  3735f5a78835e0705795065238b30d045c48bbd5  general.clu?steam
+  72edaabbb95ac93c9c21a3b71ccbdbeb41642ee4  ireland.clu
+  77c938bd7ad487aee2bfe80ec377601feeba791a  maps.clu
+  f85984d7c6942e08df3ff1d5c3c62c4cd67d1dc4  paris1.clu
+  7ead3b5a9762b5975513b61912b9fa46c8aec4bd  paris2.clu?cd
+  a8f515dfc5dfe7bb968f95484064c442449fd7a3  paris2.clu?steam
+  65a351c87e29a72a43066b25e5baf02b08353fe8  paris3.clu
+  716c75922830cc6c07ef29dcb841137d9670d70a  paris4.clu
+  a5b22bb49b5ee7aee3cf8c49ad8f77929f0caf80  scotland.clu?cd
+  264c6178e6d8f7f28854a5b08e38488a1bfa0398  scotland.clu?steam
+  db3d3e87f8e2405dfe265b17689524e0abcece50  scripts.clu?cd
+  1be449ebe04c4201e153f4c189f080c308e49682  scripts.clu?steam
+  a84ddbfc4f0dbb52f79af1a47f2953839c107fbc  spain.clu?cd
+  e72e2d6e11c76ff67c216dc9c2e1cee588c065de  spain.clu?steam
+  63103b748ca718f80863392253b76811e962dcf6  syria.clu
+  055f0512cdb7e004bc747335da3e47e7249207b4  text.clu?cd
+  dd9192944a87dcb7d8ecf7aac4d86517b543ad06  text.clu?steam
+  10dfd7a8f02e56778871e33e45e6ab14ad672f7c  train.clu
+  baddca4dc1d6e7cfba6dde2ab22a99a2e439ebb3  swordres.rif?cd
+  5b428d6dc92f7b63d198187d87731456bfbca23c  swordres.rif?steam
+  40921d4ebb4160b4d55f018bff15d96a99bb5c17  speech1.clu
+  ee91174587016019242a3df649deddea02ae450e  speech1.clf
+  accb12d57b5ce5d21c07a09158bca94b63b54ca9  speech2.clu
+  7812011060f5320adb29d48243b7b516c2d7276a  speech2.clf
+  48861de8369afaca093b7cdec99aa8a229df794e  music/10m1.fla
+  e49626777e2508aad65b24f7b513946e1938f1df  music/10m2.fla
+  cad188536f2ae168e1b527b0657aa26a3d597b94  music/10m3.fla
+  fa3a099b771e764dd36ba9635bb144adf673ffbb  music/10m4.fla
+  c99343fe67f6cbc6ab807c54b64fcc1420eaa7af  music/11m1.fla
+  7cd4aca2d940fcd929eae680ef5ed2d1e1655481  music/11m2.fla
+  014ca4b1ea5db2aaca23d94d6eaf12e4ae5b2cf6  music/11m3.fla
+  dcfe80a7b07d629a99991ce643f1c5e3a1b48758  music/11m4.fla
+  fb15e44ab13f6900ec89ea697c7681fe3c00a43d  music/11m7.fla
+  5e5042eeffd1111d4bebb0bafbdf74723ee8d096  music/11m8.fla
+  31ca3186a4e65afc072c870abebab5df24681d7f  music/12m1.fla
+  638598b5e6509ee5cee6b6d6942e5a461a364ca5  music/1m10.fla
+  8fb1b65267ea9939db425fc9005672a862b08f0b  music/1m11.fla
+  85263e7d14da77d6c38caa77124412bd24f1949d  music/1m12.fla
+  85d39e976420fa6257ea622504ce25d688a2d3ad  music/1m13.fla
+  8f24aa5a199e79396933f132bdba60b6a25072b9  music/1m14.fla
+  10d0b8770920217327c9c3902a10938f43fd0894  music/1m15.fla
+  57d17e46ababb6e0a84d16460aa2f67e41eec48f  music/1m16.fla
+  0d75cc740c42a26895662ff545377e9a1976800b  music/1m17.fla
+  e5213469544c577d960302cb3982d483a8bdc846  music/1m18.fla
+  ea1d1db643ae2008e43584dd11e55f4f4444acbb  music/1m19.fla
+  596cbfb6e60c44cf5b442135418a12b99cf84333  music/1m2.fla
+  09afe17c1774b78f6a3585be7fc2dc7f860cbab9  music/1m20.fla
+  b17904eb4a1f768955241efb3a3d97b818b7ddbe  music/1m21.fla
+  ba9ca140240e5e5b6292a88c6246126a736d29d7  music/1m22.fla
+  46fefcd5e0127cf859fdeb47e93b6659ad1b9152  music/1m23.fla
+  9d7735a00dc1fa528c68d7b63d2ed2709fe0a943  music/1m24.fla
+  e8ef48b35bde8e0f4ffce4a8dbb1d2d465edb7b9  music/1m25.fla
+  28f5e80c376f5f85b238715337f296f86e5277b5  music/1m26.fla
+  d053a516805c5aed79b55f4237be741261201fc9  music/1m27.fla
+  b5897531d8947d80f6bacedbbb7805a76550955d  music/1m28.fla
+  79b31730875f165bb46e4b92e368267dc6007e1e  music/1m28a.fla
+  c284190cfecb4f989f68361104dbc8b605b508f6  music/1m29.fla
+  0e32de9298615f8fc3867c7e85d4a4a0e48e54d6  music/1m3.fla
+  c5489608e9fe15c81800acca9d37f10af4cd97fd  music/1m30.fla
+  da610b8b905b3df557567507a1220e7c454ba325  music/1m31.fla
+  da87db6fe2d1c2d7a31f34a2f220b5b9ae1d5a07  music/1m32.fla
+  d7e397834a996acba9779b5e832d03661548822a  music/1m34.fla
+  3a2b42f902c43d6195e4e6186d0e97b43b71a496  music/1m35.fla
+  c3ba110172d7bbd1ce16c00072b551b0ceb5a741  music/1m4.fla
+  31b09f63058f2cb0cbcf04af135704037f1eece2  music/1m6.fla
+  7f837f6b50d770a46c223b7ee58ca9b560405a12  music/1m7.fla
+  71007574439e440a55d6667cf65ee7adb4685088  music/1m8.fla
+  ae3553853ecab43aade43818f1d0333ec7a46ead  music/1m9.fla
+  2c4826313cce3e199fb5e66f0657889f8347caae  music/2m1.fla
+  c0c33411393c6ff5ca7c112c5a54a6fd4d2f85fe  music/2m10.fla
+  5a0031489de9c0f3aada6761b0c43532ff3ab79e  music/2m11.fla
+  bfdebcbfb00724350dfe7675ac5a9afc3895e238  music/2m12.fla
+  6b9a8cd0c11c5ea1fc13149d9104a9185c45244a  music/2m13.fla
+  261f4cfdceb336c7504753bf89e940d960991df4  music/2m14.fla
+  84d32f42048238638f755153b320f642c9f3139a  music/2m15.fla
+  abaa0e7483d5c3fff1aaf541df2dd7fac0ab2570  music/2m16.fla
+  92be21178e298a538be4afe11659a0919da084ff  music/2m17.fla
+  413b26adb3694005dd1ea182798bd513fa6ad29a  music/2m18.fla
+  f4af81977ad3116c76e16201313dee956ca7cc71  music/2m19.fla
+  993965314056ffbd6d0f1e432b468c07c4f58dfc  music/2m2.fla
+  043acd9d0d434aa0698bc2f027e40945b3e105a0  music/2m20.fla
+  d48d1e414ab5315ad00e12f09dbc65b00c564134  music/2m21.fla
+  15cf370d0bd20a4ec2c0c51ecc63fd91a9b5d770  music/2m22.fla
+  394575acee8c59167f52ec37210aeac38b06082f  music/2m23.fla
+  7ae91a89c44d383a9958682132459ad012e650de  music/2m24.fla
+  c0ff156a040dbb5e484b07a4b8836707567f7df0  music/2m25.fla
+  a995826c7165ff6a26ee5fb3f94257604c758105  music/2m26.fla
+  d8b69e68b5f67536f665938d1768332b8df3c3fa  music/2m27.fla
+  63b3e896f39bb92c19635771ec04dc193a7b4e9e  music/2m28.fla
+  5514544d4032958951a7428554c4225de21fa15b  music/2m29.fla
+  fddafdb79b006a227b06c0d6f79a267a9d9bab03  music/2m3.fla
+  5eb1137d9dde8c2f4ac6d75d1207e51f708ef00c  music/2m30.fla
+  c52f329ce39ef6f9ca0fc53e1f3a3529598b4baa  music/2m31.fla
+  6e763e04af72785560399e664574b9edf08cc4db  music/2m32.fla
+  6f7a30d90a3ac279972773c92ba987c32779c852  music/2m33.fla
+  7c453d31fbf1b7dc82d013755de23f506e318187  music/2m38.fla
+  b551994e0cb684568a91c339b3c68590c2bd32ad  music/2m39.fla
+  1ef068ace4446803102aa94250c752f1027c45be  music/2m4.fla
+  11dd8f7352a6a245ab6f0c569bbf3b31da6e34b9  music/2m40.fla
+  13a12d7e918028e2ed9dab7c90123dd18754e068  music/2m5.fla
+  53243cdbe2cf490d08c36e0de80f2126e7f3683c  music/2m6.fla
+  a324c376abf20dcb70d7665430b74ce98d959673  music/2m7.fla
+  80d3acbfcb16c99aa0a2ad2d875256b049ada50d  music/2m8.fla
+  bcccdeacb877bea6145921f62a6beec8cf81f451  music/2m9.fla
+  ab7eb0212c16dca1a2689b5e8822c3b7832b0413  music/3m1.fla
+  d447be714f5856d5518ee4b60a44a17e5705690f  music/3m10.fla
+  c865b2b4992f0b463644558efc21c9895a0f1e82  music/3m12.fla
+  6dbda17535a4dcd5039d2105e42cb44792da594b  music/3m13.fla
+  96eea817def48b9776313f0a5a3e88590c12636d  music/3m14.fla
+  a982a592c425962ea218f0d2ccf94af54c7671d5  music/3m17.fla
+  12894194deeeb1322926373cc47c3085eb1e27c7  music/3m18.fla
+  246fe249fce322e910220e99033d135762000aca  music/3m19.fla
+  ac2a0775bae547626ecfef68d71367d688a881ae  music/3m2.fla
+  3e86c3cb68dca9776380dcd1263c0e65a73587c1  music/3m20.fla
+  b325f32f1fcac324a6afec94b512b387b16dbbb2  music/3m21.fla
+  bce8bb171c2bd521ba4e131a84a14b6f8da182c8  music/3m22.fla
+  67130caedce286eab2ba157b5fb7970ceb22202c  music/3m24.fla
+  dbabaffb69000ff2ddf176c86280773cf41e7a02  music/3m26.fla
+  b1ef707b907e5bc09ca92da46c036ad1d8d44e79  music/3m27.fla
+  d676454a623d23872597739892095616594f15a6  music/3m29.fla
+  5d3c81ca6c237b044120aeae0894c5779b3bae69  music/3m3.fla
+  34c06235e11fea2f06179575942e5980ce908a59  music/3m30.fla
+  e64516df46319d16f56b08c073400f9a6c198b31  music/3m32.fla
+  0ffbda62d19c8ab4500320b513d1265d9335c842  music/3m33.fla
+  812e5fb8e8fb1a6da559b8ab3d2ed1ed1284be2a  music/3m4.fla
+  400504a1d16a267da7f65db61d1df4a9f99fd8ab  music/3m7.fla
+  e5b152b48cd533227c48ff51415c11a59966c8e5  music/3m8.fla
+  1662f0e87fccaf06dde3d337d37ad20c8f6fdac5  music/4m10.fla
+  7b233b2d1ed37c49e22678afd8d2326886daecd7  music/4m11.fla
+  29180899b57496c37283a52ae65ebade0401de35  music/4m12.fla
+  2e8d36c012b59bac24f3e5a5c68a6eff3c47dfc0  music/4m13.fla
+  e052022bdeb5e37478e3c6419e6c4dcc8b29a2b6  music/4m14.fla
+  18667e194f0b28cd2d3f730f667768ad941f2bd2  music/4m15.fla
+  fdfcecc8f8b2b3711c64a356ea6ad56b7fcd8875  music/4m17.fla
+  f30f883e18c09853bc328f881967682e68aac5f1  music/4m18.fla
+  b9d8e052b4827dd67a7e6bd71e013273d43ffc30  music/4m19.fla
+  e9c78def3f444d571f8afa92791c3c83ee697567  music/4m20.fla
+  d08859c503466c86a27c6c02db57a283cbbc42c7  music/4m21.fla
+  5a9327d0194f5db0ba601f77cde3d4ed8f712420  music/4m22.fla
+  54837226f268e0400ff88d08499bb42cf9f9f08e  music/4m24.fla
+  51e138a0afdc2bc248cca2e074b670a2685cc02b  music/4m25.fla
+  c1e1a7c246a288eafba5f427f374e402f74b9ad4  music/4m28.fla
+  1d3f726036d6d8d246daa655197080a6e6cbf762  music/4m29.fla
+  b1e9f689d390abed862ac28201b1e3943093994a  music/4m3.fla
+  6991d62118a3d618f4dba99b4834cbd41417c96e  music/4m31.fla
+  b7f730539f12ed9883f2f77f6e15948c9b08b781  music/4m32.fla
+  2188d1dd4456c703444755311e6304f8dbfd1491  music/4m4.fla
+  fb7f1d551ef8e6efdc31071146a21a0381a1bbd5  music/4m5.fla
+  a92aa7affc24d2a8409bfcdabef3d2fdd44f870b  music/4m6.fla
+  76f587462d718b84fc95718dcf31fb5a3b17ac9a  music/4m8.fla
+  c2eeca2dc7f9f0cc0d6c944fa1d2eb0e24b04ffb  music/4m9.fla
+  80180ead9acefd2f5d1fef5586c842487c75ad8e  music/5m1.fla
+  f6e2b648d4eaf8a0bbb3ce7ae63d539062312a44  music/5m10.fla
+  f93d95d2ef0e1b7683790541ca8bd2550181545e  music/5m11.fla
+  51b518177ee0b168f9990ac7e790becf5e9c3115  music/5m12.fla
+  00dedbb608acd6fe0aba48a37da13ef0d7348444  music/5m13.fla
+  d713ab21ba62cde2d79cefe9d0d98a798ec45577  music/5m14.fla
+  c1cc14122ba6d6c93e8e8b38e4bd3efdc6f3c295  music/5m17.fla
+  162c00216f1a6310f9a0d3447f3d37a9d81fee41  music/5m18.fla
+  b33f3e8fb28d0705365c5abb555e218116766f60  music/5m23.fla
+  f2b4edfbf9f04fe07ef30725699e959cbda6766b  music/5m24.fla
+  b6e57ace13d137b9ce2f2aef481c87c2b06740ff  music/5m3.fla
+  84d9fa5a80d488fd55cc665ea362238fc236adf8  music/5m4.fla
+  cc4dd09459d7d888c48a7af2365f4e804888998e  music/5m5.fla
+  1ab7b4cd7608e16b19a42a9bad460304395f4549  music/5m6.fla
+  2a9ded4a4d889155c46017f2a6a9ccd582ae3b50  music/5m8.fla
+  3fd85de13d17f972d24b0e2c2b6c95ebf65c5923  music/5m9.fla
+  d1f76cac965c8b2a9ce27f3871320bd705bc7042  music/6m1.fla
+  da88dfe63e214728fd44cb19aa2727bb4ebf9769  music/6m11.fla
+  77c5b133c928af9558ffbb1dbc9551cf1594ba4a  music/6m15.fla
+  1162db41c05452eb6fddc0956ad3e3d5d89bbdb8  music/6m2.fla
+  88185022bf01ede03197c2924fb3fa570c56f8ae  music/6m3.fla
+  44de2f5ca5a127bc0d5c41b2f0730fc0a05c82b6  music/6m4.fla
+  23da8e34029b7d7ee1ce4f439b72aaa9fba11def  music/6m5.fla
+  fde95c817c36b759a2c6b7250e19e7f8e4fe30a6  music/6m6.fla
+  4a0b0364393607e4a151610a42225e639987fbba  music/6m7.fla
+  008568c8f9f7a6bfa172f29624ab0a9cc7f08ab8  music/6m8.fla
+  13cebf5b01c44c8f1bbb1e6ca7caf7841dd67a97  music/7m1.fla
+  3835b7a07134364f330b05325326db7c270d9682  music/7m11.fla
+  f3df7ec3b4b0eba8ee3ed1f5f3b0d7d88a27192e  music/7m14.fla
+  4c9b2a7aa5ea77b87d075e66f659841fb0bf85ab  music/7m15.fla
+  9f6fb887b56b9ecb2b7a66b24a9070405958dfcc  music/7m17.fla
+  460e22a2168ba6a8afcf7e53fffbeda089209319  music/7m18.fla
+  8d6c5f0d3821bce9f01230d4acc1940ceac060eb  music/7m19.fla
+  9b00bcc6679fa8f17941859dba8bef04587c6bcf  music/7m2.fla
+  29b0fd65a28a910447a27699587930999b3a7297  music/7m20.fla
+  76c1c21a99a3ed82aa096957ea5c2f6f7224b745  music/7m21.fla
+  8486670c9ce7efd547d8e4cc02ed6a801ea370ef  music/7m22.fla
+  39b34fe7f53f1f224ab149741e199a26c4ad164d  music/7m23.fla
+  e0ef80abee8bb64b33439849421c6117a1b8f674  music/7m28.fla
+  dad9c0eed63492257ad7697751c12042ef9f4655  music/7m30.fla
+  df1615fb68c488b4da0452d7da93341f039dd405  music/7m31.fla
+  3ef3b09d44a6f920c39df258f7a6bedca10f5cca  music/7m32.fla
+  3be7209ad2b7367ac97fa77c2938ba9254521dbc  music/7m33.fla
+  00e76200df890401a04ac9b59e88dac548a7499a  music/7m34.fla
+  69c258c023039d886b90b0ed4373559d15820573  music/7m4.fla
+  8745823147ed7889e98a43953f4d3bc1d6d61f8a  music/7m5.fla
+  ac3bbd68d4d9600c8e73748e1589b5c2b41bcfb5  music/7m6.fla
+  f73be192562bbba709d77769a8468f564cd61d95  music/7m7.fla
+  807b55ac405868fa6374a7aa561331ae0e9d15fc  music/7m8.fla
+  360814ff3a44797cb71543755eff9f5904016b62  music/8m1.fla
+  0a0c42b31ce258421e3ac09b66699c2bce32a752  music/8m10.fla
+  31781d4f1ee50cf938a6f1cf7e9c3fd72b19748f  music/8m11.fla
+  863b60754a7a8f7bcf6feceaa9300f40d975dd25  music/8m12.fla
+  8e65bffaa4dc1ef8e212b82ed25a036c10936bfb  music/8m13.fla
+  7793929a035f61f392ab0eb46615abe003751907  music/8m14.fla
+  87647436766434a09c854fde3e0db211aff2d671  music/8m15.fla
+  f7ee56c9cb8f28919f47e546d7e98f64b673a1dc  music/8m16.fla
+  8846617dffaad5ab9dd30d11c39a914f797b85df  music/8m18.fla
+  a05d58cbddbfa60e3efca26a65ea6d932d7e276c  music/8m19.fla
+  b62e68e6bbec74e71a115701e07b08a9558ae51c  music/8m2.fla
+  422a7a4c07dca1865b02620faaaaa9e85207a961  music/8m20.fla
+  4d12b1ba74ea74494f1fe931f3cb6b7c659a2fa1  music/8m21.fla
+  da7b4e7e3e70649c19daff5a6929e9303ee6708e  music/8m22.fla
+  b656bf15f62d2821da11568e954277200e6553cc  music/8m24.fla
+  586bfd687eb135a7a44de9a43044691f4dd5a97f  music/8m26.fla
+  f087c0f62cb360dadf7ee78732304f9061618c32  music/8m28.fla
+  cc9bf50f9722e3351b043902f0f44623e96672ae  music/8m29.fla
+  f3e34181bbc6366d50787f66bf7b65ab18e15511  music/8m30.fla
+  1ca099f9e1a247e12d4c37a79f8b9fe7153c8d89  music/8m31.fla
+  559b55c549d70e0cbe14aa388f9c2376717fde39  music/8m38.fla
+  4b7faad96c4212fcddb3aa6baa844e0e26270ea5  music/8m39.fla
+  3c42664770865e60192cd773eab12358755aa75d  music/8m4.fla
+  685f307386f7d6161493ff4e57b061066b7966c1  music/8m40.fla
+  5b91a4a28029a2d648926d42174cbe1126d66868  music/8m41.fla
+  d82e7809e16c58fae4462af9ddad0aaec1547cb5  music/8m7.fla
+  55af51f9c9511d0c73ac03ba00ea973ffb5596b4  music/9m1.fla
+  d451ee618c82ce1e2954f6642c6f277971815907  music/9m10.fla
+  6e963d333d1c73b71ae7d1a2019e6e73844d3bbb  music/9m11.fla
+  631cb93140a25ac4b29d6ba5272e83ca5c90cd08  music/9m13.fla
+  813632acd057fb7f1c28da33108b24d22f4d6944  music/9m14.fla
+  92a9082f43352d4699a1568993836688d5008d9b  music/9m15.fla
+  89631a19e9dd20399b425d5a3d01ce8593de70d2  music/9m17.fla
+  9450a2337e0cbe57c214f8b008167b5395825d24  music/9m18.fla
+  b113042139e3a7c4576bed8745d3d90ca96ada64  music/9m19.fla
+  d308705c4bcf9401028612f5b4520b141b3a41cc  music/9m2.fla
+  9ab7b634b269a708e7064bc2cb1a01977acb0b68  music/9m20.fla
+  9cb2919a238effa0b888af72159a66ba3f7596af  music/9m21.fla
+  19c3b40f7fe5108d40752eddc0234320d933ad8a  music/9m22.fla
+  8fe082d5821d53515e453a7d1e4982e83df2b017  music/9m23.fla
+  e14722774977af8f7ed24281c110f7004ef54792  music/9m24.fla
+  937a47f5644f240e7012448064f2389c71049e13  music/9m25.fla
+  3775897abef42028ce31a9303077fc9bf1a3bc1c  music/9m3.fla
+  dfb15d82d15f324cb1423ea7fc960e5ef3701d6b  music/9m5.fla
+  0b1846ab3e2d08f7d44a610298a7aeaa025a4437  music/9m6.fla
+  afd87ee88a925fed50fbb77fde27dd2ffbb6fba3  music/9m7.fla
+  a3d853fb7865a3cb6b1798cc677f18f506989c8e  music/9m8.fla
+  ba2b316d9ddc630538d0b7178c586f9615df2b1b  music/9m9.fla
+  1145ef5ae53f585a3a389a51098e993a7f4e314e  music/marquet.fla
+  adf91130685217f4c1144cd3a26a13c7cdb4b828  music/rm3a.fla
+  dc739f648ae719f207ac017af34979d1dbd301c1  music/rm3b.fla
+  4ed5203afc26cedc165cd497f7ce9ba7638fa481  music/rm3c.fla
+  9641493cd6f3720fe9340d589c3e1174c8cd9d7e  music/rm3d.fla
+  d91a45867e73ac926b7bc1b873fa9c523a20490b  music/rm4.fla
+  b524b1388f752c5b17019738bf49b4d05a5f392a  music/rm5.fla
+  3a5aa09e8ab445ac0616afb4c2097a8a4c45ccbe  music/rm6.fla
+  f410a9ab5a664ef1b5ea94ad1b8e50a0d29200e7  music/rm7.fla
+  072b73a01dd40024dd3400b79963e8150b08239f  music/rm8.fla
+  181700dae2a75ca6dddd123f0bb61cc111d5837a  music/scm1.fla
+  14127f6b95f7a64ce5a9051a11f8789abcb06167  music/scm11.fla
+  c87ea991a3060123e76ef1cce1dc8b217ddab3f2  music/scm16.fla
+  2c3b5ded9340ce98dcfa00b44118b0ab65611b29  music/scm1b.fla
+  8d98ec9e37161f033e8aeed6f610343bbc2fc23e  music/scm2.fla
+  c78a86ed9b51656dbd1b029ebd852879407b1c44  music/scm3.fla
+  7e2a054efa50d612bdaf35072d29d0c40d4bffed  music/scm4.fla
+  286393487acbe553bcf3907922f6f035843c696d  music/scm5.fla
+  52411481b17c440e3d67582bb20b3018a1b2080a  music/scm6.fla
+  f120f4e1110c199d1e687b2a17aa529c51c449db  music/scm7.fla
+  7710941d23fe3b5473fba41a4f4de43b0eb1e661  music/scm8.fla
+  949bf73baf36ad8b7d73ff83483151615aab7b81  music/spm2.fla
+  c5b0c7eba20a65523caf9ede3873cd3b06469f09  music/spm3.fla
+  9d9ae40ec3b2118bcf72a1bebd45e6379d5f8d45  music/spm4.fla
+  780bc93d1a00d0b3de1cf14ad118f10fcd6ffee5  music/spm5.fla
+  dca0b4d77681ca8a3c8856430f1339685e97a4e8  music/spm6.fla
+  b0e25b1505837f005d02d1386a5e7f9a96fbf74f  music/spm6b.fla
+  ba753f4fe33f212b26caf8996f2dfbc5cb38b1b3  candle.smk
+  1662fe7d3004a99f547e5fefe504de687856e16a  credits.smk
+  00836a22c5134c859b14d0990c9c2e43cf173b4e  ferrari.smk
+  4039edad567b3773a67932734f7b0abba455f24c  finale.smk
+  fb0f67a6ac4a3ea7b75dc2686b62a7bb39b09342  geodrop.smk
+  25753fa246f7f3af9401eefeca95b70b23c48bc2  grave.smk
+  8e3dd28617c302536960e27b05cd35cfc50bd529  history.smk
+  2840087e2353d595d59742f21a21da016c9cb723  intro.smk
+  c54c7a3ca1eedad281e2aaed0fb856f650469bb2  ireland.smk
+  038f6dad0f3d20218eceb769ac828398c074fcf6  ladder.smk
+  c2f55545b0e1d06b004c921064740ead1b9a7770  montfcon.smk
+  a346784b2939b7963280da9642776657e36934bf  river.smk
+  0760656e1ab17378b9cfef8bfe443d8780f80e46  sewer.smk
+  3b2a2de70ff6a595b82218a31f051e3725a11440  spanish.smk
+  8d41a412d55f86467d6e7e709f8654fa9c220a16  steps.smk
+  41b0e79a4ac872ffa26dcf9ed993a1b4fbaa3c16  tapestry.smk
+  40aef992757d8a4bf44319b9955ed0151b60e3ca  truck.smk
+  6b9da910d80e9da9e2ffde717f7a2da3c0a9af5e  vulture.smk
+  dc656058b6a469f1245783eb3883be33298045a0  well.smk
+
+# for a in *.fla ; do echo "  $(metaflac --show-md5sum $a)  $a" ; done
+#
+# must match result of:
+#   avconv -i file.wav -map 0:a -f md5 - 2>&1 | grep MD5
+flacsums: |
+  98e9b3aef507807d1f58442bcbfe9a38  10m1.fla
+  24e6539006566e9736b9ec2348b52ddc  10m2.fla
+  9877c4d34037f5fcfe7ac4252e24c6af  10m3.fla
+  27249fac5527bb37cf910ab0f84a1a2e  10m4.fla
+  7396b7ded1ad68eb5894b1da4536cec2  11m1.fla
+  0d34fc965e5adb8ba7cb588dbedc9858  11m2.fla
+  ef7b719b0fb439f45942bd97637599c0  11m3.fla
+  4b1b5e972f7463ad0450d2afdd812229  11m4.fla
+  3d761a112484fd5ce904958aed6c6469  11m7.fla
+  55e91246388fc33f2a8d60a5323262ec  11m8.fla
+  f14093b7b7a20763c7d486aa8f9acf38  12m1.fla
+  1cf6f8a0a7fc100ce34eaf5e2fbf7065  1m10.fla
+  3106cd94512d98380922f9a20d2b4e18  1m11.fla
+  5c5a81630d2ecf11ac2654f2b8493874  1m12.fla
+  3ceca8a0408aec24a1b1b9c736d95258  1m13.fla
+  d78c3ae6d8c9657671387d7c98c09818  1m14.fla
+  2a6eb3d6310a0e2d2a48327a16c5258d  1m15.fla
+  c53b5a29201a7c13f9699ae64c8ca298  1m16.fla
+  c245a2e402e5bd227cdc07f5c5462b59  1m17.fla
+  de229ae5058543db30d758ad1989bbb3  1m18.fla
+  13dd5f31acbf1cc58df761f2bf40d080  1m19.fla
+  fbbc652004dc94b3c64ec0e42c74ec6d  1m20.fla
+  021ef145a356b62454cad1baf51507d5  1m21.fla
+  4eca6830b1cffe4978d2520c1197dbc4  1m22.fla
+  0febbdf94fb43e907c0bcaeaff5d6516  1m23.fla
+  9af2c2bd6c6f47c2b32936498df6d390  1m24.fla
+  569b6f8a5456f4b3446c2e5f9a0f51a5  1m25.fla
+  a35ae3c2d1a9da20e7b0407085771c53  1m26.fla
+  7d777e5c43ab966bb206da869a524565  1m27.fla
+  24a0271f57e2da6d14f6bf297356ba84  1m28a.fla
+  215bfa585cd349aa5eed43c37b682aff  1m28.fla
+  b8769294825dc83dc898ae593f6b16db  1m29.fla
+  6974f81b2221158ffef9285b34244784  1m2.fla
+  6742a16d0d7910c895a52f662820ef10  1m30.fla
+  df55ff7b0a7317faed6e15b473a59a1a  1m31.fla
+  afa565728d6d353c3976938144c75e52  1m32.fla
+  46b586578e84bcafe6a678e9b01c4c95  1m34.fla
+  93c4b0abbddeb3a4dc9ebb082ff1a643  1m35.fla
+  04a66f6263c43a78c9e2a5298fa0bf29  1m3.fla
+  77966cc445dc5c109a513f55f462ac08  1m4.fla
+  712518e5f1555b97ceb0dec5f2602b09  1m6.fla
+  8e92fe5d2092b7a001ab8340e72b9425  1m7.fla
+  ef2b34416bc9d26de5b900f745dc0471  1m8.fla
+  9fe4e1a5aa68ce27dd3dccea62ac8929  1m9.fla
+  ea38991aefca8c74e2d4512e5ab36474  2m10.fla
+  85369be949f249076c495432574362cf  2m11.fla
+  1cb3d269bd90fd364644c586af97391b  2m12.fla
+  bdb9df73362672a6786e2b4c54e436bc  2m13.fla
+  048eaa52086c072249ecdd04187b9a0d  2m14.fla
+  621d865bab6f3bfb1d38fa541f643bc1  2m15.fla
+  2de4398a3490b20a1443db7f94514cf8  2m16.fla
+  2a9a0f4e991bdc6c34982a8008c165d1  2m17.fla
+  55354822a78ae7bfd8587931b9c1fa1c  2m18.fla
+  dda512eda2393e22d46580bfe907c05e  2m19.fla
+  6f1c8cb74ddd750d9d9fcc0469529711  2m1.fla
+  1a9123b3eeada57a3d6d43ceb45ea940  2m20.fla
+  219d5e9d041bb7db6f31284eb45e7f41  2m21.fla
+  8bfbbd6aade56b0d3eb9996bcb5de66b  2m22.fla
+  4e5ee5a251e84868931c7c74cbdc0274  2m23.fla
+  20e53eafbc75fb6496d41879b091f118  2m24.fla
+  239cadaa6d809cc6bdcfed2f26bd8708  2m25.fla
+  a34dce237b6a8560dd754ae69ce74c10  2m26.fla
+  b8213c527b83448a386b4923cf924afb  2m27.fla
+  5627421e63fba52f815f030db1aa4c8f  2m28.fla
+  e8c65db155c8ed7f48cf17b49dc4bbe7  2m29.fla
+  153be13dcc9e0a52303f4efe38dc7b44  2m2.fla
+  b62e7264c64f379bab3d18041bea28c6  2m30.fla
+  bc1c5d9ed97b43045a42318daeb2ba03  2m31.fla
+  b4beb58af4ec81af28e6c68fb96c4288  2m32.fla
+  43a1c23d06e1fd2365e50d1fe647e08a  2m33.fla
+  e50067f81e2b3232695636207c473a1a  2m38.fla
+  45e7ab19d72bddebffb49f26a304befd  2m39.fla
+  02ea0c793816cd471a0094ef6774ef8c  2m3.fla
+  2e0bc8109fd6eef1731b1c4df2aa4f70  2m40.fla
+  1a92704c1420d4aedc66205a7da0ff25  2m4.fla
+  2e7b229bd0c37580bc915102b0809811  2m5.fla
+  f937a1c62941d212dce88ae441b18329  2m6.fla
+  6167740c6962dbbd7e5547f104bc3e48  2m7.fla
+  4b7fbbe0991a103f71e91fc37aa201d2  2m8.fla
+  02e40ac3003984bfb94bbc02aa6317b2  2m9.fla
+  d6b53b9f3dcb7454964a596394cbfc28  3m10.fla
+  f9cf16199ac8638fc762c2e7855656d6  3m12.fla
+  d46d993f519585b55b9a7cc7e92731d5  3m13.fla
+  48c64da225a10db47d508ab21d76dd75  3m14.fla
+  847c7b11040696c7d7d627359e028dd3  3m17.fla
+  18e708a0972238ff86cdac8f80e1407b  3m18.fla
+  387e82804e5c876aeca2ac96f9572e6d  3m19.fla
+  134cb64d18cab21b2897580b9dc38e2d  3m1.fla
+  f348629814e7a70036a6c1073a4a1a3a  3m20.fla
+  8360f4f3b4f1c7bbdee6d4a782e9f4bf  3m21.fla
+  cd5e9a5bc2840d85cc78eb9f341577a1  3m22.fla
+  ca6c82bcb159efa96f9ef577d14c94f7  3m24.fla
+  11d22a28328a86889cc988689232bf6d  3m26.fla
+  4906ac8c6bed97023a6834886db0aac8  3m27.fla
+  2a34d57822c853a0bfafd14099e47042  3m29.fla
+  71d1754ea5fd7526d84187f324a00124  3m2.fla
+  37490534a9615424bc7e2710d583cb86  3m30.fla
+  1cbf9bf74861862a976c2abf18245dc3  3m32.fla
+  eefffc51cfd967eaad9cd7c2afd1ca1f  3m33.fla
+  f7bd23046e7a4fc05a189e517f25e376  3m3.fla
+  470e3a7b2146b8333373bda1c0008b87  3m4.fla
+  124bb0a4317ae2d04dd33af7b64aeaf4  3m7.fla
+  42ced98e6bc4bcfe54910171ea56a337  3m8.fla
+  607f1bd502e591b952d1753fc69c953e  4m10.fla
+  0074b53bbd7b23f341c8255d471a833a  4m11.fla
+  d5cbae5ddc5aa0652cb3c5273c4e2eee  4m12.fla
+  f2f303ec42f5d659b9de68987f55d58c  4m13.fla
+  e9a80d12adaf2e47a4c01981a87304f8  4m14.fla
+  7fa32ec39309c774138a26fdf441ac19  4m15.fla
+  db4599ecbd73ee543ee71220bf4b13a3  4m17.fla
+  80ef9f93f215b8be8108d071427e750c  4m18.fla
+  c60b476586cbfd066f60ae8349c5984a  4m19.fla
+  76cd18bc5b60039c1abf46db73cbfc11  4m20.fla
+  aa090682b1358d871fdf8e11d419ec61  4m21.fla
+  f6680c6889f8746676754886e15eda24  4m22.fla
+  f32df25b0f1fcd99b46abe6b05e18dcc  4m24.fla
+  259cc69b5bdd18dc7fea387486524fa3  4m25.fla
+  f415886fd7a02b86dde4a5667c09ccfa  4m28.fla
+  955bc83b686a57f0a0ec76b57fa49e36  4m29.fla
+  d3a9afc7ef27ba1c83ead03a10d5a15f  4m31.fla
+  4918e4703ffb5d2b4e2c741fce69995c  4m32.fla
+  50b211c86527227ce9ce78c7e79cf854  4m3.fla
+  21162898a5e9a1c0f06cc10835ef3468  4m4.fla
+  b3cd2f5c1160a139ad21fe5ed794b5ba  4m5.fla
+  33f23a50a145dd33de15c221ad0571d3  4m6.fla
+  cd910821736b7f7bad9d7bbb3811c0e4  4m8.fla
+  8961f5930810f08c9560b5447b648554  4m9.fla
+  63275af7f0522314900c067c68681514  5m10.fla
+  2a324664372cfcab88c7eaeed65c4654  5m11.fla
+  34f31de6a51c99a9467d82972bf4a2f8  5m12.fla
+  81282f98ddb3808a17293a27387807a8  5m13.fla
+  69e224136940056fe52b25677c078a1d  5m14.fla
+  28e26f74c6286547595c96099ec5af6e  5m17.fla
+  c225850effe1353d0533d08306cd579c  5m18.fla
+  a1c403b5da9aa8ecb9c9180984754193  5m1.fla
+  9fdb20d092087ebc7b074467505c29fd  5m23.fla
+  be1f5717416a3895978dedd1fba7bdee  5m24.fla
+  723fbc73d79f287218431993368c2548  5m3.fla
+  1314449997eb288291fe82ac17cf8f49  5m4.fla
+  fbce7d6266536941efff4cc7cc86172f  5m5.fla
+  27bec8d41104890c465c9511ca9014b0  5m6.fla
+  4ff39f13d603758267da9570efe7cef7  5m8.fla
+  092e90bbec46a1ed957821d333bea441  5m9.fla
+  8c5628608820e33cd984b34ef60abe9f  6m11.fla
+  85f71efc3b027d30d5e3f0002abb7d4f  6m15.fla
+  aedcdfc1a62799b69be89b6fac4fb8ec  6m1.fla
+  0399dc57ef6ef9b0c1b087ea3282f576  6m2.fla
+  de3da744d021e19471f85078073d5029  6m3.fla
+  02c45c5cdeed2424177139f6571d2bb8  6m4.fla
+  9a7243c2aa03c6c87cf3c83dd59d8cd3  6m5.fla
+  0a66243cf2f30905fe0895d9c18d6c2e  6m6.fla
+  fec0f1346fe3009edb33a402b13d576f  6m7.fla
+  b14d5509d48561d8d123927189b4e4e4  6m8.fla
+  f096281b1b79e6059e08df389871438f  7m11.fla
+  a2c71b6750bcdc078b57ced5a4a9c0cb  7m14.fla
+  4d098c3565e594c7a012a33d4a0b94c5  7m15.fla
+  2f270ac1e7f1c2a33319b16639c1a11d  7m17.fla
+  aaf50e17d90ebb43d0f4d1881755f8df  7m18.fla
+  c198e592226e7931df5e5c4f067ef6cf  7m19.fla
+  6640a2e521ed1a0b672d444490658dfd  7m1.fla
+  5d15083c40b90852e71ea443bda76c28  7m20.fla
+  b5946be2c29d3498118c50b2468939e7  7m21.fla
+  9d91f9d17dab6a89feaf84f4053a071a  7m22.fla
+  be4686dfcedb931f453c59adf7ed8edf  7m23.fla
+  91fb2ab89e6fc3b27a3dc1168ae47e27  7m28.fla
+  d09f602923d0db1f11eac4c2c2b426ec  7m2.fla
+  ffc7f31e4253ab99597b0a9a2ec2425b  7m30.fla
+  3ee5f4ba733168dd08a145cd6a71958e  7m31.fla
+  520c4c3a98c6196b0bd16c0803e91a97  7m32.fla
+  c8ddd77bb8032965256833a8523a1469  7m33.fla
+  a5b90005ca52b1ad54094727202f7fbc  7m34.fla
+  18eed700b6ffa947333b9142506c181b  7m4.fla
+  75f6591b010e416d48f24afd0d92b842  7m5.fla
+  b72ead36818ec92e71486b0aecffd151  7m6.fla
+  283636f97d2581b82be6cbed5581cb3c  7m7.fla
+  0e342f7adc63a32d52fd9cb5dc748067  7m8.fla
+  c6be06619682ee1ca3b19b6f1f420e79  8m10.fla
+  3fb803f0f97ae3572035a03c6bac70fb  8m11.fla
+  1e68f13acfe47766eeef6450dd7821ae  8m12.fla
+  fa37a840139fc791088eba94ba315819  8m13.fla
+  e8a248b8aa3dc24afa11ec931a210c3e  8m14.fla
+  531da0e815ab210c57ddfdc7d9b32998  8m15.fla
+  451849f036581e43ede23298fd2a58bd  8m16.fla
+  5813c877ed586719b6d9bb40f16bcf15  8m18.fla
+  c0501a98bf60e6ec080f04186e95de48  8m19.fla
+  7d8f3019eabac256864b68113168fe37  8m1.fla
+  0b5a7aee5b1f8f9d7dbd34f3cfa069de  8m20.fla
+  0fd7a22dc54a46c9757a292d7836e148  8m21.fla
+  65cecd1d157da1d2c2cddbd58f74dd0b  8m22.fla
+  166a43799cea093fa89515e389b510e9  8m24.fla
+  e1268d55cc0bad1c8ae62a7e6e551786  8m26.fla
+  b381317113148f008a42e363d8575cbe  8m28.fla
+  bbff821c90cd0cc506494166ede4ff29  8m29.fla
+  85ee16458170f771dac4d82741278f94  8m2.fla
+  46f90a28f2f02ff02c08a15ca30af0df  8m30.fla
+  6d06e132ee25063751ddd4d8e1965144  8m31.fla
+  cb0896a17f391e0b9ffc8fdfe3686d51  8m38.fla
+  175141e8b90a33ec979bfdc1c3bde04b  8m39.fla
+  06709a87ed9b5bb1c1f2df37c0ba8372  8m40.fla
+  c8a08f56a4ca669cbcd276ef90587a35  8m41.fla
+  b7b25453e2a6ae50ca7a554fff6a8fb8  8m4.fla
+  3fb15b3571ae5a3beb00175b59dcf80b  8m7.fla
+  49a80d2f6cc34eaed949992e5844d394  9m10.fla
+  32ba771ccc078a537a460d269d5ba9d3  9m11.fla
+  bb2ff8067f07b9c545cc56ea1bebbc44  9m13.fla
+  c016816fc6d0d433f81868ab8f614957  9m14.fla
+  00d161e5160e93d9c00eb5d29b490866  9m15.fla
+  0c52bf83800540ad6f6aa2d5bb624155  9m17.fla
+  344690004a4a2ebfc4f6fb7db48ba889  9m18.fla
+  55f319713c036f848688d16c499850bd  9m19.fla
+  0b31147d9ec6eee67d95e4ed698907d2  9m1.fla
+  60d2493392b6d3565633820135546441  9m20.fla
+  e0d110fc8a32c1fa27ad569111c0fb47  9m21.fla
+  ee7e08a06bb3426ade48ce2161a87514  9m22.fla
+  c385302a56524271198d82e30f82d4a2  9m23.fla
+  1ebcd54886a6098512e682fc7f5cb3d3  9m24.fla
+  941ea15929b757eb335b8866229a1531  9m25.fla
+  a830aab5833276cac2ce19982c8428da  9m2.fla
+  ac672ed142aa62658582855f15f2cf89  9m3.fla
+  e16bfe72be23fb1700d01960dfbc0e38  9m5.fla
+  d6fbe163190b854dcac9f79d70078abf  9m6.fla
+  6237cf9f8a0f9a1096f292fdfcdd62f2  9m7.fla
+  06bb2892ab0803ee0edd2396e2f05ce5  9m8.fla
+  9451f2463c6f27b0286bd6e7e4d95ae5  9m9.fla
+  8fcdb4824fd87b2f423ef5da630dc549  marquet.fla
+  5bab29726f158bd62bdfa305e2807908  rm3a.fla
+  fff35edc0a297f69eb4dbce2e92df22b  rm3b.fla
+  c4674fe9da8a4d0142c128ee501ad68a  rm3c.fla
+  3646476b8b5eeee0cafbc2fe059a009b  rm3d.fla
+  b992020b56d5afa76fee1d94ec8a7014  rm4.fla
+  8cc5ee531f3a89ad4f71c2287c814d22  rm5.fla
+  ce110d7495adcb0fd4f942730d75022b  rm6.fla
+  4b1a0a21e86eeb00a77e630d9b6222e0  rm7.fla
+  b01e8e5f419b1ff72e735502a6b914ca  rm8.fla
+  a408337caf98e084102586cfb4243f60  scm11.fla
+  eceee11ba71aae848c301e4629dd5cc6  scm16.fla
+  b4ad835ef090d3a17b8315d722959459  scm1b.fla
+  a09eeda43141bd5ce04af9a9bb9aea36  scm1.fla
+  224e6c70ef408907008e27acab367399  scm2.fla
+  ed2c19e53bf91f9653accce5f53b1548  scm3.fla
+  7cfc8cd5bb639f4e7c8d20e2d9a6ac3d  scm4.fla
+  725db59959be5ebcf0690388643368a7  scm5.fla
+  97cfde19728d8d481ad238a22c276fe3  scm6.fla
+  a3b851c48deb48f2f6897de548adb64c  scm7.fla
+  beb6299b62b042e949fff1e25f8e8bbe  scm8.fla
+  6d776cb59e9e868911e31620be230c9d  spm2.fla
+  25ae46199c24096ecef6726066a85535  spm3.fla
+  8c8de5361186df58b77efd783ee3dc81  spm4.fla
+  7373de4ead891a10db63220f4ec927b5  spm5.fla
+  2ffe51b42d81a9d7d9d2f5f44ff7b210  spm6b.fla
+  8226ab4227ff038b8533ff6c65886513  spm6.fla
+...
+

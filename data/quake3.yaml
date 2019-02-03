@@ -1,0 +1,2342 @@
+---
+longname: Quake III Arena
+franchise: Quake
+copyright: © 1999 id Software
+engine:
+  deb: quake3 | quake3-server
+  generic: ioquake3
+genre: First-person shooter
+wikibase: http://quake.wikia.com/wiki/
+wiki: Quake_III_Arena
+
+compression: false
+try_repack_from:
+# Older versions of g-d-p used this directory
+- /usr/share/games/quake3
+# The proprietary binaries used this directory by default, and so does
+# ioquake3 upstream
+- /usr/local/games/quake3
+
+help_text: |
+  For quake3-data, you must provide baseq3/pak0.pk3 or a directory
+  containing it. It can be found in installed copies of Quake III Arena
+  for any platform, or on the CD-ROM.
+
+  The 1.32 patch will be downloaded if necessary, but you can avoid the
+  download by providing linuxq3apoint-1.32b-3.x86.run or the individual
+  PK3 files (including missionpack/*.pk3).
+
+  For the quake3-team-arena-data addon pack, you must provide
+  missionpack/pak0.pk3 or a directory containing it. It can be found in
+  installed copies of Quake III Team Arena for any platform, or on the CD-ROM.
+
+  Available on Steam as <http://store.steampowered.com/app/2200/> (Q3A) and
+  <http://store.steampowered.com/app/2350/> (Q3TA).
+  Steam installations would typically be in:
+  C:/Program Files/Steam/steamapps/common/Quake 3 Arena
+
+packages:
+  quake3-data:
+    longname: Quake III Arena
+    description: |
+       To play Quake III Arena using this data, install the quake3 package, or to
+       run a dedicated server, install the quake3-server package.
+    steam:
+      id: 2200
+      path: "common/Quake 3 Arena"
+    install_to:
+      mageia: usr/share/ioquake3
+    gog:
+      url: quake_iii_gold
+    # We deliberately only put baseq3 in the search path, not
+    # missionpack, so that the engine doesn't think missionpack
+    # is installed unless its pak0.pk3 is present.
+    symlinks:
+      # src:quake < 10
+      $assets/quake3/baseq3/pak0.pk3: $install_to/baseq3/pak0.pk3
+      $assets/quake3/baseq3/pak1.pk3: $install_to/baseq3/pak1.pk3
+      $assets/quake3/baseq3/pak2.pk3: $install_to/baseq3/pak2.pk3
+      $assets/quake3/baseq3/pak3.pk3: $install_to/baseq3/pak3.pk3
+      $assets/quake3/baseq3/pak4.pk3: $install_to/baseq3/pak4.pk3
+      $assets/quake3/baseq3/pak5.pk3: $install_to/baseq3/pak5.pk3
+      $assets/quake3/baseq3/pak6.pk3: $install_to/baseq3/pak6.pk3
+      $assets/quake3/baseq3/pak7.pk3: $install_to/baseq3/pak7.pk3
+      $assets/quake3/baseq3/pak8.pk3: $install_to/baseq3/pak8.pk3
+      # src:quake >= 10
+      $prefix/lib/quake3/base/baseq3/pak0.pk3: $install_to/baseq3/pak0.pk3
+      $prefix/lib/quake3/base/baseq3/pak1.pk3: $install_to/baseq3/pak1.pk3
+      $prefix/lib/quake3/base/baseq3/pak2.pk3: $install_to/baseq3/pak2.pk3
+      $prefix/lib/quake3/base/baseq3/pak3.pk3: $install_to/baseq3/pak3.pk3
+      $prefix/lib/quake3/base/baseq3/pak4.pk3: $install_to/baseq3/pak4.pk3
+      $prefix/lib/quake3/base/baseq3/pak5.pk3: $install_to/baseq3/pak5.pk3
+      $prefix/lib/quake3/base/baseq3/pak6.pk3: $install_to/baseq3/pak6.pk3
+      $prefix/lib/quake3/base/baseq3/pak7.pk3: $install_to/baseq3/pak7.pk3
+      $prefix/lib/quake3/base/baseq3/pak8.pk3: $install_to/baseq3/pak8.pk3
+      $prefix/lib/quake3/ta/baseq3/pak0.pk3: $install_to/baseq3/pak0.pk3
+      $prefix/lib/quake3/ta/baseq3/pak1.pk3: $install_to/baseq3/pak1.pk3
+      $prefix/lib/quake3/ta/baseq3/pak2.pk3: $install_to/baseq3/pak2.pk3
+      $prefix/lib/quake3/ta/baseq3/pak3.pk3: $install_to/baseq3/pak3.pk3
+      $prefix/lib/quake3/ta/baseq3/pak4.pk3: $install_to/baseq3/pak4.pk3
+      $prefix/lib/quake3/ta/baseq3/pak5.pk3: $install_to/baseq3/pak5.pk3
+      $prefix/lib/quake3/ta/baseq3/pak6.pk3: $install_to/baseq3/pak6.pk3
+      $prefix/lib/quake3/ta/baseq3/pak7.pk3: $install_to/baseq3/pak7.pk3
+      $prefix/lib/quake3/ta/baseq3/pak8.pk3: $install_to/baseq3/pak8.pk3
+      $prefix/lib/quake3/ta/missionpack/pak1.pk3: $install_to/missionpack/pak1.pk3
+      $prefix/lib/quake3/ta/missionpack/pak2.pk3: $install_to/missionpack/pak2.pk3
+      $prefix/lib/quake3/ta/missionpack/pak3.pk3: $install_to/missionpack/pak3.pk3
+      # let mix win & linux html documentation
+      $pkgdocdir/Help/BotCommands.htm: $pkgdocdir/Help/BotCommands.html
+      $pkgdocdir/Help/Dedicated Server.htm: $pkgdocdir/Help/DedicatedServer.html
+      $pkgdocdir/Help/Index.htm: $pkgdocdir/Help/Index.html
+      $pkgdocdir/Help/Readme.htm: $pkgdocdir/Help/Readme.html
+    install_to: $assets/quake3-data
+    install:
+      - baseq3/pak0.pk3
+      - patch pk3s
+    license:
+      - Help/Q3A_CELA.txt
+      - Help/Q3A_EULA.txt?loki
+    doc:
+    - common documentation
+    - Help/Readme.html
+    - Help/Quake3World.html
+    - Help/Manual/index.html
+    - Help/Manual/htmlpages/overview.html
+    - Help/Manual/htmlpages/navigate.html
+    - Help/Manual/htmlpages/mains.html
+    - Help/Manual/htmlpages/mainm.html
+    - Help/Manual/htmlpages/main.html
+    - Help/Manual/htmlpages/installation.html
+    - Help/Manual/htmlpages/escmenu.html
+    - Help/Manual/htmlpages/default.html
+    - Help/Manual/htmlpages/customer.html
+    - Help/Manual/htmlpages/credits.html
+    - Help/Manual/htmlpages/arenaw.html
+    - Help/Manual/htmlpages/arenam.html
+    - Help/Manual/htmlpages/arenah.html
+    - Help/Manual/htmlpages/arenag.html
+    - Help/Manual/htmlpages/arenaf.html
+    - Help/Manual/htmlpages/arenae.html
+    - Help/Manual/htmlpages/arenaa.html
+    - Help/Manual/htmlpages/arena.html
+    - Help/Index.html
+    - Help/DedicatedServer.html
+    - Help/BotCommands.html
+    - Help/Readme.html
+
+  quake3-team-arena-data:
+    longname: Quake III Team Arena
+    description: |
+      To play Team Arena using this data, install the quake3 package
+      and select it from the Mods menu.
+
+      To run a dedicated server, install the quake3-server package
+      and run the server with the option "+set fs_game missionpack".
+    wiki: Quake_3_Team_Arena
+    copyright: © 2000 id Software
+    steam:
+      id: 2350
+      path: "common/Quake 3 Arena/missionpack"
+    gog:
+      url: quake_iii_gold
+    expansion_for: quake3-data
+    depends: quake3-data (>= 38)
+    install:
+    - missionpack/pak0.pk3
+    symlinks:
+      $assets/quake3-team-arena-data/quake3-team-arena: usr/games/quake3
+      # quake < 10
+      $assets/quake3/missionpack/pak0.pk3: $install_to/missionpack/pak0.pk3
+      $assets/quake3/missionpack/pak1.pk3: $install_to/missionpack/pak1.pk3
+      $assets/quake3/missionpack/pak2.pk3: $install_to/missionpack/pak2.pk3
+      $assets/quake3/missionpack/pak3.pk3: $install_to/missionpack/pak3.pk3
+      # quake >= 10
+      $prefix/lib/quake3/ta/missionpack/pak0.pk3: $install_to/missionpack/pak0.pk3
+    install_to: $assets/quake3-team-arena-data
+
+  quake3-demo-data:
+    # deliberately no quake3-server alternative, I'm pretty sure it isn't
+    # network-compatible with anything
+    engine: quake3 (>= 10)
+    demo_for: quake3-data
+    install_to: $assets/quake3-demo-data/demoq3
+    install:
+    - demoq3/pak0.pk3
+    - demo files from patches
+    symlinks:
+      $prefix/lib/quake3/demo/demoq3/pak0.pk3: $install_to/pak0.pk3
+      $prefix/lib/quake3/demo/demoq3/botfiles: $install_to/botfiles
+      $prefix/lib/quake3/demo/demoq3/gfx: $install_to/gfx
+      $prefix/lib/quake3/demo/demoq3/scripts: $install_to/scripts
+      $prefix/lib/quake3/demo/demoq3/vm: $install_to/vm
+    license:
+    - Help/Q3A_EULA.html
+    - Help/Q3A_EULA.txt
+    doc:
+    - common documentation
+    - Help/Readme.html
+    - Help/Quake3World.html
+    - Help/Manual/index.html
+    - Help/Manual/htmlpages/overview.html
+    - Help/Manual/htmlpages/navigate.html
+    - Help/Manual/htmlpages/mains.html
+    - Help/Manual/htmlpages/mainm.html
+    - Help/Manual/htmlpages/main.html
+    - Help/Manual/htmlpages/installation.html
+    - Help/Manual/htmlpages/escmenu.html
+    - Help/Manual/htmlpages/default.html
+    - Help/Manual/htmlpages/customer.html
+    - Help/Manual/htmlpages/credits.html
+    - Help/Manual/htmlpages/arenaw.html
+    - Help/Manual/htmlpages/arenam.html
+    - Help/Manual/htmlpages/arenah.html
+    - Help/Manual/htmlpages/arenag.html
+    - Help/Manual/htmlpages/arenaf.html
+    - Help/Manual/htmlpages/arenae.html
+    - Help/Manual/htmlpages/arenaa.html
+    - Help/Manual/htmlpages/arena.html
+    - Help/Index.html
+    - Help/DedicatedServer.html
+    - Help/BotCommands.html
+
+  quake3-threewave-ctf-data:
+    longname: Threewave CTF for Quake III Arena
+    copyright: © 2001-2004 Threewave
+    install_to: $assets/quake3
+    activated_by:
+      - Threewave 1.6 key content
+      - Threewave 1.7 key content
+      - Threewave archives
+    install:
+      - Threewave 1.6 key content
+      - Threewave 1.6 content
+      - Threewave 1.7 key content
+    doc:
+      - Threewave 1.6 docs
+      - Threewave 1.7 docs
+    symlinks:
+      $assets/quake3/quake3-threewave: usr/games/quake3
+
+files:
+  baseq3/pak4.pk3:
+    provides:
+    # botfiles/bots/...
+    # botfiles/chars.h
+    - botfiles/fw_items.c
+    - botfiles/fw_weap.c
+    - botfiles/game.h
+    - botfiles/ichat.h
+    - botfiles/inv.h
+    - botfiles/items.c
+    - botfiles/match.c
+    - botfiles/match.h
+    # botfiles/mssccprj.scc
+    # botfiles/new_chars.h
+    # botfiles/rchat.c
+    # botfiles/rnd.c
+    - botfiles/script.c
+    # botfiles/syn.c
+    # botfiles/syn.h
+    - botfiles/teamplay.h
+    # botfiles/vssver.scc
+    - botfiles/weapons.c
+    # demos/demo000.dm_48
+    # demos/demo001.dm_48
+    # maps/...
+    # menu/art/gr/grlogo.tga
+    # menu/medals/medal_assist.tga
+    # menu/medals/medal_defend.tga
+    # menu/tab/rating.tga
+    # scripts/gfx.shader
+    # sound/...
+    # vm/cgame.qvm
+    # vm/qagame.qvm
+    # vm/ui.qvm
+    unpack:
+      format: zip
+
+  baseq3/pak6.pk3:
+    provides:
+    # demos/four.dm_66
+    # fredo2.cfg
+    - gfx/misc/lightning3newnpm.jpg
+    - gfx/misc/lightning3new.jpg
+    # levelshots/...
+    # maps/...
+    # scripts/explode1.shader
+    - scripts/lightningnew.shader
+    # scripts/promaps.arena
+    # sprites/explode1/...
+    # textures/base_floor/clangdarkspot.tga
+    # vm/cgame.qvm
+    # vm/qagame.qvm
+    # vm/ui.qvm
+    unpack:
+      format: zip
+
+  baseq3/pak8.pk3:
+    provides:
+      # demos/four.dm_68
+      # menu/art/pblogo.tga
+      - vm/cgame.qvm
+      - vm/qagame.qvm
+      - vm/ui.qvm
+    unpack:
+      format: zip
+
+  missionpack/pak0.pk3:
+    distinctive_size: true
+
+  demoq3/pak0.pk3:
+    install_to: $assets/quake3-demo-data
+
+  linuxq3apoint-1.32b-3.x86.run:
+    size: 30923961
+    distinctive_size: true
+    download:
+      quake3-mirrors:
+        path: .
+      idstuff-mirrors:
+        path: quake3/linux
+      gentoo-distfiles-mirrors:
+        path: .
+      freebsd-ports-distfiles-mirrors:
+        path: .
+    provides:
+      - patch pk3s
+    md5: c71fdddccb20e8fc393d846e9c61d685
+    sha1: 802d84af0d515db50a496c4c55d1f1c4f40a9239
+    sha256: c36132c5556b35e01950f1e9c646235033a5130f87ad776ba2bc7becf4f4f186
+    unpack:
+      format: tar.gz
+      skip: 8251
+
+  linuxq3ademo-1.11-6.x86.gz.sh:
+    unpack:
+      format: tar.gz
+      skip: 5468
+    distinctive_size: true
+    download:
+      quake3-mirrors:
+        path: .
+      idstuff-mirrors:
+        path: quake3/linux
+      gentoo-distfiles-mirrors:
+        path: .
+      freebsd-ports-distfiles-mirrors:
+        path: .
+    provides:
+    - common documentation
+
+    - demoq3/pak0.pk3
+    - Help/Q3A_EULA.html
+    - Help/Readme.html?linux
+    - Help/Quake3World.html
+    - Help/Q3A_EULA.txt
+    - Manual/index.html?linux
+    - Help/Manual/htmlpages/arena.html?linux
+    - Help/Manual/htmlpages/arenaa.html?linux
+    - Help/Manual/htmlpages/arenae.html?linux
+    - Help/Manual/htmlpages/arenaf.html?linux
+    - Help/Manual/htmlpages/arenag.html?linux
+    - Help/Manual/htmlpages/arenah.html?linux
+    - Help/Manual/htmlpages/arena.html?linux
+    - Help/Manual/htmlpages/arenam.html?linux
+    - Help/Manual/htmlpages/arenaw.html?linux
+    - Help/Manual/htmlpages/credits.html?linux
+    - Help/Manual/htmlpages/customer.html?linux
+    - Help/Manual/htmlpages/default.html?linux
+    - Help/Manual/htmlpages/escmenu.html?linux
+    - Help/Manual/htmlpages/installation.html?linux
+    - Help/Manual/htmlpages/main.html?linux
+    - Help/Manual/htmlpages/mainm.html?linux
+    - Help/Manual/htmlpages/mains.html?linux
+    - Help/Manual/htmlpages/navigate.html?linux
+    - Help/Manual/htmlpages/overview.html?linux
+    - Help/Index.html?demo
+    - Help/DedicatedServer.html?linux
+    - Help/BotCommands.html?linux
+
+  setup_quake3_2.0.0.2.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - common documentation
+    - patch pk3s
+
+    - baseq3/pak0.pk3
+    - missionpack/pak0.pk3
+    - Manual/index.html?win
+    - Help/Manual/htmlpages/overview.html?win
+    - Help/Manual/htmlpages/navigate.html?win
+    - Help/Manual/htmlpages/mains.html?win
+    - Help/Manual/htmlpages/mainm.html?win
+    - Help/Manual/htmlpages/main.html?win
+    - Help/Manual/htmlpages/installation.html?win
+    - Help/Manual/htmlpages/escmenu.html?win
+    - Help/Manual/htmlpages/default.html?win
+    - Help/Manual/htmlpages/customer.html?win
+    - Help/Manual/htmlpages/credits.html?win
+    - Help/Manual/htmlpages/arenaw.html?win
+    - Help/Manual/htmlpages/arenam.html?win
+    - Help/Manual/htmlpages/arenah.html?win
+    - Help/Manual/htmlpages/arenag.html?win
+    - Help/Manual/htmlpages/arenaf.html?win
+    - Help/Manual/htmlpages/arenae.html?win
+    - Help/Manual/htmlpages/arenaa.html?win
+    - Help/Manual/htmlpages/arena.html?win
+    - Help/Index.html?win
+    - Help/DedicatedServer.html?win
+    - Help/BotCommands.html?win
+    - Help/Readme.html?win
+
+  threewave_16_full.zip:
+    unpack:
+      format: zip
+    provides:
+      - Threewave 1.6 key content
+      - Threewave 1.6 content
+      - Threewave 1.6 docs
+
+  threewave_17_update.zip:
+    unpack:
+      format: zip
+    provides:
+      - Threewave 1.7 key content
+      - Threewave 1.7 docs
+
+  Help/Index.html:
+    alternatives:
+    - Help/Index.html?linux
+    - Help/Index.html?win
+
+  Help/Index.html?linux:
+    look_for: [Help/Index.html,Help/Index.htm]
+  Help/Index.html?win:
+    look_for: [Help/Index.html,Help/Index.htm]
+  Help/Index.html?team:
+    look_for: [Help/Index.html,Help/Index.htm]
+  Help/Index.html?demo:
+    look_for: [Help/Index.html,Help/Index.htm]
+
+  Help/BotCommands.html:
+    alternatives:
+    - Help/BotCommands.html?linux
+    - Help/BotCommands.html?win
+  Help/BotCommands.html?linux:
+    look_for: [Help/BotCommands.html,Help/BotCommands.htm]
+  Help/BotCommands.html?win:
+    look_for: [Help/BotCommands.html,Help/BotCommands.htm]
+  Help/BotCommands.html?team:
+    look_for: [Help/BotCommands.html,Help/BotCommands.htm]
+
+  Help/DedicatedServer.html:
+    alternatives:
+    - Help/DedicatedServer.html?linux
+    - Help/DedicatedServer.html?win
+  Help/DedicatedServer.html?linux:
+    look_for: [Help/DedicatedServer.html,Help/Dedicated Server.htm]
+  Help/DedicatedServer.html?win:
+    look_for: [Help/DedicatedServer.html,Help/Dedicated Server.htm]
+  Help/DedicatedServer.html?team:
+    look_for: [Help/DedicatedServer.html,Help/Dedicated Server.htm]
+
+  Help/Readme.html:
+    alternatives:
+    - Help/Index.html?linux
+    - Help/Index.html?win
+
+  Help/Readme.html?win:
+    look_for: [Help/Readme.html,Help/Readme.htm]
+  Help/Readme.html?team:
+    look_for: [Help/Readme.html,Help/Readme.htm]
+
+  # the sames HTML pages with
+  # <meta name="generator" content="Microsoft FrontPage 4.0">
+  # or
+  # <meta name="generator" content="Adobe GoLive 4">
+  # stripped out
+
+  Help/Manual/index.html:
+    alternatives:
+    - Manual/index.html?linux
+    - Manual/index.html?win
+
+  Help/Manual/htmlpages/arena.html:
+    alternatives:
+    - Help/Manual/htmlpages/arena.html?linux
+    - Help/Manual/htmlpages/arena.html?win
+
+  Help/Manual/htmlpages/arenaa.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenaa.html?linux
+    - Help/Manual/htmlpages/arenaa.html?win
+
+  Help/Manual/htmlpages/arenae.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenae.html?linux
+    - Help/Manual/htmlpages/arenae.html?win
+
+  Help/Manual/htmlpages/arenaf.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenaf.html?linux
+    - Help/Manual/htmlpages/arenaf.html?win
+
+  Help/Manual/htmlpages/arenag.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenag.html?linux
+    - Help/Manual/htmlpages/arenag.html?win
+
+  Help/Manual/htmlpages/arenah.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenah.html?linux
+    - Help/Manual/htmlpages/arenah.html?win
+
+  Help/Manual/htmlpages/arenam.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenam.html?linux
+    - Help/Manual/htmlpages/arenam.html?win
+
+  Help/Manual/htmlpages/arenaw.html:
+    alternatives:
+    - Help/Manual/htmlpages/arenaw.html?linux
+    - Help/Manual/htmlpages/arenaw.html?win
+
+  Help/Manual/htmlpages/credits.html:
+    alternatives:
+    - Help/Manual/htmlpages/credits.html?linux
+    - Help/Manual/htmlpages/credits.html?win
+
+  Help/Manual/htmlpages/customer.html:
+    alternatives:
+    - Help/Manual/htmlpages/customer.html?linux
+    - Help/Manual/htmlpages/customer.html?win
+
+  Help/Manual/htmlpages/default.html:
+    alternatives:
+    - Help/Manual/htmlpages/default.html?linux
+    - Help/Manual/htmlpages/default.html?win
+
+  Help/Manual/htmlpages/escmenu.html:
+    alternatives:
+    - Help/Manual/htmlpages/escmenu.html?linux
+    - Help/Manual/htmlpages/escmenu.html?win
+
+  Help/Manual/htmlpages/installation.html:
+    alternatives:
+    - Help/Manual/htmlpages/installation.html?linux
+    - Help/Manual/htmlpages/installation.html?win
+
+  Help/Manual/htmlpages/main.html:
+    alternatives:
+    - Help/Manual/htmlpages/main.html?linux
+    - Help/Manual/htmlpages/main.html?win
+
+  Help/Manual/htmlpages/mainm.html:
+    alternatives:
+    - Help/Manual/htmlpages/mainm.html?linux
+    - Help/Manual/htmlpages/mainm.html?win
+
+  Help/Manual/htmlpages/mains.html:
+    alternatives:
+    - Help/Manual/htmlpages/mains.html?linux
+    - Help/Manual/htmlpages/mains.html?win
+
+  Help/Manual/htmlpages/navigate.html:
+    alternatives:
+    - Help/Manual/htmlpages/navigate.html?linux
+    - Help/Manual/htmlpages/navigate.html?win
+
+  Help/Manual/htmlpages/overview.html:
+    alternatives:
+    - Help/Manual/htmlpages/overview.html?linux
+    - Help/Manual/htmlpages/overview.html?win
+
+groups:
+  patch pk3s: |
+    374405    48911719d91be25adb957f2d325db4a0 baseq3/pak1.pk3
+    7511182   d550ce896130c47166ca44b53f8a670a baseq3/pak2.pk3
+    276305    968dfd0f30dad67056115c8e92344ddc baseq3/pak3.pk3
+    9600350   24bb1f4fcabd95f6e320c0e2f62f19ca baseq3/pak4.pk3
+    191872    734dcd06d2cbc7a16432ff6697f1c5ba baseq3/pak5.pk3
+    7346884   873888a73055c023f6c38b8ca3f2ce05 baseq3/pak6.pk3
+    320873    8fd38c53ed814b64f6ab03b5290965e4 baseq3/pak7.pk3
+    454478    d8b96d429ca4a9c289071cb7e77e14d2 baseq3/pak8.pk3
+    383888    8b8a51f9edf2671dfeb53e0405bac3c6 missionpack/pak1.pk3
+    376234    4e02be54614ca7dbed81b5c44a19302d missionpack/pak2.pk3
+    384282    e7f91f4eb6e3d28d978b8cca54631695 missionpack/pak3.pk3
+
+  # The demo is pretty old and is not entirely compatible with ioquake3,
+  # so we use some files from the downloadable patch to get it more or less
+  # compatible.
+  demo files from patches: |
+    27221  60b36bc6cb6924e8963002ea5bbfd8f5  botfiles/fw_items.c
+    4207   1c9a146b79288dfbfefc162290709afc  botfiles/fw_weap.c
+    1429   f74f2e334cc0a45b251e8330ffc87546  botfiles/game.h
+    27676  c2007396d271397b0a575c1f4137a991  botfiles/ichat.h
+    4148   3dcdc0aa65738b4fa039545c29c56e82  botfiles/inv.h
+    16182  8edb11f53ea777ccfd3f627fdba27e9c  botfiles/items.c
+    25277  5db8ace07e0a13389a602dcb3150740a  botfiles/match.c
+    4195   1b553e4af60108cd1c87128f207adf15  botfiles/match.h
+    1556   11dd24b09ff833d8bd0a0096b42d31ad  botfiles/script.c
+    13922  603ed3b5785d50d09316f5ad8576cf9b  botfiles/teamplay.h
+    6525   440cf0529a0d2620fde1e6e18e9727eb  botfiles/weapons.c
+    7857   8b9f7018bd80bb765a875f9b4915157d  gfx/misc/lightning3new.jpg
+    7857   8b9f7018bd80bb765a875f9b4915157d  gfx/misc/lightning3newnpm.jpg
+    674    3cb626c0ac4ec569a363afd33c36e2a7  scripts/lightningnew.shader
+    278308 3e6b8fadb2a970c2b754e48e63a054d7  vm/ui.qvm
+    325220 5895c042ab6cbb1bac95cca4b0b168fc  vm/cgame.qvm
+    469796 940ca9429d4bf46c5a7114c6ce34e69f  vm/qagame.qvm
+
+  common documentation:
+    doc: true
+    group_members: |
+      11762     ac205a945de6e1a040d94ccb1325fd0a Help/DocsArt/Header.jpg
+      11166     ad15d2e9eca6fad0eba4f0a69e51f0e2 Help/Manual/navart/charart/Anarki.jpg
+      11186     75209e0d9cf7412079b9ba33b9b7681e Help/Manual/navart/charart/Angel.jpg
+      12104     4a40c4dca0e5e15d7872d4ff454eaac7 Help/Manual/navart/charart/Biker.jpg
+      9063      65bf48ad329a47d47d9eb439059def7a Help/Manual/navart/charart/Bitterman.jpg
+      10081     a019ae4334dacbb6af1e0d69a4460066 Help/Manual/navart/charart/Bones.jpg
+      13371     5d75e93c954b81e0419ae712ae006508 Help/Manual/navart/charart/Cadavre.jpg
+      9759      c6b4ac1e3074e176dd017021c4511dbb Help/Manual/navart/charart/Crash.jpg
+      10237     155d4d28c8d9a82635e663bbd2f8b805 Help/Manual/navart/charart/Daemia.jpg
+      12705     9d22703f9ab8b1a8748450baf06e5aa6 Help/Manual/navart/charart/Doom.jpg
+      12110     bc6abaf086e0aa8adde8cfaf4069af2f Help/Manual/navart/charart/Gorre.jpg
+      12160     d68c4d09ebbf3d5b92501cea0049a4e0 Help/Manual/navart/charart/Grunt.jpg
+      11625     3cbe2d4334608bdf7ecf1b4028ee3003 Help/Manual/navart/charart/Hossman.jpg
+      9840      910358f9c1e82b1885f46bdaee407b0b Help/Manual/navart/charart/Hunter.jpg
+      12963     7fbccb265946013c75f3e7ff84084259 Help/Manual/navart/charart/Keel.jpg
+      11755     9a67ae67e7864c03e540ebb0c7cc1fa9 Help/Manual/navart/charart/Klesk.jpg
+      12129     bec46f7ea18787faafb160c306f8ab48 Help/Manual/navart/charart/Lucy.jpg
+      10759     284f2851f1e61df566751c5be73bddb4 Help/Manual/navart/charart/Major.jpg
+      9097      d516ec9275d7d6ca5ff8c65e4e0dee9b Help/Manual/navart/charart/Mynx.jpg
+      11782     2b192b412d799b76172498fec328fadd Help/Manual/navart/charart/Orbb.jpg
+      11038     d621608094ac70b963e57476ee6eca08 Help/Manual/navart/charart/Patriot.jpg
+      12675     c9c7606235076e5c66794affd1e6f955 Help/Manual/navart/charart/Phobos.jpg
+      12558     49e47e133da13a7166195b34b697a754 Help/Manual/navart/charart/Ranger.jpg
+      12155     52cc078e9b3b80c71264e9afaa39b098 Help/Manual/navart/charart/Razor.jpg
+      11481     8240196898aa5370a192df7bdd03479e Help/Manual/navart/charart/Sarge.jpg
+      10745     55cfb988cf9f6faf29d529526bd3aa0d Help/Manual/navart/charart/Slash.jpg
+      14427     db34513751fc25dd3eed3b47815db1e6 Help/Manual/navart/charart/Sorlag.jpg
+      13946     edf85acbbecaf52b21428e0b9e55ae69 Help/Manual/navart/charart/Stripe.jpg
+      15821     96dee7dac381c7a64e11e24d849669f3 Help/Manual/navart/charart/Tankjr.jpg
+      11999     88d2f42db2f496fe94b1c593f4e4e84d Help/Manual/navart/charart/Uriel.jpg
+      10841     a3bef39ddaca69f5d5e64f52a03fa12e Help/Manual/navart/charart/Visor.jpg
+      12496     eddaf927a513eb714229d60b00a15071 Help/Manual/navart/charart/Wrack.jpg
+      12738     0a20e2787e4f7559b062a301b9402db9 Help/Manual/navart/charart/Xaero.jpg
+      7928      a18fc502dd563ca6ece9216c469475bf Help/Manual/navart/cornerlogo.jpg
+      33424     c09a1d115a84b518fe9707128a21b3d4 Help/Manual/navart/cover.jpg
+      1566      1687583fb71edd3df225551b21c194e0 Help/Manual/navart/nav_01_dn.gif
+      2585      54900909e46971af938bb22e07c07677 Help/Manual/navart/nav_01_up.gif
+      1551      445cc2a2a03603477a2808ddf50447bc Help/Manual/navart/nav_02_dn.gif
+      2434      a01a70151dd4ae57944c310d3b6ea0cf Help/Manual/navart/nav_02_up.gif
+      1957      07b51aed1011e229eb76bfef8209696c Help/Manual/navart/nav_03_dn.gif
+      3042      6fb28ce5a492601733f5867b07b798d7 Help/Manual/navart/nav_03_up.gif
+      1397      49cd1f08100145cdbc78610c1c646447 Help/Manual/navart/nav_04_dn.gif
+      2195      dcb261f601ee739ed9bdcea615e04f49 Help/Manual/navart/nav_04_up.gif
+      1236      541fae0567323ea4f479886208567f7a Help/Manual/navart/nav_05_dn.gif
+      1948      5c21705b9fcd4c51c4ac8b994ac4e77e Help/Manual/navart/nav_05_up.gif
+      1632      381121aa6e97640bec7223d88d217754 Help/Manual/navart/nav_06_dn.gif
+      2438      05a2fdea06e9783a70b6e0884fc6adf0 Help/Manual/navart/nav_06_up.gif
+      1705      d88cce3073753234b5f72f33daa793d8 Help/Manual/navart/nav_07_dn.gif
+      2747      d396f0c2e2bf1d4e7d6e930629e5aaff Help/Manual/navart/nav_07_up.gif
+      1079      4d8c3c581f3efd18e343122552fe0679 Help/Manual/navart/nav_08_dn.gif
+      1573      ff30410a6e24949eea05056a24f12354 Help/Manual/navart/nav_08_up.gif
+      5786      8264f7ef1b9b9a6ba7d876c095b499d4 Help/Manual/navart/screens/acceler_l.jpg
+      5369      4165cf3a8d77b10f4a60d8a9e603ac06 Help/Manual/navart/screens/acceler_r.jpg
+      4664      969e7e34e40d923960db2d5b88929e3e Help/Manual/navart/screens/bounce_l.jpg
+      5053      1d62486aefbe9253f167510a75860f3f Help/Manual/navart/screens/bounce_r.jpg
+      14203     2c56bad713ce05ebb4ffe16cb686e799 Help/Manual/navart/screens/captureflag.jpg
+      14961     fec13e07724109ffd872e499f772879e Help/Manual/navart/screens/controls.jpg
+      13029     4cf643aea3777c12a1e776034380c628 Help/Manual/navart/screens/create.jpg
+      5633      c2352a3fd6bca97465ee7386745c717a Help/Manual/navart/screens/doors_l.jpg
+      4226      e2085ca83c1cfbe018a90793e79d84bf Help/Manual/navart/screens/doors_r.jpg
+      16668     9aea7699b784c34283edba70e75e3fa2 Help/Manual/navart/screens/escmenu.jpg
+      3049      460a030b98000eaff7e3ff514d5ef2aa Help/Manual/navart/screens/fog_l.jpg
+      3591      56e00f2f5acac5b1f6757be48699fc99 Help/Manual/navart/screens/fog_r.jpg
+      3741      b4460963d2d4249b081d6bf33647be33 Help/Manual/navart/screens/fogdeath.jpg
+      17750     75cc68c48d90eef4b105e4c60dbfdc6b Help/Manual/navart/screens/freeforall.jpg
+      13404     c111a55797d245e94c94e1e41b22c1ac Help/Manual/navart/screens/gameoptions.jpg
+      4139      082c71949baba624043d7d394ec63d5f Help/Manual/navart/screens/gates.jpg
+      15267     5d4da8b6ab1efb807659b9034751a392 Help/Manual/navart/screens/graphics.jpg
+      5916      6c2dc1e271873c8db945507ecf319ef6 Help/Manual/navart/screens/lava_l.jpg
+      5852      4b00b68293396a5819374915a346fea2 Help/Manual/navart/screens/lava_r.jpg
+      3519      9f0302981d939527d5ce25ffb0be0fbb Help/Manual/navart/screens/lift.jpg
+      16354     c3b62b828952f1b4aff2a845abd82469 Help/Manual/navart/screens/multiplayer.jpg
+      5074      a8e7b5e7d728914eba14974a69aff142 Help/Manual/navart/screens/pendulum.jpg
+      4458      c83827e52bf654445bb4e5a50866edcd Help/Manual/navart/screens/platform.jpg
+      14539     2c70a28cbe9bb6d60694cdc9944ef6b0 Help/Manual/navart/screens/playerset.jpg
+      13133     96b236258371d1c932259d6c087fbed8 Help/Manual/navart/screens/setup.jpg
+      12180     2b3108070a2b428746d2fefe949c11ba Help/Manual/navart/screens/singleplayer.jpg
+      12578     0500c05d1521902abb6c34701160ce1f Help/Manual/navart/screens/skirmish.jpg
+      4222      ebe390be014fc71793801263ac6e2246 Help/Manual/navart/screens/slime.jpg
+      16275     57aed20fdee324826cab05ccf7e05cf6 Help/Manual/navart/screens/teamdeath.jpg
+      4620      e94cd468390369e789b63328cd121329 Help/Manual/navart/screens/teleport.jpg
+      16933     bcdd5e106a8dcf5b467de6719f82e018 Help/Manual/navart/screens/tourney.jpg
+      5266      ab32ab90fcf6a9d0cbf0cf9dc3ce66ae Help/Manual/navart/screens/trigger.jpg
+      3814      8fef3583f745a29495dc92005dbf473f Help/Manual/navart/screens/voids.jpg
+      6676      f5e5b14f695922f71de6aa831da4578e Help/Manual/navart/screens/water.jpg
+      10877     a1ea775f888c6cc5808de350ee063466 Help/Manual/navart/sidebar.jpg
+      6246      6698c0b1b3b6adc9ee806c697e8aa83d Help/Manual/navart/sidebarb.jpg
+      6361      1be2a2d4e81c60f6381d19340f798b10 Help/Manual/navart/sidebarg.jpg
+      4714      4cf36715e9af23f600f3eb34486c8527 Help/Manual/navart/space.jpg
+      6453      505d583d838f70ec4de1c049aaad2e33 Help/Manual/navart/subcatline.jpg
+      9635      651db651a2d24c86ec29f45c3ecad9e1 Help/Manual/navart/subtfrag.jpg
+      9517      0821f1d5f9c82cb534f182c4a2006ab0 Help/Manual/navart/subtitles/subarena.jpg
+      6937      430c0b83f142e5262a4a9a05c836a5d0 Help/Manual/navart/subtitles/subarmor.jpg
+      8513      2c0acd00537138e25cd2b84a8dcba3f8 Help/Manual/navart/subtitles/subcarri.jpg
+      8940      bc5a27a62bbb420cfb188202f163ea42 Help/Manual/navart/subtitles/subchoose.jpg
+      7903      49a4ada8d0c360fbeb300e44393f42ea Help/Manual/navart/subtitles/subcontr.jpg
+      8658      380bacb0681c7b2aa7d878296ac29213 Help/Manual/navart/subtitles/subcontrol.jpg
+      9615      738d27fff301194042c40fbc78c22fcf Help/Manual/navart/subtitles/subcopy.jpg
+      6867      37fc010b10ed3b170b264b2811260623 Help/Manual/navart/subtitles/subdemo.jpg
+      9168      aa7389d2b3a846a88ac67ef9347af192 Help/Manual/navart/subtitles/subenviro.jpg
+      6375      184a2c7065605bf13e0391d6464a3303 Help/Manual/navart/subtitles/subflags.jpg
+      8848      9df9a86ce226329b4b33f150d63c7fe1 Help/Manual/navart/subtitles/subgame.jpg
+      8879      2606246f15965489ea0fbefc57a14430 Help/Manual/navart/subtitles/subgamg.jpg
+      7958      8afb0515db5916673636dd7b920811a0 Help/Manual/navart/subtitles/subglad.jpg
+      9524      f17253ff8a96ef260c5fddfc9f5ae52b Help/Manual/navart/subtitles/subgraph.jpg
+      6704      89036563e1cd7630ee7636c655b11a1d Help/Manual/navart/subtitles/subheal.jpg
+      8809      1f5a91ef92c882836240d649c0d75db1 Help/Manual/navart/subtitles/subhost.jpg
+      9161      7bad127f54a815fb3686e31960e43894 Help/Manual/navart/subtitles/subinaust.jpg
+      9722      c85322646df917b7f3e7c2d53943f606 Help/Manual/navart/subtitles/subinter.jpg
+      7500      909016415f51c26086adc1f1af945998 Help/Manual/navart/subtitles/subintheus.jpg
+      6613      6d51e745f90a3a1d9e1d6947665f1b68 Help/Manual/navart/subtitles/subitems.jpg
+      8833      6ebe158d8332cfd8557bd883ee11b327 Help/Manual/navart/subtitles/subjoin.jpg
+      8055      090dd9e4e5a79b3016afece64365ccf3 Help/Manual/navart/subtitles/subleave.jpg
+      6275      27777a3cd182c37e1d1893c1bdb1f00e Help/Manual/navart/subtitles/sublook.jpg
+      6559      ff13034908ac4511fd8e74b3fab68f88 Help/Manual/navart/subtitles/sublook02.jpg
+      7179      c06fc7513a8af8767f3b5a1ac09152d6 Help/Manual/navart/subtitles/submedal.jpg
+      6300      83da20564759cf89cc71c7511b5d00eb Help/Manual/navart/subtitles/submisc.jpg
+      6558      d8689a6dd09b7b956865321f769cdc5f Help/Manual/navart/subtitles/submisc02.jpg
+      6323      36cdef2b75cd2131ab59addace145936 Help/Manual/navart/subtitles/submove.jpg
+      6580      74cab5f621cb111a24d2bdb4563563bd Help/Manual/navart/subtitles/submove02.jpg
+      8468      089ccf5ddc26aba61fbcc6143e355472 Help/Manual/navart/subtitles/submulti.jpg
+      8638      8ea16e27f0e31076efae2a4081280d3f Help/Manual/navart/subtitles/subnews.jpg
+      10510     d431d7a01f03a72722d4f86b8bb461e9 Help/Manual/navart/subtitles/subplayer.jpg
+      6883      e1ae86e5b21fe15bcae34cf3eb3eb70f Help/Manual/navart/subtitles/subplayer02.jpg
+      7867      e78c5fe364108e74beff5b4346f21253 Help/Manual/navart/subtitles/subpower.jpg
+      6624      8c384ee3b2e7329b7b4ffd43ccf15fc3 Help/Manual/navart/subtitles/subquit.jpg
+      6744      383d5c0b2e0be394597ac0b34e1ebe2d Help/Manual/navart/subtitles/subquit02.jpg
+      8994      89aa9b88c2159a25b22c85c0d43a9d81 Help/Manual/navart/subtitles/subreset.jpg
+      7165      edf4bde0bcb5b4d0da6d64e7e3a630a3 Help/Manual/navart/subtitles/subserve.jpg
+      7945      2aeddfc7bc8c95a5f55280346041f946 Help/Manual/navart/subtitles/subsetup.jpg
+      6597      c1db5bdc4ce88e014ab80e3f53ccb7df Help/Manual/navart/subtitles/subshoot.jpg
+      7042      a3bcef2c733da55910d986bdcefebe95 Help/Manual/navart/subtitles/subshoot02.jpg
+      8767      90737446db9356752da0297a20b92c99 Help/Manual/navart/subtitles/subsing.jpg
+      7038      1251a5053d33a9faf8ee6a37bdc62650 Help/Manual/navart/subtitles/subsyst.jpg
+      6498      7efe21ebe26a524df4e748ebc05e0388 Help/Manual/navart/subtitles/subteam.jpg
+      8712      0325f8634769f2fc3e9ad17b2978dd99 Help/Manual/navart/subtitles/subtstruct.jpg
+      7100      62b6d8ff8a4c27be3c229228ed15e031 Help/Manual/navart/subtitles/subweap.jpg
+      13709     13e76f1feb0576697feb8a830c339a44 Help/Manual/navart/titlearena.jpg
+      10043     675aac6629a0cdb65659a9870fdc2b81 Help/Manual/navart/titlecred.jpg
+      15186     0a50f97bfb3f3a20e51797620c60f5f9 Help/Manual/navart/titlecust.jpg
+      13796     2210c7c073002fc06b27b9c148bf4676 Help/Manual/navart/titledef.jpg
+      10423     ac7d1c4555ee9de7736b053681356fad Help/Manual/navart/titleesc.jpg
+      12257     068b58aaff5213da5feba8e7b92c956c Help/Manual/navart/titleinstall.jpg
+      9461      b85ea00b63ce78e21c0e00e179365234 Help/Manual/navart/titleline.jpg
+      11739     be8ed8bb21c9197f3abe6875fab0db3c Help/Manual/navart/titlemain.jpg
+      13370     5454dee4b07768f80f0e0ab1811066d3 Help/Manual/navart/titleover.jpg
+      8716      5fa0892ad4321078e711537326dd5ff4 Help/Manual/navart/weapons/BFG-10K.jpg
+      9869      934c5cca021c6c1664e7225e6f8370b9 Help/Manual/navart/weapons/Railg.jpg
+      10836     04402ca26b37416f7e0ed71625d31e51 Help/Manual/navart/weapons/armorcombat.jpg
+      9339      174d75eb2dc8ab46b27d228b285abdfa Help/Manual/navart/weapons/armorheavy.jpg
+      7965      a99b40fb9821a28a4f8ac34cff487b6f Help/Manual/navart/weapons/armorshard.jpg
+      8736      11ef310ab8edd769fd24ce2247378e29 Help/Manual/navart/weapons/battles.jpg
+      7582      911d2a991bd610e80cea6a8bab4a886b Help/Manual/navart/weapons/bfg-10ka.jpg
+      7048      4f5a5a164304bc984988147b947a12d2 Help/Manual/navart/weapons/bfg-10kh.jpg
+      6404      f9df08cca53a155cc6ff3643d92c1db6 Help/Manual/navart/weapons/blue.jpg
+      8764      914a3d1a57ea2c6416e637e21231ef95 Help/Manual/navart/weapons/flight.jpg
+      8349      2cb33d7049eb78d10f04f1318e36ddd4 Help/Manual/navart/weapons/gauntlet.jpg
+      7217      635240ab4425fbd61ba191c8325e7f01 Help/Manual/navart/weapons/grenadea.jpg
+      6424      73423e784dc9d0e263e8b2f0b312ecdc Help/Manual/navart/weapons/grenadeh.jpg
+      8523      41f0f41b49b026f2beb7837fdf6d93ae Help/Manual/navart/weapons/grenadel.jpg
+      8724      be9a59c9a4365b5b7d3cf93f5afcc902 Help/Manual/navart/weapons/haste.jpg
+      9970      5ea7e3252f330fbdb36384e8b701261a Help/Manual/navart/weapons/healthgld.jpg
+      10306     cd351b5792aff50f57f3da64a5102867 Help/Manual/navart/weapons/healthgrn.jpg
+      10412     05e5fd1b1f7679dacae1a72cdfbe08f6 Help/Manual/navart/weapons/healthyelo.jpg
+      6997      add60900468dec181af5cda753022416 Help/Manual/navart/weapons/invisib.jpg
+      7379      35623b58cdf75450d238ec08f82360cf Help/Manual/navart/weapons/lightinga.jpg
+      8814      d6cc562de2a4e7395581a4b122de92c1 Help/Manual/navart/weapons/lightingg.jpg
+      6823      37e4c0110af70b9e87009c326e86aad2 Help/Manual/navart/weapons/lightningh.jpg
+      7462      e0166d14d19b06ae8bc3055bcd452d6b Help/Manual/navart/weapons/machinea.jpg
+      9096      c81924f440e4203cf14053fd39cbc6b5 Help/Manual/navart/weapons/machineg.jpg
+      7355      cc5a7c282f528c3b5b8b90d25ebe6d94 Help/Manual/navart/weapons/machineh.jpg
+      5632      8d41ef7eb267d321cf369de8488e4a23 Help/Manual/navart/weapons/medacc.jpg
+      5882      21175e4cd36efebfad6146a922cda48b Help/Manual/navart/weapons/medexce.jpg
+      5688      dac0c971116cc2d400966fa48127961e Help/Manual/navart/weapons/medfrag.jpg
+      5836      0276a31d168c87c6f5d098f72518d5ae Help/Manual/navart/weapons/medgua.jpg
+      5734      510d5f0b2e8d41e8117c4288fdff4118 Help/Manual/navart/weapons/medimpr.jpg
+      6982      ce33ee605729a3cdb73aeff6ddab791a Help/Manual/navart/weapons/medkit.jpg
+      5752      d0c9da337324a60fba939108e60b2c49 Help/Manual/navart/weapons/medperf.jpg
+      7984      305f136eaf64fb6d26e57c365ee32098 Help/Manual/navart/weapons/megaheal.jpg
+      7468      d23ec3b36410db178d28631f84ab95c0 Help/Manual/navart/weapons/plasmaa.jpg
+      10393     b8bbc4710a3bf740c2a7bb0fc976c103 Help/Manual/navart/weapons/plasmag.jpg
+      7075      03e8ba744857c32b09cab7e0c3e00f68 Help/Manual/navart/weapons/plasmah.jpg
+      8233      6878e65c06781156d0c302b028dc3f95 Help/Manual/navart/weapons/quaddam.jpg
+      7728      b544d93af0e8014457b5dd46c181acbf Help/Manual/navart/weapons/raila.jpg
+      7566      657a6cfb9b0f16846bbe8dec0dd6938c Help/Manual/navart/weapons/railh.jpg
+      6832      c2c7a11cc98529a2a95f8ef109da3b38 Help/Manual/navart/weapons/red.jpg
+      8524      935a6626a8f78c45ede9990ff0802116 Help/Manual/navart/weapons/regen.jpg
+      7229      04f4220c6b8edbe569b8aececcca2363 Help/Manual/navart/weapons/rocketa.jpg
+      6763      efd172511c8f40ae2e62435072f6f915 Help/Manual/navart/weapons/rocketh.jpg
+      8771      5d00bd5dccc626de796b13e8727da339 Help/Manual/navart/weapons/rocketl.jpg
+      8232      89f9b9cb76da0602575f86e7cc07c66a Help/Manual/navart/weapons/shotg.jpg
+      7341      5fa082bfcca6552e51cae94e42da1835 Help/Manual/navart/weapons/shotguna.jpg
+      7194      302c03eb5bce2a55f249aa31c6639a9e Help/Manual/navart/weapons/shotgunh.jpg
+      7327      5abeb8ff2aa01ace0189315c839df443 Help/Manual/navart/weapons/teleport.jpg
+
+  unused Team Arena documentation:
+    doc: true
+    group_members: |
+      7771      f88e2a600a27db68cad15851f3a31ebf Help/Manual/navart/charart/aidami.jpg
+      8233      ecfcac0f1cd0055dfb378ba5e102f934 Help/Manual/navart/charart/aidami2.jpg
+      7493      cff02a34555455bef5720a5bf5338789 Help/Manual/navart/charart/brakku.jpg
+      7713      56ac12045c60044114d85adecd6d87d8 Help/Manual/navart/charart/brakku2.jpg
+      11373     a1691b64d84dde996de43a5b708ed8e9 Help/Manual/navart/charart/fritz.jpg
+      7833      bf0449f44dc084f8a590552587a6ec1c Help/Manual/navart/charart/human.jpg
+      7201      b5f3f934165acd54e817dd7c44dc7714 Help/Manual/navart/charart/human2.jpg
+      7321      941766ab8fd924c0394d2cc6b9f9f9f6 Help/Manual/navart/charart/human3.jpg
+      7688      b7a028fe75caaaefad6009604b2f2ad0 Help/Manual/navart/charart/human4.jpg
+      9662      875baf917c31195edcfd27ffbf180fdd Help/Manual/navart/charart/pi.jpg
+      7363      d4a025208a5bf1342a8bb310583f05a2 Help/Manual/navart/charart/undead.jpg
+      7397      f676ac78875846d2deebf176d80ef773 Help/Manual/navart/charart/undead2.jpg
+      7713      56ac12045c60044114d85adecd6d87d8 Help/Manual/navart/charart/ursula.jpg
+      14618     79f8bcdf92befdc025248280f4a5308a Help/Manual/navart/crusaders_metal.jpg
+      6094      b1532bc1c717b28cd559669bb9bbbd2b Help/Manual/navart/crusaders_name.jpg
+      9233      67791b80c6d9badec9eae6821649875b Help/Manual/navart/goalart/flagbases.jpg
+      8952      ca74bdc53356794daf95b51f90a70d95 Help/Manual/navart/goalart/skullgen.jpg
+      10219     5e9cbbbd024816ec586a66aeb3cf03c3 Help/Manual/navart/goalart/skullob.jpg
+      7943      b37431cfe62ee3e017eea99a08b48b6f Help/Manual/navart/goalart/skullrecep.jpg
+      10106     598f8ff495be7cd3ceb33bb798b9117e Help/Manual/navart/goalart/whiteflag.jpg
+      6031      33c83d1b5ceeccf8186dbfe1212617f3 Help/Manual/navart/iconcarried/invulnerability.jpg
+      6370      092b52ad47f67e7368d49e0924f79c25 Help/Manual/navart/iconcarried/kamikaze.jpg
+      8388      ea94ee236870f430c07496174184032f Help/Manual/navart/iconmedals/assist.jpg
+      8059      5134da5ef6193cc6574a54c29b46b823 Help/Manual/navart/iconmedals/defense.jpg
+      8841      5de64b64837e7aebf0e3ad95ab71977a Help/Manual/navart/iconmedals/medal_capture.jpg
+      6115      11ab90ae5d832ca3fa9010d4d135f09b Help/Manual/navart/iconorders/attack.jpg
+      6254      b509363f18254c124b0a4f72d1b56778 Help/Manual/navart/iconorders/camp.jpg
+      5917      56a73dc9f36158767b6d7ae28ebcb2f3 Help/Manual/navart/iconorders/defend.jpg
+      6454      e388a049eb9757dd89469421eba499a4 Help/Manual/navart/iconorders/escort.jpg
+      6232      53e05aa8de8c18f99a7b148b907b5664 Help/Manual/navart/iconorders/follow.jpg
+      5907      7ee8ca69fc26257182c94aba11581f82 Help/Manual/navart/iconorders/patrol.jpg
+      5772      3c38af3b4aa32c4186692d0041ba8f5f Help/Manual/navart/iconorders/retrieve.jpg
+      5632      2ce7e7cf1417b5ca44bea7dcdb31b927 Help/Manual/navart/iconorders/tleader.jpg
+      6125      73df45f6292814c0051aca3b50c4084e Help/Manual/navart/iconpowerups/ammoregen.jpg
+      5863      1ae80549895e8f48f8fa099d54bd3be2 Help/Manual/navart/iconpowerups/doubler.jpg
+      5665      a987c517d25c75bd8057a489438d9bbd Help/Manual/navart/iconpowerups/guard.jpg
+      6235      0d56bac7506b3a36cb7bcf365e9731d0 Help/Manual/navart/iconpowerups/scout.jpg
+      13443     6ccaff4bebbcfec50e8ff98ac581c84b Help/Manual/navart/intruders_metal.jpg
+      6066      0a2c7c90f0447509bcf9d73ec0cc3fda Help/Manual/navart/intruders_name.jpg
+      1064      6dd35de40c03e55372a6738d796eac71 Help/Manual/navart/nav_playing_dn.gif
+      942       c1cb02224ce188712b3d8f2693dc65cb Help/Manual/navart/nav_playing_down.gif
+      4282      2a7a321b798f75d55e6f1bb2a88a76de Help/Manual/navart/nav_playing_up.gif
+      14536     30a3a67ad238c7a7099cc2920c60b625 Help/Manual/navart/pagans_metal.jpg
+      6259      f919b9e4e40c7f2653eaeef3a655269e Help/Manual/navart/pagans_name.jpg
+      16713     67f16795fbd467592bfecc488ba5de0a Help/Manual/navart/stroggs_metal.jpg
+      6212      bd886d42420230a4aeef764aa2574395 Help/Manual/navart/stroggs_name.jpg
+      9008      e71ed491c55fd7221f5174535a7dd8f2 Help/Manual/navart/subtitles/subcallvote.jpg
+      8747      c805aca41670adfc71a668314b7115ee Help/Manual/navart/subtitles/subcaptureflag.jpg
+      8524      13ef969d961f083a7c69514c3b5406f8 Help/Manual/navart/subtitles/subcarrieditems.jpg
+      6407      10a4c9227816d473e7d48ab2f0d5ab01 Help/Manual/navart/subtitles/subchat.jpg
+      6372      450e4ce8d833a38a2f67ef1fa4c54a0a Help/Manual/navart/subtitles/subclans.jpg
+      9127      916cbaf21b38f5d14938777901b2ab7d Help/Manual/navart/subtitles/subcreatglad.jpg
+      9538      366db0b7299d9bf056b03ba45a3f3d59 Help/Manual/navart/subtitles/subdefinekeys.jpg
+      8962      e9a43955a10ac4146c28553603786c7a Help/Manual/navart/subtitles/subenvironment.jpg
+      8424      cee4d6ef5c8be65d6de2276404801314 Help/Manual/navart/subtitles/subflagctf.jpg
+      7665      cbaaab8eea3b10c8e3153cd1965f5d31 Help/Manual/navart/subtitles/subgames.jpg
+      6529      3e695355338e4e00e30be8eef47056bc Help/Manual/navart/subtitles/subgoals.jpg
+      7699      e24d2ea7a87305767155a7f3eb6af7e7 Help/Manual/navart/subtitles/subharvester.jpg
+      7887      4cdc5d6bcbc5419c767c336d89d5bf64 Help/Manual/navart/subtitles/subindividual.jpg
+      10386     5d597e2553a1aee72d1b74b5fec304b2 Help/Manual/navart/subtitles/subindscore.jpg
+      9366      92248d6dd76ba73de79f6e7e1e19999f Help/Manual/navart/subtitles/subingamemenu.jpg
+      9550      52d2227bbe33c9f8ea7c491487003bc1 Help/Manual/navart/subtitles/submac.jpg
+      6668      aba643001383c57ecce9f0cd14015d23 Help/Manual/navart/subtitles/submedals.jpg
+      9921      0e61a7e5bbd555fbf83705286170d4ee Help/Manual/navart/subtitles/submultihost.jpg
+      8948      fa5454f04438b5932f46f969e06213c7 Help/Manual/navart/subtitles/submultiplay.jpg
+      7253      119f62473c3d60a9a01fa3e20468959c Help/Manual/navart/subtitles/suborders.jpg
+      7792      302761249b9f262a6b8b27148e7ecad1 Help/Manual/navart/subtitles/suborders.psd
+      7595      da7728e8fd63d699cfcb529feef9de1b Help/Manual/navart/subtitles/suboverload.jpg
+      9310      06e8237f31bf37b06c73afe79eb8f5e7 Help/Manual/navart/subtitles/subpc.jpg
+      10195     58c4c0e6e253cd4650eba68f05a56687 Help/Manual/navart/subtitles/subplaycomputer.jpg
+      9728      102043fcc3135d67dde9457b0d0f504d Help/Manual/navart/subtitles/subteamorders.jpg
+      8831      14eb3ecde4effe24cbed983606876fa3 Help/Manual/navart/subtitles/subteampower.jpg
+      8911      94030577bb4346b7ceca7f2f0887e0e6 Help/Manual/navart/subtitles/subvortex.jpg
+      8332      5a98b0b2bb23f8407976973c1750385a Help/Manual/navart/subtitles/subvpanels.jpg
+      7148      428ae0d445da68993d9eb100d3e4a69c Help/Manual/navart/subtitles/subweapons.jpg
+      13702     7b8a2015085d6c08597aa878360d54d2 Help/Manual/navart/the_fallen_metal.jpg
+      6139      aab6ba9829273fed0e09b10c60ce3149 Help/Manual/navart/thefallen_name.jpg
+      17156     82b8e7b988aafa2703f937ea4c96cfb6 Help/Manual/navart/title1.jpg
+      14021     d2acf160ca4037a3afa58ecc057855f9 Help/Manual/navart/titleplaying.jpg
+      7657      c54ef801fbac7c75a6e49ae105bcc8e9 Help/Manual/navart/weapons/chaingun.jpg
+      7804      21d6aee321f7e64665b35e6f4f88d132 Help/Manual/navart/weapons/nailgun.jpg
+      7812      1dc2db1d302c7d530cb1959a053cc692 Help/Manual/navart/weapons/proxlauncher.jpg
+
+  unused documentation:
+    doc: true
+    group_members: |
+      17231     97d8890fa47253035eca6d2e44227faf Help/DocsArt/ordericons.jpg
+      58540     4355293c29a1dfe6021864aad5e835ed Help/DocsArt/orders.jpg
+      28457     85a9db4527fed86c5bf29c02683766cc Help/DocsArt/orders2.jpg
+      25726     b2a1899d252fbec39c6fd82aed19186a Help/DocsArt/Header.jpg?team
+      2321      e3efdc433b3579c1956dd894d2f3317d Help/Manual/navart/nav_03_dn.gif?team
+      3401      b6137b6557db0a664f727cc5bf9a547d Help/Manual/navart/nav_03_up.gif?team
+      1064      6dd35de40c03e55372a6738d796eac71 Help/Manual/navart/nav_04_dn.gif?team
+      4282      2a7a321b798f75d55e6f1bb2a88a76de Help/Manual/navart/nav_04_up.gif?team
+
+  misc: |
+    479493658 1197ca3df1e65f3c380f8abc10ca43bf baseq3/pak0.pk3
+    46853694  0613b3d4ef05e613a2b470571498690f demoq3/pak0.pk3
+    49289300  484610c1ce34272223a52ec331c99d5d linuxq3ademo-1.11-6.x86.gz.sh
+    351623691 e8ba9e3bf06210930bc0e7fdbcdd01c2 missionpack/pak0.pk3
+    921345992 7fcdcf938ad2194f30aedfa58b300efc setup_quake3_2.0.0.2.exe
+
+  Threewave archives:
+    group_members: |
+      187896825 9a5751ab2901e65d95b8134fc78c9bab threewave_16_full.zip
+      6139861   c8bdda7722716f18f45a8b2e50f4d020 threewave_17_update.zip
+
+  Threewave 1.6 key content:
+    group_members: |
+      23749579  2c2042e0efe3ac56195516408a367773 baseq3/q3wpak0.pk3
+      32039184  cfd0988c4c9b62f75684d4e40617c39c baseq3/q3wpak1.pk3
+      21655158  a5b4d75456e2ac7526692ace41c25dcb baseq3/q3wpak2.pk3
+      32900423  d5881e77f88aab6e1cd75fb542f093b5 baseq3/q3wpak3.pk3
+      45550632  70d39bd8330c5b865fc8eda915b7eb40 baseq3/q3wpak4.pk3
+      1050937   55a91b65f3f17a4c226dba7d0c78e979 threewave/CPMAskins.pk3
+      9981262   25ccb027d5668e81a6360019dfbf9f17 threewave/pak00.pk3
+      466839    2bb5d66dc71a357d070beab931be4d29 threewave/pak01.pk3
+      454291    54fd6654ea7559aa4aafb95b0cf575d4 threewave/pak02.pk3
+      12619018  21a8e69bd8954a5ac2533ecbd054501e threewave/pak03.pk3
+      480497    5dc7e68705343b4eaee53cdb8a7df07e threewave/pak04.pk3
+      2782378   4eb94043bded8d87d3fac0e39ac439c1 threewave/radio.pk3
+
+  Threewave 1.6 content:
+    group_members: |
+      1623      5318195f1f3ead50436e4c09702fd89c threewave/Aphextwin_Radio.cfg
+      1680      7748fba812380556762919894a6a7863 threewave/cctf_portal.cfg
+      1680      111faf05b0b052bc3a5f39b1c66fadc3 threewave/ctfs_portal.cfg
+      5569      7c997929cc31dd990f6f620bc66f24d3 threewave/default.cfg
+      2098      2de759bde8c413e172c902ddd6c7c84d threewave/default_server.cfg
+      4375      165165a27d15117168f514cf6e44b518 threewave/dm-portal.cfg
+      57615     c9feaf4b58c8355614a800402b04211a threewave/fanconfigs.pk3
+      617       5dbc52596719b6530797d918d7d7b02e threewave/cctf_scoring.txt
+      418       b36b3ce986fbceb2a1b0a72b3cc674cd threewave/ctfs_scoring.txt
+      13        77482303360d64d1372ba6cdb4a2f344 threewave/description.txt
+      2560      150079f1bf9ff6a7236ad694cfec5eee threewave/matchmode.cfg
+      146       322d133afd7974039fdb22d9635231ec threewave/motd.txt
+      4590      f34c7d7237af382105ec7808163564be threewave/portal.cfg
+      1627      53afd31bdb0728e42a720f1c7fff403a threewave/radio_commands.txt
+
+  Threewave 1.7 key content:
+    group_members: |
+      723451    d8696e66e860196717ff0b7078abe047 baseq3/derean01.pk3
+      5541028   229806f7308edb7c03d3de84d41ebfa2 threewave/pak05.pk3
+
+  Threewave 1.6 docs:
+    doc: true
+    group_members: |
+      3960      662db2feede13bd2b4c96a62d858e94c 11_newstuff.txt?threewave
+      707       a0a207a52aebca8a478f82af9ad1868a 12_newstuff.txt?threewave
+      8138      f0bf77e1dca185ff89f3ea903f20634f 15_changes.txt?threewave
+      5051      541a07e58d260e8c223c2877c977e1d7 15_newstuff.txt?threewave
+      1587      6d4d182883a868f25a7175335f9f1dae 16_changes.txt?threewave
+      174       786f4948f2dee3ca15017c1a3fe15117 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_all
+      175       6baeb32a31d060675daee69c81bca3ea RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_cctf
+      175       d1b398e5d62e57924afffc2b3dcdb3df RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_ctfs
+      176       76836c6b17fbf459407dfae6cb0a2912 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_q3ctf
+      2387      c0564082527449a82aba1249c2f8904b RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/RS_3W_Server_Advanced.txt
+      160       97284eb36d12bf7d89557a5f773c78c3 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_ALL-TYPES.bat
+      161       9de79499de84b76b8202d3ac9529d6be RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CCTF.bat
+      161       11a4fd40fa3bc984ff08a16038b292b5 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CTFS.bat
+      162       6891ee97945b57e10813f3027ee58f30 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_Q3CTF.bat
+      1830      a48064ea83c317a3679f34916ad807b9 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/MapList_Threewave.txt
+      256       adb55f485c728d1a56071e96e10581c6 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_example_RocketSci.txt
+      146       322d133afd7974039fdb22d9635231ec RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_original.txt
+      6527      52e719f69f58f2db919be9572102ab8f RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_alliance-maps.cfg
+      6365      bb524c773556cc0984b856fe2ad8ca29 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_capturestrike.cfg
+      6351      a8dc00190089475d2115b68570d3ee13 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_classic.cfg
+      6318      5368664b4d939cbee93c293c4dc5a286 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_vanilla.cfg
+      6377      3eb6bc7756e2289d2698df6ebbad4ca5 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_voteable.cfg
+      5625      0ca3d493b84c32a2657390abab392450 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_3wave.cfg
+      853       7d2281ea78cb18220ecc3e4e8879a3a7 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_all.cfg
+      838       99fbb514905bbe8ed746d16df2d2408e RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_cctf.cfg
+      852       e0e95add18c26c89ca8bdb83227da45e RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_ctfs.cfg
+      844       8e2c52e9beab4bc202a2112d204aa343 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_q3ctf.cfg
+      2141      25c626b344fc12ca964ac9398a5d9fad RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/RS_3W_Server_Simple.txt
+      1830      a48064ea83c317a3679f34916ad807b9 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/MapList_Threewave.txt
+      256       adb55f485c728d1a56071e96e10581c6 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_example_RocketSci.txt
+      146       322d133afd7974039fdb22d9635231ec RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_original.txt
+      6527      52e719f69f58f2db919be9572102ab8f RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_alliance-maps.cfg
+      6535      cf3b2a4e731dc8c9ac0717148bf244c1 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_rocketsci.cfg
+      5394      3c5ce4ee7bf3a8bd37d09545b8d70e02 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/server_3wave.cfg
+      2241      ead570296bf21ec34c799dcb357ac40f RocketScience3WServerCFGs/MapList_Threewave.txt
+      6147      90c5bff09925e31980c44a09da483544 changes.txt?threewave
+      8788      38a43edbc994b45ab30c1609143f6321 manual/1.html?threewave
+      7639      30f3406d640ac1c532b0a91c33996017 manual/10.html?threewave
+      8643      2fb6a81f30e9f04b7c806e09a430f581 manual/2.html?threewave
+      5117      1e5789bf42604fd7483805986fecaf53 manual/3.html?threewave
+      6131      5f93f0032add22e321cf91cbb3f81cf9 manual/4.html?threewave
+      4941      a6c6e3e70fc7d8d41cdb20107b41b031 manual/5.html?threewave
+      11742     d50abb9d5e0612e8d61656fb9298f568 manual/6.html?threewave
+      7131      3166d000e43b350acc16f7bf96c2a51a manual/7.html?threewave
+      23164     ac2a8d56c103e058f38d59be48493721 manual/8.html?threewave
+      #23221     dea9cf9cf250884d60c1e8417bc82ee5 manual/8.html~?threewave
+      10655     2ab7d2008b430aa9772b6cada4eaf2f6 manual/9.html?threewave
+      49368     37335ea23d358587c941273d9379c224 manual/flagret_blu.wav?threewave
+      #6656      679adbeafa5e921e9910a4df5702b17d manual/images/Thumbs.db?threewave
+      5597      372e714e32bc6e68f9529e6581a23ed9 manual/images/hznt_bar.jpg?threewave
+      2518      1d78532d8f8eccebb043a80e5a14d298 manual/images/lt_bground.jpg?threewave
+      3635      552ea3f1487c90efe4e8f61f3490dfe8 manual/images/nav.jpg?threewave
+      40618     9f295b0ef1d84b431810424a97f63b0e manual/images/toplogo2.jpg?threewave
+      5502      2d106ed5f85b67faef1b330c6bfa6023 manual/index.html?threewave
+      53322     516312c31a6315b9a3fa02b81d3db3be manual/lastmanalert.wav?threewave
+      119       744f472a60334d62ca96dbce685e2674 manual/overview/entity_icons/ammo_regen.gif?threewave
+      104       ee0cc35ca444e263f5aa458d0c62215a manual/overview/entity_icons/b_respawn.gif?threewave
+      94        dd000ddd79dc0174ccd0d4f3a18c4525 manual/overview/entity_icons/b_spawn.gif?threewave
+      119       1d6f904e1aaf830bed2d2e13bd6cc932 manual/overview/entity_icons/chaingun128.gif?threewave
+      115       0856374b6e45ca43caeb16439794004d manual/overview/entity_icons/doubler.gif?threewave
+      118       4288063f23740a92531a735d2f799c9d manual/overview/entity_icons/envirosuit.gif?threewave
+      107       02101964d9984433ccdef48e7256de4e manual/overview/entity_icons/flight.gif?threewave
+      119       2789162ea83b8edce42a64615949de64 manual/overview/entity_icons/guard.gif?threewave
+      90        5a3045091d2e1477270a4e5a48d4130a manual/overview/entity_icons/haste.gif?threewave
+      1436      cba1712dffe74d2693876d113730a5e0 manual/overview/entity_icons/iconf_blueflag.gif?threewave
+      262       3e1824b59b5e62c41745d646ce07e7d0 manual/overview/entity_icons/iconf_neutral1.gif?threewave
+      1011      21d7a825b9bcb1dbdb924e6e59561b4e manual/overview/entity_icons/iconf_redflag.gif?threewave
+      129       64e147ee127a6cb986ecf5c67259b46f manual/overview/entity_icons/iconh_mega.gif?threewave
+      92        7b88712c536229c5857633c5141e6450 manual/overview/entity_icons/iconr_green.gif?threewave
+      93        77dbdf8cd7770802f96fd1db59179f57 manual/overview/entity_icons/iconr_red.gif?threewave
+      92        19cad67511cf0fd17359a9552c842082 manual/overview/entity_icons/iconr_yellow.gif?threewave
+      117       567915a861c422d35d4d8a15829ea456 manual/overview/entity_icons/iconw_bfg.gif?threewave
+      94        dbb9782bbaf3aa85577f82668241a8bc manual/overview/entity_icons/iconw_grenade.gif?threewave
+      107       abac28584aa4da8ef90e57cd61b1b34c manual/overview/entity_icons/iconw_lightning.gif?threewave
+      106       c6d796c11970a1c6bde80f1ce5611ba4 manual/overview/entity_icons/iconw_plasma.gif?threewave
+      104       ce0392f7d80f2ae34cae2545a32d825d manual/overview/entity_icons/iconw_railgun.gif?threewave
+      98        86d3db920ad3b75386e382c3e28df002 manual/overview/entity_icons/iconw_rocket.gif?threewave
+      133       eabf4b82facc6d3a14f5ad9f4d176ddb manual/overview/entity_icons/iconw_shotgun.gif?threewave
+      108       47c3644ec21b92652bb0a505ba9780dc manual/overview/entity_icons/invis.gif?threewave
+      106       7e1dd48a280b7f41cc3ac9e85d2e7adc manual/overview/entity_icons/invulnerability.gif?threewave
+      122       a976a2fb0e44e0dc7a61879fa50c5695 manual/overview/entity_icons/kamikaze.gif?threewave
+      100       e88baad3fd80ab828245944f24b04bbe manual/overview/entity_icons/medkit.gif?threewave
+      89        c0cb5bf7c48d457a53f11bbf16cc437a manual/overview/entity_icons/nailgun128.gif?threewave
+      105       252ca5d8d31824e54a8d350ac22a0c51 manual/overview/entity_icons/proxmine.gif?threewave
+      119       c789e74fbd6dec27565bcde8eadedfbe manual/overview/entity_icons/quad.gif?threewave
+      80        408907f1f423b5193e97cd701863bb0d manual/overview/entity_icons/r_respawn.gif?threewave
+      70        777d4804ea53596a443ea108e08287c5 manual/overview/entity_icons/r_spawn.gif?threewave
+      104       703a38e6dc1d552643e9c0d9c6e97cfd manual/overview/entity_icons/regen.gif?threewave
+      119       aed25546e87dca76e8c99603e8b5bbd8 manual/overview/entity_icons/scout.gif?threewave
+      170       d80ff44ebeb3c614a96ba60c09055a9c manual/overview/entity_icons/tele_in.gif?threewave
+      143       bb2a71d163d98ed0d2b45469cd64625c manual/overview/entity_icons/tele_out.gif?threewave
+      99        85109011a6bdb1af7023a0dc0ac8aa6a manual/overview/entity_icons/teleporter.gif?threewave
+      43        6d22e4f2d2057c6e8d6fab098e76e80f manual/overview/entity_icons/transpixel.gif?threewave
+      10713     145fbc023f2ae49e8e3b67961083e5ea manual/overview/iconmanager.js?threewave
+      17160     cabb9db80c4ac15d553024b54935e0c2 manual/overview/index.html?threewave
+      301       95698b98d2117a4f68777c3b7d86d743 manual/overview/index_graphics/alert.gif?threewave
+      789       d3f9e467dceb8b0fb9ae51514aaf299b manual/overview/index_graphics/always_shown01.gif?threewave
+      480       dac791710ba23b166233d51c10863ff7 manual/overview/index_graphics/always_shown02.gif?threewave
+      155       faae8bb79bf7787abf89913c886cd1a9 manual/overview/index_graphics/arrow.gif?threewave
+      25067     cb341c9a36b72ef85736fb0e2e44a2b7 manual/overview/index_graphics/page.jpg?threewave
+      598       4288afd7d5bd455a240934850f8a85c3 manual/overview/index_graphics/selectable01.gif?threewave
+      658       964ca28c385f66f9a2111dca0c4711bf manual/overview/index_graphics/selectable02.gif?threewave
+      948       9e57d2ec8643a7c6b66283ef8cca313a manual/overview/index_graphics/selectable03.gif?threewave
+      321       e25751f2202367adca70a4a1ce884e0c manual/overview/index_graphics/selectable04.gif?threewave
+      409       61c9e9b830e5ddb214c15fb1c2556b67 manual/overview/index_graphics/selectable05.gif?threewave
+      10285     2ef21bbe2c6ad07d55f92aaa96aeeb65 manual/overview/levelshots/q3ctf1.jpg?threewave
+      8384      9c955743490f78cadf998ea8d466b1ef manual/overview/levelshots/q3ctf2.jpg?threewave
+      9052      c01c8a74ec1e9567e4783c76865c144b manual/overview/levelshots/q3ctf3.jpg?threewave
+      4486      51cf20c70c9673fa37c43f5401810c23 manual/overview/levelshots/q3ctf4.jpg?threewave
+      11578     9f81f91187f1ae9b28548fcaab14ebb1 manual/overview/levelshots/q3w1.jpg?threewave
+      14497     13a20b9e9668cbe7500fb600eb77cdcc manual/overview/levelshots/q3w2.jpg?threewave
+      14272     8c99aea94c06734a36c0e5febee1a391 manual/overview/levelshots/q3w3.jpg?threewave
+      15082     94a22a68f6716e4e7c9320d23e8ba62c manual/overview/levelshots/q3w4.jpg?threewave
+      14543     1d78f43d20eb91a5dada69c45a05ee25 manual/overview/levelshots/q3w5.jpg?threewave
+      14075     95d13b51b43f3b0f995f61c3db555f6a manual/overview/levelshots/q3w6.jpg?threewave
+      15253     147c01c84c26fd7b31d16671c753d691 manual/overview/levelshots/q3w7.jpg?threewave
+      11174     f946198f46d053368c5320996d0e22f1 manual/overview/levelshots/q3w8.jpg?threewave
+      14015     ebc757d61f53402fe1bd59ab719d0fbb manual/overview/levelshots/q3wc1.jpg?threewave
+      16013     79fc7c38ad5e5e76c5d58b0d44d21b9f manual/overview/levelshots/q3wc2.jpg?threewave
+      15308     8f593e063147c4a13c4c91768679e755 manual/overview/levelshots/q3wc3.jpg?threewave
+      15386     fc5ddf2f7a31da03a1305f5136e322a8 manual/overview/levelshots/q3wc4.jpg?threewave
+      13745     c284179f60bf8975cb792c5614d1f33d manual/overview/levelshots/q3wc5.jpg?threewave
+      14562     19590ae6ae6be0a7f6f16ebf946cf2cf manual/overview/levelshots/q3wc6.jpg?threewave
+      14153     3ac4203cbd0c1902e58e60fe042153a5 manual/overview/levelshots/q3wc7.jpg?threewave
+      15345     df65599ec1041d8debc28a9fb768dc65 manual/overview/levelshots/q3wc8.jpg?threewave
+      14133     c4cad200d29144fec782fe0a9bd575ec manual/overview/levelshots/q3wcp1.jpg?threewave
+      17208     8d305fd5ac19ebe7363bfbba24d32f00 manual/overview/levelshots/q3wcp10.jpg?threewave
+      16891     9e19af2123bb60f6640a109ce605cf85 manual/overview/levelshots/q3wcp11.jpg?threewave
+      15133     0f9a020374db230b6e398fc4a65ae6c9 manual/overview/levelshots/q3wcp12.jpg?threewave
+      14814     766bbbebb6e6732c136b350b96099c5b manual/overview/levelshots/q3wcp13.jpg?threewave
+      15299     0ded1478afa5f654b9244250235af179 manual/overview/levelshots/q3wcp14.jpg?threewave
+      17792     f928b8b1999b8e9f63027ea4e692ae07 manual/overview/levelshots/q3wcp15.jpg?threewave
+      16470     8f4a6804f8fd54e459c2b49e5a80e112 manual/overview/levelshots/q3wcp16.jpg?threewave
+      15634     ed7668986bcb6ef0c86936b01befe206 manual/overview/levelshots/q3wcp2.jpg?threewave
+      11991     c8ac3e799e617a2e95a16a88ec162301 manual/overview/levelshots/q3wcp3.jpg?threewave
+      14123     3cc80d68ecd1d1f285859e4a875fc876 manual/overview/levelshots/q3wcp4.jpg?threewave
+      13585     09e721ef76c61b06440d61eb26171c98 manual/overview/levelshots/q3wcp5.jpg?threewave
+      13927     8aa6a7a72563b48edd7b9a9355564f2c manual/overview/levelshots/q3wcp6.jpg?threewave
+      15477     be597d9c34997ba1802e8385f1830f37 manual/overview/levelshots/q3wcp7.jpg?threewave
+      14138     b1842b7bfd46c1c8cf43015f47e1189d manual/overview/levelshots/q3wcp8.jpg?threewave
+      16115     6213eb0177237ecdb83aacfb84a93ae7 manual/overview/levelshots/q3wcp9.jpg?threewave
+      16272     eec98b5b9a2d87c070fe0fc9d264084f manual/overview/levelshots/q3wxs1.jpg?threewave
+      15360     e3657c89ffe316e23c9489f992d85454 manual/overview/levelshots/q3wxs2.jpg?threewave
+      10524     119d6375d3f15694bc1d6e28425a8cee manual/overview/levelshots/q3wxs3.jpg?threewave
+      60162     03d9a0f1773e066b4234bba74a9c0715 manual/overview/overheads/q3ctf1.jpg?threewave
+      100602    0fca05b2071d243144d652e964d0e57b manual/overview/overheads/q3ctf2.jpg?threewave
+      116656    c09ad908012c3e6d7f9bd25c6498298e manual/overview/overheads/q3ctf3.jpg?threewave
+      41382     aeb0d39cadd05e2051970374c044164e manual/overview/overheads/q3ctf4.jpg?threewave
+      123593    8b56d4f84747d126b793a085bc99c202 manual/overview/overheads/q3w1.jpg?threewave
+      136815    7fce33dc30af14480a9e58c0344f07fe manual/overview/overheads/q3w2.jpg?threewave
+      114685    99c914e7fad40ba5c7f2ca5d70f80f46 manual/overview/overheads/q3w3.jpg?threewave
+      78075     ebd730e05d0731ecf6ecfa2592b84b81 manual/overview/overheads/q3w4.jpg?threewave
+      103653    a7c28756823c29a1f91240a795f11ea8 manual/overview/overheads/q3w5.jpg?threewave
+      190603    74b805f93d410d6735994642e157ec53 manual/overview/overheads/q3w6.jpg?threewave
+      373384    bf6c3005e3cef76fdbb9aa9e405131f6 manual/overview/overheads/q3w7.jpg?threewave
+      132291    9fbf2e97915feb6c7f64f97e32fc09cb manual/overview/overheads/q3w8.jpg?threewave
+      113314    ca76955312cd4770f3050ddf6951f0e8 manual/overview/overheads/q3wc1.jpg?threewave
+      172537    0b34884098f51c285a7f49acc3fbc383 manual/overview/overheads/q3wc2.jpg?threewave
+      118035    a937b6965061dd9c0e0c1039dc149e28 manual/overview/overheads/q3wc3.jpg?threewave
+      116802    411d9a0c3319be5320c453146d63dd7c manual/overview/overheads/q3wc4.jpg?threewave
+      96978     df9d22b4cabcb8bff958a54df2cc9c18 manual/overview/overheads/q3wc5.jpg?threewave
+      119419    a9a349c44ac6556b79ddcea504c90e59 manual/overview/overheads/q3wc6.jpg?threewave
+      122952    15687ed60a971b78e0e48d5f66e68c02 manual/overview/overheads/q3wc7.jpg?threewave
+      102220    195aa5713ef22ab8d947cbb43049dc34 manual/overview/overheads/q3wc8.jpg?threewave
+      148164    f6c217a12c446962511aaa543360b9c5 manual/overview/overheads/q3wcp1.jpg?threewave
+      94896     04797def9e77dda4d85850e965df4172 manual/overview/overheads/q3wcp10.jpg?threewave
+      137895    8fb1352984cc670de3dd19a27450b320 manual/overview/overheads/q3wcp11.jpg?threewave
+      129022    e6f24934187fccae392dd35a16c542db manual/overview/overheads/q3wcp12.jpg?threewave
+      114171    32499917302bac507f541ae873e01644 manual/overview/overheads/q3wcp13.jpg?threewave
+      108007    fa86aa933ae86e953c4487d8bcaead14 manual/overview/overheads/q3wcp14.jpg?threewave
+      144483    58dfc08bd7b711af666f9bc451023731 manual/overview/overheads/q3wcp15.jpg?threewave
+      230982    e67d73af55b7630043685263e1da1b70 manual/overview/overheads/q3wcp16.jpg?threewave
+      216375    6748e3f8c4b65078d1f1f9b9baf8a389 manual/overview/overheads/q3wcp2.jpg?threewave
+      155665    35f67f06e762c37627cb8d6a12b79a56 manual/overview/overheads/q3wcp3.jpg?threewave
+      114448    c92ab13f8cc642800bde25a0aab50ea9 manual/overview/overheads/q3wcp4.jpg?threewave
+      96897     6f3c30908d364c8b89c293d310584441 manual/overview/overheads/q3wcp5.jpg?threewave
+      153256    5982cdd3d214bafb075227c430c8fdf1 manual/overview/overheads/q3wcp6.jpg?threewave
+      112504    d6f08eac2c38c2acd9f8184edcf84952 manual/overview/overheads/q3wcp7.jpg?threewave
+      167668    54ddff0c19ed1d3606905af9adc0d330 manual/overview/overheads/q3wcp8.jpg?threewave
+      149523    9ae6ed064da3068294d201aa31dc5490 manual/overview/overheads/q3wcp9.jpg?threewave
+      165967    bd509bc879fcca822844da14d380a386 manual/overview/overheads/q3wxs1.jpg?threewave
+      44261     0f21969131f9022eed8790b9691b9ea3 manual/overview/overheads/q3wxs2.jpg?threewave
+      16456     7809c22a3d6d59cc5ee4592b43a938e0 manual/overview/overheads/q3wxs3.jpg?threewave
+      705       f0d487d13bd17c322b71d2cf9ae74ebe manual/overview/page_graphics/back_arrow.gif?threewave
+      3159      1e3163d534ea7d34deae0d3dee6c377a manual/overview/page_graphics/blackbg.jpg?threewave
+      701       d71afb7c06fecd93c403c76fd0206f3b manual/overview/page_graphics/forward_arrow.gif?threewave
+      15739     4a1cdd49b3b82b66ac86cdb7c5ba7444 manual/overview/page_graphics/frame.gif?threewave
+      722       bdc00685aa17234509a800ed0c2fe3a0 manual/overview/page_graphics/up_arrow.gif?threewave
+      11532     75c2d8ed9cc93339e329546a526f2a3f manual/overview/q3ctf1.html?threewave
+      18333     db1e22270f70314481aef2492923600c manual/overview/q3ctf2.html?threewave
+      16067     4483fa9b9422155937e59696c5f420d5 manual/overview/q3ctf3.html?threewave
+      11805     64d62c06c4b734892cf958833896da32 manual/overview/q3ctf4.html?threewave
+      26159     c403c3872a4d0f7f560cdf0f6977aabc manual/overview/q3w1.html?threewave
+      27445     95adaa92368a8652997c8888578da92c manual/overview/q3w2.html?threewave
+      23241     b6e42701e098ce12d78b2ec24a115462 manual/overview/q3w3.html?threewave
+      21464     bfedd1ae02f4eec957255cca37a5a3b7 manual/overview/q3w4.html?threewave
+      23034     6fde2a100f35a329507be1833cb76948 manual/overview/q3w5.html?threewave
+      33644     9d72d7a1e1c8e80fb35676ab100519a4 manual/overview/q3w6.html?threewave
+      28381     a8d45a112de010c7e153b8c85c8c5e15 manual/overview/q3w7.html?threewave
+      28110     c637e68f2dd62d49d1d6ef08a4ce4a45 manual/overview/q3w8.html?threewave
+      21118     35939b078bd3c926cf3955418b8c430b manual/overview/q3wc1.html?threewave
+      21777     9e5edcd57f1978c9b713bc52d343d53a manual/overview/q3wc2.html?threewave
+      24721     e55f4f941855b88f47abdcbb25e92d38 manual/overview/q3wc3.html?threewave
+      26148     b1befb5fe0f8fa8bc0a2e7c60a33de4b manual/overview/q3wc4.html?threewave
+      24381     1fc1763bf07fe1b15d2d3524a49f3e4f manual/overview/q3wc5.html?threewave
+      23404     9c7d853fe287d92f18b40d01d7c83cba manual/overview/q3wc6.html?threewave
+      25995     7ae1f86bab4dfdc156266b69ae5c72ce manual/overview/q3wc7.html?threewave
+      20138     76feb058a716b2e5714c1fbfa45bb045 manual/overview/q3wc8.html?threewave
+      24373     ebed438f2a3d175356404777589ab174 manual/overview/q3wcp1.html?threewave
+      22331     0b2d6d00f2b07ee8b1bcebe17122c62b manual/overview/q3wcp10.html?threewave
+      22614     7e6cdeccfe45e44363a8d3d8f2bd7be9 manual/overview/q3wcp11.html?threewave
+      18153     76f59acf9e3e0bc16ded7d7a0135f6ce manual/overview/q3wcp12.html?threewave
+      25058     26fe1c27761ca20e3fa93643b40ee6d3 manual/overview/q3wcp13.html?threewave
+      24372     41bcc791baca718b945bd1ad6dc3e436 manual/overview/q3wcp14.html?threewave
+      21903     9876ac5ffa6a5c173a11c3dbf2fc41e6 manual/overview/q3wcp15.html?threewave
+      21966     80516dc4d25ec58dd2ac49d7ae18f14e manual/overview/q3wcp16.html?threewave
+      23298     e2862c9835e754c6ee65a8ed25c4a78a manual/overview/q3wcp2.html?threewave
+      22425     fa3662e559596f093804b77bc5dc9a7c manual/overview/q3wcp3.html?threewave
+      18412     4585b8417be4c016b3919358b6a2dba9 manual/overview/q3wcp4.html?threewave
+      17487     bfdb148ea29ebe3b0e2b79c230e2b81c manual/overview/q3wcp5.html?threewave
+      24219     44164b5acb9bd291257138a7c1fb03d4 manual/overview/q3wcp6.html?threewave
+      17843     135d8bbfe49f0fa30a5687274da88fcf manual/overview/q3wcp7.html?threewave
+      26521     4b8742dbda0c89798f4f011363fb40c1 manual/overview/q3wcp8.html?threewave
+      25650     d5d5845cba37e33465c427db44ef91ab manual/overview/q3wcp9.html?threewave
+      12202     321c6d1e6d69cb759f12f42bd705ce36 manual/overview/q3wxs1.html?threewave
+      16895     52e71ac206389d48281b615b70827a96 manual/overview/q3wxs2.html?threewave
+      16322     2e56d76cd057ccffdc773ccb14daf7d9 manual/overview/q3wxs3.html?threewave
+      5174      0500b673c902479883176715875586fe manual/teammatedied.wav?threewave
+      7450      d9d4464f780730027039c35db6489c18 q3w_readme.txt
+      148       f56404a985127e321e11647f46a19ee7 startserver_cctf.bat
+      205       a19f6f0ecc2599b90ab743a9ba623cc5 startserver_cctf.linux
+      148       c09ba49103a8545a951349b41ca76b7b startserver_ctfs.bat
+      205       6510148f2b860d0096566504690bf923 startserver_ctfs.linux
+
+  Threewave 1.7 docs:
+    doc: true
+    group_members: |
+      7425      17236c2feda7693e4de631972bc0d22b 17_changes.txt?threewave
+
+size_and_md5: |
+  # the Linux demo & retail versions share the same HTML
+  44950     4544496dfd7d5eee572d504d54475949 Help/BotCommands.html?win
+  49276     ff85a668d25991b99cc560e7670349ab Help/BotCommands.html?team
+  44237     bdf269853bd4e0be5af2b0faf48280f3 Help/BotCommands.html?linux
+  26406     84c3e129e85ccb39f4b99ebd3790d675 Help/DedicatedServer.html?win
+  28921     28525c0d6cd1df9c604c5252f9717852 Help/DedicatedServer.html?team
+  26797     ce8832945e3d9e8ea5cddf7c09269b1d Help/DedicatedServer.html?linux
+  1968      d6566615622ddd79366af9a4677a1a84 Help/Index.html?win
+  3626      dadc8180bf51c6966b7975cdabfbbdbf Help/Index.html?team
+  2002      54c19a25e1da7d3d103f8c7095f3ee82 Help/Index.html?linux
+  2003      078b064f2dba85d22f65a0bc14676326 Help/Index.html?demo
+  57933     9d98f77c8f88f7676f372ccd173c49d1 Help/Manual/htmlpages/arena.html?linux
+  19419     95513834756123e2d770a06fb68fd8b1 Help/Manual/htmlpages/arena.html?team
+  58986     a22d24e904c3722e16628ed8adc1a894 Help/Manual/htmlpages/arena.html?win
+  11378     c1e6f775635b318eeead90a83aca5087 Help/Manual/htmlpages/arenaa.html?linux
+  11623     101df2b09cb000d6f7733f139dd5eeb6 Help/Manual/htmlpages/arenaa.html?win
+  30646     334d800f6334f36532007d082c040d86 Help/Manual/htmlpages/arenae.html?linux
+  11112     f7c1e40bff5766638cde364dfe9e2b51 Help/Manual/htmlpages/arenae.html?team
+  31214     5e7a2ca3f972536a8a29c67b10444301 Help/Manual/htmlpages/arenae.html?win
+  24189     85bc805f5c66a9df11e6d33e62bf5b37 Help/Manual/htmlpages/arenaf.html?linux
+  20902     ce5dfa5921c708e698bf476718059f07 Help/Manual/htmlpages/arenaf.html?team
+  24646     364a4017d6f62c47432806c13d8a1364 Help/Manual/htmlpages/arenaf.html?win
+  12154     2341b6468256156875ab87433f8bc607 Help/Manual/htmlpages/arenag.html?linux
+  10924     f612595d18a841ceee946b29e4abfc4b Help/Manual/htmlpages/arenag.html?team
+  12400     6c493667712b5749f51dcbbbb4249806 Help/Manual/htmlpages/arenag.html?win
+  22773     ab1883cdc278833e2ef9c4cf220afe51 Help/Manual/htmlpages/arenago.html?linux
+  10389     5726a6cda6e935316f7b83dc00fa9239 Help/Manual/htmlpages/arenah.html?linux
+  10597     b86c8fd031931382fdec215239ff8217 Help/Manual/htmlpages/arenah.html?win
+  13524     b2500c8b17c91b070ce70dc4f6f2deec Help/Manual/htmlpages/arenam.html?linux
+  10844     19edc8ba50405633fd97a45b31a9f25a Help/Manual/htmlpages/arenam.html?team
+  13810     c9cf8d57c20619d02325fe8a7b653827 Help/Manual/htmlpages/arenam.html?win
+  36606     70f398e415400ed03a0ef7afdfb63343 Help/Manual/htmlpages/arenaw.html?linux
+  19486     588e38f6815bbb6ad45bff2f7c995d25 Help/Manual/htmlpages/arenaw.html?team
+  37366     802abe07daf0b10b20fa6c9b1b1e93ff Help/Manual/htmlpages/arenaw.html?win
+  18773     fd1bd4c29b2a927505ca0001d362710e Help/Manual/htmlpages/clanchrt.html
+  5923      e5d788a6fea8b0f9eaa4db6a55b59a5a Help/Manual/htmlpages/credits.html?linux
+  6728      3e6091bb2a60f56be5233589a2f67718 Help/Manual/htmlpages/credits.html?team
+  6045      fa2c5f0d37b49557fffb5633fd9a8164 Help/Manual/htmlpages/credits.html?win
+  4625      d60a1b37dc120a08a0e4eb21852c9d63 Help/Manual/htmlpages/customer.html?linux
+  8308      0aba0543f49848a47d4874947a66a255 Help/Manual/htmlpages/customer.html?team
+  18822     5980fc529fc18d32d9c5b56a3b0bd3fa Help/Manual/htmlpages/customer.html?win
+  9244      50d468f76f1eb329ad9fa69e8335fc33 Help/Manual/htmlpages/default.html?linux
+  9655      51df9ec7fdc2eb7af4b833b0557d6223 Help/Manual/htmlpages/default.html?team
+  9036      e111744d8edab347497544ce9045cbd3 Help/Manual/htmlpages/default.html?win
+  14179     1edb71e44cf8c6d6e9c042798047bee8 Help/Manual/htmlpages/escmenu.html?linux
+  14495     a7c938d4322df0ac7b203b01cb608a05 Help/Manual/htmlpages/escmenu.html?win
+  7870      ed2fb44cc539f31a2b8edc29a804c0e5 Help/Manual/htmlpages/installation.html?linux
+  9833      1568193560b1fc45c924ae3c30032c2e Help/Manual/htmlpages/installation.html?team
+  6921      5546d23216c137ed2f59670f16ef6188 Help/Manual/htmlpages/installation.html?win
+  6860      f1d72c9c601f57e4f0af5e543288b709 Help/Manual/htmlpages/iscoring.html
+  21480     49d75619642ac79e73b41dbc6ffe3b3c Help/Manual/htmlpages/main.html?linux
+  21934     b26512f73f712607e97761d779453788 Help/Manual/htmlpages/main.html?win
+  37833     a932cb8437b2064bebe16c9d4479b499 Help/Manual/htmlpages/mainm.html?linux
+  38553     db9162d7ac99ea270aaa0d136e0da97a Help/Manual/htmlpages/mainm.html?win
+  80819     d96dc06b66da851638a5cfba4d39ff2c Help/Manual/htmlpages/mains.html?linux
+  84643     3bd4d306d172a69bffaabe413fac8fa5 Help/Manual/htmlpages/mains.html?win
+  8834      67528b37c46bbd42c46a7c855c79c2e5 Help/Manual/htmlpages/navigate.html?linux
+  8500      584d0b395db5e9a267e879726055568b Help/Manual/htmlpages/navigate.html?team
+  9033      4b09d5803d0186e82034a587c45163a6 Help/Manual/htmlpages/navigate.html?win
+  6367      7585f8e3e5a857a19c739e1f7f48a74c Help/Manual/htmlpages/overview.html?linux
+  7101      af2d6b173627f6ed13b5368c786b5ae4 Help/Manual/htmlpages/overview.html?team
+  6528      aaddd68d906c72918c27b5bf8ae00a53 Help/Manual/htmlpages/overview.html?win
+  24063     8e669ba62affb97b5a4b5cb9db143c74 Help/Manual/htmlpages/playing.html
+  20349     35e1ccd7465a9901eba96dbe9baece50 Help/Manual/htmlpages/prac.html
+  456       f49879c05915d1265afa45f79afd5dde Manual/index.html?linux
+  525       86d8424657f8864173ef8e43f2f7841a Manual/index.html?win
+
+  11491     8e966fad82e57ba8bc812020f2993812 Help/Q3A_FAQ.html
+  1119      5df9a70f7a694ae37d8e502d90c9cfee Help/Quake3World.html
+  9169      4d316611444c981ff1b8d9f06314e669 Help/Scoring.htm
+  17972     c3146abaaff7f714c8fde3a04e2fab8e Help/Readme.html?win
+  15821     7e0ed2c3a61f2405a209aab86ead8a78 Help/Readme.html?team
+  13845     e7306d73bb92768e5d76697894134dca Help/Readme.html?linux
+
+  5686      8f9d6ec0fe273440a205e7362f4b3851 Help/Licenses.txt
+  42572     7133c2cc6e739b080d271ad18964d282 Help/Q3A Comm_expl.rtf
+  13578     417ab5368e83f7464a5f07fe4c470beb Help/Q3A License Explanation.rtf
+  21415     aa4d3ac8f85cd202eadf9de0c07af67d Help/Q3A_CELA.txt
+  28847     18b7f9f88199ea77c7532699128913b5 Help/Q3A EULA.htm
+  14784     41de5262259c960b80a2e34fbef8a5ef Help/Q3A EULA.txt
+  30480     e74300fd0f5d4766d3d8cbd57774b7de Help/Q3A_EULA.html
+  9958      124cd297370aa2cc9b42be239d19756c Help/Q3A_EULA.txt
+  14411     7382ad04f3fd168a344a45926fd3bd24 Help/Q3A_EULA.txt?loki
+  38400     e543e0eb0a854ca45b77c32b66eb7683 Q3Team_Arena_EULA.doc
+  31863     122d00426631a50b67f02bac0e2fced0 Q3Team_Arena_EULA.htm
+  15686     e6b2b6202057fff10557ff9cc38060b7 Q3Team_Arena_EULA.txt
+
+sha1sums: |
+  7d305eed3fc896c874697278ec0fb746690e04d0  linuxq3ademo-1.11-6.x86.gz.sh
+  9d588ea65e92944d3e23eeb6ec08f1dd666f4658  baseq3/pak0.pk3
+  0be8c392b0237304fd823206d7b6ef72e0f656d5  baseq3/pak1.pk3
+  507a86bdf8e3a8315f66a6b638fe1cabefd44425  baseq3/pak2.pk3
+  8a8719837537b511f39c616e50918f2d1da4686b  baseq3/pak3.pk3
+  d9b27a8e573dcda5dcb286a0e12e82af769c9d8b  baseq3/pak4.pk3
+  a6ba9930c5cec6ba7431f6d8750426c221d7522c  baseq3/pak5.pk3
+  5716d9b9099067549f46ca77cf2cc7f8c0f498da  baseq3/pak6.pk3
+  c20d9301aa833baaffed2194be46c89c42b5b4d1  baseq3/pak7.pk3
+  657e2d95041ca37f7cfb23fa23850d0aad09e26c  baseq3/pak8.pk3
+  f34711efdc2de9ce9283f7b0eb4cd6fd40926fb0  missionpack/pak0.pk3
+  ce4b4cbee92a84479e620c2ca178aae7358576e5  missionpack/pak1.pk3
+  ed74b17a12ed8627ce9b15aa80487e90c65cf01d  missionpack/pak2.pk3
+  50adbfade3d9342a6ab75004e0013557243a30a5  missionpack/pak3.pk3
+  88adb5bc39b8c549ee63238411056f1fea285208  botfiles/fw_items.c
+  0591e9303ed6c4aace82c42193501afd66e2000b  botfiles/fw_weap.c
+  e73b4da56f22e13e70882e82cf7583bdb027390d  botfiles/game.h
+  8d18da5a771348c701f28924dc692d35575cbe14  botfiles/ichat.h
+  815d31f408bd2f0c0f38a8e5b14016b3a5b01762  botfiles/inv.h
+  a517901ee09e6e351c0eacf6559671fe4565395f  botfiles/items.c
+  e3752557828972a8b96761d27a3b88e69c6a4fba  botfiles/match.c
+  d1c7501697d51d25054515ff072ecb1b65b46aaf  botfiles/match.h
+  68b6d169ad86566aec4983f6785ee8df5b0db535  botfiles/script.c
+  18907b89315a4fed8dfeeda5c0fa2d8aefb7e146  botfiles/teamplay.h
+  9ace4754e101c089e3e0c5ff129218b0be2a77ce  botfiles/weapons.c
+  17db27de25f6342603fdd93d9f2de4344db00800  gfx/misc/lightning3new.jpg
+  17db27de25f6342603fdd93d9f2de4344db00800  gfx/misc/lightning3newnpm.jpg
+  a9ac566474132775f989fc73cd3c5b98ec285db3  scripts/lightningnew.shader
+  4f0bba76b422e2f4541d2ee1958c6e071115acfe  vm/ui.qvm
+  21fa029bd1b115e510c2ca1bdf89977e4a04265b  vm/cgame.qvm
+  4637d68985c838385919523101d575f173ee1ad8  vm/qagame.qvm
+  1976ee8b604f928a1ed38f5646d04a62355f3e8e  demoq3/pak0.pk3
+  a55a0589d77602445a499c74b04e7acc1bd74e1b  Help/BotCommands.html?linux
+  33c256b432bcb6dd8ec0df79f0621f30d20c550b  Help/DedicatedServer.html?linux
+  8c8948e92523ff04c0bd9512df6e02556d9f71b0  Help/DocsArt/Header.jpg
+  5703f32250952f3bd60689c9a0343a338b3914d0  Help/Index.html?demo
+  19c9d25a4099c077c986cd20c7e57dd6a9c0b888  Help/Manual/htmlpages/arena.html?linux
+  4e19072d57a6bac31c2a3a362f36e835b9f6d8d0  Help/Manual/htmlpages/arenaa.html?linux
+  acf00b3f564accd92d13176a3675617637d47f61  Help/Manual/htmlpages/arenae.html?linux
+  ba3eff78c9df3c3ae032d2ce2552bafe09448bf9  Help/Manual/htmlpages/arenaf.html?linux
+  c1e8aa643188b6667f5142ddd0d772d7f6ff7b8c  Help/Manual/htmlpages/arenag.html?linux
+  047efba966181eebb35d9eea1179342816ae2bb1  Help/Manual/htmlpages/arenah.html?linux
+  51bd3fcdf9493c990799cdb7fb8857c0374dc233  Help/Manual/htmlpages/arenam.html?linux
+  678461b0383fae39f2d1344f468c14e31c0c730b  Help/Manual/htmlpages/arenaw.html?linux
+  9a822b630678635d6e5f3583b7b3049ba610304a  Help/Manual/htmlpages/credits.html?linux
+  fefbb667941a39fac43b49b126dafd10ca2c9bd2  Help/Manual/htmlpages/customer.html?linux
+  c17d50a1c796ee8ad7a9839b3e021198fb0719c1  Help/Manual/htmlpages/default.html?linux
+  6552291fa6dab77a52d35da7eed6449127d27bc6  Help/Manual/htmlpages/escmenu.html?linux
+  39c59576226e36b2cde878964a90312d2fcd91f8  Help/Manual/htmlpages/installation.html?linux
+  1bb75eaa85408402738e0277956d759814efb81c  Help/Manual/htmlpages/main.html?linux
+  9e432a31af3b5a920e5600aea2c9138b18915246  Help/Manual/htmlpages/mainm.html?linux
+  a99b405c6c393da802f98644ea08295613aea4f7  Help/Manual/htmlpages/mains.html?linux
+  6fff253005839af148d7a5c4cf4abf751e3716db  Help/Manual/htmlpages/navigate.html?linux
+  7dcd995e406fbf0da2b595bfc775768a806272b9  Help/Manual/htmlpages/overview.html?linux
+  35648d3931d41683e967da5aff5fa2994394c257  Manual/index.html?linux
+  430cb64d64429b4b61416a04856518b96894d6d2  Help/Manual/navart/charart/Anarki.jpg
+  37aac6fb14a4ff33555c4658d04e59f3d7fdfe32  Help/Manual/navart/charart/Angel.jpg
+  d1e8bcfb3262b0ac22fe31f261db5589b81b5946  Help/Manual/navart/charart/Biker.jpg
+  d30bdab12f71b8e62cff383ca3b4d4199d50f373  Help/Manual/navart/charart/Bitterman.jpg
+  2eb2a75b1cb019e58fc607210cebaec3ce68cc76  Help/Manual/navart/charart/Bones.jpg
+  aeec64b880c43d3e0b2fafede8bd5825533bcecb  Help/Manual/navart/charart/Cadavre.jpg
+  ae3fd2813b0d5af8d505139404d6bd4342c4954b  Help/Manual/navart/charart/Crash.jpg
+  6fd65acc77738d3fefb04f3ec78c022447eff321  Help/Manual/navart/charart/Daemia.jpg
+  718dddde7e00ff708804adcce99f3b082c78b5b9  Help/Manual/navart/charart/Doom.jpg
+  68bc40418441f76e0ecda6020da7d7e4462a8c90  Help/Manual/navart/charart/Gorre.jpg
+  a8fcfc0e68947dd116d1950ba439d5148278d197  Help/Manual/navart/charart/Grunt.jpg
+  42b53688e58eab898f0d8c54cf2c07943091f46b  Help/Manual/navart/charart/Hossman.jpg
+  0f5d3c5e3ccec775601153ebd4a6684b7fe95e77  Help/Manual/navart/charart/Hunter.jpg
+  c618044c01e4de751f272c2218fe4aeb075aa461  Help/Manual/navart/charart/Keel.jpg
+  7b2dcf52a1614b93508ca2691427114a7d9e6285  Help/Manual/navart/charart/Klesk.jpg
+  565d472b712f03cca80e9ba279539b605b322c9a  Help/Manual/navart/charart/Lucy.jpg
+  3aacb71085a686359a6182f2e5587b5f9e8a045a  Help/Manual/navart/charart/Major.jpg
+  09b75a2594c816fabc6a3b7bff5c1b6e162036d1  Help/Manual/navart/charart/Mynx.jpg
+  1c4d0459f4caccf11938dc18a9a853dc54d5e47a  Help/Manual/navart/charart/Orbb.jpg
+  ebc83d7a6c3944dd759b6063f3008b7b7587b3d8  Help/Manual/navart/charart/Patriot.jpg
+  d94dc4f6e0effccb5571be5c2a374fbf7cf05a85  Help/Manual/navart/charart/Phobos.jpg
+  ab5fd06679b3a8f63757724bfb76090c9ad8b35e  Help/Manual/navart/charart/Ranger.jpg
+  fb7012c87fd81ce23194ca4a6cfdce80c0220326  Help/Manual/navart/charart/Razor.jpg
+  4040f813a6bf16d8f8c1fd68326b2e26b6946e41  Help/Manual/navart/charart/Sarge.jpg
+  e981dd291f3daea1f92cea1dfb1aaad1fa3ee9d8  Help/Manual/navart/charart/Slash.jpg
+  f353822ff8797b20276ac9c50803f7cfd24ef13c  Help/Manual/navart/charart/Sorlag.jpg
+  ad409d87a2e4a7629f68052af215b4e5ce1d717c  Help/Manual/navart/charart/Stripe.jpg
+  385f4535166681d2e85b57c939dad85c974344df  Help/Manual/navart/charart/Tankjr.jpg
+  a14222493b4e08712ccd0b12ed69d9a11e80949e  Help/Manual/navart/charart/Uriel.jpg
+  b47589e59dc02455a3806ecf0b383824ce3bb428  Help/Manual/navart/charart/Visor.jpg
+  597469200c59f9dcd3cb84c7a6cf18d0f1975b89  Help/Manual/navart/charart/Wrack.jpg
+  a5df5f4fa3ae2a76cb096ea66f365091885efa39  Help/Manual/navart/charart/Xaero.jpg
+  7d4f834db9133eb42bd574b184e93759769a2127  Help/Manual/navart/cornerlogo.jpg
+  31f537b7db115eaf86b6a0ac5d4f20872f2f7cc3  Help/Manual/navart/cover.jpg
+  954a375a66ed126c6a281ba66a402de4aded0cd5  Help/Manual/navart/nav_01_dn.gif
+  4ed95529512163a7bdffc6e715fc23d96a9c91c4  Help/Manual/navart/nav_01_up.gif
+  8fab9e5d86573b00517b4f085001cb5cae858395  Help/Manual/navart/nav_02_dn.gif
+  41e2db0acbf1d2ca44e6168c611d146611881c01  Help/Manual/navart/nav_02_up.gif
+  a36a81b5d9e5f2130c11dae68f97fc572940405a  Help/Manual/navart/nav_03_dn.gif
+  185165b5c85df7b6fa2e136982c6142a642e2ccc  Help/Manual/navart/nav_03_up.gif
+  1b2f29910927ca792decd7c8b6b8bfbdf83e6ef8  Help/Manual/navart/nav_04_dn.gif
+  099921d9c8634ec1a968e8c3e9d0bd04d26fff68  Help/Manual/navart/nav_04_up.gif
+  f772092748032d1279c14740132d1b3e9a67265b  Help/Manual/navart/nav_05_dn.gif
+  ad536b080ea005d13bdc35510fa62ee62176830a  Help/Manual/navart/nav_05_up.gif
+  0892f1af92c833348f0ade82e4ed094e346d19e8  Help/Manual/navart/nav_06_dn.gif
+  b101b76889405c18ed8bbe794ccbf6155b27044b  Help/Manual/navart/nav_06_up.gif
+  dd2652bdcbfc7ff895f59fd164bebf6ad565abc2  Help/Manual/navart/nav_07_dn.gif
+  0294abb3220c8935f151d00f2cf4e4990a6de715  Help/Manual/navart/nav_07_up.gif
+  df326d60d178a8e044fec470e5efc86f3c19ce24  Help/Manual/navart/nav_08_dn.gif
+  445cb1ed51fd94319e3286ba2f84ee42ba551cfa  Help/Manual/navart/nav_08_up.gif
+  26cfeef16499b36f829908f4aa73d0854a68f3ca  Help/Manual/navart/screens/acceler_l.jpg
+  25f89d96d8bcb092f94a5d2497de39f16e231cb8  Help/Manual/navart/screens/acceler_r.jpg
+  564d1ac9871eef4f265ad6f71c73402baf6863d7  Help/Manual/navart/screens/bounce_l.jpg
+  666eb0065225cdff47ff6e30c5935012cd4d4995  Help/Manual/navart/screens/bounce_r.jpg
+  e31c9fbd53eb8b8c554355d0f5e6dd76f68955d8  Help/Manual/navart/screens/captureflag.jpg
+  d4ae441857db615734ffebf3f10b4292409f1d51  Help/Manual/navart/screens/controls.jpg
+  8d59664ca68688d0046b503fa105d3a58fab75f9  Help/Manual/navart/screens/create.jpg
+  91ae44c0e7990ae67dba185246d1a189d2605da5  Help/Manual/navart/screens/doors_l.jpg
+  4cb1d9109a92942eae57810b8fc5effaeaf8aba3  Help/Manual/navart/screens/doors_r.jpg
+  27c228d49690ea90298d5d9d939a293345553d40  Help/Manual/navart/screens/escmenu.jpg
+  45bacf6a3dc5301e62e81d3a47439514b8e75d09  Help/Manual/navart/screens/fog_l.jpg
+  cbaaa1dccd97d62281f7a025705e188f8327afe2  Help/Manual/navart/screens/fog_r.jpg
+  d187f7a5803fa06332603d48b114552f29d2fdfa  Help/Manual/navart/screens/fogdeath.jpg
+  b4d50661f3ea73d17a693e40232ddf565b7a83cb  Help/Manual/navart/screens/freeforall.jpg
+  45391cf573b718abfa7caecb8eec1cb981369e88  Help/Manual/navart/screens/gameoptions.jpg
+  6035516715b7cf8ee040442630537a077ea17cde  Help/Manual/navart/screens/gates.jpg
+  ea5bebd755a6ac33344c66509e00baf2094f3f69  Help/Manual/navart/screens/graphics.jpg
+  48ab653bcd4fe9506d4b8e1e617fd0ba7439374f  Help/Manual/navart/screens/lava_l.jpg
+  8ad9997fcba961fe0fe59995d22bcbf50d3feb1f  Help/Manual/navart/screens/lava_r.jpg
+  3fbde1135b539cb2d04d02fa28f5464b1c900e63  Help/Manual/navart/screens/lift.jpg
+  21db898ef06a1c3fc002cc695a2041fea6021a51  Help/Manual/navart/screens/multiplayer.jpg
+  e6380ff01ce646c71d7b2a38ce9dddbf9f45f765  Help/Manual/navart/screens/pendulum.jpg
+  1f96be92c973e4ec2667efb2b75eb1b758be2ca2  Help/Manual/navart/screens/platform.jpg
+  fec9e2be8766955806d045e803eab9401cf4037f  Help/Manual/navart/screens/playerset.jpg
+  3232c3a55ff3c28bb52fa23e28979e9bc4634d93  Help/Manual/navart/screens/setup.jpg
+  6753f9c00de0eb7bebc9523780ca9cedb740e30d  Help/Manual/navart/screens/singleplayer.jpg
+  0e7a9b9d94ea57412214598a5dda6bb63b512a35  Help/Manual/navart/screens/skirmish.jpg
+  a5f5b260701b5a346c13177bd2e84590c1b36ff2  Help/Manual/navart/screens/slime.jpg
+  f7ad46d56da1aa9de4b5aabe9b2fdec73d279f0a  Help/Manual/navart/screens/teamdeath.jpg
+  8f3e0be75f3d6459300e23721df3c10bb3260ca7  Help/Manual/navart/screens/teleport.jpg
+  8c71191cea6904417088bfe3e95e46c9edee3b0f  Help/Manual/navart/screens/tourney.jpg
+  d4739b3b99a5d961cc22650e744faa6a4d01447c  Help/Manual/navart/screens/trigger.jpg
+  b25d00a443b0227a2803d9e192012154d02a10b3  Help/Manual/navart/screens/voids.jpg
+  77a56b9aaaa3ca14ea8835009ffb20d4b875a177  Help/Manual/navart/screens/water.jpg
+  41922236926abbfca34988cfdf9583a1f633e880  Help/Manual/navart/sidebar.jpg
+  f950432a9161bed60542150082f22f0f0902fa74  Help/Manual/navart/sidebarb.jpg
+  d90805eb9eb7d45db1852817fcd6f5a090b36b99  Help/Manual/navart/sidebarg.jpg
+  476999865688c58f5c82a715d2ce2b6ad03b845e  Help/Manual/navart/space.jpg
+  6e36b49f8cdf10c134d7f5ab1debbba8ec20c695  Help/Manual/navart/subcatline.jpg
+  735bc8f494dba55cc7ba15b4ad29b764402c0a7c  Help/Manual/navart/subtfrag.jpg
+  a688bfb70e078f3762a931b88ed134b0985ff6ad  Help/Manual/navart/subtitles/subarena.jpg
+  d174850174f55dd062e1f1cfeb2163f3805087fe  Help/Manual/navart/subtitles/subarmor.jpg
+  2e2b52f59132acb61e613c5b7dbaeb1d1ca6d9c2  Help/Manual/navart/subtitles/subcarri.jpg
+  c08cc9ba6e85e69e776e1a9732f7a146d387f339  Help/Manual/navart/subtitles/subchoose.jpg
+  9bd726b5ecff62fc6e90ed1e638ac13189f72337  Help/Manual/navart/subtitles/subcontr.jpg
+  f793706e495376f5f16354d8bd632be7edf8ab1b  Help/Manual/navart/subtitles/subcontrol.jpg
+  c58b80ab7a66456c8c8a69c77c48901c714198f1  Help/Manual/navart/subtitles/subcopy.jpg
+  13cd7f160560b6fc1d8fcb76120881241e23f172  Help/Manual/navart/subtitles/subdemo.jpg
+  b32a93a57beab0f80c87e96b6330b705a3816a08  Help/Manual/navart/subtitles/subenviro.jpg
+  57d354dca5f3cb9207cdcb8125acdbb48a0f8aba  Help/Manual/navart/subtitles/subflags.jpg
+  efabcb4fec28fa8588f27fa97aa5eb7577cfe7bb  Help/Manual/navart/subtitles/subgame.jpg
+  75fe72119b77d31635c474980e4cdbd4bc419871  Help/Manual/navart/subtitles/subgamg.jpg
+  04d511c43a335eab255a1d2c49a477ad232657e8  Help/Manual/navart/subtitles/subglad.jpg
+  9447e689a808a09f01d200e0904d18537c6784bd  Help/Manual/navart/subtitles/subgraph.jpg
+  e2e20a74134d34a4f6f40a2a6690c862a28700af  Help/Manual/navart/subtitles/subheal.jpg
+  50338abe5e56e42a8bac2c1c2ea3d05c818f0f40  Help/Manual/navart/subtitles/subhost.jpg
+  d4de5f107448cf5764b8cf4f132913ec3cea6d13  Help/Manual/navart/subtitles/subinaust.jpg
+  f551a7b5972f23917b8bf5ba162dfbd9ea136eda  Help/Manual/navart/subtitles/subinter.jpg
+  80ce475f6b246a83cb5018c5ebb1fe1224fead39  Help/Manual/navart/subtitles/subintheus.jpg
+  d1c4d39b4f8a1411f0c5affca7688112cc44c745  Help/Manual/navart/subtitles/subitems.jpg
+  4956f127cf97c21589808c63dbb3cdc50ac087b5  Help/Manual/navart/subtitles/subjoin.jpg
+  e9bba4b0ed25a242f1f7bd2e821dc8e21aaee575  Help/Manual/navart/subtitles/subleave.jpg
+  a86ab097b0879aacc8ed32c405892aef32d68cc9  Help/Manual/navart/subtitles/sublook.jpg
+  b7493c094d416a672c34e05c45cf7f1953655a22  Help/Manual/navart/subtitles/sublook02.jpg
+  9783bc73f70faee5606271f5b531d138a93d20a9  Help/Manual/navart/subtitles/submedal.jpg
+  308e807be6724b68e417d3645b8c44c1cd96f8fe  Help/Manual/navart/subtitles/submisc.jpg
+  31ca106ef404b0da1b801e5c8dd5778009cd69b1  Help/Manual/navart/subtitles/submisc02.jpg
+  4f0507e6ad978c35f45a2194b4c93d757f78ca23  Help/Manual/navart/subtitles/submove.jpg
+  92306ac374865568b7566edce443f4bd563b3e4f  Help/Manual/navart/subtitles/submove02.jpg
+  3df1a5c516b78679ed3d71cbdfe5e269c80f39b4  Help/Manual/navart/subtitles/submulti.jpg
+  f0e349d65098eb294270814d790a775e991971ff  Help/Manual/navart/subtitles/subnews.jpg
+  4638825a345ffdb7401003b6fa7447ad1b37e9ba  Help/Manual/navart/subtitles/subplayer.jpg
+  3ef0482618a5415fcd7a50bc6785c7216380ac44  Help/Manual/navart/subtitles/subplayer02.jpg
+  dfde733e4d3f17b5035c11f525808651aa6dd594  Help/Manual/navart/subtitles/subpower.jpg
+  5718d078a824e91fc9d5230e246439477bf76278  Help/Manual/navart/subtitles/subquit.jpg
+  e906fa1bc87df2a831a055219f932a4f03cb25e0  Help/Manual/navart/subtitles/subquit02.jpg
+  0e6eddf86e3f34b742c139ae01a98076868607d5  Help/Manual/navart/subtitles/subreset.jpg
+  3ca0b9ea8330e68fa2ecc84bf8836258fc48b64d  Help/Manual/navart/subtitles/subserve.jpg
+  8c8141a58934cd099a65ee1b8368032a04e5e02d  Help/Manual/navart/subtitles/subsetup.jpg
+  d553b3fb659c49ee793ccfd106603abd7352a145  Help/Manual/navart/subtitles/subshoot.jpg
+  e26f7d790bab822a09c62364d05460f46badbcd3  Help/Manual/navart/subtitles/subshoot02.jpg
+  863d2ab72e1eb100869f52b56410a04cd7285a4c  Help/Manual/navart/subtitles/subsing.jpg
+  b172dfec7f1ac73bcf8be9f8f6b5afac51960acc  Help/Manual/navart/subtitles/subsyst.jpg
+  9716c8c30be32eaa2b9ff88a988a786099efc79f  Help/Manual/navart/subtitles/subteam.jpg
+  6854cdfba12b119892f83f56cf3d59f2fa5b9464  Help/Manual/navart/subtitles/subtstruct.jpg
+  3eb1f3d01446b179cae058bd9d2b19a1a758a8d9  Help/Manual/navart/subtitles/subweap.jpg
+  95ffcce80800d03fc5f4654f8ec07d7e9bcaa087  Help/Manual/navart/titlearena.jpg
+  ae2ab467ea6d071e2e2dbe89e477f61509ecb10d  Help/Manual/navart/titlecred.jpg
+  e288cda087ac5f006657625ffd925e9026308b76  Help/Manual/navart/titlecust.jpg
+  1ca42b3fdb4a91dbcfc0f12bc930d732af7f1a0e  Help/Manual/navart/titledef.jpg
+  b411f6354eb00bec7a7b945a499aa4a3bace31b3  Help/Manual/navart/titleesc.jpg
+  769df54a751ad6f6eb20bae70eefd524ad9e7165  Help/Manual/navart/titleinstall.jpg
+  bcf4288bed9414be4862a62bc25e3a03324d914d  Help/Manual/navart/titleline.jpg
+  95a3b9e301529765658151b24dfa3efc67171cea  Help/Manual/navart/titlemain.jpg
+  715f21e527f54824ed15fd7f2630cfdfe39e7977  Help/Manual/navart/titleover.jpg
+  32d3376639fa5b17f370a362ceb28d57de4afd5f  Help/Manual/navart/weapons/BFG-10K.jpg
+  a3dc680263c45ae387bd3f7efd0dc6417c687e15  Help/Manual/navart/weapons/Railg.jpg
+  81d13e049a4e5c7e275acf259282582c953cf19d  Help/Manual/navart/weapons/armorcombat.jpg
+  4dcd619f8c195c91d8d79479267fe6fd5d348835  Help/Manual/navart/weapons/armorheavy.jpg
+  2fc4d46969e8cbad68dfcb8efdb0ff0efad328e8  Help/Manual/navart/weapons/armorshard.jpg
+  59219d56039470d967c91c7c0f3b70b0b03703e1  Help/Manual/navart/weapons/battles.jpg
+  2ffad6171ec407cd60fb704a94f5bb35fe52c51e  Help/Manual/navart/weapons/bfg-10ka.jpg
+  b947cfe60f3c1c186536e6dded06acd19aeda735  Help/Manual/navart/weapons/bfg-10kh.jpg
+  6b9f8fed05a148af719b744e5c9f3fd4f96a05de  Help/Manual/navart/weapons/blue.jpg
+  7fec6a89a71461a09c0184f476a86c99079257c8  Help/Manual/navart/weapons/flight.jpg
+  231e4bf1ac1334801b8eeb2b0dce017647325705  Help/Manual/navart/weapons/gauntlet.jpg
+  cf78a9838389f89ef9e993bae1ed0574480ed6c3  Help/Manual/navart/weapons/grenadea.jpg
+  171806d695f7b218b5f65eb8760efe20219594e0  Help/Manual/navart/weapons/grenadeh.jpg
+  5773634fc087a9f87633ef7f5bdac367c4204b04  Help/Manual/navart/weapons/grenadel.jpg
+  816b9f4b773d11d18751f99e8d31a126fc30dc18  Help/Manual/navart/weapons/haste.jpg
+  e39ec7aed888ebc077e3c2aa8f03670733623211  Help/Manual/navart/weapons/healthgld.jpg
+  201056c2656fac1b83a9153eb86ed1ef97ba8a3f  Help/Manual/navart/weapons/healthgrn.jpg
+  914b6c76632c01ba45ccdb05b07ea9e123430d89  Help/Manual/navart/weapons/healthyelo.jpg
+  fdf57af0cfbfdc7e0da831ab50a3ddb472ad3b6f  Help/Manual/navart/weapons/invisib.jpg
+  5f347661160f464e6125bb511f41e36c8a9ddce8  Help/Manual/navart/weapons/lightinga.jpg
+  989bb52d0e8670727ee74ddb3f34eea7ba737caa  Help/Manual/navart/weapons/lightingg.jpg
+  f1f499f065f6c49912eef78807c92c8f04e5f511  Help/Manual/navart/weapons/lightningh.jpg
+  2cce2ae109cb8aba7492dcbed8223729464549b6  Help/Manual/navart/weapons/machinea.jpg
+  469a1e26e0402e9c1adda620d715731fae192159  Help/Manual/navart/weapons/machineg.jpg
+  28c9f84e5941afcf98fe6ef67f0efc67482fb772  Help/Manual/navart/weapons/machineh.jpg
+  5e79d74819a6cf42de39298a34a3c6561000d48b  Help/Manual/navart/weapons/medacc.jpg
+  cba0245f9eb65b6eeac6f3e341c7aceccbe8c802  Help/Manual/navart/weapons/medexce.jpg
+  e01c94d89d2ce6a5fe3d66c115368629f045a08d  Help/Manual/navart/weapons/medfrag.jpg
+  11e917258aa7015f34cfd07b8999b0d351b8d59b  Help/Manual/navart/weapons/medgua.jpg
+  00b1860b181c747ab5bf16c65e8131f0d4edda1b  Help/Manual/navart/weapons/medimpr.jpg
+  6ef26d1c1af8f9de6b16f562d8acb326ef5654b0  Help/Manual/navart/weapons/medkit.jpg
+  b91c367f743c80a6520f8e5a9b7b80924128203b  Help/Manual/navart/weapons/medperf.jpg
+  08636e3e9c30386f8ec859e517cdac3c5a1afec9  Help/Manual/navart/weapons/megaheal.jpg
+  081a6f5ffbe45a67cb83cbe6920c02cb908f56ee  Help/Manual/navart/weapons/plasmaa.jpg
+  f898ad2746172285c80c02180c36a8e37613e398  Help/Manual/navart/weapons/plasmag.jpg
+  a1c872ad3c63fe5f7cb028d6c22dcab2ac6af88d  Help/Manual/navart/weapons/plasmah.jpg
+  872fd5aa5a9b2924c7568b3f1602cb60e9b1d1ff  Help/Manual/navart/weapons/quaddam.jpg
+  23e5b15f48f8fdd296e59cae9529866f4956c352  Help/Manual/navart/weapons/raila.jpg
+  393200ba559fb4fdfe49844bab81e83c1c1b1c3a  Help/Manual/navart/weapons/railh.jpg
+  6db31e8a44c73d86780b9880a38ddff9066555e1  Help/Manual/navart/weapons/red.jpg
+  ebaff2396edff66a67001aac84991df0ff80cb5d  Help/Manual/navart/weapons/regen.jpg
+  52ab72103dc8a69f25db73b9a5403845a2421036  Help/Manual/navart/weapons/rocketa.jpg
+  ca000e99c9b7c2fe4361cf6268b10fec406f8402  Help/Manual/navart/weapons/rocketh.jpg
+  5da80401c27be5be372d718e339aeff3b21b884a  Help/Manual/navart/weapons/rocketl.jpg
+  469d205e1498fdce70c51c604fb2aada30ef8ccc  Help/Manual/navart/weapons/shotg.jpg
+  3546c6d7cdcd2850d8140286049d311d8ea3a9f2  Help/Manual/navart/weapons/shotguna.jpg
+  730f3ff7a815280f9d030754aa935432a892263d  Help/Manual/navart/weapons/shotgunh.jpg
+  4baa623cef246fe1fe17276bc4bb3ad08f3c2a90  Help/Manual/navart/weapons/teleport.jpg
+  0252513e9aeb0b4eda200c299e00636412a07c56  Help/Q3A_CELA.txt
+  fcae69b619846459049a05e67833424df63786a2  Help/Q3A_EULA.html
+  d82469cc8b90d38623f1a153cdac121271c650cd  Help/Q3A_EULA.txt
+  8593879d72aee066e28cff56a978a84faa031cb6  Help/Q3A_EULA.txt?loki
+  09fb42cccb8086c7feb138d4851e0ad6479a51ab  Help/Quake3World.html
+  23ad420bb65a42a10a5a9657b7746856ef71461a  Help/Readme.html?linux
+
+  a7e37ff9fd25e2bd230b858ce8b93cfcea438d81  setup_quake3_2.0.0.2.exe
+
+  bc8dbc20954bf3d02ef7bcdef377313208220843 baseq3/derean01.pk3
+  1beaa89c3616601e4043c3213dcf3a8143367b73 baseq3/q3wpak0.pk3
+  08b64e0ae7151415e55b9147c14392774f44be33 baseq3/q3wpak1.pk3
+  c3f0e8dd6899afabed5804645bc90e5af9113796 baseq3/q3wpak2.pk3
+  acdc268e852307e77dc50c874bfb41a12b354381 baseq3/q3wpak3.pk3
+  c0da5f98164006b99de7c7eddee833b590e82315 baseq3/q3wpak4.pk3
+  562c00f59a52748fe8ae6b148298a575396e1150 11_newstuff.txt?threewave
+  0c9386c1743f9e14bc92588ae59c91c585ac42c6 12_newstuff.txt?threewave
+  1ce37c3a0ff103fa02735da86125a2af8f59bc94 15_changes.txt?threewave
+  31f4e4b816adf8678e86af153b3c2f169e04285f 15_newstuff.txt?threewave
+  0abf1d7fb041be55ff273c05efbcbe179f238c10 16_changes.txt?threewave
+  f0e9395c1beb090719f9e48cb6f582a84a58ac96 17_changes.txt?threewave
+  272c3a2f70d3570e62f8a73745e24022013f0190 threewave/Aphextwin_Radio.cfg
+  7f4c3254cfe57f186ba8874df46aa9839c29e630 threewave/CPMAskins.pk3
+  046dbf1b62342e6cb90ae50f573800bce74bf270 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_all
+  0dce17532bba5049dff66084963dafde8c0666f1 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_cctf
+  a4fe2dbd16aec9bf254aef67b27f6cdfaccb42f8 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_ctfs
+  3cfff2b73df70ecfb8495f8809d756a0890031de RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_q3ctf
+  274fe9c3bd792902eb5aa46ea9c0f5db6259c730 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/RS_3W_Server_Advanced.txt
+  d958aa1071e09e93dfae0033033a1ec22a5833e2 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_ALL-TYPES.bat
+  ed982f1616c7afc02c8167014237fac149eed97d RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CCTF.bat
+  f90fee1085aba8db341c4e0290514f5780e51580 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CTFS.bat
+  32a38a167769681484a61f72367db0f082fc967e RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_Q3CTF.bat
+  7cecd7916dfcec4255c449b6eaac58a4ab92f418 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/MapList_Threewave.txt
+  d826c17d8b5593fbba0d405a661d960b255f6650 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_example_RocketSci.txt
+  91b7d8c1e289769e19acad8d44f81dcf81ce5157 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_original.txt
+  44b743e71a6a79b13797777ef0f838d018c797bf RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_alliance-maps.cfg
+  2a8d901395f5c6538a30e3935eef897003a31a32 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_capturestrike.cfg
+  0f9d89aef35d08efd57a551c7b104ef454083c60 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_classic.cfg
+  e2c53f8c92027fcd069902968965f71f0d683e0f RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_vanilla.cfg
+  d6382bbcf895571f858664f4c67ff13d02ec3dc5 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_voteable.cfg
+  3854dcc7bf7f44ea38d7fb1a18b26602195fbaa6 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_3wave.cfg
+  b583903cd77139c01d9dcc2c2bec6c8dd7c73ddf RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_all.cfg
+  024e5edee46a75d285f973ca561b54953f5be034 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_cctf.cfg
+  898255f8052faf08f0561098bcb5bd36ad0ec33e RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_ctfs.cfg
+  d83164aaf4aa5b5ea5554c6389c11bcd49ccdd9a RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_q3ctf.cfg
+  1008b4caee1dccfaa0d718f8778b68312163c675 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/RS_3W_Server_Simple.txt
+  7cecd7916dfcec4255c449b6eaac58a4ab92f418 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/MapList_Threewave.txt
+  d826c17d8b5593fbba0d405a661d960b255f6650 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_example_RocketSci.txt
+  91b7d8c1e289769e19acad8d44f81dcf81ce5157 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_original.txt
+  44b743e71a6a79b13797777ef0f838d018c797bf RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_alliance-maps.cfg
+  9e566825a0a233f47cd912c4354ef79f725caf72 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_rocketsci.cfg
+  e48427dca7325bad26589f4925459348fd0d57bb RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/server_3wave.cfg
+  ea2571ec168796354b68f4027e34a1154c0e27f2 RocketScience3WServerCFGs/MapList_Threewave.txt
+  a97880eb2a9cf82f718c7695133e3ab1f5d60dbf threewave/cctf_portal.cfg
+  cab27a70a1c6ba33bc8b438891ab1127d818fb45 threewave/cctf_scoring.txt
+  2a02e8c3b7ddef6bcdc422e97178817885c9625e changes.txt?threewave
+  b618a62624e8c1fe60c0e0865f3a4e0c3681bde8 threewave/ctfs_portal.cfg
+  3c33235facb15a9371293bd9569025508f0240c3 threewave/ctfs_scoring.txt
+  1b07313e3a9b47c7929e1cf946905252c7f81bc5 threewave/default.cfg
+  c94f47bf11137f4cefe8e432147f81fdae73df10 threewave/default_server.cfg
+  8ba582a2dcb8fab0fc4d8244c4eae797c59f9cc1 threewave/description.txt
+  92daf296135e9e3ff7056b1e306abe89547dd937 threewave/dm-portal.cfg
+  1bf3c11b66e6ded82ceaa147da2746e25d7fff8a threewave/fanconfigs.pk3
+  50dd42f7bcf8d8e5ba8ddc6d64d5afacd2dfd80b manual/1.html?threewave
+  481f327b9f51724c756607d35e32a0b67f3cb78b manual/10.html?threewave
+  dcd280c3f315b109bb948fb2b78b7b873dda4891 manual/2.html?threewave
+  e2ca372e79de1ab9b19a2f8c4863a9d4125fea1f manual/3.html?threewave
+  b67067b28752227072ea29a6be1f97726c01092c manual/4.html?threewave
+  fb71f2ff95786e4d1e91297e3a9f37508e7b010e manual/5.html?threewave
+  6261e211115d1b2aceef98bc85e0a4dc8bc1c730 manual/6.html?threewave
+  2752fb5159044c12a5fd405036de04ab00deb9de manual/7.html?threewave
+  4605f3794294feaa199b418000e49ac3a707da53 manual/8.html?threewave
+  #d603737276d6bd5973457d7208fdd7f2a3d52561 threewave/manual/8.html~?threewave
+  d5a46cbc2dd1e8651fee8f88507b54134741e9f4 manual/9.html?threewave
+  75523641a9f45fa552e0257003f4d3bbb3f6b528 manual/flagret_blu.wav?threewave
+  #68cc9271a113e6e4f54d19e72fc302ebf68e823a threewave/manual/images/Thumbs.db?threewave
+  03e8f3971b8c748a4ccaf4107591c3c866ad56cd manual/images/hznt_bar.jpg?threewave
+  0b02025dc86d6c4f9db8f69c578462bb1908d757 manual/images/lt_bground.jpg?threewave
+  2159865585986e824690bda8c2af7b53099a55bb manual/images/nav.jpg?threewave
+  f102e466b85b35b94bd744e28694acbca1deaf15 manual/images/toplogo2.jpg?threewave
+  e697125b600884b39b291963fbb620b8b72c8518 manual/index.html?threewave
+  f8d14122068a7ab3453d6c78eb3b7f7c289d69fb manual/lastmanalert.wav?threewave
+  daa8f391f0ae90029fefc7653ed114c15a923fd1 manual/overview/entity_icons/ammo_regen.gif?threewave
+  e78ee9080f2ddfde620d7d336f30b4f0b8f40f16 manual/overview/entity_icons/b_respawn.gif?threewave
+  21ba4017601e554ced1a9069c06d61e9c1ccaa21 manual/overview/entity_icons/b_spawn.gif?threewave
+  0a7633e4826439e12c6556884424643b8928426e manual/overview/entity_icons/chaingun128.gif?threewave
+  17e8b1a04fe7556317c3f9e5bbbd8351e28c6651 manual/overview/entity_icons/doubler.gif?threewave
+  16dd2fc9fbe17218fa4eef7b99b6211e037fbef8 manual/overview/entity_icons/envirosuit.gif?threewave
+  b8492c9b3e1ad0b56f8b7860653fa47a0076289b manual/overview/entity_icons/flight.gif?threewave
+  01b18ffdc04cd141ec792c51527273076534f2b7 manual/overview/entity_icons/guard.gif?threewave
+  fa162d1e4bb7d2de1dfe5a5c3db5d0722f476dc8 manual/overview/entity_icons/haste.gif?threewave
+  bf62df95f22f880fc9c07d993424907fc5b942f1 manual/overview/entity_icons/iconf_blueflag.gif?threewave
+  7678d72dd611b359b007889e99aff8b21fb375fc manual/overview/entity_icons/iconf_neutral1.gif?threewave
+  2cbac005ae6f94eb91dd297c74faff84e943f44e manual/overview/entity_icons/iconf_redflag.gif?threewave
+  fc5f09120716d0dc241f41d7b36f3f3b8f9d6396 manual/overview/entity_icons/iconh_mega.gif?threewave
+  370ba5062b4bb155461ed55c64dc17dfdcb7d5fc manual/overview/entity_icons/iconr_green.gif?threewave
+  6ec050c08b085886a6fd0900706f717b3fbdbcb0 manual/overview/entity_icons/iconr_red.gif?threewave
+  95b04dc81c8c3e1899573c77fe9cabc5b4dbb5a3 manual/overview/entity_icons/iconr_yellow.gif?threewave
+  1b45e4939f26fb5fdf39cce1eb44564dd3cc5b10 manual/overview/entity_icons/iconw_bfg.gif?threewave
+  9ef7f1b50fd0cf86f2830eebbc93d1c11031e671 manual/overview/entity_icons/iconw_grenade.gif?threewave
+  3d308d4bb3a87493533eae2bfb1f48ef8266bc79 manual/overview/entity_icons/iconw_lightning.gif?threewave
+  c165163a907ee8787b935c419ee56d6dbfbe7508 manual/overview/entity_icons/iconw_plasma.gif?threewave
+  74c7e072fb68cea2bcaa227be98cdda02d6d8769 manual/overview/entity_icons/iconw_railgun.gif?threewave
+  434caf9313be59f741ed8ca46f643d421aad064e manual/overview/entity_icons/iconw_rocket.gif?threewave
+  97e37a380a0efd81c9c413b51ed532df8e3119fe manual/overview/entity_icons/iconw_shotgun.gif?threewave
+  52a6147ba4b11aae76c87b37720b57e87a7ceb20 manual/overview/entity_icons/invis.gif?threewave
+  8286f1baea70d57ef0d347f502f42613273653d1 manual/overview/entity_icons/invulnerability.gif?threewave
+  2869177063faf8d6da65e7c9661a6e969fd425b4 manual/overview/entity_icons/kamikaze.gif?threewave
+  b58ea434bb0bf6a74ca211cb5d42edefa5735f1b manual/overview/entity_icons/medkit.gif?threewave
+  e8a53a72297af38ae97f4d0262caa5c722d76ff4 manual/overview/entity_icons/nailgun128.gif?threewave
+  ae40dbc29a4f509e3103713e68faa6e513a804e7 manual/overview/entity_icons/proxmine.gif?threewave
+  ee4afbfd9830ffddb945629d9fbeb0e28797c3c4 manual/overview/entity_icons/quad.gif?threewave
+  b8ee0e0f3fec1192e203e3508a4e9614de0f1906 manual/overview/entity_icons/r_respawn.gif?threewave
+  baff09d3e0b5b2f9a5250e353bfa8b8ce21234cc manual/overview/entity_icons/r_spawn.gif?threewave
+  803c7bb169208c2ec2d410e687f5b8ffbcf9f7fc manual/overview/entity_icons/regen.gif?threewave
+  aeed9e67d8de34bf2c1ab6f26243bce78c83bb28 manual/overview/entity_icons/scout.gif?threewave
+  961443cd84a944fce8d08edb6d598ee2c128da99 manual/overview/entity_icons/tele_in.gif?threewave
+  f2a9754e892b17e847ed58c58c3f24cbaeb1ef57 manual/overview/entity_icons/tele_out.gif?threewave
+  2eb5122c4d2a56da3a6736cf2afc384272e34027 manual/overview/entity_icons/teleporter.gif?threewave
+  b80b11203d97fe01c5597ca3be70406ea48f5709 manual/overview/entity_icons/transpixel.gif?threewave
+  3739c4964e21e585e56925e29b18e99c75b4d318 manual/overview/iconmanager.js?threewave
+  4d4b4badb4fbec6def7680c3bd4f9ec6408f4aa4 manual/overview/index.html?threewave
+  19bace9ab4c7d88a604ed13dbcf9159418de1984 manual/overview/index_graphics/alert.gif?threewave
+  e93a208f3e0efecd0aa624264d271a0bed32c559 manual/overview/index_graphics/always_shown01.gif?threewave
+  2505baece93b69b6087498add8d0729bab86759e manual/overview/index_graphics/always_shown02.gif?threewave
+  9e22662c8b6ef220871e567ad92460ce532302c3 manual/overview/index_graphics/arrow.gif?threewave
+  5f23d2d91edad73ad809a1665125ba96b35c958a manual/overview/index_graphics/page.jpg?threewave
+  77ada3e7297d5851d43d9cdcfc26e61fa4a32ee1 manual/overview/index_graphics/selectable01.gif?threewave
+  82bfbc7e4480b442c0c52a6f84d51e7709bfd002 manual/overview/index_graphics/selectable02.gif?threewave
+  37afe6b7e05695159651f0799e871f4e43422783 manual/overview/index_graphics/selectable03.gif?threewave
+  fde41732d2b88b988f04b492f43af801f3d1025f manual/overview/index_graphics/selectable04.gif?threewave
+  8a416acf22b5d49da8aa164b75524cd906be1ea4 manual/overview/index_graphics/selectable05.gif?threewave
+  6091127e751d120a1dc0b198e48529b5e70e2d93 manual/overview/levelshots/q3ctf1.jpg?threewave
+  1802660711488fbde939be2895efafb05ec7c636 manual/overview/levelshots/q3ctf2.jpg?threewave
+  a379857719092df7d7888b83e4bf3eefa347947d manual/overview/levelshots/q3ctf3.jpg?threewave
+  4e1f59fae5138486b4c49bd1ee4dffa1df71b575 manual/overview/levelshots/q3ctf4.jpg?threewave
+  df3e23578b25bb66b8d54d1a510d24048e1afba9 manual/overview/levelshots/q3w1.jpg?threewave
+  3741d5f297ee3f390ba3f6e7ce77836d5c02ce87 manual/overview/levelshots/q3w2.jpg?threewave
+  d1f6688684387f1517428da2621ad9c7a14dad69 manual/overview/levelshots/q3w3.jpg?threewave
+  e9cd4438dcd9b3ebad896edfcfd8f31b2167cb46 manual/overview/levelshots/q3w4.jpg?threewave
+  ba6e0f0464a1fd713a205bdcec131270d00c8fd4 manual/overview/levelshots/q3w5.jpg?threewave
+  d2afff7b4b9930d23451a18da38ea37ff0cdd522 manual/overview/levelshots/q3w6.jpg?threewave
+  c6eca5f3c337b7b2c62b5e73540d964c69c75502 manual/overview/levelshots/q3w7.jpg?threewave
+  6e0a9ad9ade3dedfe289d40c58d8dd8503374637 manual/overview/levelshots/q3w8.jpg?threewave
+  bdfe6e1975cd33c928b147dc44617025734214f1 manual/overview/levelshots/q3wc1.jpg?threewave
+  4aa0d698184db32e3d105377b80432aa27680ab6 manual/overview/levelshots/q3wc2.jpg?threewave
+  0d75ab26d3b0823451b9f4bfc4aa1756b1edd872 manual/overview/levelshots/q3wc3.jpg?threewave
+  3be386208d27f045c585379247c172b090062129 manual/overview/levelshots/q3wc4.jpg?threewave
+  5665218a8eb16bc97309f0256c5245622d9a9f89 manual/overview/levelshots/q3wc5.jpg?threewave
+  44703f1db20ca554ae29296946262f04423606cf manual/overview/levelshots/q3wc6.jpg?threewave
+  64c7ff85ee5de64a79d4411d7aeaf53db32ab38d manual/overview/levelshots/q3wc7.jpg?threewave
+  64608598a121386299159ebcb5145751f2ffb4e2 manual/overview/levelshots/q3wc8.jpg?threewave
+  5558a17e3acca847447afdde72e7aad123425d09 manual/overview/levelshots/q3wcp1.jpg?threewave
+  0232e59de740ea938d8621916493213e940e5396 manual/overview/levelshots/q3wcp10.jpg?threewave
+  f67e9eade457f15cc77aa6ebd3059b0675c8885d manual/overview/levelshots/q3wcp11.jpg?threewave
+  e0ae96d0840eb7d84ffb8ac563873d6e9098c654 manual/overview/levelshots/q3wcp12.jpg?threewave
+  d0c512c93431012e6628bb01190706a23b056690 manual/overview/levelshots/q3wcp13.jpg?threewave
+  b496cf0bd0a5d04f7dda3d7200c8dfcacfab85c4 manual/overview/levelshots/q3wcp14.jpg?threewave
+  a9d319151917e31269563854ba84f173e84ea6ba manual/overview/levelshots/q3wcp15.jpg?threewave
+  c5f260ba48c4ce369dc66c8af860ce7989e5140a manual/overview/levelshots/q3wcp16.jpg?threewave
+  cfc1ea5c195df170ce65baeb8c679160db2878a4 manual/overview/levelshots/q3wcp2.jpg?threewave
+  94615bdb1ded1694212b8cd8414b313e6ed1de48 manual/overview/levelshots/q3wcp3.jpg?threewave
+  92baf3b29d76cd994fa7abdf94bff8d6c44b59a5 manual/overview/levelshots/q3wcp4.jpg?threewave
+  134a8266eec0cbf172293ec47bd349ae322c8d3c manual/overview/levelshots/q3wcp5.jpg?threewave
+  18d9735da94d97cd9f5039b1fcd0db3828ef19d3 manual/overview/levelshots/q3wcp6.jpg?threewave
+  b8ddf4ec7992dff944795da5d21f19b2f320ec71 manual/overview/levelshots/q3wcp7.jpg?threewave
+  a8803e1aa22096afcf84f0443ea5f08112e96897 manual/overview/levelshots/q3wcp8.jpg?threewave
+  3ec8deba5a7a96608722c11d6414d3bd3e15e42e manual/overview/levelshots/q3wcp9.jpg?threewave
+  c52d3e4d813381e9c9a70681337289e4ca3cca5a manual/overview/levelshots/q3wxs1.jpg?threewave
+  38e953a2264c5d7c50aeb6c6acb33189727ddab5 manual/overview/levelshots/q3wxs2.jpg?threewave
+  fb10541af42d6bf1e4ebdc00750de7b6cf2b0984 manual/overview/levelshots/q3wxs3.jpg?threewave
+  c9203f9b0f144f1a723588b8667745dd7afdbf4f manual/overview/overheads/q3ctf1.jpg?threewave
+  d4d5057fd88ead4aedb5a09c6ece9a6dbb091f0b manual/overview/overheads/q3ctf2.jpg?threewave
+  9787fa595155fa583e8283f15814c00952aa06f3 manual/overview/overheads/q3ctf3.jpg?threewave
+  fbcaa673a8b4e55653652bd75eb7d65b4009794e manual/overview/overheads/q3ctf4.jpg?threewave
+  de56ff23818e002ebc2f9fc37e141702adccf33c manual/overview/overheads/q3w1.jpg?threewave
+  df11aa431ba469e789984656c7478b29c1800de2 manual/overview/overheads/q3w2.jpg?threewave
+  463e83c7a5f82008a91712d9fa322850b263646b manual/overview/overheads/q3w3.jpg?threewave
+  b6036586460c98146f6af08452246d7801f28224 manual/overview/overheads/q3w4.jpg?threewave
+  9625b8a43bc973a275905b26fe8732c56bf87be8 manual/overview/overheads/q3w5.jpg?threewave
+  7f9b18b3ffbc0f72274cb24b9647b2ae015f20d3 manual/overview/overheads/q3w6.jpg?threewave
+  525dbcc3669aa1a16fe14b26ed04797b3ecf0410 manual/overview/overheads/q3w7.jpg?threewave
+  6d7a6e6705fd35fed42e4602daea7dd1a9984bfa manual/overview/overheads/q3w8.jpg?threewave
+  9c110a228e39fc5b3ef2df0b5b71658678edcf3c manual/overview/overheads/q3wc1.jpg?threewave
+  a2b5597c6bcf4614c803c751497550514237cbd6 manual/overview/overheads/q3wc2.jpg?threewave
+  c5160aef6b582c7f62fd8ff7ca0c112cf8370504 manual/overview/overheads/q3wc3.jpg?threewave
+  a2bb954f76984d371eb53680fe06f15cb2575ad0 manual/overview/overheads/q3wc4.jpg?threewave
+  11f9277abefd60687623135284b5e204a1d3fc25 manual/overview/overheads/q3wc5.jpg?threewave
+  639827347d374822cc8349d1baee12bc73bfb54a manual/overview/overheads/q3wc6.jpg?threewave
+  ffaeeb6e314656ac5209fe1818b68324bb1cd6d1 manual/overview/overheads/q3wc7.jpg?threewave
+  07a9fa309b9096f714554f353bbe4520ac27f015 manual/overview/overheads/q3wc8.jpg?threewave
+  c9c4b8c9641d5d02f655e0bfea92e26154564f28 manual/overview/overheads/q3wcp1.jpg?threewave
+  cf1c622899a0bcfa349f0cf7143d85d591e9f2c3 manual/overview/overheads/q3wcp10.jpg?threewave
+  addce9b5c32fa08f702d98b096e7b6997b18fb2f manual/overview/overheads/q3wcp11.jpg?threewave
+  497024f35f77a895a8dfebba3347a8b168385e4a manual/overview/overheads/q3wcp12.jpg?threewave
+  bbe5ef5066df843ead875e9f3aa0f0c1a6b526e5 manual/overview/overheads/q3wcp13.jpg?threewave
+  a6a775c2059c6a17d42d7bbcc83f2bc90791adb4 manual/overview/overheads/q3wcp14.jpg?threewave
+  2005aa02e0c38b7fa9d318518807fe06ebe8b3be manual/overview/overheads/q3wcp15.jpg?threewave
+  2d750f9c3df96f31bde1105b9490e8caeb51108c manual/overview/overheads/q3wcp16.jpg?threewave
+  2f2a2a98325b95fff71af16fae959e3927c141b9 manual/overview/overheads/q3wcp2.jpg?threewave
+  539b7b2ed7a2f1e89fa0a0ca3a389ccefdb114c8 manual/overview/overheads/q3wcp3.jpg?threewave
+  66d610c8f6b86c8dcf23e7f9b2effe01508f1c6c manual/overview/overheads/q3wcp4.jpg?threewave
+  362040e093f72950ddb432ab12fac1c161fefeb0 manual/overview/overheads/q3wcp5.jpg?threewave
+  6750d85c350959cdc36e55ccb3c985d173a9fbf8 manual/overview/overheads/q3wcp6.jpg?threewave
+  b92b980673cfc9a86d5b8d21092ecb3bfb466e4f manual/overview/overheads/q3wcp7.jpg?threewave
+  54e1c0a3ff713d56822c9253e184e76d0423dab3 manual/overview/overheads/q3wcp8.jpg?threewave
+  e568de345c5f254a5e05e1350d6c61502a46a5f4 manual/overview/overheads/q3wcp9.jpg?threewave
+  a4b381cb9fc7c73c3235793c35e28d80865782ec manual/overview/overheads/q3wxs1.jpg?threewave
+  e139eb837cccd251ff51f0494b5b21b942327420 manual/overview/overheads/q3wxs2.jpg?threewave
+  a2989d15ac308be76ab561dafe40469765739fa5 manual/overview/overheads/q3wxs3.jpg?threewave
+  39e82bebde7979cc86bd864a0028bb85a0f282c3 manual/overview/page_graphics/back_arrow.gif?threewave
+  bcb7e82848011973605b39d5423cdef540050079 manual/overview/page_graphics/blackbg.jpg?threewave
+  9e622744e28c85496297c7e02cd31fd0eaa0b86a manual/overview/page_graphics/forward_arrow.gif?threewave
+  cbde318a810e2bc9bde6b46b279db13bff424c37 manual/overview/page_graphics/frame.gif?threewave
+  40df14d5d841eef57cdc091dd7dec114ee939ef3 manual/overview/page_graphics/up_arrow.gif?threewave
+  db3ec3aa7ced6206d9f57b1acbe28758927cc64e manual/overview/q3ctf1.html?threewave
+  c36b481cf31ea7ab19cb0418eb22917665f345ff manual/overview/q3ctf2.html?threewave
+  efa3b45d4f77213576399f89826ee9adfc5f3fe3 manual/overview/q3ctf3.html?threewave
+  0422586d60e106111be48fde0bba4dcdbee1ec0c manual/overview/q3ctf4.html?threewave
+  9e4f2a2c114fb549e918ec419634acf762ef9107 manual/overview/q3w1.html?threewave
+  a04c49aa0ec38373ee1ff02dfbf55f146149c6fb manual/overview/q3w2.html?threewave
+  d5b82e205e624b04d7f14cacb1f35d84055e6dce manual/overview/q3w3.html?threewave
+  d38fc518c131542a026363965540dbb4377c5c9d manual/overview/q3w4.html?threewave
+  c27c30ef85c43740ed22e8e68e02b44060e900cc manual/overview/q3w5.html?threewave
+  ddf943fd9b7410dc9cfde93b88285ec841ca6361 manual/overview/q3w6.html?threewave
+  a8602d17f03a66a76ba35dfe15b4111e8ae9cd20 manual/overview/q3w7.html?threewave
+  0cfcc2eae0686f2f8050f62323a3f8bd4e3494a9 manual/overview/q3w8.html?threewave
+  efcd2d02a68f7dd40a0a3e4131124633736f7e8f manual/overview/q3wc1.html?threewave
+  c04e8a68d2b5dfa6599950088d38ecd514b1f8b9 manual/overview/q3wc2.html?threewave
+  4983894944d28ea2081a218177038b23130313be manual/overview/q3wc3.html?threewave
+  c72a54fefa616b71015314ed966a362749fc2d9d manual/overview/q3wc4.html?threewave
+  7d9a2c6c784e0919042f437d898a041cbfa16e14 manual/overview/q3wc5.html?threewave
+  3b574efd0422d8ef679fe83ca39178743a313846 manual/overview/q3wc6.html?threewave
+  02bd059185d8cc968331717bd8d557d2dcf75a3c manual/overview/q3wc7.html?threewave
+  ee46c05c67557c5b45add8028f492ecbd8faa4d1 manual/overview/q3wc8.html?threewave
+  1328d53a28bed2fcfda14779d88ba563c2dab192 manual/overview/q3wcp1.html?threewave
+  ce3f1752073b4bb24f2a183fb82373d595e91ef9 manual/overview/q3wcp10.html?threewave
+  9fd067476f5e5572fc13222b5062386f73979269 manual/overview/q3wcp11.html?threewave
+  2b50e599721a9eda5630b453a2ace160ef5f466d manual/overview/q3wcp12.html?threewave
+  1f38fc4583eac132c962033e77f69c61b7b2a448 manual/overview/q3wcp13.html?threewave
+  85fe857e33e937bb99b2194e46ae3133104e6faf manual/overview/q3wcp14.html?threewave
+  24c5190360860b5e2c50dab6b5ad577d7f72c172 manual/overview/q3wcp15.html?threewave
+  70720ac512ace6a122a1de5a9ba55ad13c2f8b54 manual/overview/q3wcp16.html?threewave
+  6101849c9b3c55621733bace3ac3c08fab4234d9 manual/overview/q3wcp2.html?threewave
+  eee4e8bc9b2329ed41980b270d9dfcf7fe1a7011 manual/overview/q3wcp3.html?threewave
+  37e4bb4c81c96e90a48d8a969dc605964f0043c4 manual/overview/q3wcp4.html?threewave
+  c016d56ee18ab2c8672a3e7b6545cc4344843b39 manual/overview/q3wcp5.html?threewave
+  7ee6f72b0c1c55ea83b4eec8d81aef722db96679 manual/overview/q3wcp6.html?threewave
+  ad43e4402812e19976fbae30254db8ae64e1fa42 manual/overview/q3wcp7.html?threewave
+  fb91a71c9105a18502aef5a00385bd6379521bfd manual/overview/q3wcp8.html?threewave
+  0651932588340233b74d07c002a9736f114e8c75 manual/overview/q3wcp9.html?threewave
+  7ba7fc23cf9333803b49de3cd4f4744c832cc11b manual/overview/q3wxs1.html?threewave
+  1abe41738e1575c802bd4a036f398ec8835c671f manual/overview/q3wxs2.html?threewave
+  8715be9a9da5a80192d1b2d172aafee79e1bf608 manual/overview/q3wxs3.html?threewave
+  9dbf7e68a4a5022b410ffd594436e013e1a04f28 manual/teammatedied.wav?threewave
+  ce8ae0301ca5a48ade0a8b73f16b6c1133adacbf threewave/matchmode.cfg
+  91b7d8c1e289769e19acad8d44f81dcf81ce5157 threewave/motd.txt
+  319808a63c8ad6972ebb52bb37cdf2493d18e472 threewave/pak00.pk3
+  b74835fd0cec8a070338b6e46dea372acf957f1c threewave/pak01.pk3
+  e1c08befde27720ac66b8d01bd56330c99bd7b36 threewave/pak02.pk3
+  dde0dc2cd7b2eb9798925f8ecd17a499163c7883 threewave/pak03.pk3
+  9d87530ad0dbc6381036d0aa230dd290e9fa74b7 threewave/pak04.pk3
+  fb0f4f8ae7dc9ead4378298b303e699a3a1384f1 threewave/pak05.pk3
+  79b7282d5bf6468c95169e78e87ca7fba0529319 threewave/portal.cfg
+  d84bedb9a9139c2292181503c9d0aa83c21fa146 q3w_readme.txt
+  5e0a61e9bcd586035024c399c29442a38d683195 threewave/radio.pk3
+  206db1b568733a01395daf9e0eace95a10588c24 threewave/radio_commands.txt
+  432bd8906cde2b028677948b8aee6304a6033bf2 startserver_cctf.bat
+  155ac96ae73d0344490e7e37b2dbd068020874d1 startserver_cctf.linux
+  6dbfe37dd94d83f4b9c4bba2419f2611ecd7335a startserver_ctfs.bat
+  7f5bc0cb5467025bbab8662a94dafc400a497cc7 startserver_ctfs.linux
+  c1bfe4563fdb24dc3c5410a207c986588dd6044b threewave_16_full.zip
+  7ac072bc39c94bd4bd16628cf8b8b292a237667c threewave_17_update.zip
+
+sha256sums: |
+  64dee3f69b6e792d1da4fe0ac98fedc7eb1e37ea1027fb609a9fadd06150a4ec  linuxq3ademo-1.11-6.x86.gz.sh
+  7ce8b3910620cd50a09e4f1100f426e8c6180f68895d589f80e6bd95af54bcae  baseq3/pak0.pk3
+  d4ffd60b4b414c3419499e321b6f5c2e933cf082df85823ad2d6ae2f803e1682  baseq3/pak1.pk3
+  ccae938a2f13a03b24902d675181d516a431699701ed88023a307f34b5bcd58c  baseq3/pak2.pk3
+  d03c0a0e06b99f9ecca2be7389f57faed406e85f7c09b9c56afdfa53ba25e312  baseq3/pak3.pk3
+  af5f6d5c82fe4440ae0bb660f0648d1fa1731a9e8305a9eb652aa243428697f1  baseq3/pak4.pk3
+  69f87070ca7719e252a3ba97e6483f6663939c987ede550d1268d4d9a07b45bc  baseq3/pak5.pk3
+  bb4f0ae2bf603b050fb665436d3178ce7c1c20360e67bacf7c14d93daff38daf  baseq3/pak6.pk3
+  de6283ce23e3486a2622c5dbf73d3721a59f24debd380e90f43a97d952fea283  baseq3/pak7.pk3
+  812c9e97f231e89cefede3848c6110b7bd34245093af6f22c2cacde3e6b15663  baseq3/pak8.pk3
+  fdb5fe4f15f22bd270628d9b3153b733ca4548207722e768051c08c9dbff9135  missionpack/pak0.pk3
+  9818e99ba58d91f231a650a3c42559d1c5661cb3c0dfd033ef4225ba8ecdfd60  missionpack/pak1.pk3
+  6cc56de0bf7b58e30164ab487c51deb0fa7c62dbd7d0a5421a5d5aa58f31a3f4  missionpack/pak2.pk3
+  77c0bcbb61be81a389d8959b76969a801a5e589d97ab8aeb2cb7ced54f187fc7  missionpack/pak3.pk3
+  4c4d33a80822ee0d3051642c7e7d71767733723184329da7dcd5adca11148ba1  botfiles/fw_items.c
+  5338036392955948e45b00d0f1edd85b6237ffa89f377e66abac2d3782e64495  botfiles/fw_weap.c
+  b90a07ddbf0b48046a86592cdac7859db6eb7cf0c9ec96f5a2d73c45c678c0e2  botfiles/game.h
+  5d6b42cab7dd2dc5ef2a75d3d483328104565564119b76ce67ca5abd78fc46e5  botfiles/ichat.h
+  ef1950abea5c3aa5c03aace8f1b61c8c2cd5523c18f97989aef49885eed0aee2  botfiles/inv.h
+  37a79356b5d1d555e0a7c0c52570153f083178b26ca07dfe0f61f0180a259ec8  botfiles/items.c
+  6b37db4aeb1097988d3202960231397bac6cd41bcaa3e537ceb270d1fdec03e1  botfiles/match.c
+  e4aef98b91adf35d5f666b36809216734c633c66dc9f6bd6e5962ad11d665a34  botfiles/match.h
+  3780118cc704cf7837af7ca02678e369e92f8532b9257c4ae02a753a1d9bb63b  botfiles/script.c
+  31902b85473f5fb96f6959ee4e68589a7e65dba6d8fc5d90d9b91fcdc0b920d4  botfiles/teamplay.h
+  7bcda4f488426390e89d7dd01acf34f3dcb0e14aa8cfd3889dc58630b51952c0  botfiles/weapons.c
+  2c30bd09e644082677a9525fc36a29aa20ae7da888747eedb6ff6421f9e5aed8  gfx/misc/lightning3new.jpg
+  2c30bd09e644082677a9525fc36a29aa20ae7da888747eedb6ff6421f9e5aed8  gfx/misc/lightning3newnpm.jpg
+  0ec089edb5ba86edcf58708369d8d5cd6f0b3e3dc5b750331b139e5903f74755  scripts/lightningnew.shader
+  3a6fd12b889f5d35df20a09b51bf8eca46966d014be55ffad38ddc2ffb38c807  vm/ui.qvm
+  4ea18569bf56a282d26dc89eb9efcc5eedbe0b69c10182fc38446174c1e55b49  vm/cgame.qvm
+  57c52bf22e4f528c064f8af1553a7103723bab0a02276bb11eed944bf829b219  vm/qagame.qvm
+  e77abad2466f45a0a7ea018445528f9b95a0fe7789fa1abc1a7718bbf0754b08  demoq3/pak0.pk3
+  3b04c212a9cc46fdc8ef544575d7a4e6a3991d4eab72d89034aee3bd8b677b6d  Help/BotCommands.html?linux
+  43cddb56a69897b9a2199f7b5d0ceda2f8446cd7fe6b0f1ffd2f04bcc944a53f  Help/DedicatedServer.html?linux
+  6a3c25cc736e82515a6a944c2d64536c586623013bcfe5f0b955ed9c831ccea4  Help/DocsArt/Header.jpg
+  2379c1737f72cdb1c9c3a87d8db5a9b9c8124a11baec4835b1000dfc5bd224a3  Help/Index.html?demo
+  a4cebe641f34c86248bd3ba0224543bda02afbe65506dbfcdeb29b3021c77e84  Help/Manual/htmlpages/arena.html?linux
+  831d7b6f27fa02c9a74fd18e2a9e6cfdb9b1ebd63f5338f4c58bad9330f3086a  Help/Manual/htmlpages/arenaa.html?linux
+  9b69bc81debde5951adbd761dd14d748142ff8c5f1073a4df8b56ded82b1d7a4  Help/Manual/htmlpages/arenae.html?linux
+  16585554760a32dbd7454b557c708da1ceea5d89cfcbb5bdd103882c149a5d7f  Help/Manual/htmlpages/arenaf.html?linux
+  c272a1e1e4f46aa23f2be844f273f89d945f4a1fb2d4765a736b458bd1186fd9  Help/Manual/htmlpages/arenag.html?linux
+  deccec7c57ab37a5e97da707cc52f53cdecbf8155af8e0b10f650d54c0b33a77  Help/Manual/htmlpages/arenah.html?linux
+  b74d5e358ed2a82f5d26ac9c5152055546ad5986e0bbb8b72f28f729a585cd3d  Help/Manual/htmlpages/arenam.html?linux
+  078879cd182543685b5383c139d65084645fd012cfdc39c83e86de7b463de075  Help/Manual/htmlpages/arenaw.html?linux
+  4199256700a1b728f37696e76c8a345ddb6c859d85a271d7857050bc13575372  Help/Manual/htmlpages/credits.html?linux
+  bad19b63efa910865e1745676363700fa159ac56aaa2e1744f8c57149d480874  Help/Manual/htmlpages/customer.html?linux
+  45aa4d91cd32196e9dee55fb6946e4b2209fa806dd6fb470ef37df5a9a0ebc4b  Help/Manual/htmlpages/default.html?linux
+  9720847a5fe1a0a6bd7fe91c6d1152951e8f79777ad76330d18c662a179a4fc5  Help/Manual/htmlpages/escmenu.html?linux
+  b1ccd6b2adfbb9d1a7a5faeaee9dfa9ee4ecb56c5d4898cb1231050ff4559625  Help/Manual/htmlpages/installation.html?linux
+  2abd247aeba392d77038b722dcb9782b0ddf747938eb17ab46937e8c8b10647c  Help/Manual/htmlpages/main.html?linux
+  14dc43abdbcf76d6ff207a6ab400e43dcfcf6c5702ccca5184aed9487bd59cfb  Help/Manual/htmlpages/mainm.html?linux
+  696ddcbf6de96682108376117ad033353ad99ab4fa0a7001c2c7e30907f79bf3  Help/Manual/htmlpages/mains.html?linux
+  1534459b8ad5c7d8e59cb58c4f3f8d2176a0ac157e988bd990a27f135550609c  Help/Manual/htmlpages/navigate.html?linux
+  24c77d67b698d65584d74c68938c6e1e50e54d2a62ccfea63f2441b98626364c  Help/Manual/htmlpages/overview.html?linux
+  ac0d74c8d6fb177fde2893fac1dd22420cc4fcff7f1e306295e8247adabd1aa1  Manual/index.html?linux
+  245e051ee62a435d6eb9fed3ddd1a34696f17f0d7621bdc247c8383260e7982f  Help/Manual/navart/charart/Anarki.jpg
+  97b02ac9f6d6fd63fb786484e9ff602794db52d2bc500ae226f4f026858a94a1  Help/Manual/navart/charart/Angel.jpg
+  9840df31422725a42f51ebf793a6388bd270c3eddc8f161460d673e744db6f31  Help/Manual/navart/charart/Biker.jpg
+  0623ebc3db0939ba0f7a142a3446a06c96125a3eb36b631cd8bd6da32e45f5e1  Help/Manual/navart/charart/Bitterman.jpg
+  5f0652037527924353fde2aa0cc30396c430e8f4f3d45a0082c04eaba102bab3  Help/Manual/navart/charart/Bones.jpg
+  733f214a4c86173e6568ec7b95971387783b77320956c33cbfcb612d1a8fd4be  Help/Manual/navart/charart/Cadavre.jpg
+  421065b7fe0c8616b4d67eba1dcc467363cf6ba27228ead999c1e69adc3aa73f  Help/Manual/navart/charart/Crash.jpg
+  35f4feac9ad57ce46b1088e60c3ea13d14e538ee02ea6db654df7fac1963447c  Help/Manual/navart/charart/Daemia.jpg
+  50ec9cd795d84040e9e7bec4c16f357d146aded8249770621e78a3a3a9de0a93  Help/Manual/navart/charart/Doom.jpg
+  96a02268b34de13717246fe744d2fbfc2632283e00b4aa1c5b3112c56a847592  Help/Manual/navart/charart/Gorre.jpg
+  bf394b20b5ede9856a24a041397d6523820755af97b6121c5876839774961c09  Help/Manual/navart/charart/Grunt.jpg
+  184bfc82cbead1c23d22273c716341e06b91e847cf554844c1da195df93cca8c  Help/Manual/navart/charart/Hossman.jpg
+  311b480b5195ed951ff1304c2ef264a68ad87107ff1a3c0f4b4832c5bd769bad  Help/Manual/navart/charart/Hunter.jpg
+  d07be93eee940b0f03160d44fd44f7432bca0254bf406ad785c6273d5f1d3eeb  Help/Manual/navart/charart/Keel.jpg
+  8b3956b7e317ea77b71622438afb22cf0629dabc8c02a0e0eab1144aedac907f  Help/Manual/navart/charart/Klesk.jpg
+  32d1003bf84a358d493e60590b2a3f1d8f8a06629245627de1769c4f53f61959  Help/Manual/navart/charart/Lucy.jpg
+  ece2ce01b3ba71fcd9a4048b1a954674b1bc1c33eb6d74722fdbefac7a8b8adb  Help/Manual/navart/charart/Major.jpg
+  cf79c25bb6f02d65a3a00ed07de898160d0f3be49b8a93795bdb6e5d68feecab  Help/Manual/navart/charart/Mynx.jpg
+  74b87f6c0e9a2eaf6096f5ce8cf238ce2a899cdfc8c9e9d071043615be1ea431  Help/Manual/navart/charart/Orbb.jpg
+  ddbccdb388939faa2b83c663ef5f6f1f38c7d5d4d079f85a13248a1c8675d680  Help/Manual/navart/charart/Patriot.jpg
+  ea5247743cfeeaebf61aa0ff751c739920b452059036bbac6e0477297df259cd  Help/Manual/navart/charart/Phobos.jpg
+  a07e5e0218bb907d6e17fd5b99866bde376140edc5aa20f233c5fd7a9d720a31  Help/Manual/navart/charart/Ranger.jpg
+  3538d4032c5f37b1738c9909e789248ee012a09a397476dffb45cb25a5e6a28d  Help/Manual/navart/charart/Razor.jpg
+  c0309a4ac616dd661ac7e9387c4bd8a67c00b668e54e3eb43445d90cf5a670c6  Help/Manual/navart/charart/Sarge.jpg
+  030cd6d151c5c3acba7744b06c842df3f1ffac4cfe0422b391b9231b868d2731  Help/Manual/navart/charart/Slash.jpg
+  3b33ceddf29f304d4e1e5dea24f487d679d1d813f9eb5e322a816b9128986a13  Help/Manual/navart/charart/Sorlag.jpg
+  4eea147af7439887ce9ebd82610662b6a36bc22837ec0da3ae0813efb1fa01a0  Help/Manual/navart/charart/Stripe.jpg
+  8b88af03e887018fca1f41036a6001c585a04a35ce1ccc85d277b9d06a4d7ba1  Help/Manual/navart/charart/Tankjr.jpg
+  b875678e2bc14043f207d2d90672bf1226a06edea2ed57b24ec09a5abcaa915b  Help/Manual/navart/charart/Uriel.jpg
+  ff4463d66a2e61571aedbaf76a204001e5d59e834d078abd2253fa92db2fa98d  Help/Manual/navart/charart/Visor.jpg
+  7c8d1c347e0ce2041ba43800dbcb8613fa6b8dea5e5884d95e4c1be0a374103a  Help/Manual/navart/charart/Wrack.jpg
+  fc880e831a672ded27d2a13355980858c427482ee8c1a85aa79880032c13dba9  Help/Manual/navart/charart/Xaero.jpg
+  3b51f0e9a16203c89e14a7e4ad473bf209f37a0067843a1e6facad5e4e73ad3b  Help/Manual/navart/cornerlogo.jpg
+  da9e4039a9b73d211262cec935118001cfd95d68cfc5b9d2c88e786e27b68bcc  Help/Manual/navart/cover.jpg
+  710897082b27d2249a0320ccebda74f3e7daf2f4410292fdf78df5a2956b0651  Help/Manual/navart/nav_01_dn.gif
+  98faade305adcb120d7d14e794627d4ed6990e73aa01e6f0b20f3a118ed7ff1f  Help/Manual/navart/nav_01_up.gif
+  494caab4b6b383fa6005d8c5dc13094eff983d34d92c8a9f5eb1642d956b66a0  Help/Manual/navart/nav_02_dn.gif
+  b0df7771bcd8db8f1253d6c5bfdb29780bbb92457b9c1277000b5b714735f595  Help/Manual/navart/nav_02_up.gif
+  81b7b9d47984f52a1787d7c14ecc152388c2d5d509ceb03035f535982af9dd25  Help/Manual/navart/nav_03_dn.gif
+  0f88ff80fd4b32f4a041f1e1f9e07101a10d9e1ed56ae544f865d1af21e0cb3d  Help/Manual/navart/nav_03_up.gif
+  20cc03d77fa66e4216879faabf7e428f8f652afeb4ea4f1a83851de761859314  Help/Manual/navart/nav_04_dn.gif
+  d91ec403793f7db8ff7bb9f26ea902d2fc8bfda3514b794310ba6f75e301dd15  Help/Manual/navart/nav_04_up.gif
+  b844ab7d5c862d182a200736ab6582663fc0287177b695c7c74bfad2572c5c0c  Help/Manual/navart/nav_05_dn.gif
+  342e2f6b46ba44a492ea3681579db781c351f6c7ce2169136e597cb17806218d  Help/Manual/navart/nav_05_up.gif
+  8e156ce21253621d6e185916877329534c95960f50adf3d15861fe15be2fafb1  Help/Manual/navart/nav_06_dn.gif
+  0b8a87f00ff2958b4173637ee362240d0ec338e89906d00296011e53bc9006e7  Help/Manual/navart/nav_06_up.gif
+  f546f6fcea9f1d2ea4bde36c1f66e6a46fabbd67a9d1fd4adec416ff9fc89c64  Help/Manual/navart/nav_07_dn.gif
+  fac58b56fb84615772b37d23b02c9c0d0f8727f90ce8c275a00ff50dca0ca51d  Help/Manual/navart/nav_07_up.gif
+  ff45870137e10505933d41a5b6ffd4e497d2b2cbeb2b0f763a26e97f6c5cbe4c  Help/Manual/navart/nav_08_dn.gif
+  f8c6c147465e774f33ff6ff519c6ee553b9b696b88ee6e490783f043b34e0003  Help/Manual/navart/nav_08_up.gif
+  8caf7c1d1ab2d53d94054d8aea131f1f9d45f8ea2357cc31d6c253d9bd1a3775  Help/Manual/navart/screens/acceler_l.jpg
+  208641747201fcee4c0094f412e931b2b94f071ed3a7a301a3dce985a2711977  Help/Manual/navart/screens/acceler_r.jpg
+  a377e60a34a19f729316600d26514e0913af4e09cd7e664da3c11903d25aa58a  Help/Manual/navart/screens/bounce_l.jpg
+  2995596619f230053ced2447eb9d09b359b12a08156e953c9ded9aead38432e5  Help/Manual/navart/screens/bounce_r.jpg
+  197b72c6af3e0716276295d5232ae403da3e337315664ddaed02dd0bed264727  Help/Manual/navart/screens/captureflag.jpg
+  206ece074fa05c26e6f3d7aa585590cc5b13a74f43f4b664c8cc58a2ff32f2c7  Help/Manual/navart/screens/controls.jpg
+  31db09abfc7d7cddb7e795c599442db5abe63d7e35640d8576e35113818eb2d0  Help/Manual/navart/screens/create.jpg
+  c88b7ece4311f56376cc61fa0a4deb9f69b464dd890505838454d6235db7e857  Help/Manual/navart/screens/doors_l.jpg
+  2da6d20d361f69094bd60c93073c746f3454934a0a799427bd263019738e4e75  Help/Manual/navart/screens/doors_r.jpg
+  01a9a0cc02b17070742992f187046da95412bd48490a7f9e0996768d53ce1bba  Help/Manual/navart/screens/escmenu.jpg
+  178215dafc0e9c7716db2e5bc711242472f8e4c3c0682683e8cf5d87ecbad5a1  Help/Manual/navart/screens/fog_l.jpg
+  d6e1013bfe3fe938ce29364646e3cf79b76a64fcd792d22f72745adf0e0d1d5e  Help/Manual/navart/screens/fog_r.jpg
+  e01d7da7db7bac139ca36be986acd76b4f860b8bbc8386af58b52740a5940a78  Help/Manual/navart/screens/fogdeath.jpg
+  d93227b6cc3748af408153aee268837db905f8d0060cc90b1350fc5f25026c2d  Help/Manual/navart/screens/freeforall.jpg
+  ff123fc48d84269205307b4bfbf9fb4d028babf63e47d42fcbd1ce1307efee04  Help/Manual/navart/screens/gameoptions.jpg
+  1de54b4c74dc80dc96ef6f909a524f43c59c54ba0f64bb9edbf82401ba19ddba  Help/Manual/navart/screens/gates.jpg
+  6144476f9be580193969e08283d5f064af15c6a51692d3fc45b72babfd9e1fd9  Help/Manual/navart/screens/graphics.jpg
+  e79606867491d6073713e8042fe950e830f460e6c716a3478054c393501193a8  Help/Manual/navart/screens/lava_l.jpg
+  107368bd2d06d6cd6298403c018cc4036cffb05a46f2bb0ba585af33ec295bd9  Help/Manual/navart/screens/lava_r.jpg
+  b97a6c93efd1696bbd71f284f58ace63a8524ada2833f52f3b187f278c1efc5e  Help/Manual/navart/screens/lift.jpg
+  bbbebed9ad7e4be262739ac2a4be622ff0823a6cd1742b8e61690362c3a4f13b  Help/Manual/navart/screens/multiplayer.jpg
+  04b87eb83e73757d4fe275008ee646ba0a3eaa2cad3dc69c6e5fe8a41266e2b6  Help/Manual/navart/screens/pendulum.jpg
+  5db5cb0afba13856ba66f2acd8c960a69e986164766dd037d83def853a9e5fd7  Help/Manual/navart/screens/platform.jpg
+  00fa4622d4b4310afc91c01aa644fb76d0eb21446577f5e8698ad91c353dfdf2  Help/Manual/navart/screens/playerset.jpg
+  b4130648a6e6b6c16c676e70ef086dd0ff43e71f7625e86cb899425f5c5c4697  Help/Manual/navart/screens/setup.jpg
+  03218f919cb6896a9f56ea4c6f9452993f62355ee50b5cfea98e18d7510673b3  Help/Manual/navart/screens/singleplayer.jpg
+  c0f81eb250e07f0d2bff5bd4e0cbdc96b1d192f6786a434e95c270534f6091ee  Help/Manual/navart/screens/skirmish.jpg
+  d74065dfbf6cd843647cb4c742acd45174b3d7a9777afea38899d78a6d1ac926  Help/Manual/navart/screens/slime.jpg
+  4b70c7a0c1a9e43853fcbd79dca518a852a94edbd9b05df24d557e38f2164768  Help/Manual/navart/screens/teamdeath.jpg
+  05f8f4777b7a7f05f30782dfd0000aedabed2639e925ba0d70ca41d075a18283  Help/Manual/navart/screens/teleport.jpg
+  4fe7bcf415172012bdef95aba5bbab378ab516f05d8714fe8cce6e6fdd810d43  Help/Manual/navart/screens/tourney.jpg
+  49d5e0c6d371ba865265c7712748c42591ea2ca08837775e359b3f78058bcca6  Help/Manual/navart/screens/trigger.jpg
+  7f87c7f473a4647f4611a1c43b5e7dc1e4dae0ec735461e00cae8b8fc68e6ad9  Help/Manual/navart/screens/voids.jpg
+  36b9fbe341b433764c557f129586b129d119a4a7e52a93da9778de1b31733a0f  Help/Manual/navart/screens/water.jpg
+  1e7ba8237c2e05cf22f0c5328c7c4b04ca154aa3e479abebe4951427aafe4586  Help/Manual/navart/sidebar.jpg
+  b2ab30a582537e8f87a1bbbeb6725e821bd5898b48fe17b3ed635908ef63cc1c  Help/Manual/navart/sidebarb.jpg
+  2a83a67d70f9ae5766da11e9697312e1810fcf215107ed468937d84075abfcfc  Help/Manual/navart/sidebarg.jpg
+  705796d7c7b631ae3cd9fb160284043368bc165fe77ee49277c6345ea0f9d7d1  Help/Manual/navart/space.jpg
+  4fed66e85ff564b841ae60b3aee2d1636928af568113071fe4d3ddd83d1fd30c  Help/Manual/navart/subcatline.jpg
+  3e6c2956d26d4f6e64843d6757a4582281cbfdf92c576ee749efae1a6d10f353  Help/Manual/navart/subtfrag.jpg
+  663b402c609989594c54ecef7237d9a201b55845f9e317492ada5f9d406088f1  Help/Manual/navart/subtitles/subarena.jpg
+  e04a1927b27e4b387e97b7504765db210b64422027acb951be28e11dec4b76bb  Help/Manual/navart/subtitles/subarmor.jpg
+  8ef68ec6721d136deed987e16fefa5c681ef75c469aee69a12bf0a6cfaae40df  Help/Manual/navart/subtitles/subcarri.jpg
+  79313f35fca2010d35624f98354ecf7fcffcbcbefb2b3ea5afd7a617fa88275d  Help/Manual/navart/subtitles/subchoose.jpg
+  b72f9fdef116a9951cca3c524972e62439d05306531d2a0b30eb200fdbdc5da8  Help/Manual/navart/subtitles/subcontr.jpg
+  41968f1c0b3d75c134d62bd658619737814315ca31fd199b6a0a63088e7b5606  Help/Manual/navart/subtitles/subcontrol.jpg
+  913e1594344db79f6002c07719e4cc4a5abbf0378d33fb7f49c97e7436b92330  Help/Manual/navart/subtitles/subcopy.jpg
+  ff44ca71bce971bbb49443979cf997d1daac3f8c5221f8485a0451bfe4a58ef7  Help/Manual/navart/subtitles/subdemo.jpg
+  9e4a17767d44ec5cdbb54e32325403083bed49358d24a2c5b66b2c9487ee3968  Help/Manual/navart/subtitles/subenviro.jpg
+  20bc2e9e6eb2caea8ec5f43adb960254962ee6832ebb6aa8e2006485c3c31ce7  Help/Manual/navart/subtitles/subflags.jpg
+  efd0ca1e5046b97948b3f09d039b156ba4c4d243702396a1cdd58e3054668c4f  Help/Manual/navart/subtitles/subgame.jpg
+  8d9982562cb608a364bfa4f0eddc9e18e0f25c34d1187993380d6e239fac8068  Help/Manual/navart/subtitles/subgamg.jpg
+  8f1e5ea208858c73bb96a9b05f046e1e011a7a2c41d64c43360ced3725b85227  Help/Manual/navart/subtitles/subglad.jpg
+  6a5a85b600e801eb5becb73f480215512f13f347d4962e7be64e6749a070a1ee  Help/Manual/navart/subtitles/subgraph.jpg
+  d2d62246e3b9233a4023f31448e82103a7bb208628f2ac29f148b1ba11114eb3  Help/Manual/navart/subtitles/subheal.jpg
+  ac5bbfb9bca788f46ec44773e49d4d22978a74d74c0b84e7bb6c8370417b3b4b  Help/Manual/navart/subtitles/subhost.jpg
+  ba64baaecbfefbc67cb863a3477a64d6e8c5ae361874f96baf45ba5e1e77cef1  Help/Manual/navart/subtitles/subinaust.jpg
+  8b83fe1e4bab9110ea4bf296288d3e1dc7ae6bc45ed38a95a4c242c56acf094f  Help/Manual/navart/subtitles/subinter.jpg
+  cf63a80a1c7dda9b935d8fdb39728cb899a0f9e86afdfc59d24394cea8f511d4  Help/Manual/navart/subtitles/subintheus.jpg
+  156927a2092867a8494dfdc22678bf38dae03e64327e771be04be934e6c91505  Help/Manual/navart/subtitles/subitems.jpg
+  63eb1ad025c04e4bf58aa7c96573285f3267151d93c34aa1b93f576ffa9c343c  Help/Manual/navart/subtitles/subjoin.jpg
+  812228370ff131b7e0b74af42f353603ae39174c833ea384008f4068aabacb5f  Help/Manual/navart/subtitles/subleave.jpg
+  3a099227f4ee54f09de9ffb22af42e870b5cead9455165be836dccb597f8fce2  Help/Manual/navart/subtitles/sublook.jpg
+  415ea5028d0174832b434df556f02684c363c067e1c18312a2bd83a1802ca938  Help/Manual/navart/subtitles/sublook02.jpg
+  57e037b2a4e26985fdb660e93aec1575bfe5d67c8e89142222be68b4bc0191b0  Help/Manual/navart/subtitles/submedal.jpg
+  5ff85f71ee0fd1f7a60552687fbe1f5c41d420c836dac0dcd20c38a577c03897  Help/Manual/navart/subtitles/submisc.jpg
+  0b422d9bf3c16a771a1e0e012bda8cf9fd2c11a264557fe3f7849a93d9957567  Help/Manual/navart/subtitles/submisc02.jpg
+  0d68b3ab36705bfcb45d3d9ca426a23e7b558f66d3a0e29d1abe396907e0a692  Help/Manual/navart/subtitles/submove.jpg
+  801927ffed45a85b1141f14e28a7b3ccc3daf87c3e0ae379c3a85f4dbeb7f67a  Help/Manual/navart/subtitles/submove02.jpg
+  ecb5640933f584a70442d7a7367041c3f29437dc9338649dac78c0ab2923206a  Help/Manual/navart/subtitles/submulti.jpg
+  be4014c8ac83883d0d4ba30a4c36d32452d7698464c092549bb6371fbd38da0c  Help/Manual/navart/subtitles/subnews.jpg
+  06a5e246bcf1d2cb821e8743add86d0aa3e567cf2f22740e5c8f6e0dcd3be2bb  Help/Manual/navart/subtitles/subplayer.jpg
+  99dd6622702295821217848a0cb5014f57ff09bf99ebf811e2fc11542b8350ff  Help/Manual/navart/subtitles/subplayer02.jpg
+  bdfe79faa1de44e808ea6c99a2e5b51010428249c74acb156b04f1718f04fa05  Help/Manual/navart/subtitles/subpower.jpg
+  8e457d40cfe055f96d7029cf233dbdf1561a1af0d8a3adca878213576619866f  Help/Manual/navart/subtitles/subquit.jpg
+  22bc596b12aeaf4387280c3f1b14d52a0edfa1bdc76bf3c985ad61e7fdbb7d4c  Help/Manual/navart/subtitles/subquit02.jpg
+  d4c86b0c998eb1a4692a5290b13e1dbf2041631e49bd50518a0f01b53a1ec1fc  Help/Manual/navart/subtitles/subreset.jpg
+  3c453a4b87a07dba570a70fb4a6321461205966100e5bc3a38ace0f8fa937428  Help/Manual/navart/subtitles/subserve.jpg
+  208b681a4975aeed7776dfa49bc42620eb92d4106f15d3992ae1912e8ea2c1d0  Help/Manual/navart/subtitles/subsetup.jpg
+  487d0229cfabd71e734159bcd3ee8b2c280cd7bc500d58d308eaa651d4eecb4d  Help/Manual/navart/subtitles/subshoot.jpg
+  5f2603b5f5421e89e426c3e187598e549b261eb24a6b37fe17dceaee9acea714  Help/Manual/navart/subtitles/subshoot02.jpg
+  a8f68c34506c9eae7e5b4b269841f571289fa13d42cd694a8b5796e0689c6a9d  Help/Manual/navart/subtitles/subsing.jpg
+  0fe0115c86e6243a95871b9797a706ae05c8859d9a1694b1c9fc9c2d8116b586  Help/Manual/navart/subtitles/subsyst.jpg
+  6d3dca705c5b4087cc51f406296d5fca3a5f8ebc80c0f39e97976a6eb5674914  Help/Manual/navart/subtitles/subteam.jpg
+  be4a190e6429cc4eb4e8e7d9962048a9d9bb0ff3e4de563f211881bac57b5960  Help/Manual/navart/subtitles/subtstruct.jpg
+  3520c6c4c3a8fba1c60cf6d1bff1e9ff9f70de8d2d4fcdcb7f0744fa2facf03b  Help/Manual/navart/subtitles/subweap.jpg
+  0cce6234eda231391fb0b32d669705ae9bc75ecf37cdcd6380a9cfde5a4ca128  Help/Manual/navart/titlearena.jpg
+  95f0b16e0842a721688cc1851f3d0c2831bd97222d22c8b20b2e9aea56a8b917  Help/Manual/navart/titlecred.jpg
+  7f6cf292784a847c5a7f3a3d61871da811f4732cdbc93454d2e0f2fb49bf1921  Help/Manual/navart/titlecust.jpg
+  07eca145b8c3408d3e21eb2d66e3fd99f9d2fc59e75d28ff309a53768cb895b5  Help/Manual/navart/titledef.jpg
+  3a2b57bb947ce5a2c5a1dfbbf3207d7cf55b4ae4c9bfa1c38ba33bb5ca5ecd4a  Help/Manual/navart/titleesc.jpg
+  c3b06b05ac2721ea9a773d11f63ef491104f2723bf840ab11fdbaddbc7ea10d8  Help/Manual/navart/titleinstall.jpg
+  fa9c9fa2785fe2951fc79078a5522e00d3bf9c349ecf8c92ec75544dc2b06b9c  Help/Manual/navart/titleline.jpg
+  b1adae11a7286cde314be200aa190a986ff140f06f8dbaaf4ad89b31e14c0b7d  Help/Manual/navart/titlemain.jpg
+  190204299e3de33413cd2d060c149f010aa4f1b2857947dadf9f4c6bff77eb67  Help/Manual/navart/titleover.jpg
+  978f54454b021d12fe7a8a373df1f4efb50d4dce23da60a67049d049e3ea4604  Help/Manual/navart/weapons/BFG-10K.jpg
+  c0dfef448d4dd835a438ddb768ca1db454fa57e9dec3d8d5663063cc377d035f  Help/Manual/navart/weapons/Railg.jpg
+  83f613323457095b85e0198f729658552ead8d25375cee6ab3ce343397f8b911  Help/Manual/navart/weapons/armorcombat.jpg
+  cb93a0242801389f5fbaa745be5eed972731c44a620590740d5730cd14b57990  Help/Manual/navart/weapons/armorheavy.jpg
+  4bb64e6d1ac95e4a9a68a038bcb8c9a3940875767cc7d422ac512f9ae66b2b8b  Help/Manual/navart/weapons/armorshard.jpg
+  491d2f2e7daa6389c731cb0b5ab8b01d433d05e17120522e957440d918ee00a1  Help/Manual/navart/weapons/battles.jpg
+  2439b919117e503d4d9678277127c4e6a8b3c90985883e37d4912af45cb31761  Help/Manual/navart/weapons/bfg-10ka.jpg
+  eeea389bcd82103c116925417bb5b69a4e1562c1652668e35532157cd7559df2  Help/Manual/navart/weapons/bfg-10kh.jpg
+  ae5fdb544f2c7fae73e455f53684cca71a82253f95e2d39800550c2757a585c6  Help/Manual/navart/weapons/blue.jpg
+  f73d9147a3ba0a2755a7b54b5a734a4797ae980fe7b4272a1e022ea63103b286  Help/Manual/navart/weapons/flight.jpg
+  767f798eda5da03f8f411c609180ab089665bef980dade36fabcc095b6bc6fc1  Help/Manual/navart/weapons/gauntlet.jpg
+  491a2effda2b9c153b6282e9c0881c795ce0cd4dbc64e03c2acbdba68ec2a6d6  Help/Manual/navart/weapons/grenadea.jpg
+  58cf4b4fdd1189c805b435bbc4bca9416812c7be5d96382c02601dc435e0017c  Help/Manual/navart/weapons/grenadeh.jpg
+  8497a376dda25dc61525b687e86ca95cc12739c00af9302a66b1e347f58e43c9  Help/Manual/navart/weapons/grenadel.jpg
+  a3f6303402618cee6f2dfd07a11910d07a32dcc66c34aa3f5b377e5a018b9778  Help/Manual/navart/weapons/haste.jpg
+  49f6fe94b49b529a2b1423d6fe70998fc34879a9f919cbc3333ffdf22d4ba7a7  Help/Manual/navart/weapons/healthgld.jpg
+  8130178361cce813b599d253de9afb39678c925efa18ccdfad866af33934a884  Help/Manual/navart/weapons/healthgrn.jpg
+  e0518ef41ccac452d2f918fdc9a3d0edf0a48d02e0bf723def2e91db13080ebb  Help/Manual/navart/weapons/healthyelo.jpg
+  fd886a6e0e4a3b97e9b3e463cdc750b0c88ac749545aaa883742acf2c49f03a1  Help/Manual/navart/weapons/invisib.jpg
+  bceb852e0a77dd2e350a7ea45adf85061e0619362fde10a8a22e6eed49f3ca4a  Help/Manual/navart/weapons/lightinga.jpg
+  42bb5264e3917c8c36f98905429f2a2247e254d9d84fb1af9856548124aae193  Help/Manual/navart/weapons/lightingg.jpg
+  c32661c030945ed308c277fc52190d59c46c3f25fd3e20f73c2670ffc4e0ed1b  Help/Manual/navart/weapons/lightningh.jpg
+  d7ca20ff1af81ef2faaa45f5c9f906d642ae7a5378e16c459d765536ea1d7308  Help/Manual/navart/weapons/machinea.jpg
+  fd915ae82ef1b3b87b2b03782965ee77a4688786ac8dd09acec66d6e2a5501d6  Help/Manual/navart/weapons/machineg.jpg
+  7e49e52cc374b570601849bc89fd534a3b3441ab6f525e05ed8641ea696cb58c  Help/Manual/navart/weapons/machineh.jpg
+  def8e067c46aad5889a22c072913d460266099d6699d6944b4800e398a1e8f07  Help/Manual/navart/weapons/medacc.jpg
+  a16b229c90abd2cc665d317a2195558cad10e07807d2e7cebbc73d2d83022ca5  Help/Manual/navart/weapons/medexce.jpg
+  9cf887da1834ed50c258303a6dc188ac4df0c1f52e57dc303c00a0bc123c4124  Help/Manual/navart/weapons/medfrag.jpg
+  1a896415e323d94ada9413d378845e40ff7078a293cf28a09f572ccd5257b0fa  Help/Manual/navart/weapons/medgua.jpg
+  efb37a0ef44ffaa9747af3e58d50947b05821a1a84a09d92174e8144b3ee136e  Help/Manual/navart/weapons/medimpr.jpg
+  f23c22f29e2b2f94b542176306d4157118d5b13e5d66a72ac6811a85671984fc  Help/Manual/navart/weapons/medkit.jpg
+  4c1a6617629076b99c5677adaedf9341476174d94d9b739ef626107ae4a1695d  Help/Manual/navart/weapons/medperf.jpg
+  bcaa9d4de8d8b4a60aff6e5ce969917e935e0cca16c16ccb4996740955ddf1f3  Help/Manual/navart/weapons/megaheal.jpg
+  b33c0e24276c880b8e1829ca4cdc91fe699975dbccdf5478a8e48f34079b4ed0  Help/Manual/navart/weapons/plasmaa.jpg
+  0ef6dff74a21eed8c553bfa106833db79c200539f8daace357eb55b5e10b27f9  Help/Manual/navart/weapons/plasmag.jpg
+  f2b01665d454eda2672d1fc6ab336075059243ed30acfff02a2d5907ec3e506c  Help/Manual/navart/weapons/plasmah.jpg
+  5f21d9fddffb2b4c775ad047b5e50be0c29b2750f12f391f896c1535c64efd6f  Help/Manual/navart/weapons/quaddam.jpg
+  8d78aec896410821e670cf6a74db13f3ae7a8d6f42096399af3e6db0693e7720  Help/Manual/navart/weapons/raila.jpg
+  6f926963a75c13e9ce397623c1908ee2746be2766259ee7e33af6d4970c4eac0  Help/Manual/navart/weapons/railh.jpg
+  64863b35616b2c8593df397d84be7cd0be3a2ec1b5dd96eb0b0caa5bf0c12582  Help/Manual/navart/weapons/red.jpg
+  322ff659ddb07bdd46ca5598e0f5a3aadca8c404c746c5fe5e1eb258ffb15141  Help/Manual/navart/weapons/regen.jpg
+  458293ea779346d32387704d5cab6d778a47eabca2a9533890650b5706035428  Help/Manual/navart/weapons/rocketa.jpg
+  a251e1d4c5fb905b4d7d0951d09e80145371130f9f009db95c3334430813ce06  Help/Manual/navart/weapons/rocketh.jpg
+  c8ff057c355786af5088982fa2d6683b13837b41b57fb9fc9210a57f4cd63a9c  Help/Manual/navart/weapons/rocketl.jpg
+  1a27ea4088ebe56d85a7fc443aea809ad7c7023e9adbf65405309d0fdfe0601f  Help/Manual/navart/weapons/shotg.jpg
+  e6f3d2998aa80a63cc60487d4027d5a9c68807eca66fee10ea654b938b4f5358  Help/Manual/navart/weapons/shotguna.jpg
+  567533db76b91e0f5a43352d51e3df1dd782e99efe579854d8208bcd6b9d1f80  Help/Manual/navart/weapons/shotgunh.jpg
+  09c02f084b5471e9841af146d1462afcc8cd63022ed520c0e4c8468e1ce663aa  Help/Manual/navart/weapons/teleport.jpg
+  1d199e5d0ceaafb90db5d8236c441519dcb32cb9e62187d67fb869a907f1085a  Help/Q3A_CELA.txt
+  2d473a168d9a19df17cb64362cd6e08d2e48a4d8c0f4846b0221f775705cdb3b  Help/Q3A_EULA.html
+  23ed30a9ea5875261791549f16875576e7428365ff82dd943cc07339f1173673  Help/Q3A_EULA.txt
+  b5fb337e43b03729e7062ce6ef92d2e920d51ac0df0822369805713acd644578  Help/Q3A_EULA.txt?loki
+  0e51b4ce2e13e8cca2865e1c6b995636467a2e56e6fef759b388d10fd2bd1da5  Help/Quake3World.html
+  99aedc13cc99c86e4f199846a2b1433ab042d159ba3d52fb3d1b997b29e3cfd1  Help/Readme.html?linux
+
+  a10df827a5c45140967a44acc66abb0ebd8b1b9599cb71e09c52f3e612e5990d baseq3/derean01.pk3
+  cd7bfa09467d0925d0ffe678bd5f948f9dcb2e426847e7f3a1be72a11988bccc baseq3/q3wpak0.pk3
+  7e8be7f0263880736b03542d69678ee5611915c65a4696e7175c764dd3cc2878 baseq3/q3wpak1.pk3
+  6d9acc4eb120a1dc2cf0056314034692befe6f9a5a0b01b5158907697fbc172b baseq3/q3wpak2.pk3
+  b7bbeaf46ca45289df82490ff97114c5b8a17c1c36e8144384b9eda7383b1795 baseq3/q3wpak3.pk3
+  7f68f4b30df78fcfd27a04cbc85a1075676bebf11497f9b63572d7cc4f8e732a baseq3/q3wpak4.pk3
+  f1fd751fe62dbfdc06983dfbdcda4197b8b32d194ef9360c232c34c7b2ffe200 11_newstuff.txt?threewave
+  b289b8c18a02a03be6edb0490a4effcaeb3bffe5c55d3748ccb24ee62db0659f 12_newstuff.txt?threewave
+  7fbf7a0592b97739690b7b03dbe830694ce26a53e9361baade74ebe509d0bade 15_changes.txt?threewave
+  8e8fb547c8376134fb1dfa7d4947dfacb54bd601fe7641c1476b94837322d5e8 15_newstuff.txt?threewave
+  d854c8ee6d5f7eb97ff437b7cbad473beb774f80937fc27d551a95457808b509 16_changes.txt?threewave
+  e73840d28b298ffdfb3a003ef4d39e909fcea312a67fe485ab4fa230184dff62 17_changes.txt?threewave
+  708e40904d36021f57caf4c957f6cb91a8514b7719cc04b881c722924db8aecd threewave/Aphextwin_Radio.cfg
+  4f9499bbee13fc1402ec318a8ba665c3bdc8c1d276a19a61dfa6ce12401a7ecc threewave/CPMAskins.pk3
+  1bb8456fc3dae649b1c5fec35641c8a1170bb6087ef6f73baf49c9b966aee0a8 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_all
+  e40ce6e81b7506607b07e1c9bec005b622b443dd8318648090b4c050ed59e885 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_cctf
+  34f929b9988ab575b86e4f097fd89309ea8a6bdb0ddf6b63a99131cb53a830f7 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_ctfs
+  e921a20098b291a8c083eb5ff5e1a215d7e9a2376a3a6612d17cc4ce991729a6 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/Linux start files for quake3 dir/start_3w_q3ctf
+  6637db0a5b0d21f6cf0d411b7309330dc43ddd70a89d0774ced2013a16e43a76 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/RS_3W_Server_Advanced.txt
+  db0f949a052638396dab56276bf141d3badb28a9a57a9b567774caffd0af7301 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_ALL-TYPES.bat
+  bfc581dcb7906ed1fad386d07c80d8069a41b1725604ef99cd0c76f7016d16c0 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CCTF.bat
+  45e4f9ec01309c7c0df1a603203a60333c93f7bc10e3049e1b3f334d40d7e2fa RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_CTFS.bat
+  3f39e6e69fd3cbe7bf5f3fdf86a2755cd334fc1ec41def9af27adc71c291a08a RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/3Wave_Dedi_Q3CTF.bat
+  a0ace2896039b92156c5255220605d32b1b57d25d28deccdc754faa56779c729 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/MapList_Threewave.txt
+  fb7c5853cc49e2eb26330c5b9b566ab7a71b6041c5c8c0ba49beb62c1767f08a RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_example_RocketSci.txt
+  6ff24c2046ddb782bb7f03bbb47c80f5de225a79fecd0eb429a8c2621aeda0ef RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/motd_original.txt
+  7af37bff2f550aa7cec119162ecb2130bbe324a198969b2ae50145cd1ba48829 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_alliance-maps.cfg
+  ecde7315cb94949e31ec7d5f4eb16fe3e2dcdeaaf59c52c525a5cee63cc4fb1b RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_capturestrike.cfg
+  3f0e7624ed2c28aa2147a4fceb845454cf2459ef066f8878b929db8a2ec7b025 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_classic.cfg
+  17e3158b5f58e6483c149280ee5b39bb01cd9677e92107b63b638de576b79013 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_vanilla.cfg
+  428a277ac79ccabd337dee71361deb5ed7509d10cdc75105ec148ad94eb9b84a RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/portal_voteable.cfg
+  6e965e43fffa6cd610f32a3b6cc4fccecc9dc6c8a3c82e18ca3b1dee03772056 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_3wave.cfg
+  a64ebf6dbc29c25cd5a902e09e11cf4b0b6654abbef422b165ffd9190e1438df RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_all.cfg
+  08c4d0db7c4409b998a5cfc9df252d0aad010a4f6a9f1fef318b20bf17134466 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_cctf.cfg
+  6600114da37adcfa9d1fcfacf87e6f2642f4067cd28606c481ce0a098737f2b6 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_ctfs.cfg
+  fefb8e270063a7c273f07320d3b87a97b5758bdeaf4afbdbf6a763efba5f9480 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Advanced/put in threewave dir/server_q3ctf.cfg
+  037c1083e43c81eeff9f27cb7ac1a07621df8e15be757dc7129723546953b6d1 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/RS_3W_Server_Simple.txt
+  a0ace2896039b92156c5255220605d32b1b57d25d28deccdc754faa56779c729 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/MapList_Threewave.txt
+  fb7c5853cc49e2eb26330c5b9b566ab7a71b6041c5c8c0ba49beb62c1767f08a RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_example_RocketSci.txt
+  6ff24c2046ddb782bb7f03bbb47c80f5de225a79fecd0eb429a8c2621aeda0ef RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/motd_original.txt
+  7af37bff2f550aa7cec119162ecb2130bbe324a198969b2ae50145cd1ba48829 RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_alliance-maps.cfg
+  bf308e76c1a95834a3ab5e8a809bab87aa79dd0e5dd64d4af9f81b61674709eb RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/portal_rocketsci.cfg
+  fa839121d5c3f1168edee97dfff4b773f875d31774700cdfb577622ca6e603ca RocketScience3WServerCFGs/3Wave_RS-CFGs_Server_Simple/put in threewave dir/server_3wave.cfg
+  a47b7abdf06d383dd272223053f2c89a928dbca649e844269709f49d7c88931d RocketScience3WServerCFGs/MapList_Threewave.txt
+  99f3a6c3c3918b82234ba021c9f31b7bf252b5eca6eb87a5dac28ee27b065936 threewave/cctf_portal.cfg
+  1490a20d544c9d8207a517ad18b0b84a0bae82c59070379c0daf5f3146e2d204 threewave/cctf_scoring.txt
+  627a859c76d727f12ee70845d8c78567d7299aae039d91b9cb8c5f4ea803e359 changes.txt?threewave
+  fe86661f01bcef6895c1964e05f501eb0c33e241498211b9248222a475fa78cc threewave/ctfs_portal.cfg
+  11ab1f1e9134dcc3f305f044602de6f0e16fa10b39c0f89aff9307c7484a979b threewave/ctfs_scoring.txt
+  f4adecb3f6569aec9b8cd6a1970bf7455fe15fd53c695148e4884b49c2758569 threewave/default.cfg
+  7019942c9a7b1f53dc87d73816549c2aa05cd42363f17d578a248ee1697aa644 threewave/default_server.cfg
+  423f95e3cac647ef35fb9dd1721d14265098c1042b99b6ac7fe97d490c675af7 threewave/description.txt
+  18460b5eaee15469d727458cab119848a4a6df75b0ddf7f0811381eae127fc4f threewave/dm-portal.cfg
+  e1fbbf1859c2e7cf300fb4655655854cccaf8f4c562c3cb4ffb907c7bd894a3f threewave/fanconfigs.pk3
+  3a4753699971c4dff50c5cf664faa1062a87cf0555baaa8483946991fc36b2f2 manual/1.html?threewave
+  aaa1265d80eec640900edae628b7913d6f7bbb46a419f6ab4f0ecc51c4c0871e manual/10.html?threewave
+  c099e02bc9d9bb855fe0e480c33fe643935d04bb6748a8425e59103bbde47a46 manual/2.html?threewave
+  41b945b19268f1f33f165411e6b9c998a3851327bbc0e55c4c8df772cd59e1e4 manual/3.html?threewave
+  6f059c59292eabdb66abf3bcd1267f791b1b8de3288ed15845fd4003010a5459 manual/4.html?threewave
+  4ccb457f75901e204ffabf40c92068faf1d5a153df7feb0c517399048abde843 manual/5.html?threewave
+  77adcc40d8500a5275d018a5a1e1e476b5bf737bff9d8a1c3143c4b6b5886581 manual/6.html?threewave
+  11d6f8568bb4e8115fbe4a353c4642153a27fa1a981e8f3fc2b82d80ba32eee8 manual/7.html?threewave
+  4308d5376f0c778337b89424e6e47cd116078672e46a3f0a5b8be68b61e3b05b manual/8.html?threewave
+  #6c143bee3b15a2973242316c03980cb84cc095baf28c812478d190f9b20dd025 threewave/manual/8.html~
+  646ed5c670be222fbfc7384c54d98d1d3e7091daffc547c8cb88b3483415846d manual/9.html?threewave
+  17979d11a3d3bda1b97f786153b8b81633e6bc4557beacb92c7993895e994011 manual/flagret_blu.wav?threewave
+  #1fa72486153da0d9fcfa1d54997e34acd8591933d0025932fcd4b0bbd2d2e3f3 threewave/manual/images/Thumbs.db
+  e9ed8f187b0d1751620cefcb96593a2edb63f4d38bd8970a6df4e838decbbdcf manual/images/hznt_bar.jpg?threewave
+  8399c8b15dbbd688017f5235ca5eaecf672317465005ed4a17014549bde81754 manual/images/lt_bground.jpg?threewave
+  fc4446a4dcb06c4da1dfc40c0d671e9e0975b53bc387d76b3ffa3e6922bf08e1 manual/images/nav.jpg?threewave
+  a23dc33d42a86ce9c5ed4606b2519227592349994d842ff159ea932b7864637a manual/images/toplogo2.jpg?threewave
+  9f0767064888fcc5e7f63ec2dd436ec22dfbea61ce485ec1474f8c5e4b5dabc0 manual/index.html?threewave
+  062c7246154de130c385ce741a9c1c7b7a73f1d459ed82871acf9ff4c2c7fbcb manual/lastmanalert.wav?threewave
+  43e42b29e981007b18c8f0e5a66f89223826094e4f94e88e9371783d0569a698 manual/overview/entity_icons/ammo_regen.gif?threewave
+  36b03c1cf8e2ce9400fc11cdf15cde11bf131a2a655b7625d37d973b83225c23 manual/overview/entity_icons/b_respawn.gif?threewave
+  af95d140cbea882056daafe5c21afc0fbd2564ad84dbfcaa13d7287af19d6b2b manual/overview/entity_icons/b_spawn.gif?threewave
+  df7d9eee586398e52a846e74913c1bef5e39ea7e732db4385b7d2ba4bda2e7bd manual/overview/entity_icons/chaingun128.gif?threewave
+  0d2e40b8d0c0fa0d085bb26f9b484a5896908275a70010caebb2a12390644112 manual/overview/entity_icons/doubler.gif?threewave
+  53fe17e2711022915610467576c29c643f65ec12274dfcb6ee964424738f51ae manual/overview/entity_icons/envirosuit.gif?threewave
+  304f8f45848e5a6cce97276bbb626c0d8d98471854883eb862710765a9d0e10f manual/overview/entity_icons/flight.gif?threewave
+  de29f9074dc68ce562205e8874f4b9f3f1b0625348b0686e18d54879c5cb9ed7 manual/overview/entity_icons/guard.gif?threewave
+  e049f1e02225dc50e2504ef648265194358d4afa20b290ac9245b9c77a245d31 manual/overview/entity_icons/haste.gif?threewave
+  cd40c58929bda112a02b39814755b7081d4772512c083e83d772cbe4749f94b6 manual/overview/entity_icons/iconf_blueflag.gif?threewave
+  f0d816e75746e7431dec9e3794e758aa4464e62e27648f1f016defe9d8509ea6 manual/overview/entity_icons/iconf_neutral1.gif?threewave
+  27ecfdc5510e00cb8513e61071c79b1aebd23bd4f4ba88b327557ef3c0370343 manual/overview/entity_icons/iconf_redflag.gif?threewave
+  f909b1ad2026e7b7d91a44a581ce0d688b99406130507526272d8d26f1a14b18 manual/overview/entity_icons/iconh_mega.gif?threewave
+  aef2d8f18be551c5b465526505960505902a63e62641b8c016cd90a55d8965bb manual/overview/entity_icons/iconr_green.gif?threewave
+  fc080a88274e66480cb557b92b81917f37b5b4fdbca8b489b29813b8082368c1 manual/overview/entity_icons/iconr_red.gif?threewave
+  598310d74c2411066a0416919bbc68aaa5250aafbbbae6f55e3d56b3360e5c57 manual/overview/entity_icons/iconr_yellow.gif?threewave
+  18f823874fbdff2685f773e4f90423230fcf68a5539dfda897e9570f163f198d manual/overview/entity_icons/iconw_bfg.gif?threewave
+  abb47a9edfd5484d8c29fc1de417143167c3da619a5a5fb382d3870477e4a19e manual/overview/entity_icons/iconw_grenade.gif?threewave
+  875a7361af5695b21c3db1d2a1d321caa3c40e8049154e721e8dfc91c9fa93aa manual/overview/entity_icons/iconw_lightning.gif?threewave
+  59151d6bfd50e77f3f50603276644df5dedcd7bdab69fd683b46a26cba9f8350 manual/overview/entity_icons/iconw_plasma.gif?threewave
+  c181e0133d5ff2c4a1846f133ea081080f0eddfafa557dd097952028de4e5e9b manual/overview/entity_icons/iconw_railgun.gif?threewave
+  e2b9bccd587ad901b00d13d6973581b69e85a3203b769d7ed349d7261c4b0456 manual/overview/entity_icons/iconw_rocket.gif?threewave
+  3d611f4645fa7e34db7243c1286c44b77f63f9a73b26c20711359027c3ceff86 manual/overview/entity_icons/iconw_shotgun.gif?threewave
+  9eba3587a69ad5e0abb7431f9702fd009705aa4f02fb4394ca8a420674c967f0 manual/overview/entity_icons/invis.gif?threewave
+  18af77163fc9f21266fe26e192351c05f8f29f10beb3b2603355cc72ea68d45f manual/overview/entity_icons/invulnerability.gif?threewave
+  d954a30e9c866f8aa409b9f21348f48f870fbd9649570f0b37b8e054915221c5 manual/overview/entity_icons/kamikaze.gif?threewave
+  4b63d2394b29b2430df684aa84e231eb7bf371b18c828a359c3cd8095ad29ff6 manual/overview/entity_icons/medkit.gif?threewave
+  16882f1cdf4979b5db2d8a0e10a81458dad396e29bfd69df415ac873457ec508 manual/overview/entity_icons/nailgun128.gif?threewave
+  2f6282e408946a1fa3c8c710477f888e243cecc7736b875b0085e7d38e22d8d1 manual/overview/entity_icons/proxmine.gif?threewave
+  1914966b216d52d6ee11ae76544b331c2daaea408ac169855624262eb7f484ec manual/overview/entity_icons/quad.gif?threewave
+  9f4114ca19e346a8be092061bdc2989b0b2f09338b14553dd31f235a320d75dd manual/overview/entity_icons/r_respawn.gif?threewave
+  c4de0db5586643e567cf92473d83fa1cd9efb08001bdde74fd6dec21d4e532f6 manual/overview/entity_icons/r_spawn.gif?threewave
+  e098b29a64028926185b4920715f5b84273ace962b877fc79abf2af698293e4a manual/overview/entity_icons/regen.gif?threewave
+  091b651bf1d4f2240cffa6771c34093eea7d758ae0533c5f8c3272106eaa1547 manual/overview/entity_icons/scout.gif?threewave
+  debfd19212e63dc2b4af4af2e071e43c3027986303088fe83de8f580309cb097 manual/overview/entity_icons/tele_in.gif?threewave
+  634b525de919c16590fe5b0b0d7d8e7dab0ae9fa5d6a861a68141bbdbb1ab97f manual/overview/entity_icons/tele_out.gif?threewave
+  ce48da4a60667a3d2e3df2c744eb20737437a4e946dbf3ce6736a7685532098c manual/overview/entity_icons/teleporter.gif?threewave
+  afe0dcfca292a0fae8bce08a48c14d3e59c9d82c6052ab6d48a22ecc6c48f277 manual/overview/entity_icons/transpixel.gif?threewave
+  d6967db35231e5906db98f077244b8eb869a0402ccb8892a31bce5c2f8b31666 manual/overview/iconmanager.js?threewave
+  0e40f89ac024c8e838ae8792048b624a2d1af5acde7e61e9a218d95931d53f2b manual/overview/index.html?threewave
+  94bdb923d773057c244ce53ba4a0b3cf38269114297e24068c9c033544d916d1 manual/overview/index_graphics/alert.gif?threewave
+  1539baa1d3c2b7a29e3639c60e1784904a6f357ab3cbc834e54ec7188ffc01c0 manual/overview/index_graphics/always_shown01.gif?threewave
+  48f47587a359e0ccdbb4fc0cfbc81cceac755928fb28794302cecefda8ed8a63 manual/overview/index_graphics/always_shown02.gif?threewave
+  61c829de33f6b73edea51ceb6575a4bd8a39c120849c1eaa0e5726f560a6fb2d manual/overview/index_graphics/arrow.gif?threewave
+  733d7ba902cb1bcdb7eef96689d0a0d55c45dd925c218b75526d3d286768dae1 manual/overview/index_graphics/page.jpg?threewave
+  ea0eadeb6b7f63620f909d3280d2fe792154049789371b8dcb7149e6f26aa985 manual/overview/index_graphics/selectable01.gif?threewave
+  ebe0177a14baddee7412e230f9f02c53c01af6906a4e06ad9c2c2fc203db0603 manual/overview/index_graphics/selectable02.gif?threewave
+  3ddcfb8f59c5b427463258570af7749c80aeb4d3dc95891936c188f17dff590b manual/overview/index_graphics/selectable03.gif?threewave
+  814364d022d0956a2336f7d620a35bcb543b4749780aacd5e92afc665ca22457 manual/overview/index_graphics/selectable04.gif?threewave
+  3f9645d884ae5df0be285597c1adb66e7e7755a359e2e3f20f33b27bda5e08b7 manual/overview/index_graphics/selectable05.gif?threewave
+  b92c6b062a127800008e39ab24179e5dc7dd64a91f6821598d2db652d798a0a6 manual/overview/levelshots/q3ctf1.jpg?threewave
+  ac6e44ba81680e9d83e4c64ae99ceb03ca3e7b21d13b2af0188af56d91d16740 manual/overview/levelshots/q3ctf2.jpg?threewave
+  8dceffc1bdd0e36fd74918aacb38224a78302aed06c0f7336e4f6f6b178d0277 manual/overview/levelshots/q3ctf3.jpg?threewave
+  75eca423231ed6d414327aab80a94a08cc2f17d6177bfb4b5ea874756a0dc089 manual/overview/levelshots/q3ctf4.jpg?threewave
+  664f10af58d891b2141a0329e05d03bf306a89745986669280637418f2195216 manual/overview/levelshots/q3w1.jpg?threewave
+  04b6328e0f66a5c411d15f08eca9fa237261b7398fc1307b3a0505c7241296c2 manual/overview/levelshots/q3w2.jpg?threewave
+  5e436701f3aaeb832a83e8eb5e26c34f201ed67db12b30bfe2791b128c09f85b manual/overview/levelshots/q3w3.jpg?threewave
+  af6eeeb7032fef556ba99c9e44e2b612aedf8284dbcda0158226f19630fe672c manual/overview/levelshots/q3w4.jpg?threewave
+  a6a40a6e96e130c2a7f945b5c55c21712f4a2c59d80733250c4671a986c45a1f manual/overview/levelshots/q3w5.jpg?threewave
+  4458971fcff0ea195e7052fa2861f15d81edd97d9744ed5d8a1a5cba08de3990 manual/overview/levelshots/q3w6.jpg?threewave
+  767decf6eb570638263c36c4cdd2ceb676f31bda093288e5261700c9b851d3ab manual/overview/levelshots/q3w7.jpg?threewave
+  d50008970007b2bac56ed88e1843704bcdd1ad4ae9b8b4ecfc7bad437c20214f manual/overview/levelshots/q3w8.jpg?threewave
+  b54b8228555812dae5752901f3a71b00b3f09ca3a464426ef102f25160f31b16 manual/overview/levelshots/q3wc1.jpg?threewave
+  9bc7fb71f1149d557e9cfa8a7aa608b3952b344058ff8a94fc201b3228d2052f manual/overview/levelshots/q3wc2.jpg?threewave
+  6e22b570fb4de16e480028b108dbf0f9899cf66818eece9110a9c36e7ac238e0 manual/overview/levelshots/q3wc3.jpg?threewave
+  76e17476293239b160066f1bbd69810236eae49f7148ec49d1fd77a2e8d49f09 manual/overview/levelshots/q3wc4.jpg?threewave
+  330c06e256abffbb9bd025b4f1c8e850954b61863a78b853cd3b93cade7d8504 manual/overview/levelshots/q3wc5.jpg?threewave
+  cbea3425190a32f28720930f0b8540dadf7888a54207e8c4dab3f93ded5663c4 manual/overview/levelshots/q3wc6.jpg?threewave
+  0a2edb7bb717fa20bb3235845fdbfc5b4e85f9691d9e6cac8a27c131fec4612e manual/overview/levelshots/q3wc7.jpg?threewave
+  aa81086e27e7b857f958a1cfd4e1b6e4220cd736e9a81d17853bf3b7512024b8 manual/overview/levelshots/q3wc8.jpg?threewave
+  08dec70065cf0d3e732261da609056c0df0e6db180a933e09e8fdf331585669b manual/overview/levelshots/q3wcp1.jpg?threewave
+  503b2e50bd505bd165a725ec1a30f69b9a26b46ae51807e17b05d6c1c11501a5 manual/overview/levelshots/q3wcp10.jpg?threewave
+  77669bb81aea45e93a2a69cd31500a3f342236cd8d7db30971c8f0edd0785a49 manual/overview/levelshots/q3wcp11.jpg?threewave
+  7faf52c71c2bdac5300d80105e175cd40e8ac8f0453a0e51da5e9081e01bd39c manual/overview/levelshots/q3wcp12.jpg?threewave
+  b5b23f422bfc0c86c0ec86617b6b200b0b43bc5081e9bfb958fb0907bb6d9974 manual/overview/levelshots/q3wcp13.jpg?threewave
+  249a88eb1e0be91a0cdcc90ae0bb9e30f461ec18b77fdfdf4d55166ab45398db manual/overview/levelshots/q3wcp14.jpg?threewave
+  cfda0d1d84fe28421c6f632e2a80d1ebbbf71d52fee71a1da07675440fb56220 manual/overview/levelshots/q3wcp15.jpg?threewave
+  ab57062afb544682854a40fd5d26046ffe99dd7e09722ba96e07a417ca87be14 manual/overview/levelshots/q3wcp16.jpg?threewave
+  6c5f02f0b26276d634c82626a19bd95604b7f8188ccd3a954b681d354768fac5 manual/overview/levelshots/q3wcp2.jpg?threewave
+  6d048c711c7c12661c05dfbccdd2e47a31948f88230f1ae533e2622bb3f3013a manual/overview/levelshots/q3wcp3.jpg?threewave
+  63148a05fc80c0492ed98f0841200c24dccb2a33130645508b404cee5762d5db manual/overview/levelshots/q3wcp4.jpg?threewave
+  69934efd4402ba75a4e06e59b27f8e2226f006f41b3e6f937ca49a1ca1ece76b manual/overview/levelshots/q3wcp5.jpg?threewave
+  632f897469758a05360969c5cca06abcd9a56eb5a9965a1828be70c33cfe7659 manual/overview/levelshots/q3wcp6.jpg?threewave
+  b07a6e70fd44da413d956200ba6d05bab4bc05181ff37840edae2c77dff418c9 manual/overview/levelshots/q3wcp7.jpg?threewave
+  15754f2ba4f8fc75c59b1cdc4211f82419a2933ba6045a7216df04e1675b55d4 manual/overview/levelshots/q3wcp8.jpg?threewave
+  2995b8af25ea8b6fdb61aed2883e0e003339e4fd075bbacf1b7b39744cacc0b7 manual/overview/levelshots/q3wcp9.jpg?threewave
+  715568806463bd5c789ffa751985e54bf03f78ac081e26f1a52a703162be3033 manual/overview/levelshots/q3wxs1.jpg?threewave
+  a795967982bb1f61ff01bd88328a72d1327bc2de0d1ac9c197e4e6d1caf9dd23 manual/overview/levelshots/q3wxs2.jpg?threewave
+  e081bf768d5dc42cd18517990aea92efad38c982f177852c17b4d1d3c28d71d0 manual/overview/levelshots/q3wxs3.jpg?threewave
+  27358eb56f293c6d46ad9a11d3939cfe12f5ebf03b4e42e21e06e7e2bb5eba71 manual/overview/overheads/q3ctf1.jpg?threewave
+  118124785a240986c7c4c471db2220c7d1eacaeb8cb85b7e16aa4c0bff565229 manual/overview/overheads/q3ctf2.jpg?threewave
+  be3a40aff5659ac2879fdc48c4758bfe29ba837cb4de1abca7d84f27bc97fc83 manual/overview/overheads/q3ctf3.jpg?threewave
+  47e967b2f9b56dd5b856cbc6b68dadc80bd431ae0a308866bf20e05192c48cae manual/overview/overheads/q3ctf4.jpg?threewave
+  2f96029316ce4b1e7750336d805b52128762a9029e52bbbfb71ef5cfca510fbc manual/overview/overheads/q3w1.jpg?threewave
+  81dac93c917aa422d2dd778d85e57670d8aaac03b6e7135ab69a3ea613400747 manual/overview/overheads/q3w2.jpg?threewave
+  49a6a3b35ed72fc81f2833c6995c1eebf86c27349d06061884a2c0f86f030a73 manual/overview/overheads/q3w3.jpg?threewave
+  a29e337e12353e72706937ebf244bfc7e1ab845f8b84f0b3329364d48ac3e9ca manual/overview/overheads/q3w4.jpg?threewave
+  ff7b43058fd323fe5b69d34b10dbe5d60a0ffb13f4404972a6d7413b4ba6c841 manual/overview/overheads/q3w5.jpg?threewave
+  f8fe1c6f0432139b52021de826efdb89179b070b277f77672549977b926d4d6a manual/overview/overheads/q3w6.jpg?threewave
+  1dc6165a57a14815f32d563df4953c2d11b148a263952c9017c98e48de64cad7 manual/overview/overheads/q3w7.jpg?threewave
+  dea5f5f5bbbbee30d2202e68dff9d431b435858c482b68ab9667faa7648425c8 manual/overview/overheads/q3w8.jpg?threewave
+  e107cb6c18961a4c097c011d1d006048e9716ab0aad51e58b93ec45e24b30ac1 manual/overview/overheads/q3wc1.jpg?threewave
+  2e8ce2963781738936da446918ca8a77021004237b8b3f5f8a2955cc0f9a27d7 manual/overview/overheads/q3wc2.jpg?threewave
+  fa0c87eaa2c88d696651a512893ac1713d5adf46e15f934842613eee28a31c31 manual/overview/overheads/q3wc3.jpg?threewave
+  dfcc3b05d16934f7353a1ddc8d5a7ad340b35d7833c04a3945f4d19b881049c5 manual/overview/overheads/q3wc4.jpg?threewave
+  3c87e0b37f943eff1c420fae4be4ee550e25a79c11112059790408fe572e48ad manual/overview/overheads/q3wc5.jpg?threewave
+  3adbf91ba1ada194e9b05238e2aa5865d6a123ff4dc4955e983d06ba8c5a5f91 manual/overview/overheads/q3wc6.jpg?threewave
+  8f476045e521387660de204f9bffde309049ff5120b8e02c94c54f174ad34dcb manual/overview/overheads/q3wc7.jpg?threewave
+  7814987cbdf5a8b6f2ecaf2dc2d44085aeb9dbb37001dec39988264362db4911 manual/overview/overheads/q3wc8.jpg?threewave
+  46453366aa5da37a7a8930dc6009a87418ea01cfd60b08c95d7a99a0a12e94e9 manual/overview/overheads/q3wcp1.jpg?threewave
+  0fff4900b73aa7074d76b4a08691467c3166df0eaa84bea605ab3aec7ad35878 manual/overview/overheads/q3wcp10.jpg?threewave
+  aaca31b528370809924f35c636b86d0a06d863f2e80948430d59f94eade5c347 manual/overview/overheads/q3wcp11.jpg?threewave
+  828e59fcdbcd6d15264cc116d7110fbc6f96fe37a7f29eafca8d6dddba8e860b manual/overview/overheads/q3wcp12.jpg?threewave
+  73a6756f3b38794fc299202312c30e97570b1615758615e28bb31b20bf3e2465 manual/overview/overheads/q3wcp13.jpg?threewave
+  a1f39d842d68fe73d401a77453574b9654c10989a5c333f6915d52dd7e64c4bf manual/overview/overheads/q3wcp14.jpg?threewave
+  d40027d348096fc34a5949e63cb95c7bc7d494c33a96997b7e33c0d5160a5ec3 manual/overview/overheads/q3wcp15.jpg?threewave
+  7587542df2bd84a6f37492dbc30ee9410eb8fe1b3a2792673235275ad0b897f0 manual/overview/overheads/q3wcp16.jpg?threewave
+  1775e92aa0123d50551c9c7f805a30e823ef61c271d1b5a4a4873888bace3d85 manual/overview/overheads/q3wcp2.jpg?threewave
+  e9ba28aeefae8b59e22a89c6b4a77bf9a8153339d80816359b30941fdfe007c0 manual/overview/overheads/q3wcp3.jpg?threewave
+  bb433f88a9551e487b7eea6fc2e7816a5ec883815f7c2841069d191a158f5c10 manual/overview/overheads/q3wcp4.jpg?threewave
+  274dc74b293dd88e7f46d19c31948451dbac03df7036f98e12c0cb34308b0c59 manual/overview/overheads/q3wcp5.jpg?threewave
+  3b9d9081b5763c9214c1aae691cfe9f409b665017250b1e3f235dac6d440f0c9 manual/overview/overheads/q3wcp6.jpg?threewave
+  b12983f74da3406f0af8718f3319bb886aa986551de651f00d6edf87ba32149f manual/overview/overheads/q3wcp7.jpg?threewave
+  84c7145dcdcf284d26b74de0f56ebb31955464d20cefd862bd25481ff9f6313c manual/overview/overheads/q3wcp8.jpg?threewave
+  0a2c0b64efd44ffd7c2cd3fbbe5b4b798990e79c9e73ac45304a5e83bcc7a96f manual/overview/overheads/q3wcp9.jpg?threewave
+  89f9dba3e7a1504223c72a755effaa8af333a6d086800a01e88b9adce59c52e9 manual/overview/overheads/q3wxs1.jpg?threewave
+  a7f917743090de7f05c3e8a5c57cde5a4bd074a38832848b56b4d06f45a87f75 manual/overview/overheads/q3wxs2.jpg?threewave
+  b6aef6e8b04b250c4f9e63db9621947e52ebce8850992a1814a0695bb44429cb manual/overview/overheads/q3wxs3.jpg?threewave
+  f1b8f98a426925ce058ddf8b379b136626d35df65a97e36babaa06ac364c975e manual/overview/page_graphics/back_arrow.gif?threewave
+  8ccbcd50c17f4cc9f5739fe0893e12769190c89974e79b577b7ffacabee57f0a manual/overview/page_graphics/blackbg.jpg?threewave
+  24d07eea347372162074c9039830a822eb9db4fa9a89aa900c65fbceee614192 manual/overview/page_graphics/forward_arrow.gif?threewave
+  6887a817fde783014ad7c622aa67143e6f5783f468ce65bef104c83496de2323 manual/overview/page_graphics/frame.gif?threewave
+  93558fa113c5b9c887d71b48406fefcc4061cdbb006bb8c6a267c5228846c7c2 manual/overview/page_graphics/up_arrow.gif?threewave
+  5aed2d6372397069bf7d3bd0eec76a16eac30e0d3ee54b0a06d1295cd985d57f manual/overview/q3ctf1.html?threewave
+  5fa6364fb5a8ec5c4c35cf5ecdad526a7e2e5d76a63671e71b2cd7da764746ab manual/overview/q3ctf2.html?threewave
+  20662ed6acaaf8711d3a65687697d3347f75218b0b46c9dae090eb297575bf85 manual/overview/q3ctf3.html?threewave
+  386d9e45c99c3a8531ffff07338baf22c7409b27118599d1a7a95016ce0c6952 manual/overview/q3ctf4.html?threewave
+  e61a3b7e0ca37ee3c2f381f9c7dd5b069fdd448a347ec3149c500e2377c29146 manual/overview/q3w1.html?threewave
+  95278934f0e5c66bc9a0aa002bdf7ffc191dce76acf392817c496983de8a07c9 manual/overview/q3w2.html?threewave
+  4d8ae892837910fdc6739315c19e50915b26bb8ba13002e85db95862ebc75dfa manual/overview/q3w3.html?threewave
+  f1e1bdb34c8c0d16340310f22bf429b1b82f8968ce5374579acb39022ddf456d manual/overview/q3w4.html?threewave
+  02da62642a24159823c90c7e7625c11c1cda6a2054dd613731cfcea4ffc751dc manual/overview/q3w5.html?threewave
+  7343296259c3a40280d4e5355d2b00087ece86d63862fb69a58152e8ca130607 manual/overview/q3w6.html?threewave
+  5097b37cbb9db88de880309209ba105cdfd88a2b44a65f6f8418ed0b7039d7b6 manual/overview/q3w7.html?threewave
+  31f5b4ccafa8372d67c6394736e2b03dc1e595e6db212199d7d7d31260243c65 manual/overview/q3w8.html?threewave
+  1d711757a6cd2930612b70fa7e00b5b4eaa02729b7f546ca8b78f1633d99019f manual/overview/q3wc1.html?threewave
+  9308ffacbd844f0824929a35f74f6d0f9f58be86ef68dffafd4214883c5df5a5 manual/overview/q3wc2.html?threewave
+  3c8518ca3757e6511d6fe568276b14df669c026e9aa9d3889a8efb9c565ea576 manual/overview/q3wc3.html?threewave
+  8219ee21a3e6036ad9ae11a6a212b82945aab3d9d5a28f2d099ba7b138f70ece manual/overview/q3wc4.html?threewave
+  d825ba46cb9c4d9c5c112aaebd27f82ab62c54119b059ad5af97d771f4cf7f29 manual/overview/q3wc5.html?threewave
+  867d9103cf105bbdd751ed7fb6f700c5100c58e655f48854adf31914718c15a6 manual/overview/q3wc6.html?threewave
+  e4bf925c63b13e3352a6fca1d246b12858ec512b7563db577aa90e7be4dbc3ba manual/overview/q3wc7.html?threewave
+  19908536b0a6cf11b93492104ae0248ca06e171ac620d7dbde9f3bea090cd442 manual/overview/q3wc8.html?threewave
+  2382e89ed1eb70fbcac09fc4ee1950020bca96a906bbed6e62d310e76d2e5a04 manual/overview/q3wcp1.html?threewave
+  8f86cc610cd9927c79e510923e14fa5dbec6921deba7db2626129abf34a9979e manual/overview/q3wcp10.html?threewave
+  11e30a001fa3d4e4ddac82e45ffcd82f0df654042ff51b4cc683190a2afa5cee manual/overview/q3wcp11.html?threewave
+  f69c186eebed2aa4346150b2d7b026f9f7e04cc606cb7597f9ec332fca05509f manual/overview/q3wcp12.html?threewave
+  3e597157aa92c5f3ca9492c47b312c3ae35091b3bde63da7178d28cea9a6b263 manual/overview/q3wcp13.html?threewave
+  ad5f2e490f382ac441342773f1a4796bdf248f2c2a3fc5cc064ebd232d0a30ed manual/overview/q3wcp14.html?threewave
+  a2c0fe531e7937b90aa1a0c8effccbfc3864f64828102801e8a8d1861e4d999e manual/overview/q3wcp15.html?threewave
+  e7584391f5ec285cf15cfda82f4cca3baef97b4acb6afbbee7693846034c0704 manual/overview/q3wcp16.html?threewave
+  46519efde2b165e8126e4520308e1d26bfd47e1ed715c97c2c1be2ea1097572e manual/overview/q3wcp2.html?threewave
+  2e0874d762cd52cc1c005fe261cc6616aeab48992f2787806ca8fc5b28457917 manual/overview/q3wcp3.html?threewave
+  a29e1744e1e3f199d6260d50e5a243f80a5218bea79d9a921732516ab77d658e manual/overview/q3wcp4.html?threewave
+  c75ce0095e7e344fa812541e3f72b8c373b9ab5b0f795889170ad04d6a63eeea manual/overview/q3wcp5.html?threewave
+  46ad8a97a3d07e61bd62ac6480bec56a774b00ba3f505bbf4e44b1dee41d8b76 manual/overview/q3wcp6.html?threewave
+  ac2ff5b712a0d0f8214759034cf7265f9a483ae4be40493509ef171af91946f2 manual/overview/q3wcp7.html?threewave
+  c46f8814123179e4058d05fbde570122b859b70659ce5d42089a1407c3b11f26 manual/overview/q3wcp8.html?threewave
+  09dc28f44ff823430480c5cb415b180bf901e51a337c69a20fc88a79eb36de52 manual/overview/q3wcp9.html?threewave
+  68454a5caefd3386b13c299ce433ad397aa122f1b049e031c40f57cd9bca62fd manual/overview/q3wxs1.html?threewave
+  c1f80b734840b95194219a6740f45a8ffaae3bd3c069363928956748210991a7 manual/overview/q3wxs2.html?threewave
+  c2d972af2759b489257a93804b177bb9390afdf97478a0856b3269ce1cb2f9c1 manual/overview/q3wxs3.html?threewave
+  c41105d6320a4b7c0b820f64c1d2767243389455062fad241a14cd2fd3e2ecb7 manual/teammatedied.wav?threewave
+  1107e22429a2cf8b18473ef052755dbe8d908be72a41c41c79224f7dd9461628 threewave/matchmode.cfg
+  6ff24c2046ddb782bb7f03bbb47c80f5de225a79fecd0eb429a8c2621aeda0ef threewave/motd.txt
+  c9c6aa5a579db2852a2d1e9a2ab13e6536e67c61c3c2d204db90af7b127e03b6 threewave/pak00.pk3
+  e0573f865a4d43fa54b0132afa47af4ac87ffb064f20b1f4e0bc8fa908233f63 threewave/pak01.pk3
+  91486df49953957345f13845d66d98f5035cb65ce6fd820619c5cc48853efdda threewave/pak02.pk3
+  8c8dcbb4587910e98fe9e82b2a1dea921ee354c0d2bd45fff21818980af349c4 threewave/pak03.pk3
+  6e59b37e98d06f56479b3f38f708cb48e05aa80b7d4ffeae7d4387a9969a2a0d threewave/pak04.pk3
+  95aa1b69a19ed9d00b6aca8f712f5c1e0b5007e971a9c8d74c0295b6c3e657d9 threewave/pak05.pk3
+  eca101c4906fb4ec6ebad7e629a098540cde3b3150b9a55cdcb4b13434428f88 threewave/portal.cfg
+  60006998f8ef71608b28b648912636fa8f07588796aef0a30c8da690ca33e22b q3w_readme.txt
+  e55115b023a07da9b3207989718ef2fe65f3f99eba628346a41321ea105ec57f threewave/radio.pk3
+  61d1e54ceb2f915846e7269bb72e881c2260b902babb707b2eb0caa8e7ea6214 threewave/radio_commands.txt
+  7a4eb1cbae2a9b296177cd44c15c927c8e2a216b56e7fe50dcb3364ee22b08c3 startserver_cctf.bat
+  3243a35da093d03834ae4879c8797cd566ff4bbbceac18e1e9e59a417a013c32 startserver_cctf.linux
+  991232fcf862f8a9e87212996cf54bfa0a3e35326a52ee013266cb9062ecdf2f startserver_ctfs.bat
+  4e306b7b58ff90ddb255c4863da08871ad8eb5f4d6edd053f643ed8489348b96 startserver_ctfs.linux
+  c3cb1412cafc61a475ad2f1e93ecf47d7e2f979d973ce82b4a50da3101eca27d threewave_16_full.zip
+  0fff6a66822c422cb9f6cca0139fa11048fef414c7dd839c50fbcbda80a44433 threewave_17_update.zip
+
+# Not used yet
+sha512sums: |
+  ac7b8a6c4a5e9a90d44ae3d4fb854473c5b80b7bf448c6ceaf5b48b69abc6be7a2a83eb4cc6b7dfa54e75d8273841786db14f4c6e8a2b0ecf5ffe27d6f657622  baseq3/pak0.pk3
+  635196a76ac3374a37726b6e474e2cbda6a57cef7d1d97ce53732deee7fd9c446b10c4ce84ec3836587ca85e3100d0573eb2cc598615f6391c5e9a315da00b2f  baseq3/pak1.pk3
+  de515c32ded0d7e05162dd5b6b55d4054ee946cfe917ffe12488d120307d7b764a46a02f39b0af63456de8f702b4bef4f7606ac5217882453dc65baa0a9be688  baseq3/pak2.pk3
+  a67428948436feaeb92aeca0fb7c4a6476ea6cd49ec2a15eeac22cc011d4d043b06c18d0126e03c8d37edec9816fe1f3d3ff087f9bb89cee15ca5cdb1a61fcc3  baseq3/pak3.pk3
+  027c398249bba2e025a6621f9234900a1365b0a67fa85fa25bca0843eda0fc32d127450e6909bc9f3058bfa450817fc6bff5ee697bc088dec9be4dfd527b1f48  baseq3/pak4.pk3
+  a9889a31008476fe543384ffdba63da824ebba882c87ddd3b2d723184020a3ded8d9c74dd8721088947383bcfd96e354dbeee8bc959638a4e910ce633e9062df  baseq3/pak5.pk3
+  7a229cebaa262716aa80bfd59ba1f5207c988e48580e2a801de644f3f1c0ac82d64e0cc83b8cc780400f5a0bb1e09a98b1f640edace30101b517eec73a514f06  baseq3/pak6.pk3
+  f9442fa0dfa6391056a082fa552014e27ad2620cb291302655c16265afd5c8bdb304ef3b06ae1255d57d50c00ecae030d4337708d01bd67af252fc006be87244  baseq3/pak7.pk3
+  dcae254ac87a1d8453d5fb301105d9f1e55234e8044d6631f07f645f56c37b3b11aa168df1fe4ce9838f9f7c5e5ae4d6837286aef6297cae44094f750692ab5f  baseq3/pak8.pk3
+  16b36521c2d659f314d7380245f36e587ac7ebbea30cb323db4b84c2c63e4f947f28afb6fd17cbe86fe4b2ad2cccb8de3c809da7eba22f7f644c619d1be07bf8  missionpack/pak0.pk3
+  d02acce87f033e528c6942deabdffd9793d019cd417c58f99e8c06a1db2019e319655fbcd5f1ed0c398e89c81cef5c389013b692a99d7f78badb9aff4112961c  botfiles/fw_items.c
+  51b263148f93b5e077e5bb77c368493124588a039a555de3b371ed218900620d4da233063f7c410c64582f7daa5f9706a34d5553f04e6bf084db9f43b7bd7670  botfiles/fw_weap.c
+  cc842f830df710fc8cb946927e6fe71b18a605758785476bdb1ac0a2dcc6f75b833e9edc5b972a9523eae24128efc924e1140159a77f217dc7623035d94c0ac3  botfiles/game.h
+  a3de4db0db43a9b785dfcb625672b4750ef5e8c014fd076aa7d34eb4325a7d829337cd218344dadf9e6c6ee196a9aae12b2943284f556a6c5c9ce714ca6e1f5d  botfiles/ichat.h
+  fd9b0ef1d28d94562ee5345f1594b6ba9ca3a57ac07cd48e54419b9fbc7209504d1e9466e41777f0f580954ed8f4fbabcdb21c1f2ca3914600fb8e4a6b8c344b  botfiles/inv.h
+  b451503b9af0c0261d37e3f626c7c892aec02b7f5440db3f74e14fea58c97223cb91ab613f62f18179ee78dbfc6467a57804ee2a3b245287ff7c64eb577dc7c1  botfiles/items.c
+  f89c112b7c0ba68c83e0811f2a1c0acded5e032d819a9f0d4f48060cab552b1c8162601c30074e0fdbcf6677a48bfec458e3ad49b04f450d8526a6d5f05be8e8  botfiles/match.c
+  4fccbbb8705d916d23b30eb7729c408dd4d3ece9227d84c99c2ce3e9afb4602085a721d8bbd986d215af02f048d9adcb845158d6aaf1d2967cd2872bea5e37e5  botfiles/match.h
+  f114bc0a287f86e28c5d8e54fcc7e556a8e96b8e23bb9e6442b177a0e4319edbb38e0a59b5dc0fb01417d3c15de5a4208ae0f01b959d7da8158cf6e2e861142e  botfiles/script.c
+  09e06dfb8366250a4c693741bdf881fbf946a1b754fe324a7d1f85a4fd52497f3967d0e26ccedaa8719ba577bc013e48c83e2d33377e132d75eb16722224b490  botfiles/teamplay.h
+  9f93aefb93764fca515be4d2db27832ab2eb5b1d79df28c7fe1add52dbd94bb5c7491908295b96d2b4bff723aa6047bebd5680969e371796fabcf57f51558169  botfiles/weapons.c
+  263baa5f453b30d52c0a19c454157909f9b2f77c4409614808552902918c25a76b57ddcde6e0800b419197de9b42cdf98d1e29ccafb17f686e2e68e94a0a2bec  gfx/misc/lightning3new.jpg
+  263baa5f453b30d52c0a19c454157909f9b2f77c4409614808552902918c25a76b57ddcde6e0800b419197de9b42cdf98d1e29ccafb17f686e2e68e94a0a2bec  gfx/misc/lightning3newnpm.jpg
+  d36afa60189d2a46cf1db83161cb2a69817f23bfb3dad098ee9500517d09ddab1a04bb8bdb0e3285a9f8e7376bed38720b06d6ff667c2f18211c4c82035432bd  scripts/lightningnew.shader
+  08c09098daaa55cc57cedf1c03f0b08fe39cf593243bbe99c6b76383cc13a4b22891bf87e802b62e532d39fb42c5be962a8f6974d83d62715ef4e9911f08526d  vm/ui.qvm
+  3ecf97d759250e31494e680b5faee5728f9a2ab5f6bdd0d6d39f9961c63d178da6a7da248c842e0d5d2876d7659864ae76d4e526d43809180f73889ffb3ba187  vm/cgame.qvm
+  12aa6957a86a569f682119179b5796437096dd3c75eb7eac01ff12fc1307c15b3e93a67445c17254b8fcd0df9885e9ef2512d277d1e5ee211e0b1237131102d2  vm/qagame.qvm
+  3b20d54d1fbdbcdd10a6d6e5bdfdeff40a25db6c761e1b4dc6a60431dbf420109f3ea3a691beee3107c28422e9d2d250cfdf3b1323325ba9575c11a729812456  demoq3/pak0.pk3
+
+...
+# vim:set sw=2 sts=2 et:

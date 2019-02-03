@@ -1,0 +1,159 @@
+---
+longname: "Commander Keen"
+franchise: "Commander Keen"
+genre: Platformer
+
+packages:
+  keen4-data:
+    longname: "Commander Keen: Secret of the Oracle"
+    copyright: © 1992 Id Software, Inc.
+    install:
+    - audio.ck4
+    - egagraph.ck4
+    - gamemaps.ck4
+  keen5-data:
+    longname: "Commander Keen: The Armageddon Machine"
+    copyright: © 1992 Id Software, Inc.
+    install:
+    - audio.ck5
+    - egagraph.ck5
+    - gamemaps.ck5
+  keen6-data:
+    longname: "Commander Keen: Aliens Ate My Babysitter"
+    copyright: © 1991 FormGen, Inc.
+    install:
+    - audio.ck6
+    - cgagraph.ck6
+    - egagraph.ck6
+    - gamemaps.ck6
+
+files:
+# Omnispeak only works with the 3D Realms version, so we prefer that
+# (order is significant here)
+  egagraph.ck4:
+    alternatives:
+    - egagraph.ck4?1.43d
+    - egagraph.ck4?1.4gt
+
+  egagraph.ck5:
+    alternatives:
+    - egagraph.ck5?1.43d
+    - egagraph.ck5?1.4id
+  gamemaps.ck5:
+    alternatives:
+    - gamemaps.ck5?1.43d
+    - egagraph.ck5?1.4id
+
+# Commander Genius only supports version 1.4 of Keen 6
+# Omnispeak only supports versions 1.4 and 1.5 of Keen 6
+  egagraph.ck6:
+    alternatives:
+    - egagraph.ck6?1.4
+    - egagraph.ck6?1.5
+  gamemaps.ck6:
+    alternatives:
+    - gamemaps.ck6?1.4
+    - gamemaps.ck6?1.5
+
+# this file is smaller than CK4SW14.SHR from 4keen.zip,
+# so GDP will always try to download this one first
+  4keen14.zip:
+    download: http://spatang.com/files/4keen14.zip
+    unpack:
+      format: zip
+    provides:
+    - audio.ck4
+    - egagraph.ck4?1.43d
+    - gamemaps.ck4
+
+  4keen.zip:
+    download: ftp://ftp.3drealms.com/share/4keen.zip
+    unpack:
+      format: zip
+    provides:
+    # INSTALL.EXE
+    # FILE_ID.DIZ
+    - CK4SW14.SHR
+
+  CK4SW14.SHR:
+    unpack:
+      format: id-shr-extract
+    provides:
+    - audio.ck4
+    - egagraph.ck4?1.43d
+    - gamemaps.ck4
+
+# Data below covers:
+# - Commander Keen 4, version 1.4 (EGA only, from 3D Realms and
+#   Goodtimes Software as included in the Id Anthology)
+# - Commander Keen 5, version 1.4 (EGA only, from 3D Realms and
+#   the Id Anthology)
+# - Commander Keen 6, versions 1.0, 1.4 and 1.5 (CGA and EGA)
+
+size_and_md5: |
+  592887    1470ba6a18df1b315380b194b28a7a27 4keen14.zip
+  729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
+  659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
+  33325     125c93a549a3e5b2ab4c6c6ec1ad3e7d audio.ck4
+  101990    d080b7c53b0b374813a7479b559d4eb4 audio.ck5
+  56265     8078f8106cca87fe7bea6b0dca798e5b audio.ck6
+  311897    1e7269dc584db84bddda604a6bbbfa54 cgagraph.ck6
+  520581    e38064818169e365bcff61dbaec55aef egagraph.ck4?1.43d
+  513074    d4d05966870a3a8bd47e431b138119a4 egagraph.ck4?1.4gt
+  573664    d5598dcda25b02e61aeac17fcac9437b egagraph.ck5?1.43d
+  572916    f57c6fb5b066f78cd1c25f43e6277f96 egagraph.ck5?1.4id
+  457309    81cd87b78405655a66bdbfed7862585a egagraph.ck6?1.0
+  464726    c8d4f8575f781ecde2edb71a86c91c20 egagraph.ck6?1.4
+  464662    a99dd1cee0830a67b125c7b68f28b039 egagraph.ck6?1.5
+  99040     9e1811deb429f7edc6bffa5bb786ebb4 gamemaps.ck4
+  73721     33ffac175c3fb8e33fc3dbdc0ab6b965 gamemaps.ck5?1.43d
+  73736     86edb0e08ce8bd4696d5581a9a646a14 gamemaps.ck5?1.4id
+  95421     99e5514817e46f619d62237052679757 gamemaps.ck6?1.0
+  95541     161bb004fb820cd1dea2674af234c249 gamemaps.ck6?1.4
+  95528     0002d6a9f5a23ba3427acb0337efb2f8 gamemaps.ck6?1.5
+
+sha1sums: |
+  bde2a69ad5ea36601dcfeb6dbfe2232fcc486161 4keen14.zip
+  401b3ee98f633043ebd8bc7fbe0c397e60cc0558 4keen.zip
+  e16308782c4fbf965bdb7d81d67a856f755e7aeb CK4SW14.SHR
+  66baf85b886b3b1f1882b40d0e8061af19187453 audio.ck4
+  5ded3b6afde6e102b9ea7e39887fc94899eb3476 audio.ck5
+  d83153a4b5caea106fb3eb729edbe2271955648f audio.ck6
+  d1b35a0988b72486ae73bab5daf8e797af49f927 cgagraph.ck6
+  cf3925b037af8e9f67d10206189261fdc335629f egagraph.ck4?1.43d
+  7ad344cc19e0a3e85ae1195133439aa9f76e3b81 egagraph.ck4?1.4gt
+  60226757446de430635fce8b924fb5b70d8492ca egagraph.ck5?1.43d
+  6f23e0af005fbb1406154caf0c522f9e49cbd94b egagraph.ck5?1.4id
+  bb66bde6a909355328bdc4b4a5ea8e4efeaeec4b egagraph.ck6?1.0
+  75a723fd66846dc2e0e177a602d8944927328686 egagraph.ck6?1.4
+  5c0d381f0ee21a22a9d555c1f185ccc3f4de7978 egagraph.ck6?1.5
+  953da626d8a81fb890e079287d5033f10bdc6b7d gamemaps.ck4
+  d8c55fee10b3fdc4a54ce2778ad4b21b99ce391b gamemaps.ck5?1.43d
+  61f16a83cecbb4008b0f8fe550896f2b3ee385ca gamemaps.ck5?1.4id
+  62aad31e5cf91518e269e5d0d513bf178e0c6ae9 gamemaps.ck6?1.0
+  14b054d4c0752aba4f7651998b85f446114bd235 gamemaps.ck6?1.4
+  27f9dd03e99176eede3ccf65a06260a5d91da96b gamemaps.ck6?1.5
+
+sha256sums: |
+  2fa260d48a1c7710c819e89594fff727ba6bc3e42065b5d8cedeccea256c2983 4keen14.zip
+  f7c63feb8bbec817646d95aa26313df1654c01eda8f7ccc5cfd0c0bc0b5e305e 4keen.zip
+  1828b1db5e44bbefa7b1f31595272dd53067165a0ec86d0179f8558a6049a2e5 CK4SW14.SHR
+  66dcf6070a4bc5c8933815b15dab7145ddcccb959f8f43af2a0449b085a04366 audio.ck4
+  1a9aae3de1d43d02334e1ad3b5063b64fd71766aed5e574431d7b3fdd3bfd02f audio.ck5
+  5eef576c62773bc7c54c2c55c56117dd89ae7aba1d826f1bd201a8699d07b0e3 audio.ck6
+  1a0995bfb8ebd3ddc0f774969c7fc59b33a3f73f235119bdb47ac0846458b1fd cgagraph.ck6
+  9805168fb910385ad40455541cbcfa1aaa61f9d81b2504274ee0ca0ec4b71550 egagraph.ck4?1.43d
+  d228fff333994921a34c137807246597073ee457202e6fab7daa2807ed60a7b0 egagraph.ck4?1.4gt
+  fa90d780c32d262e812e552a7bda9de33fe9397d351246c3c10a4eebdd9973dc egagraph.ck5?1.43d
+  4070e4962a1a078cbe9f5d319c1861bcec45a9b13654910b3a73ee97d4c4c484 egagraph.ck5?1.4id
+  84d782e776dcf0e431231cce4ca8aebf10bbb5c6ae6fd25670fe28a0dce0b675 egagraph.ck6?1.0
+  91892b7ef21f7a647601cb27a07895f3aad536d3eb404a1bdbadcbbea8b9a305 egagraph.ck6?1.4
+  b34edd96735f2bc8a63361ba6a83f2c484d29e57dca2f36be10232d02c0db7aa egagraph.ck6?1.5
+  01186f8cb99257b69a4f475186deb9ba79b872ed52378131c79c21f6344753ea gamemaps.ck4
+  0f0ae9bb64b2d511b7fbda95c67d069412643f45d6935cee060d5ba2a5dce616 gamemaps.ck5?1.43d
+  4f2a88b1cfad55e424eab5cd92fbadcef0b574557113ae1ed41a2fb216438697 gamemaps.ck5?1.4id
+  48047f19d0f7a69db5f351f342868d52a5101e1732129ba297acb35439f8b50e gamemaps.ck6?1.0
+  518e4179039e307430c419386ba5fc55ff49b2844aeec27de8eb4b1e9409b3b8 gamemaps.ck6?1.4
+  50dfc40a055076c3d4aca3d8335e7291759f1e8416bd2086d0cff2a52a90d8d3 gamemaps.ck6?1.5
+
+...

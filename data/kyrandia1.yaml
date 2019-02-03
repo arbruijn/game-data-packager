@@ -1,0 +1,762 @@
+---
+longname: Legend of Kyrandia I
+franchise: The Legend of Kyrandia
+copyright: © 1992 Westwood Studios
+plugin: scummvm_common
+wiki: The_Legend_of_Kyrandia
+gameid: kyra1
+missing_langs: [ja]
+
+packages:
+  kyrandia1-en-data:
+    provides: kyrandia1-data
+    gog:
+      url: legend_of_kyrandia
+    install:
+    - assets common
+    - assets english
+    doc:
+    - manual.pdf
+
+  kyrandia1-de-data:
+    lang: de
+    provides: kyrandia1-data
+    gog:
+      url: legend_of_kyrandia
+    install:
+    - assets common
+    - assets german
+    doc:
+    - manual.pdf
+
+  kyrandia1-fr-data:
+    lang: fr
+    provides: kyrandia1-data
+    gog:
+      url: legend_of_kyrandia
+    install:
+    - assets common
+    - assets french
+    doc:
+    - manual.pdf
+
+  kyrandia1-floppy2-en-data:
+    longname: "Legend of Kyrandia I (floppy)"
+    better_version: kyrandia1-en-data
+    provides: kyrandia1-data
+    install:
+    - assets floppy
+
+files:
+  setup_legend_of_kyrandia_2.1.0.14.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - manual.pdf
+
+  setup_legend_of_kyrandia_2.0.0.11.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - manual.pdf
+
+  setup_legend_of_kyrandia_1.1_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - manual.pdf
+
+  setup_legend_of_kyrandia_german_2.1.0.14.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets german
+    - manual.pdf
+
+  setup_legend_of_kyrandia_1.1_(german)_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets german
+    - manual.pdf
+
+  setup_legend_of_kyrandia_french_2.1.0.14.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets french
+    - manual.pdf
+
+  setup_legend_of_kyrandia_1.1_(french)_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets french
+    - manual.pdf
+
+groups:
+ archives: |
+  53747640  562a149d31069f70c3ab92f05aca96e0 setup_legend_of_kyrandia_2.1.0.14.exe
+  55844432  0001370b8b5555b598b9a9289a2c3d29 setup_legend_of_kyrandia_2.0.0.11.exe
+  54434128  03b283612879edeb4eecfd111662d0ee setup_legend_of_kyrandia_1.1_(20270).exe
+  53761456  087261e9ec6de9b395fee90b028f6e8b setup_legend_of_kyrandia_german_2.1.0.14.exe
+  54438336  49d9bd9f8cc0476e6477dc69253fd2f4 setup_legend_of_kyrandia_1.1_(german)_(20270).exe
+  53759328  766aa416cb980d9a4cd2c36236f73b06 setup_legend_of_kyrandia_french_2.1.0.14.exe
+  54436488  d12eacd490730038b4b53915a6748b4b setup_legend_of_kyrandia_1.1_(french)_(20270).exe
+  2570969   2981b5b2f8f2f21b1d74e1fe9b69f60c manual.pdf
+ assets common: |
+  241255    947289d401b7b3496bb1cc79bcd2ad8d adl.pak
+  215214    1338fafa67e8d47ad0e77c814699da27 alchemy.vrm
+  99545     95acb91f1beada7f2bb4fbd952f812fd algae.vrm
+  32844     3873680988d213bf161fa81254773f7d altar.apk
+  769574    2158aba010f4ed3c61f5da4e40349b77 altar.vrm
+  122109    fe40f497c581b26c9f8dc35ba368ae47 arch.vrm
+  260447    fcedf25226508c71aece01d1445cfafe balcony.vrm
+  44039     bcff752f5ba93e39c923706e86b967f8 belroom.apk
+  486322    b0289d391c81c2fc2bbceac9b21aeb59 belroom.vrm
+  52790     d5b8ff67b157e973caa2990ebe85e645 bonkbg.apk
+  104001    9a089d2d16e17182dd4971669ca907b6 bonkbg.vrm
+  566350    457c288a8906875750a80307d40428a4 bridge.vrm
+  371923    07a9806c7cba44c12d6fc3b5fdf44e3b brins.vrm
+  156345    e3fe32f59404e1f27dc125bce9cd9d29 broken.apk
+  2429166   7c7ee6afc76d36ce198fd510339e0f7e broken.vrm
+  213105    7f9e5cc9f98e0d2a894c31b87af5af91 burn.vrm
+  3852      c3bd262309b74bdbb8dc3bde6a9921b9 castle.apk
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 castle.vrm
+  154125    631c75f28ee8d9e69affbeeaa98d3d3e catacom.vrm
+  19567     73153507a7aac4ef0e65df49712722de cave.apk
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 cave.vrm
+  139300    a13d21846450c3aae4b8f340591daa00 caveb.vrm
+  108421    c346233a69bf294c6147abb4038bb703 cgate.apk
+  311411    225051c9493699f956313da89ae65247 cgate.vrm
+  5227516   9cabe269aad157877c3fed262380bb94 chapter1.vrm
+  5227516   9cabe269aad157877c3fed262380bb94 chapter2.vrm
+  5227516   9cabe269aad157877c3fed262380bb94 chapter3.vrm
+  5227516   9cabe269aad157877c3fed262380bb94 chapter4.vrm
+  5227516   9cabe269aad157877c3fed262380bb94 chapter5.vrm
+  150613    95eafecaa2dd2e062602dad252a90f0c chasm.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 cliff.vrm
+  6273      6c0a16a2e7f6f9554d7794595d95a3ab col.pak
+  429372    7f2236b73b0d33ad9b62a2f6708d8174 darms.vrm
+  74431     fcd07b39b879ef84ceed705057e7ae24 dead.apk
+  2172989   fa4a438baaa6ef5d4292dca6c92d068d dead.vrm
+  104446    41e17bb63dec2923031e3407df9d2842 dnstair.apk
+  1307816   99d8f4200fbf51e64e89c87ceee4ae78 dnstair.vrm
+  1216277   6db51f71a59b9c2de18c2e9de254ccba dragon.vrm
+  258944    9984c821f57b387a203e9cd051958bd0 dragon1.apk
+  99911     182216bece72d7493a485b1a526dc9b6 dragon2.apk
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 edge.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 edgeb.vrm
+  103844    65971082d4918e4b168777ca3bf26c9d emcav.vrm
+  31655     ea0da5d7992dd6873f9705fe794f4e1a enter.vrm
+  301949    074ac147e7c653a1a766ce430ee00d51 extheal.vrm
+  47811     80e7beaf275d410df15440b38af35024 extpot.apk
+  111557    a130e2447038353fbc96d4e7aab4b605 extpot.vrm
+  270002    527c52c6742914eb4b161ea11458f766 extspel.vrm
+  25457     a68bc7adfe0d45cb3bc98b4ef8aef623 falls.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 feststh.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 fgowest.vrm
+  78009     8a876d692302d6e55c2a766a1d034bb9 fnorth.vrm
+  133963    24ca49fb1d0a34536672239f87266640 foresta.apk
+  478867    c1cc91f5f5c6665049dbdd94d970c83a foresta.vrm
+  34509     9b2b4566e0b651bbb56482784b839857 forestb.apk
+  376832    b5b8651e5cad38a11e1fed042387c956 forestb.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 forestc.vrm
+  122581    e56f54aefa346214b6f1a37756ae582b fountn.apk
+  861521    f289f08fd4b52423c1285a7e4e5e94d7 fountn.vrm
+  91530     0aafd23869055ee05fbafef5bcc97d26 foyer.apk
+  1109750   0cab10010c3d5950cce1dc9c933cab4b foyer.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 fsouth.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 fsouthb.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 fwststh.vrm
+  93320     5637c940ab4ad2cbf9dc597860dba953 gatecv.apk
+  625772    0386943bab2a9b19a4316712ad67c58c gatecv.vrm
+  62465     e1bc30f76f71dead1bcbf4f64c992ee8 gem.apk
+  452083    f8820edf11bdafcb84fce76ddac53006 gem.vrm
+  42524     1b9241537cc97204e66cce9232b04df6 gemcut.apk
+  3227187   09da5468c3973bb3bf591f482a6dab23 gemcut.vrm
+  183136    617199d73b9d11cb087d7b7ee44c70db gen_cav.vrm
+  203979    ab0ee0ad80fc9ef04d41ef10c6402b81 gencavb.vrm
+  35632     6876fe8221f29cd0722fdddec2b3f19f genhall.apk
+  241215    904d5e325a2baec7da9611aa4ad62d51 genhall.vrm
+  13365     e84dfa09c76115d84befe8b2c669acdb glade.apk
+  194094    225afa33fb8b1079fed0ec7b1eefce00 glade.vrm
+  144859    330942204c1e091fc5a064a370adc6b9 grave.apk
+  1452208   4ec21fc69862c9afa281981a3ce92884 grave.vrm
+  297185    f080c450b202d5062fd1a760d96f73db grthall.vrm
+  88429     b350ad836293d5296b4a97c58c55ea28 healer.apk
+  3386510   c599e4fcba045c7142500c05d954c9ac healer.vrm
+  3308968   3e33fc97d42a433337b8819380418247 intro.vrm
+  181141    fad378347df618d6028936f3acaeabc4 intro1.pak
+  283503    1b32f7d563f8be3fbdf2cbdd3751c13c intro2.pak
+  167509    02a0bbb65f85b3e6ef5557e8f1a722ae intro3.pak
+  125727    4e216c1d10f6c0c51982b5768fa61e6f intro4.pak
+  205017    014b5e4e7faffe64478567dd5afc2ba1 kitchen.vrm
+  135836    284c86b04ee2ac42fb8bcffd808b5420 kyragem.vrm
+  137563    56eb78b5f2c69560083826b93f6c4ad8 lagoon.apk
+  243615    0478b228a61f9e6463f44c40ed2fde57 lagoon.vrm
+  89961     0bdb869b68594e3cd147e0953b059c99 landing.apk
+  95012     d33806b88bcc76132e20403fa1f60586 landing.vrm
+  73222     86aa161126ff8ff383697628b636f8ed lava.apk
+  178182    522c9d2aa8a291257a4ad330c5757b3c lava.vrm
+  42939     1ebe0ff7123fd299513f99ca6078a4d8 lephole.apk
+  1735593   155883649f253606909d0aea7c170b29 lephole.vrm
+  97705     95306bf1500fab9b3b7fd25f69eb91bd library.apk
+  558956    2394be36b2e918086c52fee125312e9b library.vrm
+  100660    8d1e24a2a45bdbc9126dc3e5a183b4e2 misc.pak
+  17314     14b0a0176a3a34e6f6b444812d72038f mix.apk
+  497562    46032dc49f8f28d8771abb4cd6cb2743 mix.vrm
+  72133     7fe23d522a8b20282e6cb42f856846ff mooncav.apk
+  2056789   3134fbb97024bbb03629e9cf090f97b7 mooncav.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 ncliff.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 ncliffb.vrm
+  91983     941a068f90fb27f9855cb62ff8f6db98 nwclifb.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 nwcliff.vrm
+  124904    3f953838722d164da175d5c321995ed9 oaks.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 plateau.vrm
+  86617     dc006e5005520a949918f949128dd48f pltcave.vrm
+  188007    c3e1847e32a64165da2e0cffe5a4db51 potion.apk
+  3615396   5f04186e38e81994fa0eab434ce6d252 potion.vrm
+  307012    c9a7c8deea1ae7ff269df061d8072f64 ruby.vrm
+  485327    1af98db574230fbaaf0a1c5c4e86ec8b sickwil.vrm
+  77388     2e05c51a13870fa0bfdbaeb327df4752 snd.pak
+  48729     ddf666ae0f6e2cf4bc808975d9560529 song.apk
+  470437    0d76f5a385ce1acd881b8ed7f06b1b2e song.vrm
+  11564     4205fc5d5e1bab832c1f2547b7838d01 sorrow.apk
+  408316    00e05aef46b4948c861e025b5ea3fd4b sorrow.vrm
+  117802    4bb501e97de16c297d6bff3a48732be4 spell.apk
+  3908699   22cdf89ddff40551ccbd4fc472842ad1 spell.vrm
+  608692    7d5b96544a36615300d208b662d6777c spring.vrm
+  191290    39be45b40ad24e8df83277ee58e77af7 square.vrm
+  43680     9ca7b820f89bfcb2cff72a70ec619da5 stump.apk
+  167402    57a492490fdc5ab6c524dbfb47837b02 stump.vrm
+  13978     426a7b3e87a27c3ce8e575d1ce381ade temple.apk
+  1262649   56f4d869f009628014d46658e10e4e60 temple.vrm
+  67248     19df4263ea4975f567fd5443c20c3e7e trunk.apk
+  79935     4bcacc4c5a72672674dddab8f7c1f8b8 trunk.vrm
+  142920    26a0168f7aeb3a58d30618307a599b6a upstair.vrm
+  453845    3301e6298cb4449b82514f5ac7137e3f well.vrm
+  10836     37d960934d9a8f13d6545090e8d9be94 willow.apk
+  412807    bbc2087a4c7929551c3a4deee068964c willow.vrm
+  1639090   8ff5d021e5f0ea383dcb49d48da654eb wise.vrm
+  12492     30b5006daa62336f6edded08377281c4 xedge.apk
+  464826    b926764f382d985099d7d2decb1e22a1 xedge.vrm
+  269       8bfb48dc9b8edcd6ae6d5fb038e31297 xedgeb.vrm
+  38804     4f3fbe855ce33dba3ef565850cebca02 xedgec.vrm
+  329634    07c5358ebfced54fb3100563bd6b5714 xmi.pak
+  115052    069b535e31412515cc6a77291e4c055c zrock.vrm
+
+ assets english: |
+  7131      c99fb43d666ef5881a73a509c2594b14 main_eng.cps
+  8517      ef464c59804d45b011032ee6d1366729 text_eng.cps
+  20670     5e20ffd2f9c3866396ca57f81af94ed8 alchemy.pak
+  18859     4009074a613636487db4d69fbccbb33b algae.pak
+  19360     a966663052188257fdaa89f2c1db64f6 altar.pak
+  18535     2688c1184339753a73d2c9814a44d4da arch.pak
+  38797     3159614fd12aeef19480731653acf6a5 balcony.pak
+  37689     43178b6a92a314fd3f6be3efe8bfb8a8 belroom.pak
+  20536     024a6fe2bda449674f24a102ea6429b1 bonkbg.pak
+  17837     0e12b7112298cb2020f12cbee16f01f6 bridge.pak
+  23098     28c310172bf4e83e3866a07eadf63ad7 brins.pak
+  23695     c59edba0d1eb5c0ce031127782ed040c broken.pak
+  27897     3faf99dbc38354107ab0ddcfadff3327 burn.pak
+  18945     51dcb01eb6808ede6bdd6a6659693858 castle.pak
+  43656     e26d998024ccfebda954fbb8ebe6fc81 catacom.pak
+  25571     19526a1b98efaff33a734491ad2aa5bc cave.pak
+  23225     bdbe0fe6a11276d547bf6a1766fc8ac6 caveb.pak
+  30207     51f262e05b49cf0c3f76ab38f58c4ee0 cgate.pak
+  17428     1fc1d740275439fe62e675949cb81ab2 chasm.pak
+  20669     a2409938ebc0009ed80ad8effdb44229 cliff.pak
+  19971     4664c5432d03acfef3a2b81424fdbea8 darms.pak
+  25736     064bd492eedb337f946a133c4575ed10 dead.pak
+  16300     653659cb863473ff2d9d36015fe5823c dnstair.pak
+  22686     5b9bbacd5d9c7fd8b615fe5f9da9e177 dragon.pak
+  25447     f9f3d1354794745c012c9abec5963208 edge.pak
+  38018     4e8b0e2e2532f72260b93583db772231 edgeb.pak
+  39701     d26d0133903cf0d0b6d19b3f99da4f7f emcav.pak
+  17216     eb772c92ec443965c9914da439f49334 enter.pak
+  22848     1ceb8a444e2dcf35c7cb310869980968 extheal.pak
+  43522     2f529cb051f6a1c71f9f15d9f0ed763c extpot.pak
+  29720     fbbbce94b4921cd7f9db5de97090d7db extspel.pak
+  30913     688322bbafba7d3bb114a68cf2987908 falls.pak
+  35366     f1d47c60ed04076e6ffed79e33e405eb feststh.pak
+  21590     88c373b7bacc170084a0b43479078ced fgowest.pak
+  204132    62e7515cc322363444e1c0eeb9bb6c86 finale.pak
+  22788     cf61d53219ba7729fc61e18b20177d45 fnorth.pak
+  43393     11a52bfd169d968ed4b9c0fff2f40848 foresta.pak
+  22442     ab770c33bd3f0dcdf6b1b2e696be64cf forestb.pak
+  20739     a925bc7744ef629178393cb488d2ae08 forestc.pak
+  24941     e5a82406299556324584c0cddf8092f8 fountn.pak
+  17681     963570851ccdaf3f2442a32ce7e08bf9 foyer.pak
+  23153     bf8d4ca91cb30d883e37a4d8b17da367 fsouth.pak
+  37858     813da5d1fed7ebdfbffd0e55869ac312 fsouthb.pak
+  35417     08623af38f14871ae484ba5d92d94d21 fwststh.pak
+  19469     88811ab8a2ec403d521a313d99e31f2d gatecv.pak
+  17815     e86db98c4e0d0179a0f24391b3234008 gem.pak
+  33435     fac399fe62f98671e56a005c5e94e39f gemcut.pak
+  20424     c5ad12e4f85066e02d806cb5461be546 gen_cav.pak
+  20578     3dcac20a632960629820612634a49648 gencavb.pak
+  26632     5565ae77b91f0444bef67430f342900e genhall.pak
+  24388     d3b10cd9493bf29c41cb4b65aacfdcd0 glade.pak
+  29639     103a791304cf0a430831440138e5f190 grave.pak
+  22525     076238db1bb9d11791d4d11ee144dad2 grthall.pak
+  29581     00b39ed7e33f1c248570699698407290 healer.pak
+  18388     4e4d4616211b153e9f908358e2bdb574 kitchen.pak
+  24998     badbb6c377247978f13be4d08b76f4a3 kyragem.pak
+  22999     3fc318ee8f8d619f0a2bef9c49a0e6bc lagoon.pak
+  11892     4279049c7b7cd4c05a9c07ac16f2348d landing.pak
+  21922     d4b117e19bb767fc6c42dddd7a7825ee lava.pak
+  25263     47f44b71aac3606fb3a5174350e689cd lephole.pak
+  21798     40102282e8072509a3d5a20bbe8dd8c1 library.pak
+  21818     28df8aee081368a8c5762226e1ddf656 mix.pak
+  20956     8fdb8d5970bb6870ebaf0af2905e9aef mooncav.pak
+  19717     f9521c73d5fc6708611a8929e6d774db ncliff.pak
+  19063     2138941539130d4f10bb3f22d7aba95e ncliffb.pak
+  14652     635beb4725f180bed7dd0eea5be18f29 nwclifb.pak
+  14394     399cc1ef0d8037058ef474756464923e nwcliff.pak
+  35861     bc2a235150936de60241066b4b9ff640 oaks.pak
+  15224     2182b6565608be2e71f5ee306d5a7966 plateau.pak
+  22105     1b7829e188215414483d69170970799a pltcave.pak
+  50273     134789502804bd78da03f0d8c71e2383 potion.pak
+  25234     bf1dd9598e409a744e697628ea0ca907 ruby.pak
+  34922     7989c95193ba772416491aae441c3bd0 sickwil.pak
+  27616     521f3975e2eb7d2eca3af666192c353b song.pak
+  22981     1726fe6d853ecb3d90f6e8699870e541 sorrow.pak
+  26356     68c8f399c8ed6c6bc80329bbd38f61e5 spell.pak
+  25920     c4251392038e023906d17a46899013a0 spring.pak
+  24751     80f0fe88fd198933705a9c08dee93839 square.pak
+  95103     3fbaa64b3dfa883c1bbfd7a158de3123 startup.pak
+  37373     dc914c5eb87e86876fcbf6b33733968b stump.pak
+  22861     9208215afbbd666401677712427902fb temple.pak
+  15779     3ed222db55b44d303fd65929a5ce93fe trunk.pak
+  36539     d31776fda5572293f0f0cbe71c6c3b32 upstair.pak
+  25501     863e2141b731119aecdb73d1351a738d well.pak
+  21288     6e2e3b0e1115647ba71dc8e9d96d21e1 willow.pak
+  47136     d5e8b10b81a5aeb3751e3483a5b2cffb wise.pak
+  26023     1d7de6ea1ea48193493d6db76e43e7ae xedge.pak
+  22496     77ac13ac63d8cea960f2a3ddba317154 xedgeb.pak
+  21668     12ff5fd021c3bf6bb667b5a20361086d xedgec.pak
+  25759     b07c0d41caff73480e70139d82f7b1ba zrock.pak
+
+ assets german: |
+  7128      542c742e6d796fd9bc00881509470d1f main_ger.cps
+  9301      c0aa3396593b7265c41c0acb2251a28f text_ger.cps
+  20700     f1f8e2aa641221064602412bb8e8ad99 alchemy.pak?de
+  18883     967f6c1a10516c8545717bfc354b2077 algae.pak?de
+  19390     e9a89f92ce0a93f33edfa31314017f95 altar.pak?de
+  18561     c333f0871cc449a9ebd3c3ea10e85b85 arch.pak?de
+  38805     6e212eff64623a374e4180315de9b276 balcony.pak?de
+  37737     b72ac395ad8eaac8c3092429ee26c898 belroom.pak?de
+  20566     da83b21956c3949ef34a49317397822d bonkbg.pak?de
+  17897     c361fa27e6ec7425d6674f50d7754ae5 bridge.pak?de
+  23138     5f3adc57dd178be18365c9a55b97f4a2 brins.pak?de
+  23957     ad96be93087b6934089f7672acfa9da8 broken.pak?de
+  27911     9cf5ccc1aa67e902f5622f453e26c712 burn.pak?de
+  18949     05e97d4d3332a39f484605c8da09a821 castle.pak?de
+  43682     2ae6cb15a054666e78ce5f6ab59a7628 catacom.pak?de
+  25575     6aaa8cdeb61411923829f3f9dff39da5 cave.pak?de
+  23241     85efef852ada065897e99495ab3e1f92 caveb.pak?de
+  30271     222fa10920c851f4754e484166fb6587 cgate.pak?de
+  17480     40b321489c86cc76652fa84412910db4 chasm.pak?de
+  20673     b6299a8c6bea82b1d61489196917885a cliff.pak?de
+  20039     bd6753144ab1fc2dfe176ec7b043ad7b darms.pak?de
+  26092     af60b2af7f8547edaf4e4c8d8251b5cf dead.pak?de
+  16450     49e2bf3e014dc626901de863dc16c3b4 dnstair.pak?de
+  22866     d7bb4c7762265c1aba20ab35625fe99b dragon.pak?de
+  25447     ede1ecd20f66540447b904e0cd10cb4f edge.pak?de
+  38018     fb82a4179fe06ba96142a9d9de7721c8 edgeb.pak?de
+  39709     bacee33b20e5b537626191426b1b1d9f emcav.pak?de
+  17232     4d92970be6bfda097b65855043ee3368 enter.pak?de
+  22880     b611d70d90099c88c89ce205bb283ba5 extheal.pak?de
+  43528     dcbef1b98ac4550fefc85b04b570abbf extpot.pak?de
+  29752     b141b55ddcf0b027f730cd0d48f370ff extspel.pak?de
+  30917     3a251d7ddcc3dc1ef1565f7fab8bd4ac falls.pak?de
+  35368     52a9f6c109e627cbe11948c6fb99d900 feststh.pak?de
+  21592     01ee70df7b7bb1594b577e4b10d5b43f fgowest.pak?de
+  204177    e6a0ee176def91e26e4ed086bb43897f finale.pak?de
+  22804     2a8c0f6b12ba171d03902a68a01b15a2 fnorth.pak?de
+  43465     5b605025862fbe8edc855e3a95a96c0d foresta.pak?de
+  22490     272d3592f455fd68f2c0e08217fe5014 forestb.pak?de
+  20737     bec9b5eafd025e408c7005861d3c4a02 forestc.pak?de
+  25057     52358a9363775011f313ed9faa5d2677 fountn.pak?de
+  17935     40e8cf80b0a11264ed1f140d9c4efb72 foyer.pak?de
+  23155     15179d6bb27bc222a31915bbd8f764e0 fsouth.pak?de
+  37860     d7746330590dd3fb8c8f3e63569a82a5 fsouthb.pak?de
+  35419     e7398adda9f3065829d24c78ff8527ae fwststh.pak?de
+  19535     3c05de5cd36660d55a779e522929fb88 gatecv.pak?de
+  17875     58e467f89f1702c4744d185a1400d6e9 gem.pak?de
+  33771     230f54e6afc007ab4117159181a1c722 gemcut.pak?de
+  20462     8805f60894be49ecbe986d739ba50a6d gen_cav.pak?de
+  20616     a0126723bc1409b81256e7bdea424a9e gencavb.pak?de
+  26686     8dd601a448a47f95408cb339f78e51d2 genhall.pak?de
+  24394     330f1c33222b524b363728424662c534 glade.pak?de
+  29789     b9f82cf14bf031ba5f50d560544dedc8 grave.pak?de
+  22589     c33711bb10477df0060471918609e6c6 grthall.pak?de
+  29945     2584198d791dd513a3e393625a567949 healer.pak?de
+  18428     c5f4d898db9a57493e5c46cfddc958b3 kitchen.pak?de
+  25036     2e83155c0f9a0ae2d085683362aebb07 kyragem.pak?de
+  23027     2fa87551f4f18fb3294fc2917bb43cd1 lagoon.pak?de
+  11908     a12c8b34dbcb082e2bb56ff289ec555d landing.pak?de
+  21940     8973fed4e1f36704704ffe5472df9442 lava.pak?de
+  25455     618e5cc192ff9a2b1805d6007ea07445 lephole.pak?de
+  21862     347dc7073858bec33da2e3e37bae6d1b library.pak?de
+  21868     00f1df504383de27ed4355cf1d174cc1 mix.pak?de
+  21116     fae8d05daf03557a90dcaae269ba9b75 mooncav.pak?de
+  19721     78642a3794e973a2bae7581a2a95ef79 ncliff.pak?de
+  19067     1293f6137c5511cc181fdae1e0317a50 ncliffb.pak?de
+  14676     727ac8aeca3df53891f50520ccf68736 nwclifb.pak?de
+  14398     6dbc560457c467179ada4f3db8b68730 nwcliff.pak?de
+  35869     e7a350875a96b374c183d5ac9868ce86 oaks.pak?de
+  15232     380909772a57691eb3d2894c6f48e998 plateau.pak?de
+  22113     721fe11d220e93b0330436544640523b pltcave.pak?de
+  50853     8a19a71809131f31b9de02bed19e8bb7 potion.pak?de
+  25260     a1b9ed28b8f35c580ea5c4d107815336 ruby.pak?de
+  34980     c004fd067841cd405c8af36240fcc98c sickwil.pak?de
+  27720     f6c4528961ab49881449dbca35e90c7b song.pak?de
+  23041     220da4b659c4f4e6f1816525c9398dd3 sorrow.pak?de
+  26974     9b1f428bce1ccb55586e3b1834588530 spell.pak?de
+  26048     0410c0d87858023ed28dce17d26b8efb spring.pak?de
+  24767     bcc1d7bdac0cf58bcb7b084a955cc8a5 square.pak?de
+  95631     5240045ea14d63773881711740befbb3 startup.pak?de
+  37387     6dbb63c480e253e0ef0d06f85cafa715 stump.pak?de
+  22941     0100dcb18ee9f1bb7bc1fc5f52479c1d temple.pak?de
+  15807     77442497d467dd20cb8fd754df108ed6 trunk.pak?de
+  36537     55f93f50a74e641112becdbe6929a993 upstair.pak?de
+  25573     02d2dbf005aa95bfa9f39fd1d87cbbe9 well.pak?de
+  21376     6544598c7462f4d3d50353f3d06f8041 willow.pak?de
+  47276     294bcd1c2e406c64fca2372f6b9210d3 wise.pak?de
+  26063     6452b5f019b7761c5d39b96db52a3807 xedge.pak?de
+  22490     47a64dbc83d6dd4a5f2e2aa5e9bade66 xedgeb.pak?de
+  21670     9a7c67d32e5012e2b97a0e6e9e6ad463 xedgec.pak?de
+  25773     b1b27f91bace0fbdc83a9f59cc4750da zrock.pak?de
+
+ assets french: |
+  7131      c99fb43d666ef5881a73a509c2594b14 main_fre.cps
+  8889      b0fffc98774bf8398d11b606a051758c text_fre.cps
+  20696     63e8de33f2a9b61f0b050a5b0bcf1dcb alchemy.pak?fr
+  18879     5e5ead54159b3c634645bb10274190a5 algae.pak?fr
+  19370     755cde96cf1c11cfa0bd822e9e74cd6d altar.pak?fr
+  18565     e7d0412e746d6d932e4c601a47a6bf9b arch.pak?fr
+  38773     2391d3896c7eadd5186259211311f203 balcony.pak?fr
+  37745     cd117742c46d7b95b34bd14bf050b150 belroom.pak?fr
+  20544     c37666bdb10c2b568ad8b2a9a1d2d5f3 bonkbg.pak?fr
+  17863     bd464a5ba560d3ca68f561401eedcdc2 bridge.pak?fr
+  23138     1f1ee8e950b400a0e6142895a82d942a brins.pak?fr
+  23899     9ecee3e92dcbe85cc214a730e92b8444 broken.pak?fr
+  27917     de8e80d420eff58421b64fa492baaf40 burn.pak?fr
+  18953     97f380b4d408285473585a183cc6c181 castle.pak?fr
+  43688     313a84c122a98325a21f4491682d0bb6 catacom.pak?fr
+  25571     df65e21be8a6f8f8524d1a5a36ec89d2 cave.pak?fr
+  23259     09178a5b5c991c1b5df4a17b8fb4be5e caveb.pak?fr
+  30239     f9e8e824f0938092d0f70ccb5d98e289 cgate.pak?fr
+  17448     b1583bc64cdf815fd5443d39ce498333 chasm.pak?fr
+  20671     6593b93949c981910e5c1295e2e9df11 cliff.pak?fr
+  19979     6198a9e57310a21dd538e53dd8ba8251 darms.pak?fr
+  25870     3758db0ae39d4377e564b8f6b5b7d369 dead.pak?fr
+  16350     9e35a8a1dea79f1906017fbf8ea25d7d dnstair.pak?fr
+  22778     66900c8b93fabb3a8fc0c4774938d675 dragon.pak?fr
+  25449     3c6e43a21f61471cbc9320e4e0287ea9 edge.pak?fr
+  38020     ee33fc92f9359e3655416f4315335d6d edgeb.pak?fr
+  39709     3269210e359a5c08fa27c4dc7eb5a43f emcav.pak?fr
+  17222     fb5177dda67d4c98390d8ce480d25cf3 enter.pak?fr
+  22894     f48b64b9ef602ca689458399e238c262 extheal.pak?fr
+  43514     a7313a17ceaecde22cbb0f8a60d6529c extpot.pak?fr
+  29724     8d25b682581b4f6ec1b8b7dc894ce5f4 extspel.pak?fr
+  30905     40dba7b8d8329aa5af2c475be65d19ce falls.pak?fr
+  35368     1987db13dba5fca4c0ea8466bbc705af feststh.pak?fr
+  21592     77b1e421694d13406536d9b09db4acde fgowest.pak?fr
+  204225    e2de3ed1158029f26482410b0fa9c3fd finale.pak?fr
+  22788     cc1ae2a1939d6a0be88021147a480d40 fnorth.pak?fr
+  43415     7691c354a9812be764df6120d429cfe6 foresta.pak?fr
+  22440     b0fd25f5e47d5e38c6981a48197d0e29 forestb.pak?fr
+  20737     b80849463f4af919636b3f2afb11e9da forestc.pak?fr
+  24959     5a1f66bb876ae0dfa26ee82b8cd23672 fountn.pak?fr
+  17877     ddba630985c363f046737b9f8dba4ad9 foyer.pak?fr
+  23155     57c5c34adb6990b7b2dfef8fe9955949 fsouth.pak?fr
+  37860     b7d2783c3c8aef21f2635e0500f1ca0c fsouthb.pak?fr
+  35419     a219757718bcca4e1c6b25c0fb6173bf fwststh.pak?fr
+  19505     72678538ff296e9ca44a44f7393ece7e gatecv.pak?fr
+  17897     f58e92fc70140aeead43abe0a3bc103f gem.pak?fr
+  33709     b037c41768b652a040360ffa3556fd2a gemcut.pak?fr
+  20454     0426e22ed7ddc5dafc2e498317b0fa74 gen_cav.pak?fr
+  20618     73a195c9896b872d2807f5235b5b0ce9 gencavb.pak?fr
+  26656     d8046750ef75cfbaf17e0292e5b47ae3 genhall.pak?fr
+  24376     2d74a50c53fa40cd25de2ef1a84e0fd5 glade.pak?fr
+  29731     c8b8820adbaad3c9be647c5ff5ce11a9 grave.pak?fr
+  22565     038d2ae9bd50ce272e2a3e2c75768c60 grthall.pak?fr
+  29723     83f667aa3694b8949d4493f90ac7a957 healer.pak?fr
+  18396     24f097b1ba19ad4095da925670cfe783 kitchen.pak?fr
+  25002     a973bc818cb7d25ef410d05936e1b5b2 kyragem.pak?fr
+  23015     af1a3f2cf113d2189994f69be3a67fa0 lagoon.pak?fr
+  11886     b640c6892d6d97a2a8f3cdbc9e898409 landing.pak?fr
+  21934     2a86c75cb808c150e2cfdfa11d6fd0a2 lava.pak?fr
+  25287     c0b4a650ddfbf02fc5e06a579cc9aa84 lephole.pak?fr
+  21832     44595b9646945f34091c0d9dffdabf40 library.pak?fr
+  21848     e8c212de417e44817ca0daa528006c0c mix.pak?fr
+  21118     d3d3852d63a4016a7ff2a829a1453c19 mooncav.pak?fr
+  19723     7415f697ecbb0035a052235120f19067 ncliff.pak?fr
+  19069     fa19a22030705e6f3e63e07a66686391 ncliffb.pak?fr
+  14648     c8688e5350a269d6fa52a752981f7d24 nwclifb.pak?fr
+  14400     3ce7256b69e00f7461a07a1a110db674 nwcliff.pak?fr
+  35865     cf08bde5d704694c86314e9de19edd15 oaks.pak?fr
+  15226     499610413d9f8e0229e18c2fa3f01d56 plateau.pak?fr
+  22111     4ff3b3c64ec41f42eb1deb43cae8c47c pltcave.pak?fr
+  50729     df8625ebcb78b5dc08e2e10d674e073f potion.pak?fr
+  25238     0684c584ab17b794137581b80ebbcbd5 ruby.pak?fr
+  34950     497e15279c22e281990a3f51fb5c0a79 sickwil.pak?fr
+  27698     43d0f2f374024bbc43810be93e7dd11a song.pak?fr
+  23017     0a13cadd6fa87c2c634d35a0c090dbae sorrow.pak?fr
+  26838     0e8dfd67d5838f30b467b2c13e4a4bf6 spell.pak?fr
+  25986     6da3a211c8721a8b99576627db6396f4 spring.pak?fr
+  24763     31f7bfbc0ac5500ab32a76b03883eaf1 square.pak?fr
+  95267     43c682471f495cbb504f9a439e16197b startup.pak?fr
+  37375     6809b1bef249b7ad0b2fd20ecfe41bf7 stump.pak?fr
+  22825     d32f9f03b86ec18d621554892b4a40f8 temple.pak?fr
+  15805     aec95a4eb162e60e80ec21fda8f4fdcd trunk.pak?fr
+  36539     89d805bb6a2b768b5994767d406fb040 upstair.pak?fr
+  25515     b0b2c11b13400c3e6869a5931e44c75f well.pak?fr
+  21332     13f64d8da74f293fd777fdafa9540c9c willow.pak?fr
+  47194     ffd0370affc9bea0deab95019a36c1c3 wise.pak?fr
+  26035     badd0ffdcde30472982dc6c138473ff1 xedge.pak?fr
+  22488     55233b4be65c0f8ef5a06f7996742a7d xedgeb.pak?fr
+  21654     54bad00ed16639ca33341730434d4169 xedgec.pak?fr
+  25769     61e2648f0cb0a4d42e4305f2b8957f6d zrock.pak?fr
+
+ assets floppy: |
+  8405      7baf621ef325cea47c1ca3f866d92192 intro.adl
+  30429     c4c6c02fd76968d56c1e34d55fa3c40b kyra1a.adl
+  26634     99cec7e3237b016a5b5bba5701434c7b kyra1b.adl
+  30206     7b4d4528d6ee8b44d1a5b1aecf9f4480 kyra2a.adl
+  24474     0a1bd29eb39e4a601e1c4287f0f88e4f kyra3a.adl
+  29869     73f4448d06add2c8ebe2405e92ecd597 kyra4a.adl
+  29897     4ee44b538775884076f120c82560db94 kyra4b.adl
+  21506     5fe5bbf86a43c39f6f2206c3976b5cb4 kyra5a.adl
+  14669     189616b8df9d151a8624adb177d8e918 kyra5b.adl
+  24604     38c257566084785621a763b288f48934 kyramisc.adl
+  768       20951977065ecf1d3b17840eb9a38cba kallak.col
+  768       fbbfd8d78b0ef50a9fce6ea92e203fe8 ktitle.col
+  768       c27d2c9beba5fabccd988cb3bc3e8d88 kyrandia.col
+  768       be53e16fd22eb89cf980c655e19f0a7d mal-kal.col
+  768       5c2246262bd0d29eb44ec0edb80cb0e5 origpal.col
+  768       0511bc8d46985a54bf1b68a2c49bf360 palette.col
+  768       aed9d31e53aede8e311a9b4b068076f7 temp.col
+  768       61e5036ce86ee9d865f06df9488ee67b tree_exp.col
+  768       5c2246262bd0d29eb44ec0edb80cb0e5 westwood.col
+  768       1ee553444d7514a74f89af5f617699af ww.col
+  768       928aaa7e64b67ee8019cef1220d4911f wwlogo.col
+  1549      213329d6be82c8cc74063fb1b40c711b 8fat.cps
+  1599      16f3a9741bb1675ee4f5be0bf0a90f68 8slim.cps
+  1267      bdab2b95d4b59ede2ba926c409b5a7af amulet3.cps
+  738       0bfcb978aca1ba1123704d6e0373438c bead.cps
+  18108     d13ab6a3cc58c9a9f74ea9fb414b5e43 bottom.cps
+  15156     61961fe2992f96c8568a8e0d390075e6 brandon.cps
+  12244     340a4836d76948f71879f829e88aa0ba branston.cps
+  7668      962d7781a7c8cd452235ff1df94dffc2 branwill.cps
+  935       8aeae330344f48737590f827a346ec57 buttons2.cps
+  12895     2bf24e7c6298f65036ad3664b685a6e3 chalet.cps
+  2414      670b52664bb6d19caebd91c11e446c02 drink.cps
+  35318     2204d46a4a787681eeb02b973cac3c88 edgeb.cps
+  5837      66f32dae83de3854efbf923f4a6fcd8d effects.cps
+  32471     028484be6294a58251a32c298599e7e7 feststh.cps
+  2475      bc778c9b4f51606faf4f5ba3704e874d flute1.cps
+  1283      0a0579eef8de409c26eb57777e42830b flute2.cps
+  18588     f4d083f41cb31412b15e790ed485d14f frame1.cps
+  17282     e866ae2fae29c3a4f9900f9d86c86ae1 frame2.cps
+  34481     efaa9557ee0298b2b3262cb24ad7ac9e fsouthb.cps
+  32597     9798002caebd9caf5fb374bdb738c574 fwststh.cps
+  24199     3761d283b73921a603ebab2d79b37f55 gemheal.cps
+  2306      4e908f30b9a9030b7b71c3ab4c6bafe2 healbr1.cps
+  6018      11dcfe31dcb53d5c95b37779cd86a943 healbr2.cps
+  16038     4d031ef1f98f2afd12d447fe49b88234 herman.cps
+  22110     f20353d627b06c49d648055b919236c5 items.cps
+  10036     36e39ee412ddc522c60ec96d10fd3f87 jewels3.cps
+  7131      c99fb43d666ef5881a73a509c2594b14 main15.cps
+  19062     cbcadda23249da0949fc84f9c8cfde05 mal-kal.cps
+  11729     dd721dfcda98a4a25d6a1578d4b95c13 malcolm.cps
+  4847      ff5a8423051d564d779f1851bfc9e16f merith.cps
+  2324      2eccb175333f6bf8f9347b43370bba9b mouse.cps
+  4331      5154325ad2803b529290b98e6e0551b6 note.cps
+  13262     0d0abb3bee0db784c9bff1709cbaddd7 poison.cps
+  19699     69cabdab4e47d4eb782d9c68ae27addc reunion.cps
+  19017     f418ab1a3b2e1dd48c2e42ab61f967b4 snow1a.cps
+  24350     d60b0d7aec8b0f8e7839d8fb82a49718 snow2a.cps
+  4489      2f0de987ee453376ecc8b91792448898 telekin.cps
+  8517      ef464c59804d45b011032ee6d1366729 text.cps
+  8466      d279f024e25ef1c740946a5203381056 top.cps
+  16776     c94bef9a3f22e531f9080189ea21f77e tree.cps
+  7281      59b4b62f3b45c1d37564603c397b94a8 writing.cps
+  107       57cff75644ca93fe3e17c1b20cfe2e7b _item_ht.dat
+  215       5cdaa48c2edf4420e902cbfee0fb5177 edgeb.dat
+  123       b188742eb72f358eccd12f5212ecc0b9 feststh.dat
+  123       c65bcacb5767c2452c37a44fa8334e8d fsouthb.dat
+  123       2964693ec1988a351632392980efcaaf fwststh.dat
+  8224      1e1a230566c1cc47a1be7a43df55c387 _npc.emc
+  1450      bfd81db1beb7817eb39918768cad10ea _startup.emc
+  424       32d123bf7387a3dbfae1a8c81a2b3997 alchemy.emc
+  652       2b5c9e428cd57e4aff3f0fc74845744a algae.emc
+  2264      26485e2a6cbd5863f464004d083659ff altar.emc
+  552       267d354285c3ece5fc59b310e3f6351c arch.emc
+  1368      c5b085ced048a2a6778ceb2fdd1b8400 balcony.emc
+  2064      12f9bf4451028e6f5d195468ccb171c7 belroom.emc
+  846       e9c2e986d0a46844b3f57c458f39ca8e bonkbg.emc
+  1084      f79155ef0c8e6272dfedd8263cfb35b4 bridge.emc
+  572       d9ce9dfafe093f0c8a9a7e6b7ec8a8a3 brins.emc
+  6624      39c1cb660192c0fcda4e6a47d4e93326 broken.emc
+  884       e743acba0789d464a619d8660f5ab667 burn.emc
+  696       5586541dd45ea35e206aebfefc028483 castle.emc
+  1574      aeb78fd613fa7b9a29aa7f36e28f9b8c catacom.emc
+  352       1c85dd4c0bb2e0a5638a51d1402cb87d cave.emc
+  698       01c71a447433576da6726b6cd874cc9d caveb.emc
+  1580      6e62163f0123984348710f01daec772d cgate.emc
+  802       92ae6f168d83cf6cc984583c8b5aaca1 chasm.emc
+  296       1f7b39d09fd76ee723f14804d56b2d4f cliff.emc
+  296       1f7b39d09fd76ee723f14804d56b2d4f cliffb.emc
+  598       be1ad31a69788df235a6ce9e57476d0c darms.emc
+  5194      389c9babbb59fc4b57af95058b77cf41 dead.emc
+  2976      7a520569a7d041a931b0a12552a7f295 dnstair.emc
+  3724      8ae039371c01898aaf3cdc1023916d3c dragon.emc
+  354       426bb14f1b87d130819128eace17d208 edge.emc
+  354       ae83eabdb4cd503255496275d98d30fe edgeb.emc
+  570       6eec1f5ab846bb84b23259852e76a2c8 emcav.emc
+  488       b84bd9fc20fe32c48be5fc1fe924a28d enter.emc
+  302       f4499b45cab375a7e84bad0fbdb529f4 extgem.emc
+  958       d6e38863e53fa4e8a731c7512770e72e extheal.emc
+  934       3be921a970a6fcea0d4208231d6c8cae extpot.emc
+  1046      b53012f16fb21e6cc1314bc41afc2786 extspel.emc
+  1138      9021bd43a94f76c737a363b5994f2aa6 falls.emc
+  288       304c8842350ecd5d32c8d2609e8c2c40 feststh.emc
+  290       5ef7b3c2036b65e81a9d23bbf82aa2f5 fgowest.emc
+  506       5ffbd9e7388fe86a090ead6f23ec0d9b fnorth.emc
+  2498      a6bfa7e41c77ed170ca57f7d5a4ef88e foresta.emc
+  1954      0df2c2577a221e6fef25ac0293dfac8c forestb.emc
+  286       f733c2597d696f5340c4e05bf163f03b forestc.emc
+  2750      c9cf966a0ca5d3017f543730ee939cb0 fountn.emc
+  3432      5c44b441c5970fa2fd11f2b7d080fc6b foyer.emc
+  290       5ef7b3c2036b65e81a9d23bbf82aa2f5 fsouth.emc
+  288       304c8842350ecd5d32c8d2609e8c2c40 fsouthb.emc
+  288       304c8842350ecd5d32c8d2609e8c2c40 fwststh.emc
+  4126      965b8ff93a3f6c30882dca5f7867d86f gatecv.emc
+  1488      482abe06760f7f3275648c809cb76e2b gem.emc
+  6792      3c244298395520bb62b5edfe41688879 gemcut.emc
+  1992      9d4d2dbc585706946d563158aefb9ad6 gen_cav.emc
+  1992      b983075ae94269952e9cab1d1412af0f gencavb.emc
+  2400      b424eb3bd3a24049efb25f4017e84b76 genhall.emc
+  1018      2eb8265b7f44d17a6cc6f05ed4c8d016 glade.emc
+  2442      2d9f5f008b5fa6e886eb5a4f37089901 grave.emc
+  1626      716e1b03be0a53a20f453b4ea6107431 grthall.emc
+  6910      ae45c7f82d62601986dc1013c121c140 healer.emc
+  688       36db03525b30959b2989f1fe0d36c54c kitchen.emc
+  672       8b309e3cb4732267f30e22e4db9b51a6 kyragem.emc
+  942       f2efba7403147c3b897a459115f7b08b lagoon.emc
+  574       029d8b2aca16e3e7680bd05940b0ede8 landing.emc
+  972       b6d760bd2501f16199ffdf1208845c1e lava.emc
+  3086      e06c70d6ac01891dc9b43d6ae77ef324 lephole.emc
+  4910      e7fa119484671d2cc03d8acf50b56f8f library.emc
+  2212      bfae92f15d6ae95e36fbabcc21bbe288 mix.emc
+  3130      61f56edb0d548d9c285bab3e951194c2 mooncav.emc
+  292       4ca13ba4d605de8bd199c39e2cae6a50 ncliff.emc
+  292       4ca13ba4d605de8bd199c39e2cae6a50 ncliffb.emc
+  566       3661c6942647a8517f1d67dd94f03823 nwclifb.emc
+  292       4ca13ba4d605de8bd199c39e2cae6a50 nwcliff.emc
+  792       1cb093aab4c96be15f80ee9522ac82a4 oaks.emc
+  326       0109bea01fe1f6610f19563429bba610 plateau.emc
+  582       09ee352c550ef475033b573ee4dfabf2 pltcave.emc
+  11878     bafe37ba7739081ca4920bb34d1f4093 potion.emc
+  1212      17032cdad633fc44963bda486ecd6bd6 ruby.emc
+  1208      8fcc36980c3d852a4a13a8a5613c4650 sickwil.emc
+  1552      4f61a13006d02605aeb11b2ab4c5483d song.emc
+  1476      a72de172ba5ecca7dee4e5c85e7d5c93 sorrow.emc
+  7470      daa0dc842a1616b3a9417cbcbd0b0392 spell.emc
+  1854      3adf28a75e51f12195073359016009ee spring.emc
+  710       abeb6b7ef42e53c3cf52a68676e24c1a square.emc
+  1014      720054f8b3ed05cfbc80dc15671f7880 stump.emc
+  3018      c725c285672ac2aab242b3d76e24e578 temple.emc
+  976       16f7105faeb1c7bcfd025469e51ced48 trunk.emc
+  586       45af71c6c87374903052a70aba58dc89 upstair.emc
+  1212      4b48fd2896e71a3bd7cb60f730624b64 well.emc
+  1190      735f569cf133104cf23c8c5ed8f55925 willow.emc
+  2258      5fcec063bfc1affbd8eaae15e5b21c5b wise.emc
+  1490      f1cf4d54217ac613d3a1598392c2a9ef xedge.emc
+  298       991a65ad346bb69375bf26f3374513f5 xedgeb.emc
+  394       b934d9480c51a2d7ead0ba7f97a14a9d xedgec.emc
+  582       506ef9a803177e1425491c64718fbc7f zrock.emc
+  296       1f7b39d09fd76ee723f14804d56b2d4f zrockb.emc
+  2463      01de09f4641ca421fda054334d587e61 6.fnt
+  5430      bc28efa60754f9de4d981353c5564796 8fat.fnt
+  2419      865ac17dace08baa7b6e3c77ac2057ff credit6.fnt
+  4335      6c71c3000bca9d874b79f7caed52377c credit8.fnt
+  466921    12373d8035c9f962c77b2be2e0863eb2 a_e.pak
+  369734    921504587dd2f0958124ff16dff632b4 f_l.pak
+  265208    16fc7ae247bda17bd640a836f16148a6 m_s.pak
+  304189    23df786464ce01ee52995eec1fddec85 s_z.pak
+  53738     191b0cb653dba4df44f61ea33f64e9d8 dat.pak
+  316446    98361b3dc9968ccf4371edda15fb57e7 map_5.pak
+  159786    2ed6cc24db9487ad3a51a5c449730755 msc.pak
+  422137    61e3f260b995a5523a0f359cac4c40b5 wsa1.pak
+  668972    962df0c2a57c2b0da7df98f1644cabf9 wsa2.pak
+  436411    a78c321c4f67d1525114185ca0077424 wsa3.pak
+  553178    c41f4b23ee5efb32c6797ecf571a7c0f wsa4.pak
+  397476    6f074c9536f6c333d79ac5b5027bb223 wsa5.pak
+  421419    7368da36c1ab9bebd9159ebec7ee6d43 wsa6.pak
+  1153      56a93519604b174afe5e3c3fb563ed95 credits.txt
+  10097     444027988df686e0f5f41c4ad165ce6d destruct.wsa
+  21360     908a8a01cbfe8ab106d67621075eaf23 finala.wsa
+  9284      d10090b4eaeb09430c852bd48190330c finalb.wsa
+  8158      5b5185cfb830c7b81a5f0ea6cd7bc0eb finalc.wsa
+  24421     8b41faa7fb1017ec157091cb72be5575 finald.wsa
+  6122      cd0f335a3027d628dcdc80a828fdf3fd hersaw1.wsa
+  13311     249ce50c31f47d055214fae320f2d89d hersaw2.wsa
+  16136     8294ae54ff12012dca1acdd1e1786ba8 hersaw3.wsa
+  159396    70829e5e2c7c152862524882bbac89d9 kallak.wsa
+  63788     89bae7956bcabbe85a441c05abf812aa kyrandia.wsa
+  104605    62d343f70b1ac7ed35f4d691e1df4432 mal-kal.wsa
+  12105     b48c1a2aeaa27d4de478936ecbef47a3 malcom.wsa
+  81002     c30ebedb76936e8c73ea4727dfd04272 reunion.wsa
+  42207     c4ac8d2c61639bc2e2a79db54156e2f1 shore.wsa
+  151034    0531ff40e54cf8fd71721583ab3e3648 tree1.wsa
+  88707     1fb043962b10c3c38bb5eda377c36902 tree2.wsa
+  36689     70f0f0c584b44412577c53588cd14ded westwood.wsa
+  28720     4b70b699ee35ac69dc38b1665b1e2096 intro.xmi
+  36388     3bb20a7fb6399d9db41c72097bbaa848 kyra1a.xmi
+  33098     099457179772032ecaabe42beb0d741e kyra1b.xmi
+  36696     aeb558e5afe81dd9437a627e02e9e649 kyra2a.xmi
+  37192     b22457449930a33ca2c4f3d6731255cc kyra3a.xmi
+  35898     b1eaca1b46270e573b6ca716415d28aa kyra4a.xmi
+  32554     0356d4db6aa047f5767504347f7a47de kyra4b.xmi
+  29530     15b5b9ab2aefceb8e57afd22efd0ce93 kyra5a.xmi
+  21672     2cfc9b6e5ee67945ec5c29722f46a3e8 kyra5b.xmi
+  37050     7f7a96a1abca498cb39d63009caf1024 kyramisc.xmi
+
+  #2064      4ab3b7e994049e4a6f090e4f0708b738 edgeb.msc
+  #2407      4078cf954b7330b7d64612b4f3ec7380 feststh.msc
+  #2889      3543106ec5305856d7c88104f3f052df fsouthb.msc
+  #2332      8d5103d1bff76bd71e5fe3c1576f195e fwststh.msc
+  #7116      f2ca3a09ac2b5b93c23f8ad928ef17ea intro.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra1a.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra1b.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra2a.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra3a.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra4a.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra4b.snd
+  #7146      d41eede8be5e94b2c38aefcaf4039b8b kyra5a.snd
+  #7118      441b5ef13b21811900a430875f1eacd2 kyra5b.snd
+  #7118      1ea4fbae9dfaa28ab176a46b13e891bc kyramisc.snd
+
+sha1sums: |
+  b043982972f76670ea49619e44ae0cb9cd9f5e5f  setup_legend_of_kyrandia_2.1.0.14.exe
+  d17ef39574a3c5e1472af42f4910022c9e6520ba  setup_legend_of_kyrandia_1.1_(20270).exe
+  854efd93afd88e3887ec7d48c6c7fb8a9db454c5  setup_legend_of_kyrandia_german_2.1.0.14.exe
+  de8d7421e083d1ba5750705e2e4f2923789f0d0d  setup_legend_of_kyrandia_1.1_(german)_(20270).exe
+  189c7a1d1a17b721f77aaf4c9a77bf67a4d8820a  setup_legend_of_kyrandia_french_2.1.0.14.exe
+  a7248407bbeecfbf7674d916d8c4692b80f93109  setup_legend_of_kyrandia_1.1_(french)_(20270).exe
+...

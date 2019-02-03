@@ -1,0 +1,10 @@
+/.mypy_cache/
+/build/
+/build-stamp
+/config.status
+/configure.mk
+/configure-stamp
+/out/
+__pycache__/
+*.deb
+ref.zip

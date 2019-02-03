@@ -1,0 +1,70 @@
+---
+longname: "King's Quest IV: The Perils of Rosella"
+franchise: "King's Quest"
+copyright: © 1988 Sierra Entertainment
+plugin: scummvm_common
+wiki: King%27s_Quest_IV
+gameid: kq4sci
+
+packages:
+  kingsquest4-data:
+    gog:
+      url: kings_quest_4_5_6
+      game: kings_quest_4_the_perils_of_rosella
+    install:
+    - assets
+    # needed for password prompt on first screen
+    doc:
+    - manual.pdf
+
+files:
+  setup_kings_quest_4_5_6.exe:
+    unpack:
+      format: innoextract
+      prefix: "Kings Quest 4"
+    provides:
+    - assets
+    - manual.pdf
+
+  setup_kings_quest4_2.1.0.18.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
+  KQ4(KQ4FIX).zip:
+    download: http://www.sierrahelp.com/Files/Patches/KingsQuest/KQ4(KQ4FIX).zip
+    unpack:
+      format: zip
+    provides:
+    - view.653
+    - view.997
+
+groups:
+  assets: |
+    452523    68c558be55b4362de8b4f0b89930b00b resource.001
+    536573    0b924fd922de2389fcfd35d747263c61 resource.002
+    707591    1046214aa22aae83c83a26eaf3e9412f resource.003
+    479562    e9b2f80c58e0cf079db0b53175dd069b resource.004
+    7476      66f466a791898ac9f51d7d1e82b8e8b6 resource.map
+    1274      3ca1d84ed247bc6bd71632e34e2907f1 view.653
+    66        692c4c009d3397a7e41e2558085f47ab view.997
+  patch: |
+    2810      7d8f247ea23872a051528f8da94a0154 KQ4(KQ4FIX).zip
+  gog packages: |
+    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
+    305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
+    20631744  ff066aeba1f7fe7ffb78a97d06b7e867 setup_kings_quest4_2.1.0.18.exe
+
+sha1sums: |
+  600dbc40ed731f359c0fddcc90f70d7ecd0e4be3  resource.001
+  03693409c9ce776dcd6d4872a1e248f6e8d022c6  resource.002
+  716252a34de66ac136665a7fb2bc4b7b780494b2  resource.003
+  884556f0e1b8fee76c8e010e41d055f5d0881da2  resource.004
+  73dff5a9fe534793fa4589384af51c4c59f119f9  resource.map
+  5e5df29d15aab836a1ce905df12e42c409d3389b  view.653
+  3ea3e6a9b9ba90a4297a8ad0049aa5e5dd2bcbbb  view.997
+  c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
+  213e12ed5709a118586573dbe44388f9bc1ba087  setup_kings_quest4_2.1.0.18.exe
+...

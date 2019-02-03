@@ -1,0 +1,194 @@
+---
+longname: "Leisure Suit Larry 5: Passionate Patti Does a Little Undercover Work"
+franchise: Leisure Suit Larry
+copyright: © 1991 Sierra On-Line
+plugin: scummvm_common
+wiki: Leisure_Suit_Larry_5
+gameid: lsl5
+genre: Adult Humor
+missing_langs: [de]
+
+help_text: |
+  The french version is not currently sold on GOG.com.
+
+packages:
+  larry5-en-data:
+    version: '1.000'
+    provides: larry5-data
+    gog:
+      url: leisure_suit_larry
+      game: leisure_suit_larry_5_passionate_patti_does_a_little_undercover_work
+    install:
+    - assets english
+    doc:
+    - Leisure Suit Larry 5 - Manual.pdf
+
+  larry5-de-data:
+    provides: larry5-data
+    langs: [de,en]
+    DISABLED: info is missing
+
+  larry5-fr-data:
+    langs: [fr,en]
+    longname: "Leisure Suit Larry 5: Passionate Patti se fait détective privée"
+    version: '1.000'
+    provides: larry5-data
+    install:
+    - assets french
+    doc:
+    # encoded in CP437, with some "àéè" characters
+    - readme?fr
+
+  larry-doc:
+    longname: "Leisure Suit Larry Hits and Misses booklet"
+    copyright: © 1987-1994 Sierra On-Line
+    section: doc
+    depends:
+      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
+    install:
+    - Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+
+files:
+  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf:
+    install_to: $pkgdocdir
+
+  setup_leisure_suit_larry5_2.2.0.20.exe:
+    unpack:
+      format: innoextract
+    provides:
+      - assets english
+      - PDFs
+
+  setup_leisure_suit_larry5_2.2.0.21.exe:
+    unpack:
+      format: innoextract
+    provides:
+      - assets english
+      - PDFs
+
+  leisure_suit_larry_5_en_gog_2_20240.sh:
+    unpack:
+      format: zip
+    provides:
+      - assets english
+      - PDFs
+
+groups:
+ assets english: |
+  14270     23e9f4ca0e24b2271d3186dee4fd8b12 200.scr
+  7200      c5f660c8b2dfe9f06a63daf1d60dcea7 200.tex
+  6516      7d2319d2279da32c9557a3f7083ec35e 255.scr
+  5         ac98be2ddf2b7da30f95de3bb80b520d 255.tex
+  11532     b668385901b9475f2171d7b2b928e64c 460.scr
+  6213      cd087cc0d8c280eff8e1df16e7ed7abc 460.tex
+  27392     6b29d1f040b686741c8a5472c37fae3d 467.snd
+  4330      4a69818272fed96203da55e8d7d2ff46 480.scr
+  2842      17eb39757fbbef88a2870a9e58ae0554 480.tex
+  14388     424dc9bb50ccb9fb18dac77d1c1dba75 760.scr
+  3886      f8256e2b432717e57a74c6ddaae5c6e4 760.tex
+  4308      e665745a79ac2ab88c45eb9a2b8a58c9 800.scr
+  374       4d6cfa6737b342745ee549cca21f7620 800.tex
+  5254      0900c210f639b50aecd7bfc9c7978b86 900.scr
+  745       3a6a091ffefe7a118ba2a4ce74a0def9 900.tex
+  4820      0f0c16f1a6905717bcfbc8d6da376bf2 910.scr
+  1691      4364867ecd9e83fca4c21b740d854649 910.tex
+  726823    20441886fc2b5602de823f3bc04e7e8d resource.000
+  751296    af007f1156f4ab2a48f52c21e52ef9f0 resource.001
+  1137646   66e9cd2c6b924b13360bfaefe10afef2 resource.002
+  768599    65a86ab826fdb08bc92ab729e3e3dbbe resource.003
+  1024516   624cdd7210af85ca02112850f0b758ca resource.004
+  1011944   5e1b787096d0f8def14ed136f6d7ef91 resource.005
+  1024810   04642bae1c80ce3252e42409bbc35032 resource.006
+  1030656   09df2d50905c32df6dbab5bdf87d1c49 resource.007
+  6417      30ce4b267d9459b2dd0a7c3e2fb22829 resource.map
+  45        71f088365ff0e76719d5318fe8e3b456 version
+ assets french: |
+  2062      4ca0adae17abb736f5378933458ec0ee 961.v56
+  958096    06bb1e370d35291ce37754184425472b resource.000?fr
+  1196765   877aa8cb577398bef6997468b8807bf0 resource.001?fr
+  948898    73c8a1b5e8009f2966d72262728c69ea resource.002?fr
+  1006608   91329e04adf87a31aa17a40b958b7f23 resource.003?fr
+  971293    02795f0d81f09deea8b12ad1097ec25e resource.004?fr
+  920524    1e8abf5e021984de15dcfaf391c3e85a resource.005?fr
+  946540    13ae300b9fbdf714d59e9f302d28ea46 resource.006?fr
+  958842    7975bc81e03eba87eb9838a259ec2126 resource.007?fr
+  7023      4850e48003c16853c4181d9ca821f2a1 resource.map?fr
+  47        46193f01af607c4ae9fed96054f8c3c2 version?fr
+ archives: |
+  33177424  601f55e4904852acbc0c7292f8969231 setup_leisure_suit_larry5_2.2.0.20.exe
+  35337288  8ec88e4cc5ce340fb873ff52000c3c3c setup_leisure_suit_larry5_2.2.0.21.exe
+  55103413  534a263fffc8cd919e38ae92e131ec22 leisure_suit_larry_5_en_gog_2_20240.sh
+ PDFs: |
+  3549212   a0c5b6ddca5b8a4a1f38cef21d45913c Leisure Suit Larry 5 - Manual.pdf
+  8230209   bcc1974851f3d79ab57358a78d84c13c Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+ misc: |
+  1514      56462f66091cc0da0fed8074603a8824 readme?fr
+
+sha1sums: |
+  28b1fc06cb4cf06159e63adfdd2b286359b6816a  200.scr
+  715d044efa0d0b871ae1abf0022f5d46e256ca3d  200.tex
+  ee2001ee2f9c2ec5b7156ad033bcf349bca08334  255.scr
+  ae2a2f7342e8f411b83cda8537e193c6eac7ffb8  255.tex
+  4cf672f5c063541f2668af48fc75402110d2b577  460.scr
+  fec964d9d98138786a5b03e2391a57d5f01ce370  460.tex
+  9dc0311c9fd5d90735d70edff29eb0afee49dcaf  467.snd
+  69ca8264d7e0717425c24f8ddf9131f682684963  480.scr
+  0bd3bb0c3a680f6a32a77faf1b26469340e88865  480.tex
+  5395c2cbff95e65302b1a34dcc0929207877c3f3  760.scr
+  2c2e3d64851140bd0108a24ebaf66b20269ca19b  760.tex
+  c2ca829f34bf0cacf4227c25d142e91a12d05940  800.scr
+  f12d93a29b7ee269cf175a8de20fe62b27124a29  800.tex
+  3f7002be688386674217a7f3e936b77bc8be8f1f  900.scr
+  e48c5a1438f63d61379e124bfae7e66e0e2e4f70  900.tex
+  23a16bb2a0c55cd896628064265b6324f31c7952  910.scr
+  2f7ca892d43d779470380e5902c83816acf54a47  910.tex
+  be465be5241552fc6dcf20cc21fede2a74f4a435  resource.000
+  74abae8df561ef75b2784b8cc15765fc79be3de1  resource.001
+  a6c9f4f753c0e74631a48b95cb9e281917eeb362  resource.002
+  952f13c6e377a4bf1d5f1ff4f5fee6675bff5159  resource.003
+  05b5273b3326d723129614cfdb826205af25b3e0  resource.004
+  c88bb7e639a00a203f548fb03850c088d62066ab  resource.005
+  836504679b28ba8f55072e3ab772f4866ed48a5e  resource.006
+  25657f54b88d54633ffed3a6241728731eea94eb  resource.007
+  cdd83d9826c37abb2f986727475e34707bd6d950  resource.map
+  0610b81f0dbce0496ff9fcf8edb115a54696f34a  version
+
+  bbeac2d5ca5de991fa90efb8b1d2635b48e048cc  setup_leisure_suit_larry5_2.2.0.20.exe
+  3a40a1d5fb5329fdbd25e8c782c9a4f714780d31  setup_leisure_suit_larry5_2.2.0.21.exe
+  9e0ac9a88a92344823b3317cba89f19f26f48980  leisure_suit_larry_5_en_gog_2_20240.sh
+  369fc95e873d1ac9edf9e2cf5877b34d932f0d13  Leisure Suit Larry 5 - Manual.pdf
+  f99b52b8f43c6928f9a620e48ced09859221f5ad  Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+
+sha256sums: |
+  2216ca5cc7da1ebd9600eed4831d3dcc7d836a32c8e4c9c66c08671b243b14d4 200.scr
+  7cc7e4a5b8febf36ba0a42d80e740b586b0b2b84782fc5228c8064cddd0da7c2 200.tex
+  615dfd4dd6391e095dd23770a7454e1511cc559a6269384adff4da3fe72f669f 255.scr
+  4e08d3d8d008575cf3cc56e395098edfd12bacc551347e47bdc92ee52f419d16 255.tex
+  8b2e1d916db7f1c891b44d5cfcaf962cd78e6e96e704b035d831e7166134ee26 460.scr
+  c45de00647a6ee38535f2e70eb8b5e13de7ad9d66b0d6cfc2bffad7d03a0905a 460.tex
+  37f83c723c114b0ab5dad74018aabf3a14686a177e9c6ba1ecde5e1140a274aa 467.snd
+  9ed24942c5bf9efa58bde2c05992feb0e408e4790f4b97ee357f449556896402 480.scr
+  4d4c4b62e5c396f9a2e6530304aee5141142c0fd1d51922b669f6e3bc1a47753 480.tex
+  f9be9e47c397b19e0896e7c7082ed42c1c8e8f257d70771876b2fdb96ff53572 760.scr
+  e575e404943a0479441f1f2e500700db1b0e0129f0bc8dc3bc7eba0239bdfb2a 760.tex
+  388939b025f359030861e71a229625ff0bb7ccbbee5d0abdedab898a4ffc8abd 800.scr
+  71167fd54c7f4dd6cbebd33266460710e5c5fb03accac7fe4bff917f13c30f82 800.tex
+  3b7258bf778c9534f6248e9141b399bf418fc919192e4d088749b49fbfc147b4 900.scr
+  308c24922a4a55e8185d61207221db0e8091834b98c4bf239fec7745c88f7688 900.tex
+  2492e0dcb2b42b798b9710c53022c6d97b3ea62d571dc668207a1b1f50cb4ab1 910.scr
+  e9942129b0cb0102ee7f5545846364047355f757165120425832f658f23b15c9 910.tex
+  e1a2fb542a66270257fda2b0a288331babd66d52bedbfd5e7a5c1fe0cb80a038 leisure_suit_larry_5_en_gog_2_20240.sh
+  64dc19883a28b45f40d68b51fd8c40a4f9d4e22f5a324c485c7e402b260858e8 Leisure Suit Larry 5 - Manual.pdf
+  4488d7f16965bb6be89d0ea93c0a74613e414112e86cc3a2e674c6a924895f2e Leisure Suit Larrys Greatest Hits and Misses - Manual.pdf
+  b3e29d7053d3b9036e3ecdd99e357321b5daaa812ec32d70e8bb09c763ea65e2 resource.000
+  d218bd5a557d45d9f4f089d92a85027c230c7c7a60b7796a445a388ab9788a23 resource.001
+  5644001cb71efd4b5908f7073e20a946bf2479d502bee3ff5a823a50ef8b1670 resource.002
+  582e8a6c58a9fa1f2c6cb223cd172aa626c822f2c314d9f415ed4791197a0064 resource.003
+  e343236b00ef7cbfa47cce81a97ef795937c6272d06a7ecea3ee995f3d3d46b0 resource.004
+  434c2306a1936d3faa17a883103902ceaf15d329e59be1d782c9fdee504338de resource.005
+  a0aa10ad5170234d80cf36ba0958afc8867076db2d7b7f0659f7c695d676662f resource.006
+  425db2d4df5a8cf692ca8fb72bd7d89839486a26eacc468f0130c7ea0d372624 resource.007
+  b19decd83a3cd9a535b9652d602cf1b06b5706287aa0b507593101b10e68a795 resource.map
+  2cc3f1eed0bad4a8face04614c7854cce5a518bde5815087abe5338bf17fa9b7 version
+
+...

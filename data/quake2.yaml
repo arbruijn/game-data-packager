@@ -1,0 +1,2282 @@
+---
+longname: Quake II
+franchise: Quake
+copyright: © 1997 id Software
+aliases: [q2rogue, q2xatrix]
+engine: quake2 | quake2-server
+genre: First-person shooter
+wikibase: http://quake.wikia.com/wiki/
+wiki: Quake_II
+
+help_text: |
+  For quake2-full-data, you must provide baseq2/pak0.pak and the baseq2/video
+  directory, or a directory containing them, such as an installed copy
+  of Quake II or the mount point for its CD-ROM. The 3.20 patch
+  will be downloaded if necessary, but you can avoid the download by
+  providing q2-3.20-x86-full-ctf.exe or a fully patched installed copy
+  (e.g. the version from Steam).
+
+  For the expansion packs quake2-reckoning (xatrix) and quake2-groundzero
+  (rogue), provide the appropriate pak0.pak and video directory.
+  game-data-packager will automatically download and compile compatible
+  game-code, derived from the Quake II mod SDK, with bug fixes from the
+  author of yamagi-quake2. Unfortunately, this game-code's license is
+  unsuitable for packaging in non-free.
+
+  For quake2-demo-data, all necessary files can be downloaded automatically.
+
+  For quake2-music, quake2-reckoning-music and quake2-groundzero-music, either
+  use a web browser to download
+  "Quake II + Mission Packs Soundtracks - ogg.zip" from
+  <https://steamcommunity.com/app/2320/discussions/0/864974467511619676/>
+  and provide that, or use the version downloaded from gog.com, or provide a
+  directory containing pre-ripped audio named like baseq2/music/02.ogg,
+  xatrix/music/02.ogg or rogue/music/02.ogg, or use
+  syntax like "game-data-packager quake2 --package=quake2-music /dev/cdrom"
+  to rip and encode CD audio tracks.
+
+packages:
+  quake2-full-data:
+    longname: Quake II
+    replaces: quake2-data
+    steam:
+      id: 2320
+      path: "common/Quake 2"
+    gog:
+      url: quake_ii_quad_damage
+    install_to: $assets/quake2
+    install:
+    - baseq2/pak0.pak
+    - patch data
+    - patch and demo data
+    optional:
+    - baseq2 videos
+    - dm64 maps
+    # semi-official bonus content
+    - baseq2/pak3.pak
+    - ctf/q2ctf4a.bsp
+    - ctf/server.cfg
+    license:
+      - patch licenses
+    doc:
+    - common documentation
+    - patch documentation
+    - extra documentation
+
+    - 3.20_changes.txt
+    - readme-dm64.txt
+    - quake2_manual/credits.html
+    - quake2_manual/customer_support.html
+    - quake2_manual/images/start_network_server_screen1.gif
+    - quake2_manual/multiplayer.html
+    - quake2_manual/technical_information.html
+
+  quake2-demo-data:
+    demo_for: quake2-full-data
+    install:
+      - demo data
+      - patch and demo data
+    license:
+      - demo license
+    doc:
+      - common documentation
+      - demo documentation
+
+  quake2-music:
+    data_type: music
+    aliases: [music]
+    expansion_for: quake2-full-data
+    # http://musicbrainz.org/release/06727a29-435d-423e-90a8-1a4fed5edb54
+    # 01 [data]
+    # 02 3:31 Sonic Mayhem - Operation Overlord
+    # 03 2:20 Sonic Mayhem - Rage
+    # 04 2:34 Sonic Mayhem - Kill Ratio
+    # 05 2:53 Sonic Mayhem - March of the Stroggs
+    # 06 2:37 Sonic Mayhem - The Underworld
+    # 07 3:37 Sonic Mayhem - Quad Machine
+    # 08 3:06 Sonic Mayhem - Big Gun
+    # 09 2:38 Sonic Mayhem - Descent into Cerberon
+    # 10 2:02 Jer Sypult - Climb
+    # 11 2:01 Bill Brown - Final Showdown
+    install_to: $assets/quake2
+    copyright_notice: |
+      This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
+      and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+    description: |
+      This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
+      and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+
+      Many modified Quake II engines can play this version of the soundtrack
+      during gameplay without requiring the CD-ROM to be present.
+
+      The original game would play these tracks from the CD, but many modern
+      machines either do not have the necessary analogue pass-through cable
+      from the CD drive to the sound card, or do not have an optical drive
+      at all.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "baseq2/music/%02d.ogg"
+      first_track: 2
+      last_track: 11
+      known_rips:
+        - filename_format: "music/track%02d.ogg?gog"
+        - filename_format: "track%02d.ogg?bloodshed"
+      reuse:
+        package: quake2-reckoning-music
+        tracks:
+          # Q2 track 2 "Operation Overlord" is Q2R track 7, etc.
+          2: 7    # Operation Overlord
+          3: 9    # Rage
+          4: 10   # Kill Ratio
+          7: 5    # Quad Machine
+          9: 2    # Descent into Cerberon
+
+  quake2-reckoning-data:
+    data_type: data and binaries
+    aliases: [xatrix, q2xatrix, reckoning, mp1, "1"]
+    copyright: © 1998 Xatrix Entertainment
+    description: |
+      The game-code in this package was compiled from a version maintained
+      by the author of yamagi-quake2, derived from the Quake II mod SDK.
+
+      To play Quake II using this data, install the quake2 package and pass
+      "+set game xatrix" as arguments.
+    symlinks:
+      $assets/quake2/quake2-reckoning: usr/games/quake2
+    longname: "Quake II Mission Pack 1: The Reckoning"
+    wiki: "Quake_II_Mission_Pack:_The_Reckoning"
+    steam:
+      id: 2330
+      path: "common/Quake 2/xatrix"
+    build_depends:
+      - gcc
+      - make
+      - deb: libc6-dev
+        rpm: glibc-devel
+    provides: quake2-xatrix
+    replaces: quake2-xatrix
+    expansion_for: quake2-full-data
+    architecture: any
+    install_to: $assets/quake2
+    version: "2.05"
+    install:
+    - quake2-xatrix-2.05.tar.xz
+    - quake2-xatrix-2.05/CHANGELOG
+    - quake2-xatrix-2.05/LICENSE
+    - quake2-xatrix-2.05/README
+    - xatrix data
+    optional:
+      - xatrix videos
+      - xatrix licenses
+      - xatrix docs
+
+  quake2-reckoning-music:
+    data_type: music
+    aliases: [mp1music]
+    copyright: © 1998 Xatrix Entertainment
+    expansion_for: quake2-reckoning-data
+    # http://musicbrainz.org/release/a1eb0af4-6348-4aa6-a586-4f41a33c5dea
+    # 01 [data]
+    # 02 2:38 Descent Into Cerberon (repeat of Quake II 09)
+    # 03 2:35 Gravity Well (repeat of Ground Zero 03)
+    # 04 3:13 Counter Attack (repeat of Ground Zero 04)
+    # 05 3:37 Quad Machine (repeat of Quake II 07)
+    # 06 3:00 Stealth Frag (repeat of Ground Zero 06)
+    # 07 3:31 Operation Overlord (repeat of Quake II 02)
+    # 08 2:56 Crashed Up Again (same as Ground Zero 05 "One Bloodbath")
+    # 09 2:20 Rage (repeat of Quake II 03)
+    # 10 2:34 Kill Ratio (repeat of Quake II 04)
+    # 11 2:52 Adrenaline Junkie (repeat of Ground Zero 08)
+    install_to: $assets/quake2
+    copyright_notice: |
+      This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
+      and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "xatrix/music/%02d.ogg"
+      first_track: 2
+      last_track: 11
+
+  quake2-groundzero-data:
+    data_type: data and binaries
+    symlinks:
+      $assets/quake2/quake2-groundzero: usr/games/quake2
+    aliases: [rogue, q2rogue, groundzero, mp2, "2"]
+    longname: "Quake II Mission Pack 2: Ground Zero"
+    wiki: "Quake_II_Mission_Pack:_Ground_Zero"
+    copyright: © 1998 Rogue Entertainment
+    description: |
+      The game-code in this package was compiled from a version maintained
+      by the author of yamagi-quake2, derived from the Quake II mod SDK.
+
+      To play Quake II using this data, install the quake2 package and pass
+      "+set game rogue" as arguments.
+    steam:
+      id: 2340
+      path: "common/Quake 2/rogue"
+    gog:
+      url: quake_ii_quad_damage
+    build_depends:
+      - gcc
+      - make
+      - deb: libc6-dev
+        rpm: glibc-devel
+    provides: quake2-rogue
+    replaces: quake2-rogue
+    expansion_for: quake2-full-data
+    architecture: any
+    install_to: $assets/quake2
+    version: "2.04"
+    install:
+    - quake2-rogue-2.04.tar.xz
+    - quake2-rogue-2.04/CHANGELOG
+    - quake2-rogue-2.04/LICENSE
+    - quake2-rogue-2.04/README
+    - rogue data
+    optional:
+      - rogue videos
+      - rogue licenses
+      - rogue docs
+
+  quake2-groundzero-music:
+    data_type: music
+    expansion_for: quake2-groundzero-data
+    copyright: © 1998 Rogue Entertainment
+    aliases: [mp2music]
+    # http://musicbrainz.org/release/7590e38c-f203-425a-b726-37a55b6d2937
+    # 01 [data]
+    # 02 2:56 ETF
+    # 03 2:35 Gravity Well
+    # 04 3:14 Counter Attack
+    # 05 2:57 One Bloodbath
+    # 06 3:00 Stealth Frag
+    # 07 2:59 Complex 13
+    # 08 2:54 Adrenaline Junkie
+    # 09 3:05 Pressure Point
+    # 10 2:29 Pressure Point Huh Again
+    # 11 4:34 Ground Zero Theme Song
+    install_to: $assets/quake2
+    copyright_notice: |
+      This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
+      and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+    rip_cd:
+      encoding: vorbis
+      filename_format: "rogue/music/%02d.ogg"
+      first_track: 2
+      last_track: 11
+      known_rips:
+        - filename_format: "music/track%02d.ogg?gog"
+          offset: 10
+        - filename_format: "track%02d.ogg?bloodshed"
+          offset: 10
+      reuse:
+        package: quake2-reckoning-music
+        tracks:
+          # Q2GZ track 8 "Adrenaline Junkie" is Q2R track 11, etc.
+          3: 3    # Gravity Well
+          4: 4    # Counter Attack
+          5: 8    # One Bloodbath aka Crashed Up Again
+          6: 6    # Stealth Frag
+          8: 11   # Adrenaline Junkie
+
+files:
+  q2-314-demo-x86.exe:
+    download:
+      idstuff-mirrors:
+        path: quake2
+    size: 39015499
+    sha256: 7ace5a43983f10d6bdc9d9b6e17a1032ba6223118d389bd170df89b945a04a1e
+    unpack:
+      format: zip
+    provides:
+      - common documentation
+      - demo data
+      - demo documentation
+      - demo license
+      - patch and demo data
+
+  q2-3.20-x86-full-ctf.exe:
+    download:
+      idstuff-mirrors:
+        path: quake2
+    size: 19267584
+    sha256: f82197c8c8089202a4b3a85d8833b0c2e827a709d205c760369407c212488baa
+    unpack:
+      format: zip
+    provides:
+    - patch and demo data
+    - patch data
+    - patch licenses
+    - patch documentation
+
+  readme.txt:
+    alternatives:
+    - readme.txt?3.20
+    - readme.txt?steam
+
+  match1.tar.gz:
+    download:
+      idstuff-mirrors:
+        path: quake2/maps
+    provides:
+    - baseq2/pak3.pak
+    unpack:
+      format: tar.gz
+
+  baseq2/pak3.pak:
+    look_for: [pak3.pak]
+
+  dm_64.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - dm64 maps
+    download:
+      idstuff-mirrors:
+        path: quake2/maps
+
+  baseq2/maps/base64.bsp:
+    look_for: [base64.bsp]
+
+  baseq2/maps/city64.bsp:
+    look_for: [city64.bsp]
+
+  baseq2/maps/sewer64.bsp:
+    look_for: [sewer64.bsp]
+
+  readme-dm64.txt:
+    download:
+      idstuff-mirrors:
+        path: quake2/maps
+
+  q2ctf4a.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+    - ctf/q2ctf4a.bsp
+    download:
+      idstuff-mirrors:
+        path: quake2/maps
+
+  ctf/q2ctf4a.bsp:
+    look_for: [q2ctf4a.bsp]
+
+  baseq2/pak0.pak:
+    alternatives:
+    - baseq2/pak0.pak?1dd586a
+    - baseq2/pak0.pak?6be3f40
+
+  quake2_manual/credits.html:
+    alternatives:
+    - quake2_manual/credits.html?steam
+    - quake2_manual/credits.html?3.05
+  quake2_manual/credits.html?3.05:
+    size:   18873
+    md5:    71a8fc7089eddda402ab11d3443aaae2
+    sha1:   40974c7cb195dc1c3e43a011a7efef8fdc10a971
+    sha256: ddddd338256ee5b8cafbdd1e0a023aa96a917e79ff4acca1afd5a16b78329cea
+
+  quake2_manual/customer_support.html:
+    alternatives:
+    - quake2_manual/customer_support.html?steam
+    - quake2_manual/customer_support.html?3.05_or_3.14_demo
+
+  quake2_manual/technical_information.html:
+    alternatives:
+    - quake2_manual/technical_information.html?steam
+    - quake2_manual/technical_information.html?3.05_or_3.14_demo
+
+  quake2_manual/multiplayer.html:
+    alternatives:
+    - quake2_manual/multiplayer.html?3.20
+    - quake2_manual/multiplayer.html?3.05
+  quake2_manual/multiplayer.html?3.20:
+    # also in the 3.14 demo
+    look_for: [quake2_manual/multiplayer.html]
+  quake2_manual/multiplayer.html?3.05:
+    size: 9826
+    md5: 0ef979e71bb0f1decfef7638bfaaca95
+
+  quake2_manual/images/start_network_server_screen1.gif:
+    alternatives:
+    - quake2_manual/images/start_network_server_screen1.gif?3.20
+    - quake2_manual/images/start_network_server_screen1.gif?3.05
+  quake2_manual/images/start_network_server_screen1.gif?3.20:
+    # also in the 3.14 demo
+    look_for: [quake2_manual/images/start_network_server_screen1.gif]
+  quake2_manual/images/start_network_server_screen1.gif?3.05:
+    size: 4058
+    md5: 0de34a0bd6b888a31417b78cc265bfbe
+
+  ctf/readme.txt:
+    install_as: ctf.txt
+    look_for:
+    - ctf.txt
+    - readme.txt
+
+  quake2-xatrix-2.05/CHANGELOG:
+    distinctive_name: false
+    # Contrary to normal Debian policy, we don't compress this. It would
+    # make the checksum non-deterministic, and Quake II is large enough
+    # that not compressing the changelog is really not a big deal.
+    install_as: game_code_changelog.txt
+    look_for:
+    - CHANGELOG
+    - game_code_changelog.txt
+
+  quake2-xatrix-2.05/LICENSE:
+    distinctive_name: false
+    install_as: game_code_license.txt
+    look_for:
+    - LICENSE
+    - game_code_license.txt
+
+  quake2-xatrix-2.05/README:
+    distinctive_name: false
+    install_as: game_code_readme.txt
+    look_for:
+    - README
+    - game_code_readme.txt
+
+  quake2-rogue-2.04/CHANGELOG:
+    distinctive_name: false
+    # Contrary to normal Debian policy, we don't compress this, as above.
+    install_as: game_code_changelog.txt
+    look_for:
+    - CHANGELOG
+    - game_code_changelog.txt
+
+  quake2-rogue-2.04/LICENSE:
+    distinctive_name: false
+    install_as: game_code_license.txt
+    license: true
+    look_for:
+    - LICENSE
+    - game_code_license.txt
+
+  quake2-rogue-2.04/README:
+    distinctive_name: false
+    install_as: game_code_readme.txt
+    look_for:
+    - README
+    - game_code_readme.txt
+
+  xatrix/docs/license.doc:
+    install_as: data_license.doc
+    look_for:
+    - xatrix/docs/license.doc
+    - data_license.doc
+
+  xatrix/docs/readme.txt:
+    distinctive_name: false
+    install_as: data_readme.txt
+    look_for:
+    - readme.txt
+    - data_readme.txt
+
+  xatrix/docs/readme.htm:
+    distinctive_name: false
+    install_as: data_readme.html
+    look_for:
+    - xatrix/docs/readme.htm
+    - data_readme.html
+
+  xatrix/docs/release.txt:
+    distinctive_name: false
+    install_as: data_release.txt
+    look_for:
+    - release.txt
+    - data_release.txt
+
+  xatrix/docs/release.htm:
+    distinctive_name: false
+    install_as: data_release.html
+    look_for:
+    - xatrix/docs/release.htm
+    - data_release.html
+
+  xatrix/docs/manual.txt:
+    distinctive_name: false
+    install_as: manual.txt
+    look_for:
+    - xatrix/docs/manual.txt
+    - manual.txt
+
+  xatrix/docs/manual.doc:
+    distinctive_name: false
+    install_as: manual.doc
+    look_for:
+    - xatrix/docs/manual.doc
+    - manual.doc
+
+  xatrix/docs/license.txt:
+    install_as: data_license.txt
+    look_for:
+    - license.txt
+    - data_license.txt
+
+  rogue/docs/license.doc:
+    install_as: data_license.doc
+    look_for:
+    - rogue/docs/license.doc
+    - data_license.doc
+
+  rogue/docs/license.txt:
+    install_as: data_license.txt
+    look_for:
+    - license.txt
+    - data_license.txt
+
+  rogue/docs/readme.htm:
+    distinctive_name: false
+    install_as: data_readme.htm
+    look_for:
+    - rogue/docs/readme.htm
+    - data_readme.html
+
+  rogue/docs/readme.txt:
+    install_as: data_readme.txt
+    look_for:
+    - readme.txt
+    - data_readme.txt
+
+  rogue/docs/release.htm:
+    distinctive_name: false
+    install_as: data_release.htm
+    look_for:
+    - rogue/docs/release.htm
+    - data_release.html
+
+  rogue/docs/release.txt:
+    install_as: data_release.txt
+    look_for:
+    - release.txt
+    - data_release.txt
+
+  quake2-xatrix-2.05.tar.xz:
+    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.05.tar.xz
+    unpack:
+      format: tar.xz
+    provides:
+    - quake2-xatrix-2.05/CHANGELOG
+    - quake2-xatrix-2.05/LICENSE
+    - quake2-xatrix-2.05/README
+
+  quake2-rogue-2.04.tar.xz:
+    download: http://deponie.yamagi.org/quake2/quake2-rogue-2.04.tar.xz
+    unpack:
+      format: tar.xz
+    provides:
+    - quake2-rogue-2.04/CHANGELOG
+    - quake2-rogue-2.04/LICENSE
+    - quake2-rogue-2.04/README
+
+  setup_quake2_quad_damage_2.0.0.3.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - common documentation
+    - extra documentation
+    - dm64 maps
+    - patch data
+    - patch licenses
+    - patch documentation
+    - patch and demo data
+    - baseq2 videos
+    - gog.com extras
+    - rogue videos
+    - rogue data
+    - rogue docs
+    - rogue licenses
+    - xatrix videos
+    - xatrix data
+    - xatrix docs
+    - xatrix licenses
+    - updated documentation
+    - gog.com music
+
+    - baseq2/pak0.pak?1dd586a
+
+    # + action, arena, capture, chaos, eraser, jail, kick, pb2 & rover:
+    # -> can not supported without source for a native game.so
+
+  "Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed":
+    # https://steamcommunity.com/app/2320/discussions/0/864974467511619676/
+    # (download from Google Drive, browser required)
+    unpack:
+      format: zip
+    provides:
+    - "contents of Quake II + Mission Packs Soundtracks - ogg.zip"
+
+groups:
+  baseq2 videos: |
+    # videos present in Steam and on smcv's Xplosiv-branded CD-ROM, but
+    # apparently not strictly necessary (#776059)
+    19311290  36fdaddd1c1b56ba10472466e4486ff8 baseq2/video/end.cin
+    6038210   cbab517cddc03ec676d7153eeb13417b baseq2/video/eou1_.cin
+    6586381   37201aa9c798982e7739dfdbad61c004 baseq2/video/eou2_.cin
+    6708418   f2b7fac58d5aa24bcf76ec942253dfcc baseq2/video/eou3_.cin
+    5464002   b0e360a5c4a55789e00d3f2223e23dc4 baseq2/video/eou4_.cin
+    6848133   76651dc4f2d92ed278ee8e2cac7c7600 baseq2/video/eou5_.cin
+    7099332   0b14fff288b8d260f812e830ce6bff7c baseq2/video/eou6_.cin
+    7766671   a342a79fadfe9efa2ce549842168ec7c baseq2/video/eou7_.cin
+    11875656  24a5178220322b3a4fb42f6b0757b821 baseq2/video/eou8_.cin
+    3159828   0747670d94cc873f8ce522d7652143a1 baseq2/video/idlog.cin
+    82836235  72846e547415856028006aaa4089c9c9 baseq2/video/ntro.cin
+
+  demo documentation:
+    doc: true
+    group_members: |
+      20919 13cae63eea980606ffa9766b388e05ae  quake2_manual/credits.html?3.14_demo
+      5073  525c98cd717fc7e6ea18b5fd758a2f97  quake2_manual/customer_support.html?3.05_or_3.14_demo
+      13079 43ed8b9aab50fe9cd02c142dcceb030d  quake2_manual/technical_information.html?3.05_or_3.14_demo
+      62410 c3ff4ac8608dc4f5891214b8f6d1f0ad  readme.txt?3.14_demo
+      3675  5aab43e52b123e88b8b5b62952e5ac2a  release.txt?3.14_demo
+      7488  f122ab7eeab31b4da0c2baffceb5cf11 quake2_manual/images/start_network_server_screen1.gif?3.20
+      10121 40adc537d74bffd613fbbe364eb17b7d quake2_manual/multiplayer.html?3.20
+
+  demo license:
+    license: true
+    group_members: |
+      8963 0fff07160047d23e53b68c490ea1bbbc  license.txt?3.14_demo
+
+  common documentation:
+    doc: true
+    group_members: |
+      8938      af91bb4178e223adaa258d50ce2541b0 Manual.html
+      794       b443713f8ad0b1c8825554f346850f9e quake2_manual/bottom.html
+      4045      488755080b3e7c45cd3b03ecf4e2409c quake2_manual/enemy_barracuda_shark.html
+      3923      9454f9e5b2f74a79c0e2efcbf91ca950 quake2_manual/enemy_berserker.html
+      3883      c65aa12bd5f0c0bd7644274d78e31537 quake2_manual/enemy_brains.html
+      4136      c1c29d257524b45c4b8dc75a40e2b9a9 quake2_manual/enemy_enforcer.html
+      3920      82864bdf550162141890363f0a4dfe4b quake2_manual/enemy_flyer.html
+      3998      d228c03aa0f13048913883a26f25717c quake2_manual/enemy_gladiator.html
+      4080      801aafc6c11961445a3183d74a66aa6b quake2_manual/enemy_gunner.html
+      3952      c17c9e278b647a87a59f912c79bdc3b2 quake2_manual/enemy_icarus.html
+      3927      bc4c7345800243c7b53c62b78eb7d68f quake2_manual/enemy_iron_maiden.html
+      3898      1c45f8475c9118a6ac5aa5fb6688787c quake2_manual/enemy_light_guard.html
+      3870      a7ff8a179e1cfb46723c840e5644395c quake2_manual/enemy_machinegun_guard.html
+      3971      458f646a387a616ae2697758c67bfd54 quake2_manual/enemy_medic.html
+      3902      b9da61101f90fa77b3f869679f1dc067 quake2_manual/enemy_mutant.html
+      3895      908bc1b0fad3b2eda46c2b0e0c106b5b quake2_manual/enemy_parasite.html
+      3819      1917276059f6da285a3b91c55aa9d349 quake2_manual/enemy_shotgun_guard.html
+      3994      866caef591a5e4efe104f3b483ad90ac quake2_manual/enemy_tank.html
+      3837      b1bd9d55d14f4ad4e850d23790af3758 quake2_manual/enemy_tank_commander.html
+      4302      3edb50eac560537c7f5b901a5fe4243a quake2_manual/enemy_technician.html
+      3488      f131d96cdd72798f970c2a4ce0d2065f quake2_manual/images/adrenaline.gif
+      5328      c558e8dc151a6c23b8ab421083ed48a8 quake2_manual/images/amor_body.gif
+      4298      7575e8057fc282b08d0772b6603984de quake2_manual/images/armor_combat.gif
+      4344      9ae555dc632015dbad5be3b4450ceeda quake2_manual/images/armor_jacket.gif
+      2878      99debda0e35e96dda9d254824c425e3a quake2_manual/images/armor_shard.gif
+      3723      19b1fc6f32b2fe95981fe8e0a1ea61fd quake2_manual/images/bandoleer.gif
+      9655      da58ad0dfad2782305cad17d3e6eaf12 quake2_manual/images/barracuda_shark.gif
+      9767      68fc6e4c00844ba34b87f43de3c4fbac quake2_manual/images/berserker.gif
+      3659      6834f0b61f8d817d0dc79569845e3046 quake2_manual/images/bfg.gif
+      3596      5a6551fb3ec299f890d898594346db6f quake2_manual/images/blaster.gif
+      3386      23859933f199db9b2347e707638aac22 quake2_manual/images/bluekey.gif
+      346       ea8eb458d370e567066df689522d2b1a quake2_manual/images/bottom_id_link_transparent.gif
+      6663      e6643ac33290a735ca5d2894c1b906e9 quake2_manual/images/brains.gif
+      3582      c1d15da296ad651f16fc3f57560d1f5b quake2_manual/images/breather.gif
+      2804      1a8b9798ac6738c718b5cc904692d17e quake2_manual/images/bullets.gif
+      3378      21f07db8c561fe3a897e3731871957d3 quake2_manual/images/buttons.jpg
+      2535      c25bd13199f71501b7c4b363dcf37cfe quake2_manual/images/cells.gif
+      4876      97a0afa9d61a192d12500b331a0c8d76 quake2_manual/images/chaingun.gif
+      6330      f08f699ed909f3a7331cd406e96841b2 quake2_manual/images/commandant_james.gif
+      68321     d1369409fd57537f7eb304eb200c5931 quake2_manual/images/credits_main.gif
+      3333      949210e74761ff8e933f1cec3291666e quake2_manual/images/door.jpg
+      4893      3ef44435fafc00bbeeb149caa88af413 quake2_manual/images/elevator_base_exit_sign.jpg
+      16500     adc7c35ae1e479c298d89656159c2ce2 quake2_manual/images/enemy_groupshot.gif
+      3859      6dd52e61c2a2a465bdac6ff87a4797f5 quake2_manual/images/energy_armour.gif
+      9238      a94e962385e7e2d811c09e95413a7ef5 quake2_manual/images/enforcer.gif
+      4105      63398d74292880bb1203cd45df6c1c5a quake2_manual/images/envirosuit.gif
+      3139      ee18f90587d73d1f645691f360f87798 quake2_manual/images/explosive_barrels.jpg
+      3814      61e78c0dfad3a69dc8adfa533b1adaa4 quake2_manual/images/first_aid.gif
+      6325      01295003292377b984d29ae3d5fae32f quake2_manual/images/flyer.gif
+      10065     42bd48f70c5ce445f82f12353856464f quake2_manual/images/gladiator.gif
+      3606      53b065c8031059d3fa19a65b761854d9 quake2_manual/images/grenade_launcher.gif
+      2223      db2126ae4d004bbc62a13a0ca21e56e5 quake2_manual/images/grenades.gif
+      8683      eaa0f07ffd2714e10faf002625ee433a quake2_manual/images/gunner.gif
+      3608      a8e203bcc78f0332d0adcdc4ac837775 quake2_manual/images/hand_grenade.gif
+      3641      dc442f7cafc105894ee44cf766c9c41b quake2_manual/images/heavy_pack.gif
+      5057      59479569ef1d819cc0feef7a8f965646 quake2_manual/images/hyper_blaster.gif
+      13469     c9084fe8dabae2cf4c7989a21cd19e00 quake2_manual/images/icarus.gif
+      2783      acca7a57f799011ff568af2c504eaecd quake2_manual/images/invulnerability.gif
+      7120      71f68eb7bb6d45198736022d1ff1a733 quake2_manual/images/iron_maiden.gif
+      3332      16ae7c63436b121cebbbc7cb06f80507 quake2_manual/images/lava.jpg
+      4018      78c52ff576d89f37e8f74eda6c568fdd quake2_manual/images/lever.jpg
+      6692      b561aa6f574bcfb9eae772c77aef60b0 quake2_manual/images/light_guard.gif
+      3834      41edc7492a8c853a9406f417ee9b8f31 quake2_manual/images/machinegun.gif
+      7974      f4fee55919ff1d155faf15ecdc028392 quake2_manual/images/machinegun_guard.gif
+      7009      6d02566ebb37d18cefaf0fd57ee8860d quake2_manual/images/main_cover_image.gif
+      7441      02e47564117046653ef526f2b7717e90 quake2_manual/images/manual_back.jpg
+      4403      95bc839be47738333414794ce08e6cc0 quake2_manual/images/manual_bottom.jpg
+      5034      0c52056fd89a18e7ffc0c077eccac5c7 quake2_manual/images/manual_cover_image.jpg
+      9589      c4b3944d6df965fb59b1d79f71b60682 quake2_manual/images/manual_top.jpg
+      10072     460a57fc857179b148474d36a1baf199 quake2_manual/images/medic.gif
+      3680      f711c67053878f445e013fddaad9b638 quake2_manual/images/medkit.gif
+      2684      e2e02777a2baa8673927043a257cabb2 quake2_manual/images/mega_health.gif
+      4014      4a322e326a53e986093f9c01c877a7a4 quake2_manual/images/menu.gif
+      12920     7d7e39181822e05cedd6aa075eb162ed quake2_manual/images/multiplayer_main.jpg
+      4823      5d4835320037ba4d95da66c8d2549624 quake2_manual/images/multiplayer_menu1.gif
+      7778      4949949a172cb34ea2732b3127173e1f quake2_manual/images/multiplayer_screen1.gif
+      12543     ec5ec6f011301c102e6e4fe9cf8dcdb7 quake2_manual/images/mutant.gif
+      5397      275afc9861a9658c7c046342a2f7b23e quake2_manual/images/no_data.jpg
+      9251      a3ee36171d113a289fc5d2e75db54494 quake2_manual/images/options_menu.gif
+      11493     1e4fc2ecc3f02ffd74fab4cd47a014f6 quake2_manual/images/parasite.gif
+      7112      0637fab6270d7a717ca6cc3f95aebb34 quake2_manual/images/player_properties_screen1.gif
+      2356      5fd03a3df80e4172f9374ecbaa81bd53 quake2_manual/images/quad_damage.gif
+      3434      67819596d45e9c813b1ffac952171278 quake2_manual/images/rail_gun.gif
+      5055      a725bf6c45780713436766b2525a70fd quake2_manual/images/rocket_launcher.gif
+      2733      247ef5880017bcd4e798c0cdc6bfda04 quake2_manual/images/rockets.gif
+      3265      371e4e7533d3dba76cc4ec87173ed324 quake2_manual/images/secret_door.jpg
+      2203      5de3f7d97f7db24fa2f5ff3ad224c967 quake2_manual/images/shells.gif
+      4921      e9696363faaa96d5d6a409ccc8e8f015 quake2_manual/images/shotgun.gif
+      7239      6064616bad96220615e110dd664f111f quake2_manual/images/shotgun_guard.gif
+      2583      164bc256f4f8617fd61b4c36d0429d7c quake2_manual/images/silencer.gif
+      2251      06dc2b46cae94542e3e4140615d85064 quake2_manual/images/slime.jpg
+      3027      a189c129ad4c299009eac1178815ba3a quake2_manual/images/stimpack.gif
+      16067     2b8ae1a4e1d3123db66a76a08323e6b7 quake2_manual/images/story_main.jpg
+      5755      347cc3b0fe0aa4bd04f4ce40252af4cf quake2_manual/images/strogg_environ_1.jpg
+      6321      4eb8b956d495b0401a48769ac4f17c0e quake2_manual/images/strogg_environ_2.jpg
+      4419      6b297939ebb9eec6bc83c5fdc92023ea quake2_manual/images/strogg_environ_3.jpg
+      3725      73eebf0184fc436f9fe41508978581dd quake2_manual/images/supershotgun.gif
+      8901      00c5ebfbc38fb3b8f555f73079aec5a0 quake2_manual/images/tank.gif
+      11698     9ca52658cebfa202d42a150247305a70 quake2_manual/images/tank_commander.gif
+      11350     0d3f3d2a5cf21f32fcd70454996c0191 quake2_manual/images/technician.gif
+      648       f2c45a04108af0d6fc38ebba1e1b7d37 quake2_manual/images/top_nav_imagemap.gif
+      4080      56ec448b8292f79ce3793d1a8ec9cdd2 quake2_manual/images/unit_exit_door.jpg
+      1897      bee2b0739a9a9c3e29608b5bdf19b0fa quake2_manual/images/water.jpg
+      3801      0c4bdc0f1fd174f2c010cc31a3f3e236 quake2_manual/intel_brief.html
+      4214      d9f0b73e894cd8faebb4dceec6b81011 quake2_manual/intel_brief2.html
+      4088      95357eb18bf19e34cb872035cf0d1136 quake2_manual/intel_brief3.html
+      3018      76d5e436af64cdd403ea006331052003 quake2_manual/intel_brief4.html
+      4605      66e2ae70f279ff65a341f12607e2190c quake2_manual/intel_brief5.html
+      4349      5da237d3d8a09e1803015c00d2018fca quake2_manual/intel_brief6.html
+      7692      84fb833ed252a8a2416d4b9a34946fc6 quake2_manual/intel_brief7.html
+      14239     3d79ac1d55e1b721ad99dd3182277512 quake2_manual/intel_brief8.html
+      3724      bccace2d488b98b6ef28d3c635fce54c quake2_manual/intel_brief_enemy.html
+      695       6ab83a71a2ef04113ea7822c0d4107a3 quake2_manual/main.html
+      8349      49f1cb26ce4bd2a2f8c65e50cea8a7cd quake2_manual/page_index.html
+      29911     e5164543d1d90c04b4ba430ed805b63e quake2_manual/setup_controls_screenmenus.html
+      8480      1b4895f3b8311e41df116ffd4194ab73 quake2_manual/story.html
+      1626      4c08bae1efd913cda8c52cae2c05330f quake2_manual/top_nav.html
+
+  extra documentation:
+    doc: true
+    group_members: |
+      3148      d67f1ff8c52ef8994b57f7d7f00a4734 quake2_manual/images/cloaker.gif
+      2771      3dd7372f74c44d28e3e6cd4c46d33253 quake2_manual/images/goggles.gif
+      4118      6e1ae4235e32c624b2d7218f29c9634f quake2_manual/images/invisibility.gif
+      2795      1a3af7e6b381b11cc4c80782ad156500 quake2_manual/images/scope.gif
+      2795      3b964fb8caf8f97debc0e1f2cbcc6374 quake2_manual/images/sights.gif
+
+  patch and demo data: |
+      50156     55a4e452af3d421ab4f6b3497706cae2 baseq2/players/female/athena.pcx
+      1921      7245940c17b3afd002e65afbe79d218c baseq2/players/female/athena_i.pcx
+      50897     b3396956b5e178638110dc95b855b288 baseq2/players/female/brianna.pcx
+      1968      cdd8629513c6c45b2540cb519e985a49 baseq2/players/female/brianna_i.pcx
+      50813     5a8ab463b5d9bc80fad22d3391b0b09e baseq2/players/female/cobalt.pcx
+      1940      5e1788c5cdd379217f2f8be625073da4 baseq2/players/female/cobalt_i.pcx
+      52745     9c03b38b6e3fcd5548664310fd8650fe baseq2/players/female/ensign.pcx
+      1971      1f7aa7364f1990f3fdec49510e828a1d baseq2/players/female/ensign_i.pcx
+      51062     95bcfe6a4e4dc5ab8bfdbaea76807742 baseq2/players/female/jezebel.pcx
+      1950      b7f862734bbb31404322d4932908e86b baseq2/players/female/jezebel_i.pcx
+      61037     d6214e7b3546ea04838ab3e3806fce88 baseq2/players/female/jungle.pcx
+      2118      cd2d2f629d051b00e2d4b2b0ef4ae31a baseq2/players/female/jungle_i.pcx
+      54147     e86de1939672ab98cd2161db163b0537 baseq2/players/female/lotus.pcx
+      2021      03c18db9988e87c576308d28a93a9458 baseq2/players/female/lotus_i.pcx
+      54074     af481347560c60880570696910c19bd7 baseq2/players/female/stiletto.pcx
+      2040      483e6c39fadcaf3df78e1741a83f5fe6 baseq2/players/female/stiletto_i.pcx
+      275632    24148fcc60c08e8325f8eee82f23c88d baseq2/players/female/tris.md2
+      50891     b5e2d772f3c469f96cdb7be947e5522e baseq2/players/female/venus.pcx
+      1963      d12db2c18be1206bd53eb64d486ce655 baseq2/players/female/venus_i.pcx
+      51033     c2ca5827551749ea7959d3326be7154d baseq2/players/female/voodoo.pcx
+      1970      7d199b6f0f36655fbea4338ee85a7c89 baseq2/players/female/voodoo_i.pcx
+      38912     3b9968c41e9fef1c8ce34305cc38d6f1 baseq2/players/female/weapon.md2
+      9089      0758d59ebfcb5931bda2b0985faf98a9 baseq2/players/female/weapon.pcx
+
+      56554     8b27adf487714b21c900af1474cecf9e baseq2/players/male/cipher.pcx
+      1940      d0c3e03850569d223a9705cd5aba608e baseq2/players/male/cipher_i.pcx
+      56727     f192147481f31b16524d0bd4f9a7db5d baseq2/players/male/claymore.pcx
+      1939      e80f697c4ee4680b5c667b83b4a1b48c baseq2/players/male/claymore_i.pcx
+      56636     a25da9175683d7516631da1961c5f3ef baseq2/players/male/flak.pcx
+      1971      ed16d176fb1a3b6a1ea2fed2f863bd2a baseq2/players/male/flak_i.pcx
+      58004     34eaa46104de21bd7c4f8e8f48fac32e baseq2/players/male/grunt.pcx
+      1967      0a57ea0f39fb763e0338e736bd59bc22 baseq2/players/male/grunt_i.pcx
+      59655     f4a15fdb5036f2020c2a23462a4a8ae2 baseq2/players/male/howitzer.pcx
+      1979      3c9211a549d9bc126c168ea49a94741d baseq2/players/male/howitzer_i.pcx
+      58158     ba536b3b53506f47bbecd8699f78e755 baseq2/players/male/major.pcx
+      1971      905dee6998c121babc9e62751e52703b baseq2/players/male/major_i.pcx
+      57938     0ebaa3df3adb2f12a983a94ea82c15f0 baseq2/players/male/nightops.pcx
+      1976      83c2754d59312ace64b5cf3ad11f9a71 baseq2/players/male/nightops_i.pcx
+      58619     10d6b2cf74286f7396fc1ac73840437c baseq2/players/male/pointman.pcx
+      1956      494824048e031d490e691ca9fefa8eb2 baseq2/players/male/pointman_i.pcx
+      56607     f600b69cb8a5d1b09bf2af436a7049a9 baseq2/players/male/psycho.pcx
+      1937      817a284dbbc63870c99e35f1c874f04c baseq2/players/male/psycho_i.pcx
+      56685     1950086c138cd3c9d38660dc60fc9a6e baseq2/players/male/rampage.pcx
+      1936      0c1e9f726b37ef6d633343c39ad0d441 baseq2/players/male/rampage_i.pcx
+      56767     f2a90e8e9c7756c7bc8a5c9ab22c7f86 baseq2/players/male/razor.pcx
+      1924      68d88b858c7bfdd847217bf9e4ce694b baseq2/players/male/razor_i.pcx
+      56672     2e6dc986cf21d5eee1e2ffc5ba81f241 baseq2/players/male/recon.pcx
+      1936      0351e8eee92b10c286f1516384b150cb baseq2/players/male/recon_i.pcx
+      57298     05d6229df32e289c8e2e95d9aa627d51 baseq2/players/male/scout.pcx
+      1959      328b0bd036961fcf20d352eeef9d1059 baseq2/players/male/scout_i.pcx
+      61661     5c9c6ecd148ddfd14a5191d92d42bd0c baseq2/players/male/sniper.pcx
+      2109      e0e503251db60e1c867f1675d287a2fc baseq2/players/male/sniper_i.pcx
+      278592    930dd7b37f9a40dc0ed02aaa86039710 baseq2/players/male/tris.md2
+      56334     bfbba21b67600e4e7a02ce4cb92dd0b9 baseq2/players/male/viper.pcx
+      1925      05cc280cee4ce1cb61bed6fa87eae5f1 baseq2/players/male/viper_i.pcx
+      38912     e9a5e9b2df9bf2fa5e53794f929419af baseq2/players/male/weapon.md2
+      9089      0758d59ebfcb5931bda2b0985faf98a9 baseq2/players/male/weapon.pcx
+
+  patch data: |
+    1063      b2c3358d7be61f05651c88d9ef97d6aa baseq2/maps.lst
+    12992754  42663ea709b7cd3eb9b634b36cfecb1a baseq2/pak1.pak
+    45055     c8217cc5557b672a87fc210c2347d98d baseq2/pak2.pak
+
+    31329     14d330fe2a9af05a6254b2c2bda9f384 baseq2/players/crakhor/a_grenades.md2
+    96757     30c768e9efd766b977cf09efe169d469 baseq2/players/crakhor/w_bfg.md2
+    83685     6083f459e8a4436d9c53aa9e56b8aea2 baseq2/players/crakhor/w_blaster.md2
+    151453    f374193db83cce95d2994ee4ddbb8aa5 baseq2/players/crakhor/w_chainfist.md2
+    63409     0dadb2a3db589b16108519f72ca9276c baseq2/players/crakhor/w_chaingun.md2
+    155189    760332f4732df928850ee11b0339eba8 baseq2/players/crakhor/w_disrupt.md2
+    107893    beb85d38cd38200f932ab1bd49da2ad7 baseq2/players/crakhor/w_etfrifle.md2
+    91541     ebf78a4bac3751312b567e4338543025 baseq2/players/crakhor/w_glauncher.md2
+    62717     0ff87ffebae73170d8c1ce80b21d4bf4 baseq2/players/crakhor/w_grapple.md2
+    71613     21c61d7b08ba7439d4c04acdf4188147 baseq2/players/crakhor/w_hyperblaster.md2
+    65453     78bfd0e09d09a1c8eb68ede057c94a0a baseq2/players/crakhor/w_machinegun.md2
+    127481    77c6ee11392be666a06de53ec626ebdb baseq2/players/crakhor/w_phalanx.md2
+    101221    ab3779c7b64d5407c3003b6877f805ad baseq2/players/crakhor/w_plasma.md2
+    91565     84a112fe3e53111bde93daba9af2ce12 baseq2/players/crakhor/w_plauncher.md2
+    92173     8eb180849cb82aa7f2c11f48939c496c baseq2/players/crakhor/w_railgun.md2
+    91881     45686bcf0256db68e31d625f81e08a01 baseq2/players/crakhor/w_ripper.md2
+    97221     61bbf8e9a1fed45ef6c9eda9b2831f4c baseq2/players/crakhor/w_rlauncher.md2
+    38912     ef962916f8286a8ac41a789691e7301d baseq2/players/crakhor/w_shotgun.md2
+    85556     3b33ccd6743b80073f4876f10f4f777a baseq2/players/crakhor/w_sshotgun.md2
+
+    31329     8b26b6a4863b7e2c30b4dcd7867a6d10 baseq2/players/cyborg/a_grenades.md2
+    13916     b2f11bdabf2b09eb66075a18315dc1cf baseq2/players/cyborg/bump1.wav
+    40296     3cbdf3527ca1bd4ae8ede5e2d7d08dd1 baseq2/players/cyborg/death1.wav
+    67190     5d45198b91768b300eb812cd13c9e8ea baseq2/players/cyborg/death2.wav
+    29898     f9aee3bd80a468a333fdd0c886dfd779 baseq2/players/cyborg/death3.wav
+    48066     093fd87e237c7631b19f0d93e01100c4 baseq2/players/cyborg/death4.wav
+    56134     d456b69f89e817dc418fc2f2b31be087 baseq2/players/cyborg/drown1.wav
+    29490     e0d17ec11d2d9a2f6c58c6d287674e81 baseq2/players/cyborg/fall1.wav
+    21690     772fba8054bfe34d0d14be259e57db93 baseq2/players/cyborg/fall2.wav
+    18382     9014a110ccd4a86bc7fa9e32e96f4a96 baseq2/players/cyborg/gurp1.wav
+    18376     b5699e778086ffcf4fb3d8d7e6d8c552 baseq2/players/cyborg/gurp2.wav
+    15258     3abaf0d5951560f08271542d9dbc4dc2 baseq2/players/cyborg/jump1.wav
+    52358     e9424f28e3b36c8de2f2899755a845cf baseq2/players/cyborg/oni911.pcx
+    1967      7b6efcd5a23445644ef6fb77e16a05b2 baseq2/players/cyborg/oni911_i.pcx
+    17292     61bf93c3191a21b52c6a6881a20d8553 baseq2/players/cyborg/pain100_1.wav
+    20282     4468325ba9f977c507289f1d581dfc3b baseq2/players/cyborg/pain100_2.wav
+    21252     a4e56dfd05b20782c81f3eda87320865 baseq2/players/cyborg/pain25_1.wav
+    22626     3807c207936e9b547fea16be7f54386f baseq2/players/cyborg/pain25_2.wav
+    34010     9af5ee44b6ff7b213b17b2a0688027d2 baseq2/players/cyborg/pain50_1.wav
+    23452     461a32c9acf2b7199c0013a9b1235258 baseq2/players/cyborg/pain50_2.wav
+    18784     657511d0b3c5fae1bbb9a26096c1b0c5 baseq2/players/cyborg/pain75_1.wav
+    22572     a3b382dab260dfa68c46b62d6aa49771 baseq2/players/cyborg/pain75_2.wav
+    52102     de6d6afe1209f5e404267063b12b3bb6 baseq2/players/cyborg/ps9000.pcx
+    1975      001f9d9a6b34c702f7561fa931a20fd3 baseq2/players/cyborg/ps9000_i.pcx
+    280024    43298b5020639a55db7d1e15d006495e baseq2/players/cyborg/tris.md2
+    51941     992145603059a94688f36200e131d5eb baseq2/players/cyborg/tyr574.pcx
+    1929      bb75a77e28a1ab81d518680bd7ebc86c baseq2/players/cyborg/tyr574_i.pcx
+    96757     234b1c49e4cc1dc86e9e46e4ab105479 baseq2/players/cyborg/w_bfg.md2
+    72520     68a19777b8a25f1657e321d78b949347 baseq2/players/cyborg/w_blaster.md2
+    151453    48890c7dae7053a8e9089abcaaa95cf9 baseq2/players/cyborg/w_chainfist.md2
+    63409     fb92d87e2255d767e692dd4d5dda490b baseq2/players/cyborg/w_chaingun.md2
+    155189    a471b38d21d586da0a1064bfdeca9d04 baseq2/players/cyborg/w_disrupt.md2
+    107893    48747d1bc3d81e698cf1fa6ee05607ea baseq2/players/cyborg/w_etfrifle.md2
+    81120     3c22c7dcfc75ce786bd7e5d5c61defb4 baseq2/players/cyborg/w_glauncher.md2
+    62717     6081b82197fa8105e8380445a6422904 baseq2/players/cyborg/w_grapple.md2
+    71613     eaa308d4893857646dba28cba84b35f9 baseq2/players/cyborg/w_hyperblaster.md2
+    65453     f0db74b83301a5b6d5414abc115f268b baseq2/players/cyborg/w_machinegun.md2
+    127481    f99b7aa61adbfc59038a414e81b9af53 baseq2/players/cyborg/w_phalanx.md2
+    101221    b70e91170b6923f83e089a865b26591e baseq2/players/cyborg/w_plasma.md2
+    91565     80caf9d707d2e681e0c54dda1f4fabf9 baseq2/players/cyborg/w_plauncher.md2
+    92173     b5a6a8e1235e0129ba6474983aef9989 baseq2/players/cyborg/w_railgun.md2
+    91881     b00cd4cce1cb9fdd9a6eeb1837f79778 baseq2/players/cyborg/w_ripper.md2
+    97221     9656c56907b8284bbbf30fe60443b211 baseq2/players/cyborg/w_rlauncher.md2
+    38912     e9a5e9b2df9bf2fa5e53794f929419af baseq2/players/cyborg/w_shotgun.md2
+    85556     46967dbfad628470a7bc344b20086d53 baseq2/players/cyborg/w_sshotgun.md2
+    38912     7a1e0e90a91338c5fa3f3733e6f0691c baseq2/players/cyborg/weapon.md2
+    9089      0758d59ebfcb5931bda2b0985faf98a9 baseq2/players/cyborg/weapon.pcx
+    9089      0758d59ebfcb5931bda2b0985faf98a9 baseq2/players/cyborg/weapon.pcx.pcx
+
+    31329     3caf27fabfc11a5ee6c4b1c29ce12a9d baseq2/players/female/a_grenades.md2
+    34330     2ead5a8b2b647d6cfc8b461c60da9096 baseq2/players/female/death1.wav
+    42764     7e5bc1e979422e551786343e49d587a8 baseq2/players/female/death2.wav
+    48128     3759e298e7744bff928ea992dd8e4a67 baseq2/players/female/death3.wav
+    52896     2ae0c9acf42e52ef829995950f2069a9 baseq2/players/female/death4.wav
+    66440     f26db3a913b6d88a93a89968eb4eede4 baseq2/players/female/drown.wav
+    9121      dfda3c3e0cf1ffe4c856724af363fad7 baseq2/players/female/fall1.wav
+    17176     4b50b8ec2644d0e69311b49ef56d8a5b baseq2/players/female/fall2.wav
+    23348     7bd437017d09f2a7b9555036809a7697 baseq2/players/female/gurp1.wav
+    17062     c3c2d82563576e7fc7096a2fe2786f06 baseq2/players/female/gurp2.wav
+    14602     3628485bc515bd527bbe7e318a713a68 baseq2/players/female/jump1.wav
+    30024     241eb12ed56a20eb1c53d8bd2d7e7a71 baseq2/players/female/pain100_1.wav
+    32854     538694819553ff50bce8888b5056c928 baseq2/players/female/pain100_2.wav
+    21452     bf03ccdad210756600a94b2dc0e80aa9 baseq2/players/female/pain25_1.wav
+    29306     67596d7a46283dd12378a3fa17081de1 baseq2/players/female/pain25_2.wav
+    26216     440e887fd6f8cd37de9c894ec399b3fc baseq2/players/female/pain50_1.wav
+    16274     b78b8303d5a972eeab44f80b951b722b baseq2/players/female/pain50_2.wav
+    29568     a182517b0f96aa72cfae9bafd77a459f baseq2/players/female/pain75_1.wav
+    20754     3ac3a69c0d8a43ad53f910bde1401432 baseq2/players/female/pain75_2.wav
+    96757     ace25cc0e1481a671f1cfff27ad73485 baseq2/players/female/w_bfg.md2
+    72520     7d38c30abb113cdfcea142b8aacf25c4 baseq2/players/female/w_blaster.md2
+    151453    d58bf8f9701422f21cf5133b6266b6b0 baseq2/players/female/w_chainfist.md2
+    63409     86103877e85726cb3af3a808f8088137 baseq2/players/female/w_chaingun.md2
+    155189    b37f73c57cbbf24e86f50465b845cdf2 baseq2/players/female/w_disrupt.md2
+    107893    c1e2e35d6a5d43e879c7a715497871a6 baseq2/players/female/w_etfrifle.md2
+    81120     eabe7f32985a66f32a710dc65d9ac630 baseq2/players/female/w_glauncher.md2
+    62717     47e6bbf70c729754c66de7c3de7f9874 baseq2/players/female/w_grapple.md2
+    71613     30eb0a369e941c767044c74d0ced815e baseq2/players/female/w_hyperblaster.md2
+    65453     be6523a01f07a909f2297d4701d0c6cb baseq2/players/female/w_machinegun.md2
+    127481    b71a2557746052945fa90f7e13a3e2b2 baseq2/players/female/w_phalanx.md2
+    101221    814ece94ac2d5bc3a002d6ae3daa5860 baseq2/players/female/w_plasma.md2
+    91565     f4e0e9f8c6cc9d5b4fd7947360a3fe1d baseq2/players/female/w_plauncher.md2
+    92173     ec79193998da672c5f17aec8a781ceac baseq2/players/female/w_railgun.md2
+    91881     bfcac9f7d7e9a69e45355faae9364589 baseq2/players/female/w_ripper.md2
+    97221     877ab9be5145d030cd5f682e61695007 baseq2/players/female/w_rlauncher.md2
+    38912     3b9968c41e9fef1c8ce34305cc38d6f1 baseq2/players/female/w_shotgun.md2
+    85556     fbc4b51287c4b006b5a4d52a422db229 baseq2/players/female/w_sshotgun.md2
+
+    31329     8b26b6a4863b7e2c30b4dcd7867a6d10 baseq2/players/male/a_grenades.md2
+    13916     998f5a453be87f1301823ad4f2e3c818 baseq2/players/male/bump1.wav
+    45892     c1a37ac609cd280dde4eb40c6554cc4c baseq2/players/male/death1.wav
+    83464     e3596b73010d485fd4eb30930024c215 baseq2/players/male/death2.wav
+    29898     bbed4c80620d0889c265b6a3d9ba1201 baseq2/players/male/death3.wav
+    48066     6f064673e3889697a2fe282c98348690 baseq2/players/male/death4.wav
+    56134     b0ed6afa04b2e57f59727ff6eb85c7d1 baseq2/players/male/drown1.wav
+    25760     7a2943c4824d0365a57b2bf3e0e81128 baseq2/players/male/fall1.wav
+    12412     28c39bb738169587d5e971181ccf16b1 baseq2/players/male/fall2.wav
+    18382     53644df5f8c2d1ace04f3fa555c79ae0 baseq2/players/male/gurp1.wav
+    18376     7829cd11b6dc9bad808c293293ec907c baseq2/players/male/gurp2.wav
+    15288     ee794f58cbced0643e2143d08d14d3a6 baseq2/players/male/jump1.wav
+    17292     d492e20850243948166e91471d0b7839 baseq2/players/male/pain100_1.wav
+    20282     99438e6a46feabab8bec63411bba1dd6 baseq2/players/male/pain100_2.wav
+    21252     6a24f43061f8db2961b4adde76bf016d baseq2/players/male/pain25_1.wav
+    22626     825558a1abb9d5138952f6ec210efcef baseq2/players/male/pain25_2.wav
+    34012     1096f5798b8ac7b8a4dede4d189ee2c1 baseq2/players/male/pain50_1.wav
+    23452     49ac063de6c8f8d791428333b76d7363 baseq2/players/male/pain50_2.wav
+    18786     35d962b7fd722802bd445c7489b460d9 baseq2/players/male/pain75_1.wav
+    22572     a11b2ba8ddde40cd9b44c7e2211ab627 baseq2/players/male/pain75_2.wav
+    96757     234b1c49e4cc1dc86e9e46e4ab105479 baseq2/players/male/w_bfg.md2
+    72520     68a19777b8a25f1657e321d78b949347 baseq2/players/male/w_blaster.md2
+    151453    48890c7dae7053a8e9089abcaaa95cf9 baseq2/players/male/w_chainfist.md2
+    63409     fb92d87e2255d767e692dd4d5dda490b baseq2/players/male/w_chaingun.md2
+    155189    a471b38d21d586da0a1064bfdeca9d04 baseq2/players/male/w_disrupt.md2
+    107893    48747d1bc3d81e698cf1fa6ee05607ea baseq2/players/male/w_etfrifle.md2
+    81120     3c22c7dcfc75ce786bd7e5d5c61defb4 baseq2/players/male/w_glauncher.md2
+    62717     6081b82197fa8105e8380445a6422904 baseq2/players/male/w_grapple.md2
+    71613     eaa308d4893857646dba28cba84b35f9 baseq2/players/male/w_hyperblaster.md2
+    65453     f0db74b83301a5b6d5414abc115f268b baseq2/players/male/w_machinegun.md2
+    127481    f99b7aa61adbfc59038a414e81b9af53 baseq2/players/male/w_phalanx.md2
+    101221    b70e91170b6923f83e089a865b26591e baseq2/players/male/w_plasma.md2
+    91565     80caf9d707d2e681e0c54dda1f4fabf9 baseq2/players/male/w_plauncher.md2
+    92173     b5a6a8e1235e0129ba6474983aef9989 baseq2/players/male/w_railgun.md2
+    91881     b00cd4cce1cb9fdd9a6eeb1837f79778 baseq2/players/male/w_ripper.md2
+    97221     9656c56907b8284bbbf30fe60443b211 baseq2/players/male/w_rlauncher.md2
+    38912     e9a5e9b2df9bf2fa5e53794f929419af baseq2/players/male/w_shotgun.md2
+    85556     46967dbfad628470a7bc344b20086d53 baseq2/players/male/w_sshotgun.md2
+
+    12101005  1f6bd3d4c08f7ed8c037b12fcffd2eb5 ctf/pak0.pak
+    1314      de2e8781bca657e62d4ad5e4b763cc7a ctf/server.cfg
+
+  demo data: |
+    49951322 27d77240466ec4f3253256832b54db8a  baseq2/pak0.pak?demo
+    36277    0efb2ca50721f99c7b76cb64563b40ae  baseq2/players/female/doomgal.pcx
+    1803     86e4e383de2a892a57e8a9ba4f2ccece  baseq2/players/female/doomgal_i.pcx
+    64705    211e2aeccb610a1d9499b391eb052e52  baseq2/players/male/skin.pcx
+
+  dm64 maps: |
+    5836832   77baabfd18e5cf4a242df7931129247c baseq2/maps/base64.bsp
+    4851184   959e8450b5c7817c9ac7a9edcaf0dca5 baseq2/maps/city64.bsp
+    6635508   19a07f706332c48a83164d13d77b6729 baseq2/maps/sewer64.bsp
+
+  xatrix data: |
+    93310499 f5e7b04f7d6b9530c59c5e1daa873b51  xatrix/pak0.pak
+
+  xatrix videos: |
+    3159828  0747670d94cc873f8ce522d7652143a1  xatrix/video/idlog.cin
+    4704610  ec903190f143a5d52eee0fd36f755f7a  xatrix/video/logo.cin
+    13226649 1143b2b76e4e218192cb6640bf71b2a1  xatrix/video/xin.cin
+    11194445 a0d77fc0672986b572f3f514ac5ec555  xatrix/video/xout.cin
+    18476149 1079f01bd0ad17faf2405a266d7d4733  xatrix/video/xu1.cin
+    14513573 e0c7f0af29060ebe7476ea4b000b096d  xatrix/video/xu2.cin
+    9192461  9ad6f4cbc9834784420a3b6bd6d2c76b  xatrix/video/xu3.cin
+    14874670 441e0e33ef48aa028896dfcee3613f74  xatrix/video/xu4.cin
+
+  xatrix docs:
+    doc: true
+    group_members: |
+      54500 35ef8ed2aa06c223803b7d91d51ad939  xatrix/docs/manual.doc
+      36938 378321016b84987eb4138f4dd44d2174  xatrix/docs/manual.txt
+      45128 0e9e4e6553d8c240a48b98406b09c7bf  xatrix/docs/readme.htm
+      31052 4c732d8661c8a863db477782350a5fa4  xatrix/docs/readme.txt
+      19302 7d07f8ed0c94a453cb4a4289ab0c01c5  xatrix/docs/release.htm
+      9400  5c69df5d4b0a96d9ba75951ce9117b36  xatrix/docs/release.txt
+
+  xatrix licenses:
+    license: true
+    group_members: |
+      23121 7a0fbc31626e04f9bfb39b46efc59fef  xatrix/docs/license.doc
+      14674 c7d1c8e1e20c07c5a26943f2cdadc50f  xatrix/docs/license.txt
+
+  rogue data: |
+    109117652 5e2ecbe9287152a1e6e0d77b3f47dcb2  rogue/pak0.pak
+
+  rogue videos: |
+    3157924  258c3dbaa0d7a1c2f1f35731b0eed728  rogue/video/logo.cin
+    22580919 ee51eb59ac4b75fb432af829235d656c  rogue/video/rend.cin
+    13926931 72137151ae5d7528aaf999975c2e105b  rogue/video/reu1_.cin
+    12118957 ed125b89f04f5454c9e101654601539f  rogue/video/reu2_.cin
+    12172697 dca7fd5fe6680ff066808798478fd139  rogue/video/reu3_.cin
+    14809635 1db9b40d45926bbdeae66e92eeee1c5b  rogue/video/reu4_.cin
+    38434032 3b6b90af398deccff95dbba63a8a38bf  rogue/video/rintro.cin
+
+  rogue docs:
+    doc: true
+    group_members: |
+      45736 219b78674ebc1c56572676c015cceb9c  rogue/docs/readme.htm
+      25729 f5fce6623ee8f6ed54391229dc4efdbd  rogue/docs/release.htm
+      29247 4be94705773590a6a662c24d809eab22  rogue/docs/readme.txt
+      9690  debc420ee0c1a96e28adb325fe9cf0d0  rogue/docs/release.txt
+
+  rogue licenses:
+    license: true
+    group_members: |
+      17546 2fc8b067bb0dc461ccf74b91f132c60a  rogue/docs/license.doc
+      14514 bfed536a0a7b9b320002641220a44a9f  rogue/docs/license.txt
+
+  gog.com extras: |
+    13794     bbff538dbc1089351d1d8b7a224d0f89 baseq2/players/crakhor/crakhorb.pcx
+    2377      866b5df3b02ba5de3727c796744f5c1b baseq2/players/crakhor/crakhorb_i.pcx
+    16938     27ab59471a78a37ecfee2a31150160c9 baseq2/players/crakhor/crakhorg.pcx
+    2377      866b5df3b02ba5de3727c796744f5c1b baseq2/players/crakhor/crakhorg_i.pcx
+    11566     8290123b61771e91e6ffb05c41d75a8f baseq2/players/crakhor/crakhorr.pcx
+    2377      866b5df3b02ba5de3727c796744f5c1b baseq2/players/crakhor/crakhorr_i.pcx
+    31104     6ce16f46f9bb536ecdac3daba33db58b baseq2/players/crakhor/ctf_b.pcx
+    1846      110b0ee2407d4aade51abcac90557e40 baseq2/players/crakhor/ctf_b_i.pcx
+    30759     ea7ccea110d6b329abaf77d414112494 baseq2/players/crakhor/ctf_r.pcx
+    1887      9a84ded4a8bd044205703da160ad0cda baseq2/players/crakhor/ctf_r_i.pcx
+    15460     36d3854e004cd20830d9edd66545d205 baseq2/players/crakhor/r2aqua.pcx
+    1723      bcfe07dcf899743a2ae19ae309391693 baseq2/players/crakhor/r2aqua_i.pcx
+    16442     dee45fe127f9bc97cf87477cd4e79559 baseq2/players/crakhor/r2blue.pcx
+    1723      1e9c08d48393fb4828abfd3f65c57e00 baseq2/players/crakhor/r2blue_i.pcx
+    19651     369d85367759aae49e298f1ea8a7cafa baseq2/players/crakhor/r2dgre.pcx
+    1856      747dac95a78892bdfbf224551862a92c baseq2/players/crakhor/r2dgre_i.pcx
+    18695     d48600760b8f97cedec16174122cccd2 baseq2/players/crakhor/r2lgre.pcx
+    1856      8a8d9484ded2d629c8cabbc08858e8b8 baseq2/players/crakhor/r2lgre_i.pcx
+    16696     0421686e584c2f855b58ab80cd8d5b73 baseq2/players/crakhor/r2oran.pcx
+    1820      c7b4dd5ded42ca4af58d65bd32da654a baseq2/players/crakhor/r2oran_i.pcx
+    16529     0c372e4ee8ad79ad651eb4fd89fec14c baseq2/players/crakhor/r2red.pcx
+    1723      8067395003563f828ddcf17a26754643 baseq2/players/crakhor/r2red_i.pcx
+    17385     fe288c9e92598e2143da1e9611c5a1e4 baseq2/players/crakhor/r2yell.pcx
+    1814      940c837a2b0de84ab2413917dd9eaebd baseq2/players/crakhor/r2yell_i.pcx
+    26211     300bab6d48009c536d06ca43f5f6fe09 baseq2/players/crakhor/sumabeth.pcx
+    1750      a19467e173fa8be531c96579872fded7 baseq2/players/crakhor/sumabeth_i.pcx
+    30442     d70c87747a7eb2a4107baad1cd2b7288 baseq2/players/crakhor/sumacw.pcx
+    3182      e124b2eb5b5c4af65c5c3fbd4ac9b543 baseq2/players/crakhor/sumacw.txt
+    1859      b565b1beb173504ebf3d417e07ee13f4 baseq2/players/crakhor/sumacw_i.pcx
+    32845     23c13da3dcbe52ab7bf99ac75c3971b0 baseq2/players/crakhor/sumaouch.pcx
+    1979      0f830796f15874f5969ed004881f1630 baseq2/players/crakhor/sumaouch_i.pcx
+    30326     2f4e7a2defba92d95a7d3632d80f1932 baseq2/players/crakhor/sumasyrinx.pcx
+    1785      aba29c67d5dd0de6607715239db1fcde baseq2/players/crakhor/sumasyrinx_i.pcx
+    271200    f5bfc7e7ae2a9348cf0e0e429093e966 baseq2/players/crakhor/tris.md2
+    38912     ef962916f8286a8ac41a789691e7301d baseq2/players/crakhor/weapon.md2
+    9089      0758d59ebfcb5931bda2b0985faf98a9 baseq2/players/crakhor/weapon.pcx
+
+    37448     92e7309a372c94365d11ce0e6af8c92a baseq2/players/cyborg/a_grenades1.md2
+    204228    872811ca2d1f22e2a111675e03e78041 baseq2/players/cyborg/a_rturret.md2
+    223384    1c6fd5f68d2680d670ec8054ff1a2db4 baseq2/players/cyborg/a_vortex.md2
+    52438     1861c07e779ee4f4879fdfbdbd2c1c52 baseq2/players/cyborg/disguise.pcx
+    1989      346d62644537e11ce028b95db6022049 baseq2/players/cyborg/disguise_i.pcx
+    30222     6cd18861d506c762257358be4b8b2aba baseq2/players/cyborg/r2aqua.pcx
+    1788      497d25814fd822e1d9581c13621813c7 baseq2/players/cyborg/r2aqua_i.pcx
+    31968     0a20321a713858cb4a012e2aa2ca48f4 baseq2/players/cyborg/r2blue.pcx
+    1788      1ca44963418247c46f08c29bd788dfc9 baseq2/players/cyborg/r2blue_i.pcx
+    35732     ef69ac36bd88fef77382be4f3d309320 baseq2/players/cyborg/r2dgre.pcx
+    1845      5bd997a7ebf8ed36d7f7ad4afe19ff7b baseq2/players/cyborg/r2dgre_i.pcx
+    34699     733dd073ad2033f4c7da56b2b5284dc2 baseq2/players/cyborg/r2lgre.pcx
+    1845      8200d78ebcca5c3cb3de0aa28a40ead9 baseq2/players/cyborg/r2lgre_i.pcx
+    31936     08250b3d530f91e5ab6ed39619451693 baseq2/players/cyborg/r2oran.pcx
+    1845      7ffa127f489a47b247f71cd3e68a0c22 baseq2/players/cyborg/r2oran_i.pcx
+    29264     4197235bceb128b41835d4bc865f2e98 baseq2/players/cyborg/r2red.pcx
+    1788      1481bd74b041c603c175261ac12a1053 baseq2/players/cyborg/r2red_i.pcx
+    31528     066410b18bda136b8686066b688d0aa9 baseq2/players/cyborg/r2yell.pcx
+    1810      846ee4b4a3d28bf83062c0f305f64881 baseq2/players/cyborg/r2yell_i.pcx
+    290164    9aa9c7ff9d9b098b431a0bf52cc4dec0 baseq2/players/cyborg/w_airfist.md2
+    128928    98df832331828bc7650899bdd6b89996 baseq2/players/cyborg/w_ak42.md2
+    126464    196e37a2e25407aa6a4aeb478c5383f3 baseq2/players/cyborg/w_bow.md2
+    243060    8f4d135cff4247ca84d586f8e654e94b baseq2/players/cyborg/w_buzzsaw.md2
+    144864    3db6d690a2834f6c1a68d06348151c11 baseq2/players/cyborg/w_chainsaw.md2
+    91540     1f4ed58c380eead0274873f327edcfa9 baseq2/players/cyborg/w_glauncher1.md2
+    58588     363ab9d4cb9c9f4f2f1056221e9bed90 baseq2/players/cyborg/w_sword.md2
+    217628    53e2e1f781a7cf0cef5b1f484491b982 baseq2/players/cyborg/w_xlauncher.md2
+
+    37448     012e44b2599eec24b07b9f0112368a19 baseq2/players/female/a_grenades1.md2
+    204228    af3409c80a00733f4720a642f3122b1d baseq2/players/female/a_rturret.md2
+    223384    f25b88ac7bcbe68676730f135473b568 baseq2/players/female/a_vortex.md2
+    50932     b5f240c68238e3d8ff2b7ca6374e8972 baseq2/players/female/disguise.pcx
+    1950      d285f07d4e10398e95ffa239cc0254d2 baseq2/players/female/disguise_i.pcx
+    22869     1444eaa068b198d8464bff9cc3bb3755 baseq2/players/female/r2aqua.pcx
+    1703      d489717289b9063f116c1bcc32732158 baseq2/players/female/r2aqua_i.pcx
+    26749     42b9524ebbb11ed38c2b5fb3b4a15f72 baseq2/players/female/r2blue.pcx
+    1736      48f85d61f7df19912dcf1c8a3cb4cba8 baseq2/players/female/r2blue_i.pcx
+    29697     a0c409286a6d83c05b02e6614b05a619 baseq2/players/female/r2dgre.pcx
+    1764      249a4ff0e54bb697db9bda9e5de33125 baseq2/players/female/r2dgre_i.pcx
+    29002     c59fa015ad884c80e31cf94f9462d9d1 baseq2/players/female/r2lgre.pcx
+    1832      4cf6066086af1b92eaa2704e2aacb5cf baseq2/players/female/r2lgre_i.pcx
+    23354     e2b0bded1f178a59561bd128cd488fab baseq2/players/female/r2oran.pcx
+    1870      c8791f10b996e2488ba6dd1f20bbcbed baseq2/players/female/r2oran_i.pcx
+    28114     952d87c7f2ed5882691cbc0301b2eeee baseq2/players/female/r2red.pcx
+    1850      e3f5ccd9bc0c64e72542f9aecfb7fa10 baseq2/players/female/r2red_i.pcx
+    27525     45e2524cc7f102901bfa3abf4d2c8281 baseq2/players/female/r2yell.pcx
+    1801      ad2b15df30a0168488618282dd81ff85 baseq2/players/female/r2yell_i.pcx
+    50768     fa3b94af6af809301283666915a82d4c baseq2/players/female/rogue_b.pcx
+    1936      e61f7831603fae2c2426287a3e4dd9cb baseq2/players/female/rogue_b_i.pcx
+    50768     f3d1a5b6ceeb6eaeb2344b3241331bd1 baseq2/players/female/rogue_r.pcx
+    1946      bfb9fc4b82174370e46b25dc8fc9b61a baseq2/players/female/rogue_r_i.pcx
+    290164    723317f2dfab14f23d4c655c04269504 baseq2/players/female/w_airfist.md2
+    128928    70f5ded3051d6e59e31a2efd50983b68 baseq2/players/female/w_ak42.md2
+    126464    b9502ecfca107f549324c53adde1697d baseq2/players/female/w_bow.md2
+    252196    12740ebbd77e7cb501889213c6786b7a baseq2/players/female/w_buzzsaw.md2
+    144864    d171f83dae00854cda14efd31c359816 baseq2/players/female/w_chainsaw.md2
+    91540     f221fd0044ec436ec900ba7e1f12ae19 baseq2/players/female/w_glauncher1.md2
+    58588     a009fd202426f44b7fcea01589921c5a baseq2/players/female/w_sword.md2
+    217628    0c5d1e51e8937b5f1bcbd69894d51bd1 baseq2/players/female/w_xlauncher.md2
+
+    28575     a356b4792e2d0eab0f0f456268002453 baseq2/players/guard/ctf_b.pcx
+    1676      37226404895a2c0dcddab9c56a7e29ba baseq2/players/guard/ctf_b_i.pcx
+    28486     a94211ea80c11076487d37a79ef28e25 baseq2/players/guard/ctf_r.pcx
+    1715      efdc4f3b05e28af5bee06729e11d4cdc baseq2/players/guard/ctf_r_i.pcx
+    1365      6c07bdc55aee38a5bd44296c1575cd92 baseq2/players/guard/sumaguard.txt
+
+    37448     3c356bfbd0b32ad98713bc598c7e5e20 baseq2/players/male/a_grenades1.md2
+    204228    872811ca2d1f22e2a111675e03e78041 baseq2/players/male/a_rturret.md2
+    223384    1c6fd5f68d2680d670ec8054ff1a2db4 baseq2/players/male/a_vortex.md2
+    52438     1861c07e779ee4f4879fdfbdbd2c1c52 baseq2/players/male/cyborg/disguise.pcx
+    1989      346d62644537e11ce028b95db6022049 baseq2/players/male/cyborg/disguise_i.pcx
+    56519     b23f817d634af038a962d8f9d0a95f4e baseq2/players/male/disguise.pcx
+    1986      986096c2d98ba630c0dd3260c8981571 baseq2/players/male/disguise_i.pcx
+    50932     b5f240c68238e3d8ff2b7ca6374e8972 baseq2/players/male/female/disguise.pcx
+    1950      d285f07d4e10398e95ffa239cc0254d2 baseq2/players/male/female/disguise_i.pcx
+    56519     b23f817d634af038a962d8f9d0a95f4e baseq2/players/male/male/disguise.pcx
+    1986      986096c2d98ba630c0dd3260c8981571 baseq2/players/male/male/disguise_i.pcx
+    34065     0b1ade4083c03991240ef1bb15f2ab78 baseq2/players/male/r2aqua.pcx
+    1731      0eeadc1846fb353c90298ebd15ba6e48 baseq2/players/male/r2aqua_i.pcx
+    28618     2243b1e91b28e8e15db01b6c8425298d baseq2/players/male/r2blue.pcx
+    1736      3c6ae5aae4440574c9f445905233250d baseq2/players/male/r2blue_i.pcx
+    36880     79eb486e04e1104cd05c9c48195541ac baseq2/players/male/r2dgre.pcx
+    1839      2c30cc78ea5141344dc7296b460dfe1c baseq2/players/male/r2dgre_i.pcx
+    37239     4d4906f5664856895b99fd8e57d51c94 baseq2/players/male/r2lgre.pcx
+    1829      36f0137428ecfd5d39ad5aeef5feefec baseq2/players/male/r2lgre_i.pcx
+    33431     d12bc73dfda9064a5deedd9bc5da9d8e baseq2/players/male/r2oran.pcx
+    1823      34148b572d49a585b2e2a5417c5f7f03 baseq2/players/male/r2oran_i.pcx
+    27889     cb0025fab50be2a678cc23d626b9ff5b baseq2/players/male/r2red.pcx
+    1739      b50993f27eddfd0eb9214db8f28664e5 baseq2/players/male/r2red_i.pcx
+    33414     410496b696909d40f3ef57feb2f64f96 baseq2/players/male/r2yell.pcx
+    1823      9cd95ba504536824a0baad1b7b78a7b9 baseq2/players/male/r2yell_i.pcx
+    56441     2d523b243c2137c9a0fbf56c8b4e93b2 baseq2/players/male/rogue_b.pcx
+    2043      a9493d515dbd2d4f04fd955ae5173ce8 baseq2/players/male/rogue_b_i.pcx
+    56441     cac300109c2b374041576e99ae24c333 baseq2/players/male/rogue_r.pcx
+    2043      34375d7fd7e3a21e3600c8d3bb32eca8 baseq2/players/male/rogue_r_i.pcx
+    290164    9aa9c7ff9d9b098b431a0bf52cc4dec0 baseq2/players/male/w_airfist.md2
+    128928    cae7bdde79423fd8014fde07fb438c42 baseq2/players/male/w_ak42.md2
+    126464    196e37a2e25407aa6a4aeb478c5383f3 baseq2/players/male/w_bow.md2
+    243060    8f4d135cff4247ca84d586f8e654e94b baseq2/players/male/w_buzzsaw.md2
+    144864    3db6d690a2834f6c1a68d06348151c11 baseq2/players/male/w_chainsaw.md2
+    91540     1f4ed58c380eead0274873f327edcfa9 baseq2/players/male/w_glauncher1.md2
+    58588     363ab9d4cb9c9f4f2f1056221e9bed90 baseq2/players/male/w_sword.md2
+    217628    53e2e1f781a7cf0cef5b1f484491b982 baseq2/players/male/w_xlauncher.md2
+
+    43590     f2bff76f2ab25bdb6fce513729869935 baseq2/players/zumlin/ctf_b.pcx
+    1513      c0845993afd0003e8b77468047f6d5a9 baseq2/players/zumlin/ctf_b_i.pcx
+    46616     fa6856856a1a0181c554ee96f6789288 baseq2/players/zumlin/ctf_r.pcx
+    1518      c158972d2fe72654fb50e71ee95023b3 baseq2/players/zumlin/ctf_r_i.pcx
+    319328    cb9d54ab8acc075d08d1abbcfdb10a73 baseq2/players/zumlin/tris.md2
+    38528     6f5338ebd97d3a8de02f5303fbf1b74e baseq2/players/zumlin/weapon.md2
+    4778      036e3c01af13924be16d2b2295668f53 baseq2/players/zumlin/weapon.pcx
+    44912     0404e94798d16163f9316b80276e6ce2 baseq2/players/zumlin/zafron.pcx
+    1808      7e5ee6bd98b171ecc6d658eba3986572 baseq2/players/zumlin/zafron_i.pcx
+    46051     8dbb48a6c9aab4d55c56e5c96e37bdde baseq2/players/zumlin/zaneel.pcx
+    1851      f2a2ca0f1c489ccfbc7832d313e31b43 baseq2/players/zumlin/zaneel_i.pcx
+    42646     eade25c3881dcbcd9a0142b0ac6af27d baseq2/players/zumlin/zuman.pcx
+    1593      0e0de0ab19a8b54c7069e5a78a52eddd baseq2/players/zumlin/zuman_i.pcx
+    45188     25d58876044850405e0793a7e727e56d baseq2/players/zumlin/zumlin.pcx
+    5651      d492995d92d392891f65c4ee28b577d2 baseq2/players/zumlin/zumlin.txt
+    1797      c9bafa36afc307db09353e32004c3132 baseq2/players/zumlin/zumlin_i.pcx
+    29317     54a5c9941687f7591527688da2cea04f baseq2/players/zumlin/zumlinbase.pcx
+    10138     4d7f277994b9ccb51ab770c85d00045c baseq2/players/zumlin/zumlinstory.txt
+
+    # maps only found in the GOG.com archive
+    15866     594f95ee1e97caffa8bd9517b4c64e61 baseq2/maps/trdm01-06.html
+    876680    81b23b4d2205379c5f777099dd6ceca1 baseq2/maps/trdm01a.bsp
+    16050     095cdd8c432e5f891d162c635801cf10 baseq2/maps/trdm01a.rtz
+    807216    adaab5b098d7f73fc33aadcc9115ba71 baseq2/maps/trdm02a.bsp
+    3648      16cfb9a99f8a8dc1a6d4a3fd5fd95038 baseq2/maps/trdm02a.html
+    18802     45d99a4e7280792f71e0796a75e9dabf baseq2/maps/trdm02a.rtz
+    1210524   eb5d3d277f01b934d484b6bf6d36cf5d baseq2/maps/trdm03a.bsp
+    22580     033f6b94caafe42f310a544034cdde4a baseq2/maps/trdm03a.rtz
+    736464    77b429c5a30a67ab8c38ddd01f268bbf baseq2/maps/trdm04a.bsp
+    22429     2afc9a24a1b5544f5092b01aceb37bb3 baseq2/maps/trdm04a.rtz
+    394372    928fc0f85db34142e906847cc45de52d baseq2/maps/trdm05a.bsp
+    7585      aacd4ac036c01bd7731f2acac01b3763 baseq2/maps/trdm05a.rtz
+    962932    d25b4d8ae5ffbb6c4262e30313d3bd5d baseq2/maps/trdm06.bsp
+    13074     6cf7b1fe45704d351b5f6cd33037c175 baseq2/maps/trdm06.rtz
+    363014    def2615ec9ca14f066ac754727b257f4 baseq2/maps/ztnmap1.bsp
+    1767      2d4ea254c5d0c155dd76a818bff21d17 baseq2/maps/ztnmap1.txt
+    579346    d440f39c577c48da316985b1c506be0e baseq2/maps/ztnmap2.bsp
+    1765      b340b3b329ea48764bf82d1d9f2a89b0 baseq2/maps/ztnmap2.txt
+    519360    83e265bf87b0f19a9e10bb0780659a6d baseq2/maps/ztnmap3.bsp
+    1593      062812fa0ab7155a01b5cf884452db9e baseq2/maps/ztnmap3.txt
+    482616    51997ec80112c7d17c4f4dff3a9b5264 baseq2/maps/ztnmap4.bsp
+    1522      322808f941aaedbd9bba607c55f18381 baseq2/maps/ztnmap4.txt
+    611732    dbf5a2d15801cf983315ee8bc2fce28e baseq2/maps/ztnmap5.bsp
+    1594      bf02f98c725f1ddfcaf7d04737f3808b baseq2/maps/ztnmap5.txt
+    633424    4fd7f78dda9e5fbf161d51fab98ac41d baseq2/maps/ztnmap6.bsp
+    1607      3f8813ae8bb1b3fc9820f2e4f25f287e baseq2/maps/ztnmap6.txt
+
+  docs for unsupported mods: |
+    19085     8639d54d7069478dd253c2b0ecc24576 readme.txt?action
+    594       078f17bb85c0103e554ae3b6430dd2c0 readme.txt?action_male
+    22847     7a98110955fa1ca4661d4fe234e06c8b readme.txt?arena
+    12361     79e01cc556cbd92427413cc46101e631 readme.txt?capture
+    3414      3f6e5a1e280ec34c56f47ed9ffeb808c readme.txt?chaos
+    88        0a23c1484678d3f30f7cc5f6f563931e readme.txt?chaos2
+    27820     633710410aad7c7feda9836c95f7e61d readme.txt?eraser
+    13741     c472e2d785e853dbc996c413fc4eb56e readme.txt?eraser2
+    21967     f56c7199e909a70e36c66dadce41d3e6 release.txt?eraser
+    11366     e2f638c3c766f043d15d771b6eee9cfa readme.txt?kick
+    2719      a6d04ae3818358d007be7158501b3e49 readme.txt?pb2
+    1169      e236e68e089fe1c481bffecf586a7471 readme.txt?rail
+    4979      a75558b41c5da28ac5522b49c23f8707 readme.txt?qwar2
+
+  # Unused Steam documentation:
+  #17391 CTF_readme.txt - basically redundant with ctf/readme.txt
+  #172 README - ground zero.txt - not useful in practice
+  #234 README - reckoning.txt - not useful in practice
+  #17391 ctf/CTF_readme.txt - redundant with ctf/readme.txt
+
+  patch documentation:
+    doc: true
+    group_members: |
+      17363     9e5a0bc728d8e06a65244f8065d68c09 ctf/readme.txt
+      5820      aa982a9b086cb2ec3ef474485f35037f Release Notes.doc
+      79360     664db6482beaa2c129fb2fdaa024b27c readme.doc
+      8938      af91bb4178e223adaa258d50ce2541b0 Manual.html
+      # this is /docs/readme.txt in Steam - /readme.txt is different
+      61630     9e6ed9910b11d4dbb7d0527f1ff140a1 readme.txt?3.20
+      2811      cf55adc0ff845a4c1298457d18a32c21 release.txt
+
+  patch licenses:
+    license: true
+    group_members: |
+      35840     be525e9186c1a503a890cb0cf00dde0b Commercial Exploitation.doc
+      15872     ece2e3e69d0965c26d89f2e7136ca0c8 QII License Information.doc
+      26112     e609fa212754b209bb6a5699bc375ef5 Quake II License.doc
+      22647     64cf07696d2f0e0f69a4c133c2dbf3a5 commexp.txt
+      5579      09bfc1ee52836250d5a7071d5cca6179 licinfo.txt
+      # this is /docs/license.txt in Steam - /license.txt is different
+      13350     c17a9ef88a73d57a6935cdef8a160579 license.txt?3.20
+
+  # steam and gog.com but not the 3.20 patch
+  updated documentation:
+    doc: true
+    group_members: |
+      10085     fd17c7aee49974f31e0de2ad0e49c3a1 quake2_manual/customer_support.html?steam
+      13089     41cc66a0e64f34a07234089eee953158 quake2_manual/technical_information.html?steam
+      21929     9a28f86e8c5654b4381c9336e868c6f1 quake2_manual/credits.html?steam
+      7488      f122ab7eeab31b4da0c2baffceb5cf11 quake2_manual/images/start_network_server_screen1.gif?3.20
+      10121     40adc537d74bffd613fbbe364eb17b7d quake2_manual/multiplayer.html?3.20
+      4327      a2a13d58e49c100c0488121918710e75 3.20_changes.txt
+
+  gog.com music:
+    distinctive_name: False
+    # 02 3:31 Sonic Mayhem - Operation Overlord
+    # 03 2:20 Sonic Mayhem - Rage
+    # 04 2:34 Sonic Mayhem - Kill Ratio
+    # 05 2:53 Sonic Mayhem - March of the Stroggs
+    # 06 2:37 Sonic Mayhem - The Underworld
+    # 07 3:37 Sonic Mayhem - Quad Machine
+    # 08 3:06 Sonic Mayhem - Big Gun
+    # 09 2:38 Sonic Mayhem - Descent into Cerberon
+    # 10 2:02 Jer Sypult - Climb
+    # 11 2:01 Bill Brown - Final Showdown
+
+    group_members: |
+      # Q2 02 Sonic Mayhem - Operation Overlord (should be 3:31)
+      7902511   8188df81b08d88c4904541cf38386255 music/track02.ogg?gog
+      # Q2 03 Sonic Mayhem - Rage (should be 2:20)
+      5294180   7e130f1bcf3faf7633d52e684a7a622b music/track03.ogg?gog
+      # Q2 04 Sonic Mayhem - Kill Ratio (should be 2:34)
+      5638393   bfdb0e8c31e2b13ebdc282c50b88d72a music/track04.ogg?gog
+      # Q2 05 Sonic Mayhem - March of the Stroggs (should be 2:53)
+      6555382   54ea24196b19809160d107c7145666d0 music/track05.ogg?gog
+      # Q2 06 Sonic Mayhem - The Underworld (should be 2:37)
+      5509968   4785cf0b43747d5547870651494ace69 music/track06.ogg?gog
+      # Q2 07 Sonic Mayhem - Quad Machine (should be 3:37)
+      7769109   98dd7d054493a2a59c249941a4c034ed music/track07.ogg?gog
+      # Q2 08 Sonic Mayhem - Big Gun (should be 3:06)
+      6287224   973e46f209220d2418f6a0b66a748e4a music/track08.ogg?gog
+      # Q2 09 Sonic Mayhem - Descent into Cerberon (should be 2:38)
+      5623199   c4784dc4c3fe7736aee19bcd57764449 music/track09.ogg?gog
+      # Q2 10 Jer Sypult - Climb (should be 2:02)
+      4832644   bc36c5a8e902dc099e9b5d449cb9a031 music/track10.ogg?gog
+      # Q2 11 Bill Brown - Final Showdown (should be 2:01)
+      4361908   bef2a54a7fdb44fe4e1a5ae136cf5bbe music/track11.ogg?gog
+
+      # "I listened to Ground Zero and The Reckoning soundtracks online, and it
+      # appears that track12.ogg to track21.ogg map to the Ground Zero
+      # soundtrack as described here:
+      # https://musicbrainz.org/release/7590e38c-f203-425a-b726-37a55b6d2937"
+      # File sizes also seem consistent with the lengths quoted there.
+      # Q2GZ 02 ETF (should be 2:56)
+      6352644   74262d210ec7c99101dc3f8466d0a5d8 music/track12.ogg?gog
+      # Q2GZ 03 Gravity Well (should be 2:35)
+      5358398   f5701e21fe242bd6c90cb317a194b8ce music/track13.ogg?gog
+      # Q2GZ 04 Counter Attack (should be 3:14)
+      6842206   f10d8ed163b98ca0133f6c6f12cdfb11 music/track14.ogg?gog
+      # Q2GZ 05 One Bloodbath (should be 2:57)
+      6237025   78165242e1773a2fe95849f34c663d0a music/track15.ogg?gog
+      # Q2GZ 06 Stealth Frag (should be 3:00)
+      6386897   913fadcf7ad6ce28d5b431f11af91e65 music/track16.ogg?gog
+      # Q2GZ 07 Complex 13 (should be 2:59)
+      6538533   f9f4938fd6fc3a6da14c0823ce327ca6 music/track17.ogg?gog
+      # Q2GZ 08 Adrenaline Junkie (should be 2:54)
+      6431112   ab268fc24421cb0f99048c63c596d725 music/track18.ogg?gog
+      # Q2GZ 09 Pressure Point (should be 3:05)
+      6202429   220e40a38e694eed7ba1f738f36c121f music/track19.ogg?gog
+      # Q2GZ 10 Pressure Point Huh Again (should be 2:29)
+      5188567   7f5b6a9be7bf96fcb79fa56f822349b6 music/track20.ogg?gog
+      # Q2GZ 11 Ground Zero Theme Song (should be 4:34)
+      9982066   65cb64e63781a505cfb69de3d5cbe64f music/track21.ogg?gog
+
+  "contents of Quake II + Mission Packs Soundtracks - ogg.zip":
+    distinctive_name: False
+    group_members: |
+      # These are mostly 2 seconds shorter than what's listed on
+      # MusicBrainz, which is within normal variation for CD rips.
+      # 02 3:29 Sonic Mayhem - Operation Overlord
+      5276944   72c59f54287e6212e71b337df920c43f track02.ogg?bloodshed
+      # 03 2:18 Sonic Mayhem - Rage
+      3440974   b1b952e29f357d6f31cc4d7baec39e49 track03.ogg?bloodshed
+      # 04 2:32 Sonic Mayhem - Kill Ratio
+      3667484   d190f9df0efa3e1384c43fdf7ad4d19e track04.ogg?bloodshed
+      # 05 2:51 Sonic Mayhem - March of the Stroggs
+      4276085   662a9cb831684292913998b808cc4444 track05.ogg?bloodshed
+      # 06 2:35 Sonic Mayhem - The Underworld
+      3710970   f2610fcdb52da17977f8d75b84acb8cd track06.ogg?bloodshed
+      # 07 3:35 Sonic Mayhem - Quad Machine
+      5144535   fa5578fa73fc8df12687f4f0e20c3f48 track07.ogg?bloodshed
+      # 08 3:04 Sonic Mayhem - Big Gun
+      4325547   c0a627ee360ec5d3fa18228fe5c47162 track08.ogg?bloodshed
+      # 09 2:36 Sonic Mayhem - Descent into Cerberon
+      3851014   51b40924a5e2d8fae553a04fb7ad01e1 track09.ogg?bloodshed
+      # 10 2:01 Jer Sypult - Climb
+      3164566   58c9fd895f458bffac83726f50830c0b track10.ogg?bloodshed
+      # 11 2:01 Bill Brown - Final Showdown
+      2852901   fce08127d875b901b1317382da571d33 track11.ogg?bloodshed
+
+      # 02 2:56 ETF
+      4189667   8f84cae24eb5a253bd68ea4c9cb1193b track12.ogg?bloodshed
+      # 03 2:35 Gravity Well
+      3515340   ab3970eb9dbaf24d1a223328f6fbc916 track13.ogg?bloodshed
+      # 04 3:14 Counter Attack
+      4609828   04161d2adc169d87d18b798518e51972 track14.ogg?bloodshed
+      # 05 2:57 One Bloodbath
+      4134456   004af2e1fc50c80f159ff7bc451cd35f track15.ogg?bloodshed
+      # 06 3:00 Stealth Frag
+      4298165   5b40daad768a8c39d6bdebef6f2ed7ea track16.ogg?bloodshed
+      # 07 2:59 Complex 13
+      4518504   cf47ac6c84039c564da7e9521b8450ee track17.ogg?bloodshed
+      # 08 2:54 Adrenaline Junkie
+      4416270   2a01d24b9ba7c8a683021fdcc3c9e9c3 track18.ogg?bloodshed
+      # 09 3:05 Pressure Point
+      4108503   553b1b35b7fad9a9cc3645eea396bb63 track19.ogg?bloodshed
+      # 10 2:29 Pressure Point Huh Again
+      3444938   f71e7a5f8c8159c7a31e37ea0b93369e track20.ogg?bloodshed
+      # 11 4:36 Ground Zero Theme Song
+      6729398   05edde6e333be23affe784ec7b12fa09 track21.ogg?bloodshed
+
+  misc: |
+    240436    b89ee067b8fbbb11afdabfaedd1035a4 quake2-rogue-2.04.tar.xz
+    189888    3a0cb883c67c30748f62c9658ff6f225 quake2-xatrix-2.05.tar.xz
+    7325053   0c393439252e16942a4b1093c8fa6c4d dm_64.tar.gz
+    337884    03ab8b183d8f6be62fce6fda5d71f93f match1.tar.gz
+    789684    43a31cf52b7281ea263d1020a9aedca6 baseq2/pak3.pak
+    2176180   1def0b241d56a435017843fadc2d86ef ctf/q2ctf4a.bsp
+    994080    37ad48301e5ffc1b3de7d0bd84fba154 q2ctf4a.tar.gz
+    689920128 9bdc4b3a0fd426d1ccb2a55a46c4bf4a setup_quake2_quad_damage_2.0.0.3.exe
+    183997730 1ec55a724dc3109fd50dde71ab581d70 baseq2/pak0.pak?1dd586a
+    # pak0.pak as seen in Fabian Greffrath's copy (#776059)
+    194965474 4f7dafbfb99c30d5455bc63003da8357 baseq2/pak0.pak?6be3f40
+    83678791  f17182a2addfca438b13ccad8d88f3be Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+
+  misc licenses:
+    license: true
+    group_members: |
+      18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.04/LICENSE
+      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.05/LICENSE
+
+  misc docs:
+    doc: true
+    group_members: |
+      1828      00621dc19005a1ee85dc5c1718b6e347 quake2-rogue-2.04/CHANGELOG
+      1833      f5d21f1fc81f8ff178d2735a7713fa54 quake2-rogue-2.04/README
+      1908      3f06870058c51526070e79538ebec197 quake2-xatrix-2.05/CHANGELOG
+      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.05/README
+      787       917611eec2f2f699b1b0ca149ac66244 readme-dm64.txt
+
+      # Alternate files also shipped by Steam: the diff is small and only in
+      # contact details etc. so there's little point in having both
+      13336     1487b416e073bcd79f25423a9365091e license.txt?steam
+      60435     7278eb0a731a984b119787c5dda1be13 readme.txt?steam
+
+sha1sums: |
+  # Steam
+  5f4b3c6ea746dd3a304c471d405579664cd263f7  3.20_changes.txt
+  2a1b3b479e56fab0581d64c2bca6360bf2f372b7  baseq2/maps.lst
+  1dd586a3230d1ac5bfd34e57cc796000d4c252c2  baseq2/pak0.pak?1dd586a
+  67e76a7f3234646507ae59ec1bf755637c1dad03  baseq2/pak2.pak
+  c5ff3d06fd9ae2676df0ea74f1bb381fc433c1cb  baseq2/players/crakhor/a_grenades.md2
+  ff3f87bbc6f81a346946967b08194dcb19dd90c0  baseq2/players/crakhor/w_bfg.md2
+  82547a076343e4d38388d5fe43f087ec1e7e711f  baseq2/players/crakhor/w_blaster.md2
+  0116b596182426aea02abf89befa515325c2b662  baseq2/players/crakhor/w_chainfist.md2
+  5d28ba8725aa728d5c3d026c7910257b538021a9  baseq2/players/crakhor/w_chaingun.md2
+  9b7c8c3cf96d763d46c23e6a3c16137a025e6147  baseq2/players/crakhor/w_disrupt.md2
+  365e591bd95b62b8034046f6f768a1a33470aadd  baseq2/players/crakhor/w_etfrifle.md2
+  8a58109811cfd7ecf20900dc2bb4d279d4774f9e  baseq2/players/crakhor/w_glauncher.md2
+  2ffc112213bc0f280514744d18b31cedae7f79fa  baseq2/players/crakhor/w_grapple.md2
+  63e951442347636a7474ea722e6580b55ce4b613  baseq2/players/crakhor/w_hyperblaster.md2
+  5e6697c455f423ef054462a310eb6b8befbbe77d  baseq2/players/crakhor/w_machinegun.md2
+  d648fc337e074148911d9dfb8cdc124c44b8b379  baseq2/players/crakhor/w_phalanx.md2
+  360b20927ceaf54e867ab3534852aed0272c048a  baseq2/players/crakhor/w_plasma.md2
+  07be8d78d58a65a0f93fa39366ec2cc68f66cbd3  baseq2/players/crakhor/w_plauncher.md2
+  a7cb98a5f65ab1aef96b88c1584db60f9517774d  baseq2/players/crakhor/w_railgun.md2
+  4a8deca18dcda01edc400be57f9441638d283244  baseq2/players/crakhor/w_ripper.md2
+  f114eb10db9085a29dc97dbbdd7d60273111ceb5  baseq2/players/crakhor/w_rlauncher.md2
+  949e6e875e8f95616136142faf561f5cf86fbe91  baseq2/players/crakhor/w_shotgun.md2
+  a796f21cbbba8894ee0e0c75d0ae8a9b55cc90d7  baseq2/players/crakhor/w_sshotgun.md2
+  fd120f6d3ef83c2d65b367aa720a77c389cda5dd  baseq2/players/cyborg/a_grenades.md2
+  4537f88fcd1ea8a487988589e21c03e2aced0ebd  baseq2/players/cyborg/bump1.wav
+  0fa0bb674ac97fd84d65e4cc73d9b966c268ad4b  baseq2/players/cyborg/death1.wav
+  bc56f45113535991ba6a0fd16f6366847f841a0f  baseq2/players/cyborg/death2.wav
+  83b2816fccbd691fb50cd2069680242fd84c3c6f  baseq2/players/cyborg/death3.wav
+  eb388ece1cbc4cc0dbc654a2ed386a5aa1784283  baseq2/players/cyborg/death4.wav
+  bf1b045e0553369ebd901899c78dc920e58c7b41  baseq2/players/cyborg/drown1.wav
+  feb7f8c33e2172862b7bfb40eba1c7faa3ecd87d  baseq2/players/cyborg/fall1.wav
+  678685121b41f0a17ae34170d09dc7acd968abb2  baseq2/players/cyborg/fall2.wav
+  01a804fde6b3c4a3020be35cfb31bd3bad42740e  baseq2/players/cyborg/gurp1.wav
+  07d5edf6a1296f2abf6030548ddbae4e424fea67  baseq2/players/cyborg/gurp2.wav
+  8afdeea147a062e68a21be68768e59952c4a73c3  baseq2/players/cyborg/jump1.wav
+  badd8255622414a79c14019e507a78ee3b145c71  baseq2/players/cyborg/oni911.pcx
+  8f414801557a15666b8e24b77fdebe8d777f259a  baseq2/players/cyborg/oni911_i.pcx
+  cf7b9ffc6b2f4265dd8830ed0bd34f1930ea5e2e  baseq2/players/cyborg/pain100_1.wav
+  9c9b9d9399bc2158b94ec081e6a116bbb567b61a  baseq2/players/cyborg/pain100_2.wav
+  dc46aba3008ac86876d476babd7d3a49a4996dc1  baseq2/players/cyborg/pain25_1.wav
+  cf1627c213a8ae4c705c85a82a6e351c3d4eeefa  baseq2/players/cyborg/pain25_2.wav
+  0ab3cdc54f53ac9803ece7b2e8bfb42005b01e4d  baseq2/players/cyborg/pain50_1.wav
+  9045b06147c49769639e0171702e597fd4589a9e  baseq2/players/cyborg/pain50_2.wav
+  47b6fe25299c87b0865efe805ee492bd8210ada4  baseq2/players/cyborg/pain75_1.wav
+  0ebeb0aa0ebb1c4757f155c213401973ebfaa388  baseq2/players/cyborg/pain75_2.wav
+  f375cf601c6ff9a87a28a0931b8dc2556f75a10f  baseq2/players/cyborg/ps9000.pcx
+  a84b3ef703b9c994484cb880ba9369fb7ba0c204  baseq2/players/cyborg/ps9000_i.pcx
+  5ae8cbfb12fd61ee35bc83feaee85595430efef8  baseq2/players/cyborg/tris.md2
+  2b8b2c19e2ea69dd720faa48c023c6f86e0e5e96  baseq2/players/cyborg/tyr574.pcx
+  52a90b4a631eb87760f971b64790c2b406e676dd  baseq2/players/cyborg/tyr574_i.pcx
+  08cd3df6f04daecbbf423b55080b7966daba2fa3  baseq2/players/cyborg/w_bfg.md2
+  11f153e211545085fef8bc71173e1120f6e12bab  baseq2/players/cyborg/w_blaster.md2
+  4dc53a650bd2693bf6ae80bbcb15860332ded85a  baseq2/players/cyborg/w_chainfist.md2
+  dea4578bf0e3048cd23f48ff4ed913f4c37cc161  baseq2/players/cyborg/w_chaingun.md2
+  798a68866956e1b8cac315241824f5091714d849  baseq2/players/cyborg/w_disrupt.md2
+  a2609f78911266e33bbf46917e882a5c31466291  baseq2/players/cyborg/w_etfrifle.md2
+  07ceb23f044f41fd9d0e0ceea1277b032933529a  baseq2/players/cyborg/w_glauncher.md2
+  9afff991c834e4c5c016d314ae0bf68440f6311e  baseq2/players/cyborg/w_grapple.md2
+  1fec9d29a891985bead7de588bc5ccf154d36109  baseq2/players/cyborg/w_hyperblaster.md2
+  9da211e0d5318636d32a9a93990f676fce14f1bd  baseq2/players/cyborg/w_machinegun.md2
+  3091c94fc0176657c225b001e3c57305edf4a1c0  baseq2/players/cyborg/w_phalanx.md2
+  f3a177117f12863d9e829d9beaaa42e0cb57b48b  baseq2/players/cyborg/w_plasma.md2
+  c4627faae8529371b8bb6acbd54d0674541dd492  baseq2/players/cyborg/w_plauncher.md2
+  3d3d7370dbb2a8cae18f40149f2ab58abfc90e97  baseq2/players/cyborg/w_railgun.md2
+  00de49a187f59804d1fb92b8b0fa54fa9d1aed9b  baseq2/players/cyborg/w_ripper.md2
+  95017fe5fc294b0af3017c1d02e51aa783e9777e  baseq2/players/cyborg/w_rlauncher.md2
+  56f77c1121dd9fde187529a37723420703a2a74a  baseq2/players/cyborg/w_shotgun.md2
+  7e2d56deee8cf4efa08374998f67fe3c10efd6b6  baseq2/players/cyborg/w_sshotgun.md2
+  9fc7c02155847f45ed0a1497b9d3e38ae7a21e50  baseq2/players/cyborg/weapon.md2
+  7fd2251f2a90c38f3c21e4551b75d7643c3764ac  baseq2/players/cyborg/weapon.pcx
+  7fd2251f2a90c38f3c21e4551b75d7643c3764ac  baseq2/players/cyborg/weapon.pcx.pcx
+  725d79083c7d4ab7adc1aabc7200574f3c35b4e6  baseq2/players/female/a_grenades.md2
+  eddb823ba9d2660a33ed9d05f72da0072c04f29c  baseq2/players/female/athena.pcx
+  31ce226f86be8bc5c8ab6d6fb39164da02b5b7f5  baseq2/players/female/athena_i.pcx
+  5caa95d0171c3be7ce57be7e3fbd8d6441f41516  baseq2/players/female/brianna.pcx
+  f894ff3a6319a359cba8128d6f939320f7acdd32  baseq2/players/female/brianna_i.pcx
+  35b3ff93358412275f760901066dbb4b422c0b2b  baseq2/players/female/cobalt.pcx
+  a1db608a9d71bac348c2cfa3edb8bc97e2215951  baseq2/players/female/cobalt_i.pcx
+  fb412f68af3d984fc77fcb212c195ac1e126288e  baseq2/players/female/death1.wav
+  8501819c4f13615789824f826d9448700a6dd940  baseq2/players/female/death2.wav
+  ec68be9e4cf264b4238a314d4c9b04e61f00d462  baseq2/players/female/death3.wav
+  2faf73719812fbdd0eb9c9742544a2d96e507047  baseq2/players/female/death4.wav
+  37bac4d05c0533f1e11af9f85bdc9c6425e4283a  baseq2/players/female/drown.wav
+  2162332ecde90f75372453998e03aa837846c8c7  baseq2/players/female/ensign.pcx
+  58540940a2a2eb78bae7e49e8a613d6131f24846  baseq2/players/female/ensign_i.pcx
+  0c0cc1a27154656019c1b9444568b1c8836745c7  baseq2/players/female/fall1.wav
+  24379be4aef6fb83a2854814b9cdfbd3f7e49386  baseq2/players/female/fall2.wav
+  13e39f437b6acb214cc5fd290b97af22cc46aef0  baseq2/players/female/gurp1.wav
+  84648cb5dcd24a77ebf9ee1117b043d3cc0985aa  baseq2/players/female/gurp2.wav
+  7feed9bc9e84a526e22a17de4ef76244e6dbb186  baseq2/players/female/jezebel.pcx
+  48bb1508b5938d77bcf6624af8a0f59cd0501262  baseq2/players/female/jezebel_i.pcx
+  340dce6a0365026378e40f2b28a86e56af54d9f4  baseq2/players/female/jump1.wav
+  d415fbce0f670d4d02c1deb5b6942e1af8d630c1  baseq2/players/female/jungle.pcx
+  7ab186994a21ea7eb88c97bc5bf4dd0619cdbbfd  baseq2/players/female/jungle_i.pcx
+  9f8bdb4803ed04ba98571d487fe8d68fd9e2eca4  baseq2/players/female/lotus.pcx
+  4743a71687335a5acc3972673ff3bf66f53e9998  baseq2/players/female/lotus_i.pcx
+  757896f1b541fe734b78c7ac6dc17e31943f7cb6  baseq2/players/female/pain100_1.wav
+  7809f2670227ffb33ae61df3430a9b7d613d2887  baseq2/players/female/pain100_2.wav
+  a938714c331765661d54a74fa96ecea7ea6889c1  baseq2/players/female/pain25_1.wav
+  aef327d7f4b574e911f5fe163fcf49c3f3651854  baseq2/players/female/pain25_2.wav
+  bd0cbabf5c1e3cd78846be1a8f4a4e5863448df9  baseq2/players/female/pain50_1.wav
+  966d423b5de6afe823826625d0a458e48ceb8a10  baseq2/players/female/pain50_2.wav
+  36364177a960f4384273e6674e6a93afe46e2262  baseq2/players/female/pain75_1.wav
+  691f2084eb30e7ee685a4ee5bc63e70d934d4fb2  baseq2/players/female/pain75_2.wav
+  91573bc8a21cbac73385082f0b6a3fe700758318  baseq2/players/female/stiletto.pcx
+  425999416056af037222d4405216811687226931  baseq2/players/female/stiletto_i.pcx
+  4e521251e71d17bd7b5b20078898facb1038065b  baseq2/players/female/tris.md2
+  f52fd10b9e15eef7fef483a30204f7524b2c7e64  baseq2/players/female/venus.pcx
+  de0fc5ca86b60d0cbd499d7b4ac79e2f1f8f6da3  baseq2/players/female/venus_i.pcx
+  58f39c21539a9d1ee97afcbab1771f761dd16851  baseq2/players/female/voodoo.pcx
+  9cd78ca365ff6e5d60f6b320dc2d61cfc1c29bc8  baseq2/players/female/voodoo_i.pcx
+  8c49eb29faccc5195a5d16f2af4186d3520ef096  baseq2/players/female/w_bfg.md2
+  de2eec639f8f3047e5b1aa22e5df8e8ba0d39af6  baseq2/players/female/w_blaster.md2
+  2254492e9f9062d9724356058e23cf18899317d4  baseq2/players/female/w_chainfist.md2
+  683e243c66b0919ed4a612a3a59270aba79d4789  baseq2/players/female/w_chaingun.md2
+  6cd635c256973ee4c7c4173e05e1d700d99c51ae  baseq2/players/female/w_disrupt.md2
+  96b3560168b7061d2ffeeec3856808bcf130fbfc  baseq2/players/female/w_etfrifle.md2
+  288dd539ca2f892bfa10e9eaf4145b87e7f25fce  baseq2/players/female/w_glauncher.md2
+  629f05dba6b5ba162b9477cfbef56f51deb604c1  baseq2/players/female/w_grapple.md2
+  15f62707eaf9475f9e37d65fd21fe5742a826d9e  baseq2/players/female/w_hyperblaster.md2
+  94e2cf611226759b6f29e0b44851e3e10e82f51a  baseq2/players/female/w_machinegun.md2
+  e59f74cbd82351938e84393683e857a8fe08dac2  baseq2/players/female/w_phalanx.md2
+  103d8e4dd177bd432eca49cba0fdaf3132e65a84  baseq2/players/female/w_plasma.md2
+  945709d02fcce45482764e0bc61e11ce63f2897d  baseq2/players/female/w_plauncher.md2
+  40f87ce2c439b7863b4be63f1a1f294606352c8d  baseq2/players/female/w_railgun.md2
+  01b2c61235d1e8d1617b6167048f4f6c0cb17504  baseq2/players/female/w_ripper.md2
+  8c49ba6bb7ef7ccafb861b3a3517a1641ac334c6  baseq2/players/female/w_rlauncher.md2
+  6d690918f2fdd52af5eae345e283fde469d37ad3  baseq2/players/female/w_shotgun.md2
+  ac04974b999762a159588c8e4a48372e71c9abac  baseq2/players/female/w_sshotgun.md2
+  6d690918f2fdd52af5eae345e283fde469d37ad3  baseq2/players/female/weapon.md2
+  7fd2251f2a90c38f3c21e4551b75d7643c3764ac  baseq2/players/female/weapon.pcx
+  fd120f6d3ef83c2d65b367aa720a77c389cda5dd  baseq2/players/male/a_grenades.md2
+  a84d0a4b52eabc08f27e68df9cdb6e9e125e0bb6  baseq2/players/male/bump1.wav
+  8e9b500876a872a87379e6479773f91bc93fe5c5  baseq2/players/male/cipher.pcx
+  e231dbbfa42ce8204220635881679284a746dbfb  baseq2/players/male/cipher_i.pcx
+  9fa34cbac655197b0004c21c4b4d124ad49054bf  baseq2/players/male/claymore.pcx
+  a8c267bc4741c1e5947d8279ddfb6d707d4c9730  baseq2/players/male/claymore_i.pcx
+  9fba8e21d831fe78f5caf0bffff51cd46922e29b  baseq2/players/male/death1.wav
+  9b2c3a52676172a0ae399e1d7bb1b13ee3af29fd  baseq2/players/male/death2.wav
+  e8df7cdd824c76442a595e92d9e682fe149a1906  baseq2/players/male/death3.wav
+  ad9b166ce3646423d4515ee004d04bb8969e7a97  baseq2/players/male/death4.wav
+  ec736aa70fd84e60d3de910c08873751d46cc1be  baseq2/players/male/drown1.wav
+  1abe8f82326f6f082ae2b76f58e1c76e8031baf9  baseq2/players/male/fall1.wav
+  870ca371fd5fbb1c5163ed453732919b6c6fbd65  baseq2/players/male/fall2.wav
+  73a09418ff165e742ce80adbeb02191a488a591f  baseq2/players/male/flak.pcx
+  02bdc9dffc7ef33eb531fae38e07ba331b01cb22  baseq2/players/male/flak_i.pcx
+  e9f27e4bcf3537546f6b7993470a33b8fc7d771a  baseq2/players/male/grunt.pcx
+  aeed789727a0fadcddee89f220bbc084045e2134  baseq2/players/male/grunt_i.pcx
+  e46100e9940e82a0f2a7866e2d7dec56bb4c7999  baseq2/players/male/gurp1.wav
+  0129c2f8eb2816410b5363f09880f21cab300e1e  baseq2/players/male/gurp2.wav
+  1ac3c6bf49caa9ac9ad4e6e6e3a8aee570dc4bd0  baseq2/players/male/howitzer.pcx
+  84e2aef6aa9b950a7f9989b94f598846e7c87f82  baseq2/players/male/howitzer_i.pcx
+  e093a3207a625991e15e96d1c8056a5bedd06ca9  baseq2/players/male/jump1.wav
+  e65e3651b1bf4a5b7bc4d3eb10df3457499e96c1  baseq2/players/male/major.pcx
+  c4bb48c554509f405064cfbec846a192b8155252  baseq2/players/male/major_i.pcx
+  86d1d9b6e143fe82b7d04ac97643f7cb95b7548b  baseq2/players/male/nightops.pcx
+  56a8325c5558dd97ca9a95c572b4e16ac596134f  baseq2/players/male/nightops_i.pcx
+  744a0570981c397c1d07f7f73ae60c222bed0f3d  baseq2/players/male/pain100_1.wav
+  7fd24504b267355642245572f3161435b3fdd72f  baseq2/players/male/pain100_2.wav
+  289b2c61b10d46177d7de52a7ec663723358ea19  baseq2/players/male/pain25_1.wav
+  cd2c2ec6f93848fa15070eaa831713464db19699  baseq2/players/male/pain25_2.wav
+  95f7719a98062452c8a6a5881ae3f839c0ac5b38  baseq2/players/male/pain50_1.wav
+  065e3c6802783d6c14b744d1e870be8d6c30ba46  baseq2/players/male/pain50_2.wav
+  04d7549f8d9ce3dc06ce8ef02ea2b0daf10950e4  baseq2/players/male/pain75_1.wav
+  e52bbe097532ea43c85fc9781c491bea1553cf9a  baseq2/players/male/pain75_2.wav
+  4eba8e5cb10f1600210f03c54ece942a26372d2f  baseq2/players/male/pointman.pcx
+  a83b1fab48587add55557dfcd79ee613c69bbfb2  baseq2/players/male/pointman_i.pcx
+  74ea1ca3f3ba0e1263b4b5cf72da578f8c560a29  baseq2/players/male/psycho.pcx
+  7a5e0866f761d03440d3bf0df9f37de967953c89  baseq2/players/male/psycho_i.pcx
+  0e08ad046cd0021427e7bf0d20e4b8f1365e74e5  baseq2/players/male/rampage.pcx
+  0fd0d6f6f4085c8bc76b2d7c8c32a39f64d9c775  baseq2/players/male/rampage_i.pcx
+  140d46da98a8d47e6a68a2bf4c2607a80b96c003  baseq2/players/male/razor.pcx
+  23360af8dc26503cc9c1c16f5aec0750fe47b5f8  baseq2/players/male/razor_i.pcx
+  e2b9308ed0bfef460ed0c083e4244e6cd49642f3  baseq2/players/male/recon.pcx
+  20b009c0b343121df319e54b3ab69a680323203c  baseq2/players/male/recon_i.pcx
+  4a8eba83ec5ce0ae0502e4a642320813af790bea  baseq2/players/male/scout.pcx
+  5fccbbfffd1af59e5e528d17360a5961609a340c  baseq2/players/male/scout_i.pcx
+  b04aad26c7c0ab4e6c68c4ad353cb2f937657cb1  baseq2/players/male/sniper.pcx
+  d2c887403f90415367bdd44a49d84983059e9b29  baseq2/players/male/sniper_i.pcx
+  aad2399af446673a88c6aaffef744b323f4fdb8a  baseq2/players/male/tris.md2
+  621aa5882f431ee037dd357476419bb4a34b78ce  baseq2/players/male/viper.pcx
+  4043be084443866dff939c9ff6ec9169426f56c2  baseq2/players/male/viper_i.pcx
+  08cd3df6f04daecbbf423b55080b7966daba2fa3  baseq2/players/male/w_bfg.md2
+  11f153e211545085fef8bc71173e1120f6e12bab  baseq2/players/male/w_blaster.md2
+  4dc53a650bd2693bf6ae80bbcb15860332ded85a  baseq2/players/male/w_chainfist.md2
+  dea4578bf0e3048cd23f48ff4ed913f4c37cc161  baseq2/players/male/w_chaingun.md2
+  798a68866956e1b8cac315241824f5091714d849  baseq2/players/male/w_disrupt.md2
+  a2609f78911266e33bbf46917e882a5c31466291  baseq2/players/male/w_etfrifle.md2
+  07ceb23f044f41fd9d0e0ceea1277b032933529a  baseq2/players/male/w_glauncher.md2
+  9afff991c834e4c5c016d314ae0bf68440f6311e  baseq2/players/male/w_grapple.md2
+  1fec9d29a891985bead7de588bc5ccf154d36109  baseq2/players/male/w_hyperblaster.md2
+  9da211e0d5318636d32a9a93990f676fce14f1bd  baseq2/players/male/w_machinegun.md2
+  3091c94fc0176657c225b001e3c57305edf4a1c0  baseq2/players/male/w_phalanx.md2
+  f3a177117f12863d9e829d9beaaa42e0cb57b48b  baseq2/players/male/w_plasma.md2
+  c4627faae8529371b8bb6acbd54d0674541dd492  baseq2/players/male/w_plauncher.md2
+  3d3d7370dbb2a8cae18f40149f2ab58abfc90e97  baseq2/players/male/w_railgun.md2
+  00de49a187f59804d1fb92b8b0fa54fa9d1aed9b  baseq2/players/male/w_ripper.md2
+  95017fe5fc294b0af3017c1d02e51aa783e9777e  baseq2/players/male/w_rlauncher.md2
+  56f77c1121dd9fde187529a37723420703a2a74a  baseq2/players/male/w_shotgun.md2
+  7e2d56deee8cf4efa08374998f67fe3c10efd6b6  baseq2/players/male/w_sshotgun.md2
+  56f77c1121dd9fde187529a37723420703a2a74a  baseq2/players/male/weapon.md2
+  7fd2251f2a90c38f3c21e4551b75d7643c3764ac  baseq2/players/male/weapon.pcx
+  69724888bcf2a39ea6b87a940e7e701149f4da31  baseq2/video/end.cin
+  62a17b060f85b6525f197a1fd0d1902967ae9bf4  baseq2/video/eou1_.cin
+  1b7b7febbaa99bbb1f5e4f4ecf9bb4e7fa62d994  baseq2/video/eou2_.cin
+  4f0048e4bead1e20c62c33253e27129c21e0dfd8  baseq2/video/eou3_.cin
+  f3adb001510b0a13ebd8c1c12315668c41ea769e  baseq2/video/eou4_.cin
+  11a09767aea79d97f1fffd4d44e41433eff99bfa  baseq2/video/eou5_.cin
+  10c586f074d2d2f037b37332233b8cb11cc1fdbc  baseq2/video/eou6_.cin
+  1ddcedcbf4bc536f54e8d0186074e90f3c61848d  baseq2/video/eou7_.cin
+  d594aeac56260475db9950a90d2a81862b0ac0ae  baseq2/video/eou8_.cin
+  d5538f2b4f5eba4e7d9465d14c7f984686387fd7  baseq2/video/idlog.cin
+  bf815fbf6362216172a2df3e422202d3a62d4429  baseq2/video/ntro.cin
+  11b2362521cfe27473d79f72172531d206d07e14  ctf/pak0.pak
+  23c001f9a62dff50d83bc9784ace88f64f91ee0b  ctf/readme.txt
+  fcf469e8f171603c089a77b25a0451535a2c37ba  ctf/server.cfg
+  9c8437ab80acc76dc9e0bdb9465c33e91a82e224  Commercial Exploitation.doc
+  ab11e7bdd845761859939ae7f5af4628b2f841e5  Manual.html
+  4c797c3e3e77724d6b646c3507ca066e96267629  QII License Information.doc
+  c8cbae40dbe9ce0cf3a24ea29dc137ed8fe2f900  Quake II License.doc
+  fc896c4f6a6ee6322c69dc2b57e522374440f1e2  Release Notes.doc
+  1a59e4509a4e98aff12e7266622e316517eced49  commexp.txt
+  22d5f1884141ae88d710d49d5fff8fd0ac248556  license.txt?3.20
+  148c8de785aa7bde1171ac89252867f47fc5f5a8  licinfo.txt
+  7652267b333f9cac1b37997078f945f3dcb33528  quake2_manual/bottom.html
+  2a1bc968ce975f2ed4fb73bb5d114958364b7058  quake2_manual/credits.html?steam
+  9df137e944c86ba3d0803e0a1304c76f70114206  quake2_manual/customer_support.html?steam
+  2ef974853e1a992f35eee9ec0b3e054481f81a33  quake2_manual/enemy_barracuda_shark.html
+  bbb42bf580e4402647b16f6f327a57e08bd8005e  quake2_manual/enemy_berserker.html
+  019086a02b34d6208fc8b538de60a295d25bf136  quake2_manual/enemy_brains.html
+  f1cc7d6f30887f5aa5faa1676af7d52638c517d9  quake2_manual/enemy_enforcer.html
+  1a7ec6e5009002aa14b16b79767f41ea3989da43  quake2_manual/enemy_flyer.html
+  0eb46ad7d6c7f57fa6c288b296c540028ed620f6  quake2_manual/enemy_gladiator.html
+  0a48ed85c1ac70a365226fad0543ef0cbd7496e6  quake2_manual/enemy_gunner.html
+  d12bd77a9c6a6f819878821958b187f5df156feb  quake2_manual/enemy_icarus.html
+  9355b0aa1049cd675307d37fb028021692a662bf  quake2_manual/enemy_iron_maiden.html
+  5b532ad15d7ba4b7d71d36ef2fffb44d42581126  quake2_manual/enemy_light_guard.html
+  e5f644141b426b698955ed1e3aaa26d08ccbcf27  quake2_manual/enemy_machinegun_guard.html
+  522609333bcca8f7798b4b7e14ea8a2a19bd5808  quake2_manual/enemy_medic.html
+  c7a7ad49d77899246708f18a887fe6d11fc6617c  quake2_manual/enemy_mutant.html
+  9ab3bfb11d20e5254f16209bc345aa7665ce25df  quake2_manual/enemy_parasite.html
+  89f281ceb45e1b7fb61f2282fc31ccabea5975ca  quake2_manual/enemy_shotgun_guard.html
+  72605668bcd49af54bbc6d044d0ef426e5481f4c  quake2_manual/enemy_tank.html
+  dbb585a33f031912e4328aba45649e232d71530d  quake2_manual/enemy_tank_commander.html
+  c52210eaa422315eeb1c84fc45988f39de412bf9  quake2_manual/enemy_technician.html
+  d50087b24ea00b861d39e620f92fde4e09d363e9  quake2_manual/images/adrenaline.gif
+  b5ad7f8072c23793fabde69b9e9484c5aff7a271  quake2_manual/images/amor_body.gif
+  515cf400d9316350b00dea729a86494f4d015a8d  quake2_manual/images/armor_combat.gif
+  fe98ad89b4f774d51bb57e2e94aa269b91699956  quake2_manual/images/armor_jacket.gif
+  0397c1c69093557f6715ff4b65f2ca2ff68460dc  quake2_manual/images/armor_shard.gif
+  ce04f7550875d3d060dbc2b466c1f32ff2d45741  quake2_manual/images/bandoleer.gif
+  d9e90d2156744f92953e06e50957ec8126ef54a1  quake2_manual/images/barracuda_shark.gif
+  f1c704a864e3717f6a66c3bbb09f14c79aca2305  quake2_manual/images/berserker.gif
+  dfed888577d362536c9f76cda51ffd22952e26a5  quake2_manual/images/bfg.gif
+  e0737245cd3e7c87f4cb223ddf3d34be578a8ff3  quake2_manual/images/blaster.gif
+  619b493c63b7c2b895709b48d766b0649305830c  quake2_manual/images/bluekey.gif
+  53e3bcf1fcb49352937ea556f180fbc52725ecad  quake2_manual/images/bottom_id_link_transparent.gif
+  07082cc62f81b070e07daa909815dc099713457b  quake2_manual/images/brains.gif
+  a7e19290d03f8fb1d381628db76c3567da5d3330  quake2_manual/images/breather.gif
+  3919178cc77c5dd12a9cb99c2475d41f3c5a8a20  quake2_manual/images/bullets.gif
+  a12b694adb69d23f69de4f936f559ad5a0a1b98e  quake2_manual/images/buttons.jpg
+  351f078b1d173a15be75733becd92ffe878db34a  quake2_manual/images/cells.gif
+  ab66cdb963e5ce5c7a7e8dd8f1ec1995b97e4743  quake2_manual/images/chaingun.gif
+  490c105c3614388ead31dedc49a6bd88391b6a18  quake2_manual/images/commandant_james.gif
+  4e265e2c28375fea760dda522e30454d9f3bb9e0  quake2_manual/images/credits_main.gif
+  7c301b50ac2dffcf6986cb5fe90cc435972edb9f  quake2_manual/images/door.jpg
+  2a868e8a8603d8d020b25c033a8fdb7fd682b04b  quake2_manual/images/elevator_base_exit_sign.jpg
+  a602e9c1c51e45e2c090be6edadc4999f2d0ebe1  quake2_manual/images/enemy_groupshot.gif
+  5efb502b6182b3dd738168b37ac5b3220ff3cc74  quake2_manual/images/energy_armour.gif
+  690b70cc98bcb074bdd2078e5cbc9551ba5748ff  quake2_manual/images/enforcer.gif
+  fef303a5f8477503b9ee80452ed03eaffe3fbb48  quake2_manual/images/envirosuit.gif
+  2ffcfaaae2b9b45eb707cb0f5c67b8728980bd7f  quake2_manual/images/explosive_barrels.jpg
+  545168ef7976ba8586afca3e6143a8cba0287ecc  quake2_manual/images/first_aid.gif
+  b698ab5e077b034b4d2f08c1392f63435053a388  quake2_manual/images/flyer.gif
+  b9eefe0b352e58b405b0855472af6e09cae9a0de  quake2_manual/images/gladiator.gif
+  c7596a3ad1047b6b0375a68c029c61984d96ad8d  quake2_manual/images/grenade_launcher.gif
+  fb9948ea001a6cfaf766d0bcba825d89f90acbd6  quake2_manual/images/grenades.gif
+  e66b4892ba746b73a554b28193ac16adecce9602  quake2_manual/images/gunner.gif
+  696eacf8e2b20fd3f711d131d8a828e6b01b5755  quake2_manual/images/hand_grenade.gif
+  e2524e0757e9234e6aea25f149e116e73ccd5a35  quake2_manual/images/heavy_pack.gif
+  9ece09fbc09c7ef04871bb8bc5505f2a9de53a5a  quake2_manual/images/hyper_blaster.gif
+  1542be4a09fba8a3c6f5fe30a31c1553fad02597  quake2_manual/images/icarus.gif
+  77a84748cecd10ca78d46602f9aa39d09ac76bcf  quake2_manual/images/invulnerability.gif
+  7b61d0252b9a7bc034987537e322216d8ea470d5  quake2_manual/images/iron_maiden.gif
+  caab8eb6def3ac978be3c624086e68030de40c15  quake2_manual/images/lava.jpg
+  a9e98c9e4b597e23242defa1f15558a8bc2ad0ff  quake2_manual/images/lever.jpg
+  96175f93f8297a4c003a06784cc32ebec4252556  quake2_manual/images/light_guard.gif
+  1bb21d6707868a0f5d9a6c8abdcde9fb57805622  quake2_manual/images/machinegun.gif
+  1693ec780c3204b3ca42a68ac62aac31e18b5f95  quake2_manual/images/machinegun_guard.gif
+  307e4fe3684557ecac5c24969655b12e8d5049c6  quake2_manual/images/main_cover_image.gif
+  75a61fcfa2581c6efd5f6861acf195238a851fa1  quake2_manual/images/manual_back.jpg
+  2696ea411d03e29129df8e2bf4c5c51cad350da0  quake2_manual/images/manual_bottom.jpg
+  c815da2f3d23c33ed671ffe40a052e2c3c11f3b5  quake2_manual/images/manual_cover_image.jpg
+  9ec3d855e260841b65300e4cb422e46890a7aa16  quake2_manual/images/manual_top.jpg
+  0d4a6fbcbb9b86907308e2398d5b5c727a5c5eb9  quake2_manual/images/medic.gif
+  b76bb70686860e3b28ade1c8524bc017cc8303ea  quake2_manual/images/medkit.gif
+  85a950afa2f2eb56ecf7d9b8f43817aeff2483ca  quake2_manual/images/mega_health.gif
+  e47b6480ece0bf4f6916ea2df7d5d1961b6d1eed  quake2_manual/images/menu.gif
+  90840fba2f4e4a1045d78cb3b81b7b31eba41f05  quake2_manual/images/multiplayer_main.jpg
+  88a5da6271a17e4ae8468d2683beca134b1f392c  quake2_manual/images/multiplayer_menu1.gif
+  620c3cb31825f254a1e841c9172e759f65332912  quake2_manual/images/multiplayer_screen1.gif
+  af0f95b87f26387f53e155f73842a750c738c2da  quake2_manual/images/mutant.gif
+  31f491b5c153603dc7763eba6779366bf6a08103  quake2_manual/images/no_data.jpg
+  329caaa8d5865e18ac14b4a8583836b29cbc9ead  quake2_manual/images/options_menu.gif
+  0104cc48d5251bb66c0e799514fe71a5b2a21805  quake2_manual/images/parasite.gif
+  5168544ecd4afc84d86bf3938786ba30c20232ab  quake2_manual/images/player_properties_screen1.gif
+  7d256f6fe418b862973288443e1b60487055716a  quake2_manual/images/quad_damage.gif
+  d30fc5f05e4662cb2ddaaead784782fc68458229  quake2_manual/images/rail_gun.gif
+  c4f7debf0a3e29b294804bcb614e32b83a01326d  quake2_manual/images/rocket_launcher.gif
+  e9faa128fbb08bc764b62dec37c702ac906183f8  quake2_manual/images/rockets.gif
+  f8d1a846c3fdc426553a2b83d2ade80ff173abf1  quake2_manual/images/secret_door.jpg
+  1b1a8a9d05f947f7b3a02e078f5c389ce401a167  quake2_manual/images/shells.gif
+  301e8817d1e41a1d89ad2181225e910d7f428459  quake2_manual/images/shotgun.gif
+  3953f8fb902ae5aefa2f420572277d3fcdc6e867  quake2_manual/images/shotgun_guard.gif
+  c608f059d359a82ce3eaed414bb64ac04493cfdb  quake2_manual/images/silencer.gif
+  5b2fcafb08d1874ea8bad245ffe095db8ad49bab  quake2_manual/images/slime.jpg
+  5f1dd53fb2f79dd830ac2d268f5684701ff48741  quake2_manual/images/start_network_server_screen1.gif?3.20
+  dd7a1deeb70657553b8ae82f959ae56d329ba2c0  quake2_manual/images/stimpack.gif
+  6c9acd88b7140c73026ef6043e358e55ebcf6bcf  quake2_manual/images/story_main.jpg
+  1fe89e52aa6805395b6a00554c648f7dd6971fc0  quake2_manual/images/strogg_environ_1.jpg
+  2f221b350bb6a069226c6d996449cf1ef1531d46  quake2_manual/images/strogg_environ_2.jpg
+  328bb507a241e9be551475cc24e45c06e39157e8  quake2_manual/images/strogg_environ_3.jpg
+  81d406c98ec3c5661e653fa4a973b764abcba01a  quake2_manual/images/supershotgun.gif
+  ececad01edd9c9eb3f588b4d002893e677716682  quake2_manual/images/tank.gif
+  14b0fdca900130a109334e031858f3757dfa71de  quake2_manual/images/tank_commander.gif
+  76c24c75e2b367175aff87651802f259505f48c5  quake2_manual/images/technician.gif
+  87b9a8a1f590feea42f543db5f561fb27ac51c26  quake2_manual/images/top_nav_imagemap.gif
+  88fe5229352394868dd96f973ab353ba8efd8734  quake2_manual/images/unit_exit_door.jpg
+  23cf938d4d2d495c4f54775b5baab4688dfd223a  quake2_manual/images/water.jpg
+  7ad10c6b7ae589e2cf14c10f02cc87e338bc5add  quake2_manual/intel_brief.html
+  c54612ad4779f46292dea93e8d54456dc1b8c7ea  quake2_manual/intel_brief2.html
+  256baf925c5189faf388a90a7775a57cdf2369eb  quake2_manual/intel_brief3.html
+  374be05e3903895473e36f1312afb778bee97101  quake2_manual/intel_brief4.html
+  83027d2f1cbdf52bfee73561fc98201c2448e3be  quake2_manual/intel_brief5.html
+  ab7d806d0f511540dbf16520a12a83557440ad74  quake2_manual/intel_brief6.html
+  40f110f23f75008b8867a1cad3246fd6b4725a4d  quake2_manual/intel_brief7.html
+  9d8a54089cf65d45dd15b89c31a413107d384efa  quake2_manual/intel_brief8.html
+  bde6844124e0570e3f6b21672e3f79dd406a280c  quake2_manual/intel_brief_enemy.html
+  27d4f422deb6bf3a91d44980a162fed36c098174  quake2_manual/main.html
+  83b2e1a66c6658b39f324755d79c0f73b118c1e9  quake2_manual/multiplayer.html?3.20
+  0d408ba43ade6ed7b92fc4642e18eed27be1ad42  quake2_manual/page_index.html
+  38bd8e7bd7869c670d439d5f04fb1eb85822e262  quake2_manual/setup_controls_screenmenus.html
+  12091356fac45268a39336fb64106f004ca57e70  quake2_manual/story.html
+  eaa38abb35e3700489196e6ca2b424e58451fb51  quake2_manual/technical_information.html?steam
+  1e85cb879e6f89cdc808896b01743b61132df595  quake2_manual/top_nav.html
+  039f8542c5e968d1b9a2d6c2a2a441ec87e1b38b  readme.doc
+  8039588eafadb9a5eb8bd227776ba5ef3fd5c141  readme.txt?3.20
+
+  6be3f40f61ab9534d503316f95ac766cbfe6e77c  baseq2/pak0.pak?6be3f40
+
+  1f3130cd08918173a52d1343981c0c75753c170b  xatrix/docs/license.doc
+  a05ce9237b74d68b6f362dc3e3676b55ee48e866  xatrix/docs/license.txt
+  aef4122a5b5cc4b7e0aa4c8eac22dbbc9c7d3986  xatrix/docs/manual.doc
+  43302bbc78dd0e2cb0fa1f5db122e347333ab52c  xatrix/docs/manual.txt
+  43f5bfc474799f02c967a0b6a39fdda757de10f9  xatrix/docs/readme.htm
+  1fa9c4d28d79c36b0b52e87b65d20688191f3d82  xatrix/docs/readme.txt
+  c846acf56e9e30dabb06e912f2ec9adfc99f03a9  xatrix/docs/release.htm
+  62cb8caf7fd17b8c4365f2fb11292d4b65bb05ed  xatrix/docs/release.txt
+  05070e2567ac3f726b4ef8eb62f0c645cdc24547  xatrix/pak0.pak
+  d5538f2b4f5eba4e7d9465d14c7f984686387fd7  xatrix/video/idlog.cin
+  e9e8e03ae07dc31b58c9bd6c1846b03c25ed9450  xatrix/video/logo.cin
+  995a1c746036da47906c42f84dccc48d85b863da  xatrix/video/xin.cin
+  ca917aa09a8bab1e3b26fc48831b37db9951269f  xatrix/video/xout.cin
+  98f4a4acb55205d18a075e10fe11beaaa8274d4c  xatrix/video/xu1.cin
+  587d53e951d7687e56c66954c1dcf7850642b61d  xatrix/video/xu2.cin
+  420e0463f44337dcea84d0340dfd504b8289b9c3  xatrix/video/xu3.cin
+  b4de86dc16c59ca93c9f2953d8e273dbe4272e87  xatrix/video/xu4.cin
+
+  a5490206ff2949e89f986fa9b0aeb078ddcf84b4  baseq2/maps/base64.bsp
+  80eb7dff6957f3090ee9e6c70e3908b4f343b9c7  baseq2/maps/city64.bsp
+  6d9a210bde080e7c5a27146c2323b7a6c72f44cb  baseq2/maps/sewer64.bsp
+  2c5fb8e424eab9477daba921fa86b2ccfd74fc1d  dm_64.tar.gz
+  06018ad9403e9a02d0ff2d261abbfd391c549788  match1.tar.gz
+  95ad9cfd50813a9a57beb96ba53413b0ad27b7fe  baseq2/pak3.pak
+  78566d010f1225dc68acda4c8219a0816a3aba7d  ctf/q2ctf4a.bsp
+  d4ece293055f595d7b810546d6420e3e64be1b9c  q2ctf4a.tar.gz
+  2c5832c6256592504502b6f5d0999612abeb779e  readme-dm64.txt
+
+  fa3bab0b06bb97c55ade27a01d7612ebf01c8f42  quake2_manual/images/cloaker.gif
+  ca9e4578781565acc817836693211dff80b5d05e  quake2_manual/images/goggles.gif
+  b004a7e5b0626c4f3d47c3a4ae7f97a174d0e5a9  quake2_manual/images/invisibility.gif
+  64e3890c56cbd6cd6478172adc9c0e929f1e449d  quake2_manual/images/scope.gif
+  4a4e5445e3038f549e5a086c87e4fd12a7fd79a7  quake2_manual/images/sights.gif
+
+  95692ee89f3a4376ca447266044e114ed0c5339c  setup_quake2_quad_damage_2.0.0.3.exe
+  9297f48c45217b8441c6dfd1ba8735058a2c44d3  music/track02.ogg?gog
+  5692344396576a914d62c54577d7c23607877dbc  music/track03.ogg?gog
+  aa2ed4a4aae8e5f01d02e59cfe2ac1316cc88b7d  music/track04.ogg?gog
+  1f0368718dc63be99b4e843b64f87684345db1ee  music/track05.ogg?gog
+  b3339b688238233e1637807f6e72dfdc3506fcbf  music/track06.ogg?gog
+  86446f983bdfa003c3cd6e8ef8cb74e842ebe37f  music/track07.ogg?gog
+  d9d6dd647049436d9a0382703c77c530e84768f7  music/track08.ogg?gog
+  2f2d147b8e2b74214cf23e9471db7ff8ccb8780d  music/track09.ogg?gog
+  a7ecaf9f82d6f2882c4beee42f966c5ac3a9d936  music/track10.ogg?gog
+  263ff8c5f9aa62327f5f6db84da3c6099d15a734  music/track11.ogg?gog
+  16550e8ccfe096e649d23374d9903623545e3c63  music/track12.ogg?gog
+  7de1a97d114a8fdc799fad63bb654862d955d607  music/track13.ogg?gog
+  837fd1f146425e4902b1cbebb1bce58e406c4266  music/track14.ogg?gog
+  60be9612a2d0891237edccba2a60361b1c368dfa  music/track15.ogg?gog
+  53caec79f74bb6621661c1525889c0c18911e584  music/track16.ogg?gog
+  7654c30cc4c9a84be9ac095f40a59442f8137be1  music/track17.ogg?gog
+  3eb4c7e70540bf80745ea96971a66aac7ce9cd73  music/track18.ogg?gog
+  bf6061c2a50b22600cddd2a070950b3e9d5b84fa  music/track19.ogg?gog
+  8d55869c48ae9b71a7439de394fd0108e2466f93  music/track20.ogg?gog
+  22e1816e81ddf8ae7a5fcfac9c7cec5c4c2f70f4  music/track21.ogg?gog
+
+  fc28c8a00a7a39ed5a3f895a92cdc0db4cdec103 Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+  93bd3384efb0f45f76ab4fcb021501897b87ae7b track02.ogg?bloodshed
+  ec6009db7837d808736f5271217ce93653573373 track03.ogg?bloodshed
+  fb846d741058b25e943772a2a8a6e16744852252 track04.ogg?bloodshed
+  b1e3959dbde090e428a82b9252082cbd27c5edcf track05.ogg?bloodshed
+  57f62f7e05a1dd687e7c373be4095596ef24d995 track06.ogg?bloodshed
+  7babb63dc77afd8c40969d5f21c3ae2bbcff6db0 track07.ogg?bloodshed
+  1b280b9da35fd7446d5b6f42fe0e87cdf7b8eb2d track08.ogg?bloodshed
+  3c0da4e295731e53cfe76457941d123468c38b90 track09.ogg?bloodshed
+  b90e0d811d295027b77753547fc25a68535aaa2d track10.ogg?bloodshed
+  5778e740721ca35ed58e09f1fb372a492c26dd78 track11.ogg?bloodshed
+  919c739b4fd6345ee11f5053403027271478fe1c track12.ogg?bloodshed
+  971b6b48c5da412dbeaea72ff3afd23d699e6ac6 track13.ogg?bloodshed
+  b41fbab7cad0cfbd75d32e9993fa855193abcb5b track14.ogg?bloodshed
+  fb2b423ca2f363eb845935e4c794ef04f41a2a10 track15.ogg?bloodshed
+  6f237af8f98b641d6c08b74c21387fa8d71cc4e3 track16.ogg?bloodshed
+  450d936b37996ce4e009528a03100d03bc874a3c track17.ogg?bloodshed
+  6b996eb491977db4b6ac2cc14d3408081757b5b6 track18.ogg?bloodshed
+  bd7ac3b0c002dc208cd7c9a1e3cb26b852fc233e track19.ogg?bloodshed
+  377f3a1f8b3aa8c356d50e1b3bbe80293255895a track20.ogg?bloodshed
+  088ca1c8acde23a5b32624ff82efc0c81c0f228c track21.ogg?bloodshed
+
+sha256sums: |
+  87d742f5f80011f5feb164f5cc7eb3f1efe5d3b6782f19b483801a66137ea47b  quake2-rogue-2.04.tar.xz
+  0a65d104edaa08fc0c71a5e72c7227139e77c10e38bbe0ec6becbcf189d7d062  quake2-rogue-2.04/CHANGELOG
+  fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.04/LICENSE
+  807cd585b12a4e1ed6764bb725a1e5775e5b4aac2e4b43a717524696e305ff57  quake2-rogue-2.04/README
+
+  5615c87db9d3a45c076db5dd04861090c146ba1b4f40238d79b8755df993a401  quake2-xatrix-2.05.tar.xz
+
+  e9011ba63be06b79c45000701ca6881c29a8a5bd49f56bf824988daac2e177a8  3.20_changes.txt
+  3649016f324b334f1c4a55d7c20f4d30532f1727d9388bc1064fda191353f667  baseq2/maps.lst
+  1ce99eb11e7e251ccdf690858effba79836dbe5e32a4083ad00a13ecda491679  baseq2/pak0.pak?1dd586a
+  678210ecd1b27dde1c645660333a1a7b139d849425793859657f804d379b62ad  baseq2/pak1.pak
+  cb88d584ef939d08e24433a6cf86274737303fac2bbd94415927a75e6b269dd8  baseq2/pak2.pak
+  017c6a39e8c49525f5d41de3a06a2d6ecd088ac9529f675ee00187425fed0343  baseq2/players/crakhor/a_grenades.md2
+  ec1367749eeb75e2b4f48214ac779f4b47a146798bd7e22860a634eb27629957  baseq2/players/crakhor/w_bfg.md2
+  b0a7bc007d6dadec0e7d7c2700a2fa88df18789061e9ff88a06e03f1bf23c04f  baseq2/players/crakhor/w_blaster.md2
+  063172b0083e3ed2e551cc7d084d7dff69ebefef439bbc228e911b03a538b25e  baseq2/players/crakhor/w_chainfist.md2
+  33c4f0b286c11c26dc9cf857520b894a7ec71d8adcb7b3a0f232f41dd5fcd432  baseq2/players/crakhor/w_chaingun.md2
+  badfe947299ec8c2de7321fb7604cd9190a9a99568edd82d5c6d0794411c8e73  baseq2/players/crakhor/w_disrupt.md2
+  c191bcbac8fe28d92ac2cddb8f00376894a6ea48f742396008ca1e08bc1a64b0  baseq2/players/crakhor/w_etfrifle.md2
+  722844a245bc99ed8b25fed0467f6eaf443d93acc66d0e0b74eb64b7194823e0  baseq2/players/crakhor/w_glauncher.md2
+  e741b6d25665bbd8d8775cfde03fe381b78483a5ef27e43687f099fb91d3b3b3  baseq2/players/crakhor/w_grapple.md2
+  1c334c461cf9f24764e8a95090d856a7a65d606bb8d3bcae78d1f58dcf10c64d  baseq2/players/crakhor/w_hyperblaster.md2
+  0b4d793cd0b091665185038b3e4dc3874e12a965e505eb6c71a295ae9a477b74  baseq2/players/crakhor/w_machinegun.md2
+  33c8b3a50b3c0a00c758b42c4a2fc0c175e55ef47043286bf8a20af364271c96  baseq2/players/crakhor/w_phalanx.md2
+  c8ccda8a66f9cbeee588e4fd53e68300ab8f474608c108621ab580cfa86a185e  baseq2/players/crakhor/w_plasma.md2
+  be2e0fe69cd610d11fd3dc2f9c21a592ee6f23dd7816bd30d5c706913b6a32e1  baseq2/players/crakhor/w_plauncher.md2
+  19d8060b7a4480738a22a4ec91dd3b64ed57ddf87296f2c81aa39fe813829fb1  baseq2/players/crakhor/w_railgun.md2
+  f734899793697122d6eb58f182d568b461c552fb424cf1dd6135fadcd6a710cf  baseq2/players/crakhor/w_ripper.md2
+  6340a39ad226d818730779e522fa687f736367cf8d6fa240596b9006a40d0ee3  baseq2/players/crakhor/w_rlauncher.md2
+  07dccc17cc1e64563e4ed706ad87480a34e24df5d43176dc52ce508f559f621b  baseq2/players/crakhor/w_shotgun.md2
+  4de5ff7c735a0f6365e63bcff66a8b8f8e0a1f09b651016693282b88102ec955  baseq2/players/crakhor/w_sshotgun.md2
+  32e4effc4d859237a6b0fbd5ebd2c0854f4705fb3baa577dc63f7f47d1e60e44  baseq2/players/cyborg/a_grenades.md2
+  4a7e5bcaabbeb44460d17600767e8544b16c5ecef68b31c311c9158b834d46b1  baseq2/players/cyborg/bump1.wav
+  65354e0478ddc358652576c7c54b979753d8092a24ac5d6014e3ce2fa73c381d  baseq2/players/cyborg/death1.wav
+  14f89744b8f7225e0eefd9e291aee533fd9f759b6351b57d357d9597dba90956  baseq2/players/cyborg/death2.wav
+  3d19176e5b8c4de3019b1bc2f48805c7585c1ba9bd7a581d4d44a8e40fd090aa  baseq2/players/cyborg/death3.wav
+  693d0d1142dfa12ce2dd1d7b959094c201f3bf783114064c29a572dffe2fcfe0  baseq2/players/cyborg/death4.wav
+  8252f7e33e92eb0f03ec7666f14b84887b4a29f6e89ebe4501e06c66be35516a  baseq2/players/cyborg/drown1.wav
+  57212d2cf599fd167114c117ee10ee46e7e2f879a9d865a4c2d2559ce3f4f20e  baseq2/players/cyborg/fall1.wav
+  750a6f511f84ab6940a70ff2446b7c9bd922bc7cffbedc6592fdb01b20fd08d7  baseq2/players/cyborg/fall2.wav
+  f4e913ab90f226a500e5aeefaad7c5e92ab6577ced259101a7c586c55c38c23c  baseq2/players/cyborg/gurp1.wav
+  6c5b1f1d39f1cc78e87cdbf584b8a508fadc99fc2b8b85d21d0e088d134a8b2b  baseq2/players/cyborg/gurp2.wav
+  75614086f0e2ed9d7fa467cc5ebbc5f42180c74d99e49617e99324bcf1f0fcbc  baseq2/players/cyborg/jump1.wav
+  18931a38e2f86df78e5ae2c437a8616803d297e11c76552360d3744cc42008ab  baseq2/players/cyborg/oni911.pcx
+  c2cf4578d497d0b6e4d8c0c4c5b1d9ea4e8ed326b82f6bbed63dc3999b9fdd07  baseq2/players/cyborg/oni911_i.pcx
+  afee7d4ac4f872716fe3deb5adced9a99bd3744784329bd12608d051b81ebfc7  baseq2/players/cyborg/pain100_1.wav
+  38d472d2eaaa7638f7980a06a36043353e86d99aa7e86e0132c52639738c87b2  baseq2/players/cyborg/pain100_2.wav
+  24171de0b2e45640830e68ece63910b6d5a2fb7deaa23e25a05059ba93ec1c3f  baseq2/players/cyborg/pain25_1.wav
+  738b3961f46530f522f986f0b4b47f42a6207e8841eb0a862dbcde937ceeab2e  baseq2/players/cyborg/pain25_2.wav
+  b8ea237b89e192c6379d66bae3067b715746adc1606b8d73660f91a9108120ed  baseq2/players/cyborg/pain50_1.wav
+  57959c124419edcc71ad4223e3108fb84cf3319202ee7d007f1938f5fd2fb2de  baseq2/players/cyborg/pain50_2.wav
+  f2eb9b4a0ea5f6a8b215e41a25daddae5523ac694bf8251b66241e41f4c187f2  baseq2/players/cyborg/pain75_1.wav
+  395e28b6a4684ce2fa10f085f67d58d025421c594e65a0c2a1b67aeab2ee2569  baseq2/players/cyborg/pain75_2.wav
+  097472ad50d4bca29d9bc9fa97075bd208e6973397783c8dc5be260cb8ba3b3f  baseq2/players/cyborg/ps9000.pcx
+  c2cd9df3566ced20ef1077e814fd181ce149dd3accc296aa982f4dc451146bc2  baseq2/players/cyborg/ps9000_i.pcx
+  193736fcdaefd67c2aa8298700a30dace72e84b40c9c0eeb423ab411c8d823ea  baseq2/players/cyborg/tris.md2
+  46343dd0ccdfee9ced545c17f2ea3941b454462e719683f722c06e128c2b7629  baseq2/players/cyborg/tyr574.pcx
+  149e058d994878c8b4088b4a26570151619ef5bffcfc7dc09b96b427c0e114de  baseq2/players/cyborg/tyr574_i.pcx
+  e66e9297814dadc07f949f4f5a6e2df8595e63391ca048656157c0cf7d91da17  baseq2/players/cyborg/w_bfg.md2
+  ae8330db3742a3c89e240027e5fde1805305937f3a8c9afabb6e2a81b3c0230f  baseq2/players/cyborg/w_blaster.md2
+  ee5610ad0175df970fde5d50f49e23f370a7e43e49233bb5f9e639fe226fc50b  baseq2/players/cyborg/w_chainfist.md2
+  d7218a9f908d5cdf5686224bde01a4168c7660c0c634cc4ad7c4d36f4655fa46  baseq2/players/cyborg/w_chaingun.md2
+  be2b96c10cd02ff367026b2fc8a5e3bac50ccf143e6a3b77c98ccf403454ea35  baseq2/players/cyborg/w_disrupt.md2
+  83e538c9ca8664a1ace624bfae0aef47049ceff019f64e09baafe4fb9a3906b9  baseq2/players/cyborg/w_etfrifle.md2
+  d14e6475d4bbe7fb9db312c98d60b83b940cfe5b8eeb963575fce523e992f6a9  baseq2/players/cyborg/w_glauncher.md2
+  f74348a1ceb113f0622337ec098ac014ab6c3c3c12d67469773795a462f27c29  baseq2/players/cyborg/w_grapple.md2
+  645ab70efa2aa6b1dbe83f822dc9abb4c1b86a67c64ddd5bacf88a68d3cf209f  baseq2/players/cyborg/w_hyperblaster.md2
+  e71f1871813276ee8cb8849b1a83170f9bb0a016b6b7fc185599dc71eede65d8  baseq2/players/cyborg/w_machinegun.md2
+  57762bbf8d747af13dca4c918bc7e2f216f410a188fafec21983ce7d00e93861  baseq2/players/cyborg/w_phalanx.md2
+  fbfdb043b58abe5f84cb09b7ba008698be8c764cd4debda1c3007aa04614b97f  baseq2/players/cyborg/w_plasma.md2
+  1abd354dbe844d97761a4fad9f7e9b848df25300e39aa8e241e171488f3e42d7  baseq2/players/cyborg/w_plauncher.md2
+  6aba815fe8748f6333b7ff80f896d4fc976c4de7003eb1b50dcf35d5d84354c6  baseq2/players/cyborg/w_railgun.md2
+  4a052927e34237e69391cd9fb98e868726cb19b9bcf63c24bae12108f5d3b929  baseq2/players/cyborg/w_ripper.md2
+  b504936c4c5419548833632a4daa9d3d39b368521453c67c299043a39348f2d6  baseq2/players/cyborg/w_rlauncher.md2
+  b1d3c78722594d99d40d650914c4f9bfed27e34d210743b99576d299e4b700c7  baseq2/players/cyborg/w_shotgun.md2
+  56d164f5046f6b83b620713d2d6384c581edf8e8e5beeecd0109d2ff2ebfd1f1  baseq2/players/cyborg/w_sshotgun.md2
+  e8a4615b37d86a2fdaa6cc3abf7b12f93b6fc8755e86dc29dce8e3691c66eda7  baseq2/players/cyborg/weapon.md2
+  ce8278dff1343e5845f4d380341746c6dcf04916e9b52ab66d7059af1b65bed9  baseq2/players/cyborg/weapon.pcx
+  ce8278dff1343e5845f4d380341746c6dcf04916e9b52ab66d7059af1b65bed9  baseq2/players/cyborg/weapon.pcx.pcx
+  8d1684ad6391d5f93f4990ff18f9e862c5ccea33610cb6e77a80eba227fc3fd1  baseq2/players/female/a_grenades.md2
+  075041ac8a678c172645f3b258b07947bc27fc9da06f1c4e3557d5f4e3a63011  baseq2/players/female/athena.pcx
+  1d6238f311b08dbb079625f3b0d6296662782295f7e6829a9dcfb0fa917b69a1  baseq2/players/female/athena_i.pcx
+  a019afc977be5e87ac69090db58d9b74f59d4d4c6bc42c554fd035bfd58d6f25  baseq2/players/female/brianna.pcx
+  9fa1ad64dafea4ddd1c47370c9f319d3abbfbdbc9d77294657b36dfa3e9371fa  baseq2/players/female/brianna_i.pcx
+  e20ee5c242afea390262e960770a819cce00dcf35a83a31c53d9acf8aa6d51a9  baseq2/players/female/cobalt.pcx
+  416c30e3d6b11f6830dfdb654bf66062923e9119d2a557d82b80ef68b4eff0b9  baseq2/players/female/cobalt_i.pcx
+  a5b4f5151ae7909574806ea02adbece65ba56b5baa2be2815095953979d12b46  baseq2/players/female/death1.wav
+  aa5cbfd65b8b0feebe8f010c997049bbea5272495abdc31b131375baf9762643  baseq2/players/female/death2.wav
+  c03705fe4a5acb9d074bfb6aa8c295a48eb94fc6cf86dddf580ac9f7f0513dbc  baseq2/players/female/death3.wav
+  5a58bf09cee6faa379001b3ae487dd81d8a6d498194d1df9a7957e339b48d325  baseq2/players/female/death4.wav
+  273a9d481ee815e1733c15965229ab8a027cea994b922c8919c85176fbc99abd  baseq2/players/female/drown.wav
+  33f4ddb4177d7f75588a9e4265a74cc1343776dc8cf7032f012752486338f799  baseq2/players/female/ensign.pcx
+  f03ebf50a0ec7912b2a018bc756d44997ddca456b90635b2f309fa231d413173  baseq2/players/female/ensign_i.pcx
+  cf30e73392c6cf504e890b5f2a11ce1de74c2480248fe5d59f869541dfaa537b  baseq2/players/female/fall1.wav
+  1f316bfedf73c322e6251397606234d8b48ac7aedb40bb60f45563d179856665  baseq2/players/female/fall2.wav
+  38ecf64d201a128b7625801d6cdae99b1ddc77d13b1c289d9f43d53de85fdc6d  baseq2/players/female/gurp1.wav
+  2a51b0db4c8887339a4a596a6d7da10092234f7241f055c11b27d8b32ff13814  baseq2/players/female/gurp2.wav
+  114ee04bf45b051f9b987ced7511947fcc057f8be0f39e6d73a74d552db20a18  baseq2/players/female/jezebel.pcx
+  7affd109db8199f3f27333ec6d9ba9d2d07078d41b88d57e8836937651e3f08c  baseq2/players/female/jezebel_i.pcx
+  4747526690a7e991722748c4583962ab6081f41e1de046aa783447787e37943d  baseq2/players/female/jump1.wav
+  e0e3f907673b56636318b59da0444c79bab06b26032e50501a7870f54d34516f  baseq2/players/female/jungle.pcx
+  d98f535729ae7a48cab10158d04534b3900d8c9ced42fc3605e27de84965b055  baseq2/players/female/jungle_i.pcx
+  9ac419fd4ee7253b904b1ff950aecc3e0cdfb91e80c1f518aecd86a39ca93e76  baseq2/players/female/lotus.pcx
+  8e34dec260dd8e4cf87461f36ef670fdce4d804cf225fc7ce5ca59e48413a046  baseq2/players/female/lotus_i.pcx
+  9f98ecc6c5904c4931f34a0424e0983ea9203c0e33222b1017372358e915050e  baseq2/players/female/pain100_1.wav
+  f666cdc6766f7636a5c85dd63e68dd6fa573efd54869c5cc0f57dd1a8e9fc31f  baseq2/players/female/pain100_2.wav
+  7b76a34d9ef74c01fb8961db5fb862ff3497ac706073185c7af51f47c8839b9c  baseq2/players/female/pain25_1.wav
+  d651c83af105244da1e89cd307ed0473b1e881f71b8d86a07969dfcb59767c41  baseq2/players/female/pain25_2.wav
+  5f4f46860863c157a667b138ee26a757c56503b5a1b464bf60d7e2424913a6a7  baseq2/players/female/pain50_1.wav
+  9f1bd7c6b9c3048aa72c3b3f99346a1c13cfaf850a32ed113a66d341b4f7eb87  baseq2/players/female/pain50_2.wav
+  61fb3f0fb52374c7504cd82b0f7385ec97487fba8fc20a1b31e69937babdf2ff  baseq2/players/female/pain75_1.wav
+  53c7ec0de897d95874e46f6d694d9969f85f1ce1c09c91257ada0b35508340f4  baseq2/players/female/pain75_2.wav
+  e91b478c14ce22f76f024282e53011304ba89b7d81d3f81e9b3b485357781e4a  baseq2/players/female/stiletto.pcx
+  fd3da92630f94316eb796b0daaa523a7c05ff08a67fadef28f2a11f6ce016a3e  baseq2/players/female/stiletto_i.pcx
+  d6f97d6003b65fb770b8d739cd6235d297898353127b90c50f99d676c553cc2d  baseq2/players/female/tris.md2
+  25524c0716fdb696c736ab76d16a6df9638728d4a5da7527721aad980aff28e2  baseq2/players/female/venus.pcx
+  df08c7f236218621184251cb5d3dd44797740aa5d10121430f76d35137ba050f  baseq2/players/female/venus_i.pcx
+  2e6d2b92762e917b18190faeb538512eb112e549aff8903e87133b7f661f43a6  baseq2/players/female/voodoo.pcx
+  7082007061f0451286bc3e777f29902585e99c3f970ab3e969dba724d63d2c4b  baseq2/players/female/voodoo_i.pcx
+  8b494f82ec11808a6129d1914355b874031ba8c290b5d6a66000d68c55da9bbf  baseq2/players/female/w_bfg.md2
+  7555e0430ff2ed7ffb6bea1ab65eba5e0e04c829166c2215c2a849db04ab3911  baseq2/players/female/w_blaster.md2
+  c7c10642cd2204f6abdb117da3fb37f1a3c4273b6d3d586c93ffdd7b844c35e7  baseq2/players/female/w_chainfist.md2
+  fd0ac88955dc79d2cd6b9320c02452f3b6272c50b0fa8cb88f8bdd94d86da577  baseq2/players/female/w_chaingun.md2
+  f55926d7cae2d2f93fba88aa794e8b27abc345a39db6cd4e576a4dc95a757134  baseq2/players/female/w_disrupt.md2
+  f8d8b0a56ef0397b7ce5c50917dc00cb8ff161fa21aa6c8d9864483415249ad1  baseq2/players/female/w_etfrifle.md2
+  62489b3793e6f754bccfe4638eb9a6c530c6341a13d10ffee05de84c43f606d1  baseq2/players/female/w_glauncher.md2
+  e0b5130f85d535d0990f169401467512b97d95eed72672df808ed94ce407c719  baseq2/players/female/w_grapple.md2
+  80f1cfa4bce5066c5038f5482e630d9be11c45ac1a85e4346d3ea5e2c1888374  baseq2/players/female/w_hyperblaster.md2
+  ffe43152810fb211fcc4ed41270fd590c275e8d72dacd77a587f87b4ac64c636  baseq2/players/female/w_machinegun.md2
+  eca0849e8142930306f6d9521284af0133b7e578c7dc7f35e5411a3861782b66  baseq2/players/female/w_phalanx.md2
+  5a546188a6e3ab4e664ccac8457256c5c01903ed3c1156915e707458b9381026  baseq2/players/female/w_plasma.md2
+  5f1ed6c46a9e2b1e1985916c0cae69f9373ce5c44ffaa6258401d3bffdd40527  baseq2/players/female/w_plauncher.md2
+  50ff1ccca45c74a5fbfce1b7750c0a44443be18ada7bf5d3da551f3d91d13689  baseq2/players/female/w_railgun.md2
+  01f300b4460c74184b4e75a8fad50c6a7ad6234e2a7ac2acc4306db4632c1259  baseq2/players/female/w_ripper.md2
+  ec3f99acf7c9bf7b0ce04c5eb1c0def21ac6e8ae34e03e96cdde88af17d381a2  baseq2/players/female/w_rlauncher.md2
+  ce0c9f5e4431302be3b7abbfdbd4ecc96f3e8015ff5c59083c5162b47c2af44f  baseq2/players/female/w_shotgun.md2
+  156e3e14c7a2d269934ad64779564ef866a59dd36f36ec402bf5d7d45f1ebded  baseq2/players/female/w_sshotgun.md2
+  ce0c9f5e4431302be3b7abbfdbd4ecc96f3e8015ff5c59083c5162b47c2af44f  baseq2/players/female/weapon.md2
+  ce8278dff1343e5845f4d380341746c6dcf04916e9b52ab66d7059af1b65bed9  baseq2/players/female/weapon.pcx
+  32e4effc4d859237a6b0fbd5ebd2c0854f4705fb3baa577dc63f7f47d1e60e44  baseq2/players/male/a_grenades.md2
+  eb676374fd027592dcaa69d11d073139c0b7e7787709e0f70ce4db890a4dedcf  baseq2/players/male/bump1.wav
+  1e15a0dc1dbd0c39ebb57365ef464cb56ab427ba95281b1e2b2dbe3b3df99359  baseq2/players/male/cipher.pcx
+  18149b9692116476561c57f6fb064ae3f312f4c04c707a62817cded2ff2a7249  baseq2/players/male/cipher_i.pcx
+  bbc4710edf4c8d894e4f1d1e371b5f1fba9edf852f1f22a3f9eaa0dde81fdef3  baseq2/players/male/claymore.pcx
+  f61fc2abfefab3db70a336fbe78fa58c623f6bb2a765d300534dd9a13947895e  baseq2/players/male/claymore_i.pcx
+  709798812129b5c21fd47570606c5ac5826a97c5b20f23224a474dc3d275c6f5  baseq2/players/male/death1.wav
+  6dbbc2e0bb64c85f029ec4a236fc66fe510ebbd5f70de5bad35d7c68f4c2af55  baseq2/players/male/death2.wav
+  056009a864fac03d6abd80d0d02eaca15f0cd25f912e99af6645a73cf37d7b12  baseq2/players/male/death3.wav
+  17e35406f9c40c9dbd21fc90c7d705370d62a0b752b1ef81d2816a011e4ed692  baseq2/players/male/death4.wav
+  d6e835d6e84b38565bc3a159e7b6dc1284512d54ad688231ea47c09559a23a7a  baseq2/players/male/drown1.wav
+  10f96df917edcf53e740d584b95cb1090558157ad2770e6d84912e6cbfbb9d67  baseq2/players/male/fall1.wav
+  5b4648ee55c977acd011e9e6e149bc29bfdc99f2a7ca4b4d8313ae549d7e0cd7  baseq2/players/male/fall2.wav
+  f336a8247429a2afaf1c1f3bc33f856d3a526e50b0f630ff46d9c5d7ab6ef5ec  baseq2/players/male/flak.pcx
+  c66a0d4e98a123cba6c27672298446aa8a39ad00e9070c92a03ff1c93718b412  baseq2/players/male/flak_i.pcx
+  4cc63f1c2a4c04ece2ec3f11c2b941ba90a099528ad3d1ef5c6948778535db36  baseq2/players/male/grunt.pcx
+  7448a9a3f61fcff7b2819b56957ea5ac54c65f316e14df33002a2024aff529d2  baseq2/players/male/grunt_i.pcx
+  fcf93ee56786b37a8a7bccde94c1d2043a0f2268c67f2698a10264f026fb2b02  baseq2/players/male/gurp1.wav
+  cf872fd6e5504bbcf04077544f7509e1a01ecb4c4f90c9683a6b10854acdb461  baseq2/players/male/gurp2.wav
+  2e5e3a4c4f074b64424afdbc3843446a85cc9dc4272657d6dc530d3e6ad26143  baseq2/players/male/howitzer.pcx
+  fc4487f1a3a9cb9c6dd7db68aa58aaa82684469313f1dc00b5123cd9a920d38c  baseq2/players/male/howitzer_i.pcx
+  4a76651478474089ddd70f79e6c736b52ebf9738c1c85fb40e60116e8729a8d8  baseq2/players/male/jump1.wav
+  921404b0153c16c1f71f9e606c4f21ddd031dc9dfcd5f271dc2c82cc64cdbb61  baseq2/players/male/major.pcx
+  1a687f5b7796ab893a379d1f27611a6c3996785fe7597e884f7357663f3f3157  baseq2/players/male/major_i.pcx
+  d8871e3ccb78892bca1dbe3abf2e6e3aa1b0c021c9f4ee8d0fbf04dcbad07c99  baseq2/players/male/nightops.pcx
+  8e0e5ad5855ede9ecf7133065192b65f9d58dcc51188393fb9e198f5310d09a6  baseq2/players/male/nightops_i.pcx
+  ed99619cfd239155dd065a547f9c32af9669b1af9b43a2544024384533dc9cf1  baseq2/players/male/pain100_1.wav
+  b48acbae09e9f37164b4afac34ff1302b01847c974d895ae2446b44a4d4ea9ff  baseq2/players/male/pain100_2.wav
+  aefeab55e42d178da2fc2dfd49ae072af5c9d3c88b11cb47ecdc5a05e7ee0f4c  baseq2/players/male/pain25_1.wav
+  6192ed02cf4c7c5c99ea4a23a1deaa683329332eb40d8ed8e4d7f4eca3e4ad75  baseq2/players/male/pain25_2.wav
+  1acad908f809b7d6b84768563416d7e253318ccc836c0bda3c551d3d7b6913ce  baseq2/players/male/pain50_1.wav
+  12c8e61cd357cdaddfc901564e247e9d73131ba22319d302d03b2d1e04dfa971  baseq2/players/male/pain50_2.wav
+  08502a99bb748342f4998b07d29148ac0e555ba1148af2f72eefb38753d2f7e3  baseq2/players/male/pain75_1.wav
+  3a7e39997a76b182cf1cbcddf86e1189a18a964290435a7f61f460d449dc8dbb  baseq2/players/male/pain75_2.wav
+  64e0fab69db2ba973d2c04e915b725ec797c4a0d89606b406fe5587a905ad7ca  baseq2/players/male/pointman.pcx
+  6c46d6cd704d25d180bed3e59176eee646fffe9e67bfc86830681dc9e22d61f3  baseq2/players/male/pointman_i.pcx
+  28167f289410d515d78d56af266a254289ddb81e961246c322c33ca365af4749  baseq2/players/male/psycho.pcx
+  abcd5ec1a6dd6052d69aeedfcfcc263b1b3df3568595161f19d633e0229269a9  baseq2/players/male/psycho_i.pcx
+  41c24764598912dfc69200497795af752ed5eefdd431587380f817154dc80c66  baseq2/players/male/rampage.pcx
+  b7039897fe52468b216826f0806048b729e94445494990994680dec577a45a13  baseq2/players/male/rampage_i.pcx
+  62be986f0e9aa2a9f16c19e507f07c4552c5f5f05d8593587c7cc90bac223329  baseq2/players/male/razor.pcx
+  144d13aa4a8855aadee3b1a9adf704a4c959146417b9ea06f4b09a1c90cbfb89  baseq2/players/male/razor_i.pcx
+  4b02b8e9cae2d1fca16266a1ad60885734b8f261079373bd1d8a73165b1eb3fe  baseq2/players/male/recon.pcx
+  5f29ddee0c3425c8e7a959b7162d18f326f4514e53e36530d49b0e21b430c0ec  baseq2/players/male/recon_i.pcx
+  28f3b27ad941c38447a38b7e48431298ed5afbfc2d01a9a29683f218b02f48a7  baseq2/players/male/scout.pcx
+  3c9fa0fc770fa7509aeb3229cab0af6ec98df41959fd524e61a60fdedae43e7b  baseq2/players/male/scout_i.pcx
+  ce3d924ea2e2609a931b95d80a9a21272fcd57247f57f5b005b81b163a9ff09c  baseq2/players/male/sniper.pcx
+  aa505237bf15e3aabbd947894d8ae7926cc6e6e93196beec30b7105c5c972ebe  baseq2/players/male/sniper_i.pcx
+  0274ef54e1cf31ff39ab8a21e133ddf709f1b595e4008c5b9a5c234ed211dbf4  baseq2/players/male/tris.md2
+  b31427cc95fb1f899701e0c7e0b3588f28adeec55ff4811de7750191ee2ed9f8  baseq2/players/male/viper.pcx
+  9f044c21fe9353823cb08fc0da6affd224c6b7ef1596935190a475a4b0fbb4ef  baseq2/players/male/viper_i.pcx
+  e66e9297814dadc07f949f4f5a6e2df8595e63391ca048656157c0cf7d91da17  baseq2/players/male/w_bfg.md2
+  ae8330db3742a3c89e240027e5fde1805305937f3a8c9afabb6e2a81b3c0230f  baseq2/players/male/w_blaster.md2
+  ee5610ad0175df970fde5d50f49e23f370a7e43e49233bb5f9e639fe226fc50b  baseq2/players/male/w_chainfist.md2
+  d7218a9f908d5cdf5686224bde01a4168c7660c0c634cc4ad7c4d36f4655fa46  baseq2/players/male/w_chaingun.md2
+  be2b96c10cd02ff367026b2fc8a5e3bac50ccf143e6a3b77c98ccf403454ea35  baseq2/players/male/w_disrupt.md2
+  83e538c9ca8664a1ace624bfae0aef47049ceff019f64e09baafe4fb9a3906b9  baseq2/players/male/w_etfrifle.md2
+  d14e6475d4bbe7fb9db312c98d60b83b940cfe5b8eeb963575fce523e992f6a9  baseq2/players/male/w_glauncher.md2
+  f74348a1ceb113f0622337ec098ac014ab6c3c3c12d67469773795a462f27c29  baseq2/players/male/w_grapple.md2
+  645ab70efa2aa6b1dbe83f822dc9abb4c1b86a67c64ddd5bacf88a68d3cf209f  baseq2/players/male/w_hyperblaster.md2
+  e71f1871813276ee8cb8849b1a83170f9bb0a016b6b7fc185599dc71eede65d8  baseq2/players/male/w_machinegun.md2
+  57762bbf8d747af13dca4c918bc7e2f216f410a188fafec21983ce7d00e93861  baseq2/players/male/w_phalanx.md2
+  fbfdb043b58abe5f84cb09b7ba008698be8c764cd4debda1c3007aa04614b97f  baseq2/players/male/w_plasma.md2
+  1abd354dbe844d97761a4fad9f7e9b848df25300e39aa8e241e171488f3e42d7  baseq2/players/male/w_plauncher.md2
+  6aba815fe8748f6333b7ff80f896d4fc976c4de7003eb1b50dcf35d5d84354c6  baseq2/players/male/w_railgun.md2
+  4a052927e34237e69391cd9fb98e868726cb19b9bcf63c24bae12108f5d3b929  baseq2/players/male/w_ripper.md2
+  b504936c4c5419548833632a4daa9d3d39b368521453c67c299043a39348f2d6  baseq2/players/male/w_rlauncher.md2
+  b1d3c78722594d99d40d650914c4f9bfed27e34d210743b99576d299e4b700c7  baseq2/players/male/w_shotgun.md2
+  56d164f5046f6b83b620713d2d6384c581edf8e8e5beeecd0109d2ff2ebfd1f1  baseq2/players/male/w_sshotgun.md2
+  b1d3c78722594d99d40d650914c4f9bfed27e34d210743b99576d299e4b700c7  baseq2/players/male/weapon.md2
+  ce8278dff1343e5845f4d380341746c6dcf04916e9b52ab66d7059af1b65bed9  baseq2/players/male/weapon.pcx
+  99c45d4f18063bfd2857a1d524d0f671a79fcb9833f1d000afe4adeea331a410  baseq2/video/end.cin
+  9e2604f72b7fd5a2fa6033d16abcee7c6b053b173f3c035e6b0a95fc97bdd5a2  baseq2/video/eou1_.cin
+  03a247a1c060c35ea15947383774a3f9bc5a142b0036999ffbf82cff3b14daa4  baseq2/video/eou2_.cin
+  1ccf1377a231b16b993abb792ae34e5bd3c54c10902885526a99cab19ed9faaf  baseq2/video/eou3_.cin
+  708ac52c2444286251c2f9c20de53c2deb472659e84fe8fd72d8a1b9df0dc767  baseq2/video/eou4_.cin
+  949baf067c3ea444f51a05897d58805350a780d0762ced4296e4d8fc57ffeaf9  baseq2/video/eou5_.cin
+  bce4adeba5b6faa5741147a36ac76d7240c39c9dbf7011fd2687d88ddd9923b5  baseq2/video/eou6_.cin
+  35c71258f161b9189f5048699c2da0712072dbc407a23ee26fedc23da8e9535c  baseq2/video/eou7_.cin
+  f72a0bafc4bfe87e3824c89c6c8fdd5b5c518ac174013915ce28fd16840df8b3  baseq2/video/eou8_.cin
+  d5177f538be17641ef97d5d0d9cb5deb80954447d430789858acc32c1c6c0c43  baseq2/video/idlog.cin
+  5d0d3cbccbc21542192af7ff573929a795385963740124e9301b1f64a9d89df3  baseq2/video/ntro.cin
+  04b4aab58c68a39f6ee59c47460f2c4e1bb9e4821d07df3f949d7706c919e16a  ctf/pak0.pak
+  2ed82080c89d1995a7e13a6e29922084389c234d20aeced56fd9e2767f8ab3ba  ctf/readme.txt
+  aba0ca602d55b48d0a551ffa37dd0e79e958e828e9f09e6fc2e9869ce3457779  ctf/server.cfg
+  6f69300d4b8dd1c32954129a924c7d4cd56a69c3574a0a539edcea36717ac925  Commercial Exploitation.doc
+  1150c3a37fee097a30396f72326914296a972e62de8f1683ee52b3080d5122e7  Manual.html
+  97a242c81d3b8488318aa74bd3c247e3a7ebe39289a0040d3d6e84833de0bd64  QII License Information.doc
+  6dc8e6c2b56746e3c68d4577e324e06991941f9290b9d2590c768da77eaf9b72  Quake II License.doc
+  c90bca72f30e55f2de435b18fcdff04054db2c0a23a0571fd7788ec5dc14ebf8  Release Notes.doc
+  ac7a9828bd3835d9ae4d0eeb06e3a6acde71c2d644e3cfc21832f18bf54b0862  commexp.txt
+  4e550f681863c5d2cfd376d0bae855fccd557aacab5dfc7f5efec673f1e1438b  license.txt?3.20
+  0d1ce5265753ab2998480742d7ef02ab34fbf42f19ce81e18e621614e4e3afa9  licinfo.txt
+  1c1ecdebbd917cd61285a08ecd65d10f45663cb314232902f935a787b27507b3  quake2_manual/bottom.html
+  2600ae0c84eb53af401eb02a32efc8207ba0fbac26381207fd39cb1a9d29a2af  quake2_manual/credits.html?steam
+  a97f099b2cfce020dff4e9bc5913c1f4061d7ec6af97b502b00649f23f361a90  quake2_manual/customer_support.html?steam
+  dfcfa9fbc6c4aa09f56b7dd08759444b02ec33b9599ff0562e6a629fa6f37e01  quake2_manual/enemy_barracuda_shark.html
+  6cbd92796027ec29cb98de33723e3a3c9114da80ec33ba6040304325fe9668a2  quake2_manual/enemy_berserker.html
+  e2ce09da4931b18010e9aa0b6fead0d593269e001d2764f4bc47aadd5efbc393  quake2_manual/enemy_brains.html
+  aff17135c03310d2c30f1ea88040ca06f746fbb4e46a2ada9f68a6ff228f0830  quake2_manual/enemy_enforcer.html
+  7d4cb11a7777508f57aa1ff2c94519369391ee6d6216dc84a5e2ac6a619acf63  quake2_manual/enemy_flyer.html
+  32c7c60d2e8bd1cfd0b7f4dc33394e7396e6f9ec286caecfa58f24a69c72ce12  quake2_manual/enemy_gladiator.html
+  5c3b0eeddc184cc0ebab0df29b3a79f62315d34a3c0c7d2132fe320d55ddc60b  quake2_manual/enemy_gunner.html
+  1b3385cbeef49dc60b56a660addbb28a39722d54ad6d8e2abb4518c594e10da4  quake2_manual/enemy_icarus.html
+  ed400cc4bf028d2e4959fbd2bf882b3ba45b73bdbb55bfcbb17c330db12cf22c  quake2_manual/enemy_iron_maiden.html
+  b183bbb5aa2ef7c3d2ea1155554dcaba83ec411a5165318f7b4e4fc6655cfb41  quake2_manual/enemy_light_guard.html
+  eb6bf157417663d11d3851bcbae9c8e17ab4db4b5ce652a8e90a30246c54b46e  quake2_manual/enemy_machinegun_guard.html
+  927aa8f06adef2e127083aa3b3d9edc03981318ceac64334307764943d0ea9ab  quake2_manual/enemy_medic.html
+  92674501171eec37976088bad0bd78268b685fb82e9dd626301de955d0fef2b9  quake2_manual/enemy_mutant.html
+  ad2265e605edfb94fad2f655c5cb3f24504dd5130d2b8dc5c6df611e5c1f01a3  quake2_manual/enemy_parasite.html
+  91068366b0c391688f38df580ac7967c460167afa6a0c35db34ca53bf2d8076e  quake2_manual/enemy_shotgun_guard.html
+  544062b1ea9e38353a50b06a58ebc59d308b69380a88ff867047dbd61c5d25a2  quake2_manual/enemy_tank.html
+  af048dca1843a7cc0a856a8c96853115fa8f0960560bbf4a63e757024bcf8618  quake2_manual/enemy_tank_commander.html
+  c6c17b0d46b1d9f6dd3ccf1825c602aa690dce918e315112101d3fa60008d439  quake2_manual/enemy_technician.html
+  d0bd2ebd051da41861adae226fab0a16dcfcf65fac72ea6eace933a1a240e911  quake2_manual/images/adrenaline.gif
+  2bd8a9a1d371b922be50f30835b769a124c5cf9aea5a482d67a46c7409ac133d  quake2_manual/images/amor_body.gif
+  6d71f589e4eb865b6878b7d10c66d9ea1fb772de0f99a85b691422c1b6ea732e  quake2_manual/images/armor_combat.gif
+  4677e865e5485326113dcfb9c81a45d44a3800f5b34cd496a82994798b083b78  quake2_manual/images/armor_jacket.gif
+  e79d6427b0dab3b4d04c91437b53118e2976184b7ced1037140be324c9d46589  quake2_manual/images/armor_shard.gif
+  2df5ffb542224d86195ee8f7efa63b767bfd61cc789420478304ada5192bec87  quake2_manual/images/bandoleer.gif
+  fcf385582ca02b8d354c50ff60e6e6142a9c5e64920405dacc8951a49359c5bf  quake2_manual/images/barracuda_shark.gif
+  52850f1f9e93b641aa51112ac61b0916e3f2bbf0fa199bde2e85ab2e4221b661  quake2_manual/images/berserker.gif
+  b66c52d589f07d7c8d5e1e3d1dcb95c0f13aa52b8719f03bb6c92f621563e0b7  quake2_manual/images/bfg.gif
+  157af5e25672621e772a15f42802a4d34733d4edb910a8905bab780d0b0d42af  quake2_manual/images/blaster.gif
+  bdf4354fe41d18c80dd863fe9fe5e55d8984a471e81a74e9ba95abccc15022b1  quake2_manual/images/bluekey.gif
+  992a5de4fddeac82347a3f9086a0d7d613cdd4e2332a48d841e3c8605efe0da7  quake2_manual/images/bottom_id_link_transparent.gif
+  7d75a80c57300d7d7973aa4f673c25ff143dbf89198245855fe53f56c4e0b1c7  quake2_manual/images/brains.gif
+  32ab40ee7bd739a29cbe057daa10caa12912333c73bde54a7e3e93d3072c790c  quake2_manual/images/breather.gif
+  fdaaf00c46b26d0d53b7e4e53e8141d5b4ccff30a794a292527bed1145cec080  quake2_manual/images/bullets.gif
+  da1bd6b194190bfd13ed97649f9a5c889c1f1e4cde701f1b939089379a5a1e3a  quake2_manual/images/buttons.jpg
+  6e2293dd6160c863500d7dbe25dbb0d33bcc416a9629d08e79e1a46e44c885a2  quake2_manual/images/cells.gif
+  51a7d0ad1d2de08330e377aa552f0081a0ec3be0963938c23e7e9eb0d93094fe  quake2_manual/images/chaingun.gif
+  1d72236a78fc2c65aeb3739d8523a239ea969f09cd2314ed9865a37544466034  quake2_manual/images/commandant_james.gif
+  dea2d96c7d5b7049214ccc1df2c92e8a688f31b66443fb21c02b0caee4f39c69  quake2_manual/images/credits_main.gif
+  48448f247263eea9af4b6f2851b31235149a3766b09817333e8972bc86b28138  quake2_manual/images/door.jpg
+  74b172581b14304d2603c20da94e83fc0a710de0e727f105e81862acaaa98767  quake2_manual/images/elevator_base_exit_sign.jpg
+  11909b7c2fc03e6ecb76624b4bbd4e69d19c04d5ebc4e0211854a153c47eb257  quake2_manual/images/enemy_groupshot.gif
+  13c55905211e4ba4d96610d059495b078f7e8ecf1d592f2e5192c1812dc44dbb  quake2_manual/images/energy_armour.gif
+  c9b87a8f6b926a0e2a1b07c486b1b68bf047281770b0113c65b8512c06036a40  quake2_manual/images/enforcer.gif
+  e033ff9aa00b5334f4912cd03be3f3f7c102488e5ade7a98758f12865b4ebcb9  quake2_manual/images/envirosuit.gif
+  8ea3fdbdd2bc23adc05cca8ea83bf0df8c50d2c2159b1d3bb507d618ff7ca18e  quake2_manual/images/explosive_barrels.jpg
+  39fdc7b9509703524dcc42c7677fc5e04cadd5395d40ac1ca95f00699968484a  quake2_manual/images/first_aid.gif
+  1c463c44a0b89d23cfddfc86671048de6949a65d85dd01f26cddd6bebed64465  quake2_manual/images/flyer.gif
+  0c784d7f1c3199a69741e4e40d4a87557fcfbba855b40abd59798c910fa1c300  quake2_manual/images/gladiator.gif
+  8c7c0d32d8ca734895ddfcd632dc0b4546d70f0d2ce10b0b4a52c4f5e5590ee8  quake2_manual/images/grenade_launcher.gif
+  5345de6baf163cd3c91c10dca8b5d7c9b4d2c35b7e02a17f94d3a7de89cd3608  quake2_manual/images/grenades.gif
+  f42b4344468aec334be024d89e5595d2509bb9e2accb037aa26a372c7f4ad4e9  quake2_manual/images/gunner.gif
+  366eee2c12ab4203698f8543d50c814989a49211c745e58eeb3580aeb4e54a6a  quake2_manual/images/hand_grenade.gif
+  dbb65eb818d2f70be4d2898518c4b9a9e5cb62461253558b0bfa968f93730fd1  quake2_manual/images/heavy_pack.gif
+  2ed2468eb7d271d675853476b11391ffc4b6beed7fa60090904f87cf9afd613b  quake2_manual/images/hyper_blaster.gif
+  037a2ece4b0c2f05a023fc124b201f4e0f2fcc61008de13508b264df60cd26d8  quake2_manual/images/icarus.gif
+  de52db3c3cbdc574258538fb8d2c13f95a42f0b999440381753fad23461c3483  quake2_manual/images/invulnerability.gif
+  24bc714878136f6d1f7e5a21c91ac1bbb9ee0df1ee04cc4f191ac5f6023eb6db  quake2_manual/images/iron_maiden.gif
+  3a8d3974bff5d71a6747522df721b063b60cc51ac2f335b80bc7634056845229  quake2_manual/images/lava.jpg
+  c613dcedec2c2e35b6e4345ea94b20a8be105e273c68a2e5956ffd4493cca246  quake2_manual/images/lever.jpg
+  5fd1bdc9c7b11a2b7a7c4473d196874df32beb88079661fdbfac0f9dc3089717  quake2_manual/images/light_guard.gif
+  309f74070857ea3be2a7209654e580d9296e78e73bc93d0af7ad42ee36944290  quake2_manual/images/machinegun.gif
+  84580b2ab2afc8e14c87d1f7566f159a231fbdf37fb463a74e0acba4345a864f  quake2_manual/images/machinegun_guard.gif
+  e2efd62831fab73fa9ed084f8f4dee1936441f81a68b9058a070b3569a1e8539  quake2_manual/images/main_cover_image.gif
+  fc975dacdb08977fd0320db5130b2ae7b21a48447a93ad9830392709897b9134  quake2_manual/images/manual_back.jpg
+  2147ce8742fe30da2c6632a64515b20617f01699f7b877f59fbb082bc742ca47  quake2_manual/images/manual_bottom.jpg
+  a1127f1681c6492665fe2cf54c3bce5cf41ca89a545ddc7e218db9eb7d8c0360  quake2_manual/images/manual_cover_image.jpg
+  0481bbc38f041762d226b0285b95b0b1be17266420b823d68dc2729bff03bc78  quake2_manual/images/manual_top.jpg
+  8dfc46fa4c142a81df8f30069f169f6c746db4cfbde39081fb90ec173c72d23a  quake2_manual/images/medic.gif
+  82b00db2fcaf7333382ce78e12fcdd54c2ba92cfd3b7c986fe4702ef7c00f6c4  quake2_manual/images/medkit.gif
+  5deac94da24e5a531045181cbabb9adf4892c030d151783b22f7c60ddafabf90  quake2_manual/images/mega_health.gif
+  610c4fee7c86e98a7d20be1bd53a96e4589104164abd9d84c2ae79a713ac4ffc  quake2_manual/images/menu.gif
+  c40305be4cebb73a943f79d516b41a80a2187acbed631e859055ddf49deef844  quake2_manual/images/multiplayer_main.jpg
+  7eecf2f545e1f63262bb8597b3b3b398783cc36658ec614b809bd0dcfa0cf1e7  quake2_manual/images/multiplayer_menu1.gif
+  9d5c492799f24ed87e0879b9f0bb435f718a14649690cad98a28e8c6a759613a  quake2_manual/images/multiplayer_screen1.gif
+  8146aa973356dc2041f94fc1a7f35e01273c78ff53398475194fc78269062d63  quake2_manual/images/mutant.gif
+  68f3215ce52e13d2a7b854ea60b2f36bc1683aa0fb374df380c804707ef8071e  quake2_manual/images/no_data.jpg
+  1ffecbfc1c2787f17ecf14d0aa3e168adbc64f475f751bd8500a923cf3a1637e  quake2_manual/images/options_menu.gif
+  5d84670e9fef82d36bc922135c3ac69edb375e6d2e69ea2fe86096d250f3af9b  quake2_manual/images/parasite.gif
+  c25aae481f5ff52728cad2a5a887fe11225275f2ab12933f089f83fbc70efedd  quake2_manual/images/player_properties_screen1.gif
+  e24aff44d502b357138ed188695cbd2d4171e6cc12ca637b1619db5694651148  quake2_manual/images/quad_damage.gif
+  7bc90145f54078379274243d8d2750e42a7f0feddf243b55d8b3b0e071d2a56d  quake2_manual/images/rail_gun.gif
+  e430d1b08689118a8f5ed47708f5e1832ad6396899d57776534f7d3480d7e087  quake2_manual/images/rocket_launcher.gif
+  ed04a2f154410d4f34dc06c8780493de0e6a224fb1e428cb5f3313c9d0a41875  quake2_manual/images/rockets.gif
+  d1d34c7139c49076dae78c06bf0c2f9d438d693bc9c464141c2effe8adca6f0d  quake2_manual/images/secret_door.jpg
+  a5d13482704f7417aecfe183cf043c2e096f10a36938af4e4b787ada22cb0f73  quake2_manual/images/shells.gif
+  e1c864739258eee201fbc7f1b491b4d36c8a52ba9e8f1ad7675563377ea6d153  quake2_manual/images/shotgun.gif
+  5f0963230c8d5a799179793901cdb304166562463fa6f1dced41b4d803c30291  quake2_manual/images/shotgun_guard.gif
+  b3390e30508d676283ee3a5c5a6e7c35b6ba9ac8a44d5e5624b2be8a67f54e22  quake2_manual/images/silencer.gif
+  85ab649aaea04d07ececd99c8b838dbd589e368894678db293f36f9d1beff890  quake2_manual/images/slime.jpg
+  1130ebe21c53151b519d39bb39ab7ce16b910eb7bb61b8ed64ef7f7942d0e677  quake2_manual/images/start_network_server_screen1.gif?3.20
+  cf68ed5c5194582a1ca0bb9847344c4997b32861daa993e29b96116885bb1f31  quake2_manual/images/stimpack.gif
+  d79cd535681ab1ef5c1e5750e5e4f41227853c5993f98841c5787b4328eaf6d5  quake2_manual/images/story_main.jpg
+  bd871006862f2e88e0a754e193e26e3a58df8fbe50ce17faa3d9e0a96727d081  quake2_manual/images/strogg_environ_1.jpg
+  bdde664081b4276dd1829bed7fd7c31ac8410986be384faac5d3692aea0a210e  quake2_manual/images/strogg_environ_2.jpg
+  85e9a16cd9c56008d3b92ee158b445477ed6826ee1bd03bb3b59c30ac5b3e500  quake2_manual/images/strogg_environ_3.jpg
+  54fa4473c32e790e0ce4ca8f1c72b677f71e493c94202015dfb659b7b6ebc10a  quake2_manual/images/supershotgun.gif
+  267cb67cac20c83b00c86b9191ebce154b542e33b2d27d0660377990ed788164  quake2_manual/images/tank.gif
+  dd9fde2b6b9514124f501b8b9b3b5b5626c59cac35239117bd52085df2b59e2b  quake2_manual/images/tank_commander.gif
+  479963e254c208ccfb1c3e77768fe99f1ff6d25dae01c109ee77c9a3ae4d1e6e  quake2_manual/images/technician.gif
+  83380ecce2f29b77e0099c5e1ba382c4871bc61137d4d7abb1de9ef2966c2dcc  quake2_manual/images/top_nav_imagemap.gif
+  3d749cbfaad47945f20b6fc7dba3a2e0e6ada869b6270936efd0b93b47422211  quake2_manual/images/unit_exit_door.jpg
+  de516411491a8d220fb1d3519f2a56876e351457b53eac7b4c8f702f9b9e1037  quake2_manual/images/water.jpg
+  570af47c49f407abb95be18f1e2279b5dfe12868823f0fb55e11713a522e7abf  quake2_manual/intel_brief.html
+  9776b513f4390debace81a093023d6fa2e746e4bddbfd19c756e396eeddcee93  quake2_manual/intel_brief2.html
+  7d7e72cc46d515910157ba2f6be8dbed106b0329aa08f9404050942fdb0e0f54  quake2_manual/intel_brief3.html
+  e55a12ba5c97fa52f74dddad22e5816fc06d3bf4307aa09b236718c77cae2ec1  quake2_manual/intel_brief4.html
+  b62d30220d7b3b04906a92384d5210eef6ea1a3d7813393a606a3ec1f3a93eeb  quake2_manual/intel_brief5.html
+  09149b3befc305ee5c6fe6df38e6759bb983c60010b7a04fcb0f4e3d9960ecb3  quake2_manual/intel_brief6.html
+  f1cd44e5dfb3c6245b47822316443565c72cff7ace5e50a6a456bcee1f0d0eda  quake2_manual/intel_brief7.html
+  ccc4a3f3f3c9877c007e8aca8c1553280c16a3dc8bdf333c531324d97d2040fd  quake2_manual/intel_brief8.html
+  4cca0c7814a2bf5fd9bbdba66b6a0de7f47120dbdcef596f0d4d50fbad32bded  quake2_manual/intel_brief_enemy.html
+  2aa56f80a933adb659cc2db905fb91bb5deb65fd2d05af54f2150619e4e81fdc  quake2_manual/main.html
+  8e2dd4970685f2723c2cafcedb5547f8c2b11f1ca43d296938798e3035db5b44  quake2_manual/multiplayer.html?3.20
+  c821ca4701289151f5d95a86e21e0b0f6a96db70d9d264d2ea5f8b2434b2b9c8  quake2_manual/page_index.html
+  3aeda329e052a951bcd93b0990912a5f5fafcf4945ab4bdd1f443742f239f3b7  quake2_manual/setup_controls_screenmenus.html
+  75d4c5e8fdd2c0359221aae2fbc2b28ce4f4867f8864fc5aa2f10d0c2cda1fe8  quake2_manual/story.html
+  a904c3369f5ec22cc19b63a4668550c4fc5201dbb28a194c097ee8a0452cc98a  quake2_manual/technical_information.html?steam
+  2019714b8dec3924018a4730e4908531507e02a170a66bfb58e9716be3da58b6  quake2_manual/top_nav.html
+  a6fbe78e4c97e5b585d99607fbc2f3182f85ff0201d3f8728d0733b721823473  readme.doc
+  b3ec0876f693a3c8791b93ea194d57ac7deea3d058197c7ab74b8252fd2a2bf8  readme.txt?3.20
+
+  7fea4fe24b5871787962cd8f1df3bd55b93baf34fea5743e3f90fcc8e5675995  baseq2/pak0.pak?6be3f40
+
+  1c2f4bb156b0a7c6dca1c338d84145996025000e7345a660ed21b21b21f00473  xatrix/docs/license.doc
+  0e462a27702c74e7f29c1f6426650291b396996a064950e263de5d1991fec126  xatrix/docs/license.txt
+  7b7e3bd537e28a5bcf7fb603891b523244b07affc338514b2bee3646bcd6969a  xatrix/docs/manual.doc
+  bc65279307df1ebd5434d1d2bbcf1fd63a6e4af270804c532460a029bfa76aee  xatrix/docs/manual.txt
+  37c9bf9bca8ac9460072fc0ee2258611827fd9829918be313939c828fa7e9b95  xatrix/docs/readme.htm
+  4b904793d6b9db3030498d6f4d00090d80c586a218f7ede5ce07879235243543  xatrix/docs/readme.txt
+  87d701fe26af2055ae293f4a6871785e827a567d1c1a1a1767df5d6d147d2960  xatrix/docs/release.htm
+  a78ffe612a67aea7fe789c97d3d60550f36c6f300de2da087149669b55b19ff7  xatrix/docs/release.txt
+  a0fb86664204a208cd812798b5152515e8fe07697aaba1e0b48f78e6ef387ef0  xatrix/pak0.pak
+  d5177f538be17641ef97d5d0d9cb5deb80954447d430789858acc32c1c6c0c43  xatrix/video/idlog.cin
+  8fee550d00fa096db73daf2afd4e9ee3b21686d2802eec449caa2beca4d5bdd0  xatrix/video/logo.cin
+  38fb86dc357149499368bfc04c26c7a8df34f22bf76551354f7c06aa43a935de  xatrix/video/xin.cin
+  0f75545e3cda716d8fd4e5ea096130f0c0c939a1baef7c22990a05fa1a22c5f4  xatrix/video/xout.cin
+  732105821ff8cf4f8660416527c76a3b4cf7475d3761be3f321a4370fa380c79  xatrix/video/xu1.cin
+  c09da7ff5ca6fe1b180ac08fd355e2a2d85fb794f0967d3a7e9ebf3847f2c684  xatrix/video/xu2.cin
+  cd3468ed2b625dcf0f77fe870e51129d23c9e9de5bd6b860579572f677de7234  xatrix/video/xu3.cin
+  c8fe12339d0e22e4177b2ffc42efdd0228fd1adf174f8ad5670d2f388f9fcd5e  xatrix/video/xu4.cin
+
+  bb201ec5bb8f429ea0e999f4d588f967d91457dd27286af284e6332c18c13fc6  baseq2/maps/base64.bsp
+  9b79cbdf50113c14422e524ae9d5d6456e354df6b16715837c2e4e70ea470fc3  baseq2/maps/city64.bsp
+  66e3278bfe4b16983ea9a22d7300af813f05747db6d9941caa1fea38bb14d435  baseq2/maps/sewer64.bsp
+  ecbf62f7838a61f77d3e0e60a70b2eb4fb85250f259e9ab4191e89211a08f2c6  dm_64.tar.gz
+  17ea08c4c40bc08fa25a0fb1b1934b35c85f5e2e95bfecdc0be9938419c03579  match1.tar.gz
+  510bb2be69be7db572e41f6c662159d9714758d0d8d9a5573e97783f23b8b2dc  baseq2/pak3.pak
+  962e6f6352f8fde291828d2a835312360f30effbdfd20ec266999398884b1684  ctf/q2ctf4a.bsp
+  c2cc0e375d68e6a8e05af5279ba80a4e0085b1698601523e74b7797b5be4c986  q2ctf4a.tar.gz
+  88abca6ad0ee1fd19a503f3fd957f98b9274a81ad9cb0bd8fef3ea4ec77c4d45  readme-dm64.txt
+
+  bef5d74e19f312076432abbff26b8cb7cdf2e534dc2af7f08b76441a6043bea3  quake2_manual/images/cloaker.gif
+  b00ceb46e9f4087ac2aa3b30749ab69a3b601396470f17f2046ef97d040c3326  quake2_manual/images/goggles.gif
+  e48de92a79a1bc1fe8a49a698ffb0349b99b6ca76c0c5937e8f5d46a99596246  quake2_manual/images/invisibility.gif
+  49b0b5cca0e8bb1a60ad421e7350ec9240c61725b9cb0304e70a7ee7060275cd  quake2_manual/images/scope.gif
+  591268000b5f50f4b06c22f119720580371bad0b932f269aec6cd732335802dd  quake2_manual/images/sights.gif
+
+  b6baa357eb0e3720a5af1e38140d88da43ee8cf09c5cd19eeb5d103a1cc21e95 Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+  e857f6a4db6dcb642397e23316db3a2b3dabea60bcb78e6879af8e5242e3f898 track02.ogg?bloodshed
+  9d1d4f55ef9595e8ccb46837a6e2d3c7ba8ca755405a72c9f32d71a8513390bc track03.ogg?bloodshed
+  0f78ec207e630254158ca6745928d172c5acd6780499f3f0a9bc98e23e814dfe track04.ogg?bloodshed
+  f9157ba72176e69f8ae9892843dd14d6c076b24cd3ed6ced438947805f46bdb1 track05.ogg?bloodshed
+  988dd3cbab131f243528e4a68664219815bc7ece51b6b3985404974d60e32955 track06.ogg?bloodshed
+  fa94b4f1da62315f5918d2ff1d5c58c89a00470e2a500d16757f700551e09f3b track07.ogg?bloodshed
+  bad72317976327b70ee039655e8fefd10213240e54681d29a5a2d142dc2e9a8e track08.ogg?bloodshed
+  0ff151c91fb29837bae4d4c1d28224f463938e5ac9690d512a4d276ab3990ad0 track09.ogg?bloodshed
+  63a50a776942e4e2b471dbfeeded574f4e507319ac0ac6f1115c38897e0110bf track10.ogg?bloodshed
+  61c4f7562d994d5c55cbb1d95457a789dda7d0f8616155f893b46e53085140fe track11.ogg?bloodshed
+  20693947a228dcb34659e971a9bfef6edb279f64f484145858e5cbbdc334e5ab track12.ogg?bloodshed
+  a9a2b0ca2fbd3dcfaff9ed1272dd02b4185dce9dc2145b3bb6477755d7602e61 track13.ogg?bloodshed
+  1f572deb09f673fd33e00f423c39e02711d1441918a17a90532ab96933c5402b track14.ogg?bloodshed
+  7f662a6b503f0958233fe5ff339534d94bb512b3b41bf4447aa4205ab46a6029 track15.ogg?bloodshed
+  3a7d693308be09da73cdb9d24d1de8df8b3fa6839b9c2ec872c4acf231154ed5 track16.ogg?bloodshed
+  8cc674316356184928f64bbb660ba3644269e21084d7b9a5606ea4eface8cf88 track17.ogg?bloodshed
+  5fd761fe551695a8f9d85a97d273ab67c89d7def85ea3b4a03eea545eeb638bc track18.ogg?bloodshed
+  d4eaab491788177f8182ecad73afc44e304f31ae13e2150596350d9ad2cc6a5f track19.ogg?bloodshed
+  7246cedd202e4c34e04f246399e3e7e363aa155d25ad0712f44c0ce741e701d8 track20.ogg?bloodshed
+  4e0a14757d815923da3282b4b7929cc62dffbd36d74ffc54cbc1573de7dc18fa track21.ogg?bloodshed
+...
+# vim:set sw=2 sts=2 et:

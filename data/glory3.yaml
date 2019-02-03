@@ -1,0 +1,130 @@
+---
+longname: "Quest for Glory III: Wages of War"
+franchise: Quest for Glory
+copyright: © 1992 Sierra
+genre: Role Playing
+plugin: scummvm_common
+wiki: Quest_for_Glory_III
+
+packages:
+  quest-for-glory3-data:
+    version: '1.1'
+    gameid: qfg3
+    gog:
+      url: quest_for_glory
+      game: quest_for_glory_3
+    install:
+    - assets
+    doc:
+    - quest for glory 3 - manual.pdf
+
+files:
+  quest for glory 3 - manual.pdf:
+    install_as: manual.pdf
+    look_for: [quest for glory 3 - manual.pdf,manual.pdf]
+
+  setup_quest_for_glory3_2.1.0.34.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - quest for glory 3 - manual.pdf
+
+groups:
+  gog archives: |
+    25614792  672133d913ed3656503d494afd07bffc setup_quest_for_glory3_2.1.0.34.exe
+    2487968   c8ab302b69c3e4a3f298d4c28b82883d quest for glory 3 - manual.pdf
+  assets: |
+    250       1b70067861c60a6c3793eb3482c2dc3d 28.hep
+    6374      493fceb033de2c2becbd811c751cec07 28.scr
+    150       af84a50943e7081389f91c52a31d5593 29.hep
+    686       1e59542c6e1681a705165518cac66b4d 29.scr
+    348       6b2a13a3d540765532473d6c93b5fda4 32.hep
+    2016      3ef3bb1695309c2ab4330354fa3750e6 32.scr
+    62        584e06cf02707529221cebd7829a6e34 33.hep
+    260       7394a56aff3d18e5fb5523e5a87f726c 33.scr
+    200       1bb6dc9133669faa7df9484b928ec51b 51.hep
+    802       e29a53ee480fa111cc7998211fe46429 51.scr
+    2596      29c5f2d31e95a9bdedabf3f9d0a26a1f 54.hep
+    1650      bb829523575b6ee0e117f2921d2a9f45 54.msg
+    5066      539944112f1b82e3c30647a8decc5598 54.scr
+    1996      a1b9577d4f068595963fe49c363e3932 100.hep
+    5286      a19bc34463705b14c2fc3b2d8dfc9d4c 100.scr
+    2390      e09cdb5d1d0168971c6d16f83b25d084 140.hep
+    7840      b7cc33ec482e0b36b1fdd6dc69e9a44d 140.scr
+    186       ffe8d062aa046a9ce789b58a3787f2fd 200.hep
+    532       951ff2fe1b5b3e8260bed44a76d26823 200.scr
+    4506      738e2c14afe4068f21219391f8537089 250.hep
+    7726      a2e2f3d1c3927bc4b7ad37c6d263c5a0 250.scr
+    3026      a0082565945694fdeb80aea3e8d36b0c 280.hep
+    6468      5de442b7eae905297ef8ebb13801f9b3 280.scr
+    26599     a4cb75cc5beef1e54312aa3492eb63d6 285.msg
+    1936      114a506bab32bb07f08504ae49141597 330.hep
+    4464      c1f4b1e0600cbea707eca94225fb394f 330.scr
+    2734      baaea281eba02f253b43e8a2eaace176 350.hep
+    4216      7ad5dce719c033be95ce316c5556825e 350.scr
+    2728      48214618848b9b8381125bac4267cffe 380.hep
+    8402      e2d1940943f523ad13afa8189c7eabaa 380.scr
+    1966      853e4ab306ed2f0f20a5d3dcb5451cbf 400.hep
+    13980     0f4a3514637ff45ae0125068f289c5fa 400.scr
+    3140      b10ea74e7b41e662f4a4b26663d67403 420.hep
+    8176      ad833e1310fcdc91fd9930f06e0e0602 420.scr
+    2590      5a2e3e60879ab468c1a321b4b6790749 440.hep
+    6198      7dddf2d18ca44f9f15087ecda4502339 440.scr
+    2948      8ad25583aadabde4dfbb5faca69c972d 450.hep
+    10536     87eb58c3552ab7dd6197fcbd720214cf 450.scr
+    3026      413190b088020064043358671e56b34a 460.hep
+    10514     41b0b3dcfb986e3a2a8bed2428609820 460.scr
+    1584      b8e99a7374a8d4465f4979bcb17be0d2 470.hep
+    6754      a2f77a581be021e868a36d995766dcfe 470.scr
+    2036      abf7e3527edac32a10ee25c07c338d10 471.hep
+    8522      e72920f2cba5cbfc37b61d2f11420ec5 471.scr
+    2416      6908e73c8aaf34a40c78b2dfb0a3c5f6 480.hep
+    7874      d39475c54f6b8a3cabb70e774982e552 480.scr
+    2774      bbbdb5a2a4f085b93f3fd0302402b6ae 550.hep
+    6682      c6fc7cfd152295bfec6ae7e7e50181ec 550.scr
+    2902      dda7af44df0d839eab80094287e829ab 620.hep
+    8184      a9625ba4ad7971be5fdbdaa55f0a80b0 620.scr
+    3826      7cd07fadb0ba441f8bea11d117174ec2 630.hep
+    10752     47ae01ac2943d24ded140e7b8a117583 630.scr
+    2212      eed40f0358a88ebcae7d72c9e06de78e 640.hep
+    4888      3456e731f4cde6388f42cb289e70c013 640.scr
+    3334      5995304dfd4e0413365b167b4369c0bf 650.hep
+    15396     41fd912923b941e3c4ef39abbb4ebfa5 650.scr
+    1884      571c07289c04168a6a9b7b5db013c554 700.hep
+    16412     7e88c789552839f555e0254df9d61124 700.scr
+    2632      c37169f0ccfc0cbaebfadd6d9a84cbd6 740.hep
+    6774      086927e737c8bddbcb0f727bbbcba953 740.scr
+    1562      5d12fc0456c16b6d8f5bcdb310540e8b 770.hep
+    4032      3c2b1d3829e0cf608a7388bf2ec21d37 770.scr
+    1572      78d7561cbe429fce7c9f67faba53d0f8 780.hep
+    2780      07f26866e5df8d301bb994e75ab4d7b7 780.scr
+    2282      8b544038daa091751d994c2e147c0f6d 830.hep
+    4354      a62fca7bbecf82822cf829dc082e8ecc 830.scr
+    916       a403b7d5aa1a1813f055a3be8f4dc0f1 840.hep
+    1606      c44fb56444cafa406f7516b20e95102a 840.scr
+    2574      1aa5e469f8f45be7a21299468ca7f065 850.hep
+    9016      905f264b289d0c4066b69ca01c8c4f1a 850.scr
+    370       f18931c9ca4c6dc47c6e27b9a7d10d59 851.hep
+    1964      931212af7dd81110967629d7408ef357 851.scr
+    662       bba82ab78458bc54e5b87d9a41aef7fa 852.hep
+    2164      8e078363cd5b3ee8b6fa65008c606b61 852.scr
+    1170      704788cbb7d265c3f72a998f7bc75ec3 853.hep
+    5920      fa06143fdc6f98cdea41aa548ed0cbbe 853.scr
+    2472      b7980b9e1a9e2e986e67724c2c1f70df 854.hep
+    6196      25db6f87e1ce2f3c42076becdacccb0d 854.scr
+    260       4d9a73662e78ba3d6e9a0a45e9e53b11 855.hep
+    540       b8488ace898519fa573ef62148fcf4f3 855.scr
+    648       e119c01e035231271dfec0e40da4d9a1 860.hep
+    1446      b9bcaa7306716d5b3580df27d4b52c4e 860.scr
+    512       48b8e62233426a2475451ae01219b6e3 65535.map
+    511       d57c5f503706524b82c3d4dee9840983 message.map
+    5868000   9524c7872c25ecce7c56860d493ce545 resource.000
+    916832    5220753b076f02ef5ae598ca7f405aba resource.aud
+    5958      70f7ae052f2a06ae7e94c6943ab59fc0 resource.map
+    246888    055d9a69bf9bacc38e5cff19b309d981 resource.msg
+    11        f758cb6ad45b0f6ce57d1e03e188452c version
+
+sha1sums: |
+  ff22dcad2525bd4ae2c0098dfabb2e6f0ea28e6f  setup_quest_for_glory3_2.1.0.34.exe
+...
