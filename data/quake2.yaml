@@ -158,12 +158,12 @@ packages:
     expansion_for: quake2-full-data
     architecture: any
     install_to: $assets/quake2
-    version: "2.05"
+    version: "2.06"
     install:
-    - quake2-xatrix-2.05.tar.xz
-    - quake2-xatrix-2.05/CHANGELOG
-    - quake2-xatrix-2.05/LICENSE
-    - quake2-xatrix-2.05/README
+    - quake2-xatrix-2.06.tar.xz
+    - quake2-xatrix-2.06/CHANGELOG
+    - quake2-xatrix-2.06/LICENSE
+    - quake2-xatrix-2.06/README
     - xatrix data
     optional:
       - xatrix videos
@@ -226,12 +226,12 @@ packages:
     expansion_for: quake2-full-data
     architecture: any
     install_to: $assets/quake2
-    version: "2.04"
+    version: "2.05"
     install:
-    - quake2-rogue-2.04.tar.xz
-    - quake2-rogue-2.04/CHANGELOG
-    - quake2-rogue-2.04/LICENSE
-    - quake2-rogue-2.04/README
+    - quake2-rogue-2.05.tar.xz
+    - quake2-rogue-2.05/CHANGELOG
+    - quake2-rogue-2.05/LICENSE
+    - quake2-rogue-2.05/README
     - rogue data
     optional:
       - rogue videos
@@ -414,7 +414,7 @@ files:
     - ctf.txt
     - readme.txt
 
-  quake2-xatrix-2.05/CHANGELOG:
+  quake2-xatrix-2.06/CHANGELOG:
     distinctive_name: false
     # Contrary to normal Debian policy, we don't compress this. It would
     # make the checksum non-deterministic, and Quake II is large enough
@@ -424,21 +424,21 @@ files:
     - CHANGELOG
     - game_code_changelog.txt
 
-  quake2-xatrix-2.05/LICENSE:
+  quake2-xatrix-2.06/LICENSE:
     distinctive_name: false
     install_as: game_code_license.txt
     look_for:
     - LICENSE
     - game_code_license.txt
 
-  quake2-xatrix-2.05/README:
+  quake2-xatrix-2.06/README:
     distinctive_name: false
     install_as: game_code_readme.txt
     look_for:
     - README
     - game_code_readme.txt
 
-  quake2-rogue-2.04/CHANGELOG:
+  quake2-rogue-2.05/CHANGELOG:
     distinctive_name: false
     # Contrary to normal Debian policy, we don't compress this, as above.
     install_as: game_code_changelog.txt
@@ -446,7 +446,7 @@ files:
     - CHANGELOG
     - game_code_changelog.txt
 
-  quake2-rogue-2.04/LICENSE:
+  quake2-rogue-2.05/LICENSE:
     distinctive_name: false
     install_as: game_code_license.txt
     license: true
@@ -454,7 +454,7 @@ files:
     - LICENSE
     - game_code_license.txt
 
-  quake2-rogue-2.04/README:
+  quake2-rogue-2.05/README:
     distinctive_name: false
     install_as: game_code_readme.txt
     look_for:
@@ -553,23 +553,23 @@ files:
     - release.txt
     - data_release.txt
 
-  quake2-xatrix-2.05.tar.xz:
-    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.05.tar.xz
+  quake2-xatrix-2.06.tar.xz:
+    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.06.tar.xz
     unpack:
       format: tar.xz
     provides:
-    - quake2-xatrix-2.05/CHANGELOG
-    - quake2-xatrix-2.05/LICENSE
-    - quake2-xatrix-2.05/README
+    - quake2-xatrix-2.06/CHANGELOG
+    - quake2-xatrix-2.06/LICENSE
+    - quake2-xatrix-2.06/README
 
-  quake2-rogue-2.04.tar.xz:
-    download: http://deponie.yamagi.org/quake2/quake2-rogue-2.04.tar.xz
+  quake2-rogue-2.05.tar.xz:
+    download: http://deponie.yamagi.org/quake2/quake2-rogue-2.05.tar.xz
     unpack:
       format: tar.xz
     provides:
-    - quake2-rogue-2.04/CHANGELOG
-    - quake2-rogue-2.04/LICENSE
-    - quake2-rogue-2.04/README
+    - quake2-rogue-2.05/CHANGELOG
+    - quake2-rogue-2.05/LICENSE
+    - quake2-rogue-2.05/README
 
   setup_quake2_quad_damage_2.0.0.3.exe:
     unpack:
@@ -1401,8 +1401,8 @@ groups:
       6729398   05edde6e333be23affe784ec7b12fa09 track21.ogg?bloodshed
 
   misc: |
-    240436    b89ee067b8fbbb11afdabfaedd1035a4 quake2-rogue-2.04.tar.xz
-    189888    3a0cb883c67c30748f62c9658ff6f225 quake2-xatrix-2.05.tar.xz
+    241120    7be328f5098edbb5bcdb364e8e997bbd quake2-rogue-2.05.tar.xz
+    190560    3036eab68e3df6b9fadc34b139ea12d8 quake2-xatrix-2.06.tar.xz
     7325053   0c393439252e16942a4b1093c8fa6c4d dm_64.tar.gz
     337884    03ab8b183d8f6be62fce6fda5d71f93f match1.tar.gz
     789684    43a31cf52b7281ea263d1020a9aedca6 baseq2/pak3.pak
@@ -1417,16 +1417,16 @@ groups:
   misc licenses:
     license: true
     group_members: |
-      18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.04/LICENSE
-      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.05/LICENSE
+      18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.05/LICENSE
+      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.06/LICENSE
 
   misc docs:
     doc: true
     group_members: |
-      1828      00621dc19005a1ee85dc5c1718b6e347 quake2-rogue-2.04/CHANGELOG
-      1833      f5d21f1fc81f8ff178d2735a7713fa54 quake2-rogue-2.04/README
-      1908      3f06870058c51526070e79538ebec197 quake2-xatrix-2.05/CHANGELOG
-      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.05/README
+      1828      1102644cf3a640f5201f5af632c87047 quake2-rogue-2.05/CHANGELOG
+      1833      e9f42c452f3366ca53a8cdd8d39bbcb4 quake2-rogue-2.05/README
+      1908      bd859d2a26c92c951bcc7b2c4a70f681 quake2-xatrix-2.06/CHANGELOG
+      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.06/README
       787       917611eec2f2f699b1b0ca149ac66244 readme-dm64.txt
 
       # Alternate files also shipped by Steam: the diff is small and only in
@@ -1865,12 +1865,15 @@ sha1sums: |
   088ca1c8acde23a5b32624ff82efc0c81c0f228c track21.ogg?bloodshed
 
 sha256sums: |
-  87d742f5f80011f5feb164f5cc7eb3f1efe5d3b6782f19b483801a66137ea47b  quake2-rogue-2.04.tar.xz
-  0a65d104edaa08fc0c71a5e72c7227139e77c10e38bbe0ec6becbcf189d7d062  quake2-rogue-2.04/CHANGELOG
-  fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.04/LICENSE
-  807cd585b12a4e1ed6764bb725a1e5775e5b4aac2e4b43a717524696e305ff57  quake2-rogue-2.04/README
+  6a9088b8ae05045f134eef6ecebaea0d14a58a55381deb79d9d46c0af9ae0e29  quake2-rogue-2.05.tar.xz
+  cdee9eed60c399192297805c243aaae7f5cd6f07c842e0fbb0e4c0bd2d74d0bd  quake2-rogue-2.05/CHANGELOG
+  fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.05/LICENSE
+  0398412c218ec1c959cfd1803658f2a59a65ce659e22abda1870a281c86810da  quake2-rogue-2.05/README
 
-  5615c87db9d3a45c076db5dd04861090c146ba1b4f40238d79b8755df993a401  quake2-xatrix-2.05.tar.xz
+  b40222eb182f27c261ebab10bb50afcf7cfc9a4d8567e264c034904b3be4c05a  quake2-xatrix-2.06.tar.xz
+  1c9ecf8897fc020ea4d1ff247703a98502ecb63a5992f94e9a16ff1785ec2617  quake2-xatrix-2.06/CHANGELOG
+  08b18fa33e26976e9e60e2ae87d35d19aeea263d80e5c30c07d3a55c3ae37797  quake2-xatrix-2.06/LICENSE
+  23c0b241b23a63a09b39176162177597f92b130ee37d87115c4393003c58f032  quake2-xatrix-2.06/README
 
   e9011ba63be06b79c45000701ca6881c29a8a5bd49f56bf824988daac2e177a8  3.20_changes.txt
   3649016f324b334f1c4a55d7c20f4d30532f1727d9388bc1064fda191353f667  baseq2/maps.lst
