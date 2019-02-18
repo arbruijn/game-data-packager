@@ -225,7 +225,7 @@ class RpmPackaging(PackagingSystem):
             spec.write('%changelog\n')
             try:
                 login = os.getlogin()
-            except FileNotFoundError:
+            except (FileNotFoundError, OSError):
                 login = 'game-data-packager'
             spec.write('* %s %s@%s - %s-%s\n' %
                         (time.strftime("%a %b %d %Y", time.gmtime()),
