@@ -4,6 +4,8 @@ game-data-packager (64) UNRELEASED; urgency=medium
     - Update quake2-reckoning-data (xatrix) to 2.06 and
       quake2-groundzero-data (rogue) to 2.05, corresponding to
       yamagi-quake2 7.40 [smcv]
+  * New games:
+    - system-shock: add the CD-ROM version of System Shock [skitt]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 
