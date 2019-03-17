@@ -15,6 +15,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
       [smcv]
     - unreal, ut99 AppArmor profiles: Sync up with quake4 [smcv]
     - Move all AppArmor profiles to ./etc/apparmor.d [smcv]
+    - AppArmor: Combine quake4 and quake4smp profiles [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 
