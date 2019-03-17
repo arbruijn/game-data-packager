@@ -56,7 +56,7 @@
   /sys/devices/pci*/**/uevent r,
   /sys/devices/pci*/**/vendor r,
 
-  # Mesa
+  # Can be replaced by abstractions/mesa when we depend on apparmor >= 2.13
   owner @{HOME}/.cache/mesa_shader_cache/{,**} rwk,
 
   /usr/bin/xdg-open Cxr -> xdgopen,
