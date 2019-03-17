@@ -13,6 +13,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
       attachment, as per
       https://lists.ubuntu.com/archives/apparmor/2018-August/011791.html
       [smcv]
+    - unreal, ut99 AppArmor profiles: Sync up with quake4 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 
