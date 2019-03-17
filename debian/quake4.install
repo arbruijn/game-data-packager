@@ -1,4 +1,4 @@
-debian/apparmor.d/usr.lib.quake4.quake4.x86 etc/apparmor.d
+debian/tmp/etc/apparmor.d/usr.lib.quake4.quake4.x86
 usr/games/quake4
 usr/share/applications/quake4.desktop
 usr/share/games/game-data-packager-runtime/launch-quake4.json

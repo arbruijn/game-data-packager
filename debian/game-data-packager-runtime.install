@@ -1,4 +1,5 @@
-debian/tmp/etc/apparmor.d
+debian/tmp/etc/apparmor.d/usr.lib.unreal
+debian/tmp/etc/apparmor.d/usr.lib.ut99
 usr/games/doom2-masterlevels
 usr/share/applications/doom2-masterlevels.desktop
 usr/share/games/game-data-packager-runtime/confirm-binary-only.txt
