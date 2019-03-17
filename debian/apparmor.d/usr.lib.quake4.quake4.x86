@@ -5,7 +5,7 @@
 
 #include <tunables/global>
 
-/usr/lib/quake4/quake4.x86 flags=(complain) {
+profile quake4 /usr/lib/quake4/quake4.x86 flags=(complain) {
   #include <abstractions/X>
   #include <abstractions/audio>
   #include <abstractions/base>

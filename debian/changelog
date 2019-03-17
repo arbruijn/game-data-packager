@@ -7,8 +7,12 @@ game-data-packager (64) UNRELEASED; urgency=medium
   * New games:
     - system-shock: add the CD-ROM version of System Shock [skitt]
   * Internal changes:
-    AppArmor: Mark Mesa shader cache rules as obsoleted by apparmor 2.13
-    [smcv]
+    - AppArmor: Mark Mesa shader cache rules as obsoleted by apparmor 2.13
+      [smcv]
+    - AppArmor: Rename AppArmor profiles to decouple the name from the
+      attachment, as per
+      https://lists.ubuntu.com/archives/apparmor/2018-August/011791.html
+      [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 

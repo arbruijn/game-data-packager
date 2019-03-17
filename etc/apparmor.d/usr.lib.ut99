@@ -5,7 +5,7 @@
 
 #include <tunables/global>
 
-/usr/lib/ut99/System/*.bin flags=(complain) {
+profile ut99 /usr/lib/ut99/System/*.bin flags=(complain) {
   #include <abstractions/X>
   #include <abstractions/audio>
   #include <abstractions/base>

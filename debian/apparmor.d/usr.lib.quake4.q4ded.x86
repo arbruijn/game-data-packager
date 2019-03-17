@@ -5,7 +5,7 @@
 
 #include <tunables/global>
 
-/usr/lib/quake4/q4ded.x86 flags=(complain) {
+profile quake4-server /usr/lib/quake4/q4ded.x86 flags=(complain) {
   #include <abstractions/base>
   #include <abstractions/nameservice>
 

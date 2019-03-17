@@ -5,7 +5,7 @@
 
 #include <tunables/global>
 
-/usr/lib/unreal-*/System/*.bin flags=(complain) {
+profile unreal /usr/lib/unreal-*/System/*.bin flags=(complain) {
   #include <abstractions/X>
   #include <abstractions/audio>
   #include <abstractions/base>
