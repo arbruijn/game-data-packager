@@ -81,6 +81,27 @@ packages:
     license:
     - e1m8b.txt
 
+  doom-sigil-wad:
+    expansion_for: doom-wad
+    component: non-free
+    longname: "Doom: SIGIL"
+    copyright: © 2019 John Romero
+    wiki: SIGIL
+    engine:
+      deb: prboom-plus | boom-engine
+      fedora: prboom-plus
+    main_wads:
+      sigil.wad:
+        args: -iwad doom.wad -file %s sigil_compat.wad
+    install:
+    - sigil.wad
+    - sigil_compat.wad
+    activated_by:
+    - sigil.wad
+    - sigil_v1_1.zip
+    license:
+    - sigil.txt
+
 files:
   # full version
   doom.wad:
@@ -138,6 +159,15 @@ files:
     - e1m8b.wad
     - e1m8b.txt
 
+  sigil_v1_1.zip:
+    download: https://www.romerogames.ie/s/SIGIL_V1_1.zip
+    unpack:
+      format: zip
+    provides:
+    - sigil.wad
+    - sigil_compat.wad
+    - sigil.txt
+
 groups:
   documentation:
     doc: true
@@ -146,6 +176,7 @@ groups:
       684939    a2cbc904d3ea7648b973aac7c53e9685 manual.pdf
       3060      bf5b785186a42db65ecaed2a4758ba31 e1m4b.txt
       2967      c9b317110305e81f47f64f4fc443d4a0 e1m8b.txt
+      4915      dbc3cf6c1bad234b2aa292010d84e740 sigil.txt
   archives:
     group_members: |
       20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
@@ -154,6 +185,7 @@ groups:
       53043836  83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
       93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
       220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
+      3115330   9dcece46e1de87d90bcd2068408f7f74 sigil_v1_1.zip
 
   iwads:
     group_members: |
@@ -185,6 +217,8 @@ groups:
     group_members: |
       237271    ffce7f3a2e42ba779e211c4cf17fa591 e1m4b.wad
       566157    86e94729257b94f982dbe3e3a81e2679 e1m8b.wad
+      4525740   1fe9daa0e837c7452eb2f91aac2cc983 sigil.wad
+      4483345   c04912beab6aa82c114a19c976ec8c0d sigil_compat.wad
 
 sha1sums: |
   7742089b4468a736cadb659a7deca3320fe6dcbd doom.wad?1.9
@@ -210,5 +244,8 @@ sha1sums: |
   8693daabf58247c7d71a072430b31b4600f7a6c8 e1m8b.txt
   516cf84fdc85d76e0e36c8d25770344967c5cbef e1m8b.wad
   b66f68a15b8c8f02fd8d92a23040757eae706440 e1m8b.zip
+  1d95e599a1587d1130bf24356a73b817ac2c1b57 sigil.wad
+  60641c2519ba95565c714de09b1cf1358c4905fd sigil_compat.wad
+  3a0c0bacadb3e4aab10d6fec739723ef1532f5bc sigil_v1_1.zip
 ...
 # vim:set sw=2 sts=2 et:
