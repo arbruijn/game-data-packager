@@ -11,6 +11,19 @@ help_text: |
   by various individuals and chosen by an online poll on the
   Compet-N speedrunning contest website.
 
+  This package contains the six PWADs that Compet-N allows recording on:
+  * Alien Vendetta (2nd Ed.)
+  * The Classic Episode (1st Ed.)
+  * Hell Revealed
+  * Memento Mori
+  * Memento Mori II
+  * Requiem
+
+  Furthermore, it contains two supplemental PWADs that are very popular
+  among speedrunners and were at least once considered for addition:
+  * Hell Revealed II (Final Version)
+  * Scythe
+
   Old website:
     http://www.doom2.net/compet-n/index.cgi?action=pwads
   New Website: http://www.doom.com.hr/compet-n/
