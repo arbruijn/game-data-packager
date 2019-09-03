@@ -17,7 +17,7 @@ help_text: |
 
 packages:
   doom-compet-n-data:
-    # mostly, for 6 of 7 PWADS
+    # mostly, for 7 of 8 PWADS
     expansion_for_ext: doom2-wad
     recommends:
       - deb: "doom2-wad | freedoom"
@@ -34,6 +34,9 @@ packages:
       hr.wad:
          name: Hell Revealed
          args: -file %s hrmus.wad
+      hr2final.wad:
+         name: Hell Revealed II (Final Version)
+         args: -file %s
       mm.wad:
          name: Memento Mori
          args: -file %s mm11fix.wad mmmus.wad
@@ -84,6 +87,14 @@ files:
     - hr.wad
     - hrmus.wad
     - hr.txt
+
+  hr2final.zip:
+    download: http://doomedsda.us/lmps/586/hr2final.zip
+    unpack:
+      format: zip
+    provides:
+    - hr2final.txt
+    - hr2final.wad
 
   mm2.zip:
     download: http://doomedsda.us/lmps/675/mm2.zip
@@ -146,6 +157,7 @@ groups:
     1314027   6e114eee48f8f1427110f3e2baee5acf  class_ep.wad
     7027154   bb04d6c30c4bbee580063808828ea2da  hr.wad
     519357    b80ebf10d3504742faa756ff705375ee  hrmus.wad
+    6588096   dad338e1968aea4df05d465e864d78f3  hr2final.wad
     7825282   371e532847f2b9ae916db4dce76640d8  mm.wad
     170316    5328cd7178a98200d6030110b66eaba3  mm11fix.wad
     885387    4b5bc47f4c2af03874d8912dbb455e9b  mmmus.wad
@@ -163,6 +175,7 @@ groups:
       55068     c2ac69490620e311243e81f51389550e  av.txt
       3851      142b4911177490c66b4e7863d803e263  class_ep.txt
       2551      0333dcd59de7968fbe8101800ea74298  hr.txt
+      2461      f4e6319cd4c6d3114d2917224a9d045b  hr2final.txt
       2893      39879bc7be4164590bc697ac4a49778e  mm.txt
       1802      002600e8300d4cb04a68077303a93496  mm11fix.txt
       42580     8463b914bcb9263ab0a7d7aa9a577023  mm2.txt
@@ -174,6 +187,7 @@ groups:
     8577803   605f6ef1a4d509ae530120fe1c9ac1da  av_new.zip
     865847    a371abfc6c948e088cc653f26c54eb66  class_ep.zip
     2167267   207a853266f3f32e0d57b9d03aad891d  hr.zip
+    2405339   300e248dcd1eb23ea2fef3e58fc4d459  hr2final.zip
     2788343   7092a6a40dcad2aeb647783b939aba08  mm_allup.zip
     65968     7d6f1015c2ed11d920f3f7ae35239ba1  mm11fix.zip
     4243405   1bacb1013e2eae3c54fff4de97b90115  mm2.zip
@@ -195,6 +209,10 @@ sha1sums: |
   ee0b30bdae43e9d94c963e1bdd211e569bd4f53f  hr.wad
   798173017bd6e6dc2ceb2a0a3bd60b05387c8bea  hrmus.wad
   e6b164cba2c092fc768baebf51903a051b17b864  hr.txt
+
+  d529fffadd2ac852bcc646caaf1e005f10b03220  hr2final.zip
+  b0f01f03847b22d046aea2c2367be95b30998627  hr2final.wad
+  53a744f5e3f3e0e9b5ee1bf22dfc60f74aee0e42  hr2final.txt
 
   6059195ff4d3c9060860328eae638263ad429674  mm_allup.zip
   c576525bf15c6ea2b1b189feb4f016f66be936be  mm11fix.zip
