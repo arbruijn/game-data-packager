@@ -1,7 +1,7 @@
 ---
 longname: "Doom: Compet-N wads"
 franchise: Doom
-copyright: © 1995-2002 Various
+copyright: © 1995-2003 Various
 plugin: doom_common
 wiki: Compet-n
 fanmade: True
@@ -11,13 +11,26 @@ help_text: |
   by various individuals and chosen by an online poll on the
   Compet-N speedrunning contest website.
 
+  This package contains the six PWADs that Compet-N allows recording on:
+  * Alien Vendetta (2nd Ed.)
+  * The Classic Episode (1st Ed.)
+  * Hell Revealed
+  * Memento Mori
+  * Memento Mori II
+  * Requiem
+
+  Furthermore, it contains two supplemental PWADs that are very popular
+  among speedrunners and were at least once considered for addition:
+  * Hell Revealed II (Final Version)
+  * Scythe
+
   Old website:
     http://www.doom2.net/compet-n/index.cgi?action=pwads
   New Website: http://www.doom.com.hr/compet-n/
 
 packages:
   doom-compet-n-data:
-    # mostly, for 5 of 6 PWADS
+    # mostly, for 7 of 8 PWADS
     expansion_for_ext: doom2-wad
     recommends:
       - deb: "doom2-wad | freedoom"
@@ -34,6 +47,9 @@ packages:
       hr.wad:
          name: Hell Revealed
          args: -file %s hrmus.wad
+      hr2final.wad:
+         name: Hell Revealed II (Final Version)
+         args: -file %s
       mm.wad:
          name: Memento Mori
          args: -file %s mm11fix.wad mmmus.wad
@@ -45,6 +61,9 @@ packages:
       requiem.wad:
          name: Requiem
          args: -file %s req21fix.wad reqmus.wad
+      scythe.wad:
+         name: Scythe
+         args: -file %s
     install:
       - all wads
     doc:
@@ -81,6 +100,14 @@ files:
     - hr.wad
     - hrmus.wad
     - hr.txt
+
+  hr2final.zip:
+    download: http://doomedsda.us/lmps/586/hr2final.zip
+    unpack:
+      format: zip
+    provides:
+    - hr2final.txt
+    - hr2final.wad
 
   mm2.zip:
     download: http://doomedsda.us/lmps/675/mm2.zip
@@ -128,6 +155,14 @@ files:
     - requiem.txt
     - req21.txt
 
+  scythe.zip:
+    download: http://doomedsda.us/lmps/789/scythe.zip
+    unpack:
+      format: zip
+    provides:
+    - scythe.wad
+    - scythe.txt
+
 groups:
   all wads: |
     23819412  6006c3a370aa1dc0be04e0f3976f1ca4  av.wad
@@ -135,6 +170,7 @@ groups:
     1314027   6e114eee48f8f1427110f3e2baee5acf  class_ep.wad
     7027154   bb04d6c30c4bbee580063808828ea2da  hr.wad
     519357    b80ebf10d3504742faa756ff705375ee  hrmus.wad
+    6588096   dad338e1968aea4df05d465e864d78f3  hr2final.wad
     7825282   371e532847f2b9ae916db4dce76640d8  mm.wad
     170316    5328cd7178a98200d6030110b66eaba3  mm11fix.wad
     885387    4b5bc47f4c2af03874d8912dbb455e9b  mmmus.wad
@@ -144,6 +180,7 @@ groups:
     11464486  f5bdfb5a32ead6f8c642fc13555074de  requiem.wad
     571446    0991dc3c961d2848ce3ecbc79214c7d9  req21fix.wad
     855889    dee390a1a5f38a6d58697de1f27bd6f8  reqmus.wad
+    6215556   3131213a9413a604c5c160848ddb3d9d  scythe.wad
 
   all docs:
     doc: true
@@ -151,21 +188,25 @@ groups:
       55068     c2ac69490620e311243e81f51389550e  av.txt
       3851      142b4911177490c66b4e7863d803e263  class_ep.txt
       2551      0333dcd59de7968fbe8101800ea74298  hr.txt
+      2461      f4e6319cd4c6d3114d2917224a9d045b  hr2final.txt
       2893      39879bc7be4164590bc697ac4a49778e  mm.txt
       1802      002600e8300d4cb04a68077303a93496  mm11fix.txt
       42580     8463b914bcb9263ab0a7d7aa9a577023  mm2.txt
       27324     e06f0122fd47e609a03d7eb7f39fbd35  requiem.txt
       596       f8bdd24e0fc9037d4b030b3cccf10063  req21.txt
+      5093      8646b1ed2416d7eda90647e467528d36  scythe.txt
 
   downloadables: |
     8577803   605f6ef1a4d509ae530120fe1c9ac1da  av_new.zip
     865847    a371abfc6c948e088cc653f26c54eb66  class_ep.zip
     2167267   207a853266f3f32e0d57b9d03aad891d  hr.zip
+    2405339   300e248dcd1eb23ea2fef3e58fc4d459  hr2final.zip
     2788343   7092a6a40dcad2aeb647783b939aba08  mm_allup.zip
     65968     7d6f1015c2ed11d920f3f7ae35239ba1  mm11fix.zip
     4243405   1bacb1013e2eae3c54fff4de97b90115  mm2.zip
     375117    4c6313dc4b16db3c4feb0f80dcbffc22  mm2info.zip
     4187990   52df3782b73b326a8be480448bf56a45  requiem.zip
+    1890738   532abfd760e9af5e72a0f5d3a8ba0de1  scythe.zip
 
 sha1sums: |
   0a5c6df402c8170f20683ec09d8baf4b49812ab8  av_new.zip
@@ -181,6 +222,10 @@ sha1sums: |
   ee0b30bdae43e9d94c963e1bdd211e569bd4f53f  hr.wad
   798173017bd6e6dc2ceb2a0a3bd60b05387c8bea  hrmus.wad
   e6b164cba2c092fc768baebf51903a051b17b864  hr.txt
+
+  d529fffadd2ac852bcc646caaf1e005f10b03220  hr2final.zip
+  b0f01f03847b22d046aea2c2367be95b30998627  hr2final.wad
+  53a744f5e3f3e0e9b5ee1bf22dfc60f74aee0e42  hr2final.txt
 
   6059195ff4d3c9060860328eae638263ad429674  mm_allup.zip
   c576525bf15c6ea2b1b189feb4f016f66be936be  mm11fix.zip
@@ -203,4 +248,8 @@ sha1sums: |
   b2678ead7b8a9f800d63bb2af5a31a9642c425d5  reqmus.wad
   f4fb04430f203fc8c8bf1267685a354e0b525015  requiem.txt
   4a6fc7f8623632fff4eecf4eaac1874fab6e547d  req21.txt
+
+  adcfe05549b43074b875eec3145644f0bff6b639  scythe.zip
+  3ec1d6c5537f4204d48ce661182e7fbd044d5f6b  scythe.wad
+  421f6710e97aa1d298f41fefc5c8ef70b80b69bb  scythe.txt
 ...
