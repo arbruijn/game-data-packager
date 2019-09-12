@@ -167,7 +167,8 @@ class DoomTask(PackagingTask):
                     package.name)
 
             if 'args' in quirks:
-                args = quirks['args'] % main_wad
+                pwad = os.path.join('/', install_to, main_wad)
+                args = quirks['args'] % pwad
             elif package.expansion_for:
                 iwad = self.game.packages[package.expansion_for].only_file
                 assert iwad is not None, "Couldn't find %s's IWAD" % main_wad
