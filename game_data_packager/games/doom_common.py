@@ -118,6 +118,7 @@ class DoomTask(PackagingTask):
             engine = self.packaging.substitute(package.engine or self.game.engine,
                     package.name)
             engine = engine.split('|')[-1].strip()
+            engine = engine.split(maxsplit=1)[0]
             program = self.packaging.tool_for_package(engine)
 
             wad_base = os.path.splitext(main_wad)[0]
