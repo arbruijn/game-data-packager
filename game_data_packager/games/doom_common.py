@@ -29,6 +29,15 @@ from ..util import (copy_with_substitutions, mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+try:
+    from omg import WAD
+    from PIL import Image
+    have_omg = True
+except ImportError:
+    logger.warning('Unable to load omgifol and PIL modules. '
+        'No icons will get extracted from WAD files.')
+    have_omg = False
+
 def install_data(from_, to):
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
@@ -164,6 +173,34 @@ class DoomTask(PackagingTask):
 
             install_to = self.packaging.substitute(package.install_to,
                     package.name)
+
+            if have_omg:
+                wad_file = os.path.join(destdir,
+                    self.packaging.substitute(package.install_to, package.name).strip('/'),
+                    main_wad)
+                wad_obj = WAD(wad_file)
+                lump_obj = None
+                for lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
+                    try:
+                        lump_obj = wad_obj.graphics[lump]
+                        break
+                    except KeyError:
+                        continue
+                if lump_obj is not None:
+                    im = lump_obj.to_Image()
+                    w, h = im.size
+                    # maintain the proper 1.2:1 pixel aspect ratio
+                    im = im.resize((5 * w, 6 * h), Image.NEAREST)
+                    canvas = (256, 256)
+                    im.thumbnail(canvas, Image.ANTIALIAS)
+                    w, h = im.size
+                    icon = Image.new('RGBA', canvas)
+                    offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
+                    icon.paste(im, offset)
+                    pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
+                        'x'.join([str(x) for x in canvas]), 'apps')
+                    mkdir_p(pixdir)
+                    icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
 
             if 'args' in quirks:
                 args = quirks['args'] % main_wad
