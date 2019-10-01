@@ -5,6 +5,10 @@ game-data-packager (64) UNRELEASED; urgency=medium
       quake2-groundzero-data (rogue) to 2.05, corresponding to
       yamagi-quake2 7.40 [smcv]
     - Doom 1: SIGIL, brand new map by Romero [adetiste]
+    - Compet-N: add Hell Revealed II and Scythe [fabian]
+  * Bug fixes:
+    - Compet-N: list the included levels [fabian]
+    - Doom series: improve .desktop file generation [fabian]
   * New games:
     - system-shock: add the CD-ROM version of System Shock [skitt]
   * Internal changes:
@@ -18,6 +22,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
     - Move all AppArmor profiles to ./etc/apparmor.d [smcv]
     - AppArmor: Combine quake4 and quake4smp profiles [smcv]
     - d/salsa-ci.yml: Request standard CI on salsa.debian.org [smcv]
+    - Declare compliance with Debian Policy 4.4.1 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 
