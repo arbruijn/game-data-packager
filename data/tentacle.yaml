@@ -13,7 +13,6 @@ packages:
     provides: dayofthetentacle-data
     install:
     - any_monster_sound_file
-    - monster.sof
     - tentacle.000
     - tentacle.001
 
@@ -98,6 +97,7 @@ files:
     alternatives:
     - monster.sou
     - monster.sof
+    install_as: $alternative
 
 size_and_md5: |
   268965339 86ed80f36192937d9a38fa8e9fb48b84 monster.sou
