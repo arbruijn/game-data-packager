@@ -10,12 +10,9 @@ PYFLAKES3 := $(shell if [ -x /usr/bin/pyflakes3 ] ;  then echo pyflakes3 ; \
 
 png_from_xpm := $(patsubst ./data/%.xpm,./out/%.png,$(wildcard ./data/*.xpm))
 png_from_svg := $(patsubst ./data/%.svg,./out/%.png,$(filter-out ./data/quake1+2.svg,$(wildcard ./data/*.svg)))
-png       := $(png_from_xpm) $(png_from_svg) out/memento-mori.png
+png       := $(png_from_xpm) $(png_from_svg)
 simplified_svg := $(patsubst ./data/%.svg,./out/%.svg,$(filter-out ./data/quake1+2.svg,$(wildcard ./data/*.svg)))
-# We deliberately don't compress and install memento-mori{,-2}.svg because
-# they use features that aren't supported by librsvg, so they'd look wrong
-# in all GTK-based environments.
-svgz      := $(patsubst ./out/%.svg,./out/%.svgz,$(filter-out ./out/memento-mori-2.svg,$(simplified_svg)))
+svgz      := $(patsubst ./out/%.svg,./out/%.svgz,$(simplified_svg))
 in_yaml   := $(wildcard ./data/*.yaml)
 test_yaml   := $(wildcard ./tests/data/*.yaml)
 json_from_data := $(patsubst ./data/%.yaml,./out/vfs/%.json,$(in_yaml))
@@ -65,7 +62,7 @@ all: $(png) $(svgz) $(json_from_data) $(launcher_json) \
       $(copyright) $(dot_in) $(desktop) $(quake_icons) \
       $(json_from_tests) \
       out/bash_completion out/changelog.gz \
-      out/game-data-packager out/vfs.zip out/memento-mori-2.svg \
+      out/game-data-packager out/vfs.zip \
       out/tests/changelog.gz out/tests/vfs.zip out/tests/copyright
 
 configure.mk: configure game_data_packager/version.py
@@ -124,12 +121,6 @@ out/game-data-packager: run out/CACHEDIR.TAG
 
 $(simplified_svg): out/%.svg: data/%.svg out/CACHEDIR.TAG
 	inkscape --export-plain-svg=$@ $<
-
-out/memento-mori.svg: data/memento-mori-2.svg out/CACHEDIR.TAG
-	inkscape --export-plain-svg=$@ --export-id=layer1 --export-id-only $<
-
-out/memento-mori.png: out/memento-mori.svg
-	inkscape --export-png=$@ -w96 -h96 $<
 
 $(png_from_xpm): out/%.png: data/%.xpm out/CACHEDIR.TAG
 	convert $< $@
