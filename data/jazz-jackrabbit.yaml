@@ -1,6 +1,9 @@
 ---
 longname: Jazz Jackrabbit
 copyright: © 1994 Epic MegaGames
+engine:
+  generic: openjazz
+
 packages:
   jazz-jackrabbit-data:
     gog:
