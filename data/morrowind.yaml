@@ -45,12 +45,14 @@ packages:
     install:
       - Morrowind assets from unshield
       - Morrowind English GOTY assets from unshield
-      - Morrowind English GOTY videos
+      - Morrowind English videos
 
-      - Morrowind.bsa?en_goty
-      - Morrowind.esm?en_goty
-      - Morrowind.ini?en_goty
+      - Morrowind.bsa?en
+      - Morrowind.esm?en
+      - Morrowind.ini?en
       - Fx/REGN/rocks8.wav?morrowind
+    optional:
+      - Video/mw_menu.bik?en
 
   morrowind-en-plugins:
     expansion_for: morrowind-en-data
@@ -77,7 +79,7 @@ packages:
     install:
       - Morrowind assets from unshield
       - Morrowind English GOTY assets from unshield
-      - Morrowind English GOTY videos
+      - Morrowind English videos
       - Tribunal GOTY on-disc data
       - Tribunal GOTY sounds
       - Plugin files included in Tribunal
@@ -94,6 +96,7 @@ packages:
       - Vo/Misc/tr_almaend_4a.mp3?en
       - Vo/Misc/tr_almgreet1.mp3?en
       - Vo/Misc/tr_almgreet2.mp3?en
+      - Video/mw_menu.bik?en
 
   morrowind-tribunal-en-plugins:
     expansion_for: morrowind-tribunal-en-data
@@ -115,7 +118,7 @@ packages:
     install:
       - Morrowind assets from unshield
       - Morrowind English GOTY assets from unshield
-      - Morrowind English GOTY videos
+      - Morrowind English videos
       - Bloodmoon GOTY on-disc data
       - Bloodmoon GOTY data
 
@@ -123,6 +126,7 @@ packages:
       - Morrowind.esm?en_goty
       - Morrowind.ini?en_goty
       - Fx/REGN/rocks8.wav?morrowind
+      - Video/mw_menu.bik?en
 
   morrowind-bloodmoon-en-plugins:
     expansion_for: morrowind-bloodmoon-en-data
@@ -145,7 +149,7 @@ packages:
     install:
       - Morrowind assets from unshield
       - Morrowind English GOTY assets from unshield
-      - Morrowind English GOTY videos
+      - Morrowind English videos
       - Tribunal GOTY on-disc data
       - Tribunal GOTY sounds
       - Plugin files included in Tribunal
@@ -164,6 +168,7 @@ packages:
       - Vo/Misc/tr_almaend_4a.mp3?en
       - Vo/Misc/tr_almgreet1.mp3?en
       - Vo/Misc/tr_almgreet2.mp3?en
+      - Video/mw_menu.bik?en
 
   morrowind-complete-en-plugins:
     expansion_for: morrowind-complete-en-data
@@ -208,6 +213,12 @@ files:
     alternatives:
       - Morrowind.bsa?en_goty
       - Morrowind.bsa?tribunal_goty
+      - Morrowind.bsa?en_1.0
+
+  Morrowind.esm?en:
+    alternatives:
+      - Morrowind.bsa?en_goty
+      - Morrowind.bsa?en_1.0
 
   Morrowind.ini?en:
     distinctive_name: false
@@ -257,7 +268,7 @@ files:
 
   # smcv's English "Game of the Year" 4CD copy, CD 1
   # The disc also contains groups:
-  # - Morrowind English GOTY videos
+  # - Morrowind English videos
   data1.cab?en_goty:
     unpack:
       format: unshield
@@ -279,6 +290,31 @@ files:
       - Morrowind.bsa?en_goty
       - Morrowind.esm?en_goty
       - Morrowind.ini?en_goty
+      - Fx/REGN/rocks8.wav?morrowind
+
+  # zerker's English original release CD
+  data1.cab?en_1.0:
+    unpack:
+      format: unshield
+      groups:
+        - Fonts
+        - Music
+        - Sound
+        - Splash
+        # Morrowind.ini
+        - App Executables
+        # Morrowind.* (in Data_Files/)
+        - Data Files
+      other_parts:
+        - data1.hdr?en_1.0
+        - data2.cab?en_1.0
+    provides:
+      - Morrowind assets from unshield
+      - Morrowind English GOTY assets from unshield
+      - Morrowind.bsa?en_1.0
+      - Morrowind.esm?en_1.0
+      - Morrowind.ini?en_goty
+      - readme.txt?en_1.0
       - Fx/REGN/rocks8.wav?morrowind
 
   # adetiste's French copy
@@ -347,7 +383,7 @@ files:
     provides:
       - Morrowind assets from unshield
       - Morrowind English GOTY assets from unshield
-      - Morrowind English GOTY videos
+      - Morrowind English videos
       - Tribunal GOTY on-disc data
       - Tribunal GOTY sounds
       - Adamantium armor
@@ -372,6 +408,7 @@ files:
       - Vo/Misc/tr_almaend_4a.mp3?gog
       - Vo/Misc/tr_almgreet1.mp3?gog
       - Vo/Misc/tr_almgreet2.mp3?gog
+      - Video/mw_menu.bik?en
     unpack:
       format: innoextract
 
@@ -509,18 +546,21 @@ groups:
       6740293   bc13a9d547eca346510fc471ecd60677 data1.cab?en_construction_set
       9662742   5103b37a67672b2d3a44abf0d44574f7 data1.cab?en_goty
       2028548   a163b5711f58e94753b8fd92dfff4eba data1.cab?tribunal_goty
+      9661851   60ee053dd29bd55f80b6131a09760a31 data1.cab?en_1.0
       66758     d6b4a3fd888fa09135c5179cb3ace703 data1.hdr?bloodmoon_goty
       638593    369f1ad4ed5054f938f17f7dcf3384e4 data1.hdr?fr
       41826     389c67ebcae878c55f5470a7a56e5db7 data1.hdr?fr_construction_set
       41340     64c623848c3085ac1b83a61f2867b3af data1.hdr?en_construction_set
       639935    ae321ea74eeeb8f439f37cd274ac0a79 data1.hdr?en_goty
       90244     f77d4cc5d0fc581cf8b32fb279598bdb data1.hdr?tribunal_goty
+      639666    45f8ede1200c1c1c3daaaf668b077834 data1.hdr?en_1.0
       414714384 f01d88afe07e76ba52ee4051967097b9 data2.cab?bloodmoon_goty
       412776543 2a4f9cbb02f2847b07defbef3f9f71c2 data2.cab?fr
       8731813   3a264ac983f89d7897a1cb28df34b405 data2.cab?fr_construction_set
       8716725   e2ffcdd07dd2581998ef1c86ce36cd6e data2.cab?en_construction_set
       412800512 bfa110209eefb4988269acdf99162132 data2.cab?en_goty
       272404404 d9a160340cd6215cb7b4760b1ff84ee9 data2.cab?tribunal_goty
+      413382000 713f98503e78be78841580ff7868d741 data2.cab?en_1.0
       174668    c13b9c4d75de2f9a83642f46b91e9cbd ebartifact.zip
       623731    ab442adc8d8f168ddb078b208fa67eb1 entertainers.zip
       467884    ad7d03c715b190cdb95d0d6f21c76f4d firemoth1.1.zip
@@ -533,7 +573,9 @@ groups:
       118425318 f6b5657c5dcf77aa24a1f1ac39456834 Bloodmoon.bsa?bloodmoon_goty
       9631798   13f1de00f34c4df2fce9253b0356f5c5 Bloodmoon.esm?bloodmoon_goty
       310420368 d3167c6124c11bb75bc380c93266052c Morrowind.bsa?en_goty
+      310417476 203f95ef838a0ca39e020c2dd07c9477 Morrowind.bsa?en_1.0
       79837557  8bb62fbd41ce4563fa7961f03a5f43ee Morrowind.esm?en_goty
+      79821084  a452c29a968dd44857d0eb3ad6158358 Morrowind.esm?en_1.0
       24824     633f76484142abc219786acca14178d5 Morrowind.ini?en_goty
       26797     0c6d02d2fb18150b6e52623a8603b033 Morrowind.ini?gog
       64986032  5b0bb58ce1b6696a053802c39ca082e9 Tribunal.bsa?tribunal_goty
@@ -549,7 +591,14 @@ groups:
       2816      a1437a696689a594fd148fb89ef5e168 Textures/Tx_metal_strip_02.dds?tribunal
       43832     7df93620f60b1bbcf3192cec981d9e28 Textures/tx_rough_stone_wall.dds?tribunal
       4565686   a4af4712efd0a184c2a91305f5fde672 Tribunal.esm?bloodmoon_goty
+      
+      # English readme file variations that may or may not be useless
+      4267      6a506601f7cd1bbe7f0656d9386fbedd readme.txt?en_1.0
+      18247     fe9230ab070ae174be85685f38b84722 readme.txt?en_1.2
 
+      # Extra GOTY video not in original release
+      4952396   5d4d7add6ea22b3de7d537bec835e1ad Video/mw_menu.bik?en
+      
   Morrowind French licenses:
     license: true
     group_members: |
@@ -561,7 +610,7 @@ groups:
       13571     c4b72abb8da0881334c49f1add21e9a2 FAQ.pdf?fr
       2202883   d8f57b7be820d61dbb05fc64908e1b55 Manuel.pdf?fr
 
-  Morrowind English GOTY videos:
+  Morrowind English videos:
     group_members: |
       4649856   2fb2dac32d64da4d179a68e363ecdabc Video/bethesda logo.bik?en
       18432488  b7559410d0c5bc11d314a5fc62251cbb Video/mw_cavern.bik?en
@@ -569,7 +618,6 @@ groups:
       30084536  95419aa7b9f8260e5f5f88251fad7e3c Video/mw_end.bik?en
       25969988  ba044fb31586d7c1b0d63456659a60de Video/mw_intro.bik?en
       6807432   9dcea8bf8c607adaa2042cc762faff6c Video/mw_logo.bik?en
-      4952396   5d4d7add6ea22b3de7d537bec835e1ad Video/mw_menu.bik?en
 
   Morrowind French videos:
     group_members: |
@@ -53474,6 +53522,13 @@ sha1sums: |
   6cb430c9a8719c8594089866b88adef2b7d26181 Meshes/a/A_NordicIron_C_GND.nif
   5382eb6670038e23e1262e67c6f287157168b949 Meshes/a/A_NordicIron_C.nif
   d10174eaeea44a5565fc9f5ca88f22e428370707 Meshes/a/A_NordicIron_Helm.nif
+  7aeaa98270d3f73072971cf01a4a2903346dfb6a data1.cab?en_1.0
+  4bd8120663cbb7642c22aadae7c2a7c6293aab33 data1.hdr?en_1.0
+  90544950bc1a0f5046e0e18010524d3caad9e3da data2.cab?en_1.0
+  83f63885edbdb03be69faa9628b2c719bd0cadd7 Morrowind.bsa?en_1.0
+  692251a9ca09535631748a9bb6e3408210678f2e Morrowind.esm?en_1.0
+  ca9a54bc81bf3e09b3ed3904056112ab74e9fcd4 readme.txt?en_1.0
+  458b7c490b7bf873fb125beb3c8fbce288a0c382 readme.txt?en_1.2
 
 sha256sums: |
   4ecafebe44990a7c4e67d410957f2ce263c4b23d03fbc2e2c05695818ff76780 AreaEffectArrows.esp
@@ -74590,5 +74645,12 @@ sha256sums: |
   30ddcc79fb89601668598f9adc96d1db0fee7e5a530b25c596a534f63cccbdf0 Meshes/a/A_NordicIron_C_GND.nif
   5efdd30155bf32775f7a9da3ffbd02745973e7851e317e24b44b3034767300a6 Meshes/a/A_NordicIron_C.nif
   88255ba4c2230176d08c04517abc8139925cb747d7050543f3db952d405e71f8 Meshes/a/A_NordicIron_Helm.nif
+  6deb3713a9b952673bfc6b3ecad6df4f7a945c4a3e127f102fc0d92158639aa3 data1.cab?en_1.0
+  70f89a38a93e25459dbd22770a86d1aee7956d0f18a7e0d5a436d17b4b3f1e10 data1.hdr?en_1.0
+  e82e955e522bce9a752fb966064231b4cef0b8492998f3c7404dff3054122db6 data2.cab?en_1.0
+  e05b83e1157e849b4210eaddb1fe2318446f9f107f78e83b768eee38de2cca43 Morrowind.bsa?en_1.0
+  00ff29bb3943dc6599c785406476c022f223b9fafc7655e311937073b9a26c36 Morrowind.esm?en_1.0
+  6b7634082fc1884708e521dff878c8187509d3217a0285eed7b71061748a064e readme.txt?en_1.0
+  5b3aac38a412fffe34dbe0c8a05db649756f7df6a411eb1e7f20e984ac2ac5db readme.txt?en_1.2
 
 ...
