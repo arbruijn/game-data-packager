@@ -33,6 +33,17 @@ packages:
     - refcard.pdf
     - readme.txt
 
+  descent2-vertigo-data:
+    expansion_for: descent2-data
+    longname: "Descent II: The Vertigo Series"
+    copyright: © 1996 Parallax Software Corporation
+
+    install_to: $assets/d2x-rebirth
+    install:
+    - vertigo assets
+    doc:
+    - readme.txt
+
 files:
   readme.txt?demo:
     doc: true
@@ -47,6 +58,7 @@ files:
 
   readme.txt:
     alternatives:
+    - readme.txt?1.2
     - readme.txt?1.1
     - readme.txt?1.1private_label
     - readme.txt?gog
@@ -91,9 +103,6 @@ files:
   manual.pdf:
     look_for: [manual.pdf,descent2.pdf]
 
-  # is this even neded or the engine can cope with
-  # all files in same directory ?
-  # like most ScummVM sub-engines
   descent2.dem:
     install_as: demos/descent2.dem
   d2-2plyr.hog:
@@ -104,6 +113,10 @@ files:
     install_as: missions/d2chaos.hog
   d2chaos.mn2:
     install_as: missions/d2chaos.mn2
+  d2x.hog:
+    install_as: missions/d2x.hog
+  d2x.mn2:
+    install_as: missions/d2x.mn2
 
 groups:
   archives: |
@@ -117,6 +130,8 @@ groups:
     2292566   e14ea49e03f58622244a25c680e1b6dd d2demo.hog
     2800295   a68ed63e074468f38bfad88382741a5a d2demo.pig
     88065     ab80e41750af684992cb2e066bb67856 readme.txt?demo
+  vertigo documentation: |
+    60160     d1c9c8d5914e87c8ae387b3ef363cd7b readme.txt?1.2
   original documentation: |
     60327     fb089e6d5bc40f7649789c71427c39b2 readme.txt?1.1
     60380     e2df3653eaa52a5adb986f14e18c3433 readme.txt?1.1private_label
@@ -148,6 +163,15 @@ groups:
     4931752   b18a27d1ef0dd04aebbbf818c430a578 groupa.pig
     4926111   d2a2f49892935395592bb56ae1a0f21e ice.pig
     4833463   4722f02a4c5bfb3b17fe8da8d4141191 water.pig
+  vertigo assets: |
+    6076634   c8925d2bc5c72ab9baf4b9d86cbfcca8 d2x-h.mvl
+    2010458   5e42094875d92f502af28b926280d80e d2x-l.mvl
+    4371791   a908ef519d68870e26945f04e9575dc6 d2x.hog
+    408       1ec88bed3edffe2fa9378ad25d37c645 d2x.mn2
+    172112    19e66f88e969123cf33d68d172a9d4ba hoard.ham
+    435804    555034f944e49539a7fdf67c4cc2c37d missions/panic.hog
+    174       8ffbc2abf06488172fa82522ae1d7152 missions/panic.mn2
+  
   stubbed files: |
     1         7fc56270e7a70fa81a5935b72eacbe29 readme.txt?stub
     1         7fc56270e7a70fa81a5935b72eacbe29 intro-h.mvl?stub
@@ -200,6 +224,14 @@ sha1sums: |
   1874f70353680a803811a5ff2cce949e3f5d5076  water.pig
   d33934e3034091073828f74859f39a71b118532c  setup_descent_1_2.exe
   eb6eb7d551721f3215ad376509e53701ba2dac94  setup_descent2_2.1.0.10.exe
+  e04995cd04bd75024156b094968f84ab8dc23c7a  d2x-h.mvl
+  2d391af492f86f285ad0126a7acb4501921e5545  d2x-l.mvl
+  c6ad7c7f5b052b1be346edebdcd1673d5797755b  d2x.hog
+  4951910d16e1765c647acfafb077c0d8063e4473  d2x.mn2
+  9c68072b154d7e135bd8beb0a544cd4da4cde603  hoard.ham
+  90bbf31be2e4f220a4ac623c48b48a10eb89e448  missions/panic.hog
+  830ab8aed668b3485e17c08afa24fc55dd7cc56c  missions/panic.mn2
+  611213e42ecf7e77d9cbee289ee22918a8c7cf02  readme.txt?1.2
 
 sha256sums: |
   8c6e2d43ba88166d17759d90e3817edd0c3ef0a33861ef35a51a8cd4db89c892  d2demo.dem
@@ -229,4 +261,12 @@ sha256sums: |
   601c0374f3f2c86c77621315bdd371c0c86abf956b5e50bf6673747df71990f1  robots-l.mvl
   de88ead87dcb32f16936b3e2a08b81a2248440f29e6f8be0c4c3a5f9fe4b63c1  water.pig
   622e130554a0442332071b0f866c4bf4e769b0cc8ed96419140f956d83291864  setup_descent_1_2.exe
+  2b5c1f1d3c20cebbbe3d109c0ab3f3bc916c70d5b45ec4292c1d5bda54deaa42  d2x-h.mvl
+  8701b8878b7d72a642199c52d73dfffda095f81e2efdaab0baa98403cabe583e  d2x-l.mvl
+  97a4433833ec1f2fbdd2becc144a1e9726ca78b1210a71a49ddbec6182665fe6  d2x.hog
+  42d1c04c96f4dad7e8d03a6fdf342ac9ccd22672c0db5886f965638bd325764d  d2x.mn2
+  dcdc777daaa02a56cbba885c18d242414525e900644f7b9bca990ce0f2b734ae  hoard.ham
+  04864cbeefcf304a89dff96232e768400b9426bad7dc0e08e7bdb971780a3cee  missions/panic.hog
+  059c02d1632c3b706b464b1a14e5a2d7b7711e18c1be579e884158703a25ab88  missions/panic.mn2
+  9c93e4dc80a552bec3fdead712d9b8e1a41ae2e5f3dc25206c5cdb92d90386a0  readme.txt?1.2
 ...
