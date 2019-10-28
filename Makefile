@@ -5,6 +5,7 @@ runtimedir := ${gamedatadir}/game-data-packager-runtime
 PYFLAKES3 := $(shell if [ -x /usr/bin/pyflakes3 ] ;  then echo pyflakes3 ; \
                    elif [ -x /usr/bin/pyflakes3k ] ; then echo pyflakes3k ; \
                    elif [ -x /usr/bin/python3-pyflakes ] ; then echo python3-pyflakes ; \
+                   elif [ -x /usr/bin/pyflakes-3 ] ; then echo /usr/bin/pyflakes-3 ; \
                    else ls -1 /usr/bin/pyflakes-python3.* | tail -n 1 ; \
                     fi)
 
