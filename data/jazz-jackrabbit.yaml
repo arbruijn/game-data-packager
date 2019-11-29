@@ -28,6 +28,8 @@ packages:
       - licenses hh95
     optional:
       - licenses hh95 opt
+    symlinks:
+      $assets/jazz-jackrabbit-hh95/jazz-jackrabbit: usr/games/OpenJazz
 
 files:
   setup_jazz_jackrabbit_2.0hf_(16882).exe:
