@@ -3,9 +3,9 @@ game-data-packager (64) UNRELEASED; urgency=medium
   * New games:
     - system-shock: add the CD-ROM version of System Shock [skitt]
   * New languages and versions:
-    - Update quake2-reckoning-data (xatrix) to 2.06 and
-      quake2-groundzero-data (rogue) to 2.05, corresponding to
-      yamagi-quake2 7.40 [smcv]
+    - Update quake2-reckoning-data (xatrix) to 2.07 and
+      quake2-groundzero-data (rogue) to 2.06, corresponding to
+      yamagi-quake2 7.41 [smcv]
     - Doom 1: SIGIL, brand new map by Romero [adetiste]
     - Compet-N: add Hell Revealed II and Scythe [fabian]
     - Jazz Jackrabbit: add support for original CD release by splitting
