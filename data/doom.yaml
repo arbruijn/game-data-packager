@@ -84,21 +84,72 @@ packages:
   doom-sigil-wad:
     expansion_for: doom-wad
     component: non-free
-    longname: "Doom: SIGIL"
+    longname: "Doom: SIGIL (Episode 5)"
+    copyright: © 2019 John Romero
+    wiki: SIGIL
+    engine:
+      deb: crispy-doom (>= 5.6.1)
+      fedora: crispy-doom (>= 5.6.1)
+    install:
+    - sigil.wad
+    activated_by:
+    - sigil.wad
+    - sigil_v1_21.zip
+    license:
+    - sigil.txt
+
+  doom-sigil-music:
+    expansion_for: doom-sigil-wad
+    component: non-free
+    longname: "Doom: SIGIL (MP3 soundtrack for Episode 5)"
+    copyright: © 2019 Buckethead
+    wiki: SIGIL
+    engine:
+      deb: crispy-doom (>= 5.6.1)
+      fedora: crispy-doom (>= 5.6.1)
+    main_wads:
+      sigil_shreds.wad:
+        args: -iwad doom.wad -file sigil.wad %s
+    install:
+    - sigil_shreds.wad
+    activated_by:
+    - sigil_shreds.wad
+    license:
+    - sigil.txt
+
+  doom-sigil-compat-wad:
+    expansion_for: doom-wad
+    component: non-free
+    longname: "Doom: SIGIL (Episode 3 replacement)"
     copyright: © 2019 John Romero
     wiki: SIGIL
     engine:
       deb: prboom-plus | boom-engine
       fedora: prboom-plus
-    main_wads:
-      sigil.wad:
-        args: -iwad doom.wad -file %s sigil_compat.wad
     install:
-    - sigil.wad
     - sigil_compat.wad
     activated_by:
-    - sigil.wad
-    - sigil_v1_1.zip
+    - sigil_compat.wad
+    - sigil_v1_21.zip
+    license:
+    - sigil.txt
+
+  doom-sigil-compat-music:
+    expansion_for: doom-sigil-compat-wad
+    component: non-free
+    longname: "Doom: SIGIL (MP3 soundtrack for Episode 3 replacement)"
+    copyright: © 2019 Buckethead
+    wiki: SIGIL
+    engine:
+      deb: prboom-plus | boom-engine
+      fedora: prboom-plus
+    main_wads:
+      sigil_shreds_compat.wad:
+        args: -iwad doom.wad -file sigil_compat.wad %s
+    install:
+    - sigil_shreds_compat.wad
+    activated_by:
+    - sigil_shreds_compat.wad
     license:
     - sigil.txt
 
@@ -159,14 +210,34 @@ files:
     - e1m8b.wad
     - e1m8b.txt
 
-  sigil_v1_1.zip:
-    download: https://www.romerogames.ie/s/SIGIL_V1_1.zip
+  sigil_v1_21.zip:
+    download: https://www.romerogames.ie/s/SIGIL_v1_21.zip
     unpack:
       format: zip
     provides:
-    - sigil.wad
-    - sigil_compat.wad
-    - sigil.txt
+    - sigil_v1_21.wad?1.21
+    - sigil_compat_v1_21.wad?1.21
+    - sigil_v1_21.txt?1.21
+
+  sigil.txt:
+    alternatives:
+    - sigil.txt?1.0
+    - sigil.txt?1.1
+    - sigil_v1_21.txt?1.21
+
+  sigil.wad:
+    alternatives:
+    - sigil.wad?1.0
+    - sigil.wad?1.1
+    - sigil_v1_2.wad?1.2
+    - sigil_v1_21.wad?1.21
+
+  sigil_compat.wad:
+    alternatives:
+    - sigil_compat.wad?1.0
+    - sigil_compat.wad?1.1
+    - sigil_compat_v1_2.wad?1.2
+    - sigil_compat_v1_21.wad?1.21
 
 groups:
   documentation:
@@ -176,7 +247,9 @@ groups:
       684939    a2cbc904d3ea7648b973aac7c53e9685 manual.pdf
       3060      bf5b785186a42db65ecaed2a4758ba31 e1m4b.txt
       2967      c9b317110305e81f47f64f4fc443d4a0 e1m8b.txt
-      4915      dbc3cf6c1bad234b2aa292010d84e740 sigil.txt
+      4161      25fe608528d58a34c3e6ec24f0469ff3 sigil.txt?1.0
+      4915      dbc3cf6c1bad234b2aa292010d84e740 sigil.txt?1.1
+      5030      b9f7622bc7cf7b0c3f67274d74b0f4ce sigil_v1_21.txt?1.21
   archives:
     group_members: |
       20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
@@ -185,7 +258,7 @@ groups:
       53043836  83c57e05fc407ec3c20459d78a564519 setup_doom_3_bfg_1.14_(13452)_(g)-2.bin
       93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
       220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
-      3115330   9dcece46e1de87d90bcd2068408f7f74 sigil_v1_1.zip
+      3250888   a8a21362cc0e4edb3b3a0648723d47fd sigil_v1_21.zip
 
   iwads:
     group_members: |
@@ -217,8 +290,16 @@ groups:
     group_members: |
       237271    ffce7f3a2e42ba779e211c4cf17fa591 e1m4b.wad
       566157    86e94729257b94f982dbe3e3a81e2679 e1m8b.wad
-      4525740   1fe9daa0e837c7452eb2f91aac2cc983 sigil.wad
-      4483345   c04912beab6aa82c114a19c976ec8c0d sigil_compat.wad
+      4473686   f53ffc4fb89e966839bb8d20c632819a sigil.wad?1.0
+      4525740   1fe9daa0e837c7452eb2f91aac2cc983 sigil.wad?1.1
+      4639917   427ca995600970abcd2efcc684a64c88 sigil_v1_2.wad?1.2
+      4640210   743d6323cb2b9be24c258ff0fc350883 sigil_v1_21.wad?1.21
+      4468256   a775262ca0e423468196803b71a57a43 sigil_compat.wad?1.0
+      4483345   c04912beab6aa82c114a19c976ec8c0d sigil_compat.wad?1.1
+      4633831   9285e9cc2dbd87d238baab37d700c644 sigil_compat_v1_2.wad?1.2
+      4634157   573f3f178c76709f512089ed15484391 sigil_compat_v1_21.wad?1.21
+      162146269 b424dcf46ae55a496c34ac37cce32646 sigil_shreds.wad
+      162146269 343faa815928c58faa08939a4502d5d2 sigil_shreds_compat.wad
 
 sha1sums: |
   7742089b4468a736cadb659a7deca3320fe6dcbd doom.wad?1.9
@@ -244,8 +325,19 @@ sha1sums: |
   8693daabf58247c7d71a072430b31b4600f7a6c8 e1m8b.txt
   516cf84fdc85d76e0e36c8d25770344967c5cbef e1m8b.wad
   b66f68a15b8c8f02fd8d92a23040757eae706440 e1m8b.zip
-  1d95e599a1587d1130bf24356a73b817ac2c1b57 sigil.wad
-  60641c2519ba95565c714de09b1cf1358c4905fd sigil_compat.wad
-  3a0c0bacadb3e4aab10d6fec739723ef1532f5bc sigil_v1_1.zip
+  5718c140d05702d585a3b086ab742ef6bc8be242 sigil.txt?1.0
+  208fa2731c17368196b8ac81988c6b1e757c7c2a sigil.txt?1.1
+  4b2eadb3288a996e786669cfc16e7d4e5e104682 sigil_v1_21.txt?1.21
+  5e5241f49f0dbb7a6f6df3d46b494c1e163a2c53 sigil.wad?1.0
+  1d95e599a1587d1130bf24356a73b817ac2c1b57 sigil.wad?1.1
+  ca88fa5749e494af5a757866c14008c305428ab6 sigil_v1_2.wad?1.2
+  e2efdf379e1383c4e15c03de89063361897cd459 sigil_v1_21.wad?1.21
+  c7b52480221678f96daf8b8c34d08e05a4591704 sigil_compat.wad?1.0
+  60641c2519ba95565c714de09b1cf1358c4905fd sigil_compat.wad?1.1
+  90e02ee6fd023f6d62a64d71c05c4f00a841e7bd sigil_compat_v1_2.wad?1.2
+  b5e68950820b3a0385375dbace81376e73568207 sigil_compat_v1_21.wad?1.21
+  efdc3b2255a50b1b058ac609044cbd5e36029bc4 sigil_shreds.wad
+  42a5034d76a4effb4a26194dbb90d6ee859e8374 sigil_shreds_compat.wad
+  2eadbf82dc03e4aab9403ef7137a2c1007547328 sigil_v1_21.zip
 ...
 # vim:set sw=2 sts=2 et:
