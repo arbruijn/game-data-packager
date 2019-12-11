@@ -30,6 +30,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
     - d/salsa-ci.yml: Request standard CI on salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.4.1 [smcv]
     - Add pyflakes-3 as a possible name for pyflakes [adetiste]
+    - Use debhelper-compat 12 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 

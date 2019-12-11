@@ -11,7 +11,7 @@ Uploaders:
 Build-Depends:
  bash-completion,
  dbus,
- debhelper (>= 11~),
+ debhelper-compat (= 12),
  dh-apparmor,
  dh-python,
  imagemagick,
@@ -30,6 +30,8 @@ Vcs-Browser: https://salsa.debian.org/games-team/game-data-packager
 Homepage: https://wiki.debian.org/Games/GameDataPackager
 
 Package: game-data-packager
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  dpkg (>= 1.19.0) | fakeroot,
  python3-debian,
@@ -226,6 +228,8 @@ Description: Installer for game data files
 
 Package: etqw
 Architecture: i386
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  etqw-bin | game-data-packager (>= 44),
  game-data-packager-runtime (>= ${source:Version}),
@@ -249,6 +253,8 @@ Description: science-fiction-themed multiplayer first person shooter
 
 Package: etqw-server
 Architecture: i386
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  adduser,
  etqw-bin | game-data-packager (>= 44),
@@ -282,6 +288,8 @@ Description: dedicated server for Enemy Territory: Quake Wars
  Quake Wars" installation or DVD.
 
 Package: game-data-packager-runtime
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  gir1.2-gtk-3.0,
  gir1.2-pango-1.0,
@@ -315,6 +323,8 @@ Description: Launcher for proprietary games
 
 Package: quake
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
  quake-registered | quake-shareware | game-data-packager,
@@ -350,6 +360,8 @@ Description: classic gothic/horror-themed first person shooter
 
 Package: quake-server
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  adduser,
  lsb-base (>= 3.0-6),
@@ -367,6 +379,8 @@ Description: classic first person shooter - server and init script
 
 Package: quake2
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
  quake2-full-data | quake2-demo-data | game-data-packager (>= 34),
@@ -395,6 +409,8 @@ Description: classic science-fiction-themed first person shooter
 
 Package: quake2-server
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  adduser,
  lsb-base (>= 3.0-6),
@@ -416,6 +432,8 @@ Description: dedicated server for Quake II
 
 Package: quake3
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
  ioquake3,
@@ -441,6 +459,8 @@ Description: Quake III Arena menu entry and launcher scripts
 
 Package: quake3-server
 Architecture: all
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  adduser,
  ioquake3-server,
@@ -462,6 +482,8 @@ Description: Quake III Arena dedicated server launcher scripts
 
 Package: quake4
 Architecture: i386
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
  quake4-bin | game-data-packager (>= 43),
@@ -484,6 +506,8 @@ Description: science-fiction-themed first person shooter
 
 Package: quake4-server
 Architecture: i386
+Pre-Depends:
+ ${misc:Pre-Depends},
 Depends:
  adduser,
  lsb-base (>= 3.0-6),
