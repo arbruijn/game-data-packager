@@ -1,4 +1,4 @@
-game-data-packager (64) UNRELEASED; urgency=medium
+game-data-packager (64) unstable; urgency=medium
 
   * New games:
     - system-shock: add the CD-ROM version of System Shock [skitt]
@@ -36,7 +36,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
     - Add pyflakes-3 as a possible name for pyflakes [adetiste]
     - Use debhelper-compat 12 [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 11 Dec 2019 09:39:37 +0000
 
 game-data-packager (63) unstable; urgency=medium
 
