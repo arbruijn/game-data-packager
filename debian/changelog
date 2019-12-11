@@ -1,16 +1,22 @@
 game-data-packager (64) UNRELEASED; urgency=medium
 
+  * New games:
+    - system-shock: add the CD-ROM version of System Shock [skitt]
   * New languages and versions:
     - Update quake2-reckoning-data (xatrix) to 2.06 and
       quake2-groundzero-data (rogue) to 2.05, corresponding to
       yamagi-quake2 7.40 [smcv]
     - Doom 1: SIGIL, brand new map by Romero [adetiste]
     - Compet-N: add Hell Revealed II and Scythe [fabian]
+    - Jazz Jackrabbit: add support for original CD release by splitting
+      Holiday Hare '95 into a separate package [Ryan Armstrong]
+    - Morrowind: add support for original CD release [Ryan Armstrong]
   * Bug fixes:
     - Compet-N: list the included levels [fabian]
+    - Day of the Tentacle: install monster.sof as monster.sof,
+      not as monster.sou [Ryan Armstrong]
     - Doom series: improve .desktop file generation [fabian]
-  * New games:
-    - system-shock: add the CD-ROM version of System Shock [skitt]
+    - Jazz Jackrabbit: recommend openjazz engine [adetiste]
   * Internal changes:
     - AppArmor: Mark Mesa shader cache rules as obsoleted by apparmor 2.13
       [smcv]
@@ -23,6 +29,7 @@ game-data-packager (64) UNRELEASED; urgency=medium
     - AppArmor: Combine quake4 and quake4smp profiles [smcv]
     - d/salsa-ci.yml: Request standard CI on salsa.debian.org [smcv]
     - Declare compliance with Debian Policy 4.4.1 [smcv]
+    - Add pyflakes-3 as a possible name for pyflakes [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 10 Feb 2019 16:11:38 +0000
 
