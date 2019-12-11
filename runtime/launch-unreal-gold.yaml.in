@@ -21,11 +21,6 @@ copy_into_dot_directory:
   - System/*.ini
 edit_unreal_ini:
   System/UnrealLinux.ini:
-    once:
-      # Debian Games Team policy: games start windowed
-      - section: SDLDrv.SDLClient
-        replace_key:
-          StartupFullscreen: "False"
     always:
       - section: Core.System
         append_unique:

@@ -17,6 +17,10 @@ game-data-packager (64) UNRELEASED; urgency=medium
       not as monster.sou [Ryan Armstrong]
     - Doom series: improve .desktop file generation [fabian]
     - Jazz Jackrabbit: recommend openjazz engine [adetiste]
+    - Unreal: Stop switching to windowed mode for new installations.
+      This is contrary to Games Team policy, but avoids a bug in the
+      proprietary game engine that can result in the mouse pointer getting
+      stuck in one corner of the window (Closes: #941381) [smcv]
   * Internal changes:
     - AppArmor: Mark Mesa shader cache rules as obsoleted by apparmor 2.13
       [smcv]
