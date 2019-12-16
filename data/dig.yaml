@@ -131,6 +131,19 @@ files:
     - manual.pdf
     - refcard.pdf
 
+  setup_the_dig_1.0_(20270).exe:
+    other_parts:
+      - setup_the_dig_1.0_(20270)-1.bin
+    unpack:
+      format: innoextract
+    provides:
+    - shared assets
+    - gog fonts
+    - english version
+    - video/digtxt.trs?gogen
+    - manual.pdf
+    - refcard.pdf
+
   gog_the_dig_1.0.0.5.deb:
     unpack:
       format: deb
@@ -144,6 +157,17 @@ files:
     - end user license agreement.txt
 
   gog_the_dig_2.0.0.7.sh:
+    unpack:
+      format: zip
+    provides:
+    - shared assets
+    - gog fonts
+    - english version
+    - video/digtxt.trs?gogen
+    - manual.pdf
+    - refcard.pdf
+
+  the_dig_en_gog_2_20100.sh:
     unpack:
       format: zip
     provides:
@@ -390,7 +414,10 @@ groups:
   33854     f13cfbbe5ae7b4292a8a8b1950d4f24a end user license agreement.txt
   485628672 22aa49f3373c9ed06d1f5ac5be999c61 gog_the_dig_1.0.0.5.deb
   489276720 a36bda23af447deb5013780669a04a0c setup_the_dig_2.0.0.3.exe
+  750072    71f8cb93caf67657debf4f0abc8d601d setup_the_dig_1.0_(20270).exe
+  562372503 21793f666f8d6bfa6b5f8ef0aa342b6b setup_the_dig_1.0_(20270)-1.bin
   547767766 02c04df6f81fb9b30c6622948e9f1c6e gog_the_dig_2.0.0.7.sh
+  566922170 0fd830de17757f78dc9865dd7c06c785 the_dig_en_gog_2_20100.sh
   476657032 9ccda57af1f03305a92598fcf59ae9e8 gog_the_dig_german_1.0.0.6.deb
   479717400 b8d70800590ac81e3f985cff1ce01925 setup_the_dig_german_2.0.0.3.exe
   243358    9d8a140cc98d1e0aaa6c96f222b9f851 manual.pdf?es
