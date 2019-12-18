@@ -77,6 +77,31 @@ files:
     - tbllist
     - manual.pdf
 
+  setup_simon_the_sorcerer_2_1.0_(19607).exe:
+    unpack:
+      format: innoextract
+      # Not quite true, but it allows one to extract data
+      language: en-US
+    provides:
+    - gsptr30
+    - icon.dat
+    - simon2.gme
+    - simon2.wav
+    - stripped.txt
+    - tbllist
+    - manual.pdf
+
+  simon_the_sorcerer_2_en_gog_1_19763.sh:
+    unpack:
+      format: zip
+    provides:
+    - gsptr30
+    - icon.dat
+    - simon2.gme
+    - simon2.wav
+    - stripped.txt
+    - tbllist
+
   setup_simon_the_sorcerer2_german_2.0.0.8.exe:
     unpack:
       format: innoextract
@@ -122,6 +147,8 @@ size_and_md5: |
   95859384  bb5948a86a9325d07ad7052026b09546 setup_simon_the_sorcerer2_2.0.0.8.exe
   83972280  5f932204478b7cadac6af1f60cfcb7ed setup_simon_the_sorcerer2_german_2.0.0.8.exe
   99196984  c286c48020ed8f697dc763e3176dc86c setup_simon_the_sorcerer2_french_2.1.0.26.exe
+  172800073 87bb19d60d3943d4cdfaed7afca4a562 simon_the_sorcerer_2_en_gog_1_19763.sh
+  323079784 5c988857892e7334e6a2cde8526c7531 setup_simon_the_sorcerer_2_1.0_(19607).exe
 
 sha1sums: |
   06eed4eb0056984ca3fff57ba07568e535424dfd  gsptr30
@@ -144,4 +171,6 @@ sha1sums: |
   bf87d673daf44f9f58da799805e7999dad8940bf  setup_simon_the_sorcerer2_2.0.0.8.exe
   6b95dbb2b7418d4f042b97e6b54e3fa7a88a8e00  setup_simon_the_sorcerer2_german_2.0.0.8.exe
   1f9bb5a42a0988d220b121f599cc6008d7d5ebf4  setup_simon_the_sorcerer2_french_2.1.0.26.exe
+  3e22e5e9143175aedd3c16947b33a0ca33bcf853  simon_the_sorcerer_2_en_gog_1_19763.sh
+  8f3a79cb0a0713e9924bdffa0142b077680bbac9  setup_simon_the_sorcerer_2_1.0_(19607).exe
 ...
