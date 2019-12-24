@@ -1,3 +1,16 @@
+game-data-packager (65) UNRELEASED; urgency=medium
+
+  * New languages and versions:
+    - Doom 1: Sigil v1.2 and v1.21 (!3) [fabian]
+  * Bug fixes:
+    - Doom games: Extract icons from WAD files using omgifol and PIL
+      (!3) [fabian]
+    - Doom 1: Attempt to properly split up the four available Sigil PWADs
+      (!2) [fabian]
+    - Spear of Destiny: Remove obsolete mirrors [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Tue, 24 Dec 2019 16:15:18 +0000
+
 game-data-packager (64) unstable; urgency=medium
 
   * New games:
