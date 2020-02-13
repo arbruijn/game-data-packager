@@ -51,6 +51,16 @@ files:
   newspaper.pdf:
     look_for: [newspaper.pdf,'Zak McKracken - The National Inquisitor.pdf']
 
+  zak_mckracken_and_the_alien_mindbenders_en_gog_2_20099.sh:
+    unpack:
+      format: zip
+    provides:
+    - cd assets
+    - some CD rip
+    - hintbook.pdf
+    - manual.pdf
+    - newspaper.pdf
+
   setup_zak_mckracken_and_the_alien_mindbenders_2.0.0.4.exe:
     unpack:
       format: innoextract
@@ -275,6 +285,7 @@ groups:
   gog packages: |
     115291112 54d4930d5f323b59a3f5c476aaf562ef setup_zak_mckracken_and_the_alien_mindbenders_2.0.0.4.exe
     114791308 bb376b6ced8156dd3b5882ee4fe0e278 gog_zak_mckracken_and_the_alien_mindbenders_1.0.0.4.deb
+    136547306 eb144295c6387b71ac2e78986067ba30 zak_mckracken_and_the_alien_mindbenders_en_gog_2_20099.sh
     39427797  14c8db83774a2e7917861785104b19ec hintbook.pdf
     1981322   950df4519868ff03b5122974f4001a2a manual.pdf
     1435323   be4cc7f79dd2ae6f9577075e29c91467 newspaper.pdf
@@ -404,6 +415,7 @@ sha1sums: |
 
   9eafbbc21e61746fdeecfb74ca0889e2b955ef7a  setup_zak_mckracken_and_the_alien_mindbenders_2.0.0.4.exe
   7cf3f8359e5d202a11116bed9757c91b5c64eb4a  gog_zak_mckracken_and_the_alien_mindbenders_1.0.0.4.deb
+  a394476312f654ffc793254a68570db81ca85c12  zak_mckracken_and_the_alien_mindbenders_en_gog_2_20099.sh
   57abbc43aa44575555f8cdc6a7d5a5a13991fe7c  hintbook.pdf
   227e61a9485eb8339f9e1ad6554754fc8f7467b4  manual.pdf
   5c0675a5902e20c1f5caae36fc5096f39bebb30a  newspaper.pdf
