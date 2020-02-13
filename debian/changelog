@@ -2,6 +2,12 @@ game-data-packager (65) UNRELEASED; urgency=medium
 
   * New languages and versions:
     - Doom 1: Sigil v1.2 and v1.21 (!3) [fabian]
+    - Descent 2: Vertigo Series expansion (!8) [Ryan Armstrong]
+    - The Dig: new GOG archives (!9) [Dmitry Eremin-Solenikov]
+    - Simon the Sorcerer 1 and 2: new GOG archives (!11)
+      [Dmitry Eremin-Solenikov]
+    - Zak McKracken and the Alien Mindbenders: new GOG archive (!10)
+      [Dmitry Eremin-Solenikov]
   * Bug fixes:
     - Doom games: Extract icons from WAD files using omgifol and PIL
       (!3) [fabian]
