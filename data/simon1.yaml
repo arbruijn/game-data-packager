@@ -158,6 +158,41 @@ files:
     #- tbllist
     - manual.pdf
 
+  setup_simon_the_sorcerer_1.0_(19666).exe:
+    unpack:
+      format: innoextract
+      # Not quite true, but it allows one to extract data
+      language: en-US
+    provides:
+    - icon.dat
+    - simon.gme
+    - simon.wav
+    - tbllist
+    - sfx
+    - dos - shared
+    - dos - english
+    - gamepc?dos
+    - music
+    - stripped.txt?dos
+    #- tbllist
+    - manual.pdf
+
+  simon_the_sorcerer_en_gog_1_19763.sh:
+    unpack:
+      format: zip
+    provides:
+    - gamepc
+    - icon.dat
+    - simon.gme
+    - simon.wav
+    - tbllist
+    - sfx
+    - dos - shared
+    - dos - english
+    - gamepc?dos
+    - music
+    - stripped.txt?dos
+
   setup_simon_the_sorcerer_german_2.0.0.18.exe:
     unpack:
       format: innoextract
@@ -219,6 +254,8 @@ groups:
   164042    d24556783be25d45fba6a1d147ace991 manual.pdf?fr
   91153476  298f453852f4b057e80e255ad713d32e setup_simon_the_sorcerer.exe
   103370464 cf6a001535597291a86409446be133bd setup_simon_the_sorcerer_2.0.0.18.exe
+  371583752 f4bb0af2ba5b505d3cb47f89442fd635 setup_simon_the_sorcerer_1.0_(19666).exe
+  254334277 34868443db89032f920b8f2bfe24bd2d simon_the_sorcerer_en_gog_1_19763.sh
   96465664  7c9b52b7523e0c2f9eae9cb5efb1f0ef setup_simon_the_sorcerer_german_2.0.0.18.exe
   98388440  322f56d9e9fe2914f35d6b3a8e9fc3a8 setup_simon_the_sorcerer_spanish_2.0.0.18.exe
   96960264  f1646365f71e46c83f8a399e228706c3 setup_simon_the_sorcerer_french_2.1.0.21.exe
@@ -849,8 +886,10 @@ groups:
 sha1sums: |
   05ef24a6ce88f2ac12d566e1b32e92deac273888  setup_simon_the_sorcerer.exe
   159d290c6e1ba7a642652eb50fa26fbcd77c48d3  setup_simon_the_sorcerer_2.0.0.18.exe
+  e4d71f9ca1e8ea9289faba8d1d6bc3918792080d  setup_simon_the_sorcerer_1.0_(19666).exe
   a71e559d251c020da4467717b59bb8addf811c22  setup_simon_the_sorcerer_german_2.0.0.18.exe
   e38e278b60911562831330a0a089740fdbeea186  setup_simon_the_sorcerer_spanish_2.0.0.18.exe
   9a7f8186a57d49231eb6efa0f14797cd535c15be  setup_simon_the_sorcerer_french_2.1.0.21.exe
   6840d691399724b59cffd8a1e7392e24f15c54f0  setup_simon_the_sorcerer_italian_2.0.0.18.exe
+  d4e2f1508dad2aace2ed123382cb593995b9380b  simon_the_sorcerer_en_gog_1_19763.sh
 ...
