@@ -14,6 +14,8 @@ game-data-packager (65) UNRELEASED; urgency=medium
     - Doom 1: Attempt to properly split up the four available Sigil PWADs
       (!2) [fabian]
     - Spear of Destiny: Remove obsolete mirrors [adetiste]
+  * Internal changes:
+    - Declare compliance with Debian Policy 4.5.0 [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Tue, 24 Dec 2019 16:15:18 +0000
 
