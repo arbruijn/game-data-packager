@@ -59,6 +59,14 @@ files:
     - ega assets
     - ticketcodes.gif
 
+  setup_police_quest_-_in_pursuit_of_the_death_angel_2.000_(28044).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - vga assets
+    - ega assets
+    - ticketcodes.gif
+
   PQ1VGA.ZIP:
     download: http://www.sierrahelp.com/Files/Patches/PoliceQuest/PQ1VGA.ZIP
     unpack:
@@ -116,9 +124,10 @@ groups:
  default: |
   108869    74ef734d4f82d733cb8a0dbbe5f79cfc ticketcodes.gif
   19972128  0bd2633d491cc9f9b1078e29975e8973 setup_police_quest_vga_2.1.0.10.exe
+  19883416  d5c516afb7421280d94043c658a55535 setup_police_quest_-_in_pursuit_of_the_death_angel_2.000_(28044).exe
   23306     ae16790bf725d6f4474ae0a7760e918a PQ1VGA.ZIP
 
 sha1sums: |
   79d8b6fe8f59fb3144ccf2430b67044f79abca70  setup_police_quest_vga_2.1.0.10.exe
-
+  f802af893d4fc5eea64b9a7d1b309350f59e4984  setup_police_quest_-_in_pursuit_of_the_death_angel_2.000_(28044).exe
 ...

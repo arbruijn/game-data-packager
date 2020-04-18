@@ -47,6 +47,20 @@ files:
     - readme.txt
     - wanted.jpg
 
+  setup_police_quest_2_-_vengeance_1._002_(28044).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - patch.000
+    - patch.101
+    - resource.001
+    - resource.002
+    - resource.003
+    - resource.map
+    - pq2map.txt
+    - readme.txt
+    - wanted.jpg
+
 size_and_md5: |
   3504      0d497d58027a7960ac24d43c1849ec87 patch.000
   800       026cc6fb3968224e6c91e3274c49fbdc patch.101
@@ -59,6 +73,7 @@ size_and_md5: |
   32731     1e666cf3b4f1ae720d9f39ed40a1f7be readme.txt
   83287     229e382e0614f11bf5991797c69b1f95 wanted.jpg
   15090984  43571add6ac69b59bde2af96d7c01fd8 setup_police_quest2_2.1.0.10.exe
+  13816464  3f55b92ea92d548af587e762386b5d13 setup_police_quest_2_-_vengeance_1._002_(28044).exe
 
 sha1sums: |
   b0f0c4a344b1b1c762758079c35c50d27a3191f4  patch.000
@@ -69,5 +84,5 @@ sha1sums: |
   6156624362d191b6e1d9a1a8bab27c8c4aba8eb5  resource.map
 
   3d01d554249879b80137c9e4186897a5b8d51c07  setup_police_quest2_2.1.0.10.exe
+  21a16f371d71ad657e14d24e8144509a08362c0b  setup_police_quest_2_-_vengeance_1._002_(28044).exe
 ...
-
