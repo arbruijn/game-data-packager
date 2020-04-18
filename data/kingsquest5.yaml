@@ -54,6 +54,12 @@ files:
     provides:
     - assets
 
+  setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+
 groups:
   assets: |
     9960      ea3ef2d5afe9252a6b1f9224c720ad4a 0.scr
@@ -87,6 +93,7 @@ groups:
   gog archives: |
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     66756232  8512167c7f4f5bf9b3e76d4ff58f8c57 setup_kings_quest5_2.1.0.18.exe
+    88717104  eab7547aab3b31c431d4a36eba0b55fb setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe
 
 sha1sums: |
   9941094d4b310dcc74b93f59cd055ed6fe9b9786  0.scr
@@ -113,5 +120,6 @@ sha1sums: |
 
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   383d04730cb9fbbc168686b04efd6e66dc26b1ce  setup_kings_quest5_2.1.0.18.exe
+  561f660dd27c45b86b55146465cf75a248498140  setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe
 ...
 

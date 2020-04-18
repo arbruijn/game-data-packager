@@ -32,6 +32,13 @@ files:
     - assets
     - manual.pdf
 
+  setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
 groups:
   assets: |
     390       d3d17b77b3b3cd13246749231d9473cd logdir
@@ -47,6 +54,7 @@ groups:
   gog archives: |
     16447803  df5045d1f5b1b1ed3626bfc9673fab7a setup_kings_quest_1_2_3.exe
     15641688  1787139bab215f27e09aed48b5b9887d setup_kings_quest3_2.1.0.16.exe
+    25498240  0444e63ff412d608ec7c1d2bbc198d0e setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe
     2175266   02cc410606a44150dc0c168f27c137df manual.pdf
 
 sha1sums: |
@@ -57,5 +65,6 @@ sha1sums: |
 
   437c29cf0c21a551a0bdfe6c0be614492096afe0  setup_kings_quest_1_2_3.exe
   c8a725ed29cdff5d965bf673740e29fd7fa2391c  setup_kings_quest3_2.1.0.16.exe
+  91b46ab934943536fee9e3f6860896cb6fcf08b0  setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe
   bf86d78a0c794ea30da7180183c0b21367cf13d6  manual.pdf
 ...

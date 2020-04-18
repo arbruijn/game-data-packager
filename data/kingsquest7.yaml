@@ -26,9 +26,17 @@ files:
     - assets
     - manual.pdf
 
+  setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
 groups:
   archives: |
     281947296 c60550f831b8bccefd112428fca5d962 setup_kings_quest7_2.1.0.24.exe
+    349888520 6f6c326f0bb1ac6f3375376aa004110c setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe
   doc:
     doc: true
     group_members: |
@@ -81,7 +89,9 @@ sha1sums: |
 
   9c36636ed9527e566b05119685ffd4a60c5b3314 manual.pdf
   d026741b8c133fd366b5e96b33813b9233af7cda setup_kings_quest7_2.1.0.24.exe
+  7bae17d9a78d1326eb33737c04447fd081fb289c setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe
 
 sha256sums: |
   2fd9795e73a27df91f72159c98770847bbc88f38afd142f153b0693e9ab1c1a5 setup_kings_quest7_2.1.0.24.exe
+  629e1b1936164a5b5640c6c4eb344f0d6428f62e57c8767bd387138dedddffac setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe
 ...

@@ -40,10 +40,20 @@ files:
     - kq6cd
     - manual.pdf
 
+  setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - disk2
+    - kq6cd
+    - manual.pdf
+
 groups:
   default: |
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     257288336 6da5e0cd12fd5f87fa1942c2b5d214ea setup_kings_quest6_2.1.0.18.exe
+    303268496 b9662c03112be4ba0d6be223f2a02f2a setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe
     4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
     7         fd30617b81e46074ac3cfad1133eba2c disk2
     9         a18b828becfb3d3436f417bad7ba1890 kq6cd
@@ -187,5 +197,6 @@ sha1sums: |
 
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   93cc1f3778073843c2cdf031ba5cbaeccbf84800  setup_kings_quest6_2.1.0.18.exe
+  55eceb22db159a6760ae21c4963c555479ddaf26  setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe
 ...
 
