@@ -33,6 +33,13 @@ files:
     - assets
     - manual.pdf
 
+  setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
   KQ4(KQ4FIX).zip:
     download: http://www.sierrahelp.com/Files/Patches/KingsQuest/KQ4(KQ4FIX).zip
     unpack:
@@ -56,6 +63,7 @@ groups:
     4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     20631744  ff066aeba1f7fe7ffb78a97d06b7e867 setup_kings_quest4_2.1.0.18.exe
+    29409384  547c339e13ba0036b2bdc2abe2d64463 setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe
 
 sha1sums: |
   600dbc40ed731f359c0fddcc90f70d7ecd0e4be3  resource.001
@@ -67,4 +75,5 @@ sha1sums: |
   3ea3e6a9b9ba90a4297a8ad0049aa5e5dd2bcbbb  view.997
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   213e12ed5709a118586573dbe44388f9bc1ba087  setup_kings_quest4_2.1.0.18.exe
+  e74ab9c6bfbd0226c9aab555c8610ec500e111ed  setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe
 ...
