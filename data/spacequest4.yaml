@@ -72,6 +72,13 @@ files:
     - windows version
     - manual.pdf
 
+  setup_space_quest_4_-_roger_wilco_and_the_time_rippers_1.0_(20240).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - windows version
+    - manual.pdf
+
 groups:
  windows version: |
   2846      588ebf5e4572bf34d73b111bc39d621e 335.hep
@@ -134,6 +141,7 @@ groups:
  gog archives: |
   536147110 d1909145d2b4007b25c27c4afbb3feac setup_space_quest.exe
   83374312  6196c966b24eefa7141ac8259a031868 setup_space_quest4_2.1.0.15.exe
+  113472800 6777176bb31bc53be0547eded3467ed6 setup_space_quest_4_-_roger_wilco_and_the_time_rippers_1.0_(20240).exe
   5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
 
 sha1sums: |
@@ -163,6 +171,7 @@ sha1sums: |
 
   2a2ce2807ad71675dd5c2d2fbcf87def8d54dfee  setup_space_quest.exe
   001efda7f6508546e351df57349d558267b1a7b9  setup_space_quest4_2.1.0.15.exe
+  cc320eb03ce08db505ddda937eff6a4ef42f62cd setup_space_quest_4_-_roger_wilco_and_the_time_rippers_1.0_(20240).exe
   55267358d2ac997af65914cafe6f312d19aa46c2  335.hep
   9996b4296687eb98c2649bfc50a297de100266d8  335.scr
   d2dfaba29fe3971b8fe2a792ea69f58cfbdb15de  390.hep

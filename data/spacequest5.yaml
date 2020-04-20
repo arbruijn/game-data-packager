@@ -68,6 +68,17 @@ files:
     - version
     - manual.pdf
 
+  setup_space_quest_5_-_the_next_mutation_1.04_(20240).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - shared assets
+    - english version
+    - 119.scr
+    - 335.scr
+    - version
+    - manual.pdf
+
   SQ5PAT.ZIP:
     download:
       # originally from
@@ -201,6 +212,7 @@ groups:
  gog archives: |
   536147110 d1909145d2b4007b25c27c4afbb3feac setup_space_quest.exe
   25912808  60a386865e46194fd4f917be819a91c7 setup_space_quest5_2.1.0.15.exe
+  72318736  a95c61e1a9ab6772a1a233dbf96b7ca0 setup_space_quest_5_-_the_next_mutation_1.04_(20240).exe
   5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
 
  original archives: |
@@ -304,6 +316,7 @@ groups:
 sha1sums: |
   2a2ce2807ad71675dd5c2d2fbcf87def8d54dfee  setup_space_quest.exe
   c1e24045f2818429adff50acb9a56cc32a856690  setup_space_quest5_2.1.0.15.exe
+  81cc946460e6b116c26251e672be3f2d4054c477  setup_space_quest_5_-_the_next_mutation_1.04_(20240).exe
   3b21ba5410e75ddf25042d3873a9f12cfd9470ad  100.v56
   b0a9dfeba06ee810603d41d58ac2b608cde7ca40  1004.v56
   83a174f100879ce279d32f2cfb36133ee46de428  1006.v56
