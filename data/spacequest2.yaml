@@ -32,6 +32,13 @@ files:
     - assets
     - manual.pdf
 
+  setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - manual.pdf
+
 groups:
   assets: |
     426       28add5125484302d213911df60d2aded logdir
@@ -49,6 +56,7 @@ groups:
     5456095   91185d0d657338941a177cb5f6a7c2f3 manual.pdf
     18505218  6ab36bf35f920828cdcb3f3b83156572 setup_space_quest_1_2_3.exe
     22222176  96eff8bcba39afb2b2d0154598ad961d setup_space_quest2_2.1.0.16.exe
+    28225200  4f38133414eb0a2364544796c16891cf setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe
 
 sha1sums: |
   698adf61f0d28d02d438536795cf07d75b7dfa7e  logdir
@@ -63,4 +71,5 @@ sha1sums: |
   1fe5b92e25729c60672afba30adc2aef8c0ee836  manual.pdf
   d70598bc1145062b5e6d2d5a844a7959e17e11d3  setup_space_quest_1_2_3.exe
   3207cc4264d6842368bbf26ed1094564487f6dd8  setup_space_quest2_2.1.0.16.exe
+  c2446b38457104c209a32af03501dc7a719b4078  setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe
 ...

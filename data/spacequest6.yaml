@@ -77,9 +77,16 @@ files:
     provides:
     - assets
 
+  setup_space_quest_6_-_roger_wilco_in_the_spinal_frontier_1.0_(20240).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+
 groups:
   archives: |
     462669648 943a1b901a4f83e27baef6508c135568 setup_space_quest6_2.1.0.14.exe
+    538040144 598654cb69867633ae8638698413204b setup_space_quest_6_-_roger_wilco_in_the_spinal_frontier_1.0_(20240).exe
   licenses:
     license: true
     group_members: |
@@ -172,6 +179,7 @@ groups:
     308278    9a6e512ddaabeb874681a2672b79e9bc bitmap/shuttle1.bmp
     308278    fccb2c913fb071e3b01b5ff20b0a397d bitmap/sunset1.bmp
 
-sha1sums:
+sha1sums: |
   1e7bb730b138aced084d7c89462fe40daa72c3dd setup_space_quest6_2.1.0.14.exe
+  740bbe6813bfc9cc5a5e0cf297b08d47545c6fe0 setup_space_quest_6_-_roger_wilco_in_the_spinal_frontier_1.0_(20240).exe
 ...
