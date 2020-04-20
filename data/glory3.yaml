@@ -30,9 +30,17 @@ files:
     - assets
     - quest for glory 3 - manual.pdf
 
+  setup_quest_for_glory_3_-_wages_of_war_1.1_(28045).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - quest for glory 3 - manual.pdf
+
 groups:
   gog archives: |
     25614792  672133d913ed3656503d494afd07bffc setup_quest_for_glory3_2.1.0.34.exe
+    21355176  35e60df32ed7cf43c30ce79058ce8981 setup_quest_for_glory_3_-_wages_of_war_1.1_(28045).exe
     2487968   c8ab302b69c3e4a3f298d4c28b82883d quest for glory 3 - manual.pdf
   assets: |
     250       1b70067861c60a6c3793eb3482c2dc3d 28.hep
@@ -127,4 +135,5 @@ groups:
 
 sha1sums: |
   ff22dcad2525bd4ae2c0098dfabb2e6f0ea28e6f  setup_quest_for_glory3_2.1.0.34.exe
+  eb5c9c1fc0129b7332ee2b6eb87e55c92c43f1e0  setup_quest_for_glory_3_-_wages_of_war_1.1_(28045).exe
 ...

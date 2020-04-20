@@ -47,6 +47,14 @@ files:
     - assets vga
     - quest for glory 1 - manual.pdf
 
+  setup_quest_for_glory_-_so_you_want_to_be_a_hero_2.00_(28045).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets ega
+    - assets vga
+    - quest for glory 1 - manual.pdf
+
 groups:
   assets ega: |
     79181     087a2a7de8b3ffe6b3207fc0c87db779 resource.000?ega
@@ -133,8 +141,10 @@ groups:
     7         01869a900e47bcf330c4c17d5b7e5a4d version
   gog archives: |
     29357000  3fcf599a0bcb174f1816c9f2742dc9a5 setup_quest_for_glory_vga_2.1.0.33.exe
+    25323856  9d594548de96ececa198c08b6b15dd16 setup_quest_for_glory_-_so_you_want_to_be_a_hero_2.00_(28045).exe
     3901146   dc977e03d3fc743c2716830550d5f5d6 quest for glory 1 - manual.pdf
 
 sha1sums: |
   0c19078e61b49ee8e3a89648df9f580d4d2711e9  setup_quest_for_glory_vga_2.1.0.33.exe
+  4a543283df4cb3fcad5be792f21f8069fa8d2d48 setup_quest_for_glory_-_so_you_want_to_be_a_hero_2.00_(28045).exe
 ...
