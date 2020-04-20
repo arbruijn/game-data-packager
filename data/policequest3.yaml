@@ -39,6 +39,14 @@ files:
     - pq3_map_color.jpg
     - pq3pen.bmp
 
+  setup_police_quest_3_-_the_kindred_1.00_(28044).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - pq3_map_color.jpg
+    - pq3pen.bmp
+
   PQ3PENT.ZIP:
     download: http://www.sierrahelp.com/Files/Patches/PoliceQuest/PQ3PENT.ZIP
     unpack:
@@ -80,9 +88,10 @@ groups:
   72862     e6d58c020b4da9da8ddb026b274b95ce pq3_map_color.jpg
   65078     443726b38bcd15b772a1a5e4358cbe45 pq3pen.bmp
   18718736  25b5dc1b66999f414740f8fa34c7a30c setup_police_quest3_2.1.0.10.exe
+  18137464  ffc267113de2f8645af100a84f45c94c setup_police_quest_3_-_the_kindred_1.00_(28044).exe
   5067      5541fd54d666004d2642ad8900e6d81b PQ3PENT.ZIP
 
 sha1sums: |
   d29365a858d7bccd1aea3d7582f00f2c9c1f35d1  setup_police_quest3_2.1.0.10.exe
+  3154872cd5c540aebbca9ae45fe42d704b902138  setup_police_quest_3_-_the_kindred_1.00_(28044).exe
 ...
-
