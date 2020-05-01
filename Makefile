@@ -121,13 +121,13 @@ out/game-data-packager: run out/CACHEDIR.TAG
 	install run out/game-data-packager
 
 $(simplified_svg): out/%.svg: data/%.svg out/CACHEDIR.TAG
-	inkscape --export-plain-svg=$@ $<
+	inkscape --export-plain-svg --export-filename=$@ $<
 
 $(png_from_xpm): out/%.png: data/%.xpm out/CACHEDIR.TAG
 	convert $< $@
 
 $(png_from_svg): out/%.png: data/%.svg out/CACHEDIR.TAG
-	inkscape --export-png=$@ -w96 -h96 $<
+	inkscape --export-filename=$@ -w 96 -h 96 $<
 
 $(svgz): out/%.svgz: out/%.svg
 	gzip -nc $< > $@
@@ -136,7 +136,8 @@ out/quake.svg: data/quake1+2.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake-256']" < $< > out/tmp/quake.svg
 	inkscape \
 		--export-area-page \
-		--export-plain-svg=$@ \
+		--export-plain-svg \
+		--export-filename=$@ \
 		out/tmp/quake.svg
 	rm -f out/tmp/quake.svg
 
@@ -144,7 +145,8 @@ out/quake-%.svg: out/tmp/recolour-%.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake-256']" < $< > out/tmp/quake-$*.svg
 	inkscape \
 		--export-area-page \
-		--export-plain-svg=$@ \
+		--export-plain-svg \
+		--export-filename=$@ \
 		out/tmp/quake-$*.svg
 	rm -f out/tmp/quake-$*.svg
 
@@ -152,7 +154,8 @@ out/quake2.svg: data/quake1+2.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake2-256']" < $< > out/tmp/quake2.svg
 	inkscape \
 		--export-area-page \
-		--export-plain-svg=$@ \
+		--export-plain-svg \
+		--export-filename=$@ \
 		out/tmp/quake2.svg
 	rm -f out/tmp/quake2.svg
 
@@ -160,7 +163,8 @@ out/quake4.svg: data/quake1+2.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake4-256']" < $< > out/tmp/quake4.svg
 	inkscape \
 		--export-area-page \
-		--export-plain-svg=$@ \
+		--export-plain-svg \
+		--export-filename=$@ \
 		out/tmp/quake4.svg
 	rm -f out/tmp/quake4.svg
 
@@ -168,7 +172,8 @@ out/quake2-%.svg: out/tmp/recolour-%.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake2-256']" < $< > out/tmp/quake2-$*.svg
 	inkscape \
 		--export-area-page \
-		--export-plain-svg=$@ \
+		--export-plain-svg \
+		--export-filename=$@ \
 		out/tmp/quake2-$*.svg
 	rm -f out/tmp/quake2-$*.svg
 
@@ -257,7 +262,7 @@ $(patsubst %,out/%/quake.png,$(quake_layer_sizes)): out/%/quake.png: data/quake1
 		--export-height=$* \
 		--export-id=layer-quake-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake-armagon.png,$(quake_layer_sizes)): out/%/quake-armagon.png: out/tmp/recolour-armagon.svg out/CACHEDIR.TAG
@@ -268,7 +273,7 @@ $(patsubst %,out/%/quake-armagon.png,$(quake_layer_sizes)): out/%/quake-armagon.
 		--export-height=$* \
 		--export-id=layer-quake-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake-dissolution.png,$(quake_layer_sizes)): out/%/quake-dissolution.png: out/tmp/recolour-dissolution.svg out/CACHEDIR.TAG
@@ -279,7 +284,7 @@ $(patsubst %,out/%/quake-dissolution.png,$(quake_layer_sizes)): out/%/quake-diss
 		--export-height=$* \
 		--export-id=layer-quake-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake2.png,$(quake_layer_sizes)): out/%/quake2.png: data/quake1+2.svg out/CACHEDIR.TAG
@@ -290,7 +295,7 @@ $(patsubst %,out/%/quake2.png,$(quake_layer_sizes)): out/%/quake2.png: data/quak
 		--export-height=$* \
 		--export-id=layer-quake2-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake4.png,16 22 32): out/%/quake4.png: data/quake1+2.svg out/CACHEDIR.TAG
@@ -301,7 +306,7 @@ $(patsubst %,out/%/quake4.png,16 22 32): out/%/quake4.png: data/quake1+2.svg out
 		--export-height=$* \
 		--export-id=layer-quake4-32 \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake4.png,48 256): out/%/quake4.png: data/quake1+2.svg out/CACHEDIR.TAG
@@ -312,7 +317,7 @@ $(patsubst %,out/%/quake4.png,48 256): out/%/quake4.png: data/quake1+2.svg out/C
 		--export-height=$* \
 		--export-id=layer-quake4-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake2-reckoning.png,$(quake_layer_sizes)): out/%/quake2-reckoning.png: out/tmp/recolour-reckoning.svg out/CACHEDIR.TAG
@@ -323,7 +328,7 @@ $(patsubst %,out/%/quake2-reckoning.png,$(quake_layer_sizes)): out/%/quake2-reck
 		--export-height=$* \
 		--export-id=layer-quake2-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-groundzero.png: out/tmp/recolour-groundzero.svg out/CACHEDIR.TAG
@@ -334,7 +339,7 @@ $(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-gro
 		--export-height=$* \
 		--export-id=layer-quake2-$* \
 		--export-id-only \
-		--export-png=$@ \
+		--export-filename=$@ \
 		$<
 
 $(launcher_json): out/launch-%.json: out/launch-%.yaml

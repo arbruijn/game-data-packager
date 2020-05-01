@@ -16,6 +16,7 @@ game-data-packager (65) UNRELEASED; urgency=medium
     - Spear of Destiny: Remove obsolete mirrors [adetiste]
   * Internal changes:
     - Declare compliance with Debian Policy 4.5.0 [smcv]
+    - Build with Inkscape 1.0 [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Tue, 24 Dec 2019 16:15:18 +0000
 
