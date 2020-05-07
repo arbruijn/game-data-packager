@@ -9,6 +9,7 @@ packages:
   hoyle-book1-data:
     longname: "Hoyle's Official Book of Games: Volume 1"
     copyright: © 1989 Sierra
+    gameid: hoyle1
     install:
     - hoyle.set
     - name.set
@@ -18,6 +19,7 @@ packages:
   hoyle-book2-data:
     longname: "Hoyle's Official Book of Games: Volume 2"
     copyright: © 1990 Sierra
+    gameid: hoyle2
     install:
     - resource.001?book2
     - resource.002?book2
@@ -28,6 +30,7 @@ packages:
     longname: "Hoyle's Official Book of Games: Volume 3"
     copyright: © 1992 Sierra
     version: '1.000'
+    gameid: hoyle3
     install:
     - 600.scr
     - resource.000?book3
@@ -39,6 +42,7 @@ packages:
     longname: "Hoyle Classic Card Games"
     copyright: © 1993 Sierra
     version: '2.000'
+    gameid: hoyle4
     install:
     - 600.hep
     - 600.scr?book4
