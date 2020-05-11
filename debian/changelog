@@ -1,5 +1,7 @@
 game-data-packager (65) UNRELEASED; urgency=medium
 
+  * New games:
+    - Quest for Glory 4 (!12) [Chris Cromer]
   * New languages and versions:
     - Doom 1: Sigil v1.2 and v1.21 (!3) [fabian]
     - Descent 2: Vertigo Series expansion (!8) [Ryan Armstrong]
@@ -8,6 +10,10 @@ game-data-packager (65) UNRELEASED; urgency=medium
       [Dmitry Eremin-Solenikov]
     - Zak McKracken and the Alien Mindbenders: new GOG archive (!10)
       [Dmitry Eremin-Solenikov]
+    - Quest for Glory 1 to 3: new GOG archives (!15) [Chris Cromer]
+    - King's Quest 1 to 7: new GOG archives (!17) [Chris Cromer]
+    - Space Quest 1 to 6: new GOG archives (!13) [Chris Cromer]
+    - Police Quest 1 to 4: new GOG archives (!14) [Chris Cromer]
   * Bug fixes:
     - Doom games: Extract icons from WAD files using omgifol and PIL
       (!3) [fabian]
@@ -16,9 +22,11 @@ game-data-packager (65) UNRELEASED; urgency=medium
     - Spear of Destiny: Remove obsolete mirrors [adetiste]
   * Internal changes:
     - Declare compliance with Debian Policy 4.5.0 [smcv]
-    - Build with Inkscape 1.0 [adetiste]
+    - Build with Inkscape 1.0 (Closes: #959772) [adetiste]
+    - Trim extraneous empty line from changelog [adetiste]
+    - adding_a_game: Document the special handling of '?' [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 24 Dec 2019 16:15:18 +0000
+ -- Simon McVittie <smcv@debian.org>  Mon, 11 May 2020 20:27:00 +0100
 
 game-data-packager (64) unstable; urgency=medium
 
