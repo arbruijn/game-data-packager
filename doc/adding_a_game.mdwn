@@ -46,7 +46,13 @@ which should get you easily started.
 
 Known files are identified by a unique name. It is usually the canonical
 filename, but if there are several variants of a file (e.g. `doom.wad`)
-you must use a distinct name for each variant (e.g. `doom.wad_1.666`).
+you must use a distinct name for each variant, for example `doom.wad?1.666`
+and `doom.wad?1.9`.
+
+The `?` character in filenames is special: we use it to represent variant
+versions of the same file, and by default we remove the `?` and everything
+after it when choosing the name to use when the file is installed. For
+example, `doom.wad?1.666` gets installed as `doom.wad`.
 
 Known files are described in the `files` top-level item, which is
 a mapping from unique name to a mapping:
@@ -79,7 +85,8 @@ a mapping from unique name to a mapping:
   installed in packages, which will result in the first available option
   being installed under the name of the alternative set.
 * `install_as`: string: when installing this file in a package, use this name
-  instead of its own.
+  instead of its own. The default is to remove the variant marker, if any
+  (`?` followed by anything).
 * `install_to`: string: overide location where to install this file.
   The special value $pkgdocdir will be expanded to
   usr/share/doc/<package_name>, and $pkglicensedir will be expanded to
