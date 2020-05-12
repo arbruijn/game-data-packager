@@ -1,8 +1,8 @@
-game-data-packager (65) UNRELEASED; urgency=medium
+game-data-packager (65) unstable; urgency=medium
 
   * New games:
     - Quest for Glory 4 (!12) [Chris Cromer]
-  * New languages and versions:
+  * New versions:
     - Doom 1: Sigil v1.2 and v1.21 (!3) [fabian]
     - Descent 2: Vertigo Series expansion (!8) [Ryan Armstrong]
     - The Dig: new GOG archives (!9) [Dmitry Eremin-Solenikov]
@@ -26,7 +26,7 @@ game-data-packager (65) UNRELEASED; urgency=medium
     - Trim extraneous empty line from changelog [adetiste]
     - adding_a_game: Document the special handling of '?' [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 11 May 2020 20:27:00 +0100
+ -- Simon McVittie <smcv@debian.org>  Tue, 12 May 2020 09:14:16 +0100
 
 game-data-packager (64) unstable; urgency=medium
 
