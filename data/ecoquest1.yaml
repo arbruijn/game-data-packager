@@ -59,14 +59,7 @@ packages:
     - 811.msg
     - resource.000?en-cdrom
     - resource.aud
-    - resource.cfg
-    - resource.gen
     - resource.map?en-cdrom
-    - resource.mt
-    - resource.pro
-    - resource.sb
-    - resource.std
-    - resource.thn
     - version?en-cdrom
     - audio/122.aud
     - audio/124.aud
@@ -383,16 +376,9 @@ size_and_md5: |
   1145616   02d757de5b981600133fe3d9a7768fcc resource.003
   1141520   3394561d52a9de2777ce6565eb170196 resource.003?fr
   305187924 c83fdc129980a255211264de2a18c3e9 resource.aud
-  115       80ea7908a1aeebdf2f442d3765a9f345 resource.cfg
-  186       9e34d4878de343c5e8f8c1f92e608367 resource.gen
   4059      f77baec05fae76707205f5be6534a7f3 resource.map
   4804      a4b73d5d2b55bdb6e44345e99c8fbdd0 resource.map?en-cdrom
   4407      67742945cd59b896d9f22a549f605217 resource.map?fr
-  183       ff2eb5c224fb7161a44c23c104ae92a2 resource.mt
-  185       5e1ff88b964980c3b7d0d4e42d564926 resource.pro
-  182       6d95f48d29b81e98c997f90f11573589 resource.sb
-  182       cc721d9e3540df38483c6c4dc3b0e497 resource.std
-  182       887761c27147fbf253492e806d0635f2 resource.thn
   7         fa5ccbff55174b9e9881db1aa6126c62 version
   56        178159a1de5cdbbdfc781a310e10f872 version?fr
   5         b0bb487d1d0461aab4df6f4243e370f5 version?en-cdrom
@@ -557,14 +543,7 @@ sha1sums: |
   27a913fb9a46e1da39e42964e01e0bf5e0059917  resource.003
   62a44b5cffb0b956bed83049d1bb06a8de35e28f  resource.003?fr
   f9950db9c67416433a0dea6c7e744ddb12fc7cb3  resource.aud
-  141610cf0424ff559cb6da03c0e7b8c2157ec30b  resource.cfg
-  8eb5472da2e9d77a0c45e1dd318aeecd49718166  resource.gen
   d7ef3c03d21f70ee4ca46352199934f74b0d228d  resource.map?en-cdrom
-  f563d567e8c1b7e861ab8cabee1c1e43b4812aab  resource.mt
-  26c53c206c78636cde7e51ed04086d66956bd5f4  resource.pro
-  549170322a716aa87d19d7405c648616f0207526  resource.sb
-  8c5016ad412e165adf20caffb90f41a822cebd7d  resource.std
-  6c4bface4a9514d3a8cfab6cf319ff527f8f9a0d  resource.thn
   27cedb6cf281868cf59bc56a318ca14139e0ddb6  version?en-cdrom
 ...
 
