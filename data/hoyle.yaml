@@ -12,7 +12,6 @@ packages:
     gameid: hoyle1
     install:
     - hoyle.set
-    - name.set
     - resource.001
     - resource.map
 
@@ -73,7 +72,6 @@ groups:
     4352      2b577c975cc8d8d43f61b6a756129fe3 resource.map?book4
     8         4e572926b0d3797c3bfd48ab1ddd670a version
     49        eb09e55a6f39ee61be439e9773598c15 version?book4
-    10        0dd1c38730889ed83bbbcf1d00d1bc9c name.set
     23        04ec3402b9130a99b8e0845a0d8ca608 hoyle.set
     5628      dcbfc80d71c1401d62fdc9335ecdcea8 hlpconv.txt
   hoylesol files: |
