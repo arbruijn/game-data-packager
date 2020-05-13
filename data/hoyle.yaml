@@ -37,6 +37,18 @@ packages:
     - resource.map?book3
     - version
 
+  hoyle-book3-vga-data:
+    longname: "Hoyle's Official Book of Games: Volume 3"
+    copyright: © 1992 Sierra
+    version: '1.000'
+    gameid: hoyle3
+    install:
+    - 600.scr
+    - resource.000?book3vga
+    - resource.001?book3vga
+    - resource.map?book3vga
+    - version
+
   hoyle-book4-data:
     longname: "Hoyle Classic Card Games"
     copyright: © 1993 Sierra
@@ -60,15 +72,18 @@ groups:
     16054     a3b5cf814f6f3855ca95bf50c1689c42 600.scr?book4
     11        52ba0cdc56636275b010e4978d551c43 600.tex
     319905    409b448c19cb1cc36217d9203d0a5c81 resource.000?book3
+    541845    a0b41aab221b70e714b196a7f9879f0c resource.000?book3vga
     2000132   f7b15d8fa44572f3deb368a78b4f6ddf resource.000?book4
     518127    94b171f4bc285cf19e3528be84cbc1ee resource.001
     98138     141d6b7b691c694663cafe94ed3d034b resource.001?book2
     526438    1e3f2fbae3ebb9ca37915eaad1887b90 resource.001?book3
+    845795    ed219a1ff2329e9ee6a292f2da248dba resource.001?book3vga
     196631    ff86a25294a3c7ec3133aa6df7cdc76f resource.002?book2
     3321346   7d39703518d7c085e7ca20986fda725a resource.aud
     4386      0af9a3dcd72a091960de070432e1f524 resource.map
     2100      4f894d203f64aa23d9ff64d30ae36926 resource.map?book2
     2205      1728af1f6a85938c3522e64449e76ca1 resource.map?book3
+    2247      7216a2972f9c595c45ab314941628e43 resource.map?book3vga
     4352      2b577c975cc8d8d43f61b6a756129fe3 resource.map?book4
     8         4e572926b0d3797c3bfd48ab1ddd670a version
     49        eb09e55a6f39ee61be439e9773598c15 version?book4
@@ -139,10 +154,12 @@ sha1sums: |
   9c1f7ab600d792ed00e51d0154d3c57320f8a6fa  hoylesol.122
   937a752220004e64972df4b14e6a1efec4b8416f  hoylesol.422
   a028a86a5040101d44622ec20d9f5defbd954e74  resource.000?book3
+  53504cfeab6d4cd24043ad0ee098d36f0746ac8e  resource.000?book3vga
   db99b7e427f97840fc49772176c7c3247350ebec  resource.000?book4
   8bf4e5329cfbaab0fdc8286f7d0968226745a151  resource.001
   e4e402203a90631d4b113cac45ad9f64c38bc0d6  resource.001?book2
   be90cce5a6cb4b8b94baf0c76f34e6b5abcc23d7  resource.001?book3
+  3bc97681224dee255a88952981378c31275e6386  resource.001?book3vga
   1d5516190fffb2ecc4731a6c8d9785782a3ecd47  resource.002?book2
   20af998d9a3259c41b39b7c9f61b681600aa015d  resource.aud
 ...
