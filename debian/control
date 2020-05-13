@@ -300,6 +300,7 @@ Depends:
  ${misc:Depends},
  ${python3:Depends},
 Breaks:
+ apparmor (<< 2.13.2~),
  game-data-packager (<< 46~),
 Replaces:
  game-data-packager (<< 46~),
@@ -491,6 +492,8 @@ Depends:
  game-data-packager-runtime (>= ${source:Version}),
  quake4-bin | game-data-packager (>= 43),
  ${misc:Depends},
+Breaks:
+ apparmor (<< 2.13.2~),
 Description: science-fiction-themed first person shooter
  Quake 4 is a first-person shooter game by Raven Software and id Software,
  released in 2005. This package contains a launcher script and menu

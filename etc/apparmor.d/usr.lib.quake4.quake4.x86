@@ -1,5 +1,5 @@
 # Quake 4 client AppArmor profile
-# Copyright © 2016 Simon McVittie
+# Copyright © 2016-2020 Simon McVittie
 # Redistribution and use in source and compiled forms, with or without
 # modification, are permitted under any circumstances. No warranty.
 
@@ -9,6 +9,9 @@ profile quake4 /usr/lib/quake4/quake4{,smp}.x86 flags=(complain) {
   #include <abstractions/X>
   #include <abstractions/audio>
   #include <abstractions/base>
+  #include <abstractions/dri-common>
+  #include <abstractions/dri-enumerate>
+  #include <abstractions/mesa>
   #include <abstractions/nameservice>
   #include <abstractions/nvidia>
   #include <abstractions/private-files-strict>
@@ -36,29 +39,17 @@ profile quake4 /usr/lib/quake4/quake4{,smp}.x86 flags=(complain) {
   # udev device enumeration, input devices, video
   /etc/udev/udev.conf r,
   /run/udev/data/** r,
-  /sys/bus/ r,
-  /sys/class/ r,
-  /sys/class/drm/ r,
-  /sys/class/input/ r,
-  /sys/class/sound/ r,
-  /sys/devices/**/drm/** r,
-  /sys/devices/**/input/** r,
-  /sys/devices/**/sound/**/input*/** r,
-  /sys/devices/**/sound/timer/uevent r,
-  /sys/devices/pci*/**/config r,
-  /sys/devices/pci*/**/revision r,
-
-  # Can be replaced by abstractions/dri-common, abstractions/dri-enumerate
-  # when we depend on apparmor >= 2.13
-  /dev/dri/ r,
-  /sys/devices/pci*/**/device r,
-  /sys/devices/pci*/**/subsystem_device r,
-  /sys/devices/pci*/**/subsystem_vendor r,
-  /sys/devices/pci*/**/uevent r,
-  /sys/devices/pci*/**/vendor r,
-
-  # Can be replaced by abstractions/mesa when we depend on apparmor >= 2.13
-  owner @{HOME}/.cache/mesa_shader_cache/{,**} rwk,
+  @{sys}/bus/ r,
+  @{sys}/class/ r,
+  @{sys}/class/drm/ r,
+  @{sys}/class/input/ r,
+  @{sys}/class/sound/ r,
+  @{sys}/devices/**/drm/** r,
+  @{sys}/devices/**/input/** r,
+  @{sys}/devices/**/sound/**/input*/** r,
+  @{sys}/devices/**/sound/**/uevent r,
+  @{sys}/devices/pci*/**/config r,
+  @{sys}/devices/pci*/**/revision r,
 
   /usr/bin/xdg-open Cxr -> xdgopen,
   /usr/share/games/game-data-packager-runtime/gdp-openurl Cxr -> xdgopen,
