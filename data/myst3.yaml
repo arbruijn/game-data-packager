@@ -12,7 +12,20 @@ packages:
     install:
     - assets
 
+files:
+  myst3v122patch.exe:
+    download: https://demos.residualvm.org/patches/myst3v122patch.exe
+    unpack:
+      format: innoextract
+    provides:
+    - M3Data/OVER101.m3o
+    - M3Data/TEXT/ENGLISH.m3t
+
 groups:
+  archives:
+    group_members: |
+      6475108    b1c65318f66230db61275f90d349fad3 myst3v122patch.exe
+
   assets:
     group_members: |
       69960679   ceb08aea1a3eaf2fc6a3a92488d9ddee Data/ENCHnodes.m3a
@@ -1265,6 +1278,8 @@ sha1sums: |
   c2d83a6dc08d81e98450311c62cbe07e80747578 M3Data/TOHO/TOHOstg_Scene03End
 
 sha256sums: |
+  1c990b4c84a037dccebe24d39bf17947745f43662a9483b8a5b0339022c43796 myst3v122patch.exe
+
   14827240299acbe78bd95b1d120bda6b9dcf1e481af74be7e250cf98c9a5a86e Data/ENCHnodes.m3a
   aec400da2a8d6b4edae543e6ab567febad40e4b0d5362161f54afb3c66fe5ff8 Data/ENDDnodes.m3a
   854019195a115def2b467e640dc54c86daf6bf18fc565d86976ee51f39f1e45e Data/ENEMnodes.m3a
