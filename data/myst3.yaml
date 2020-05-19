@@ -1,0 +1,1893 @@
+---
+franchise: Myst
+longname: Myst III Exile
+copyright: © 2001 Ubi Soft Entertainment
+plugin: residualvm_common
+gameid: myst3
+wiki: Myst_III
+
+packages:
+  myst3-en-data:
+    provides: myst3-data
+    install:
+    - assets
+
+groups:
+  assets:
+    group_members: |
+      69960679   ceb08aea1a3eaf2fc6a3a92488d9ddee Data/ENCHnodes.m3a
+      49141684   e68f3a8f9cf21f32423810ece3970d91 Data/ENDDnodes.m3a
+      63032850   a3596fcab11ad6ac8368e56ed088876a Data/ENEMnodes.m3a
+      73449354   2fae6cf12e40dc48271dd356b8f2488f Data/ENLCnodes.m3a
+      49559320   d81229b1dbe033a22210bb85e12e15ed Data/ENLInodes.m3a
+      56126250   bb1eec00996058a2cf89bc05ff6e8618 Data/ENPPnodes.m3a
+      27328059   527eebf28ab565985f86495e77bb41a4 Data/ENSInodes.m3a
+      18904531   af4be10fc4f9dca2c76f14d7af5fc883 Data/LEETnodes.m3a
+      129769983  ad7011a473365013d84bff7af07a1540 Data/LEISnodes.m3a
+      19925422   b99ba98de33b11f5e6316305ec91a0df Data/LELTnodes.m3a
+      43545815   f010b5e6d8e13165c682647f8b1f036b Data/LEMTnodes.m3a
+      70417928   d6efde8ff236f8abc9981042b0680c4b Data/LEOFnodes.m3a
+      208386888  5c9cc05d919239687533c01b46b684b6 Data/LEOSnodes.m3a
+      74285365   fc4a7db77ce6fa45f78dd3b20e00a305 Data/LIDRnodes.m3a
+      133651566  3954bcdddd0ef68b9dedaf5edef7afc6 Data/LIFOnodes.m3a
+      27532340   0f7e4e2cfff16a5ffebc0632b8be2c3e Data/LINEnodes.m3a
+      59820947   ae6fbe6a9eb31aa49d851791a0b53559 Data/LISPnodes.m3a
+      130085519  313078c23c554d9cba512f3ecb42d080 Data/LISWnodes.m3a
+      31760704   28406ff9d61ee21eb221868bab687cf6 Data/MACAnodes.m3a
+      36545585   1318f41fbdff7357da51deabd13d7fa4 Data/MAISnodes.m3a
+      49592383   35403022605c526e5470084a96374d59 Data/MALLnodes.m3a
+      59484550   8b54d5ea0a52f274a0a8ef511a508331 Data/MASSnodes.m3a
+      114142125  5c4ada498b407651b5a7074a96fa8964 Data/MATOnodes.m3a
+      68985182   4a674d58da0e0f556427d4a2c0f23c8e Data/MAWWnodes.m3a
+      261740939  1139eacd0575d7f1020508a862966d9c Data/NACHnodes.m3a
+      69116955   5030b76d92c1faf22f8e8300b4e363fd Data/TOHBnodes.m3a
+      123705114  2c64f1094c18cb0f4a568843fc0a2843 Data/TOHOnodes.m3a
+
+      306273     7601cb222c9f31e35e351ec33937c3a3 M3Data/OVER101.m3o
+      1223862    06b7db0153c6741329d4c9ef542975c8 M3Data/RSRC.m3r
+
+      17944      922ec95bdb214b1954c7dcfe242f9673 M3Data/COMM/COMM_BadClick
+      45356      71186d85953f47aea95cf1cf39ceca4e M3Data/COMM/COMM_PageTurn
+      18288      49fe4a2cbf02d655564f8d162a602c89 M3Data/COMM/COMMshuttersound
+      17792      9d19ed0c31f9fa42cd5a12de7eaad60c M3Data/COMM/COMM_SqueeChirp.wav
+      622928     06c3271a623edbf5641dd3920ffa0531 M3Data/COMM/COMM_Transport
+      520236     6a74cea71b77d994c3ea1ac6d151cd8c M3Data/ENCH/ENCHamb_Wind
+      669694     0195bf20a5c87967d3df4748ba54398f M3Data/ENCH/ENCHstg_MetalicMoan.wav
+      344440     0382239f5dd9494ce7c1296374a6c056 M3Data/ENCH/ENCHstg_MetalicRumble1.wav
+      475166     dea18edf523326ed8d1900692174a4bc M3Data/ENCH/ENCHstg_MetalicRumble2.wav
+      299432     f1d7c5d5d371661da0373d6d0948f391 M3Data/ENCH/ENCHstg_RockingMetal1.wav
+      290248     3dee2a5f5a1c81632d3fbc4589950b0e M3Data/ENCH/ENCHstg_RockingMetal2.wav
+      295472     71b1aaec65c25af68d807d09d84818e5 M3Data/ENCH/ENCHstg_RockingMetal3.wav
+      197656     16f3953d9f3b46830bb9246ece0acf81 M3Data/ENCH/ENCHstg_scurry1.wav
+      42148      eda8937657fbfa6b94cbfba919459bb7 M3Data/ENDD/ENDDamb_SteamLoop
+      8604       dfac0ded14d6a7bc627d33f167a1f10c M3Data/ENDD/ENDDsfx_Lever
+      190852     e82fa8328213e8fa15baa6ca852137c7 M3Data/ENDD/ENDDsfx_LeverFail
+      21742      52b3f2da7f206d4ebbc87e23fba97835 M3Data/ENDD/ENDDsfx_TriggerClose
+      23064      42916264384d64acaac13c3ff59acc4b M3Data/ENDD/ENDDsfx_TriggerOpen
+      135980     605ce14c31b4e7d752baf17b9c09ca5d M3Data/ENDD/ENDDsfx_VentClose
+      166444     32b0f16d51c3ed8c56165819b6fb6c0a M3Data/ENDD/ENDDsfx_VentOpen
+      286694     b661b99f40ecf0df1737433a99b8562d M3Data/ENEM/ENEMamb_Electricity
+      571088     e2365ad4a19ec0a26c9e6bc3eeb3462e M3Data/ENEM/ENEM_AmbientLoop1
+      833964     f4b50db01f3d57e30ef3bfc641cc2cd0 M3Data/ENEM/ENEM_AmbientLoop2
+      106156     d4a5f2e4085deea48634bdf7de5cabe9 M3Data/ENEM/ENEM_CircuitButton
+      208504     a9a199453ae6a909257eee0d6beeeeae M3Data/ENEM/ENEM_CircuitTurn1
+      221816     6ecf28ac97d70c38c8e1f9e0132f34bd M3Data/ENEM/ENEM_CircuitTurn2
+      178788     c216d245f3dbd299ed201e1ad171245a M3Data/ENEM/ENEMsfx_ImagerButton
+      176540     f14fd143c713682006e708897a015662 M3Data/ENLC/ENLCamb_Fan
+      1058860    7c59570c299b3c0146655bba3daf05e2 M3Data/ENLC/ENLCamb_Lava
+      69376      6f201540e7225d2574ea7fdd93b8c763 M3Data/ENLC/ENLCsfx_DoorClose2short
+      84460      84326addeda5730676b5a7c84ff31f5b M3Data/ENLC/ENLCsfx_LeverMoveLg
+      50716      d0b4e3bc63ee6253545c1bad4c52247d M3Data/ENLC/ENLCsfx_LeverMoveMd
+      28532      d0e97bb313b258be1d082324b715ff29 M3Data/ENLC/ENLCsfx_LeverMoveSm
+      666672     25b7a25455a275392c78bab88d6169fd M3Data/ENLC/ENLCsfx_MoveGearLeft2
+      106854     c06bab3b9c174a22cb660f148427a28b M3Data/ENLC/ENLCsfx_N03DoorClose
+      90404      e74c3227868aef720b58d4a3c6c5f497 M3Data/ENLC/ENLCsfx_N15HatchClose2
+      347528     f41a27debec9adb49ce5b3223af2b326 M3Data/ENLC/ENLCsfx_RtGearCW2
+      512084     55536c6c6aac9d20484776079a848334 M3Data/ENLI/ENLIamb_Levitation
+      26796      6129fa8005a4cde99c0a0f1bc535a3af M3Data/ENLI/ENLIsfx_BookCabinetLocked
+      324468     74d2d09326f011020d0b8c8663e260e2 M3Data/EN_M/EN_M1_bowl1
+      605180     a3aaa15e50ad544c07187cb3b3dd3672 M3Data/EN_M/EN_M1_bowl2
+      192261     95c16025e9ab105130efddfe95e595b9 M3Data/EN_M/EN_M1_mandolin1.mp3
+      336457     e8de77488178f9fdc1b4d576282082e7 M3Data/EN_M/EN_M1_mandolin2.mp3
+      379924     46c2c4449467c363da410ba2f235a611 M3Data/EN_M/EN_M1_mldy1.mp3
+      206053     833e4527868e5fe5fb6d37b40598fd38 M3Data/EN_M/EN_M1_mldy2.mp3
+      327680     79b4e9023668a44836d0e6b1a3a11080 M3Data/EN_M/EN_M1_mldy3.mp3
+      440111     418e46c0cdf13e90de438df20a50c63d M3Data/EN_M/EN_M1_mldy4.mp3
+      185573     533b10c30b53a77da904512c03ecf503 M3Data/EN_M/EN_M1_mldyB1.mp3
+      208561     98c6615cee89fa6868f0e06a0c807e9c M3Data/EN_M/EN_M1_mldyB2.mp3
+      351085     86aa96d5dbecd411321b074d7b3adaa2 M3Data/EN_M/EN_M1_mldyB3.mp3
+      213577     8c62f75ff1bba3d3a2b83c98ccdc1fdd M3Data/EN_M/EN_M1_mldyB4.mp3
+      328668     576c0cb98e0b7d5df1b069c54ec8043b M3Data/EN_M/EN_M1_pad
+      301056     47abb23880c1a273c03f062a73a947ba M3Data/EN_M/EN_M1_rhythm1
+      173562     2cd6229189454184c0f37c8d5fc925cb M3Data/EN_M/EN_M1_thud1
+      151216     68c0f0ba46c5cc073ff9f951440ed989 M3Data/EN_M/EN_M1_thud2
+      195186     5a8a85bcad4abe9c4a690b23ad6c834a M3Data/EN_M/EN_M2_mldy1.mp3
+      206053     5aa5b2e7ac1f7d2fadf4235d70fbac3c M3Data/EN_M/EN_M2_mldy2.mp3
+      188917     d236eba491de57c1eee489db17b70457 M3Data/EN_M/EN_M2_mldy3.mp3
+      250357     f080d50e6f9b8870597a885961de2379 M3Data/EN_M/EN_M2_mldy4.mp3
+      142524     a674f1a87eced72ebf0819a36bdbda7e M3Data/EN_M/EN_M2_mldyB1.mp3
+      160078     0acc84005794b2c1e9269774da6b101e M3Data/EN_M/EN_M2_mldyB2.mp3
+      164675     e9cd79d644b59055546f2bcc4e570408 M3Data/EN_M/EN_M2_mldyB3.mp3
+      260806     1a9f8026601bdc565bcd7df1136c4188 M3Data/EN_M/EN_M2_mldyB4.mp3
+      189335     1a31821e7109b0404533928aecd49351 M3Data/EN_M/EN_M2_mldyB5.mp3
+      202710     41aa8b18c21241eec4339a4419c04c01 M3Data/EN_M/EN_M2_mldyB6.mp3
+      237400     b9945b0fb847ea13c75fa3aa40fecb83 M3Data/EN_M/EN_M2_mldyC1.mp3
+      270837     0ae80dbbba8fb2eed0a3f0f9a1624227 M3Data/EN_M/EN_M2_mldyC2.mp3
+      1084688    207398b4cae2c01a83a5561061737b30 M3Data/EN_M/EN_M2_pad1.wav
+      633848     bda155ce0059d3b141d6ded77bdae3e5 M3Data/EN_M/EN_M2_pad2.wav
+      89861      398468bfb03306bed5f8906afad98f06 M3Data/EN_M/EN_M2_stinger1.mp3
+      104489     82774c07792ae545ac8bac719ea4ff3a M3Data/EN_M/EN_M2_stinger2.mp3
+      317231     046aa1d40107ec7c2a0352eace243d53 M3Data/EN_M/EN_M2_stinger3.mp3
+      196440     2da834075d0f1da750b4552609e144db M3Data/EN_M/EN_M2_stinger4.mp3
+      119954     dfd4cf7657e32eca0719e408c97a83c2 M3Data/EN_M/EN_M2_stinger5.mp3
+      221936     957d04f9c4b2b991eb432a490609f96f M3Data/EN_M/EN_M2_stinger6.mp3
+      198112     00b6b89ce4b1576103a1f8040b6cdce4 M3Data/EN_M/EN_M2_stinger7.mp3
+      138628     965e84e176a91a242351c03eb394508c M3Data/EN_M/EN_M2_thud1
+      227834     136cae65684c9312bf0d3659399ef5d5 M3Data/EN_M/EN_M2_thud2
+      172248     182c005ea8393b2a2d450f969f00736a M3Data/EN_M/EN_M2_thud3
+      195722     d2be35c2aaf6ac41f60c58365940a3f3 M3Data/EN_M/EN_M2_thud4
+      65201      de54c2967850cf90c3c45dbf7349c723 M3Data/EN_M/EN_M3_hits1.mp3
+      76486      ef930223f5546a5338a393af65727998 M3Data/EN_M/EN_M3_hits2.mp3
+      166347     f1ccdb004cbb40e18140247a9e31e440 M3Data/EN_M/EN_M3_hits3.mp3
+      705148     4efd19729f026ba641e36ad90e4f2f5d M3Data/EN_M/EN_M3_loop
+      56424      35ccd7b97f3318ba37db9c82ffe1e330 M3Data/EN_M/EN_M3_mharp1.mp3
+      55588      7349eddd5e6a3b76a7878878848b4345 M3Data/EN_M/EN_M3_mharp2.mp3
+      58932      c4650894c742137551ba6edd124964fd M3Data/EN_M/EN_M3_mharp3.mp3
+      257044     9b0e1e8344a6b5a1cb5b5d510bf68889 M3Data/EN_M/EN_M3_mharp4.mp3
+      178468     dbedace60660b56a1bfa59dbf280330a M3Data/EN_M/EN_M3_mldy1.mp3
+      175960     5913f664de6b033972b0e933ea1d9e49 M3Data/EN_M/EN_M3_mldy2.mp3
+      129149     29a78e5a71d640ad06e7b57035bda95b M3Data/EN_M/EN_M3_mldy3.mp3
+      200202     a95acc2b92832cb7d45e5d49db662bd8 M3Data/EN_M/EN_M3_mldy4.mp3
+      258298     cb4c0a20e6e3c8cf708dfb93e5e7060e M3Data/EN_M/EN_M3_mldy5.mp3
+      764928     26ad1d634445bbe81de6976e4f360a44 M3Data/EN_M/EN_M3_noise1
+      511912     7bcc5680685e1d6f747e3932e512a182 M3Data/EN_M/EN_M3_noise2
+      790192     2155826ccefbbd6d43ee952a7dc4797c M3Data/EN_M/EN_M3_noise3
+      618404     28e7614c5316d9c2d925d9913ba3be32 M3Data/EN_M/EN_M3_noise4
+      1029668    2549c9fdd9fda6d6abc8f8d098b5265c M3Data/EN_M/EN_M3_pad
+      147121     1d3b80857e23c024319ec3074fe8cfc9 M3Data/EN_M/EN_M3_stinger1.mp3
+      110341     0a37cae0dad5f394d48eb9efdb4a13d7 M3Data/EN_M/EN_M3_stinger2.mp3
+      132075     22eed49456d53e1086a1502a4d08ea20 M3Data/EN_M/EN_M3_stinger3.mp3
+      81502      1248bb7bf95e734374b1cbb19440a472 M3Data/EN_M/EN_M3_stinger4.mp3
+      130821     4d9816cf91239bd5190f253ff0e231d5 M3Data/EN_M/EN_M3_stinger5.mp3
+      119954     b37199635442121204942c1370b5a683 M3Data/EN_M/EN_M3_stinger6.mp3
+      94040      e17e7402f916caef9de79aff3038a4de M3Data/EN_M/EN_M3_stinger7.mp3
+      101564     66b5ddff96df4688b6b861417be94a58 M3Data/EN_M/EN_M3_stinger8.mp3
+      631796     e743a56cb07d9b0db30017b1c56f9a7b M3Data/ENPP/ENPPamb_TurbineInside
+      626524     39a65bec3edcbb60f02f3b75d03cd89b M3Data/ENPP/ENPPamb_TurbineOutside
+      475180     41abdb43ee403ac59a632a7450e06074 M3Data/ENPP/ENPPamb_Waterfall
+      481540     5e92615674e0bcb142c5e26947dd5640 M3Data/ENPP/ENPPamb_WaterfallInside
+      1008936    e6f3ae73caf87c112e456f4752a6f87a M3Data/ENPP/ENPPamb_WheelLoopInside
+      687720     d09628071fc39e3347baeaa0d455bce4 M3Data/ENPP/ENPPamb_WheelLoopOutside
+      45356      ccf75edb236b59d722342e45d53c0803 M3Data/ENPP/ENPPsfx_DoorLocked
+      688176     3007f46f647cb6e35c492f69533b8b55 M3Data/ENPP/ENPPsfx_DripAmbient
+      837336     e12206e248decb8edaad0e97a9ec4f76 M3Data/ENPP/ENPPsfx_GearDisengage
+      842208     c6f5da66af2308a27a54995f85dbd96b M3Data/ENPP/ENPPsfx_GearEngage
+      974948     8178c8fc6219d7db3773764945a3dbc0 M3Data/ENPP/ENPPsfx_GearGrind
+      304908     c7685efe4da99c01a6179da482c00dbb M3Data/ENPP/ENPPsfx_LowerDoorClose
+      299332     f17709058acb8b1555923dc692fd74cf M3Data/ENPP/ENPPsfx_LowerDoorOpen
+      199724     9d52c5c074cd78bb3e5892dc16874492 M3Data/ENPP/ENPPsfx_UpperDoorClose
+      505900     100d607cf0c2b7b3e7f4f5aa9fb1672b M3Data/ENPP/ENPPsfx_WheelLeverA
+      529244     5e65357d74a4396e283eb92b62be676b M3Data/ENPP/ENPPsfx_WheelLeverB
+      720520     77f45441df081c1f42efa30ff3fd4087 M3Data/ENSI/ENSIamb_CaveWater
+      656756     ea595bf85202b4c9aecc3a29a9c5cae1 M3Data/ENSI/ENSIamb_CaveWind
+      83756      398e30ac3d726c867b047d42a68f62ce M3Data/ENSI/ENSI_LinkingBookClose
+      85036      3a90edbb92477ea4f3900537abca921f M3Data/ENSI/ENSI_LinkingBookOpen
+      107052     ddbe97a185a00fcb191e0cd4c4893f9b M3Data/ENSI/ENSIsfx_LBHolderClose
+      2999275    df7fec36a59b00bdbde36ed6168d3ead M3Data/EN_T/EN_THEME_full.mp3
+      169273     cad74dfe44bf70ccd0610c47b301fc11 M3Data/EN_T/EN_THEME_ghost1.mp3
+      206053     3759868dbd4dadb4d26c9c8806adc1f3 M3Data/EN_T/EN_THEME_ghost2.mp3
+      255791     2e6a2b49316d4515f2652a5392788dd3 M3Data/EN_T/EN_THEME_ghost3.mp3
+      195186     16e7a55f0c8a7939fba4c3e301677018 M3Data/EN_T/EN_THEME_ghost4.mp3
+      122044     3f4454358ead51cbc318787c8fed53b7 M3Data/EN_T/EN_THEME_ghost5.mp3
+      202710     9f0ff12d273f9e176569b89c86ef24c0 M3Data/EN_T/EN_THEME_ghost6.mp3
+      476620     52bb48dcce60809d381247def7743ec8 M3Data/EN_T/EN_THEME_mldy1
+      649550     9b678194bc9aae1a633c76ef5d7ea0c7 M3Data/EN_T/EN_THEME_mldy2
+      704940     2a8b248ab79fd5a9d7420df17e779092 M3Data/EN_T/EN_THEME_mldy3
+      372776     f07b56149801001cd77c775821d4b615 M3Data/EN_T/EN_THEME_mldyB1
+      473108     dc65fcaa8951092efe1830cc6cd7a200 M3Data/EN_T/EN_THEME_mldyB2
+      586556     27ca313aa6c6b3e244774a0ee5ef0e52 M3Data/EN_T/EN_THEME_mldyB3
+      432458     aa18a23a45c48784f91b4b9d8263d306 M3Data/EN_T/EN_THEME_mldyB4
+      2888933    6ad24fb11a1383a7e87db2ac18e4c12e M3Data/EN_T/EN_THEME_pad.mp3
+      208548     343491f383dc14f436c8fdb94619fee3 M3Data/EN_T/EN_THEME_stinger2
+      386104     d6ae67151bc56908c8ede7bbb2cfe79c M3Data/EN_T/EN_THEME_stinger3
+      173562     2cd6229189454184c0f37c8d5fc925cb M3Data/EN_T/EN_THEME_thud1
+      151216     68c0f0ba46c5cc073ff9f951440ed989 M3Data/EN_T/EN_THEME_thud2
+      201038     496a339698962d874f9249c4192c40f1 M3Data/HOLO/HOLO_B1.mp3
+      229877     30f49d9a37e63dab00d1dc0742c90503 M3Data/HOLO/HOLO_B2.mp3
+      386194     a124de4e29caa24146562feb8f1b6d0d M3Data/HOLO/HOLO_B3.mp3
+      254955     934aa17180454d18c03e28129352b660 M3Data/HOLO/HOLO_D1.mp3
+      237818     7b9a83239418a87d53c7aee44972de3e M3Data/HOLO/HOLO_D2.mp3
+      901168     1e86fe94b666949a9682410249bc7046 M3Data/LEIS/LEISamb_Lagoon1
+      2007088    2dfaf4a93656be914ed3e7d3b44ef851 M3Data/LEIS/LEISamb_Ocean1
+      934076     505eb53f81a6abbffbeb3a4408811406 M3Data/LEIS/LEISamb_WhistlingRock
+      765996     dbe77fd881edfb514a94d32ef03340ed M3Data/LEIS/LEISamb_Wind1
+      617380     f3da0b54d1e84040e94c5f303de51b1b M3Data/LEIS/LEISamb_Wind2
+      209494     88791c6e442f0a4f7d00722a2a05ee9d M3Data/LEIS/LEIS_MUSIC_16ths
+      119504     c848aecc593652bdb6916bbf3836a6ab M3Data/LEIS/LEIS_MUSIC_54rhythm
+      102400     6610d8c0bf4ea39b0399305d2beb5629 M3Data/LEIS/LEIS_MUSIC_am2.mp3
+      110341     6e689e3a7f026311dda7569009e80138 M3Data/LEIS/LEIS_MUSIC_am.mp3
+      215642     abd0265ff4ca0f28e550a8fd48f4f149 M3Data/LEIS/LEIS_MUSIC_bass
+      109923     5ecdab30b041627fc34b4f05a4133555 M3Data/LEIS/LEIS_MUSIC_ed2.mp3
+      110341     98b6754769b3f4c541b93d6bcb76afac M3Data/LEIS/LEIS_MUSIC_ed.mp3
+      115774     b3f572bca33daf1ccbf51ad695761a9d M3Data/LEIS/LEIS_MUSIC_harp1.mp3
+      417541     f066fb2491e4e4e1680c31b61148b26d M3Data/LEIS/LEIS_MUSIC_harp2.mp3
+      100310     da3d4da39627734403f166209f3fd45b M3Data/LEIS/LEIS_MUSIC_jn.mp3
+      112431     f6da85a7c87698a7b823be5037b89d6b M3Data/LEIS/LEIS_MUSIC_na.mp3
+      3440892    79fb6805c351a761238c12f794623b69 M3Data/LEIS/LEIS_MUSIC_pad2
+      58932      ec783f392fafb309b471d6b09528525e M3Data/LEIS/LEIS_MUSIC_pipe1.mp3
+      70635      63ff8d6e244791d6404c19916f8898f6 M3Data/LEIS/LEIS_MUSIC_pipe2.mp3
+      92368      41bc322bc9eafea23315faa2008cc49b M3Data/LEIS/LEIS_MUSIC_pipe3.mp3
+      91533      a333eaee0d175a3b814b04774513b3bf M3Data/LEIS/LEIS_MUSIC_pipe4.mp3
+      68127      074a98d392f234a221d758bb377b700f M3Data/LEIS/LEIS_MUSIC_pipe5.mp3
+      147121     398356df8a333406382e85255aabb304 M3Data/LEIS/LEIS_MUSIC_pipe6.mp3
+      114520     5a59a0ea170b0ac15cd251a66ed4c4fb M3Data/LEIS/LEIS_MUSIC_pizz1.mp3
+      71888      3ca8750300e4ecf92036bba936e637ad M3Data/LEIS/LEIS_MUSIC_pizz2.mp3
+      66037      930e2eb97f282d89aa4c4e6907402ffe M3Data/LEIS/LEIS_MUSIC_pizz3.mp3
+      152555     7c27fb5cb48d1e78ce8316e819d18414 M3Data/LEIS/LEIS_MUSIC_sheet1.mp3
+      134164     100d10da54fad6298b617978c70d9b60 M3Data/LEIS/LEIS_MUSIC_sheet2.mp3
+      152137     74029d5905da161e4a14ebccdcb83002 M3Data/LEIS/LEIS_MUSIC_sheet3.mp3
+      112431     ddfe915385316d2beebc5dfdc9376239 M3Data/LEIS/LEIS_MUSIC_sheet4.mp3
+      134164     829289ea897b3552529c605718ecca02 M3Data/LEIS/LEIS_MUSIC_sheet5.mp3
+      101982     bfb2692c66756ae8f1d8df137c36312a M3Data/LEIS/LEIS_MUSIC_strings1.mp3
+      93622      d70db48f806e09915b464ec61e68c622 M3Data/LEIS/LEIS_MUSIC_strings2.mp3
+      171363     6619e43ef6fcd1f9d4dfea57bd8584aa M3Data/LEIS/LEIS_MUSIC_strings3.mp3
+      100728     7f64a00d75a5f9d80efe6a3b59bcf87b M3Data/LEIS/LEIS_MUSIC_to2.mp3
+      108669     73ebc950457907d4134a7e0074d779e5 M3Data/LEIS/LEIS_MUSIC_to.mp3
+      110341     a562a714e788c28c345f482969c48f5c M3Data/LEIS/LEIS_MUSIC_vona.mp3
+      2154997    e4eb4887910c0f57e126a69b6a1f99f5 M3Data/LEIS/LEIS_SAAV1.mp3
+      195068     768338f878fd5a66eed6bc6c6ebe4dd7 M3Data/LEIS/LEIS_SAAV1_stng1
+      182520     7134095e727b9110200ffc273a21d2f8 M3Data/LEIS/LEIS_SAAV1_stng2
+      159952     0cacae44fa4d8de963ed8e12dbe1fc16 M3Data/LEIS/LEIS_SAAV1_stng3
+      92096      52182a8b1835ad821cd16721c176f07b M3Data/LEIS/LEIS_SAAV2_hrtbt
+      1800940    387f2d79b038f1c792b9652ffb381ea3 M3Data/LEIS/LEIS_SAAV2_pad
+      278796     b5a034c7c9419d6eb2b7e2df780644b9 M3Data/LEIS/LEIS_SAAV2_stng1
+      65178      6221ba33c12aeb1bcfb343fba70246d3 M3Data/LEIS/LEIS_SAAV2_stng2
+      289428     c1996618fd31d9edca0c98b20b6f9a82 M3Data/LEIS/LEIS_SAAV2_stng3
+      184316     f54d8d6c7522a9c7679b024d24b2b4fb M3Data/LEIS/LEIS_SAAV2_stng4
+      137752     1e3b05627577ee234e5827ba1672eacf M3Data/LEIS/LEIS_SAAV2_stng5
+      236108     aef18d088ba769c58de0cddd04a6c566 M3Data/LEIS/LEIS_SAAV2_stng6
+      272108     07e24930418425b6aa891c339f67889f M3Data/LEIS/LEIS_SAAV2_stng7
+      148793     e3c1e207bb26d608c2b9d91b7e6661ea M3Data/LEIS/LEIS_SAAV2_vox1.mp3
+      168019     c69b3bb4de8efededbb4e7f0b32d4ba7 M3Data/LEIS/LEIS_SAAV2_vox2.mp3
+      247849     5e2c0a0d09e4ae326eef463c5752ebd3 M3Data/LEIS/LEIS_SAAV2_vox3.mp3
+      203128     0f72f22124ce95819705821166590287 M3Data/LEIS/LEIS_SAAV2_vox4.mp3
+      264202     6f149b24e3b9d2aeee708cbb0b856e72 M3Data/LEIS/LEIS_SAAV2_wf1
+      287846     ab5d713c28981c8cc73cbb34eef7943b M3Data/LEIS/LEIS_SAAV2_wf2
+      287846     4113e0510ed307c046a11839bfc6a29d M3Data/LEIS/LEIS_SAAV2_wf3
+      142140     986089a4e1d659e68cdceab376a93556 M3Data/LEIS/LEIS_SAAV2_wf4
+      141868     3aa1d2677860100b20850dec65c3bf40 M3Data/LEIS/LEISsfx_BMossRetract
+      529244     61fd7dab708fa482b7a08b9534fdddde M3Data/LEIS/LEISsfx_Bridge
+      42284      9b4d088971427410645bbed122a7f198 M3Data/LEIS/LEISsfx_DoorButton
+      57132      9a70e59096b098ce5a4d61c2b86c764f M3Data/LEIS/LEISsfx_DoorUnlock
+      144428     9f8c4f715cee5925d3970261d448fc4c M3Data/LEIS/LEISsfx_LightGun
+      207560     6be7c353251f91ebfa270b2c46792b7d M3Data/LEIS/LEISsfx_LightGunWheel
+      379948     3410f5da6905efe3496e4a28aefda389 M3Data/LEIS/LEISsfx_LightRefa
+      309804     3912ffb74ffdc6211716e86e3028bbb3 M3Data/LEIS/LEISsfx_LightRefb
+      320448     ba7914719966c3291a6b61b6cd9970c7 M3Data/LEIS/LEISsfx_LightRefc
+      364541     588d9f092e969d397c481fe6de5b4aab M3Data/LEIS/LEISsfx_SqueeChirps
+      375745     6808150c58f5896f21f8471fc9837a06 M3Data/LEIS/LEIS_WINDOW.mp3
+      307244     1ac29fc51425777bb9aa418fceddf6f7 M3Data/LEMT/LEMTsfx_BridgeAdjust
+      379304     ee8c2904a64011366a46a7ada723820b M3Data/LEMT/LEMTsfx_BridgeControl1
+      379304     f9dc839a29a48b24fa4515b6d4fda7b2 M3Data/LEMT/LEMTsfx_BridgeControl2
+      364174     dca5af3fb36a6a1bd7354250dd39c4d5 M3Data/LEMT/LEMTsfx_BridgeControl3
+      379304     cdd7c2393d52dfb0af3c2ff569032cc2 M3Data/LEMT/LEMTsfx_BridgeControl4
+      446508     82045818b23902c86d8721ddddfc6db9 M3Data/LEMT/LEMTsfx_KegRoll
+      366368     18c2c3b4f7469af7d846352d9031cae4 M3Data/LEMT/LEMTsfx_KegRollandHit
+      277808     9aaac15492a2c742e6d3f040c3ecf247 M3Data/LEMT/LEMTsfx_KegRollFall
+      172094     71f98e78b0fc57903cc3a1103ba354de M3Data/LEOF/LEOF_OS_MUSIC_drum1
+      176780     63af92f43c3112c6aef7ee7f94d1d12b M3Data/LEOF/LEOF_OS_MUSIC_drum2
+      175026     f9b05a3cd69d21bb76e3acde711ac217 M3Data/LEOF/LEOF_OS_MUSIC_drum3
+      87982      05fba295d3b4494b931527eff8c1e678 M3Data/LEOF/LEOF_OS_MUSIC_logs
+      2664907    161fef77cf1f7c01e4f2449e5cc68a6f M3Data/LEOF/LEOF_OS_MUSIC_pad.mp3
+      134132     3671e356d7c1efc75e90c09c920f62d6 M3Data/LEOF/LEOF_OS_MUSIC_perc1
+      141212     faf40bf16aa4d2d5564095402ef61751 M3Data/LEOF/LEOF_OS_MUSIC_perc2
+      132140     8e4f4dba32d080d0b4252bbd24667add M3Data/LEOF/LEOF_OS_MUSIC_perc3
+      160068     38b036e2c0f0b6ac1467f67f97b741c0 M3Data/LEOF/LEOF_OS_MUSIC_perc4
+      130566     32f2bbeea46947082dc5e389eacf762a M3Data/LEOF/LEOF_OS_MUSIC_perc5
+      66674      23d44bfdc7fead152ec7247b5cc5d57a M3Data/LEOF/LEOF_OS_MUSIC_pizz1
+      311236     b7cd44052f6e0d41b77cfff58a50be57 M3Data/LEOF/LEOF_OS_MUSIC_pizz2
+      190256     4eb73e4016308fe07e01f0f140009627 M3Data/LEOF/LEOF_OS_MUSIC_zither1
+      195834     2e250a521b5572b26b67378f3638b09e M3Data/LEOF/LEOF_OS_MUSIC_zither2
+      177866     d2fe5d10a79cc74840e1c8422264474c M3Data/LEOF/LEOF_OS_MUSIC_zither3
+      244494     418d56b7efc650a6736ec61ce3a43515 M3Data/LEOF/LEOF_SAAV_drum1
+      261680     1d29cb861a0ae2668043166992acbe9c M3Data/LEOF/LEOF_SAAV_drum2
+      156908     abcae6bf75d488f34120bcfe421a94f5 M3Data/LEOF/LEOF_SAAV_drum3
+      207307     73bfc8792d1fded0af4e090f7f76dc7c M3Data/LEOF/LEOF_SAAV_mldy1.mp3
+      207307     9876d1473d838a942da94f39f841b1ab M3Data/LEOF/LEOF_SAAV_mldy2.mp3
+      174706     cc77ecc9b4388008500da073d6256075 M3Data/LEOF/LEOF_SAAV_mldy3.mp3
+      683636     5a6beccd509a97be31596823cc7d293d M3Data/LEOF/LEOF_SAAV_pad
+      344234     7d73bf5da5985c5b2e86d64509ec0421 M3Data/LEOF/LEOF_SAAV_rhythm
+      241580     c4712ddc7fd321ef2205e5edd6694428 M3Data/LEOF/LEOF_SAAV_tonal.mp3
+      97202      a4b1db3e573a6dfe83e7af1f67ebf0da M3Data/LEOF/LEOFsfx_Dangler1
+      89010      e10355d5cf1d3d713f82799b125b94f6 M3Data/LEOF/LEOFsfx_Dangler1Short
+      107638     037c5d608aaa2b09e08e28394c161c9a M3Data/LEOF/LEOFsfx_Dangler2
+      99444      9b12a5870aa3f28f4d1abc50bf2e70ee M3Data/LEOF/LEOFsfx_Dangler2Short
+      104472     3c0c31002e0e254b74267cca035e18e1 M3Data/LEOF/LEOFsfx_Dangler3
+      96280      ef4b8571fb6ff23c735b5a47c281719d M3Data/LEOF/LEOFsfx_Dangler3Short
+      150572     27721ff76c2b93c42015d49c00c8011b M3Data/LEOF/LEOFsfx_DoorClose
+      76796      5ce851ab1d648e99c3c1a3ba7dab8196 M3Data/LEOF/LEOFsfx_ElevCntrlZmBigA
+      47576      69ab6d9ed0e99790c845109ef7bf4baa M3Data/LEOF/LEOFsfx_ElevCntrlZmSmlA
+      142380     ad940fe8771ff6591228002a2c8beb0e M3Data/LEOF/LEOFsfx_ElevPitSwitch1
+      168188     2a4e1d5eb3c3a3653cd7a1485e82e367 M3Data/LEOF/LEOFsfx_ElevPitSwitch2
+      380974     cd39a78468cbfdbb195b96edd041a0e2 M3Data/LEOF/LEOFsfx_FlyLoop
+      134444     0707e988063e111eb4cf25050df3ac68 M3Data/LEOF/LEOFsfx_PitGearL
+      188370     3a29dc7b4550a9e11154578143c86808 M3Data/LEOF/LEOFsfx_PitGearR
+      155180     973f202621eb0548b011ebf02772b0a8 M3Data/LEOF/LEOFsfx_TriSwitch
+      86930      d76b914fa8fb1f6be3d7c810e26e9f9c M3Data/LEOF/LEOFsfx_TriSwitchFlip
+      96556      1944f1708d1e80820b3fb157a7ae7f26 M3Data/LEOF/LEOFsfx_Unlock
+      902373     0ff42606fffe4779a683b770283a3f3d M3Data/LEOS/LEOS_SCENE_5_2.mp3
+      346156     e9506fc871bb795d15342b1a4a719efe M3Data/LEOS/LEOSsfx_BridgeOpenST
+      202796     ea153cd15b84c7a4374e5bd19c336afe M3Data/LEOS/LEOSsfx_CageOpenST
+      416812     a4adab2545eea86c71ef2b26409b562e M3Data/LEOS/LEOSsfx_CageRiseST
+      56447      0beb871ed115ac52bd890d0fce61cdf4 M3Data/LEOS/LEOSsfx_CloseNarayanBookM
+      70356      eb9364c224e79c2fa34e41282d8183c9 M3Data/LEOS/LEOSsfx_CloseObsDoorWalkAwyST
+      27772      b47c5c488210bd5a0a211a98725129d7 M3Data/LEOS/LEOSsfx_DoorHandleLocked
+      28783      c585d0e8a336177bda29b8d87e698f1c M3Data/LEOS/LEOSsfx_DoorLockST
+      78570      1a0b2444659c4d2f5bee3eb0cb0a6113 M3Data/LEOS/LEOSsfx_DoorUnlockST
+      82217      7e587a78ac0c56f9197abc414e989b5f M3Data/LEOS/LEOSsfx_ElevCallSwitchM
+      186924     d6370ee601cd81f715607c0b2561a5ac M3Data/LEOS/LEOSsfx_ElevCallSwitchST
+      271614     b31fe745fab5772b069d41a27eb56fd3 M3Data/LEOS/LEOSsfx_ElevLowerOutsideNoDoor
+      399596     649114732bd7df9fde4561d6b0a0764d M3Data/LEOS/LEOSsfx_ElevRiseOutsideNoDoor
+      72221      fa38a376e6f5d692615c155ef37e609b M3Data/LEOS/LEOSsfx_ImagerSwitchM
+      454372     c6463591babcea8dfe5efbab2a402516 M3Data/LEOS/LEOSsfx_ImagerSwitchST
+      1079340    753072401f5fa6a5d1dabdc2d0ebf8d6 M3Data/LEOS/LEOSsfx_LightTableST
+      78101      6cec71412eefa017bbf08509bd572f1b M3Data/LEOS/LEOSsfx_OpenElevDoorST
+      68840      7cc0466ba5aa19a7056198f387b240b2 M3Data/LEOS/LEOSsfx_OpenIntElevDrAwayST
+      63401      3f30a986afa2b2e8a6ebd3155a0cd304 M3Data/LEOS/LEOSsfx_OpenNarayanBook
+      4526       6cea5ffc0805ff4bd8acf9210f59fc37 M3Data/LEOS/LEOSsfx_TelescopeClick
+      237612     3a53484963f27037c1a23011949a03cc M3Data/LEOS/LEOSsfx_TelescopeOpenST
+      14272      1856b39bfbf3dd44928bb068dfd0936e M3Data/LEOS/LEOSsfx_TelescopeZoom1
+      15114      2b06abbae924967f730a8ecc214d5837 M3Data/LEOS/LEOSsfx_TelescopeZoom2
+      534574     775aa1a853d546da59e2da5c79c0a593 M3Data/LIDR/LIDRamb_BabyCriesNew
+      1269804    3ae8244a3f5c13abfd3c998c1613e88f M3Data/LIDR/LIDR_Ambient
+      107566     8005849a9b0eebf9e42c91c3432106be M3Data/LIDR/LIDRsfx_BirdHappySkwawk
+      94254      bb8678f90c51d4de7afc5ae324867fd5 M3Data/LIDR/LIDRsfx_BirdSadSkwawk
+      67884      23a429e84e2e96e62d0bdd5518b9176e M3Data/LIDR/LIDRsfx_BulbBurnLoop
+      102364     c5328cf789874d1c2c895eef4e188c50 M3Data/LIDR/LIDRsfx_BurnLensClose
+      414760     75741a986b91cc41c4dcf4a9300d8a00 M3Data/LIDR/LIDRstg_TreeCreek1
+      377778     abdf40ccb816c7d46082c29133b309ca M3Data/LIDR/LIDRstg_TreeCreek2
+      393134     172a7dcb33e52f40500a20b0a1e03099 M3Data/LIDR/LIDRstg_TreeCreek3
+      1106272    e00396e5d1a45e56e3043512b4071747 M3Data/LIFO/LIFO_Ambient
+      531464     773794f8f1b04ca85b6936624204ceb3 M3Data/LIFO/LIFO_BirdTrapLoop.wav
+      786476     862c5b72e790fd67086d28adadf573cc M3Data/LIFO/LIFO_WindAmbient
+      651576     5dd7acfbacea37455db311976cad82e8 M3Data/LI_M/LI_M1_gtr1
+      326386     3b0b2462f1f1d801dc192091113e4c91 M3Data/LI_M/LI_M1_gtr2
+      183326     61d67575ad8d13e9f871cf6623feb216 M3Data/LI_M/LI_M1_gtr3
+      975516     7d2bb846e5d183051c7b60a72f34e142 M3Data/LI_M/LI_M1_mldy1.mp3
+      930377     d674161e655634e1b9dce5865825b10d M3Data/LI_M/LI_M1_mldy2.mp3
+      970083     2d6746d0b29b22b52827dd64cf3a49e0 M3Data/LI_M/LI_M1_mldy3.mp3
+      951693     ff3fce22f7a7ecda19980e275e840d2a M3Data/LI_M/LI_M1_mldy4.mp3
+      1657626    5af5f54361373c284f108e423cb2b608 M3Data/LI_M/LI_M1_ostinato.mp3
+      2916396    c21483a7493148af60633c2038177bb1 M3Data/LI_M/LI_M1_pad1
+      156674     20f43527cd56b4aa5c9145da4840913d M3Data/LI_M/LI_M1_perc1
+      121934     9184ac8d018f14aea0221165c5d710d2 M3Data/LI_M/LI_M1_perc2
+      127548     b9c53941ab9780f81842ed46f9986762 M3Data/LI_M/LI_M1_perc3
+      256194     378b83574a5269df2dfdffbd0c3a303b M3Data/LI_M/LI_M1_perc4
+      130304     8fe14d8af2ef79aaf357a1d88286dcf3 M3Data/LI_M/LI_M1_perc5
+      248080     1c8d2e040f3b14b42f37ebce51791781 M3Data/LI_M/LI_M1_stinger1
+      111342     eeb3b888e6e14f646183977eeab10bd9 M3Data/LI_M/LI_M1_stinger2
+      94074      860e19779c1e7350335b20450f1c336c M3Data/LI_M/LI_M1_stinger3
+      248018     fe57169297c9c1297095517f6ccca851 M3Data/LI_M/LI_M2_drum1
+      219776     949cffedcb5ae87432813ddb72944d8d M3Data/LI_M/LI_M2_drum2
+      629684     5a06661d8863b66001db986ce9c468ba M3Data/LI_M/LI_M2_loop
+      1151059    8e5fffbd899c2f89a3ea3897db9ba398 M3Data/LI_M/LI_M2_mldy1.mp3
+      1184914    3924b8db3d4f026ec76f4ba4cb3cc168 M3Data/LI_M/LI_M2_mldy2.mp3
+      1170703    477c8a8e696c8a02c5159b45e3217548 M3Data/LI_M/LI_M2_mldy3.mp3
+      941444     a040b362853844f086e1109ad9491e14 M3Data/LI_M/LI_M2_pad.wav
+      170850     ec28919004c32608dabf8d109c293556 M3Data/LI_M/LI_M2_sfx1
+      151082     fa11270ce1f6587215b9d17d0b6b3e28 M3Data/LI_M/LI_M2_sfx2
+      124938     0bfa43868ecb0a8b709160eb45fc38a2 M3Data/LI_M/LI_M2_sfx3
+      381422     eb5938baaf07fc67c17b7ebce2d5d435 M3Data/LI_M/LI_M2_stinger1
+      159266     d6a948d7d9c53c7d4977e5ce64d9baca M3Data/LI_M/LI_M2_stinger2
+      351084     8487b7f89d2b1744aa5590dc4f08b1d3 M3Data/LI_M/LI_M2_stinger3
+      155400     51efa835ea74242a1ec32dab3e60de68 M3Data/LI_M/LI_M2_stinger4
+      479726     87afcf95e569ccff7875c0dc1db0c746 M3Data/LI_M/LI_M3_bells1
+      679580     fff53d62e257a800085d8690d586ee07 M3Data/LI_M/LI_M3_bells2
+      554148     b0d20058f8a995783da8048be7a31e74 M3Data/LI_M/LI_M3_bells3
+      1435008    3b9823158903a7b20ea29c7c56b5ccad M3Data/LI_M/LI_M3_pad
+      123297     05dc068ca2daf10e9491c937cc8d06da M3Data/LI_M/LI_M3_pipe10.mp3
+      168437     43b486d63880e755442158c62a1fd1fe M3Data/LI_M/LI_M3_pipe1.mp3
+      137090     8b8a9a27f2faabbb6a66d272f5ccf06a M3Data/LI_M/LI_M3_pipe2.mp3
+      147957     cdeedbab1892a6e93d6d15acc20d7b2e M3Data/LI_M/LI_M3_pipe3.mp3
+      124551     f9577db116e5efa3e44a2c35ae261239 M3Data/LI_M/LI_M3_pipe4.mp3
+      130403     5440587cac6648e255d975333e613927 M3Data/LI_M/LI_M3_pipe5.mp3
+      149211     61ece50b54eff74748f40742d1ef0354 M3Data/LI_M/LI_M3_pipe6.mp3
+      107415     8ea3aaab703104d61517b96f7840ab70 M3Data/LI_M/LI_M3_pipe7.mp3
+      146285     04ec4090d50164e63d1a07d99f3ffee7 M3Data/LI_M/LI_M3_pipe8.mp3
+      137090     1456c1a5b1541575ebb8d7deeb8dfbbd M3Data/LI_M/LI_M3_pipe9.mp3
+      137926     341173c599a6943b9d62281a638495a7 M3Data/LI_M/LI_M3_stinger1.mp3
+      202710     4dbd9c88a96a95fee174f9dfb521665e M3Data/LI_M/LI_M3_stinger2.mp3
+      127059     ed7b1a7b388d75aa100275dc5c5627f1 M3Data/LI_M/LI_M3_stinger3.mp3
+      840668     b9068f00eb0580552ea0d59687318d4d M3Data/LISP/LISPamb_SwampIn.wav
+      870072     093f066ce47d9301b9d64fbc765b04e2 M3Data/LISP/LISPamb_Swamp.wav
+      1275948    7612178d1c6d1fe6927bfc19deb8c347 M3Data/LISP/LISPamb_WaterLapping
+      282594     7bf840ba30e70b996f6b8ecc78f6438f M3Data/LISP/LISP_FFOpen
+      256246     bdcc51916df6db5f367625d095bf2743 M3Data/LISP/LISP_MothLoop
+      358724     95c7f36b27ae1787a0878ec50d3e0fdc M3Data/LISW/LISWamb_FishLoop
+      176172     20e526d34ce9a4f41e43043168efe166 M3Data/LISW/LISWamb_FishShock
+      1761324    857104ec11137b4ed2863e94f394d2e8 M3Data/LISW/LISW_Ambient
+      950316     82a8cb1aacfe28960081e8dae7d7a410 M3Data/LISW/LISW_BirdTrapped.wav
+      204332     f12b1a773678d6be7490d0a2d8aba744 M3Data/LISW/LISWsfx_25VineDrop.wav
+      27692      4c2794540a2eea0d1e88fdfd5f2e91cf M3Data/LISW/LISWsfx_CageHandle.wav
+      188708     5625474961ee0051c61f6bfdf13518c0 M3Data/LISW/LISWsfx_FruitRollCage
+      143810     64fa21786193a5c3558301ace071c5b3 M3Data/LISW/LISWsfx_FruitRollSafe
+      349660     e05bd640d6b4186b773142d90d5a78f0 M3Data/LISW/LISWsfx_SqueeLoopM
+      61580      934406d81e798c83857cbc6830e9112e M3Data/LISW/LISWsfx_SqueeRunoff.wav
+      223484     25f15a0cb86f3f012b071a19f6e09d33 M3Data/LISW/LISWsfx_SqueeToFruitA
+      223484     fce1eeb381f1dae01196aa82b6b1ab0f M3Data/LISW/LISWsfx_SqueeToFruitB
+      377388     d30111fed6a84693c2071fff7faee235 M3Data/LISW/LISWsfx_SqueeTrapped
+      883606     83b5e8553054e923030e42260a46f68e M3Data/LISW/LISW_SqueeTrappedLoop
+      3252976    a1a6b0713da3bd76d965202f0b53daf7 M3Data/LI_T/LI_THEME_C.mp3
+      428826     4bd61569e9925e53ac52edbedc5f370d M3Data/LI_T/LI_THEME_ghost1.mp3
+      416705     9744555cd7d3b623c4c0c076756fad4d M3Data/LI_T/LI_THEME_ghost2.mp3
+      392881     4109d5fefc81501912a27ffb5967c718 M3Data/LI_T/LI_THEME_ghost3.mp3
+      516179     830012b33e9d8414012218a442b17f8e M3Data/LI_T/LI_THEME_ghost4.mp3
+      252865     f1f12193512ba3310965133c40ed54b5 M3Data/LI_T/LI_THEME_ghostvox1.mp3
+      184320     8bab99bb663326e2668584b7f70bcecf M3Data/LI_T/LI_THEME_ghostvox2.mp3
+      209815     ae9cefe9e4b640414a2ad1ad875c1aba M3Data/LI_T/LI_THEME_mldy1.mp3
+      209815     92c9d606d17b669d3f220fbd779fb9d0 M3Data/LI_T/LI_THEME_mldy2.mp3
+      399151     eed8c1f87600f6b80569f4dd09cfb376 M3Data/LI_T/LI_THEME_mldy3.mp3
+      177214     7a659195bb487f16f31bfe285deb57f4 M3Data/LI_T/LI_THEME_mldy4.mp3
+      198948     182b82e40dfcc2da2ddbc090134587f9 M3Data/LI_T/LI_THEME_mldy5.mp3
+      272509     2aa1f5ad4de512c5169a38c1430b3ccc M3Data/LI_T/LI_THEME_mldy6.mp3
+      257044     0e6ed48ae38fd8df8047ebaf5688f4fd M3Data/LI_T/LI_THEME_mldy7.mp3
+      195604     d80c6a99723e977f3f1ad36d262fc352 M3Data/LI_T/LI_THEME_mldyB1.mp3
+      273345     6bfc9616ee1edaef7d88413f6f682893 M3Data/LI_T/LI_THEME_mldyB2.mp3
+      232803     88ec6bda6e76594e11869747ad93ad6e M3Data/LI_T/LI_THEME_mldyB3.mp3
+      247849     440d99661b0a48d770381abe554b65c4 M3Data/LI_T/LI_THEME_mldyB4.mp3
+      676312     89c61d8cffd9bfe07df9497935dfdb06 M3Data/LI_T/LI_THEME_pad1
+      1264292    2fa252236efc27b0a01f9401bfd320cd M3Data/LI_T/LI_THEME_pad2.wav
+      124969     b4b0409c64ec1634b2350a085a952dd9 M3Data/LI_T/LI_THEME_pipe1.mp3
+      164257     93d291fceb9860a08580f707dabb7dad M3Data/LI_T/LI_THEME_pipe2.mp3
+      548826     3a9b71844d55895ae3d105999aa04157 M3Data/LI_T/LI_THEME_rhythm1
+      550088     7ed9c474e228f9e29c4d6dfcf2fa6ce2 M3Data/LI_T/LI_THEME_rhythm2
+      550648     32c2cd4bfd481c6f118df9bd25fffeed M3Data/LI_T/LI_THEME_rhythm2a
+      550418     f422d000c326e453587c9b3c1a76c163 M3Data/LI_T/LI_THEME_rhythm2b
+      550440     8af1d459a813e0eeba5c78f5ad6101c1 M3Data/LI_T/LI_THEME_rhythm2c
+      264568     effd56e17a8e93ca9e959dd10f8973f8 M3Data/LI_T/LI_THEME_wail.mp3
+      78158      d4a9637fc11253dfe44026bd1da12841 M3Data/LI_T/LI_THEME_wf1.mp3
+      62693      cbea3af088c4692735bf107ddfe126ff M3Data/LI_T/LI_THEME_wf2.mp3
+      74396      5ba3394b0d36d317a8beccd036d712fc M3Data/LI_T/LI_THEME_wf3.mp3
+      80666      2f2899b73bc026be007c462516982b0a M3Data/LI_T/LI_THEME_wf4.mp3
+      69381      be31e82cf8a297be13fff7577481c888 M3Data/LI_T/LI_THEME_wf5.mp3
+      103653     8fdced6bc3b79626a482cbbea115f1c3 M3Data/LI_T/LI_THEME_wf6.mp3
+      293407     fcec556ec07642331cc9d3b745886d4a M3Data/LI_T/LI_THEME_whine.mp3
+      603180     ca6ea528028a6dbd8fb22ec3f9d321a9 M3Data/MACA/MACAamb_CrystalEnergy
+      119114     52265157a7c53a40bdf99ba733cc8f3f M3Data/MACA/MACAstg_Drip2
+      83834      72673ba514faa48d2f05da017244e0db M3Data/MACA/MACAstg_Drip4
+      92654      dd83fcca7bb3bd6c06b2efe01cede2e4 M3Data/MACA/MACAstg_Drip5
+      1204272    3299f1cbbe560de7c2176576b49fa6dd M3Data/MAIS/MAISamb_Water
+      1234988    1d65b85ffdb29dc558831d81fe258f5f M3Data/MAIS/MAISamb_Wind
+      35576      43b7de8da20f9dde4c23844bb3367b3f M3Data/MAIS/MAISsfx_BridgeClose.wav
+      38062      232389ac1f8752dcd9bc9a1fa9d8ad0b M3Data/MAIS/MAISsfx_BridgeOpen.wav
+      67650      e5477c341e5ea07f416b330d0b5706bf M3Data/MAIS/MAISsfx_DoorCloseFromBehind
+      798272     9f424b48d0ad4cd60cef6ba1643cf5ac M3Data/MAIS/MAISstg_Thunder1
+      931884     48b5363a44e70832109141684eab2839 M3Data/MAIS/MAISstg_Thunder2
+      69548      aaf8af3ffdb688e5d47bb03359de2d53 M3Data/MALL/MALL_DoorClose.wav
+      69164      77debdfb8f87ac3cd1bf9b2b013cc6f4 M3Data/MALL/MALL_Levers.wav
+      15018      43b591e80407608eb643a32b6e82bec4 M3Data/MALL/MALLsfx_PlaceCrystal.wav
+      17774      97a0cf97dc691fbacd5cbd65646857d6 M3Data/MALL/MALLsfx_PlaceMetal.wav
+      27500      e94e0c5be993ebb2729f1dba429a2733 M3Data/MALL/MALLsfx_PlaceWood.wav
+      121900     ae1df72afc27612b0b65f94ada621185 M3Data/MALL/MALL_TroughLower.wav
+      393260     7e347200a4d5acbe7c473fd93e3e716e M3Data/MALL/MALL_WheelMove.wav
+      267880     db5e47cd7c412b201b6c9ada0fc2d02c M3Data/MA_M/MA_M1_hit1
+      224020     0fb792fe77dc588c7fff6f848ce269f5 M3Data/MA_M/MA_M1_hit2
+      128930     16d7cebe1ba523782e4e1a677e5dc156 M3Data/MA_M/MA_M1_hit3
+      202550     40c6391cceb399d7e446c940584a426b M3Data/MA_M/MA_M1_hit4
+      335222     58bec897e7ec3bd933a97ff5f8aa404f M3Data/MA_M/MA_M1_metal1
+      450842     dd27f6e5f88340695127600aa1135e92 M3Data/MA_M/MA_M1_metal2
+      318872     257409fa5e70c1eadc05b7a1f49495eb M3Data/MA_M/MA_M1_metal3
+      922435     564274f00da9778ea1d875da8ca49d32 M3Data/MA_M/MA_M1_mldy1.mp3
+      922853     d440ed66dbbe926fb8e61ca4f1c79bfb M3Data/MA_M/MA_M1_mldy2.mp3
+      891088     3eaf67288bea8bdc332863d72b65cf75 M3Data/MA_M/MA_M1_mldy3.mp3
+      1051585    00edbdb6809cbedf24769965c046cc2d M3Data/MA_M/MA_M1_pad.mp3
+      399912     ba3fcd37b973b3104ebb8ee4177edd53 M3Data/MA_M/MA_M1_squeal1
+      215084     99f2e68156b635c54304cfdde2689cd3 M3Data/MA_M/MA_M1_squeal2
+      291148     6d6137d6f65e0da8dcc7e0415780b560 M3Data/MA_M/MA_M1_squeal3
+      351928     55281a308d72c0a60ed64c4c74b62ea0 M3Data/MA_M/MA_M1_stinger1
+      299830     d92a94fc9ccf853fcea5eb1b26e2e0c1 M3Data/MA_M/MA_M1_stinger2
+      352234     04f8fadaa09fd3f8b5b31c813ff3daac M3Data/MA_M/MA_M2_belltree1
+      516940     7cf9a6afe450e4569c167ea6ad587332 M3Data/MA_M/MA_M2_belltree2
+      477700     f4e94f113c11e2fe055300dc3af95e2c M3Data/MA_M/MA_M2_belltree3
+      140434     f6212dc422897631034d8229b40392c5 M3Data/MA_M/MA_M2_mldy1_1.mp3
+      173871     cb5769768f53ed73adc69f0e390199a5 M3Data/MA_M/MA_M2_mldy1_2.mp3
+      104907     57508960fa3f100687b6d9e39b2138ad M3Data/MA_M/MA_M2_mldy1_3.mp3
+      86935      e5040f125b93869e7dc9e05f088f3adc M3Data/MA_M/MA_M2_mldy1_4.mp3
+      259970     b5c3c521e53d68abc5d67f08d08374d1 M3Data/MA_M/MA_M2_mldy1_5.mp3
+      1160672    aae57438900a4a343b2d6c732b513880 M3Data/MA_M/MA_M2_mldy2.mp3
+      1147297    60ecfee0e7ba80221756674fd2eb7844 M3Data/MA_M/MA_M2_mldy3.mp3
+      932466     195031f215b7fce4e460fbb9b58cdcce M3Data/MA_M/MA_M2_mldy4.mp3
+      961724     b4f6cdc0dade49fc278b69ce5cc88501 M3Data/MA_M/MA_M2_mldy5.mp3
+      1140610    78639c1cef5906c5d64ae0dc5dea2b3d M3Data/MA_M/MA_M2_mldy6.mp3
+      1230728    e5c5495b732d5a85ba0fc9172ed40ec9 M3Data/MA_M/MA_M2_ostinato
+      1183660    e43d7d6023c706565b57add7ebbc939e M3Data/MA_M/MA_M2_pad.mp3
+      314436     aaef96aba374ef129d132b2e0db0a243 M3Data/MA_M/MA_M2_seagull1
+      416934     144d33c5654839674708fe0764f31ba7 M3Data/MA_M/MA_M2_seagull2
+      436698     da1216334fc61ea3aa631dd43bd32d64 M3Data/MA_M/MA_M2_seagull3
+      363106     01340c336db2d3d4ca9e7e8322fd84e2 M3Data/MA_M/MA_M3_bell
+      1399327    966a9bf91c27ec0fca611a1cb7bc83aa M3Data/MA_M/MA_M3_mldy1.mp3
+      1423568    3dcecfcd6732bd0566e609ebecf38a6d M3Data/MA_M/MA_M3_mldy2.mp3
+      1306122    874f460fcf771501c6a23fb08ecec33a M3Data/MA_M/MA_M3_mldy3.mp3
+      613146     e937c2c591e5e8f1c02bbed4d86f5ed5 M3Data/MA_M/MA_M3_pad1.mp3
+      649926     496d45e4d326c91fef255071691abbd1 M3Data/MA_M/MA_M3_pad2.mp3
+      188740     4e353e1dc2c129afb6c2165dd70a22a1 M3Data/MA_M/MA_M3_perc1
+      218900     0fe9a40ac8a95ca2a55eafc051cc6c6f M3Data/MA_M/MA_M3_perc2
+      267540     b3f2e6bb867a6326fab12d8850b1898d M3Data/MA_M/MA_M3_perc3
+      256780     c2f1d343fbc648b3940e913e280c5c1b M3Data/MA_M/MA_M3_stinger1
+      303706     ab5c7113b325a7f8ef1ac8c7a3672983 M3Data/MA_M/MA_M3_stinger2
+      199142     c3cadab743115f82ec24ce0dc02c2331 M3Data/MA_M/MA_M3_stinger3
+      150872     156d8f914a121e6e14de1809e5d501e7 M3Data/MASS/MASS_ControlSound1
+      150872     e496a0ca4a7f6a647a98852b1d0237d2 M3Data/MASS/MASS_ControlSound2
+      150872     7fc2aadb66f735b421c308242a431265 M3Data/MASS/MASS_ControlSound3
+      150872     c4f5a33ea14374046fdefd87d2bbaf08 M3Data/MASS/MASS_ControlSound4
+      150872     47c1eec9cb42888ad1f4bba7a85de7e6 M3Data/MASS/MASS_ControlSound5
+      19628      518e036d2dd629e9e107914fba374b56 M3Data/MASS/MASSsfx_CloseupNeedle
+      102944     9a4b06f5e9b60cda3ff5732a56ab626c M3Data/MASS/MASSsfx_OrbDissipate
+      151318     b6b227e387b3d6400ddc0b8313e8c1d1 M3Data/MA_T/MA_THEME_bass
+      99474      67d0887e3109a9a6cb0e36aab3455918 M3Data/MA_T/MA_THEME_chime1.mp3
+      108669     f316a33ff40cf5869d82f55a406c4c4b M3Data/MA_T/MA_THEME_chime2.mp3
+      113684     50ec7d29d70a94603ec3544bacbe5774 M3Data/MA_T/MA_THEME_chime3.mp3
+      2138697    392210b74849dd948ee73298795de27f M3Data/MA_T/MA_THEME_full.mp3
+      1120548    bc19fe4294229d4aca4de44601290e1b M3Data/MA_T/MA_THEME_ghost.mp3
+      239072     40d529415088e04fecd129def5265798 M3Data/MA_T/MA_THEME_harp.mp3
+      168855     5998347539c495e290f3623f407027fd M3Data/MA_T/MA_THEME_mldy1.mp3
+      163422     97db9fc6457ce85f90531d85558cb668 M3Data/MA_T/MA_THEME_mldy2.mp3
+      180976     4981ad8d55366acaabe5e2503c5e846a M3Data/MA_T/MA_THEME_mldy3.mp3
+      181394     c651ce48a86cf570b083d9d51628b4f6 M3Data/MA_T/MA_THEME_mldy4.mp3
+      273345     f17cb22974262eb350d4ad14700e4bf8 M3Data/MA_T/MA_THEME_mldy5.mp3
+      185991     3654e0df6e54c1b7109506a26bb2d950 M3Data/MA_T/MA_THEME_mldyB1.mp3
+      157152     57fac82199e13d3eeaf25022549e50c0 M3Data/MA_T/MA_THEME_mldyB2.mp3
+      243252     0410c1078472aa5ad3f69a3518cbe562 M3Data/MA_T/MA_THEME_mldyB3.mp3
+      185573     acc292f61da22e2f0ed3563a594a7947 M3Data/MA_T/MA_THEME_mldyC1.mp3
+      169691     35c1b50ccc6c271cac6c9eca0a0bf0e3 M3Data/MA_T/MA_THEME_mldyC2.mp3
+      261224     2b6a0dcc6588676c0e420d5ff00aaeec M3Data/MA_T/MA_THEME_mldyC3.mp3
+      303214     f7eff2abd7bf0b21bc71fc9039d387b9 M3Data/MA_T/MA_THEME_ostinato
+      679908     88a31b9a79715e25cd52b1d59355ed72 M3Data/MA_T/MA_THEME_pad1
+      1050160    67a3bc460377ab8947a1e8586b162280 M3Data/MA_T/MA_THEME_pad2
+      380188     ea1732d2994de7c436ab83ec1d87e6c3 M3Data/MA_T/MA_THEME_perc1
+      189638     fbffd02ce1fa1731d8b2644c992bd1d3 M3Data/MA_T/MA_THEME_perc2
+      175860     fa145ebdde069eb395646a55e6bbdaaa M3Data/MA_T/MA_THEME_perc3
+      125368     ada66a53f321f47687a6016cb161f36c M3Data/MA_T/MA_THEME_perc4
+      188366     23c9154e862259066b896f158b38bb8f M3Data/MA_T/MA_THEME_perc5
+      138344     c8f6d7362f19a1a79a120936b060d491 M3Data/MA_T/MA_THEME_stinger1.mp3
+      121208     162979389c88bdd7fb9a6d8802523e22 M3Data/MA_T/MA_THEME_stinger2.mp3
+      185155     74305f47ec75aa6417e1ea5e93c20d72 M3Data/MA_T/MA_THEME_stinger3.mp3
+      128313     a259485e6406859fc06d3d637ed49a02 M3Data/MA_T/MA_THEME_stinger4.mp3
+      108669     3c482661357b8c715e3ccdb2e4532d7f M3Data/MA_T/MA_THEME_stinger5.mp3
+      163428     b6da8b229be101fd74191a02955b7d80 M3Data/MATO/MATO_BridgeDown.wav
+      126764     ba7bb3524ba2c722ca84de34fd687372 M3Data/MATO/MATO_BridgeUp.wav
+      158804     624fcad83c029581bce2c9e5a1dbafcf M3Data/MATO/MATO_ControlCaseClose.wav
+      158804     33c02565ac6514dad4b2d20ea6a0d2cb M3Data/MATO/MATO_ControlCaseOpen.wav
+      128044     e0580b1ab5cb1117b4995969e76cda8d M3Data/MATO/MATO_IntDoorClose.wav
+      58028      5e812115fb5b98fad8fddad48f2918c8 M3Data/MATO/MATO_RotateInterface.wav
+      94744      228c62fe13d5dc65d64086ec4622e912 M3Data/MATO/MATOsfx_BallLoop
+      128722     f6be533e6b607f2a15867c9b01a35218 M3Data/MATO/MATOsfx_BallTurn
+      94744      23fcfca6874aac3c18376a5caa74fb67 M3Data/MATO/MATOsfx_Switchyard_BallLoop
+      128722     2a604d8fa812a7ded0d2399678f2373f M3Data/MATO/MATOsfx_Switchyard_BallTurn
+      90144      a269697dddbf9bb829c257f511dde518 M3Data/MAWW/MAWWsfx_BallShootLong
+      129276     bb9570c1e57f16599590a6d506878cd0 M3Data/MAWW/MAWWsfx_BallShootShatter
+      95136      04393a8510d10d012c60d70e04e94860 M3Data/MAWW/MAWWsfx_BallShootShort
+      208428     8114dff1ddbe6aca4bfa52f6db4495c8 M3Data/MAWW/MAWWsfx_HitWater
+      17740      74f77a7938dd28f318d0fa28a47fbb46 M3Data/MAWW/MAWWsfx_InsertPeg
+      97288      8c5046143aa3c1c18ef0b6891bcf766d M3Data/MAWW/MAWWsfx_RotateWheelLoop
+      30254      2271664df33394e0dc9b79fe84388742 M3Data/MAWW/MAWWsfx_TakePeg
+      85802      e3ceba2b3c0d249547ebf32ad601fc23 M3Data/MAWW/MAWWsfx_WheelStopPegDrop
+      317246     99b4d149b7cf787aed1300229af7dda5 M3Data/NACH/NACHamb_Generator
+      544812     9be34f11ba85f7d29b64c577058cb499 M3Data/NACH/NACHamb_IntShieldDown
+      815152     392ae6cf03474fb38b44e6aa078f7694 M3Data/NACH/NACHamb_IntShieldUp
+      734252     297aade9cec8defedf3620087fea117a M3Data/NACH/NACHamb_ShieldDown
+      1061724    81d36455e73ddec51c5da4116a567c9b M3Data/NACH/NACHamb_ShieldUp
+      2385060    301f3968a5ae040ce11af0c52acd6ff2 M3Data/NACH/NACHScene12_1MusicEnd
+      121132     0d394ce2b42588da91262108e97e6987 M3Data/NACH/NACHsfx_ControlPanelDown
+      94780      1f985dde2e763ae4c52ed8068cdd3921 M3Data/NACH/NACHsfx_ControlPanelFail
+      252029     aba4d450d29464a8abd5f9337b9e689d M3Data/NA_M/NA_M1_choir1.mp3
+      542093     83c7ba241f305988ec0dbad98cd886ac M3Data/NA_M/NA_M1_choir2.mp3
+      209428     86be14186aa7c9745a0478a7ad3a132d M3Data/NA_M/NA_M1_hit1
+      220536     df2dd8091d4234954e645398d6ad543a M3Data/NA_M/NA_M1_hit2
+      216980     055f1af1275cdbe4e92953931f31d8ff M3Data/NA_M/NA_M1_hit3
+      177448     0f4815f87238ea7013502a4414dc0596 M3Data/NA_M/NA_M1_hit4
+      201388     aeb93e93b0dcfe6528932714c0334262 M3Data/NA_M/NA_M1_hit5
+      183734     2fde029250b8df8ba4a73347d7b87a7d M3Data/NA_M/NA_M1_hit6
+      93204      4522de6e69a6ef75b9b7854a33339edc M3Data/NA_M/NA_M1_mldyA1.mp3
+      91115      62473594a4594716c7009c8ec098171a M3Data/NA_M/NA_M1_mldyA2.mp3
+      145031     13229f26a73a35c1b593bae9e3313557 M3Data/NA_M/NA_M1_mldyA3.mp3
+      115356     01928b8b1cd8770d5fd9daba0993df62 M3Data/NA_M/NA_M1_mldyB1.mp3
+      122880     8bd92ac8a22509565d0415712485a252 M3Data/NA_M/NA_M1_mldyB2.mp3
+      195186     25fc14a45500270daf1bef8fabde16c8 M3Data/NA_M/NA_M1_mldyB3.mp3
+      622341     6b0ce716985a50bba01ced063127fa7f M3Data/NA_M/NA_M1_mldyC1.mp3
+      537913     4024a214c24feaff70ad33da5016e44f M3Data/NA_M/NA_M1_mldyD1.mp3
+      466860     f49d2735af66edd9b218d416d6b4e634 M3Data/NA_M/NA_M1_mldyE1.mp3
+      745148     783f721c312e6c8bac784e7babc3dbc0 M3Data/NA_M/NA_M1_orchloop1
+      745452     6761d396d96c4022167aa6280c456e41 M3Data/NA_M/NA_M1_orchloop2
+      558476     70fc069c5aa4c1642b77bab16f704d31 M3Data/NA_M/NA_M1_orchloop3
+      1478420    39d1f32c7941e333a866b9950ec0aaf2 M3Data/NA_M/NA_M1_pad1
+      989372     ae4457ceb9ad813c1da4697e4ebb02e2 M3Data/NA_M/NA_M1_pad2
+      232803     5df544452b39e7eb20b2bfbdfd7587df M3Data/NA_M/NA_M1_saavA1.mp3
+      257880     565dbd6c0d03751089d5b2dafba5e8f5 M3Data/NA_M/NA_M1_saavA2.mp3
+      400822     9b525c22c3f0bf8323ad1a3121344293 M3Data/NA_M/NA_M1_saavA3.mp3
+      235728     e40c48a6c6c109d4bd398a87c82bf930 M3Data/NA_M/NA_M1_saavB1.mp3
+      237818     d4351d4bc1dbb46aa3df56cecd4768f8 M3Data/NA_M/NA_M1_saavB2.mp3
+      172617     825907ab75e8dbb97e8668de7ac80f54 M3Data/NA_M/NA_M1_saavB3.mp3
+      195604     6a0fe2d55970a6c08dd54d20e2ffdc72 M3Data/NA_M/NA_M1_saavB4.mp3
+      191843     6959f82d2d560d9746df3a5102f09a52 M3Data/NA_M/NA_M1_saavB5.mp3
+      197694     85fd0ef9f1a5af008be1c96e403815b9 M3Data/NA_M/NA_M1_saavB6.mp3
+      174288     54fea2c067c3485c7d2aa82126667679 M3Data/NA_M/NA_M1_stinger1.mp3
+      206471     83477d92fabef419a93ce34297253864 M3Data/NA_M/NA_M1_stinger2.mp3
+      201874     c433c7ec8417d78c8945f6ca24c940b4 M3Data/NA_M/NA_M1_stinger3.mp3
+      223608     bc42cf0683d1c1fb75edb27679f31906 M3Data/NA_M/NA_M1_stinger4.mp3
+      139598     3dddacfeea059aaaa943a3018983dd4e M3Data/NA_M/NA_M1_stinger5.mp3
+      115356     f6c4fd3436648ddd3f9b56a819505c08 M3Data/NA_S/NA_SCENE10_horngrowl.mp3
+      533140     32258f336e833d0550fd9ca94ce8ce99 M3Data/NA_S/NA_SCENE10_hornrip
+      1152731    a967d355f068568d0c7acb683b4094d1 M3Data/NA_S/NA_SCENE10_pad.mp3
+      159660     2f7e0eef50ac64d9f923affa55e39389 M3Data/NA_S/NA_SCENE10_perc2.mp3
+      207725     27036d7eefb71c07782ea08fbc78f1c1 M3Data/NA_S/NA_SCENE10_perc3.mp3
+      1040844    3b00d8da8f7fb86c8b57e7e9f49d90fa M3Data/NA_S/NA_SCENE10_strings
+      617484     77ea8df8f7f6e0f054d55fe32c63afa1 M3Data/NA_S/NA_SCENE10_winds1
+      2011637    338215615e477d4520f0c7786b8f8c67 M3Data/NA_S/NA_SCENE12.mp3
+      82424      48b0a74b1265cb659137b9f8751f8bb0 M3Data/TEXT/arir67w.ttf
+      5660070    0cdf446840b133b62617041881e68094 M3Data/TEXT/ENGLISH.m3t
+      47276      317b32e4a6db4b7861a78f9f4860c052 M3Data/TEXT/GIFFRD-H.TTF
+      0          d41d8cd98f00b204e9800998ecf8427e M3Data/TEXT/MacFonts.suit
+      2552894    6c1db978133f495afb88e0ef27891435 M3Data/TOHB/TOHB_Endgame_Music.mp3
+      806860     03d481389cef5c345ebc1f2a195064fe M3Data/TOHO/TOHOamb_FireLoop
+      255470     410be1f14e4748a98812c68bb4c1f3fd M3Data/TOHO/TOHOamb_GenericIndoors
+      2715148    2faa1d25b424ccf6105bf7cbd244f28b M3Data/TOHO/TOHO_MUSIC1
+      2730945    f3300351f845c62177b1dc1b8de5c1e1 M3Data/TOHO/TOHO_MUSIC2.mp3
+      213036     e769dfe3d6d648e043a432486bc0dafa M3Data/TOHO/TOHOsfx_DoorCloseInside
+      110410     277adca14ef8c7180043c138ad720694 M3Data/TOHO/TOHOsfx_DoorLocked
+      381116     fe07ef09b113ac8b513e3ca154d3bb15 M3Data/TOHO/TOHOsfx_RivenBookClose
+      371840     40adb0c74f2088ec7bd7d1344a104aca M3Data/TOHO/TOHOsfx_RivenBookOpen
+      125484     8b1183323cea64200be776f27a9fe17f M3Data/TOHO/TOHOstg_Scene03End
+
+sha1sums: |
+  0a3018d1b17b74f1c8cb8d0962173bbec256db24 Data/ENCHnodes.m3a
+  1e271edd010dcab9c6767e42844aefa617217ed5 Data/ENDDnodes.m3a
+  39f76a1f7a7bde2c5ab02f8729124023c9618c95 Data/ENEMnodes.m3a
+  1b92bb2905f552541373787f2ba6ab8df13bdd4a Data/ENLCnodes.m3a
+  f11d1ddcbf0e6a4ac115f8eda31d97a6ab31ffd2 Data/ENLInodes.m3a
+  bd5bb522f8ae6de0ede4694f3d629ede34ec770f Data/ENPPnodes.m3a
+  a8ebb8389a674e123d66f1600baf969a25515574 Data/ENSInodes.m3a
+  84e7009c62a446c4012098fd750217b9f77f1cfd Data/LEETnodes.m3a
+  1903f6b1f5d5e4cee00f0dd833f21e56ec57f1af Data/LEISnodes.m3a
+  141dd81882bfb1a5577d1bebd12130c48f1edf83 Data/LELTnodes.m3a
+  71c4108d435dbf3a40df92c6c3c2cfae8b77c87e Data/LEMTnodes.m3a
+  6b78f889c2e79278d644cb1323a9671db32cc70e Data/LEOFnodes.m3a
+  19bef0134a6e197c1c5512b9813e3e070fb55fc7 Data/LEOSnodes.m3a
+  54dc78609263ccbc0f02509f909afb9ad44ee653 Data/LIDRnodes.m3a
+  5addaac5c21e2c1e2579ee0a696a6c4824b7d598 Data/LIFOnodes.m3a
+  f1cee793c19443f4e1f0861df65ce31533e65980 Data/LINEnodes.m3a
+  5ef3d51a4795a3bd4c109a76e36e483ffbd52492 Data/LISPnodes.m3a
+  dc518a98be62f68d0367b903a52912a20d06c9f5 Data/LISWnodes.m3a
+  9ce69840f907b795d14e8b28e4fcbaac58ab1986 Data/MACAnodes.m3a
+  8b7333ed32c6af637215b312e347a97dd7ec2ec9 Data/MAISnodes.m3a
+  5b98993541f9f695238f8563e96c2c6d5c92700a Data/MALLnodes.m3a
+  dc1bc590eeebe2cdfcc27650f3806d04ce52536f Data/MASSnodes.m3a
+  bfe3fc7c6d8a4095f1a210ee1824ac30a535209f Data/MATOnodes.m3a
+  80ed51c90b1807e23563eb96f09151b4546f6913 Data/MAWWnodes.m3a
+  84e0b0e2ea70bf5c7b966b5ce154074edab4ce13 Data/NACHnodes.m3a
+  99f26a2993a04326d6f41d5d1cba7fd338fc1cbd Data/TOHBnodes.m3a
+  505a14d392559d4b93a173bff05faaf8751acece Data/TOHOnodes.m3a
+
+  ff1f8d8e70d0c8335de94a7d2302f9ee8745bde8 M3Data/OVER101.m3o
+  f4f9c42ac26d082b373661db1d5df24c90918844 M3Data/RSRC.m3r
+
+  0a2d61b88ceeea4fc152a287cb629e4497faa1c7 M3Data/COMM/COMM_BadClick
+  80e1389fd39bef2ae3a85801b2ec7c8e9ea6fc49 M3Data/COMM/COMM_PageTurn
+  6c918bb75301cecd9b426b8ad4b50d1f0f5ec0dd M3Data/COMM/COMMshuttersound
+  6442cb9fccfec60cefb767e50c3bc499814e12de M3Data/COMM/COMM_SqueeChirp.wav
+  f8e91cdae36061ea8035f541c9024aae59f0c1fa M3Data/COMM/COMM_Transport
+  395738fe24aba30b1c2766306160b0cd5b50ff27 M3Data/ENCH/ENCHamb_Wind
+  38b4988dde1d63fe2974cab815a7c5e238a2dba4 M3Data/ENCH/ENCHstg_MetalicMoan.wav
+  c67a4a4d4d8bb7924c113ae8e6a8f16b68af778b M3Data/ENCH/ENCHstg_MetalicRumble1.wav
+  261e99c9f88ddf71b6350c4a5dfe1c3300009e14 M3Data/ENCH/ENCHstg_MetalicRumble2.wav
+  1043150db68ef6f9e219517b057de95169cf4783 M3Data/ENCH/ENCHstg_RockingMetal1.wav
+  4490485e63acc8cfec91a50966b3cc02908893da M3Data/ENCH/ENCHstg_RockingMetal2.wav
+  c1505bebb5d0f329d5d88a979538118fcfe0321f M3Data/ENCH/ENCHstg_RockingMetal3.wav
+  ad658e536cbe14019ee068ea50d70af92e38b2a5 M3Data/ENCH/ENCHstg_scurry1.wav
+  c818dfddb922e279300efa88b222cdd1f06c0f04 M3Data/ENDD/ENDDamb_SteamLoop
+  45a6c49e3423be30cfbbcda662a2391d69e755e8 M3Data/ENDD/ENDDsfx_Lever
+  74647ae7417c911b64678f32d22e0011fb86e340 M3Data/ENDD/ENDDsfx_LeverFail
+  9103dfa8cf19891d3905e5f58a555be8706db255 M3Data/ENDD/ENDDsfx_TriggerClose
+  ff733bb5d2c97e6a3b0791b746e6459ecc6e6707 M3Data/ENDD/ENDDsfx_TriggerOpen
+  c8cc1050ae340ed60c0ccac8f9df2ee264912c61 M3Data/ENDD/ENDDsfx_VentClose
+  eaebdf1c46138463c780981357c52b82406cf117 M3Data/ENDD/ENDDsfx_VentOpen
+  a955dcf396977d11d5fb6a4564ecff88ad151025 M3Data/ENEM/ENEMamb_Electricity
+  49a6a183a6fff77787778d01d5ffafd53052e648 M3Data/ENEM/ENEM_AmbientLoop1
+  d6de4cb03a878fccd95e35ff8bd790d988ff95b2 M3Data/ENEM/ENEM_AmbientLoop2
+  317e07548acaa3e8db0ad85546edacae9ba9f5c8 M3Data/ENEM/ENEM_CircuitButton
+  a9eebfe65b422daf4919aed0023d976faeba383b M3Data/ENEM/ENEM_CircuitTurn1
+  fd7e2a050285dfa79e3daec584f7f12609c9535c M3Data/ENEM/ENEM_CircuitTurn2
+  bbf9ba40ed4985f55577ec6616a563362c618f26 M3Data/ENEM/ENEMsfx_ImagerButton
+  3fcd406c7ee4f3e1820013227a51510d7a1ecd96 M3Data/ENLC/ENLCamb_Fan
+  56c0f8f601dbeb0568a488de295682ad424ce436 M3Data/ENLC/ENLCamb_Lava
+  5856fdddbcf6270915ff1f863be03b1d33ed0ebb M3Data/ENLC/ENLCsfx_DoorClose2short
+  41e68a3deb16df0eba8ddec01fded7dead189716 M3Data/ENLC/ENLCsfx_LeverMoveLg
+  8b13935b70422d7f2c036ed460cac0aa69b72733 M3Data/ENLC/ENLCsfx_LeverMoveMd
+  24b8d34a3bd2c5d42a9dd53a41874649e77c7137 M3Data/ENLC/ENLCsfx_LeverMoveSm
+  02ad080bb4f54457690cca1118ffd363b212a8a7 M3Data/ENLC/ENLCsfx_MoveGearLeft2
+  c56de6cd24cf05179627b053f6105059a12504b1 M3Data/ENLC/ENLCsfx_N03DoorClose
+  c12ac98bc1f81e5f26d2017e7f6152102fb1ef49 M3Data/ENLC/ENLCsfx_N15HatchClose2
+  9d99f78810f30cff398e1fd836410819cc690acc M3Data/ENLC/ENLCsfx_RtGearCW2
+  42c7e2973b91ded4828c77b604e36cc2d2d6ee11 M3Data/ENLI/ENLIamb_Levitation
+  77917088731b72a999994111b7a65368abfe7c1a M3Data/ENLI/ENLIsfx_BookCabinetLocked
+  e89d3019f33459d54e1d3029e932039249601eb5 M3Data/EN_M/EN_M1_bowl1
+  d542919a634220175db922e870d771378616d1f3 M3Data/EN_M/EN_M1_bowl2
+  82663fa7a73c3501bb858a7c234a26f8189827ac M3Data/EN_M/EN_M1_mandolin1.mp3
+  a648fe57194d1c946de28dce8d1d61997918130e M3Data/EN_M/EN_M1_mandolin2.mp3
+  fd9e203a27919a4f98a481f2391410792bacae4f M3Data/EN_M/EN_M1_mldy1.mp3
+  50ee1984f2195b73266d0bd7807d194ce70ab29a M3Data/EN_M/EN_M1_mldy2.mp3
+  c355dcc5650a4bba05a2f3f859f98be5172b4c30 M3Data/EN_M/EN_M1_mldy3.mp3
+  2cf8202975eaa2f31d2c438e2235d34ef2a032d9 M3Data/EN_M/EN_M1_mldy4.mp3
+  c18ff229d7f4c3b7c853e458e8053e1b088e1405 M3Data/EN_M/EN_M1_mldyB1.mp3
+  dfc19e8f6321fa0d7db26ce8b284b3817a61d1ab M3Data/EN_M/EN_M1_mldyB2.mp3
+  0c0b0c58b3fdcb0cff0cc22e357b19e04676ec2e M3Data/EN_M/EN_M1_mldyB3.mp3
+  a3fe0a7f1f345968f023b744919b7abdd3dfca8f M3Data/EN_M/EN_M1_mldyB4.mp3
+  18683ada625ed9bdab0dadbfa148e484b494a5ff M3Data/EN_M/EN_M1_pad
+  3253de3cb54f7267d35bd3ef72ebff04b5709336 M3Data/EN_M/EN_M1_rhythm1
+  fd3c98d7e64339d29e3245f662a32e47bfcfce51 M3Data/EN_M/EN_M1_thud1
+  426b003479720a32a43f85095ec79adbccbd306b M3Data/EN_M/EN_M1_thud2
+  73e43887ba8223e3aa533b3f048853a84359ea19 M3Data/EN_M/EN_M2_mldy1.mp3
+  d77771ccbb5330052ba2035445e8ac5f5b4d488d M3Data/EN_M/EN_M2_mldy2.mp3
+  5b0eecbf4c809ed08a544e7197b0fc66ec8cecef M3Data/EN_M/EN_M2_mldy3.mp3
+  ae940f83cfae4dd38fc7525994b1055594dddbe5 M3Data/EN_M/EN_M2_mldy4.mp3
+  07cd59a4ab89d90f060fcfa082047f6a0d1cd791 M3Data/EN_M/EN_M2_mldyB1.mp3
+  f798d4bf8b979376e87249eb65ed7e161279c086 M3Data/EN_M/EN_M2_mldyB2.mp3
+  ae6fd00ce37634fa3c2425a91ca9ad390873e375 M3Data/EN_M/EN_M2_mldyB3.mp3
+  c2a5a7d350473eac1d49e572152fac638f0a47a3 M3Data/EN_M/EN_M2_mldyB4.mp3
+  d04129363acfeb1096962f69b8dc27b4405354af M3Data/EN_M/EN_M2_mldyB5.mp3
+  e9f5e8c0a87b876e10ff41759cde93566d21644c M3Data/EN_M/EN_M2_mldyB6.mp3
+  d5ae3b571ec0ee0e5b8023d9480fc08f028e3b48 M3Data/EN_M/EN_M2_mldyC1.mp3
+  8d689ceba81483884a2db3bb452d1c97d59c7ac2 M3Data/EN_M/EN_M2_mldyC2.mp3
+  a61c9539ed15ee41d5e47b1aa8260d651b985e7e M3Data/EN_M/EN_M2_pad1.wav
+  3f51c55479a67c57f482b28be5d76e2eaa0a3931 M3Data/EN_M/EN_M2_pad2.wav
+  82169fcc51f50542e1713358d3418846fb15bff4 M3Data/EN_M/EN_M2_stinger1.mp3
+  2c80c74e6fe7973e30f8bfc6b90c8b80d4cfd2be M3Data/EN_M/EN_M2_stinger2.mp3
+  aaca18d65ef5e3479a211f42a52d7a5f47812654 M3Data/EN_M/EN_M2_stinger3.mp3
+  b5e41f27861623e205c2899609346e8ad8ff0b38 M3Data/EN_M/EN_M2_stinger4.mp3
+  fc5556b3d1c0764f6adc4c2ca90c198be12cce82 M3Data/EN_M/EN_M2_stinger5.mp3
+  7b4fadb2ec235e9fb65a8df6e9c45536009f0638 M3Data/EN_M/EN_M2_stinger6.mp3
+  e9fa57cb761cd474d3a678b4fe3ce723a5a7cf99 M3Data/EN_M/EN_M2_stinger7.mp3
+  5cf8b3f79ca6a7e0a417d81cfb57898de79d1ae1 M3Data/EN_M/EN_M2_thud1
+  28f73684bacda5d212ec822d85b95d3ffc3048cd M3Data/EN_M/EN_M2_thud2
+  b011368409c88c13501c82c66f0f71ce697ca7ba M3Data/EN_M/EN_M2_thud3
+  925c33aaf68298e56f913b424139b868d6d99cf3 M3Data/EN_M/EN_M2_thud4
+  fafdc0269fe60eee9ce9594cf2c34b108a8a944c M3Data/EN_M/EN_M3_hits1.mp3
+  e53a1682fe830cbce9729c0430e2bee6ff31cc99 M3Data/EN_M/EN_M3_hits2.mp3
+  bb4f2101414e3681c990760d159e9337dc40efe0 M3Data/EN_M/EN_M3_hits3.mp3
+  1fbc71866b39c27e50ba2bbb79ee649064108a2a M3Data/EN_M/EN_M3_loop
+  d584cc30e7979ae1147e5bce140ba90410db5d29 M3Data/EN_M/EN_M3_mharp1.mp3
+  cd917d0910640951b79964ba17b705052251e817 M3Data/EN_M/EN_M3_mharp2.mp3
+  a4144da705233d13f77fc8f2f8b8bb2d59002ac2 M3Data/EN_M/EN_M3_mharp3.mp3
+  e1e18b630ef244b685528f1d3813d1c4b91f636e M3Data/EN_M/EN_M3_mharp4.mp3
+  170193a2ea8df3ebdbe556299ea7598cd0880b21 M3Data/EN_M/EN_M3_mldy1.mp3
+  b9fe09b13395c0488c3d63f1ed896c56dcd2e6bb M3Data/EN_M/EN_M3_mldy2.mp3
+  29095ebeaf46fbaaa7fd0431c533eb10143fca59 M3Data/EN_M/EN_M3_mldy3.mp3
+  9aaf7f111e12e0142cba863afe0d83dc582a7ea7 M3Data/EN_M/EN_M3_mldy4.mp3
+  019d829de75877e0a55f9b106f265678298ae2d7 M3Data/EN_M/EN_M3_mldy5.mp3
+  8e21efc92ad1d632960b189c247eff6fe6a3f1a5 M3Data/EN_M/EN_M3_noise1
+  efbfa36c245be56a47d79b5c8d2d939cc489aac6 M3Data/EN_M/EN_M3_noise2
+  274451c90d5095558bb5227fb3e2b4387683eb34 M3Data/EN_M/EN_M3_noise3
+  324ec5d5fe225ce1cbb262557196cb9662b074bc M3Data/EN_M/EN_M3_noise4
+  a589316a461d5673f626243c02bb975f67170f0c M3Data/EN_M/EN_M3_pad
+  2e331f59b1f35991ebaa33ba1bf3c5f97f1c87e2 M3Data/EN_M/EN_M3_stinger1.mp3
+  3250a66c1d68838529afbcaf38beac0064dbd8d2 M3Data/EN_M/EN_M3_stinger2.mp3
+  1ffcdd60c0396f416ee0e5d33ba801083054506f M3Data/EN_M/EN_M3_stinger3.mp3
+  d58a7b9ba842806ae4f1d9dfd09573d096e017e7 M3Data/EN_M/EN_M3_stinger4.mp3
+  490947f083d65fe572b9b2435f92c8af4f9663dd M3Data/EN_M/EN_M3_stinger5.mp3
+  211ca95734c56ad6db8f6733685e0c1c878bc695 M3Data/EN_M/EN_M3_stinger6.mp3
+  80e66a762bbb917df9962549b36cb8e89e8cd9da M3Data/EN_M/EN_M3_stinger7.mp3
+  78755f1c761aff0786e3530201eba06562eb9f80 M3Data/EN_M/EN_M3_stinger8.mp3
+  41467ac0693a55e5d5d7c00b822915eba30a26ea M3Data/ENPP/ENPPamb_TurbineInside
+  450765d2fe7b90205bdc627aa76f0386207de538 M3Data/ENPP/ENPPamb_TurbineOutside
+  0d73b5fc2585fbf2baa66226c193224ffdd4c236 M3Data/ENPP/ENPPamb_Waterfall
+  8f455d5e90b855357a955c3aae9d749ef87e6a09 M3Data/ENPP/ENPPamb_WaterfallInside
+  76e7f842863dc891cc6a748954034d1047790b47 M3Data/ENPP/ENPPamb_WheelLoopInside
+  77ead8086e0583798b1ed4217859370264673e08 M3Data/ENPP/ENPPamb_WheelLoopOutside
+  d9de64797ebdaaa1fad8fcedb23a429b8b9cee97 M3Data/ENPP/ENPPsfx_DoorLocked
+  5fd5b01f746bb7802597a7ac276e0d29a4c90960 M3Data/ENPP/ENPPsfx_DripAmbient
+  9a8a3e64186186160a61a8d8c261bad6f6311b0a M3Data/ENPP/ENPPsfx_GearDisengage
+  7b2b5b24ba4ea9673745c1bc21c482aaaf899848 M3Data/ENPP/ENPPsfx_GearEngage
+  aaaf70adb051dc682f36a0c0f0abf8e6926a967e M3Data/ENPP/ENPPsfx_GearGrind
+  23071125851fa511945f02aaa9a8efbdcdbb3585 M3Data/ENPP/ENPPsfx_LowerDoorClose
+  67927386a5fe42d0c451b2c91ac101abe7bdea80 M3Data/ENPP/ENPPsfx_LowerDoorOpen
+  41fbc5840711a64f92522c576c19ef682519891e M3Data/ENPP/ENPPsfx_UpperDoorClose
+  4e1212a5bfab5a21bd1e00915ab350760d373add M3Data/ENPP/ENPPsfx_WheelLeverA
+  d93ea95422edab15684b343c39b41374418f2016 M3Data/ENPP/ENPPsfx_WheelLeverB
+  f988882213ca8013a69537b2abaad0faf9c7931f M3Data/ENSI/ENSIamb_CaveWater
+  6d3c69d55126fa599b901591e448d767baad9811 M3Data/ENSI/ENSIamb_CaveWind
+  e9507251ed227172df3bb15582cfb42e7cedf18c M3Data/ENSI/ENSI_LinkingBookClose
+  5a12cad21b6fea8ebf29c2803ce5078a5a208d6e M3Data/ENSI/ENSI_LinkingBookOpen
+  8577fe6d6177211246c21cdc1e00c9532cad0ff5 M3Data/ENSI/ENSIsfx_LBHolderClose
+  0c50cf538115895538a1865254cbbc8d4a8601de M3Data/EN_T/EN_THEME_full.mp3
+  1d9400309392e1845514be70b932fc66c37225b5 M3Data/EN_T/EN_THEME_ghost1.mp3
+  5d4f72ce42aa61c07a622ed33a2404f7a178fe0b M3Data/EN_T/EN_THEME_ghost2.mp3
+  71ca4f34428ab0de7ba21327676cabadadbaa3cd M3Data/EN_T/EN_THEME_ghost3.mp3
+  2a8701830ad5f8f8b3622f879abdfad885402b29 M3Data/EN_T/EN_THEME_ghost4.mp3
+  9146628c63e109e656dd8cc805e9f44e1e77c65e M3Data/EN_T/EN_THEME_ghost5.mp3
+  80d2cec743992ccdd5c969f4f2f972f4179b9038 M3Data/EN_T/EN_THEME_ghost6.mp3
+  5f956bb4b46a92c2d672a28ed8fe6d9d6aee7efd M3Data/EN_T/EN_THEME_mldy1
+  b522903688876f616111feb5f4204970bd887423 M3Data/EN_T/EN_THEME_mldy2
+  1c40aa2a238fb934d86b7a35b3f86efe6a5f5ffe M3Data/EN_T/EN_THEME_mldy3
+  bf477f60f1638270f83c343e68f52ab20ea2d14a M3Data/EN_T/EN_THEME_mldyB1
+  43ccead29659758e4c8bb324595b03f5141be5ee M3Data/EN_T/EN_THEME_mldyB2
+  e2aa7aaf3d6b7f7bc8c490c5175fd6bc208a70e3 M3Data/EN_T/EN_THEME_mldyB3
+  0508ea8f3867bb8a7bf207edbb9d1c0ffb32d00b M3Data/EN_T/EN_THEME_mldyB4
+  4c2a87ff2afd112e842d9e5fbf26783ac850d186 M3Data/EN_T/EN_THEME_pad.mp3
+  056b5eb2bb4c55aab1e277bed9c3c6ab7cabad6a M3Data/EN_T/EN_THEME_stinger2
+  722a9b90d8f0379bbe9fef32280e42ecf28555b0 M3Data/EN_T/EN_THEME_stinger3
+  fd3c98d7e64339d29e3245f662a32e47bfcfce51 M3Data/EN_T/EN_THEME_thud1
+  426b003479720a32a43f85095ec79adbccbd306b M3Data/EN_T/EN_THEME_thud2
+  b22fe3e134e9b47aeee22e302b0d01afbca1b2fb M3Data/HOLO/HOLO_B1.mp3
+  fccbdf40b7b92eb69c512b23a07dbad9e00f1ec3 M3Data/HOLO/HOLO_B2.mp3
+  9f1491e76595144c5c4d462ef16e037aeb3371b1 M3Data/HOLO/HOLO_B3.mp3
+  2c0e840ef633c87566b1a258932d0c9a80a8b9cc M3Data/HOLO/HOLO_D1.mp3
+  976d03c54ca573717cc61baa1bf6257dfcb00ffe M3Data/HOLO/HOLO_D2.mp3
+  50c7b56f045adfd9dd3bb678d8cbe684873a66c8 M3Data/LEIS/LEISamb_Lagoon1
+  4f13a76840e9dd8fae9cf399ea1f7fc5b162239c M3Data/LEIS/LEISamb_Ocean1
+  824de5a56a7c46ec972e213701629f64f899e76d M3Data/LEIS/LEISamb_WhistlingRock
+  d680f7ca9832022b97dc3b5caf0855f4f40ff012 M3Data/LEIS/LEISamb_Wind1
+  90712dbfef2adb0a127047819218c5c56aab5ca6 M3Data/LEIS/LEISamb_Wind2
+  010f033d4d28b67c437af6576a4fb5920d86d8fa M3Data/LEIS/LEIS_MUSIC_16ths
+  4def7d90d3983f560ed5e79ab624f97f14013dc3 M3Data/LEIS/LEIS_MUSIC_54rhythm
+  c35845e3106b63ee4c9c2f6723497251fd0bd681 M3Data/LEIS/LEIS_MUSIC_am2.mp3
+  35ce73ff885de6ebcda53b8f0febbb6c58a65ff5 M3Data/LEIS/LEIS_MUSIC_am.mp3
+  2c3d803abee8a29a4fc8ba35d1efa853fb5e471b M3Data/LEIS/LEIS_MUSIC_bass
+  54d5aebb56e3a27f736f4675d23ed56fbaaf3876 M3Data/LEIS/LEIS_MUSIC_ed2.mp3
+  ec96519a2aa5f4d4ea334c6eddf5793c5f5fb378 M3Data/LEIS/LEIS_MUSIC_ed.mp3
+  d80a83643ed6de0a682e0d9e5203a7be18efa3fd M3Data/LEIS/LEIS_MUSIC_harp1.mp3
+  fc64a39127a6a2cbe0d8021c86f7be1823dd095d M3Data/LEIS/LEIS_MUSIC_harp2.mp3
+  614e9b19acbc26b3003866262b3bf9add4896b1c M3Data/LEIS/LEIS_MUSIC_jn.mp3
+  85b6edfc1d7d35b1a25bda7dfdc352de14204b58 M3Data/LEIS/LEIS_MUSIC_na.mp3
+  c68460c09efc0c51daae25719c3f5967deda3410 M3Data/LEIS/LEIS_MUSIC_pad2
+  58ac035364fa62268f2ec78d1d44079dd75c7537 M3Data/LEIS/LEIS_MUSIC_pipe1.mp3
+  3a008d5e3f26811b08c0c84c5c780c198bed2678 M3Data/LEIS/LEIS_MUSIC_pipe2.mp3
+  67d71d88d0fb11f99b231fd6b043d016cc605be9 M3Data/LEIS/LEIS_MUSIC_pipe3.mp3
+  8dfdd1be0e1f89357232523f7b0f9f2ac2881abe M3Data/LEIS/LEIS_MUSIC_pipe4.mp3
+  97e9bddcafa790859b327218fddcaaaa6eae9e35 M3Data/LEIS/LEIS_MUSIC_pipe5.mp3
+  5782558fb84c3efab69c8fc07ec42a1bd73a5d36 M3Data/LEIS/LEIS_MUSIC_pipe6.mp3
+  72f4f6e47a3ba5bed6f22cdc0ec1299da6f5b76f M3Data/LEIS/LEIS_MUSIC_pizz1.mp3
+  beaa4e7a160f5df2aaeaa35abded441ecf95484d M3Data/LEIS/LEIS_MUSIC_pizz2.mp3
+  d0f5b5603b52500fcb7576e20f6053ea5da7f7b7 M3Data/LEIS/LEIS_MUSIC_pizz3.mp3
+  a503303b3567b280a3e698efc93c9971b98770df M3Data/LEIS/LEIS_MUSIC_sheet1.mp3
+  c2fb30e56803e56110fcdf4d1a72eef77755852a M3Data/LEIS/LEIS_MUSIC_sheet2.mp3
+  01f367a8d5e0ea2e56e2b8c741aca275634b1cff M3Data/LEIS/LEIS_MUSIC_sheet3.mp3
+  de8b89ea9b88dfaffedd7975a6470b10317ab3f3 M3Data/LEIS/LEIS_MUSIC_sheet4.mp3
+  c7cc7698a61c6ff99f33466d0ad071d17f8705a0 M3Data/LEIS/LEIS_MUSIC_sheet5.mp3
+  a7f451ba648a3f29f32e176038d3e822ea29d8cc M3Data/LEIS/LEIS_MUSIC_strings1.mp3
+  97e0a594331f60831b5c271e522f52b9090a7c71 M3Data/LEIS/LEIS_MUSIC_strings2.mp3
+  ecb06247e607e4852268f8347934647f4f7653ea M3Data/LEIS/LEIS_MUSIC_strings3.mp3
+  5ce694f5b19296c00b72f7a94fe30ce2f1517714 M3Data/LEIS/LEIS_MUSIC_to2.mp3
+  a3686d5b68498af5f4eaed498fe9a357456ab622 M3Data/LEIS/LEIS_MUSIC_to.mp3
+  465c4f0ac6e6636f2269d68468c066ea772caca3 M3Data/LEIS/LEIS_MUSIC_vona.mp3
+  df5f7e862ac72272c01c2fd0cafb8385b2c8e88d M3Data/LEIS/LEIS_SAAV1.mp3
+  1d1697441a389df8fc19651a0b4002a317af9dea M3Data/LEIS/LEIS_SAAV1_stng1
+  40a74902e0c61bd57c6ec90e219b6c4706f9f24b M3Data/LEIS/LEIS_SAAV1_stng2
+  e58dac905620c06f3407fd62a924bce242657361 M3Data/LEIS/LEIS_SAAV1_stng3
+  5ce9a6eed864e23abe8df99a9201b24e65b2797d M3Data/LEIS/LEIS_SAAV2_hrtbt
+  39a125e35533de66201a3ea46a0703595282f7c2 M3Data/LEIS/LEIS_SAAV2_pad
+  375eaf1b459864e7af39076f7aa5692f5fd4b66d M3Data/LEIS/LEIS_SAAV2_stng1
+  ef400bf82cf8dc67dbcbfa4f889a4a3736a3e232 M3Data/LEIS/LEIS_SAAV2_stng2
+  aa7de7e2ba51c2866267cbf7368f80f294b048c8 M3Data/LEIS/LEIS_SAAV2_stng3
+  c5a5dbac06c63f05f1055b190ebc3f7c4f692553 M3Data/LEIS/LEIS_SAAV2_stng4
+  394de125279db9c89302c307f281d748adb9ec39 M3Data/LEIS/LEIS_SAAV2_stng5
+  8a8ae4c614861f3098729ee44e89f7b4872d0a7a M3Data/LEIS/LEIS_SAAV2_stng6
+  8e296edf4d968c64dab1bf5e3167a61f0fadae07 M3Data/LEIS/LEIS_SAAV2_stng7
+  53486bfe27e71d97d1fb72da681cf09d299bfb60 M3Data/LEIS/LEIS_SAAV2_vox1.mp3
+  fa3910274d7dfae926531d5baff9fef83d622236 M3Data/LEIS/LEIS_SAAV2_vox2.mp3
+  e30076469d9f185ace8127d973c62bc145c62c3a M3Data/LEIS/LEIS_SAAV2_vox3.mp3
+  ac4ef6a62b76b2a343e7641285564265e2f6af8a M3Data/LEIS/LEIS_SAAV2_vox4.mp3
+  80a4d39a3ec450082975f784ed3ee0622f503377 M3Data/LEIS/LEIS_SAAV2_wf1
+  fb80b01b975d5a0027dd2940c5031392d55c554c M3Data/LEIS/LEIS_SAAV2_wf2
+  6e04dd86e5860fe9fc4f0e55ae7c3e2b492b7e2c M3Data/LEIS/LEIS_SAAV2_wf3
+  3294eb58c99de7f0d62edd9414dcf3ada8ed67a3 M3Data/LEIS/LEIS_SAAV2_wf4
+  c804f0c6e0b802274fa79ae6184978142d96fa2b M3Data/LEIS/LEISsfx_BMossRetract
+  7084efacc33debb2bf08082db6b450df4b0374c4 M3Data/LEIS/LEISsfx_Bridge
+  cb839da784967dea47b051a103a4f08266807f25 M3Data/LEIS/LEISsfx_DoorButton
+  b655501f04ee6cbe7b88c08ee09d308d0d5af152 M3Data/LEIS/LEISsfx_DoorUnlock
+  4477699a4286f11979ec66d42b43800e81f3e319 M3Data/LEIS/LEISsfx_LightGun
+  24a79931999dc3f8ab3dec7bf5628f43fbc4f909 M3Data/LEIS/LEISsfx_LightGunWheel
+  9a0e9012b77920b8e39e274bbd73051a33aad3ce M3Data/LEIS/LEISsfx_LightRefa
+  e630354c0e4411ae8a1de0e22b9cb99d4fbfd86a M3Data/LEIS/LEISsfx_LightRefb
+  aa2ccf75f2ddf15a93b9ccab0fdda9ae248d706a M3Data/LEIS/LEISsfx_LightRefc
+  4f4797d10b98d424b7ad09815718ca7f89ef2847 M3Data/LEIS/LEISsfx_SqueeChirps
+  96977ad5292ab1ac5e5c872a23f696c280dddb89 M3Data/LEIS/LEIS_WINDOW.mp3
+  2b7e57366b6cb3d49fd9db1aae8080ddb66825e6 M3Data/LEMT/LEMTsfx_BridgeAdjust
+  8e34c84e225af43cec5bd3534dd28bb17fbafeb5 M3Data/LEMT/LEMTsfx_BridgeControl1
+  c797cef227c04bb7ec4149ed3d92582b18da17af M3Data/LEMT/LEMTsfx_BridgeControl2
+  1b5cfbd9bb263a4bca236d93249b45c751d39220 M3Data/LEMT/LEMTsfx_BridgeControl3
+  577792980679be09e6b4282e1ac2bb706012e895 M3Data/LEMT/LEMTsfx_BridgeControl4
+  7f546e4c6bd1443e35d1649acc2ceb060c81bc8d M3Data/LEMT/LEMTsfx_KegRoll
+  4e4d5329fd4cb341285df303302e3672403faeef M3Data/LEMT/LEMTsfx_KegRollandHit
+  d830c94ea1bf97c766ece8d4063d3e6dbe979f58 M3Data/LEMT/LEMTsfx_KegRollFall
+  9a7b4a3f928f731ff399593c0ccafab41a59c5fc M3Data/LEOF/LEOF_OS_MUSIC_drum1
+  068f2eeb1af7a8199ec38bf15d84618b34b62f60 M3Data/LEOF/LEOF_OS_MUSIC_drum2
+  78e35705609db746989c74e3ff574dfaaf2c37a4 M3Data/LEOF/LEOF_OS_MUSIC_drum3
+  e40d6f32b90d3c784dab725e51306f6fb2af1ade M3Data/LEOF/LEOF_OS_MUSIC_logs
+  2f4c3a1103bea95d1b3d141bd71b0114acd93277 M3Data/LEOF/LEOF_OS_MUSIC_pad.mp3
+  fde17770c987ac92e0a4b29dd6d19cb61e9fa204 M3Data/LEOF/LEOF_OS_MUSIC_perc1
+  57c14889e015a8c99b13af61bd1cb5c8c6c5521c M3Data/LEOF/LEOF_OS_MUSIC_perc2
+  0fbded4d1110beb43b637dba42ac4ebb5765e0b1 M3Data/LEOF/LEOF_OS_MUSIC_perc3
+  7b1fcfada3d0ef2334c62f10c41ebf3256533307 M3Data/LEOF/LEOF_OS_MUSIC_perc4
+  cd1785216c2adf3c2f9a357df53a7a224ba20330 M3Data/LEOF/LEOF_OS_MUSIC_perc5
+  e0d885a2cf952abd5ad3a4f857cc2258471b0006 M3Data/LEOF/LEOF_OS_MUSIC_pizz1
+  a7bb22f98d381f7c751bdc0c481bf605ffa577ae M3Data/LEOF/LEOF_OS_MUSIC_pizz2
+  222757a053deef42db73c187126b05f07290c562 M3Data/LEOF/LEOF_OS_MUSIC_zither1
+  0a3b2ad6d298f3e8d185a568ac0bff7cbc0f02f9 M3Data/LEOF/LEOF_OS_MUSIC_zither2
+  d44187fa7a089d2cc5385d9c5eb171c0c4be0ee5 M3Data/LEOF/LEOF_OS_MUSIC_zither3
+  439fa95d12aad7275b2e39b58ebaf2c5cfe418f1 M3Data/LEOF/LEOF_SAAV_drum1
+  5903fa60ccdcad8c3077ebe9a6520f8204feaf82 M3Data/LEOF/LEOF_SAAV_drum2
+  9fbf506524d20cdd3e979e59ac48cb720931c46a M3Data/LEOF/LEOF_SAAV_drum3
+  12ff972034ce40942d28c6a3944501d75855b6f2 M3Data/LEOF/LEOF_SAAV_mldy1.mp3
+  fe7edcfb827ee0ffcf1e38e8d737c085f20e376a M3Data/LEOF/LEOF_SAAV_mldy2.mp3
+  7d636b0a701b2fb534da48ce8f9e41c4eb189838 M3Data/LEOF/LEOF_SAAV_mldy3.mp3
+  98557103bcb266a4243421be6ec821e7f26a8d26 M3Data/LEOF/LEOF_SAAV_pad
+  7e19dbf7130f25b0137958dadb377af5c675db5f M3Data/LEOF/LEOF_SAAV_rhythm
+  b75352c372e2d0e583627a681c42f062a32c7c2d M3Data/LEOF/LEOF_SAAV_tonal.mp3
+  537d898e976bad2ebf76a3635f50ca3bdf3466c6 M3Data/LEOF/LEOFsfx_Dangler1
+  cf9967c900d9a7652940c8ed335efcc8b2d8cb22 M3Data/LEOF/LEOFsfx_Dangler1Short
+  5e70736917d597805915888056f5ea303e7335ae M3Data/LEOF/LEOFsfx_Dangler2
+  32d81b053db14a0c6907534c690885e77122e719 M3Data/LEOF/LEOFsfx_Dangler2Short
+  bc5eb38960d8a560309d8c1ed6ba6dc1261db667 M3Data/LEOF/LEOFsfx_Dangler3
+  bec8ef56ece1725e5afd28dd41acc4c3fa8526a4 M3Data/LEOF/LEOFsfx_Dangler3Short
+  412e8865bead3e53f7e430726f334c540259c20a M3Data/LEOF/LEOFsfx_DoorClose
+  f5e10a17f87165821dac376eaf8fa91070eb87c0 M3Data/LEOF/LEOFsfx_ElevCntrlZmBigA
+  0d8ed4d715a7ee178a2d540b36036cf79d31f3ab M3Data/LEOF/LEOFsfx_ElevCntrlZmSmlA
+  e7ec1e7c83a3ae3d0df986145a727bb94cb0920e M3Data/LEOF/LEOFsfx_ElevPitSwitch1
+  11b375bcd9a057eff805242a94007d3d77bd00df M3Data/LEOF/LEOFsfx_ElevPitSwitch2
+  4676df8ef3032d3fd323ae828f8350d6d8348c49 M3Data/LEOF/LEOFsfx_FlyLoop
+  42aaa783a32347db85ead7a2a6199d97ac546403 M3Data/LEOF/LEOFsfx_PitGearL
+  67f4f83b206fa6b7e7508579d100c31cc0b3e52d M3Data/LEOF/LEOFsfx_PitGearR
+  711e4272c3ea8d689a783cc20b53c7cf66064deb M3Data/LEOF/LEOFsfx_TriSwitch
+  6b273d626aebd09dc07da0f89cc266e475d03427 M3Data/LEOF/LEOFsfx_TriSwitchFlip
+  068fd246633fb33e18d7ed61525510bca0c05b9b M3Data/LEOF/LEOFsfx_Unlock
+  ccccd8eef68b04362e878853382a996a33572535 M3Data/LEOS/LEOS_SCENE_5_2.mp3
+  caceecb9ae3f46fa0db77ec4a994835a2f226fb4 M3Data/LEOS/LEOSsfx_BridgeOpenST
+  3daa73bee0208bd852a585ba5a2e1ae84f70830f M3Data/LEOS/LEOSsfx_CageOpenST
+  b08f7a11d6b6e8d1d7ff431b1869f20d4e5014b5 M3Data/LEOS/LEOSsfx_CageRiseST
+  82bf6e87ba113ca0379ea0c4507a72047d5f761e M3Data/LEOS/LEOSsfx_CloseNarayanBookM
+  e997b8a3d7cd3fd6de0ffcaee88f40ea35a37f1d M3Data/LEOS/LEOSsfx_CloseObsDoorWalkAwyST
+  f1f081d7565f3a36955ea3bc0ed5581ea2071318 M3Data/LEOS/LEOSsfx_DoorHandleLocked
+  d368c8bb90b320a856e8c83e91cd396207c46751 M3Data/LEOS/LEOSsfx_DoorLockST
+  0372c6b5ef5e9799fb3c6d127c10287464796c63 M3Data/LEOS/LEOSsfx_DoorUnlockST
+  233ad706c3df5e4c339b61551bc493293175947a M3Data/LEOS/LEOSsfx_ElevCallSwitchM
+  2d9234fd7e4aa945ce35adbaac946a36d61a0dfa M3Data/LEOS/LEOSsfx_ElevCallSwitchST
+  38fc984e12c2f132e9014c60082e5a61a9b61c55 M3Data/LEOS/LEOSsfx_ElevLowerOutsideNoDoor
+  31d770bcff7e26faf35a1e1da6d4f871f5fcc677 M3Data/LEOS/LEOSsfx_ElevRiseOutsideNoDoor
+  a17febe5703a48d79efeaf0dea91c38eaedcb076 M3Data/LEOS/LEOSsfx_ImagerSwitchM
+  6177f73ac1874869e42390813d27cb5923514f43 M3Data/LEOS/LEOSsfx_ImagerSwitchST
+  b47a8c8671037d3d17c41ef82daa6ab701566b58 M3Data/LEOS/LEOSsfx_LightTableST
+  021f18a80d8c8e7a50ba32cb2247dc8a5290698a M3Data/LEOS/LEOSsfx_OpenElevDoorST
+  fdb4f12347b8418ba7c256c4ed7a702d7af7d794 M3Data/LEOS/LEOSsfx_OpenIntElevDrAwayST
+  de6acfa9e3081567cabf9c18ddae3ae135e256e0 M3Data/LEOS/LEOSsfx_OpenNarayanBook
+  eba90a950c598c90c8cf8e994a58f5b9cd2a9237 M3Data/LEOS/LEOSsfx_TelescopeClick
+  3c3e8f03371f39fadfb81977bdb338ed2f32bc89 M3Data/LEOS/LEOSsfx_TelescopeOpenST
+  c87dcb9747e0a3b54149403ac0f1af424da2d7cc M3Data/LEOS/LEOSsfx_TelescopeZoom1
+  90292846b9902a8ff54bed4ddb71a64c7c01a2d4 M3Data/LEOS/LEOSsfx_TelescopeZoom2
+  2b8b47512be170ed0c86257441cc6154b62164cd M3Data/LIDR/LIDRamb_BabyCriesNew
+  4b753a1f31e0ff87cd1b589d79eafd6f29163149 M3Data/LIDR/LIDR_Ambient
+  5f1e71fa8041bd9ccd645a71a3cf09a65a355dc8 M3Data/LIDR/LIDRsfx_BirdHappySkwawk
+  b24a8d5029a6d320ca7a9203ace103ad476d92ff M3Data/LIDR/LIDRsfx_BirdSadSkwawk
+  8ac0e32b673ebbb87597aca1ea623d283a69eeb7 M3Data/LIDR/LIDRsfx_BulbBurnLoop
+  6b023c4616f54655c61ea54f8b6d03ef5b28472a M3Data/LIDR/LIDRsfx_BurnLensClose
+  931d9de2dd11e749e45f51e8d837121887642b58 M3Data/LIDR/LIDRstg_TreeCreek1
+  f3a068ecd002ba6d2dffdf0daf27bdc0e6518bd9 M3Data/LIDR/LIDRstg_TreeCreek2
+  c7430feaab380f818b9432e814bba1c742ff03ae M3Data/LIDR/LIDRstg_TreeCreek3
+  f2939aac824d10c7953ffed4c78bb082a7f5388d M3Data/LIFO/LIFO_Ambient
+  20888401a24885ac8f23f7f860413973bb09be7d M3Data/LIFO/LIFO_BirdTrapLoop.wav
+  5929a7b422edb0b128421fb51cd9e094f3cdce9b M3Data/LIFO/LIFO_WindAmbient
+  3fb99486d246eb6e1ef565e7dab01611d5685922 M3Data/LI_M/LI_M1_gtr1
+  2fd24a0d6f788e79abaef9e844c7e0f4bb992a9d M3Data/LI_M/LI_M1_gtr2
+  e4d21bda9de0aa72e0720d7d0c4944bafa8784d1 M3Data/LI_M/LI_M1_gtr3
+  ff00f6b3c1d52e88c02174bedbd6892679f042de M3Data/LI_M/LI_M1_mldy1.mp3
+  b86902a5a9ab60c61ba9669e7bdd65b5775d9083 M3Data/LI_M/LI_M1_mldy2.mp3
+  6ec425213c94c0f41192abe61cbbd6f3efe4ab2d M3Data/LI_M/LI_M1_mldy3.mp3
+  f3c002fe9a669151d4d7e8ddf0780da0b39145d7 M3Data/LI_M/LI_M1_mldy4.mp3
+  e20a00ae301cb972d47e99fa7cab6fa87ae5a066 M3Data/LI_M/LI_M1_ostinato.mp3
+  4590f8c47f29354fc544c612dd432d9d4da395fe M3Data/LI_M/LI_M1_pad1
+  e3162477f3056f2f108355beb38a1a1c02930546 M3Data/LI_M/LI_M1_perc1
+  79c6d38e3c754fa2480a8f5c608dd6e2a26c0d3e M3Data/LI_M/LI_M1_perc2
+  a10329091b9735c7618094f60b1fdb2634fe8768 M3Data/LI_M/LI_M1_perc3
+  ac8206c6a9fbc50a2a4788268a7d5cb56b8bd8e9 M3Data/LI_M/LI_M1_perc4
+  1ebaee0a7c639851e1d468e8dbf97bacba5fb948 M3Data/LI_M/LI_M1_perc5
+  1bae87ac171891499f12ecdbfd2be6b3397602c7 M3Data/LI_M/LI_M1_stinger1
+  3b7177edb0597aa4788a562c5153cb59483ab27b M3Data/LI_M/LI_M1_stinger2
+  ed901ae72622944c6cce0a7ef1c0ff16ab3f8d2f M3Data/LI_M/LI_M1_stinger3
+  221fd642c015258ab3c3638a2babd47c70732d1b M3Data/LI_M/LI_M2_drum1
+  a418e79d6af020eeb7077a519e8b39e88bea7048 M3Data/LI_M/LI_M2_drum2
+  91941fd5bc8d60a0966984239018a6dd923f7c28 M3Data/LI_M/LI_M2_loop
+  69de52d4a9fc3e7d09997b324060dbdd3ea71e91 M3Data/LI_M/LI_M2_mldy1.mp3
+  0f91d1aa231a5f1df56fcb1f5dc6bf1ce381497e M3Data/LI_M/LI_M2_mldy2.mp3
+  37f77cd395f52c39cdc5a84053c21985762668b8 M3Data/LI_M/LI_M2_mldy3.mp3
+  bf0ec64441d2305273ef491a8534b00e6c08f1dd M3Data/LI_M/LI_M2_pad.wav
+  d37469a0916f3bffd0e7eafdc2efc9f17212ae76 M3Data/LI_M/LI_M2_sfx1
+  55870196396b3f15f9fbeb31e3bf5e753fc81b8b M3Data/LI_M/LI_M2_sfx2
+  aa397d0ea570f7ada172c1b9969f1b958d0cf3de M3Data/LI_M/LI_M2_sfx3
+  fa07acc62273c81381895cb5876663ea699ebbb3 M3Data/LI_M/LI_M2_stinger1
+  04643ab350213d6c17b7d226d31fea9a8176f7ee M3Data/LI_M/LI_M2_stinger2
+  65af92eefc28cd96de35f6081b81c4b420485739 M3Data/LI_M/LI_M2_stinger3
+  d9f6b5788de8efffb0f3765e439dd5e2b98acb0e M3Data/LI_M/LI_M2_stinger4
+  a3ba56d8a59c71e3ced260c049c7f856ce2ac582 M3Data/LI_M/LI_M3_bells1
+  fb503f7939261759bb3093312598fbc26c31a839 M3Data/LI_M/LI_M3_bells2
+  06433236c30f701a9e8c009c6bea4545a58989b8 M3Data/LI_M/LI_M3_bells3
+  822240d3b14c72abd59154fd37577be65d1a7c31 M3Data/LI_M/LI_M3_pad
+  f7d09066e516568ccfb284a09cafad9d9e620487 M3Data/LI_M/LI_M3_pipe10.mp3
+  b0d14978a8c68c4311fdfa24b82d9d3728fd33af M3Data/LI_M/LI_M3_pipe1.mp3
+  24d3d72ad81571117b540ee0bca70107245891e1 M3Data/LI_M/LI_M3_pipe2.mp3
+  2845a2dd3cbfd9b2f4318eef9dffb21fd834d3ea M3Data/LI_M/LI_M3_pipe3.mp3
+  739944f65357070a459346b1ed5038a9d97887c7 M3Data/LI_M/LI_M3_pipe4.mp3
+  f17ceb6994049c0b8e17a96154ea47ca4729f864 M3Data/LI_M/LI_M3_pipe5.mp3
+  c1a60adf52ac87cd861df8dd101b8ad522cc502f M3Data/LI_M/LI_M3_pipe6.mp3
+  4ce60ea3e3c1bf75f1c435c4e87d74be42aa877c M3Data/LI_M/LI_M3_pipe7.mp3
+  383145c912d0d1a1d9a4f029f923c080155bd1d7 M3Data/LI_M/LI_M3_pipe8.mp3
+  8711dd03f3dd07b23545047adb235b76b49f1f3f M3Data/LI_M/LI_M3_pipe9.mp3
+  b874b68568336921e61fec2ee2df9b167a2acef1 M3Data/LI_M/LI_M3_stinger1.mp3
+  6b42b9cde90df7f5dbb69a018863b71ff11fbef3 M3Data/LI_M/LI_M3_stinger2.mp3
+  a9e28a62b7825f542fdd7efc7c42be4e02f09706 M3Data/LI_M/LI_M3_stinger3.mp3
+  f90d724ce200c9cf288da2b2664f941cee855d61 M3Data/LISP/LISPamb_SwampIn.wav
+  c4f8f9c54602a8039b66519758071cf3ef2bc43b M3Data/LISP/LISPamb_Swamp.wav
+  0e2419b122a1d9cf4b1a0dbaf78f911a28821b72 M3Data/LISP/LISPamb_WaterLapping
+  72cfa5ecaefc3a40f8492a9055a96e26ccbff1d9 M3Data/LISP/LISP_FFOpen
+  18b679aed269215961faf121a9fa23391cb8850e M3Data/LISP/LISP_MothLoop
+  a976c479cc933f2dec57234001c554979b557df3 M3Data/LISW/LISWamb_FishLoop
+  6fb2b7b2c9d88627773802c9a14723c4d2e66293 M3Data/LISW/LISWamb_FishShock
+  42e7d8d39c3176dc625fe1f3edb7e42044f466bc M3Data/LISW/LISW_Ambient
+  da6691146a06d3b0eeeb1dc7fd2a6a0ad7e40d13 M3Data/LISW/LISW_BirdTrapped.wav
+  4fe0084434a9be5454d47d60aa7b721e1f23614e M3Data/LISW/LISWsfx_25VineDrop.wav
+  8ad58f48aa2f23fc12cf6761c0f65536096f376b M3Data/LISW/LISWsfx_CageHandle.wav
+  5c3072332093bc2a6a629e38b8e17b328b2d27dc M3Data/LISW/LISWsfx_FruitRollCage
+  90d1756895e1a47f66b0f738fb81f456ae753304 M3Data/LISW/LISWsfx_FruitRollSafe
+  f5a5f1b8918a7eaebdb9c62bacfd9e6961115532 M3Data/LISW/LISWsfx_SqueeLoopM
+  fe2a49f4fcb6979ec46567dcc71ff5ac688baebb M3Data/LISW/LISWsfx_SqueeRunoff.wav
+  6a7311d0ab42afafcdc73558b637c7171468fa90 M3Data/LISW/LISWsfx_SqueeToFruitA
+  a9713f06ed496eb2ed31bad27401f63a9263ca52 M3Data/LISW/LISWsfx_SqueeToFruitB
+  8e4a27bcaf6972940b764883bb14814c3482c584 M3Data/LISW/LISWsfx_SqueeTrapped
+  a550d730432c337917258a05ddb7b27b2a12adcb M3Data/LISW/LISW_SqueeTrappedLoop
+  5917028004e4d7593c07545d34892cdd5d35c653 M3Data/LI_T/LI_THEME_C.mp3
+  9152bd110e7c8f3663d1aa1ddd4b7f79f40bf134 M3Data/LI_T/LI_THEME_ghost1.mp3
+  56b91c5a112be4fa4cd19988d2208228af934d6e M3Data/LI_T/LI_THEME_ghost2.mp3
+  71984cc8056b09ea8cf14088a780edebffed18d1 M3Data/LI_T/LI_THEME_ghost3.mp3
+  71e690b113ee5aa157461377d071591c0268fa0f M3Data/LI_T/LI_THEME_ghost4.mp3
+  fb3c0c376f555fb71d508adfbdb0e997d4e99819 M3Data/LI_T/LI_THEME_ghostvox1.mp3
+  c03d792852de7fa5273802b4c514a58ee1442c5e M3Data/LI_T/LI_THEME_ghostvox2.mp3
+  913e3fdf0e410f24b91335ba803b12b053003719 M3Data/LI_T/LI_THEME_mldy1.mp3
+  15d6b1a590b2b8867bbd87751ad5b62e9dbe5b48 M3Data/LI_T/LI_THEME_mldy2.mp3
+  18c805595390cc00799d77c439e9a779b56870e6 M3Data/LI_T/LI_THEME_mldy3.mp3
+  3900985394c87a2c290be3562096952589cee51d M3Data/LI_T/LI_THEME_mldy4.mp3
+  8d6b13f2c7ca36d3b990e31c249df5213d8ea73e M3Data/LI_T/LI_THEME_mldy5.mp3
+  a41b280e1f9e38bc4307f294e3a21974e9d5ee09 M3Data/LI_T/LI_THEME_mldy6.mp3
+  281955c5d3cf695a85e77a6b412bbaf465ebd9a5 M3Data/LI_T/LI_THEME_mldy7.mp3
+  0d7378513b9b618d4697be8586a9c75eaf1e190d M3Data/LI_T/LI_THEME_mldyB1.mp3
+  e4f630f3e7d31e072104114c5a75d4245e26d99d M3Data/LI_T/LI_THEME_mldyB2.mp3
+  5521493d991f539846d91640cba32e59b76727a3 M3Data/LI_T/LI_THEME_mldyB3.mp3
+  a76ac3b0dac57018a4fa0933ea8b4c227ac9ddc5 M3Data/LI_T/LI_THEME_mldyB4.mp3
+  dcc5deaa3d2e87a388cf9c20cbe3218430caaae9 M3Data/LI_T/LI_THEME_pad1
+  c34bf15bc7df9e5e27272cd6ecc37deee17f5afe M3Data/LI_T/LI_THEME_pad2.wav
+  6db1bed5055e8a4d8610e478dfbc001532b38ef4 M3Data/LI_T/LI_THEME_pipe1.mp3
+  9a87613ded0481bbcb5ebef228e5085c460c9eee M3Data/LI_T/LI_THEME_pipe2.mp3
+  77c07edf7d679d8837d8422d5fd08ebf50e1f9db M3Data/LI_T/LI_THEME_rhythm1
+  0c938e7105b6d81166914801e4f7855247742be1 M3Data/LI_T/LI_THEME_rhythm2
+  0f37902f91cd3a3c52f626c4813ac37acb9cd3fb M3Data/LI_T/LI_THEME_rhythm2a
+  03962ccc33e0db56faeee51332e8adc0ca22d63e M3Data/LI_T/LI_THEME_rhythm2b
+  1b2e50157faa4ba65e55ae299c353c6d73a6db17 M3Data/LI_T/LI_THEME_rhythm2c
+  522fa5e1152bafcea532ab548ec8874456e7d5f3 M3Data/LI_T/LI_THEME_wail.mp3
+  9be034c8124d463a9fd6bd2a034d3cf37b647d2a M3Data/LI_T/LI_THEME_wf1.mp3
+  917529ee3f705e3f3690a1b89d64745ae133c455 M3Data/LI_T/LI_THEME_wf2.mp3
+  be1fea49be43d1241ba171b321511d229a6a5dc5 M3Data/LI_T/LI_THEME_wf3.mp3
+  5e0c99182ede75d5eae546cdd01870f478b890ef M3Data/LI_T/LI_THEME_wf4.mp3
+  9c1a86527e6bb1c5b6b0dd72d574ccfa3f1741bb M3Data/LI_T/LI_THEME_wf5.mp3
+  8f7ff2411d7a989ed17a9c2f18348b33029553cd M3Data/LI_T/LI_THEME_wf6.mp3
+  bd6c7146760f8da132a4fb04279b86a695ffd30a M3Data/LI_T/LI_THEME_whine.mp3
+  351d7e033bb490b87c4f43aa13c7b3ee1d1b73bf M3Data/MACA/MACAamb_CrystalEnergy
+  628d207fa02abc696ec908836993b13f46a1b7fb M3Data/MACA/MACAstg_Drip2
+  806f547096ff3fc695d9e0f5538f4a3b62e827a9 M3Data/MACA/MACAstg_Drip4
+  6ddae805a412820ed9fce0f2c8c50bae201cdf76 M3Data/MACA/MACAstg_Drip5
+  161f87e3c00b1809da3253d201759b23926edf1f M3Data/MAIS/MAISamb_Water
+  cb31de68af6966a85fa2e95d7aeb43358d369ebd M3Data/MAIS/MAISamb_Wind
+  0e4ddb2b9d5ae9753310dd9abe9750849b497d15 M3Data/MAIS/MAISsfx_BridgeClose.wav
+  89226ccddb199faedfb9252939c7e6cb5dc4b8c4 M3Data/MAIS/MAISsfx_BridgeOpen.wav
+  39db465d9bad761cb0032a7a7ce89a95015ed2d1 M3Data/MAIS/MAISsfx_DoorCloseFromBehind
+  0adb6b5908bf55babf67435eed96db8bda726563 M3Data/MAIS/MAISstg_Thunder1
+  5ae753430efa32a76a66e5f8b72107d372b74913 M3Data/MAIS/MAISstg_Thunder2
+  e71bc8da4ab22d796422667cadf3a3313abdca7c M3Data/MALL/MALL_DoorClose.wav
+  9db8b65c5637dfacb47a83576d96c5b276b625c0 M3Data/MALL/MALL_Levers.wav
+  60a7ac86e8af1a1c962ab3302526bd5bf3328753 M3Data/MALL/MALLsfx_PlaceCrystal.wav
+  3aefc1dac22cda5b8ed279e0d00941c01459e2af M3Data/MALL/MALLsfx_PlaceMetal.wav
+  145697fd1c8c25ae5c200f8e8471e036bce7f504 M3Data/MALL/MALLsfx_PlaceWood.wav
+  5b480d94141228644211ba840d196a70139a202f M3Data/MALL/MALL_TroughLower.wav
+  2c063e2c4a0a9ce9c0e54ad401231ed779ff33b3 M3Data/MALL/MALL_WheelMove.wav
+  3f02def3b96a45248fc72f6d73de970ae5fb9074 M3Data/MA_M/MA_M1_hit1
+  3645ea4def8b450a272950bd9c39f095f3298096 M3Data/MA_M/MA_M1_hit2
+  8954cca8ce5846d97681ba93ff4816478836a3e1 M3Data/MA_M/MA_M1_hit3
+  34cb14f8e5a7a347f3b3f7fd5e47dd558b29c792 M3Data/MA_M/MA_M1_hit4
+  784eb33dfba131d8f92a3765c965c5d3caba9cf4 M3Data/MA_M/MA_M1_metal1
+  66725ab028d9b112dc85ce38e30bfdba7fbdf31c M3Data/MA_M/MA_M1_metal2
+  a666c5724642a849c767be470e876523d67ac62e M3Data/MA_M/MA_M1_metal3
+  7f17325da82a86825325601b4ef5d7fe619ddaa3 M3Data/MA_M/MA_M1_mldy1.mp3
+  cbc0683b7cac7f44f3fa082ef4ee0548153319c2 M3Data/MA_M/MA_M1_mldy2.mp3
+  e5197a2e21721cf81f7506c10941cdc9fe5eab3f M3Data/MA_M/MA_M1_mldy3.mp3
+  05732fc59c80f83c3cc3aaa8bf613cc2d6244c86 M3Data/MA_M/MA_M1_pad.mp3
+  17b7137145b3fa0499b58c54db4fab1b321c8a47 M3Data/MA_M/MA_M1_squeal1
+  0800b656c03d467970e02a8f9936a38d8f8817c4 M3Data/MA_M/MA_M1_squeal2
+  565e9c1a82a5bef1ee03090190a9aca8fd4fed8d M3Data/MA_M/MA_M1_squeal3
+  65f90b5bb42cde0485d9f87352f36192d60a8a17 M3Data/MA_M/MA_M1_stinger1
+  eb67cc0bfe422386c9c97b815ec7c72b685bd889 M3Data/MA_M/MA_M1_stinger2
+  15feb79d3bd16f7aabdc89d1a21702600699f6b2 M3Data/MA_M/MA_M2_belltree1
+  374e84fde23cf0ed13f836abf5926799da36f873 M3Data/MA_M/MA_M2_belltree2
+  56988b6334c16957ec84e165797b14f831e6eb85 M3Data/MA_M/MA_M2_belltree3
+  b7f9f5f9e8ac74a085a01132edf4190b3da4c135 M3Data/MA_M/MA_M2_mldy1_1.mp3
+  2d4700d26be31322f140355c5570d979fc543d96 M3Data/MA_M/MA_M2_mldy1_2.mp3
+  e4cde19240e2c91ba7e3925ffb113e014b5540c3 M3Data/MA_M/MA_M2_mldy1_3.mp3
+  5adaa9686ec9f6140e7845c02f2335204b0cd4c4 M3Data/MA_M/MA_M2_mldy1_4.mp3
+  756c25b130eaf3869c5973aef62a43efc3061301 M3Data/MA_M/MA_M2_mldy1_5.mp3
+  dfee07da2c8ea1a9b87135abe97d762aa7631b85 M3Data/MA_M/MA_M2_mldy2.mp3
+  ea1fbf2634ec1c214b8e4240b6aa2e19eeca86ee M3Data/MA_M/MA_M2_mldy3.mp3
+  1bcb561bdf7517b44777dcff662c36898c95ba02 M3Data/MA_M/MA_M2_mldy4.mp3
+  b91f0af72eecbb91728da9955747122a84529b4a M3Data/MA_M/MA_M2_mldy5.mp3
+  26548383f1391bb36034aaa5cab9ffe68ae8a915 M3Data/MA_M/MA_M2_mldy6.mp3
+  676641b76eaa746d092a9f234f1aee5931dd3219 M3Data/MA_M/MA_M2_ostinato
+  302c4ba61e43f86e83a63bff511acf6d5ef191cd M3Data/MA_M/MA_M2_pad.mp3
+  17a6ac45800965922d0934f68224f2a70aaae45b M3Data/MA_M/MA_M2_seagull1
+  544661f60b02bb7250bdd76960eb7064c1113ece M3Data/MA_M/MA_M2_seagull2
+  f0bf6686dbe0556e04e055b801e7fad696022ed9 M3Data/MA_M/MA_M2_seagull3
+  b6b4d066564b0fff4dce587d5fae95bf8687719c M3Data/MA_M/MA_M3_bell
+  629069804fd4fe514d53dcf440945b66aeae2b46 M3Data/MA_M/MA_M3_mldy1.mp3
+  06689a6625060901c2a451341a80af1528ea684e M3Data/MA_M/MA_M3_mldy2.mp3
+  8aa8cfc9c837b7b9b65688203f312add3bc2fc6c M3Data/MA_M/MA_M3_mldy3.mp3
+  8d8184ed4f695bfa656c6054d4c4f2061219aef9 M3Data/MA_M/MA_M3_pad1.mp3
+  eb1732fd2570775a76d6e86e7ce671d77e88ee6e M3Data/MA_M/MA_M3_pad2.mp3
+  161949351a7e751e1b1d5d5ba0db3d17126f07ee M3Data/MA_M/MA_M3_perc1
+  097c8c3fb87553e5c402c74205bb4386b1aab395 M3Data/MA_M/MA_M3_perc2
+  219afdb1e48690ae877aed6d0720325c93c472ad M3Data/MA_M/MA_M3_perc3
+  5c2d3e1bfe45f2c2f79b346bd003751182aa6342 M3Data/MA_M/MA_M3_stinger1
+  c874fa32085e594ebbd6b92d0b8bdf239979756e M3Data/MA_M/MA_M3_stinger2
+  6aefbe962616575baf7f5b0c22bd9a9414ed8914 M3Data/MA_M/MA_M3_stinger3
+  0111838ad31575512484be7823fa656cd93a91c8 M3Data/MASS/MASS_ControlSound1
+  35fe3ee956b9702f88e12f6a36337d916289ca14 M3Data/MASS/MASS_ControlSound2
+  17af021980afee252921807cb261754b50b11d71 M3Data/MASS/MASS_ControlSound3
+  4cd508cbe8bbfe6e2c16da8fc865c9d4d13bf0ab M3Data/MASS/MASS_ControlSound4
+  3e174c7bba6ce697434acafea1b8a36c0070c22a M3Data/MASS/MASS_ControlSound5
+  cf80cd3051afd984dba03548ae8a2e649be4ea55 M3Data/MASS/MASSsfx_CloseupNeedle
+  972a60e870947be7b9debf145a2619c79466a23a M3Data/MASS/MASSsfx_OrbDissipate
+  e362f6222ab9a5ed537eece99d3ddb1dd5e4db38 M3Data/MA_T/MA_THEME_bass
+  e932fa609b21e17defa51a6d4e417c97cacd0782 M3Data/MA_T/MA_THEME_chime1.mp3
+  a469c2ecced279c78fc148f6d88217ac4f626825 M3Data/MA_T/MA_THEME_chime2.mp3
+  557de6bf1546a6c9bc8cc89b6b7fd31f573d6269 M3Data/MA_T/MA_THEME_chime3.mp3
+  0acaa9a571c52c745b2cd320b423fb07ea52db90 M3Data/MA_T/MA_THEME_full.mp3
+  d27b79e57917364304e78ca2b50924d473c4f292 M3Data/MA_T/MA_THEME_ghost.mp3
+  6e1ac36625821479cfcef136b8828ad612002b48 M3Data/MA_T/MA_THEME_harp.mp3
+  aae1bf0da386fb3b1ceed7e1d66c55a3ba33dfba M3Data/MA_T/MA_THEME_mldy1.mp3
+  e98fb337093c7363c1807917556474bf84f1d77a M3Data/MA_T/MA_THEME_mldy2.mp3
+  798dfcb88cef70319099269d1b710cb420a544a2 M3Data/MA_T/MA_THEME_mldy3.mp3
+  c3ea4ad1872d7d8151de7617c50e757fb7d79ceb M3Data/MA_T/MA_THEME_mldy4.mp3
+  c0a22f6b2739208cffd3ceaac63622292bc57bb9 M3Data/MA_T/MA_THEME_mldy5.mp3
+  ae36474fa238c4e3ff7ea79e868ff1bd177122d0 M3Data/MA_T/MA_THEME_mldyB1.mp3
+  e0ba002e3d6b1885a0727f4cd42196c44561417f M3Data/MA_T/MA_THEME_mldyB2.mp3
+  1436dfc60e0daa2ecb8ef0120b2ccb2694b271fc M3Data/MA_T/MA_THEME_mldyB3.mp3
+  3ca453c7f1427c14c373347064de82615e2ea07b M3Data/MA_T/MA_THEME_mldyC1.mp3
+  e6031f3791b21b0939052309da37459e02a1f307 M3Data/MA_T/MA_THEME_mldyC2.mp3
+  0c117c107504de84db99ec36fe46c9795f3a1466 M3Data/MA_T/MA_THEME_mldyC3.mp3
+  6d33bea282d9d25bb3c16787f9042e21afc09c67 M3Data/MA_T/MA_THEME_ostinato
+  bf292e01810d5d34492b5438e215f57dc8d30feb M3Data/MA_T/MA_THEME_pad1
+  c523e9970390c9ee00ff2ccad4f34df10e1dd441 M3Data/MA_T/MA_THEME_pad2
+  e9b0cb87317ce7efe0ec643fcd9dd32223943622 M3Data/MA_T/MA_THEME_perc1
+  8f9c5f41821ce4b2a05a788e59c6f6b34526ca83 M3Data/MA_T/MA_THEME_perc2
+  ab588d1336143256fa8b1f104b0543ae29c5de3f M3Data/MA_T/MA_THEME_perc3
+  3888e7ab376bffa65e0fbe0cd537fd73c6bc9c6f M3Data/MA_T/MA_THEME_perc4
+  4daf40b9b895445a226a57f84b32fdf5086881ff M3Data/MA_T/MA_THEME_perc5
+  a66ae43fa5483a95ff650868277896ee66181a42 M3Data/MA_T/MA_THEME_stinger1.mp3
+  2a35733bbc3c35b369a3aaf46a47bfb77b494648 M3Data/MA_T/MA_THEME_stinger2.mp3
+  75d47d825c9626b44adf37ea1fbaf76d65e0161d M3Data/MA_T/MA_THEME_stinger3.mp3
+  dee3a978fc3e896598aacbef60323c697700caef M3Data/MA_T/MA_THEME_stinger4.mp3
+  4eb424b3bf64a70aacb1d46da80518500b2255ed M3Data/MA_T/MA_THEME_stinger5.mp3
+  2f38258e6f6ce8da57158cfa9946ff9fd46c072a M3Data/MATO/MATO_BridgeDown.wav
+  cf555fbbf7dac0939a02c151fe611954c99d4651 M3Data/MATO/MATO_BridgeUp.wav
+  5f2cc44aa6076730a4c2793cae94c9475f161f3b M3Data/MATO/MATO_ControlCaseClose.wav
+  726c423985cae70061a5a5a7bb35893fc2a9ba4a M3Data/MATO/MATO_ControlCaseOpen.wav
+  68bb0a345e22386fbbb6c96acfeed3fca91d5feb M3Data/MATO/MATO_IntDoorClose.wav
+  9e3837873373b14de4c3ccd7d55fa789c72eaa77 M3Data/MATO/MATO_RotateInterface.wav
+  021a376706d796acf6c1bcc23cf3a06773d08fcb M3Data/MATO/MATOsfx_BallLoop
+  d62fa2b932ea15345084f71af9a858afc6058630 M3Data/MATO/MATOsfx_BallTurn
+  a70e7a947f7433f7c9a2c0cd61791d3a4eef2691 M3Data/MATO/MATOsfx_Switchyard_BallLoop
+  f0dec706ae5b4e754012170f8e5d2669a2b8fb26 M3Data/MATO/MATOsfx_Switchyard_BallTurn
+  b087ee40c142570978d1717df01fbc53689c5c98 M3Data/MAWW/MAWWsfx_BallShootLong
+  dbf1e551eff3f0e55c2114413165dab12309d240 M3Data/MAWW/MAWWsfx_BallShootShatter
+  464b50dcd586dcca5524bc31243927778289657c M3Data/MAWW/MAWWsfx_BallShootShort
+  9cce2313cae8a40e6c16ebe08b1342270a3bf59e M3Data/MAWW/MAWWsfx_HitWater
+  e34409f9275089ffd6f2871f3932473e400c4582 M3Data/MAWW/MAWWsfx_InsertPeg
+  0573c2c133d9adeb3998788e10023bac85dda763 M3Data/MAWW/MAWWsfx_RotateWheelLoop
+  05d5565e1adc6339e07b8349dcc60b9d40a89329 M3Data/MAWW/MAWWsfx_TakePeg
+  77fe76aa73ce7c4416c3b84552ac97dea0f0d8a6 M3Data/MAWW/MAWWsfx_WheelStopPegDrop
+  99e32cf699140c78fb8bece47fbced09d933700e M3Data/NACH/NACHamb_Generator
+  12f13241338c126a7236a5738f2421a9ac8a093d M3Data/NACH/NACHamb_IntShieldDown
+  79822421bb0c0c288450c16c3ca09290fceeb797 M3Data/NACH/NACHamb_IntShieldUp
+  5482010ab6d09306e8c72771b2a197650f01e2bb M3Data/NACH/NACHamb_ShieldDown
+  7efb40fe7677c396e1c5a92807e961b009bd8b1b M3Data/NACH/NACHamb_ShieldUp
+  59fe8afff2938eea500bef6ba76ccfcd2dc73692 M3Data/NACH/NACHScene12_1MusicEnd
+  093f47a78973d8549f56f1b8bd55b3835c386fb0 M3Data/NACH/NACHsfx_ControlPanelDown
+  840aee2456c9a6c5aa39b495861ce0400c888671 M3Data/NACH/NACHsfx_ControlPanelFail
+  ef45aaf58a0b9947150669dcc0f7b9f2b27abd59 M3Data/NA_M/NA_M1_choir1.mp3
+  18d5438e5eaa9c16f4d5e87c349d317285fcbfa6 M3Data/NA_M/NA_M1_choir2.mp3
+  82ad9b8b766d771be7c237a0bb8f0447cb91acbe M3Data/NA_M/NA_M1_hit1
+  0032f51b59354f185f2691f6eee62b1563065042 M3Data/NA_M/NA_M1_hit2
+  18919dbbe1fae4db3b9cf5cc998b716c69146c3d M3Data/NA_M/NA_M1_hit3
+  0520f72ce46d389bd7ac2a3394a6d9b9b1d61fa7 M3Data/NA_M/NA_M1_hit4
+  a53fd98624df8027b8e16c5f6dc55a917c1d14b1 M3Data/NA_M/NA_M1_hit5
+  8e09b5ab3aa568f9ddd1be012dfa74e0b55b51ee M3Data/NA_M/NA_M1_hit6
+  928e6b23958142614885ccaa8392536b754b159f M3Data/NA_M/NA_M1_mldyA1.mp3
+  517de7b45a14addba2502c4680abf44e3a67b5b4 M3Data/NA_M/NA_M1_mldyA2.mp3
+  837887b7a7f2e004557f38981d61d870e10f1b26 M3Data/NA_M/NA_M1_mldyA3.mp3
+  5732c0283395a6b5f8f653ddc5e6b5f6e4218e4f M3Data/NA_M/NA_M1_mldyB1.mp3
+  12e0228ddd19698ccf8d733fbc5f9f761ce4b25b M3Data/NA_M/NA_M1_mldyB2.mp3
+  8547bd6302b07470e3fb7b7371ba91da2ab87bde M3Data/NA_M/NA_M1_mldyB3.mp3
+  98c75b46bb84b9c282e8f53a83c8817092f8f390 M3Data/NA_M/NA_M1_mldyC1.mp3
+  2a4be1925d0b0fc869c8c8d6f32314cfd05fb798 M3Data/NA_M/NA_M1_mldyD1.mp3
+  3b6eed9815d0435c17b869d7f2a76ddd1c98b5c4 M3Data/NA_M/NA_M1_mldyE1.mp3
+  46001f917b35424be3d4df46d8c97fac7fa60c38 M3Data/NA_M/NA_M1_orchloop1
+  0abb107dd17a463bb77351d9675dd0072d5191e6 M3Data/NA_M/NA_M1_orchloop2
+  c588e5f319e2df858f94d1ac8ab39f2111365b13 M3Data/NA_M/NA_M1_orchloop3
+  75a29c4e13dd3d44205dfa3e27580f819a78ff0d M3Data/NA_M/NA_M1_pad1
+  21879a59c9e2bca2a772649a192c5916ed42b667 M3Data/NA_M/NA_M1_pad2
+  3ebe257d043767df1a1f79af9ccaebdbec1ceb1d M3Data/NA_M/NA_M1_saavA1.mp3
+  dcd829ad62d5e3796c06c956a77de438d9a6e7fb M3Data/NA_M/NA_M1_saavA2.mp3
+  3a28b9065ea3aeec267b7aa375fb5dd9ffbe3c79 M3Data/NA_M/NA_M1_saavA3.mp3
+  a343cbfab76a41aa5049786e5e67ca127fe9f421 M3Data/NA_M/NA_M1_saavB1.mp3
+  e617232b4848d4605cd3fcea9cbeee0035512fd6 M3Data/NA_M/NA_M1_saavB2.mp3
+  5253571c38e40538e9f13b776c8b0518868b73b9 M3Data/NA_M/NA_M1_saavB3.mp3
+  cf55b686478b3ac83a274eb975bb9047dd2bb5c5 M3Data/NA_M/NA_M1_saavB4.mp3
+  857ec141dedf5be3343d026a7d3e6a062405150b M3Data/NA_M/NA_M1_saavB5.mp3
+  44e37d9c8d16514c10c8507d3555116b0acd8f4c M3Data/NA_M/NA_M1_saavB6.mp3
+  e1665c1ddbc36c471dbc0d33c0b4ed416f0eab00 M3Data/NA_M/NA_M1_stinger1.mp3
+  0f7d7a023e23e8a75a4ac6e292ac801e6228b98e M3Data/NA_M/NA_M1_stinger2.mp3
+  cb4b9988a3ba6463bb7bd54ea17c0e1963594f42 M3Data/NA_M/NA_M1_stinger3.mp3
+  f05097de839c42038535ceba4a271274e90e93a2 M3Data/NA_M/NA_M1_stinger4.mp3
+  add13a2be95b0e71dbd370f6dc36498f403bbd1f M3Data/NA_M/NA_M1_stinger5.mp3
+  48e54f8c811f8a8de3ecc89625b608fed3d9b407 M3Data/NA_S/NA_SCENE10_horngrowl.mp3
+  128ca1577249a680733ad767623c1b50856db606 M3Data/NA_S/NA_SCENE10_hornrip
+  33c06a5ced4a5da9e16581bcb0324dc9214258af M3Data/NA_S/NA_SCENE10_pad.mp3
+  28c8586f0a6dcfee44250c4890e645ca5088b35c M3Data/NA_S/NA_SCENE10_perc2.mp3
+  3c3c355dca6fdfa6aa6414dc6483fff8e26ebb05 M3Data/NA_S/NA_SCENE10_perc3.mp3
+  9c8dc6a246e11e60861c415fe7280d203d827239 M3Data/NA_S/NA_SCENE10_strings
+  40249b4891c7ab553cccc4a11c8765feafe04f68 M3Data/NA_S/NA_SCENE10_winds1
+  f7b68215023d6368a83ebe7f25874f114e9bdd7c M3Data/NA_S/NA_SCENE12.mp3
+  53eaf0a20a7ea7436c54ba5c5a9457aa5e8eb34e M3Data/TEXT/arir67w.ttf
+  0069dcd5b6de82a081d453f823b72eec10415b07 M3Data/TEXT/ENGLISH.m3t
+  829c84244f0a4ec31b47961e288c5dee073b37d5 M3Data/TEXT/GIFFRD-H.TTF
+  da39a3ee5e6b4b0d3255bfef95601890afd80709 M3Data/TEXT/MacFonts.suit
+  75c292c5cfe431821e9f152433d602ee6585c259 M3Data/TOHB/TOHB_Endgame_Music.mp3
+  c429dcdd8100c07c50029ba0c4b4555a75158989 M3Data/TOHO/TOHOamb_FireLoop
+  970587e1472f53ef2c4512d77a311c6f404eb111 M3Data/TOHO/TOHOamb_GenericIndoors
+  b9a3be79cc855524a4540ea5f6d77fa75932790a M3Data/TOHO/TOHO_MUSIC1
+  5e1d92728b3efa3115f39485bf98456d5cab6874 M3Data/TOHO/TOHO_MUSIC2.mp3
+  dbf6ea2de10a157c5f7da9cd948c98b7ec9b28dc M3Data/TOHO/TOHOsfx_DoorCloseInside
+  a42b02da315963d01d172c3db995e0ca0fdcf9f8 M3Data/TOHO/TOHOsfx_DoorLocked
+  026e1c80801dfda602c6065fd02ae2677b1a680e M3Data/TOHO/TOHOsfx_RivenBookClose
+  59b210591b58a2f2d9e8923eef0c1bc2070089d9 M3Data/TOHO/TOHOsfx_RivenBookOpen
+  c2d83a6dc08d81e98450311c62cbe07e80747578 M3Data/TOHO/TOHOstg_Scene03End
+
+sha256sums: |
+  14827240299acbe78bd95b1d120bda6b9dcf1e481af74be7e250cf98c9a5a86e Data/ENCHnodes.m3a
+  aec400da2a8d6b4edae543e6ab567febad40e4b0d5362161f54afb3c66fe5ff8 Data/ENDDnodes.m3a
+  854019195a115def2b467e640dc54c86daf6bf18fc565d86976ee51f39f1e45e Data/ENEMnodes.m3a
+  efcf6d08dc9c6036eed80d43354ac32a085fb414c08f659d331a947f250bda8f Data/ENLCnodes.m3a
+  bac9930467fe2b546e09c52e208139213b9a3fe7f8daece2c6f5cf2411b305e4 Data/ENLInodes.m3a
+  e7a06fd32b6a7fd65bced74b977fc386ef5f0f0270143add6fb105ed15547f79 Data/ENPPnodes.m3a
+  438005fbb25ef8fb2d5c5454e5da919eecbf57b509d9f71c8d068ffcc714513e Data/ENSInodes.m3a
+  4e162f372a9c85af210a9f99689a528ef5ace8c76beb9606bd109fbee9b80cae Data/LEETnodes.m3a
+  0841c2de07e3b9d4877f58be4ddafe18c84fb3ef62e14ce40ceefe59cb0ff0bd Data/LEISnodes.m3a
+  c5fe16501ba04ff23e384bc6091ab98000e9c55f1e66b6433dbb67d2baf7151d Data/LELTnodes.m3a
+  98223ff71b98e73771dd2ef254a3677db570c0f947be643a73227982e8da12a4 Data/LEMTnodes.m3a
+  311f567fa74a9953faed215bb19a7af0610c1ce5f65b48976c01b5bd1c1ea771 Data/LEOFnodes.m3a
+  a3103fa58ad0536fbc77646a0f2f4d2dbd5ebcc7e1222abae7740fc40a209cf0 Data/LEOSnodes.m3a
+  cd9778c836c37e132bc5e7fec44114a47a62b379d59d702977dc73744102b546 Data/LIDRnodes.m3a
+  0de190eadce8996ed5881507ff1462f5eaad5415ea01dbf35fce9617a4129b4f Data/LIFOnodes.m3a
+  aabc2e5c1979c181ce18f9b6f211b4f0b515c5de08444a073cfced921c8178b0 Data/LINEnodes.m3a
+  78b93ad9cac8997c457c174d769c13715a54d0fbdcb23c16d352e1f2ed29d9fa Data/LISPnodes.m3a
+  e7ca45ebd78ccd8835dcda2fa5bc062ca6b173167f67d2187d572ae66b025a7e Data/LISWnodes.m3a
+  5b0ae1063835d46262e7eba8d18919004a7b88ffe2f88dc956888b1f16142f9f Data/MACAnodes.m3a
+  4421696684dd098d3b987892dab51b13d25f874c3efad3e4e4eecd0f026fc3cf Data/MAISnodes.m3a
+  564cd60683506f9cde1bf1ff41f96c6ca07d495d0241f9e23c84d7a47c27d7ce Data/MALLnodes.m3a
+  ab7a41be10c1772eea8e80da79c9a9657560d68a5c9f99112cd1c1f66385266b Data/MASSnodes.m3a
+  98dc005f4e5367f1b3576005be82c6711658c4a77f0192a52461f04dfcdf9dec Data/MATOnodes.m3a
+  efa93293978ac762f5e286dfa03c15c7c0af63eab1d44e94ed3d78be59c18038 Data/MAWWnodes.m3a
+  4db7972d3c9fb0fc75cec7d04204ad63ae540b232010ff736595af37efc51ae7 Data/NACHnodes.m3a
+  5971e547db01f3aceb97442f9571644247f2f0d767a5f84419aea190b8cfc7bc Data/TOHBnodes.m3a
+  6b813fd4b03e22353c3c503695a45bd69d4899d68c0a708843a755ee97f4b76c Data/TOHOnodes.m3a
+
+  df362245a1b6bdf4c4a067002e44dce8755377f5591d0edd3cb38342c3af8844 M3Data/RSRC.m3r
+  a91dbf3ff3a12375ae772eb2049fcf954d6617ac0c8df0386a35724145721fa6 M3Data/OVER101.m3o
+
+  f8fb40806110d08b87abde5a09d83e1838102f109db6ca9f78f32983e9096fda M3Data/COMM/COMM_BadClick
+  cc099ef26d19f039a9a8601356ad5525b45a2e734d8b948c305c0af7fab8f478 M3Data/COMM/COMM_PageTurn
+  03820952c0c2dfc37e6692ba360d3dc0fcf2cd17431b79195e6fd858c4f72736 M3Data/COMM/COMMshuttersound
+  a9a4be84c46ce2733ed3f885114e86fb2fa37e9f43bc7391446470c52baac19d M3Data/COMM/COMM_SqueeChirp.wav
+  9b6a66817a2c08b06c4c83f4dcf4f8f63821a4735f8ec615509dd29089eeda1c M3Data/COMM/COMM_Transport
+  96067b1fde4f73e68286a672f5cb77821e4f955cabe7b61e58a60e2e381b25ba M3Data/ENCH/ENCHamb_Wind
+  1ef4329ea155a1250c5918b5fa106f06d36f7ac34e4340fd96181bbc483236a2 M3Data/ENCH/ENCHstg_MetalicMoan.wav
+  d7601ea30b457fcd516d4c81a3f9c65edc2f0586a5b35e0574602240fd53cfab M3Data/ENCH/ENCHstg_MetalicRumble1.wav
+  7c1a9d51a4907498a4567e3374410444d06dabfa82b8639c7c7d0b1273eb6246 M3Data/ENCH/ENCHstg_MetalicRumble2.wav
+  ac43f10d6222376d68c4eeb777c4ae5c10df0251488b2f67d060c833b2d22661 M3Data/ENCH/ENCHstg_RockingMetal1.wav
+  9daeef58895c8c0c4b9b05b2e3e28ee04ea0c8bc422117b4454a3c2c2e7403f6 M3Data/ENCH/ENCHstg_RockingMetal2.wav
+  e58195229cdae4376687ae6ef1b7a0944b1e52acee47cdbd11953b88b36d5f3c M3Data/ENCH/ENCHstg_RockingMetal3.wav
+  3f00fab05fec424f6d9761fb5e2a3287f6836663d1eb9cfb574e43d2f67b1f6d M3Data/ENCH/ENCHstg_scurry1.wav
+  2d69b1c24cf7f27d9263672e2b1c048c7407a97cc5dbc791069b60936cf4b1e3 M3Data/ENDD/ENDDamb_SteamLoop
+  97f3d9fb42d2d1df0eb789d5fda2a0ff55b41051741fdb565ae6b35b05c589ec M3Data/ENDD/ENDDsfx_Lever
+  a4768da6af0b7e25ba575422da5f0c73b2c291baa501f2a2ab41ddba67eb3138 M3Data/ENDD/ENDDsfx_LeverFail
+  a1654e9cbb048ac97bf5a3fa33c4b1005ae4154454d73dc6114e491b490f1356 M3Data/ENDD/ENDDsfx_TriggerClose
+  de6b5da2bab8a95011fcf84001487faa350d52d2f211f6e40641ce8f33c81a90 M3Data/ENDD/ENDDsfx_TriggerOpen
+  a7ebcce02675098fcf2482475cbf35492ce259a4c398ab2edf6790b5c457e659 M3Data/ENDD/ENDDsfx_VentClose
+  5aa3aa4154b7d7e3e560899aa255c1ac673d21ac13ecdaee3890b5bbadb4b8bb M3Data/ENDD/ENDDsfx_VentOpen
+  364e3579e7408bac45a7ea105ee87c3061633fa6696f2e4c290d0edf52b584db M3Data/ENEM/ENEMamb_Electricity
+  b6816cda7d3c78a6e645c066b8b01da8f6335ff2d9c06597662b80548c5dcfdc M3Data/ENEM/ENEM_AmbientLoop1
+  cb92dedf34fe0846cc541c45b83227543b22223d7388938582c912f95c5b7dd4 M3Data/ENEM/ENEM_AmbientLoop2
+  e22c30c4049fc7a9813d7bd74458018bbd84231437f0d6b97495e74c2b33cf5f M3Data/ENEM/ENEM_CircuitButton
+  60bfa242f70f9428a2236edd4d1dc59095d9e5955926e862cf3bd77cb55392a5 M3Data/ENEM/ENEM_CircuitTurn1
+  666ce9c9e211cee918ee9f357e8292ae44500348a29a88a2ed2c6debcbc33ddf M3Data/ENEM/ENEM_CircuitTurn2
+  f191da11945534a57d3348d1c76315ee6531d2508311cb11e95809e0feb65350 M3Data/ENEM/ENEMsfx_ImagerButton
+  66694ebb7b2bfb2b8006838949e81c5c0ca095f5bb20980b9944605e3a21c26f M3Data/ENLC/ENLCamb_Fan
+  b3ac20dc9c0a46b6a0b146d6855e90c258281122e3a7cec0cd84445c30425774 M3Data/ENLC/ENLCamb_Lava
+  a12f27951548e21c5948ff62323e96b97be91fc0a7537867789e000ae4da5519 M3Data/ENLC/ENLCsfx_DoorClose2short
+  ded9c909cf3b115e59b7efa2a9e0877073ce26b616c663681149383be3c562a5 M3Data/ENLC/ENLCsfx_LeverMoveLg
+  f6d1c8d27f78f72541bd639e232222257415572b12573be471cd21f70562fca4 M3Data/ENLC/ENLCsfx_LeverMoveMd
+  b274f46fa7dbdac319f0807f0456b4b966f558d18b3c1836f8b9a6d36ecc0575 M3Data/ENLC/ENLCsfx_LeverMoveSm
+  f91e0f5685773e54ccf89bdc3cd03aac8dd8cfd322236785dac3b1eea7671cc2 M3Data/ENLC/ENLCsfx_MoveGearLeft2
+  d85af7044527d6329c7c654c981a63f77a57d4ee3140fbb391ce767b828e5886 M3Data/ENLC/ENLCsfx_N03DoorClose
+  183eebc55de0c47419603b055549794977dbccc966a58a301b2e436bd35ca5cb M3Data/ENLC/ENLCsfx_N15HatchClose2
+  4bf51432b5d7793957fee315c5a82496044c27bae3ce5ddea085e86e8aa00725 M3Data/ENLC/ENLCsfx_RtGearCW2
+  22b8ce9b5119cc460a52b28bd63dff8dc7bce8ae775a9854854ed33cd82d78d2 M3Data/ENLI/ENLIamb_Levitation
+  4364f68f764f0231a190461fdeee382d7ceec2f5949bb47fbc86c47defce0d75 M3Data/ENLI/ENLIsfx_BookCabinetLocked
+  ec96df281d40728ca807a86f47188122c374ea4b9220586c256d54eb13f8a609 M3Data/EN_M/EN_M1_bowl1
+  f01ab4fe3ad3d7bb36842bc73ad9cb449418b2d766985b8870871f35bc72c500 M3Data/EN_M/EN_M1_bowl2
+  3ec593601505ac6efcc5d5ed2c9a25726fe18038127d4a8a7ec0b1a9ed33db01 M3Data/EN_M/EN_M1_mandolin1.mp3
+  e5c0714514b241b4e96fade5a73fcc74ce5cc39870f6c706b1e8c90fc40db5a2 M3Data/EN_M/EN_M1_mandolin2.mp3
+  99c2ac02aa3eb4c589dadc86f43a49b026a1fc8d35378cc308aa873c81c86297 M3Data/EN_M/EN_M1_mldy1.mp3
+  c8864c606d3629a02b919d3953a0d12b14e6c97fb3c069f6dc4bd8c79dc5e92f M3Data/EN_M/EN_M1_mldy2.mp3
+  30232031d80c457b27728c6da49d0b139bcb9f9a823c0afb4dcc66bfd1bc4cd9 M3Data/EN_M/EN_M1_mldy3.mp3
+  68b9dc566e795ddb523b9b701d70423292f239cbb7ee1b20b1e350a3ebad7772 M3Data/EN_M/EN_M1_mldy4.mp3
+  7ad8b6cf142d6ee0b1f3621c10adb97dd8f450abcf1b6a057b75f084be897ff2 M3Data/EN_M/EN_M1_mldyB1.mp3
+  30e3c7c224ff13983b97ecf6735cf0a000df1d96792d13f45c9630779eeecbab M3Data/EN_M/EN_M1_mldyB2.mp3
+  885c5ccb2f0b58dd9d77a1fa694c903f98270f58736f8ebd2d319fa86e5c47a5 M3Data/EN_M/EN_M1_mldyB3.mp3
+  340d564d3c4bed301605f48fc4534475d95c93d5a8a36379d7a32cf684eb6a51 M3Data/EN_M/EN_M1_mldyB4.mp3
+  c736d40579f8f831d30ce30bd937ab9b364774c49164955d489bfa05498faab8 M3Data/EN_M/EN_M1_pad
+  3bea4a1d2e83bb802273aeb6310e66a39c7f3b960a870788f25edee59357fb63 M3Data/EN_M/EN_M1_rhythm1
+  40ce9e59d26ee7f1ff4f598c3adadfd22e89bb4248a3db57b4346049d4929c7e M3Data/EN_M/EN_M1_thud1
+  c24e80db05ce7e64afbe26dd72fed1be2eae05a881d91533a961c39f83286496 M3Data/EN_M/EN_M1_thud2
+  3a87431fe203e2ec93e384ab5b8ca367eb8a1acf01c5a9469b738451d076c4ce M3Data/EN_M/EN_M2_mldy1.mp3
+  6b87890d5088450be9c733276a9eb2ed01773ae3e7f0b92445fa2af44455b36b M3Data/EN_M/EN_M2_mldy2.mp3
+  6cd69990462da7d597eb59dd4c96d4d76b84730d68fad15952ff361f88e6e816 M3Data/EN_M/EN_M2_mldy3.mp3
+  605f16e0f3fc5f52c9adb2702a8815f12286a939bd6d1605617b43a211908569 M3Data/EN_M/EN_M2_mldy4.mp3
+  90a3d4856b50e4d02b66130a7113658b626b880cc774ed6cbbb6ad64470a4053 M3Data/EN_M/EN_M2_mldyB1.mp3
+  e1bec9f6863ba368e85c66c90d87fe815a10566e483c4419da4eebd2807d51fb M3Data/EN_M/EN_M2_mldyB2.mp3
+  ad9cf15401b456f43c519951c859af78be62c8433e86d90722c053bb6fa54b36 M3Data/EN_M/EN_M2_mldyB3.mp3
+  11817b8a8dcbbc2e5fa8708ada69269df45a9e8156d5588ff3ca97966094bc10 M3Data/EN_M/EN_M2_mldyB4.mp3
+  85c348e4ed987cab1ee6fb9c4f7ba567c2470a4116aca76e34b7a0016fd2dac7 M3Data/EN_M/EN_M2_mldyB5.mp3
+  097de78d2bd4ee3d98d15d0117bfdb30c356c62995354e85e5ca12d256b7b9bb M3Data/EN_M/EN_M2_mldyB6.mp3
+  21219afb57c45ecff1534b5f19c7fc010df0e626ceba6443f24f9a1f199f2c91 M3Data/EN_M/EN_M2_mldyC1.mp3
+  9e224d18797bb1f511375549dbf92abd0430bf0ad396813737c9564442edd97c M3Data/EN_M/EN_M2_mldyC2.mp3
+  5ae86b7bae2f680dc9836a0e03a7234b00e0c331d12ab04f40e0a8f1d41df216 M3Data/EN_M/EN_M2_pad1.wav
+  118233c60e19f61d0da5990cc27902a7e85cc560f92553269bbed619c4ec9387 M3Data/EN_M/EN_M2_pad2.wav
+  910f1c304c64daff7d8e946938fbabc5d04589e167d10ee5d57f6d5c64813b1f M3Data/EN_M/EN_M2_stinger1.mp3
+  37e9b6f7f447815562ebe5aa1b7b0ba7204fc2b25947626b693304fdefda6718 M3Data/EN_M/EN_M2_stinger2.mp3
+  c19995f8a4b92620b00da75c4920315d2e4f22c686882c5ece20242aa169baa1 M3Data/EN_M/EN_M2_stinger3.mp3
+  429e7d2c72f2e7d7dc869255e2d09ab9cdbd1e169bc1c6da98b37274695d1e02 M3Data/EN_M/EN_M2_stinger4.mp3
+  6100b13c22836336bc6e499c6b39be4e4975799afb31a2d39e49107de4af640d M3Data/EN_M/EN_M2_stinger5.mp3
+  104da8aa33d846b454630e9569d0cace69bcb4c8b5639b3fd55f41fd3156e66f M3Data/EN_M/EN_M2_stinger6.mp3
+  67264ed1796f7c976569995fe12a8a1b4e15fe0ce19858a1779b938f6a43f955 M3Data/EN_M/EN_M2_stinger7.mp3
+  a40a1e3b696e5222670f33ec4a9c45933dad2b9c238444bfd6d2be11f2d2d333 M3Data/EN_M/EN_M2_thud1
+  29593a53c988f93f1fc390b0e8eccf6c5639a3a10a785052d3242b13ea4ac7a6 M3Data/EN_M/EN_M2_thud2
+  97b92156779e9b836e5c424d2694cb8ad7066593ed5dc64160c81845c5c188ae M3Data/EN_M/EN_M2_thud3
+  16a2bc221b9a3be438e896ad33a49a4ceb8067d56b448d2a0f8d17e295021f87 M3Data/EN_M/EN_M2_thud4
+  6adf7748ce37bb483b5e623318419995298e7df7c2cc13f51af0dfb2d145039e M3Data/EN_M/EN_M3_hits1.mp3
+  60a4600b9827e98214c89033bd2235fd5e3550ed7d0dabd87742f56e9a0ef839 M3Data/EN_M/EN_M3_hits2.mp3
+  3f1a4348239c2ff73e582ceea06e70bd8838dd46ce3dc39de74a0c5b6dec6b43 M3Data/EN_M/EN_M3_hits3.mp3
+  997a984d505fc1d74b61561de96b8170fa59524664949b6173ae636fa0f70797 M3Data/EN_M/EN_M3_loop
+  3ebf3fd8738489d6c822b900aa1b23701c3b6dae87f23f4799a9f8ae417c3a3b M3Data/EN_M/EN_M3_mharp1.mp3
+  beb606199a133857a4fce924e4cc693a2215c0698ea110aaccb04ee599a29018 M3Data/EN_M/EN_M3_mharp2.mp3
+  817f8ace0c288633d65db7e9e18746456c3607bff505c708129c6f5d463c5eba M3Data/EN_M/EN_M3_mharp3.mp3
+  e2267a0f872b6f9cf8db7e0482466901364bd9ec112a30b887e2b9c5b44dc708 M3Data/EN_M/EN_M3_mharp4.mp3
+  628acdb18e5e74e2a6ec74f878de978babaa9ce827ddfb5ba364ba268af225f6 M3Data/EN_M/EN_M3_mldy1.mp3
+  3613bce955db930179e9e01e1405f6144d542d3b8e8901c58ddeabd30d1f52c3 M3Data/EN_M/EN_M3_mldy2.mp3
+  d3390eb2ba910d3ddbe7513d64b7a9a8f61c068463be49e5cded6dcf90900ff5 M3Data/EN_M/EN_M3_mldy3.mp3
+  4fc503c2a2630fbd5bbdd60cf9949fa56d1660e4b9d64a827f6d710c23092b06 M3Data/EN_M/EN_M3_mldy4.mp3
+  86befb2cee0df4a90fd26e4896e1f28114d24def96d8500cde022d0f52e0c156 M3Data/EN_M/EN_M3_mldy5.mp3
+  d3f4fc7e005a49a4f875e7f7a41ce0c0fed2a718026e14d9a3c44bdeb5ade52a M3Data/EN_M/EN_M3_noise1
+  ff63ab36872f492ab4e27ab58cabe1ae5be146a7530d9d2eeb0ec7ade36f11b3 M3Data/EN_M/EN_M3_noise2
+  a29d1fc7525dae956903adcbfc722f6d68bce631fba58501c274e9bbaac162a0 M3Data/EN_M/EN_M3_noise3
+  66977d9e0ee53e2005dd17a9305b2eba2b478e11683ce0a47319827b7835ac17 M3Data/EN_M/EN_M3_noise4
+  a30e646588f410a511ea7bdb73bd1b814c74c76812b5b7e92471ddcfc7a7a10b M3Data/EN_M/EN_M3_pad
+  9a828dd978d6de8fd2841233df56701b36b5715b06bdb8d317b3f75913ae24fc M3Data/EN_M/EN_M3_stinger1.mp3
+  7d6b3cb9f011420b36a91cc1caadfad264287deb3bf752690cf1b06c5db3da60 M3Data/EN_M/EN_M3_stinger2.mp3
+  086fc9050d2185c8b3fda89d10b44e63a334bc03c9bf0698344ea18d166a0179 M3Data/EN_M/EN_M3_stinger3.mp3
+  aede92bfeee70f5d9ccfd60c965f81c849cdad6bee21bcd8c746b2e96d0386c8 M3Data/EN_M/EN_M3_stinger4.mp3
+  c1d8315aee66a907427d7676febf336188ea276c58328d3659995152c1b4c3ff M3Data/EN_M/EN_M3_stinger5.mp3
+  232238e4a049f314425fdadcbac248cf53500d66cb38c91eb08eb95b96b05591 M3Data/EN_M/EN_M3_stinger6.mp3
+  7b85769cdf299ccdcf778a4b72aef6cbb2e4b23fc400dcf50303b1ec3685bca3 M3Data/EN_M/EN_M3_stinger7.mp3
+  4446a68d07ac280ac668d0f712b14249208a9ff8ea69e56ffb9aa8693430c7c9 M3Data/EN_M/EN_M3_stinger8.mp3
+  9e6ff782614f022effc96b939f9172f3f32ffcb3dcf8a630ebb6fd0b93cf734b M3Data/ENPP/ENPPamb_TurbineInside
+  e793c550f2e8fda11ff9628ffd761d5e463f4ae0998acf6d0b8cd832554ae0d9 M3Data/ENPP/ENPPamb_TurbineOutside
+  fa6d3439a7dcca9451cf3ba2a2562b9ab65bbbbfd577fd7698dc69efd0934c2c M3Data/ENPP/ENPPamb_Waterfall
+  2fb66c78d04b8050f0fc331f8034c91ca1ef297bbb49baa92fe96e9e8cf9ca47 M3Data/ENPP/ENPPamb_WaterfallInside
+  23d8b283454b46e9d3ee68b47b73b43a46418e57b28072ea22858d54366643fe M3Data/ENPP/ENPPamb_WheelLoopInside
+  0246141f81cf3f4105e11339038bd48e438eda199833cd8dfdfe2106576a3947 M3Data/ENPP/ENPPamb_WheelLoopOutside
+  25e4b879f4cdd068927679be55f2a95206b95ad817e738704dc1086edfe67350 M3Data/ENPP/ENPPsfx_DoorLocked
+  6321d9499177884c88a708f1e1a9223b919fc478a10dd2bb1ab6ce4a5e7e4ba8 M3Data/ENPP/ENPPsfx_DripAmbient
+  f3c3f14621fd381dd8541587cd02591866c9120d19929b5b366dab401da19c31 M3Data/ENPP/ENPPsfx_GearDisengage
+  7d068a8495cbd89b62f84b47dff2406a28f7234eaa9b13c1cf4bcc9f1890b741 M3Data/ENPP/ENPPsfx_GearEngage
+  c23b31f1ff41bb47141c046c513531693e8ccdab6a604838efc06e000329e8fa M3Data/ENPP/ENPPsfx_GearGrind
+  01fc7977360bd6fb8539bc39ca427402af71051295266cba082662da432909a9 M3Data/ENPP/ENPPsfx_LowerDoorClose
+  1d8466d6d863aa878fef9d11e8b1e641e3cf265b2b083ff2698a8214d29c2300 M3Data/ENPP/ENPPsfx_LowerDoorOpen
+  8236f7dc96e5ebb1e3096b41f2a4f2af4b42fae242fe099ee651d02081a3decd M3Data/ENPP/ENPPsfx_UpperDoorClose
+  7c0879bbec3c6765be475f14f2821ccc7bbfe3eb1ab2ea1badd6603328ca0a30 M3Data/ENPP/ENPPsfx_WheelLeverA
+  5fe83a579c2c2f1326534ce929776b76a611c0055a89875c226d77b6d73f3851 M3Data/ENPP/ENPPsfx_WheelLeverB
+  a2b4aceb96d0335365ac727678e95034bdf4cffcfe23c71157d2e3a4fdc87f7a M3Data/ENSI/ENSIamb_CaveWater
+  39471b979678f9a5fc00abcef74e0f7e6065434f41b5f1c186b55ae1dc53490b M3Data/ENSI/ENSIamb_CaveWind
+  b3818f8909e69281a822f441c17c8dfe696cbf265f0683ee2a4f971fadb68d60 M3Data/ENSI/ENSI_LinkingBookClose
+  0d9e9d14c5ecd89cc73ece692008e51e686413ff65728abfbc824df193f6fb83 M3Data/ENSI/ENSI_LinkingBookOpen
+  22f7017a4bcd324039d3b24e08fcdcf97de3b747dacb687cb0ee65361c30555a M3Data/ENSI/ENSIsfx_LBHolderClose
+  7fb1482ede2beddd064591c602014f0751b9f705d1cb672c263922f17200077f M3Data/EN_T/EN_THEME_full.mp3
+  662fedbd49d2017256873ac7c0178242ef1e8ca7cdf3e04040e489e4ac5f1c12 M3Data/EN_T/EN_THEME_ghost1.mp3
+  35e5463d702bdfdfbaae0a77b7529a37bbff8970340e76bfe1760ce758e4dbf7 M3Data/EN_T/EN_THEME_ghost2.mp3
+  1c569be7525f9d80b268dc74e1f90ae994e406cdac45e09b159a8df27249dfe7 M3Data/EN_T/EN_THEME_ghost3.mp3
+  ed1b47f69cfe2aff07f8639f7cf4feddfa025d37f2e44e1e649b60185804d924 M3Data/EN_T/EN_THEME_ghost4.mp3
+  49ee6008420994d5120886009861dd6545c03ce9ed349def19ce410d35e5d86f M3Data/EN_T/EN_THEME_ghost5.mp3
+  5f49119989908a3b142353e134a0359896a6aaf0886e077d473694999887305b M3Data/EN_T/EN_THEME_ghost6.mp3
+  8f388527575b6fea600745e1f8fabbfc0a00b2f18be419649b9c3000ab848584 M3Data/EN_T/EN_THEME_mldy1
+  34620a9e0a5ac271fda62af863a09e14c0c9af71e04684516b79d9f19687c4bd M3Data/EN_T/EN_THEME_mldy2
+  41ebbce51d1260bc60d3b72bc1afa300e003f5f46824ef3923383e17c98b6040 M3Data/EN_T/EN_THEME_mldy3
+  14b45b112d19f49cef6803fb2661f268f13b8d5be2e0f1ac8072c9b166dfd6d5 M3Data/EN_T/EN_THEME_mldyB1
+  d65ed59af73c0b0ff2cb62a4e57442f3c7a59f87be58f743c8d927a42e4879c4 M3Data/EN_T/EN_THEME_mldyB2
+  00fa65816a141d55302b7fbba4705e4c82c58729f79d07497ef8f3ad0ca5316d M3Data/EN_T/EN_THEME_mldyB3
+  6e57a4bd38bda2321bb12cd3a6d8bc75fc743a5d594364f9aadb1c1d4b288c09 M3Data/EN_T/EN_THEME_mldyB4
+  3f15dc009927ef66ec5bde79ac1bc9fabb24550983e5a58d5dd026dbff2f7585 M3Data/EN_T/EN_THEME_pad.mp3
+  6a6e64c381976533093b78cdbf631cca6c502e00ed044db61da989712b26bb97 M3Data/EN_T/EN_THEME_stinger2
+  64237189288cca4822658973aa0212073c9cf96a659a45e1a7aee6fb945a52f9 M3Data/EN_T/EN_THEME_stinger3
+  40ce9e59d26ee7f1ff4f598c3adadfd22e89bb4248a3db57b4346049d4929c7e M3Data/EN_T/EN_THEME_thud1
+  c24e80db05ce7e64afbe26dd72fed1be2eae05a881d91533a961c39f83286496 M3Data/EN_T/EN_THEME_thud2
+  be68c1cc5a4fc8c6188465e0765701a8329f5ccbb43be5ca93e6ae339b7aec80 M3Data/HOLO/HOLO_B1.mp3
+  82fc893098d65cb0efa6cd79eb9c7d7a368b2692530931044d8205ca031c85db M3Data/HOLO/HOLO_B2.mp3
+  c29a0ec6c2656d61dd5747a9826b17f636db64f097acf03e081a4de84c69eb07 M3Data/HOLO/HOLO_B3.mp3
+  ffe3f7b9cc37efffccbe30e22379486690bb504fd19ef7cd19dc6a3c1b3df25e M3Data/HOLO/HOLO_D1.mp3
+  3fc7dd5f2d47d1e6442219571ef8129f7df53454e5a5dd44fa19543a2d50013f M3Data/HOLO/HOLO_D2.mp3
+  2d7d315371ddac2332dda23c59d4c283c3fb9e22294d8b5f45b03abd1546ea80 M3Data/LEIS/LEISamb_Lagoon1
+  bffe0895577fb4a72ca565260b476f7daa6a02eb4b50e07a716fff519e5e5e58 M3Data/LEIS/LEISamb_Ocean1
+  7115c6b4fddca4dbe76f891204de72b70614d69d05ac61e796fc0a70604083a2 M3Data/LEIS/LEISamb_WhistlingRock
+  55c6d379bd5cd7c183e42285361c732139cf2a0d6d8dbe122a3d337455058ecb M3Data/LEIS/LEISamb_Wind1
+  56062c04a0d270fa27f5b249bf49e01c19c40fd5c42fde17e007568dcc8a0de4 M3Data/LEIS/LEISamb_Wind2
+  344c2a383694fbc22914aa3cec0b7e692a3ba3fe1f394db22eb08fafcf0af91d M3Data/LEIS/LEIS_MUSIC_16ths
+  67de1ac889d08e852530e7099c56fac05c2d037a473ac5071347f1af64692d21 M3Data/LEIS/LEIS_MUSIC_54rhythm
+  1a46a11a25a8cc993ccb4cdce7bcbb9bebc5f3fa3604ee13801df8f31b03c81a M3Data/LEIS/LEIS_MUSIC_am2.mp3
+  4609c73ab2382b8d6814f3f8da0c0c8dbb36cb977c2f4bec0eb555540da01f0b M3Data/LEIS/LEIS_MUSIC_am.mp3
+  849160591f1e62fa5d7233b47ac62ddf0002dae41056563caff2644521b9aaa1 M3Data/LEIS/LEIS_MUSIC_bass
+  f513fdb546f30952ef27ec02e6fe4be8d4efa5f9b06f2c2b7e035e2a53ac74b6 M3Data/LEIS/LEIS_MUSIC_ed2.mp3
+  4ab83b4759588b1f2ef424f7a5044d1cac4312788afd7ed06a0cec0f33a1e917 M3Data/LEIS/LEIS_MUSIC_ed.mp3
+  d6c522050da90f36f669044cbf2ad33b59b16261994543f3b7b36b0cc4b3b977 M3Data/LEIS/LEIS_MUSIC_harp1.mp3
+  dc83f7cfb2b8e8b46134e48ded400f291ee4a9568abd36db06be7a1979d3b530 M3Data/LEIS/LEIS_MUSIC_harp2.mp3
+  c0ba704604f82961f78df60a9cd560fc98bf892285dabbc9c80f8f0ed54ab31f M3Data/LEIS/LEIS_MUSIC_jn.mp3
+  aa679c8a264d7063af550d6e540f15eeadbfbed771f3a673c455a0de48124627 M3Data/LEIS/LEIS_MUSIC_na.mp3
+  7490970cc96804a2429cb69393529103a66a8cc89be11c389c5cf907bbf02561 M3Data/LEIS/LEIS_MUSIC_pad2
+  dd28262e2a8318676a291658abbb964ef3a50a26c6385ca10f6b509a81cf8f9c M3Data/LEIS/LEIS_MUSIC_pipe1.mp3
+  b42c98ddccf0919e1e7f8397bab13f500830f96639239af62021440bb2fd0d61 M3Data/LEIS/LEIS_MUSIC_pipe2.mp3
+  32e1b8deea1c3dbad9fc464db894ee0f209dcbe86306020973d8d3f952eb2032 M3Data/LEIS/LEIS_MUSIC_pipe3.mp3
+  216aec09ef89e6b51f67710a1fc41161b4548673663d7a17b523aca29cb9cb8d M3Data/LEIS/LEIS_MUSIC_pipe4.mp3
+  2047fdd16d7c2d5c78188324d00833c9f8f411e6647a1ec82c46da6ce013cb57 M3Data/LEIS/LEIS_MUSIC_pipe5.mp3
+  a59cfc81ae84f96edfa037b979b017705c133d86bcc05b9f108d1c3a113c7f83 M3Data/LEIS/LEIS_MUSIC_pipe6.mp3
+  e58242ea47da01aca454231c801e5232dafefe4259524d839fdf2ecf708eca7f M3Data/LEIS/LEIS_MUSIC_pizz1.mp3
+  c529494f2a2e5da34483cd8ceb2b7ee65aeb0f8beb5ea8fd59cd4b93b04dd598 M3Data/LEIS/LEIS_MUSIC_pizz2.mp3
+  9b8d90685c4f6955c2f71f6e1cf84bacfa7f7ef4f3fc128c1fad10b8863f9d3f M3Data/LEIS/LEIS_MUSIC_pizz3.mp3
+  9a99a8ec708cd2eb1708ef4a3f33c1fa6baf3893d795c4b145093766b7c766bf M3Data/LEIS/LEIS_MUSIC_sheet1.mp3
+  fea669a13756dd42255681962175605942a7ff2456ee3bd3b7522476875ea19f M3Data/LEIS/LEIS_MUSIC_sheet2.mp3
+  425aaee82646a789cb5399feb3e7cc00e5653569c3b9660042e99c6fa22ccfe6 M3Data/LEIS/LEIS_MUSIC_sheet3.mp3
+  7d68633e570a9edc27621e2f32973385f48d84a69526ac554748ec5b4c57349b M3Data/LEIS/LEIS_MUSIC_sheet4.mp3
+  238cd65bdb95ab2680d1339acb0a9d5f96c7a58d97ece4f28ae2fe43671c8439 M3Data/LEIS/LEIS_MUSIC_sheet5.mp3
+  b3310df0106b14c405e89fcbccf4fc9ab6caf390b51db747ba961f2c881549bb M3Data/LEIS/LEIS_MUSIC_strings1.mp3
+  b6523cba9e3e0a6ccd1c7c506496b1972b0a4b4b71431da9ff2c5edb30c66435 M3Data/LEIS/LEIS_MUSIC_strings2.mp3
+  60b2faf3a615120597e978781dd28aab123b6c4e4e1a26c8b64cf2cc1fc4b045 M3Data/LEIS/LEIS_MUSIC_strings3.mp3
+  14fc4a74db4ffd48af07150aca32bfcc6ac429200b129b8abfcefdb17b84aaae M3Data/LEIS/LEIS_MUSIC_to2.mp3
+  ff9973c02964f148fcf00a3e617e66c478cb35781b12fad81487296bd9b95275 M3Data/LEIS/LEIS_MUSIC_to.mp3
+  93275d21fa465a267b36b35dd424a76b506d467f618903c2f9cb6e3fa2c001fc M3Data/LEIS/LEIS_MUSIC_vona.mp3
+  090fb55b5a7489d7a98277212b6e7cb6d00ed1a053e2fea75642ddd6aac7abf6 M3Data/LEIS/LEIS_SAAV1.mp3
+  2a19472150a9ae32a741a5e0a20705f14375dee8d608a72cf9ee19d8ed14d292 M3Data/LEIS/LEIS_SAAV1_stng1
+  d879bfb54af5ec3738ab4270196188baa2142b02bb8e39fa956273abbf65f8ad M3Data/LEIS/LEIS_SAAV1_stng2
+  41a7e051066a69814082f23f8bc36e6d92b220bbd6ec02f71e6db8b1afbcaee4 M3Data/LEIS/LEIS_SAAV1_stng3
+  3d83b26c48eb6ed10ff708a2483174019ce1a18ac2053e63d14eadf838324202 M3Data/LEIS/LEIS_SAAV2_hrtbt
+  319558f389425d9dc9f1e7334689a2fb7b923add12b4d6e25900bd6a4ed034d8 M3Data/LEIS/LEIS_SAAV2_pad
+  a3295a5725b31a34cb0963e6c3306f2ad2c40ebc4d253ba458bbb468594c1218 M3Data/LEIS/LEIS_SAAV2_stng1
+  c713971d29f6ae3adaa14277736384cc9d0a8c2a736dca5e9839592ac79c3a8f M3Data/LEIS/LEIS_SAAV2_stng2
+  f74167b64b58c9cd4afd0530e5794c101ee3c07a40b49dbbd7aa9e69a0599c12 M3Data/LEIS/LEIS_SAAV2_stng3
+  c4578202dd2ce29141a17a93d43ccba5a9bac8e1df77c30cb01081d50e4da025 M3Data/LEIS/LEIS_SAAV2_stng4
+  753acef5cd9cb28dcf4b31e914ff25ad627ce95cf7688dabd452b525b1e5148e M3Data/LEIS/LEIS_SAAV2_stng5
+  7339335d37dd3c3d64dcefeea1945da25d409d3bb2145ea40e54e1ba53b72616 M3Data/LEIS/LEIS_SAAV2_stng6
+  dc09e3040dc195405a649acd07367c7a212598bad29cc966fc8d8d313c57bf69 M3Data/LEIS/LEIS_SAAV2_stng7
+  31fa70ef3ec22ae5021e3a501ec7c0b33a983d3de3c9d4c197e50ceb727aa57a M3Data/LEIS/LEIS_SAAV2_vox1.mp3
+  9da00ab5370342c34c44d307b42cb37d2148737b710fed8cbf44f5fc3817e6b5 M3Data/LEIS/LEIS_SAAV2_vox2.mp3
+  54a2f1814bde7dd56b45c552d8968830dd613e3732207ca4ae7261086d13b122 M3Data/LEIS/LEIS_SAAV2_vox3.mp3
+  e756d1a7879821a6a9ec6a39fca17661ceceb6d4e2d8011684c8afd70a3da48d M3Data/LEIS/LEIS_SAAV2_vox4.mp3
+  84348af45a94e0078a1dbbe117b692acfa3b9a976f79c5c2de1494eab4c32904 M3Data/LEIS/LEIS_SAAV2_wf1
+  ec6ee62fdba0385d02cdd6de4267f949c5eda56d5a40a0e30498018534a35517 M3Data/LEIS/LEIS_SAAV2_wf2
+  c4271a899a108f9c705352493670efe16c7428b081c06faad6d477faf9a00010 M3Data/LEIS/LEIS_SAAV2_wf3
+  4d0d91b7b79b8b8c493e797251800ac2772186d4b85ee490a12e9a77a4814303 M3Data/LEIS/LEIS_SAAV2_wf4
+  f18203705502e550d950c0e2aa93ff3b65ef4571eb644bd759d3e5724ffc836f M3Data/LEIS/LEISsfx_BMossRetract
+  113694d8a173cb51887bc34a031ce5aaab1341950a65ca0fe584cb48d587533d M3Data/LEIS/LEISsfx_Bridge
+  9879592574160358225052d9b22c8c84b476b7a42f15cb42025fe1b8358e567e M3Data/LEIS/LEISsfx_DoorButton
+  2006f3b6f3adbdf8984354ad6ca9027aafa7b040fc0b56aaa89c25c38432e208 M3Data/LEIS/LEISsfx_DoorUnlock
+  390bbfe62245c695fb1ddfe3a8c41f916f1c499dbd4eec058baeacecdccccf80 M3Data/LEIS/LEISsfx_LightGun
+  3ca3f88d61f6b8ac93e7d4fd981d4a89c0fc25e242e45ba4779715ac3f4dc0e4 M3Data/LEIS/LEISsfx_LightGunWheel
+  504d8fa26b24b617cd7a45f2f26e8af58a8a40755b9a2f00ae89dba498c72fc6 M3Data/LEIS/LEISsfx_LightRefa
+  ea049c8e141d1a355d90b23ffbf1c22e35d59af358350e3d64086393d25bbe31 M3Data/LEIS/LEISsfx_LightRefb
+  61365b5dd0b0b7ec2abf1b0cdccfd88f2fc5f46835f8067a7d1b1b269cd9a56f M3Data/LEIS/LEISsfx_LightRefc
+  c556bd303ee18dfd92ad281de7f9dd2a40fce0ede9348e7240a6c9864ee86e98 M3Data/LEIS/LEISsfx_SqueeChirps
+  7ec2722ec53c847c48da6e0efcfa139491ae731e317321b8da9fd3160737a05a M3Data/LEIS/LEIS_WINDOW.mp3
+  ce39698aba265ea342be6c3c97c87ad92d208d2589f5b4a8ebe646cdfb59b769 M3Data/LEMT/LEMTsfx_BridgeAdjust
+  2ca13b9f062a6d8d188512964d5f3d344d641d15b9adc6954959a897bac07a53 M3Data/LEMT/LEMTsfx_BridgeControl1
+  5e8a0590e88cb66e0aa01efb6a140b5d0ac5165c42fd15faf1ce492de8fba8a2 M3Data/LEMT/LEMTsfx_BridgeControl2
+  c3b6a5a58a7121ca817b68db4827f17e10545588ac471b6251d60558dd2d1e44 M3Data/LEMT/LEMTsfx_BridgeControl3
+  b0e427b234ff7a942723cdc330835588567d87ab2cbe52871951a68aee091e9e M3Data/LEMT/LEMTsfx_BridgeControl4
+  f4937e5c5b7f79e378eff26d398f787645ab071acc14fab5b886e78fce931e53 M3Data/LEMT/LEMTsfx_KegRoll
+  47921b53e6b1182754c3a4465c6635b14b221ef6ab9200b586620c9ef5c345bb M3Data/LEMT/LEMTsfx_KegRollandHit
+  8814699f07a1b9d1fb6eb2d2176db80f07eb77622163e630481a1c8cf8b34994 M3Data/LEMT/LEMTsfx_KegRollFall
+  3a0962481969acae9b2ee49b247d80a0ad9c5120fba1fc78aec9c74f0a2f26d8 M3Data/LEOF/LEOF_OS_MUSIC_drum1
+  3684a461df4795258bdf74f403a59aee48ea857f43cec245372e56bc061d190c M3Data/LEOF/LEOF_OS_MUSIC_drum2
+  a5b5d86bf378f5c3d781e96e689598c7e409e051a4a335a825b785fcf0515395 M3Data/LEOF/LEOF_OS_MUSIC_drum3
+  a2372ef439fa8214da42d675ee411f21eca63700e6da096f7cc00a2914849e4c M3Data/LEOF/LEOF_OS_MUSIC_logs
+  826a1af02c91471d2e0278ca2c2e3aa3a3002a5c31235239ed16acbd617ee8ef M3Data/LEOF/LEOF_OS_MUSIC_pad.mp3
+  d941797dd4f51357bb09027a4ed1edf59e9fe2ef098849f8e153b484e0ac09dd M3Data/LEOF/LEOF_OS_MUSIC_perc1
+  e2d98caf3bb664ca647cecf79ed35f1b9729bd89d61487682a670a1867ed5685 M3Data/LEOF/LEOF_OS_MUSIC_perc2
+  955f7f51aa9f6780c9ae32dc32eb598e8b7613e47602a9bc1247d2d9652a3258 M3Data/LEOF/LEOF_OS_MUSIC_perc3
+  d467ed10628a8d125716d5d6b1a605e11e3a7e51ba29332bcbef32b825a16a20 M3Data/LEOF/LEOF_OS_MUSIC_perc4
+  99715b443ac65d2a377b633d456862fba10b69be5947ede3f5630f9d3bf23447 M3Data/LEOF/LEOF_OS_MUSIC_perc5
+  594b1d085666d775255aca89e187392cf65897a30d62557084fed0abd314a34c M3Data/LEOF/LEOF_OS_MUSIC_pizz1
+  16d2fad1fdb3f3df564f515c89ebc99e26fe7b6c07a5acd7f89fddfa86c15013 M3Data/LEOF/LEOF_OS_MUSIC_pizz2
+  0332e7c246922668e6a88758a5eeb37155e61244ca08dfcf0e3b7eac3cd8d799 M3Data/LEOF/LEOF_OS_MUSIC_zither1
+  518d61290d98100fd55fce21ff5bea31122701d85419545587fdfc8b83fb6571 M3Data/LEOF/LEOF_OS_MUSIC_zither2
+  844bcda82a972ddd28241d81a468b5053118dcd425b50fa623848f7d9797371f M3Data/LEOF/LEOF_OS_MUSIC_zither3
+  b28c9d903ca6e200ed6b82486ae672f88f228d9581371928a58d57a9d085bf02 M3Data/LEOF/LEOF_SAAV_drum1
+  29dce1ebfaf6c54db94b2ff1450798f776217dc5ddd8b3656a6634adb7809aaf M3Data/LEOF/LEOF_SAAV_drum2
+  791ddaaedd4bd7c5f9dc3839111bba252cdfc732f8b635207776d1d987a07712 M3Data/LEOF/LEOF_SAAV_drum3
+  684caf2f33de3a6bf6e64103593d07d437998edf7d75c8c206bf725c012879db M3Data/LEOF/LEOF_SAAV_mldy1.mp3
+  50776b2ea91cfbb1776427f9c4fc40a4882e916ea1da8e01d63b8b88a187e112 M3Data/LEOF/LEOF_SAAV_mldy2.mp3
+  230003461eccf0a1107a0ae3bc65238194be614bdce00ec671b91be42c2f691a M3Data/LEOF/LEOF_SAAV_mldy3.mp3
+  5dc58d3f147629f870db8b36bcda65501830ac090207712df6dcef1deaf55fd4 M3Data/LEOF/LEOF_SAAV_pad
+  fa0720d27bfc9657aa14004d28a6149297e85e38995b726741fd8f4359f60e1c M3Data/LEOF/LEOF_SAAV_rhythm
+  279310d6556d4b1e6507394e2bd109e9f92f5e80dccb3e12a880acc96d97d14b M3Data/LEOF/LEOF_SAAV_tonal.mp3
+  e1d563aee6ba53b57808dabd7d17cfb3302a0cdd7d76c1a47b8cb4bd8b0cff90 M3Data/LEOF/LEOFsfx_Dangler1
+  225824a62ab2ab8e9ec7ec619c229e8cc6534b171daaedeb025cc39d9374e8bb M3Data/LEOF/LEOFsfx_Dangler1Short
+  48668fb93c8f1b853b3e27f064ddf3633c29b0ae0240a963b02ceb7734319231 M3Data/LEOF/LEOFsfx_Dangler2
+  ff80d87b6375b6bb8e8e02ae2eb2b5db8eaae7ad8ba0f652941a3107e4304231 M3Data/LEOF/LEOFsfx_Dangler2Short
+  6318db5c539ba2b5457f6cbd09267f39f0028b9ae0610078784069ad07688919 M3Data/LEOF/LEOFsfx_Dangler3
+  342f0bb9bd48b1d619ac912dc676961f4fc70fbfc9214f000829578f82721c1b M3Data/LEOF/LEOFsfx_Dangler3Short
+  b42bb0f32b8119a69fb300f81ac2da9ad0ab08d3b693e0949946bba1f53434d5 M3Data/LEOF/LEOFsfx_DoorClose
+  bbf8f92b6cda8e55f3ea098f62f21638fc4091001c723608da54b7bc91bb507f M3Data/LEOF/LEOFsfx_ElevCntrlZmBigA
+  422bce6449a3f62857371aa8c87ce0bc472e177c3dec982c893de2ecf2435e94 M3Data/LEOF/LEOFsfx_ElevCntrlZmSmlA
+  8236647353c016e7269784d3495532e563d61d5ff3b635dc2ca8ebfa84bb9cf6 M3Data/LEOF/LEOFsfx_ElevPitSwitch1
+  005da7caf5d0cd23975a0b77e8fabe5a070244439e3b80cebd5f7f0d6e8094a9 M3Data/LEOF/LEOFsfx_ElevPitSwitch2
+  3f8b5747332954805bfa4f38b6c9ac20bc87f61360417764379a1340ebcea732 M3Data/LEOF/LEOFsfx_FlyLoop
+  6840dddf7da7475821cfaff8c452ef75f687781930deacb7ce40ae130238fe19 M3Data/LEOF/LEOFsfx_PitGearL
+  ad69b7313d8c86af67d91c48df0808aeb1c8804aafe7c732e677d02cf160d36b M3Data/LEOF/LEOFsfx_PitGearR
+  a57f209ef732af0858f39475a0499aabfa5865d2f10742d406ef84f3d798e6ac M3Data/LEOF/LEOFsfx_TriSwitch
+  19580ea62c7cd3e10e94131d6feec0337c0938fa46f8f009e5f1242d6e9e4c9d M3Data/LEOF/LEOFsfx_TriSwitchFlip
+  7637275ed0970f2d88883367eb144184b014a8d78b164687703ee5b578f1b9a8 M3Data/LEOF/LEOFsfx_Unlock
+  3a21f002eb32ec16364cf468ef033c5fd1620135943d0d615a5d489d4eee966a M3Data/LEOS/LEOS_SCENE_5_2.mp3
+  032d9dc36885addbd07584f9d37b2630ae2865f71046640eb42bb22320c409fe M3Data/LEOS/LEOSsfx_BridgeOpenST
+  81137964d850ad86d3452f114d01982e760a56c3b18daec2133e6b189ecf6eee M3Data/LEOS/LEOSsfx_CageOpenST
+  04bea6738652d920d16abdefde4522d02419d28fde30553b311452816b2844cb M3Data/LEOS/LEOSsfx_CageRiseST
+  8e9d3ca55484a2215294aed43873bdf22fa2dcf59b4cb50caa2781a19ea788dc M3Data/LEOS/LEOSsfx_CloseNarayanBookM
+  ce8dedde73ac0bf931d71eb87e7eb1e612f7d4d928b151863ad30345e793cbef M3Data/LEOS/LEOSsfx_CloseObsDoorWalkAwyST
+  362b41759d0a8d7d7337a465d7f82a9297eb50949edaf75a9173e5d58f72988f M3Data/LEOS/LEOSsfx_DoorHandleLocked
+  17e3c138160962f42841b933aba280becabbc4a0c45c94f1bb134be0b9dba30d M3Data/LEOS/LEOSsfx_DoorLockST
+  6e62f01b3c42c79b6cf7786cae45bd41791f85872e13478aaef5dbccbebb64a4 M3Data/LEOS/LEOSsfx_DoorUnlockST
+  301a01377673825ba8aa3cec115b58b4d3303f8dd22ab7c9c460ebab11976aee M3Data/LEOS/LEOSsfx_ElevCallSwitchM
+  6e9df2569997e44dd9870d8d8129bd0cc4cbc00518060db55a7dba1091f09110 M3Data/LEOS/LEOSsfx_ElevCallSwitchST
+  3d6d34e1dbb3351f685c6717cfd08dbc8c0aa4fec3ca7a58c6fcb328aa2e14df M3Data/LEOS/LEOSsfx_ElevLowerOutsideNoDoor
+  fda0233e2c945bcdb5f84d1468cbbf46c7e8d49661780f7bb93063c1058101c3 M3Data/LEOS/LEOSsfx_ElevRiseOutsideNoDoor
+  13ebfd3cda2395b03fc4aab02c62bc09a8b1e22f92564cea36f0b963ff6f1f2d M3Data/LEOS/LEOSsfx_ImagerSwitchM
+  c45d7fe4527614790b5a102b2a7d7798219e8483223aea54a9094af25e1f6b11 M3Data/LEOS/LEOSsfx_ImagerSwitchST
+  abfb4431307adce390c29368862edc99655ee070c952c23f5a7b38c415af89e6 M3Data/LEOS/LEOSsfx_LightTableST
+  290f61c2a64438761d91d828c6a6fade13b921bf53714913317c79e67da7bccc M3Data/LEOS/LEOSsfx_OpenElevDoorST
+  39361a7e22842d50bcf67272e4f4662fa14911f45e561a2951bf9b52493b125a M3Data/LEOS/LEOSsfx_OpenIntElevDrAwayST
+  0b36110eba7c9bc024fe67945419b4cef1e024dc34043d1e880db4c3ca592be4 M3Data/LEOS/LEOSsfx_OpenNarayanBook
+  268661439379f569249abc1dc359d63b4aec221957cbb779b3c48500bde3c4d8 M3Data/LEOS/LEOSsfx_TelescopeClick
+  3a1543442b3289716f0dd8f12be588ced0be67fa8fd26f096315125415295215 M3Data/LEOS/LEOSsfx_TelescopeOpenST
+  e04c85614228943595c96ec7ca0c9dfed17f6d318ba3cda1f94479519c02319d M3Data/LEOS/LEOSsfx_TelescopeZoom1
+  a07ef63a5c484faa2a014f17722ecfa304d2deca499bece7f1335a3ee917169c M3Data/LEOS/LEOSsfx_TelescopeZoom2
+  f2bce8344f3bfb6c4af3f9e9bc072a3c5d53cab59acfae1b054cd2bc5cfd5317 M3Data/LIDR/LIDRamb_BabyCriesNew
+  95bbdc98c15dd03fe02d527307455fdf943d1b35e4d9cd4af9fcf5d2be809b7e M3Data/LIDR/LIDR_Ambient
+  681427e53eb2f72ed84e68dd7d25c2e8807310d04c6a6ae38b84e390da15ce73 M3Data/LIDR/LIDRsfx_BirdHappySkwawk
+  c95e2522966e7b51bb11765b2172118e3f62933daeca55e75cf293f752a4d151 M3Data/LIDR/LIDRsfx_BirdSadSkwawk
+  a11a3de5ad0b4a3891e3b27060c1fc07d27596c8041d4f2b70a055cb677c7051 M3Data/LIDR/LIDRsfx_BulbBurnLoop
+  3627db03441791fc519276d0f67f2437b04505c605ad3ca3b615fa235782b9a2 M3Data/LIDR/LIDRsfx_BurnLensClose
+  9e6dfac28224ac723cd0aced8854a1c6781884b2b170f7a9d3c3eb73b4921e7f M3Data/LIDR/LIDRstg_TreeCreek1
+  136f9a57a5e7f9c36c90bf6c006fae59dd9d1137e639f2c8973945f704831760 M3Data/LIDR/LIDRstg_TreeCreek2
+  3023151659657034da19b6614db56f0b603836fb354cbb5a1a4e4bfd51b62da2 M3Data/LIDR/LIDRstg_TreeCreek3
+  a61651b38b51a38dc6587f1b43ab2d261f6eb59d075ff8d2bb090045e137da18 M3Data/LIFO/LIFO_Ambient
+  226908140c8d28fbbfe5aa0c29fad583fb2229382705a488094bb8be545846ac M3Data/LIFO/LIFO_BirdTrapLoop.wav
+  b46534b9a99d5c9434d3561093a357d3fe5eeaab46a399d8c99d8f282c7b552c M3Data/LIFO/LIFO_WindAmbient
+  d5f2ab5d7bf2ac9b1a587047cc6cb637880f947ec063963fae963e304109f129 M3Data/LI_M/LI_M1_gtr1
+  49ed874a327a4c3baa75623ab6796e16f159512bc6bf7d8fbdb04fb2fc593942 M3Data/LI_M/LI_M1_gtr2
+  07b1974a9c21ba830c9c16e5fec2c50741c96334cac8c921440be36c32ac0e8b M3Data/LI_M/LI_M1_gtr3
+  46fe6ca63892c8b129ed529c9bbfa457160c5c208f8c2e5c6e4fa9253f48cdf6 M3Data/LI_M/LI_M1_mldy1.mp3
+  18d1c72217c50908ae7d75185df22e30126e8b564a091396d6b3dfc3286741e5 M3Data/LI_M/LI_M1_mldy2.mp3
+  936044cd1a492793dbf61632f018675cf70a746080e571823abd86d81b668f34 M3Data/LI_M/LI_M1_mldy3.mp3
+  3fd90174dc9d8c0bfd774f45f45c422627e05170587323c880f6034f1e439f56 M3Data/LI_M/LI_M1_mldy4.mp3
+  5d7e7dd0d0641e494372a2ddd37ef511b8d8da16762d1c85aaff22d1d015744e M3Data/LI_M/LI_M1_ostinato.mp3
+  07df0cd6ef87f4f33e61a4c6e428988636107f768a130a3b733940b2da1e7c5d M3Data/LI_M/LI_M1_pad1
+  161fbd6d959a5843d1dba6045d92338fbcfbc9b30484b43c171d22f637eeaa33 M3Data/LI_M/LI_M1_perc1
+  6d57ef9c0e3190b7b0afa1167192e7c9d2427e9fdd46809df418d5b6781ac675 M3Data/LI_M/LI_M1_perc2
+  3b8f611414eca1f197e64a925ac946eae5178330353bbd17de578a6674d13aee M3Data/LI_M/LI_M1_perc3
+  c282f0cc4f9e584d710bd03002dbff07769ec27d2216ef4bb184f56611397fc1 M3Data/LI_M/LI_M1_perc4
+  df5655df855634638640a31ce059273f2ca6bc46c09f6f46765c2ef2efd3d378 M3Data/LI_M/LI_M1_perc5
+  6c1f49f651a2b64125907b6d71f27d72bd277fb689498e8449fb78364d59e7aa M3Data/LI_M/LI_M1_stinger1
+  2eebfc852f331dc17fbe05e9114b5f442f64c58448dee111120ef2ded1d810d9 M3Data/LI_M/LI_M1_stinger2
+  aa6589c807f851f09cdd660775fd387cfb11b0a369d921030c2656bf2d78634b M3Data/LI_M/LI_M1_stinger3
+  28f2321ad6e4f2865e731368cbb4ff7e6f2166cd2a4cafb209410261916ed1f9 M3Data/LI_M/LI_M2_drum1
+  a15b3c422484877a3c6d23c630a2e38d567a9afd58ca5737e0fbe8ec9ae385fe M3Data/LI_M/LI_M2_drum2
+  6864d7a1c00399cd76285360bc8e4d3b65ff5fbfbf657b8462623ec951db0fae M3Data/LI_M/LI_M2_loop
+  d430dd46472f954bc3dbebfffd343dd2a3bc984f6be9c4864be9e97dd284ba4d M3Data/LI_M/LI_M2_mldy1.mp3
+  bcc6f42860713c4e1d023fe66caea481783f758b03a87a47fed2c3f00c0ed95b M3Data/LI_M/LI_M2_mldy2.mp3
+  0f8ee36e86bd79be02342d008acb34ad8548156fbaabf197982658a2b75a4e7e M3Data/LI_M/LI_M2_mldy3.mp3
+  4a1b3329e3ac6a14290860c88e428de025e5dd23acef57f4d97c2d0b5a332e7d M3Data/LI_M/LI_M2_pad.wav
+  ff0934a679a65bb8187a737613545044d65b62363559b5ee7d3a9188b3cb6cd5 M3Data/LI_M/LI_M2_sfx1
+  3674c080669d3f773261b68be25563dcf5063f60e4241c5d04e35bf70336b022 M3Data/LI_M/LI_M2_sfx2
+  bd11b3834cc9a015c14a294dafea7fdec706c7885749d98636529d72cdc74e58 M3Data/LI_M/LI_M2_sfx3
+  264637fcf6b354fd8e25776adab3e004c04084e9861d36c0e6819a5a35dbd783 M3Data/LI_M/LI_M2_stinger1
+  5497630ecc8aed7b2e5437bc5ceac91ca0d1b22ae8cecad69d14d95c21994164 M3Data/LI_M/LI_M2_stinger2
+  ccccf1a0a159825f389c8305e11636419a4c82a8b5c6d9adba42333d7c9ce3e0 M3Data/LI_M/LI_M2_stinger3
+  5b1ccd069db4ca4951fdffadfb01bb42a4585b177d1821b6ad879daf336a0bad M3Data/LI_M/LI_M2_stinger4
+  15319af690e833f8b127d92bd46be173db4565777ec4029605c90302a0cfcac0 M3Data/LI_M/LI_M3_bells1
+  862e41523a2595c14d70cc214982d51da0c043d04f7a8dde80eb5c9bebd392fe M3Data/LI_M/LI_M3_bells2
+  9a3d052316c9239a9c14d180a646830f60ad3f5821741ec2816ca6695589fcd9 M3Data/LI_M/LI_M3_bells3
+  b34e051cb004215ae7f90c8c788271689c78bcf075ee0034cdeebeb30646b534 M3Data/LI_M/LI_M3_pad
+  688ca9b91952bcddee57a4de44337aa4ba69de0164c14236f15f0dd5f92c7185 M3Data/LI_M/LI_M3_pipe10.mp3
+  3d30c5617ba0ebe341eb61f5d909dbfedfe71acdd646fcc660c87b55aaf82241 M3Data/LI_M/LI_M3_pipe1.mp3
+  59b0eef10ae71922ae7c18bea3295d4ca079ccdf401b5305cd8b40155eb7f7e4 M3Data/LI_M/LI_M3_pipe2.mp3
+  d27e5e64b401651330554192b8a0222c6cee4bdd4cd2ea4aca6ee785c664eb70 M3Data/LI_M/LI_M3_pipe3.mp3
+  8d49057fc6882ccca9fe5e07f01ff8ad1033909f9644f317392fa40c0e203e38 M3Data/LI_M/LI_M3_pipe4.mp3
+  c0462a7bcb6876a613fe22d9f0d2f0a88a3cd519252805672d06b8e59b5272ae M3Data/LI_M/LI_M3_pipe5.mp3
+  d3801ba7df411f4817918683696472b2f5a887ffc00ef9d8849c2d557308558f M3Data/LI_M/LI_M3_pipe6.mp3
+  c91f18ce84136ca238bc9ca065bd2d542bcbe8078ed2f0c08e223cc93c10c6b9 M3Data/LI_M/LI_M3_pipe7.mp3
+  47eae5244c5cf69bff1d91d69062c1b380e10af053016c650ade2fcbb28b7be7 M3Data/LI_M/LI_M3_pipe8.mp3
+  dfaf02819fd9072b1dfcd0e86003020ebfbb6e89b9007289e137818d9ec5541e M3Data/LI_M/LI_M3_pipe9.mp3
+  fed4500e6b79b23db5efabbcc927902406170a51d75f006cb23b896b8a35a2cb M3Data/LI_M/LI_M3_stinger1.mp3
+  59a630e9ead7a8c6ec7a3fcf25319351e6c0214220c81033b31bc83046c5e30b M3Data/LI_M/LI_M3_stinger2.mp3
+  cb7b8e9bf12b8ea1247048d092a9ef1475431d556c2d51a16e4fe25b92777052 M3Data/LI_M/LI_M3_stinger3.mp3
+  b0d41a4a3910722525d4855b46471199430d31bc701579c39c0f1b57fa5d9630 M3Data/LISP/LISPamb_SwampIn.wav
+  7ae11267cfa7268e506bacaf6c55ac0f9b571bad4f9eb789e5484ecdeb861ed4 M3Data/LISP/LISPamb_Swamp.wav
+  37a32e20dc25c580fbac94378ce1e9e5216fdb33366db1973d55fbe56657b455 M3Data/LISP/LISPamb_WaterLapping
+  408df04cccb5097740cb7255f01435d4f06ed88d2309a77f50d513193b4537f1 M3Data/LISP/LISP_FFOpen
+  50a3ae8a53a2257b53afee19694d673de152dc97083d49f69f8037a26079f7e1 M3Data/LISP/LISP_MothLoop
+  7c40b9802bf7f587f0fd7c07713815827bf3fbe3c1645a45be4278e8a0020289 M3Data/LISW/LISWamb_FishLoop
+  bbee8c4760b7398c4b5c4d3bde7ea1e993fb190a53a09c9414300d9e10ea9b5f M3Data/LISW/LISWamb_FishShock
+  f48192a2167955126a6f6078df22cb35b1866541c8136a1039043873687023ba M3Data/LISW/LISW_Ambient
+  0959532c31f670e923cf2d698eb23102c2520f80170f769a97865f98f3e92db5 M3Data/LISW/LISW_BirdTrapped.wav
+  b59cc5dac0efc399335ca4a692e4c14e9e2b253c3a902e9833fcec1a5286757e M3Data/LISW/LISWsfx_25VineDrop.wav
+  55724cb63268edf8643850ce17656ed83945dc89aac9377d1288045eedfd0ef9 M3Data/LISW/LISWsfx_CageHandle.wav
+  940da3799a815c110c7902feaec90124e334ba0a3f176d5ee4085c7a7433ac33 M3Data/LISW/LISWsfx_FruitRollCage
+  79db7797466bd2db9009a84dc8c7feb0e4dacde7e0f8f0377fdb71c715555a36 M3Data/LISW/LISWsfx_FruitRollSafe
+  6e9c356e1ddc1784b7f73f9ff33e4ed05bdc3c58d1062df92ccada42eed0e69e M3Data/LISW/LISWsfx_SqueeLoopM
+  5a9ad0dc91719d406963da7fd0c1eab9489e330a22e170c6c4982153879d309d M3Data/LISW/LISWsfx_SqueeRunoff.wav
+  bbcf367f60c49ae0a1be24b8a88fe4494c6953d123297cff75b38a78aba1e350 M3Data/LISW/LISWsfx_SqueeToFruitA
+  85dfdcf0b5fe99da13c39ee5e0fc8117888eff2f9edb165937db0f1850ebfb9b M3Data/LISW/LISWsfx_SqueeToFruitB
+  586b86e044578250ce664689742698a88ed96c20c62bc58b97dcfc8a5320390f M3Data/LISW/LISWsfx_SqueeTrapped
+  8699addd93b57fde48f24addf6e2b07b760e4fb7b0d88c30ab5b5b38962eb5e9 M3Data/LISW/LISW_SqueeTrappedLoop
+  f57bd37b16319941da2fdf3121405e775a08e28681bbbb901bfee9b68b83296d M3Data/LI_T/LI_THEME_C.mp3
+  a3a6195897a3200543f35e47e795689601b01fc8d60c0b16aeffa28b8187690c M3Data/LI_T/LI_THEME_ghost1.mp3
+  17905765365031c540a218444150028f411447beddba773584d1bdfbebc2f708 M3Data/LI_T/LI_THEME_ghost2.mp3
+  ed6241af85901b7f8971ab7b473eca4fba8e94317f9eda8fa0ec16a2dc98658e M3Data/LI_T/LI_THEME_ghost3.mp3
+  3c276dda6ba279e39a6f22870dba8b9fa439490a4f679aebaeebd0464965a9e5 M3Data/LI_T/LI_THEME_ghost4.mp3
+  69fd758538c2543c6352bd4234ce55c7684aebec203a470e9b9151893a94c7f0 M3Data/LI_T/LI_THEME_ghostvox1.mp3
+  ce607337f808939083cf5c57e0b220228bf951513d372dd73f08bd921458157e M3Data/LI_T/LI_THEME_ghostvox2.mp3
+  f118585d7f8715a9ec3eb3e6719537cd4e1440adb2983faa7d2a60ea4a9d0639 M3Data/LI_T/LI_THEME_mldy1.mp3
+  947bd4e8e37e19cfb762ef1e03b09b1354222317a126a2872f0aab11fc4f482f M3Data/LI_T/LI_THEME_mldy2.mp3
+  efc9dabd1ba9ed596c0d23c8b4a17bad95747affd2bef8619732d73e28000557 M3Data/LI_T/LI_THEME_mldy3.mp3
+  6a9b5e02f2244cf3bffbe3d778379721021b9d7fdb75a0e5132cdaef8415d6c9 M3Data/LI_T/LI_THEME_mldy4.mp3
+  e1260d3d5b43a28d6252489bf9396793aff0d1e6e54da91d619b719253bed2f2 M3Data/LI_T/LI_THEME_mldy5.mp3
+  577238a8c18173fa1606ff125fd4288b8ef334ba3be8eabbdc74386fc5f2a7b0 M3Data/LI_T/LI_THEME_mldy6.mp3
+  5e433cc987e20148ca4bbb4e87b35613aebfc4e16469a1f886949c8b763d9b4a M3Data/LI_T/LI_THEME_mldy7.mp3
+  10c74c4d043e08edf83d79e41435c5434b0af4eb74a213e8f0bc4c3f876a2093 M3Data/LI_T/LI_THEME_mldyB1.mp3
+  6724b35115422a603eaae89f0c91a0a7eb7e1284a466974d8411e58b09f448c3 M3Data/LI_T/LI_THEME_mldyB2.mp3
+  7670fd59ad7eab376357a3065a34673e3f4e70c5a3703663741dd7cc65773f53 M3Data/LI_T/LI_THEME_mldyB3.mp3
+  6fa94b2028a0d41241227a26f6118a40fffc67076ed937858d88a90ca84ee380 M3Data/LI_T/LI_THEME_mldyB4.mp3
+  b32d5e2444e8eb5261338c8896e4d5ddc6b6a2e250b73ab2e732856acc8aecb6 M3Data/LI_T/LI_THEME_pad1
+  30b0522c6d188e955c562e084932fe4fdabeccd9f3968c48d370d5e571cc873f M3Data/LI_T/LI_THEME_pad2.wav
+  3f7301e566ecd0a97587bc750e355569289535f563f56557da7746a7b4b9942e M3Data/LI_T/LI_THEME_pipe1.mp3
+  0fff5fdd088298b1e367211e88a436852e9e9ec3597ea3038466b4aa90654686 M3Data/LI_T/LI_THEME_pipe2.mp3
+  ffa9d96c342ade9cfdc14065f1edf858dd035954ee1e4169ad6958668abb5b9f M3Data/LI_T/LI_THEME_rhythm1
+  cc941dce1f8eb2db4212176072b30b7113b8463cf05a7162eb74ccaa57e9737f M3Data/LI_T/LI_THEME_rhythm2
+  470bf111534796dbf94c211445e1d4562ec8a7af613004736438e3d566996ac6 M3Data/LI_T/LI_THEME_rhythm2a
+  4f5e0934e953418af95cd0bbb75458c57b85c9c50246062e8ced3c8ad36b1449 M3Data/LI_T/LI_THEME_rhythm2b
+  81cb34b5711b75a29631ea8ac785cce30818082a6dc1a4089ea7658c01aee93c M3Data/LI_T/LI_THEME_rhythm2c
+  4871ed79f31d72daff6a48f85e6a890f8cb81a9824254b68c40350fb3f428a31 M3Data/LI_T/LI_THEME_wail.mp3
+  0e0366ce2ffcb1b996791ae259e80a12b4186e140b6706f9b435ff92d9a14ad5 M3Data/LI_T/LI_THEME_wf1.mp3
+  b133dca1f4d29730589d777702e40394ce282d559464b77f81a368bca2be66c5 M3Data/LI_T/LI_THEME_wf2.mp3
+  bff765278060914f54e07c97a8fd35482b9f745c3ce25a6d983c97896f30fdd1 M3Data/LI_T/LI_THEME_wf3.mp3
+  d8c7580d90d1cc7705c4ccdf785b658cbaec21057e3d54e078e866d3c936f986 M3Data/LI_T/LI_THEME_wf4.mp3
+  59551bce422864cef865851b0d240ca86f1d9b73fa53c8f1a7cacdbf17242dc0 M3Data/LI_T/LI_THEME_wf5.mp3
+  22b2a826d0da3e857abcab0d383c7016fd08de44bb01216dbabb9299806a57f3 M3Data/LI_T/LI_THEME_wf6.mp3
+  4d1cc44ae01fc720383c5242af433372bd37945c15c01b155e16fd970247b87b M3Data/LI_T/LI_THEME_whine.mp3
+  d0cb71a011906ff5acc42d972e8c7a268c553096151bd4343b683015e7728a15 M3Data/MACA/MACAamb_CrystalEnergy
+  7fa32fc6bfaf911c73cecc23bb6d90ec8131d7a4de6fe90f07f02b6ebac752d7 M3Data/MACA/MACAstg_Drip2
+  c917b5b79975d9e0caeb8bab900d5c15fab7204900cc799584d556edcf7cd1ec M3Data/MACA/MACAstg_Drip4
+  da052c90d67787d6a80637c5ee573cf12107cfcc5b76254f346623b1d60e48b6 M3Data/MACA/MACAstg_Drip5
+  47a570079f4cfc7f2ba15e3bc028a05ddf86ca4cd7c77b1b1d00620d3f0bb2f9 M3Data/MAIS/MAISamb_Water
+  c98f5aa3acf1c127d54f8f2221b3b818ecc070793bc8f6adca2677443d45e1ad M3Data/MAIS/MAISamb_Wind
+  e89d550e13f2e52ec034d7c74b75262903eb4ee7fe8c217b62dcf5549d9dc723 M3Data/MAIS/MAISsfx_BridgeClose.wav
+  1d224d73e12a65eaf09c7976ca013311eafe3ffb590f65855b7ff36a84d73e6a M3Data/MAIS/MAISsfx_BridgeOpen.wav
+  bf3bbb82165103ba91a301c26b8bf9264eab6688f929324b479d110389af6a50 M3Data/MAIS/MAISsfx_DoorCloseFromBehind
+  1dad627a01324d6f331f1ff8d10b514740d605591e0255649bb87ba8252c9224 M3Data/MAIS/MAISstg_Thunder1
+  4945790b683803cc90bf0c5856e905fe486c9c27035d331c4c51914ffda07d66 M3Data/MAIS/MAISstg_Thunder2
+  d93f97e96f4c3a1875f42f5554bb2c47f42ee79ff059a78db535dc9ab8c370ba M3Data/MALL/MALL_DoorClose.wav
+  b8358d4636d6c5291a974659f7fc3aaf016f356dfa248ea2850c8fc16a3d6a14 M3Data/MALL/MALL_Levers.wav
+  9e2d95ae48f4e02fa9cf527981a9e3145c2ba5bf1e64c13d2962c5a263d37139 M3Data/MALL/MALLsfx_PlaceCrystal.wav
+  03a143c20f1f2aacb2f36ac40b79db34167c856a75f32979ab62e188a3c90ada M3Data/MALL/MALLsfx_PlaceMetal.wav
+  ff558e43c44dda9e1c13a982a406930251323b33dcf09fbd9d288e08aa65a260 M3Data/MALL/MALLsfx_PlaceWood.wav
+  597636362113e64aca749777aa91b2beac72c5384d0fc9809a15629e0ffc61b2 M3Data/MALL/MALL_TroughLower.wav
+  8c737afa338e0371735b5d4f713548fe89fa73fcd72ecd29f210276c65aa5566 M3Data/MALL/MALL_WheelMove.wav
+  cb59735a103967afb2a695d5abf09ee8ec4d426ecf3e7174b8175873d79556b9 M3Data/MA_M/MA_M1_hit1
+  b0043c8af7ca9fba5b8dc009caaece27554a71e0f87897030fde2a0b06b55150 M3Data/MA_M/MA_M1_hit2
+  e43b3af7f9bbce5d5187a0b5a94308ce613c8408d698d69e1382b7c84bdfb014 M3Data/MA_M/MA_M1_hit3
+  a650466f288e3f6df9d99e0b891c21aff53df8b5cbae8fd1b1495ecf5e75d541 M3Data/MA_M/MA_M1_hit4
+  6c77bb87f384f0ff032ab017b7117fa9b5537903a6f6c0ff4d5c7499fb2eb6d4 M3Data/MA_M/MA_M1_metal1
+  e656bfca5c2267c3b2848dbef43d1bd5347e60fe32ff8a41d6ae0de9566f21c0 M3Data/MA_M/MA_M1_metal2
+  3d5535a933fd168dcd12718fe824a1cceece28df4e3482792a966bfeff110c6d M3Data/MA_M/MA_M1_metal3
+  eaa1404a8abe541fc79dfcfaa191763cd66266c7dd209a665b1310d1e3c54482 M3Data/MA_M/MA_M1_mldy1.mp3
+  3fda8909a7dc72c1111cf104a82f8d82e4121b8bcd7a0ded6a8f8e926926d063 M3Data/MA_M/MA_M1_mldy2.mp3
+  431ec291820ba17ca1eeecbdd3b661e6c4707d3498b334b037f1523bb932b7b5 M3Data/MA_M/MA_M1_mldy3.mp3
+  a649805f3dca60f0076796db94d436b1534cd5d7b944acba3e1d16baf5567fe9 M3Data/MA_M/MA_M1_pad.mp3
+  bb95be4d4febe4c1a554751b48c69565ac443c1934b34dd4028e1040395edf65 M3Data/MA_M/MA_M1_squeal1
+  bce1aca8e4a1d148eda9471da69a224cfbbb749103d5b3ad0c1a5ab7c6051212 M3Data/MA_M/MA_M1_squeal2
+  8df9e2aef40901a63485cd81a9e0598ac043da3940cf98484d8c16b48a6a2741 M3Data/MA_M/MA_M1_squeal3
+  14064bcdf56eb4923471b5311586317d6a34faa603e49c827c9b4cf92bb845ae M3Data/MA_M/MA_M1_stinger1
+  981afc92a5e0a35274abf1b682267bb6421f558164c539de64d161581a2689a9 M3Data/MA_M/MA_M1_stinger2
+  987af13820586cc5de1a7a39aa1aa1e2bfef4795297206212da2e45449ec5640 M3Data/MA_M/MA_M2_belltree1
+  531b7a6b206071f8c0921dd6ae17c1174cbb2f1e6e0c4f2a291e819850bf2300 M3Data/MA_M/MA_M2_belltree2
+  64d99e33a778a6a1ec76ee6edd44d047631ab5728e2d38cd8b059e4bb1547eb9 M3Data/MA_M/MA_M2_belltree3
+  594ef9b7ee598689d5930ba7aa124f311aceb4a32a95018b73e1a9036e0198b8 M3Data/MA_M/MA_M2_mldy1_1.mp3
+  e67c599699c5821caf510b6319a2945ac35df226fd01278aa4f297eddfd4d731 M3Data/MA_M/MA_M2_mldy1_2.mp3
+  8cc4fe53fba3df1d3bb72aeda7a127fc3736b87cdffc9f75f00c85a28c84ce50 M3Data/MA_M/MA_M2_mldy1_3.mp3
+  e4cf89546c1d235503b5a79b42d7ae9417fcf24284506cc037ede349774ffc55 M3Data/MA_M/MA_M2_mldy1_4.mp3
+  62fe44ef898babd8e5fb84140e52a25459f00647a63128ca1065c2f6d2960137 M3Data/MA_M/MA_M2_mldy1_5.mp3
+  c21665ad4d8e7a5db757f91154bcf9fa7744f9b3508ea5fbe12b85702882b242 M3Data/MA_M/MA_M2_mldy2.mp3
+  56b93581ad4f2b1e8f8ead38544030e3ba7f8b505f428a673a1a17c498584d1e M3Data/MA_M/MA_M2_mldy3.mp3
+  21108467c7336d29f05b015627a75a174ad11ecf2b9d1b0ed7ed61c4332d5a7a M3Data/MA_M/MA_M2_mldy4.mp3
+  0f1aefc76ba3293133586632df5bb85f86ff91f88a98f615a87460e249283ca5 M3Data/MA_M/MA_M2_mldy5.mp3
+  2f45edffee0ad3f1b24ccd99e427b684ef38f149903b6cfa211ed56c9c758b25 M3Data/MA_M/MA_M2_mldy6.mp3
+  a76239bb11fe526df55f07ef03cb205ac787b4bb6c217e09c2c20071025ef383 M3Data/MA_M/MA_M2_ostinato
+  8d2079eb09b7b8570d05cd52f9a724bc419854dbb47fa78f48add1addb8ed802 M3Data/MA_M/MA_M2_pad.mp3
+  2ae1948346d1731a0223b0ddea27e58a7476e73a92eb2c4be7e255b1d75c4f12 M3Data/MA_M/MA_M2_seagull1
+  27fb8347cea52203520afe6019f4ff202c4af4f3b51cec48ab927de05cd0dcf6 M3Data/MA_M/MA_M2_seagull2
+  a7870dda9bc404c4176f0bef9ded799b43260b5d2ed780027c1970f9cead2a08 M3Data/MA_M/MA_M2_seagull3
+  0c49abb60766011735565961ea83572d37f1bc1bb5477776a675d9bc30dd067d M3Data/MA_M/MA_M3_bell
+  e3fac05779eb68d52a4c7547cbfc0e76a1d9377f93c11094e681e562f5ab1a39 M3Data/MA_M/MA_M3_mldy1.mp3
+  bd160d17e91b9f3b80431f9b3f26371a8ee6f363e3b25aee329bb67d4ca9c070 M3Data/MA_M/MA_M3_mldy2.mp3
+  b9b5a7ddecde64298135c1082c6c7e5dffac4fd41901ca226e824ae554ec5085 M3Data/MA_M/MA_M3_mldy3.mp3
+  7ee991c2f68a54847d3ed99b1ba5790e4f55799f02e2de3bbf4c821634116323 M3Data/MA_M/MA_M3_pad1.mp3
+  2853919124182e76478afe99122ea9ae52d4c2115f2d1fc66048da966cae200e M3Data/MA_M/MA_M3_pad2.mp3
+  5298f9c8013615279415f18e5fea8d940e2a368deed97c401a9d485fc641a56d M3Data/MA_M/MA_M3_perc1
+  7deaeae40ae5adc3dacf3096feaff2df77b141e232091bd9201bf57b67746b6f M3Data/MA_M/MA_M3_perc2
+  59b3986058d53bf0cc80158811cf3240e35ed33d882b76de10cb58ad8c641ef5 M3Data/MA_M/MA_M3_perc3
+  633eeded3fc4e1b757c581b040789d57d82540c7d9096452c71a421dcdfc9de6 M3Data/MA_M/MA_M3_stinger1
+  3d4e6f83e499388a2b74acb7dc1fccfad30faef3a936667639cba1b187b6be4b M3Data/MA_M/MA_M3_stinger2
+  e39e62d46d20d8e9c00f1b88bbb2acbbcc0e9905d050127cfb90b4e3deb7ad28 M3Data/MA_M/MA_M3_stinger3
+  bc6bb47a3ff49a901fbaabda33e436efd0bdfb09b97945cc726ed6c75a60592b M3Data/MASS/MASS_ControlSound1
+  21fbce0e45b6cc750c3372ab1e7096720a8f4865b6f6592ba2777c6b5eb18051 M3Data/MASS/MASS_ControlSound2
+  fde90fa946dca284425ea58cce7679b0f7a7a79bcb1e5a4b25b4abb20bef11c2 M3Data/MASS/MASS_ControlSound3
+  a1474c1dfceb296c6c594e083484900f45147d10ad90cf56490035cd98483b7c M3Data/MASS/MASS_ControlSound4
+  e22a460327c600fc5a755c250368aa6a4d959c01ac7907ec264a804127aa7bf6 M3Data/MASS/MASS_ControlSound5
+  09124140aa45511f31569d1b87f8607789933a81c26fac19964337bc1599a9db M3Data/MASS/MASSsfx_CloseupNeedle
+  294b87570c91e69d8e990cc86b308d36c3bc5c7e35e9bd1dece52d244fc843d7 M3Data/MASS/MASSsfx_OrbDissipate
+  d5cd9fcbb5a89e68957965ff96d41a19d5bf79ce9845614159149b87123e0019 M3Data/MA_T/MA_THEME_bass
+  b6d7fc479450af81c474bc27c12cb8d47f340fd3936bb90f376c00a3938db63a M3Data/MA_T/MA_THEME_chime1.mp3
+  e64b17660e4ba6a95890884f746b7859851cc3eccecdd19426ca3140a5890f39 M3Data/MA_T/MA_THEME_chime2.mp3
+  51e1dc5e5383b03d40ebebcce60a19df69f553a65c7b255b62647377aa013302 M3Data/MA_T/MA_THEME_chime3.mp3
+  24e23d7874626cef241c51b15eb4c8ba0851d84b50799942103d8a0960d0e1bc M3Data/MA_T/MA_THEME_full.mp3
+  d268c4ce7b4e30fdbc3f386f33df532db819932fafb58a9f9b9ea35b33c9131e M3Data/MA_T/MA_THEME_ghost.mp3
+  5ac0225c3183042a4d762c7807ff22f2286d2d93cb5e270f4742e01c6d550489 M3Data/MA_T/MA_THEME_harp.mp3
+  70e9141dab577fd0acb9e598a2e41e052784f23c832e94c9ff4dda86ed206bbc M3Data/MA_T/MA_THEME_mldy1.mp3
+  cbd6b78cea045a3a1090d7198aa6b5c3b3a3ca4e588cb9be61c20030aaf76425 M3Data/MA_T/MA_THEME_mldy2.mp3
+  aa1b8cca93d51f18df42ac5831df092e6ad9c62609b50ca63cc9747fbe4bd39e M3Data/MA_T/MA_THEME_mldy3.mp3
+  bd6fddf1167ce862b5418f3c6c86b22ccd9ae8c71b122ac6e937b55531ff82bd M3Data/MA_T/MA_THEME_mldy4.mp3
+  81b7a9cead288b88374eab1035a07a8b96d25ba90814f61f5ac91d5c407a7dbc M3Data/MA_T/MA_THEME_mldy5.mp3
+  576e9c23a0c58c01ef495412b29bb21e9e032cd8d4590f63941784a098425a03 M3Data/MA_T/MA_THEME_mldyB1.mp3
+  7a9f6d36b6a6335c7c935d8f31e8c4a2c62057f87c6552db41282c2b2c09645e M3Data/MA_T/MA_THEME_mldyB2.mp3
+  2d734301223587dabd00028e7aab6cc97707ed082cb3ab089087ab5930f98ba6 M3Data/MA_T/MA_THEME_mldyB3.mp3
+  7a6cb70c2765cb52212c155fed0ecd127ad9116086c4255e5b245688e6b7b0e3 M3Data/MA_T/MA_THEME_mldyC1.mp3
+  a9444bc0128783607eb070e531753df826274fcc6e9b8c7128c10ff9983937a4 M3Data/MA_T/MA_THEME_mldyC2.mp3
+  ff40bdb32612649f10114c2754caedefc12906e02b44ce6fb49e0c775cfc4290 M3Data/MA_T/MA_THEME_mldyC3.mp3
+  87be90ebac2da576262f4e5cef5dd141ebda4b462a2238b18f206937dbe4db59 M3Data/MA_T/MA_THEME_ostinato
+  6af35dd0fab6230a090e1ebdb099e9889fe27adc4630e2a76a35c7338cac109b M3Data/MA_T/MA_THEME_pad1
+  257535870131f171029cf252da5024d390403c65725c086d22b0a4caec1d72af M3Data/MA_T/MA_THEME_pad2
+  111a9b585541657339a0fce691d65d208533cd8150b34e713c50ba4cbe2d8e92 M3Data/MA_T/MA_THEME_perc1
+  0e2e77342b87023f2f9288a7bd951785ad95c1a13bbc406c4879b526a01876b1 M3Data/MA_T/MA_THEME_perc2
+  6f180cf9e5c923e707dc85d4b59693c452ca6390b8c1782507ad47ca87ea910f M3Data/MA_T/MA_THEME_perc3
+  495d484f1978ca6ef310396c85b977744177320b68512867f6b8b34b0ac8382f M3Data/MA_T/MA_THEME_perc4
+  9f32cd4c2dd07738dc896beacd6f93c212f76560a97616716d380cdaf82a7c32 M3Data/MA_T/MA_THEME_perc5
+  163f1e2b7b6e91d08e1d65786fc9ed6ba674236fcb1a020cae7db8c923ec8aa5 M3Data/MA_T/MA_THEME_stinger1.mp3
+  c4a78997dc7092b471ce621c3b0550fb13c2af14df3f6cc098b7edefa4d97f8f M3Data/MA_T/MA_THEME_stinger2.mp3
+  ae22e1b143a9ad02c91f64951049f0beba8f9a1dc7e20aae8d5b5d4bda85ce04 M3Data/MA_T/MA_THEME_stinger3.mp3
+  700399887aa2611c229bab401fe57b714ccaa4f919effab5489a01849e949a23 M3Data/MA_T/MA_THEME_stinger4.mp3
+  1356af3e0eb47839d85e1766c96fdb030a04570cdc428e63498c5fc02dacbe8d M3Data/MA_T/MA_THEME_stinger5.mp3
+  29fd73bb5db83ac6b0b85a496b2b044bcf31eac80edb0366f7bf3e56b6356f35 M3Data/MATO/MATO_BridgeDown.wav
+  541ad71b6d544b5e23e49734276b808bbac7b7ab824b1c5a525cf8dec14ff951 M3Data/MATO/MATO_BridgeUp.wav
+  ae718423c0d6b66a6301b5f0c4059e867ad7edc62ff114263b21ede5b8563266 M3Data/MATO/MATO_ControlCaseClose.wav
+  71e7240fdecde2627ef3c88149524757818d7173815ff905c2309d94af17bad5 M3Data/MATO/MATO_ControlCaseOpen.wav
+  4a295156a8597f49953fc4cd15c292a6896cdfee7e5c1b24298470d61d9c7fff M3Data/MATO/MATO_IntDoorClose.wav
+  31675bb2f9ad67319bcfffdf6139022ad891f76385b73948de9f0fd2328b390b M3Data/MATO/MATO_RotateInterface.wav
+  7cf60db6726cca38dad505f7f582381fb52faaa39af167bc1abd1d4822372436 M3Data/MATO/MATOsfx_BallLoop
+  faa67fcccb5027ff2caf973da2d0dc6a8096ce6101edd4338856e6a0d8def72c M3Data/MATO/MATOsfx_BallTurn
+  b13ada44b1ba657fbceee6b32d98c452863ed36dfa217a3849705665287a95c9 M3Data/MATO/MATOsfx_Switchyard_BallLoop
+  be4629535ca723b3127f36d741876e573ea31722da47a09cd6d06125ca64bd06 M3Data/MATO/MATOsfx_Switchyard_BallTurn
+  b47cd45f618601574023d60b8a45d39632fdbf43ed1af8fef3f0ffc9111a1049 M3Data/MAWW/MAWWsfx_BallShootLong
+  262044285216d244b73bfd803d7a42bf491e0a20819eb6ce74c4798456520737 M3Data/MAWW/MAWWsfx_BallShootShatter
+  ae7f7f5531e3ab633b54cd61e3a03c730eeb57218ab0b61a20676f4ffd9c9c57 M3Data/MAWW/MAWWsfx_BallShootShort
+  6a386de4365efb823b06969a6d50acc552f0eb7a859256c6f6bc77a068bfa0ca M3Data/MAWW/MAWWsfx_HitWater
+  e326525b90ce295d280cfa3c5000467b8186b5d892f00856580e3bb5dc987e93 M3Data/MAWW/MAWWsfx_InsertPeg
+  c29e21a058b5124ac2a18598f06100ccfc56121f2cfc10ee3a8857c7718ad78b M3Data/MAWW/MAWWsfx_RotateWheelLoop
+  b6730890d651cba19d2ca7b24d4293a15ab5759fc43f8538adbafdad515204d9 M3Data/MAWW/MAWWsfx_TakePeg
+  f0dba9e87b4def63ae452193c6447ccb98cc207915357bdc74f6993bc3633ade M3Data/MAWW/MAWWsfx_WheelStopPegDrop
+  fc80df3f44eb8bc8da240356e88ce41af9a7b9d9896fb6d184927eb32dafa127 M3Data/NACH/NACHamb_Generator
+  b8553dbdddd657c2d658575e55881a558cb650e8a27c559e3bb3b99ea41ec649 M3Data/NACH/NACHamb_IntShieldDown
+  f5a8646cd10d24375320edd536653305a480a1db901f34029ada9c734db03f5f M3Data/NACH/NACHamb_IntShieldUp
+  cef6f4381129c31e70037c4d6ce7752722908970a85d48f57230f15b8493b3bc M3Data/NACH/NACHamb_ShieldDown
+  b9eeef08020bc8abc1f91e4a99aabd8dccb0d98cd5eba168ede29a8c9c30cace M3Data/NACH/NACHamb_ShieldUp
+  6acbbcadd149c03fa128151a235ce20a713cda2ac6352ad64c940023efc76985 M3Data/NACH/NACHScene12_1MusicEnd
+  d70907e2ce025b3eb0afd3006dff626c0403f3f2d6a458df395b5d0bcc92d079 M3Data/NACH/NACHsfx_ControlPanelDown
+  3db811d864ed9abb4e4039549437a7ed79019422b5e3404d82bb7ba7b772da91 M3Data/NACH/NACHsfx_ControlPanelFail
+  1c3bfa3ca3a2ac376493f655ebf887f118ccf4eccea598fe6d5c02c8c653b159 M3Data/NA_M/NA_M1_choir1.mp3
+  532d0b2e3354891fa1edc9890960f7744b6bf5094e55fff5750b33316d24a7d9 M3Data/NA_M/NA_M1_choir2.mp3
+  f6e9e0c3ab7adda9cf4a3b8a490b87252fc6e4a024a7dcde7c7f76873c149f59 M3Data/NA_M/NA_M1_hit1
+  06e39a1d24db9319e6eb2adfa473078bf5dd1af028ac47b44e74a15af4b99946 M3Data/NA_M/NA_M1_hit2
+  ee255c16e4a639a18b4bce2bc9e269c1255c376317a9c2e086504737e558e6ae M3Data/NA_M/NA_M1_hit3
+  e562042fc88d64c51ffdfec423b1c6131dda5ebb7ec8d0418db583384299af92 M3Data/NA_M/NA_M1_hit4
+  2e7d752d21d0cdc55030227ba9d41f818ae73a9de85c3f84fc79bb541c2006d5 M3Data/NA_M/NA_M1_hit5
+  a92e93751a25a58b72305e27fe9d381f8487d7eeb8d6ee028d6b75cc2caa1868 M3Data/NA_M/NA_M1_hit6
+  daf65847c7e768f83aaaf5f7b04c6630eeaaf318205ad27068528e8382e16f99 M3Data/NA_M/NA_M1_mldyA1.mp3
+  ee48e732d284223c492930085331cba8cfd42609b6fdfe806a49238c90fc9c75 M3Data/NA_M/NA_M1_mldyA2.mp3
+  616588a4a9e86191a11f666dbaa79f57dec52d9d7fcb6caad1f1dd006742b2e5 M3Data/NA_M/NA_M1_mldyA3.mp3
+  594f9be6fc3f70bc4fd61147317e92f29dba9471234574062235eb3c52c4b955 M3Data/NA_M/NA_M1_mldyB1.mp3
+  be99261b4e91796deffc7c23d158b2552ddc5a1a1c5cef6746fb372dab5fa899 M3Data/NA_M/NA_M1_mldyB2.mp3
+  c486ec885b4d738fc11b576cfb913125c2d23d9967051a174430ed7a673a2777 M3Data/NA_M/NA_M1_mldyB3.mp3
+  3419e2747221207ad31c4cd5bd9c877d7ce2800a9e60047bcb7c8604b3d4f1fd M3Data/NA_M/NA_M1_mldyC1.mp3
+  18738f31b8e13cf73c1ee1f9b80775514aff706751f8eece4ee4e61b118ca919 M3Data/NA_M/NA_M1_mldyD1.mp3
+  7524e7758fae400c2e9b4f240c9cb65270022ab1e4b44606ee39b89b3f1702a2 M3Data/NA_M/NA_M1_mldyE1.mp3
+  9c3f5f53a1052acebdc59befda7570c331504a08ab5130253cc9e46ee10ea54c M3Data/NA_M/NA_M1_orchloop1
+  07244ded41fc085ca4df7ad47995673f1f97d6eaf3b0ec4a477a86ef86c187b0 M3Data/NA_M/NA_M1_orchloop2
+  6aa9635d78348a099df9f0eb0a60771e8f84c0361de911a924a2b37803d41a3f M3Data/NA_M/NA_M1_orchloop3
+  e752ef6f3685da0e36581deb9da282e96512ed4e44c821d6670f6964fc0f1a6d M3Data/NA_M/NA_M1_pad1
+  ebcf773e03f7d04d4956b8b2e16a6e86c9ab3b45388ca32afdaf6325271aa32b M3Data/NA_M/NA_M1_pad2
+  5faf9c657030fef5cc46d99e94e4ba97b6da95c542c960119735da512e146690 M3Data/NA_M/NA_M1_saavA1.mp3
+  bb487abc24ab5f8e692d32925cd0eb7775d471e02729267ce2046051dec22f83 M3Data/NA_M/NA_M1_saavA2.mp3
+  6d9642251f8c60c5f0b65291595548ecfaf797e74f802e009545c1660931c120 M3Data/NA_M/NA_M1_saavA3.mp3
+  611678408151f764d152f1c04a6ea645391fe5d78b24c74e143ea9fe07c933b5 M3Data/NA_M/NA_M1_saavB1.mp3
+  9bab4e796b79815c88c054b0d3265915ad7afa471b3a3062a195027d88937745 M3Data/NA_M/NA_M1_saavB2.mp3
+  e8bf9cc01678f0573d477687dc85331823c2949184b6c0d2faa08f5f08b8ec41 M3Data/NA_M/NA_M1_saavB3.mp3
+  80c1c5ae8cd2b3a1c4e80ea31801e59e8d7de0b3f8ae0aad42b5b1e6d3f72155 M3Data/NA_M/NA_M1_saavB4.mp3
+  bee1caede23d0fea937cbf18e953e753b825ff55036a6d96f2e04dac8303b6cb M3Data/NA_M/NA_M1_saavB5.mp3
+  0b0b53d93be955bb2bb7af681fc965d4f12c7888657b5b9ece4231b1d0bbc9a1 M3Data/NA_M/NA_M1_saavB6.mp3
+  35b37eec2b17fae8771f37f907455918ce89bf261893fafc73ce7f279c3673d1 M3Data/NA_M/NA_M1_stinger1.mp3
+  df0ea56f71aabca69ffc5fcd20a82dce148246a20ce7eea0e9c1e6075942f39a M3Data/NA_M/NA_M1_stinger2.mp3
+  71ed9c1a432ae6d4e8a32c21c771f2ebd6192456b73dc9b3e2868e4eec7bb7b0 M3Data/NA_M/NA_M1_stinger3.mp3
+  f2861eb53155c086e97c3c430d058a8c9df1b09474b036e75d655d47d2d7ffd8 M3Data/NA_M/NA_M1_stinger4.mp3
+  e5237b34bfbafeee39d72bd8ee9765b5db95ccd99bd31b1bbb09cc116347479b M3Data/NA_M/NA_M1_stinger5.mp3
+  ca81a3706c65b56b0cde1c9cc892baa5b95007b91af2b91b65447c232ffc7204 M3Data/NA_S/NA_SCENE10_horngrowl.mp3
+  a25789099c63f46788eb9afaea0de749683662230d5e7d81f966635da05548d4 M3Data/NA_S/NA_SCENE10_hornrip
+  6113c62aa4336163be695a61d65239d24273194e59dad9cae6511312c4c85d6d M3Data/NA_S/NA_SCENE10_pad.mp3
+  997fbd7801e7c79a753ae8fbcc010cb2f8894b09da7eba47123f692b18b4c35a M3Data/NA_S/NA_SCENE10_perc2.mp3
+  14f3e99e3dfb1667f78ea0c6725e6f519b7cc70f0151ed5d789ab7fd4f4d6067 M3Data/NA_S/NA_SCENE10_perc3.mp3
+  fbd9140206759f1f1174028706b40abc8b2811e409ca4ac6d8ec0c83902dcb9e M3Data/NA_S/NA_SCENE10_strings
+  1932fe510718870aff8a3db61b692ebfcb1c276ac35511565edf9e9a27dd91cf M3Data/NA_S/NA_SCENE10_winds1
+  983434d53826414aa5c25eee6ab019c1fc83c6892c95b7cb854ad4b6e4e94226 M3Data/NA_S/NA_SCENE12.mp3
+  ce6deaa88a6eb38a08161a4562adc9a41fe01b3d102c5a34c719f6026901f0c0 M3Data/TEXT/arir67w.ttf
+  7774ba8ce86b3d5925dd91fa8cd5f9289a033c510a64b2b25a9cf7f02ff09719 M3Data/TEXT/ENGLISH.m3t
+  d605c8f99410cf48980494d06b77bcc41f1509a44044aa10354ba49cc1d9ddaa M3Data/TEXT/GIFFRD-H.TTF
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 M3Data/TEXT/MacFonts.suit
+  a5a6cc110069d53bb89988d1a448c85cf8b2ff71887f30182afd1a5c87f770a2 M3Data/TOHB/TOHB_Endgame_Music.mp3
+  23c4713e9a89f37329251055a45759d9508311c5cb67c225e0d27708cc0a2924 M3Data/TOHO/TOHOamb_FireLoop
+  7b652705dbb50d00c5a568f0470a61c1cb949a99b2cc60fb10c9dde14ec22c55 M3Data/TOHO/TOHOamb_GenericIndoors
+  234a040bf339c9728971050cff461b5777e7b8918e3b8f45f43130b1e1abf5db M3Data/TOHO/TOHO_MUSIC1
+  a84c7cf0246ef3b9a9b5b283057d73be82769c3fa4c531e094ae500516e4cb5f M3Data/TOHO/TOHO_MUSIC2.mp3
+  cd1be676905d662189731a1adf0dbd497e3da25a91015d3585963a340dea49ee M3Data/TOHO/TOHOsfx_DoorCloseInside
+  7883b643c5d21c6f4bd0b7b67f8194c215b3e27367c55fdde03df453d1f5a1f5 M3Data/TOHO/TOHOsfx_DoorLocked
+  0893bc533e188c42a0599ef60c610be47242e068b77c13ce2d35e72f6cf698d7 M3Data/TOHO/TOHOsfx_RivenBookClose
+  f47f44fd4f574e87827e277d52d2bcd2a15068e5e2cc5a2437cd4d5ee20a77a3 M3Data/TOHO/TOHOsfx_RivenBookOpen
+  d780c5ea75978a8bc2823cca6a071b3bd6f147da9888807bec78833401f899f2 M3Data/TOHO/TOHOstg_Scene03End
+
+...
+# vim:set sw=2 sts=2 et:
