@@ -34,8 +34,6 @@ try:
     from PIL import Image
     have_omg = True
 except ImportError:
-    logger.warning('Unable to load omgifol and PIL modules. '
-        'No icons will get extracted from WAD files.')
     have_omg = False
 
 def install_data(from_, to):
@@ -202,6 +200,11 @@ class DoomTask(PackagingTask):
                         'x'.join([str(x) for x in canvas]), 'apps')
                     mkdir_p(pixdir)
                     icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
+            else:
+                logger.warning(
+                    'Unable to load omgifol and PIL modules. '
+                    'No icons will get extracted from WAD files.'
+                )
 
             if 'args' in quirks:
                 pwad = os.path.join('/', install_to, main_wad)
