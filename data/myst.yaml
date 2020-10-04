@@ -10,7 +10,7 @@ packages:
   myst-masterpiece-data:
     longname: Myst Masterpiece Edition
     copyright: © 2000 Brøderbund
-    gameid: myst-win
+    gameid: myst
     gog:
       url: myst_masterpiece_edition
     steam:
@@ -18,8 +18,9 @@ packages:
       path: "common/Myst Masterpiece"
     install:
     - assets
+    - qtw/intro/broder.mov
     doc:
-    - documentation
+    - manual.pdf
 
 files:
   setup_myst_masterpiece_2.0.0.22.exe:
@@ -28,6 +29,16 @@ files:
     provides:
     - assets
     - documentation
+
+  manual.pdf:
+    alternatives:
+    - manual.pdf?download
+    - manual.pdf?ubidvd
+    
+  qtw/intro/broder.mov:
+    alternatives:
+    - qtw/intro/broder.mov?download
+    - qtw/intro/broder.mov?ubidvd
 
 groups:
   assets:
@@ -111,7 +122,6 @@ groups:
       8847849   7ce153d16ae8a5e0b92030a00e32bf1b qtw/dunny/atrus2.mov
       2489646   3514023acb6543be107b6b1514ef5e8a qtw/dunny/atrwrite.mov
       213210    b30594658e2484e9b0b3b5ebbf0bbe58 qtw/dunny/mystlib.mov
-      2686559   899b1ecd0bddd73d5010ce359a5950fe qtw/intro/broder.mov
       440533    69089e211e881298514fa2080a981edf qtw/intro/cyanlogo.mov
       2184196   9653c6553df75a6568e30cba909e40fa qtw/intro/intro.mov
       1443138   5ae73967dd1f7eb91cf0e31ddaf0b4b8 qtw/intro/intro2.mov
@@ -246,10 +256,17 @@ groups:
       6168391   fe88ecf948d46d6f383f33c170d87ca1 qtw/selenitic flyby.mov
       5366159   2ccc7043698c7624455c76cbfd0d2567 qtw/stoneship flyby.mov
 
+  # Logo video can vary based on release
+  logovideos:
+    group_members: |
+      2686559   899b1ecd0bddd73d5010ce359a5950fe qtw/intro/broder.mov?download
+      176751    2e70225b1b29515e54c01ef6037b2f0e qtw/intro/broder.mov?ubidvd
+  
   documentation:
     doc: true
     group_members: |
-      592448    0976a2caa6375e0bb24b8468e62906fa manual.pdf
+      592448    0976a2caa6375e0bb24b8468e62906fa manual.pdf?download
+      801529    1b79e64ab433f867aafced1d247d4b75 manual.pdf?ubidvd
 
   archives:
     group_members: |
@@ -335,7 +352,8 @@ sha1sums: |
   224893bfcb9d1650d09d2f844cf8db957803a2f7 qtw/dunny/atrus2.mov
   d9a556c5f18b72a34e41a4ca5b7a1cd8e699c08b qtw/dunny/atrwrite.mov
   a2a9df36cbc1a9f5d48568b33e13ea684fbcd4a5 qtw/dunny/mystlib.mov
-  919d970e60f6015a0db24957c3d4b1678fd2fad6 qtw/intro/broder.mov
+  919d970e60f6015a0db24957c3d4b1678fd2fad6 qtw/intro/broder.mov?download
+  96f01ab2b792c9b91dde0e97640f39ac78960981 qtw/intro/broder.mov?ubidvd
   44844a4f63f5367686010eb2f55a2962d2ab3af0 qtw/intro/cyanlogo.mov
   021936574753be069dc7c110ce18506b16776994 qtw/intro/intro.mov
   8f783fd685291053b7ceaae148ae24de7b1ed8ec qtw/intro/intro2.mov
@@ -470,7 +488,8 @@ sha1sums: |
   b3e876c4f57c56964cfbc5b28f7a7e032b85640b qtw/selenitic flyby.mov
   edb95b82e6131769372d368c3e11d661bcb5a8ad qtw/stoneship flyby.mov
 
-  d89d0f5aac6225b01a81a269024dcd845cd634f8 manual.pdf
+  d89d0f5aac6225b01a81a269024dcd845cd634f8 manual.pdf?download
+  69cf1dd99cfcea582ee627a8a82a33bc97a39826 manual.pdf?ubidvd
   c0abecc887b3a8c9590aa4252b6c50ffffb024f1 setup_myst_masterpiece_2.0.0.22.exe
 
 sha256sums: |
@@ -552,7 +571,8 @@ sha256sums: |
   91c918c784a76e0177cbbd62524be3221a5764b1b198e77b5018dd99e1bc0d05 qtw/dunny/atrus2.mov
   b70438883f4c861d334467c97c24c497f650e2a09bfe3784f348aa5902be33e1 qtw/dunny/atrwrite.mov
   cf8453316021029068d64ff01c279f600456b30ae5999c89c248c4e6ac1610f2 qtw/dunny/mystlib.mov
-  d915a92f1381fbb512816eb4630f7835239a759a95ae461f581df18a3b8e76f1 qtw/intro/broder.mov
+  d915a92f1381fbb512816eb4630f7835239a759a95ae461f581df18a3b8e76f1 qtw/intro/broder.mov?download
+  4967e24450dfca6a11c79f159dbd2fcec368cb4735387ac09c0ef96ab637f83c qtw/intro/broder.mov?ubidvd
   57eab848313936eca35c5054cc4399fb726c28d21f96eadf2fa42a6dfb7da17b qtw/intro/cyanlogo.mov
   99e596db6e34a55289c7e7bb40ae7162b85601b07d667ae7da570ca0a995dbc4 qtw/intro/intro.mov
   d430455465f5751a6960b05b3e93e06c8d2085f72148e632808d3e0917f08ee6 qtw/intro/intro2.mov
@@ -687,6 +707,7 @@ sha256sums: |
   fdca89bca5a70b20c281726e860fbf52447dba175f786cd41cbf87d8a174e7b1 qtw/selenitic flyby.mov
   66d640e5838bfccf506805349ae808fef5da04c6d808f0f8a0b3d961a782efa8 qtw/stoneship flyby.mov
 
-  6bc49b63fa1fc02c28a67ff3fbe9c2423a5e5b3824572719a3f8a578a87caa20 manual.pdf
+  6bc49b63fa1fc02c28a67ff3fbe9c2423a5e5b3824572719a3f8a578a87caa20 manual.pdf?download
+  6328079139020efd3e58d7d0a1e4a686eab5cd01743f19cac91b366f6f4281b1 manual.pdf?ubidvd
   b63d84d49e4a11138a6de9e8f582f44155096eb36198923cdbffb9dada30f47b setup_myst_masterpiece_2.0.0.22.exe
 ...
