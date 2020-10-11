@@ -7,94 +7,195 @@ engine: scummvm (>= 1.9.0)
 wiki: Riven
 
 packages:
-  riven-data:
+  riven-cd-data:
+    provides: riven-data
+    mutually_exclusive: True
     longname: "Riven: the Sequel to Myst"
     copyright: © 1997 Cyan, Inc. and Ubi Soft Entertainment
-    gameid: mohawk
+    gameid: riven
     install:
-    - assets
+    - common assets
+    - cd assets
     optional:
     - patch102
     doc:
-    - documentation
+    - cd documentation
+
+  riven-dvd-data:
+    provides: riven-data
+    mutually_exclusive: True
+    longname: "Riven: the Sequel to Myst"
+    copyright: © 1997 Cyan, Inc. and Ubi Soft Entertainment
+    gameid: riven
+    install:
+    - common assets
+    - dvd assets
+    doc:
+    - dvd documentation
+    license:
+    - dvd licenses
 
 groups:
-  assets:
+  common assets:
     group_members: |
-      10148976  d6450e937791232c201ab933451815b2 a_Data.mhk
       569678    9658363d21012c757ed8ef5412c4f363 a_Sounds.mhk
-      334753908 ea84fee7c06975b030841706dee24dec b_Data.mhk
-      13367590  3b4d8ef0037eb0d53ffafb4ddc084233 b_Sounds.mhk
-      401356410 32742619cd38a9c82d6403c9ea8acf2b g_Data.mhk
-      17672352  7998b57be99188e03a9ff292e71e169a g_Sounds.mhk
-      312808786 cbbfe924f4f64b61901841fab44751b6 j_Data1.mhk
-      351121758 310c4f169d96c124122133ae9cafcf36 j_Data2.mhk
-      36480544  b27fcc84564db0776b28781ad0a24c2d j_Sounds.mhk
-      434167498 53ec0d4c6c683c172b311994529a1ef6 o_Data.mhk
-      7767514   c058991c942024cf7fcbe7fc8a4a194e o_Sounds.mhk
-      154638574 a1d052cc19d17a52fd34909b859ffc20 p_Data.mhk
-      5403024   8381d115e9739344abbf15e19edddb62 p_Sounds.mhk
-      72825506  36ef4d193f46415a5d59f6a958f1200d r_Data.mhk
-      11162816  827a4009dce6c43d35592b26752c8db2 r_Sounds.mhk
-      658519154 9c4201dc16c7878bd47c571af79e35f3 t_Data.mhk
-      27807630  e44fc1a958455a5a7076a4cd70b9f30c t_Sounds.mhk
-      762689    fae235a3ff26ad32a2b084c22168acd4 arcriven.z
+  
+  cd assets:
+    group_members: |
+      10148976  d6450e937791232c201ab933451815b2 a_Data.mhk?cd
+      334753908 ea84fee7c06975b030841706dee24dec b_Data.mhk?cd
+      13367590  3b4d8ef0037eb0d53ffafb4ddc084233 b_Sounds.mhk?cd
+      401356410 32742619cd38a9c82d6403c9ea8acf2b g_Data.mhk?cd
+      17672352  7998b57be99188e03a9ff292e71e169a g_Sounds.mhk?cd
+      312808786 cbbfe924f4f64b61901841fab44751b6 j_Data1.mhk?cd
+      351121758 310c4f169d96c124122133ae9cafcf36 j_Data2.mhk?cd
+      36480544  b27fcc84564db0776b28781ad0a24c2d j_Sounds.mhk?cd
+      434167498 53ec0d4c6c683c172b311994529a1ef6 o_Data.mhk?cd
+      7767514   c058991c942024cf7fcbe7fc8a4a194e o_Sounds.mhk?cd
+      154638574 a1d052cc19d17a52fd34909b859ffc20 p_Data.mhk?cd
+      5403024   8381d115e9739344abbf15e19edddb62 p_Sounds.mhk?cd
+      72825506  36ef4d193f46415a5d59f6a958f1200d r_Data.mhk?cd
+      11162816  827a4009dce6c43d35592b26752c8db2 r_Sounds.mhk?cd
+      658519154 9c4201dc16c7878bd47c571af79e35f3 t_Data.mhk?cd
+      27807630  e44fc1a958455a5a7076a4cd70b9f30c t_Sounds.mhk?cd
+      762689    fae235a3ff26ad32a2b084c22168acd4 arcriven.z?cd
 
   patch102:
     group_members: |
       1212      fa08d302e0dd0c124203c0b95cc2223f b_Data1.mhk
       50490     173c3b218b9603ab42c0f27546d37b22 j_Data3.mhk
 
-  documentation:
+  cd documentation:
     doc: true
     group_members: |
-      1725262   762a3acab001fecd382f25cafbbd4902 Manual.pdf
+      1725262   762a3acab001fecd382f25cafbbd4902 Manual.pdf?cd
+
+  dvd assets:
+    group_members: |
+      10218888  ad82a3bc2d6a7c2b2ac4dcf7ab95b467 a_Data.mhk?dvd
+      341972592 8e7c1091348fe726543c294339379a26 b_Data.mhk?dvd
+      14482476  758bd07bf60ae2ef344f82ebcf5096ab b_Sounds.mhk?dvd
+      437482182 82badee390a546be3a67f3f12ba50f85 g_Data.mhk?dvd
+      9320910   328b8088d4709331444f283ce805b38c g_Sounds.mhk?dvd
+      331171018 30b52003e439550b56d27741589760c7 j_Data1.mhk?dvd
+      347318358 f64ab7af5de741ff0eb0dbb2f340c5ea j_Data2.mhk?dvd
+      19126388  fad09049ae8b9a02952258d42261755d j_Sounds.mhk?dvd
+      447978224 c0b76a88bae1201381fb92f860f48634 o_Data.mhk?dvd
+      3994764   937ea7c694ac011ffae5318225acafe1 o_Sounds.mhk?dvd
+      147399416 f8c8e7d5363ce9bf08f2275438aea9f4 p_Data.mhk?dvd
+      2851896   e323b7152b77c6f1a7d0778153593302 p_Sounds.mhk?dvd
+      72758778  1dc2a0cb62b54d08ce73bc0926e49640 r_Data.mhk?dvd
+      5884780   539203e7d98b3648cdacb0dc08eaaf10 r_Sounds.mhk?dvd
+      478427056 e6f2bb5697ba96c1df8c8a92c18ea680 t_Data1.mhk
+      243465158 93cdc66d782c624b756911a8c841de72 t_Data2.mhk
+      17121806  0d1e41e7be29004637aadf76474ae477 t_Sounds.mhk?dvd
+      6546298   e386ace2719cfe36cc94b7e79c829694 b2_data.mhk
+      231174    5108d5f01bfda62e41cc9a6516b7c6af Extras.mhk
+      609621    fa19802869ac7fbd0db2036fab707597 arcriven.z?dvd
+
+  dvd documentation:
+    doc: true
+    group_members: |
+      535370    dafbe606231b359872b59c135d475196 Manual.pdf?dvd
+      19539     e906123203a929e76338c4fc4ff39a93 Readme.txt
+
+  dvd licenses:
+    group_members: |
+      19083     27a59367cd6954202d05287124583271 Read EULA First
+    license: true
+
 
 sha1sums: |
-  86abfaa5cf206724229e2b6f82687eec6d95cf75 a_Data.mhk
+  86abfaa5cf206724229e2b6f82687eec6d95cf75 a_Data.mhk?cd
   245349b5a0715406198aaaeabe26fdeae732e92f a_Sounds.mhk
-  917480dd6f931b3cac324f63efa370a6a971c120 b_Data.mhk
-  00cf01b77408bba91332965e80da374cbb75c3e6 b_Sounds.mhk
-  aab4876fb74693ca1608db62cf6877a3a1d534e2 g_Data.mhk
-  2eaae89538fb2f2d65e5ec7247b98cb782d070c5 g_Sounds.mhk
-  f9b2d9dfbd9ac5229a260d3b0b2769cf318f73e2 j_Data1.mhk
-  07d3deb6177554909ce28d48f5e4493b693fb803 j_Data2.mhk
-  4a38695c974d7bc89cd1c8bf37b2d733db43947c j_Sounds.mhk
-  a9942c8d45a6b21d814ced8c7daca32db9b5f3ef o_Data.mhk
-  9ea6f7fb97a4d08269d376eefb6f6a8796004813 o_Sounds.mhk
-  a9777d5992e897038611468e0aef2a6ba58f2f4c p_Data.mhk
-  4534e64423a2be856fd3ee656c03f1798a56f0bd p_Sounds.mhk
-  303dca424f497e0cf3ca70ffb128c1c276f6f33e r_Data.mhk
-  0a1f0e33fed61ffd1802e46ce4c2dbef17a460b8 r_Sounds.mhk
-  e8d9a9a685b253d7ca4e2c2788df333ef20c0bef t_Data.mhk
-  c2accd26714a76f641e0d99ef82b8e6e20fe9f80 t_Sounds.mhk
-  aae085ca50f6e555f4cefd745663faa53dbac1ed arcriven.z
+  917480dd6f931b3cac324f63efa370a6a971c120 b_Data.mhk?cd
+  00cf01b77408bba91332965e80da374cbb75c3e6 b_Sounds.mhk?cd
+  aab4876fb74693ca1608db62cf6877a3a1d534e2 g_Data.mhk?cd
+  2eaae89538fb2f2d65e5ec7247b98cb782d070c5 g_Sounds.mhk?cd
+  f9b2d9dfbd9ac5229a260d3b0b2769cf318f73e2 j_Data1.mhk?cd
+  07d3deb6177554909ce28d48f5e4493b693fb803 j_Data2.mhk?cd
+  4a38695c974d7bc89cd1c8bf37b2d733db43947c j_Sounds.mhk?cd
+  a9942c8d45a6b21d814ced8c7daca32db9b5f3ef o_Data.mhk?cd
+  9ea6f7fb97a4d08269d376eefb6f6a8796004813 o_Sounds.mhk?cd
+  a9777d5992e897038611468e0aef2a6ba58f2f4c p_Data.mhk?cd
+  4534e64423a2be856fd3ee656c03f1798a56f0bd p_Sounds.mhk?cd
+  303dca424f497e0cf3ca70ffb128c1c276f6f33e r_Data.mhk?cd
+  0a1f0e33fed61ffd1802e46ce4c2dbef17a460b8 r_Sounds.mhk?cd
+  e8d9a9a685b253d7ca4e2c2788df333ef20c0bef t_Data.mhk?cd
+  c2accd26714a76f641e0d99ef82b8e6e20fe9f80 t_Sounds.mhk?cd
+  aae085ca50f6e555f4cefd745663faa53dbac1ed arcriven.z?cd
   b08b179a3853ef54906aaccd87ffebda4a3f4e87 b_Data1.mhk
   30d5f1d3dc345453cbb62e255b31ff82945c301d j_Data3.mhk
-  0dd27cf1cdf9b30354fab15a321cc2237326a632 Manual.pdf
+  0dd27cf1cdf9b30354fab15a321cc2237326a632 Manual.pdf?cd
+  3394367206722d735bdb80572e217e6dce3034dc Extras.mhk
+  cfe933cfd4e0f4e7f0c581f6faa1d4fc93736e92 a_Data.mhk?dvd
+  33bce37d8c7973bde8aa7b3e2a30dc97ed7149d8 b2_data.mhk
+  8c283a669755bd5ac216a47c4f8dd038efa4c714 b_Data.mhk?dvd
+  31fba12fea441d319503e5d849b668bee93b281a b_Sounds.mhk?dvd
+  b4b46cd612323b0ecb3de67ecbe1cc2febad1b4d g_Data.mhk?dvd
+  2d7f6e9016b3ff563f2156ffb566f4672be986e4 g_Sounds.mhk?dvd
+  79c9acd8327974cbbdf5c369e347d3890281b0b8 j_Data1.mhk?dvd
+  14fc5f112a3cae288cd0c1d11412b9227d43c1a7 j_Data2.mhk?dvd
+  38b4006378ef074c531af1ca8ea75d4bd45b9dac j_Sounds.mhk?dvd
+  60496c425469b9d59c6154cab7594a78bd2cdf14 o_Data.mhk?dvd
+  4b03f499e1f41bb251e5b8b396036204fcc6243b o_Sounds.mhk?dvd
+  8fd57f3a8b5d62a1c5f10ca9c7c14ed391222bad p_Data.mhk?dvd
+  e91e67a1e8926c8d19b18bed68d5b6b86d90e288 p_Sounds.mhk?dvd
+  a7ede43c7be443ebfc7ed5fa334627166f82d74c r_Data.mhk?dvd
+  48c750a85d4abcaa03b161fd17f68f67648593a5 r_Sounds.mhk?dvd
+  f7d806375cbfd39c45a5324bdfef4ec72ae6735a t_Data1.mhk
+  99990cb8a2da4ef0612c8384110c595c6dd23cc9 t_Data2.mhk
+  ca53d58a956e7d63d98b42683a2a64a4d1405e75 t_Sounds.mhk?dvd
+  7f60423b18f4b45955361c71144725b9c524dd85 Manual.pdf?dvd
+  a2f0a13a4435c2548ebed01552a93491549df6d1 Readme.txt
+  b93128ffed7d6394c0071161891ad4ed0cd97dee Read EULA First
+  5e5e9c97cf1f52335893f7c8d731425ea915d1d0 arcriven.z?dvd
 
 
 sha256sums: |
-  8ac1c23f6fe2c8ea4efd23cb1830f0dffd044288d9aecec717822d7fb639290f a_Data.mhk
+  8ac1c23f6fe2c8ea4efd23cb1830f0dffd044288d9aecec717822d7fb639290f a_Data.mhk?cd
   91e0b5f41a55da9a0d7307e682c60e5c5d028de61142708826bf8863e65b0932 a_Sounds.mhk
-  8c2a88dac31a0220605d9427782da8d2dd2bc697cc4d91885cd17537650d4745 b_Data.mhk
-  caa6f9bae659265154e71ca0e0351cf687fdd2e0957e9191abb319262a7a5e93 b_Sounds.mhk
-  7c3a276c784bfaea5aa30188548b51bccce9ee3248a28fabb55a91562bff0537 g_Data.mhk
-  4d66d7466cdd3d7ce0cacad751c7c751ac305d84c55b80339eca43b9cc4c0a11 g_Sounds.mhk
-  ec2b8cada0f560916cfba08145f08cb7eafa2985a9338c1915edb0dadc4eaa98 j_Data1.mhk
-  e69f8ee7d17c3bf6ee54183f5745a4b86401486854962d5d7e47672e8c85a644 j_Data2.mhk
-  f98f5d3fec6f6d1c8eaafceaee342684f4e15afbe7a19b244ce048eb9e9d0b5c j_Sounds.mhk
-  fbdeb926142896d44628b149a00c218ef8a7de3c1adeb31cca5def113129bbb5 o_Data.mhk
-  b2712b86bb284403a8b68f33d883339ce55ed6b100fe75bb1ed16d8da6996ae4 o_Sounds.mhk
-  b9b80bc8012c9c4248f6b3067d9cd9f40b37ea65eae0b3fe8e7d32888a043eaa p_Data.mhk
-  047e37af947a8be956c2486d97612ac5f2c48092d7ff24c9ebcc497e23ac67a8 p_Sounds.mhk
-  ab10561a7026eee98b9741de8237576a90c2243f8f8919ec175175f17774e803 r_Data.mhk
-  4f41f91049c657575fd028409c6bc42b11c4806507a85d2c967d4f405822ed3e r_Sounds.mhk
-  725e0342efe159d296eb9cf690eb9dcbf3f30c7e1356df0201bccdd22cf22b05 t_Data.mhk
-  674ef1f0559645478fb2f15d334e61ddad3ce56741d9346de41f12ca316068a4 t_Sounds.mhk
-  114a233a170367959615c692d7a73f71739db7532cb70ef701b30b70bf1f38a1 arcriven.z
+  8c2a88dac31a0220605d9427782da8d2dd2bc697cc4d91885cd17537650d4745 b_Data.mhk?cd
+  caa6f9bae659265154e71ca0e0351cf687fdd2e0957e9191abb319262a7a5e93 b_Sounds.mhk?cd
+  7c3a276c784bfaea5aa30188548b51bccce9ee3248a28fabb55a91562bff0537 g_Data.mhk?cd
+  4d66d7466cdd3d7ce0cacad751c7c751ac305d84c55b80339eca43b9cc4c0a11 g_Sounds.mhk?cd
+  ec2b8cada0f560916cfba08145f08cb7eafa2985a9338c1915edb0dadc4eaa98 j_Data1.mhk?cd
+  e69f8ee7d17c3bf6ee54183f5745a4b86401486854962d5d7e47672e8c85a644 j_Data2.mhk?cd
+  f98f5d3fec6f6d1c8eaafceaee342684f4e15afbe7a19b244ce048eb9e9d0b5c j_Sounds.mhk?cd
+  fbdeb926142896d44628b149a00c218ef8a7de3c1adeb31cca5def113129bbb5 o_Data.mhk?cd
+  b2712b86bb284403a8b68f33d883339ce55ed6b100fe75bb1ed16d8da6996ae4 o_Sounds.mhk?cd
+  b9b80bc8012c9c4248f6b3067d9cd9f40b37ea65eae0b3fe8e7d32888a043eaa p_Data.mhk?cd
+  047e37af947a8be956c2486d97612ac5f2c48092d7ff24c9ebcc497e23ac67a8 p_Sounds.mhk?cd
+  ab10561a7026eee98b9741de8237576a90c2243f8f8919ec175175f17774e803 r_Data.mhk?cd
+  4f41f91049c657575fd028409c6bc42b11c4806507a85d2c967d4f405822ed3e r_Sounds.mhk?cd
+  725e0342efe159d296eb9cf690eb9dcbf3f30c7e1356df0201bccdd22cf22b05 t_Data.mhk?cd
+  674ef1f0559645478fb2f15d334e61ddad3ce56741d9346de41f12ca316068a4 t_Sounds.mhk?cd
+  114a233a170367959615c692d7a73f71739db7532cb70ef701b30b70bf1f38a1 arcriven.z?cd
   6f6c1c5539b5879e0e43dbc56c8c40010b9979e084ffefe2be1a1f691c0424f2 b_Data1.mhk
   ca0b4025a1df2f43f3dc7c31c56fc84d94d17cd7006ae3a433867080f2b59a5d j_Data3.mhk
-  d0e0f3cfb3092ac626f1e1c1229da8e1e3569b0416c6f769a5aab53c74ae2541 Manual.pdf
+  d0e0f3cfb3092ac626f1e1c1229da8e1e3569b0416c6f769a5aab53c74ae2541 Manual.pdf?cd
+  f92209e543bb69c3b9d81d0eaec4b14ae469f42cbcf656eb42c995bb71f95e9e Extras.mhk
+  6b94c82e617d54a02735ed2922f6374fdfe263a5a610e87421d1bb9dc75364e8 a_Data.mhk?dvd
+  05445cb34e6b7adebd942ecf3fe38cd16125993b7e690ebd7d767d5a74e455f9 b2_data.mhk
+  6f97b014583ed4c30b8afa048fbe7f30f701bb926e73dc21c55b15a29573eb1b b_Data.mhk?dvd
+  6285674e763c8dce7a3d34e9b84357ee66fc2dcf46803429d59561cf094283b3 b_Sounds.mhk?dvd
+  175630b996d8cb7494b1b4a0cd3549f378e318d65aca32902a92614a395fb443 g_Data.mhk?dvd
+  7f1c0c0f04dd0030d1ca7845bf3b4cddc1f419073a4160ea43e1693787413fad g_Sounds.mhk?dvd
+  d1f3e3a33705d7e92115ffda1dae707ab8096f104e0841991e3822c95c5ff96e j_Data1.mhk?dvd
+  e75d17767875c28492547868eaa8f03cb291ade3ad11fc6eca4f07eede628112 j_Data2.mhk?dvd
+  f203699d071c4a9426c8608198ee2fb055b99d01e31964387664f329baf3115a j_Sounds.mhk?dvd
+  568ecf843d3c8df0375b209e24184e93f56c96848c6343fb84678d3fa967027a o_Data.mhk?dvd
+  8e9b1618745af7e8f9d5ec70b71aaa256f972e7950ae967d50edf9f889b6e48d o_Sounds.mhk?dvd
+  1a0f1e79c237da1dbd1cb236f157e2bab4bbc3b97ac1185c00723337a2bcca80 p_Data.mhk?dvd
+  bb0dc82ab8e920606b0ad8526e78ed8f4773feda121c9eb4ae990c964ee95ff3 p_Sounds.mhk?dvd
+  d3e5a249fcf657c88f760a66fa13adecf493a2be10150c3fc4c8e50047cb226a r_Data.mhk?dvd
+  83e3c5c9e44b97e29b8a2002c6c648e9cd0eb70fd80be341134e846d8d7c46d5 r_Sounds.mhk?dvd
+  44489e83eeb3f2b84acc160c3bcd1ae091bcf6d9021bad74ee4d97bb02f46ecb t_Data1.mhk
+  be9fbb17977ada5381dd13f6fc690382bc97289813c02d2733087bb672512b68 t_Data2.mhk
+  2588a0fdbdf7888aa79b03373657150fc67118931ce9529776ca224f92aad2f0 t_Sounds.mhk?dvd
+  359c7a2cfc24d2032dd2823944603b6dabd24343169eb8a473d2b753c89a3f8b Manual.pdf?dvd
+  fc7391191311540d875afe68c38773c98cf646764e153fe370c5f1dfccd1d3b2 Readme.txt
+  4b4dbfb6a8414b7a296cafda446612377f6cd4a98103e89cf3dd12af2f9d6405 Read EULA First
+  c7f30e31afb61887a437eab49b17ad8156c57d41f7a183636b32d97217cddabe arcriven.z?dvd
 
 ...
