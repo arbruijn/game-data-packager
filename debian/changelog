@@ -16,8 +16,12 @@ game-data-packager (66) UNRELEASED; urgency=medium
     - Hoyle's Official Book of Games, Volume 1:
       don't package a configuration file containing the player's name
       [Adam Robinson]
+  * Internal changes:
+    - Update AppArmor profiles to use abstractions from 2.13.x.
+      A suitable version is available in Debian 10 and Ubuntu 19.10.
+      [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 19 May 2020 14:57:46 +0100
+ -- Simon McVittie <smcv@debian.org>  Fri, 18 Dec 2020 13:52:26 +0000
 
 game-data-packager (65) unstable; urgency=medium
 
