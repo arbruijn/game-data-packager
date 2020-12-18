@@ -1,13 +1,15 @@
 game-data-packager (66) UNRELEASED; urgency=medium
 
   * New games:
-    - Myst 2: Riven (Closes: #960850) [Frodo Looijaard]
-    - Myst 3 (Closes: #960851) [Frodo Looijaard]
+    - Myst 2: Riven (Closes: #960850)
+      [Frodo Looijaard, Ryan Armstrong]
+    - Myst 3: Exile (Closes: #960851) [Frodo Looijaard]
   * New versions:
     - EcoQuest 1: CD-ROM version [Adam Robinson]
     - Hoyle's Official Book of Games, Volume 3:
       add VGA version [Adam Robinson]
     - Jedi Knight II: new GOG.com archive [Jan Braun]
+    - Myst: Ubisoft 10th Anniversary DVD release [Ryan Armstrong]
   * Bug fixes:
     - Hoyle's Official Book of Games: add ScummVM gameid so launchers work
       [Adam Robinson]
