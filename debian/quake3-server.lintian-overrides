@@ -2,3 +2,6 @@
 quake3-server binary: spelling-error-in-copyright ment meant
 # it's "update-rc.d disable" not "update-rc.d defaults"
 quake3-server binary: preinst-calls-updaterc.d quake3-server
+# Quake III Arena wants to see a non-FHS directory tree, and /usr/lib
+# is the conventional place to build such things using symlinks
+quake3-server binary: breakout-link usr/lib/quake3/* -> etc/quake3-server*
