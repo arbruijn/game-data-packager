@@ -1,9 +1,13 @@
-game-data-packager (66+nmu1) UNRELEASED; urgency=medium
+game-data-packager (67) unstable; urgency=medium
 
   * New games:
     - Blade Runner (GOG version) [skitt]
+  * Internal changes:
+    - quake3: Add pre-exported PNG versions of XCF icons to source code.
+      xcftools is unmaintained and has security issues, so it is not
+      suitable for stable Debian releases. (Closes: #982502) [smcv]
 
- -- Stephen Kitt <skitt@debian.org>  Fri, 15 Jan 2021 22:51:37 +0100
+ -- Simon McVittie <smcv@debian.org>  Thu, 11 Feb 2021 08:32:26 +0000
 
 game-data-packager (66) unstable; urgency=medium
 
