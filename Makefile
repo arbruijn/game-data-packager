@@ -177,22 +177,13 @@ out/quake2-%.svg: out/tmp/recolour-%.svg out/CACHEDIR.TAG
 		out/tmp/quake2-$*.svg
 	rm -f out/tmp/quake2-$*.svg
 
-out/256/quake3.png: data/quake3-tango.xcf out/CACHEDIR.TAG
+out/256/quake3.png: data/quake3-tango.png out/CACHEDIR.TAG
 	install -d out/256
-	# fallback, result is similar, yet different
-	if command -v xcf2png > /dev/null ; then \
-	  xcf2png -o $@ $< ;\
-	else \
-	  convert $< -background rgba\(0,0,0,0\) -layers merge $@ ;\
-	fi
+	install -m644 $< $@
 
-out/256/quake3-team-arena.png: data/quake3-teamarena-tango.xcf out/CACHEDIR.TAG
+out/256/quake3-team-arena.png: data/quake3-teamarena-tango.png out/CACHEDIR.TAG
 	install -d out/256
-	if command -v xcf2png > /dev/null ; then \
-          xcf2png -o $@ $< ;\
-	else \
-          convert $< -background rgba\(0,0,0,0\) -layers merge $@ ;\
-	fi
+	install -m644 $< $@
 
 out/48/quake3.png: out/256/quake3.png out/CACHEDIR.TAG
 	install -d out/48
