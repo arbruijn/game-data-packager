@@ -32,6 +32,10 @@ packages:
 
   curse-of-monkey-island-en-data:
     provides: curse-of-monkey-island-data
+    steam:
+      id: 730820
+    gog:
+      url: the_curse_of_monkey_island
     install:
     - shared assets
     - english assets
@@ -45,7 +49,7 @@ packages:
     lang: de
     provides: curse-of-monkey-island-data
     steam:
-      id: 6040
+      id: 730820
     gog:
       url: the_curse_of_monkey_island
     install:
