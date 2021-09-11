@@ -11,7 +11,7 @@ Uploaders:
 Build-Depends:
  bash-completion,
  dbus,
- debhelper-compat (= 12),
+ debhelper-compat (= 13),
  dh-apparmor,
  dh-python,
  imagemagick,
