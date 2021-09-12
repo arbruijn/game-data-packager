@@ -3,7 +3,36 @@ longname: "Commander Keen"
 franchise: "Commander Keen"
 genre: Platformer
 
+# https://keenwiki.shikadi.net/wiki/Main_Page
+
 packages:
+  ## Invasion of the Vorticons ##
+  keen1-data:
+    longname: "Commander Keen: Marooned on Mars"
+    copyright: © 1990 Id Software, Inc.
+    install:
+    - keen 1 assets
+
+  keen2-data:
+    longname: "Commander Keen: The Earth Explodes"
+    copyright: © 1991 Id Software, Inc.
+    install:
+    - keen 2 assets
+
+  keen3-data:
+    longname: "Commander Keen: Keen Must Die!"
+    copyright: © 1991 Id Software, Inc.
+    install:
+    - keen 3 assets
+
+  ## Lost episode ##
+  kean-dreams-data:
+    longname: "Commander Keen: Keen Dreams"
+    copyright: © 1991 Id Software, Inc.
+    install:
+    - keen 3 assets
+
+  ## Goodbye Galaxy ##
   keen4-data:
     longname: "Commander Keen: Secret of the Oracle"
     copyright: © 1992 Id Software, Inc.
@@ -11,6 +40,7 @@ packages:
     - audio.ck4
     - egagraph.ck4
     - gamemaps.ck4
+
   keen5-data:
     longname: "Commander Keen: The Armageddon Machine"
     copyright: © 1992 Id Software, Inc.
@@ -18,6 +48,7 @@ packages:
     - audio.ck5
     - egagraph.ck5
     - gamemaps.ck5
+
   keen6-data:
     longname: "Commander Keen: Aliens Ate My Babysitter"
     copyright: © 1991 FormGen, Inc.
@@ -89,6 +120,99 @@ files:
 # - Commander Keen 5, version 1.4 (EGA only, from 3D Realms and
 #   the Id Anthology)
 # - Commander Keen 6, versions 1.0, 1.4 and 1.5 (CGA and EGA)
+
+groups:
+  keen 1 assets: |
+      44        69ddd174a0774bd9d8cd5a54db59c7e7 ctlpanel.ck1
+      15568     b1e632ee0483b66c2f1dff487547753b egahead.ck1
+      57065     80a5870d9b48970333837fa0293561ed egalatch.ck1
+      17633     ed9a0d1736034c155555543263939fe7 egasprit.ck1
+      942       3d9b5805e21a7cc7b248664b0b8f6494 endtext.ck1
+      8565      a44bcb798f931dc392903dcc5446c068 finale.ck1
+      1859      476301a5a6ac41e39ea18d900e1c8e02 helptext.ck1
+      1368      075a98e05b6d5bbed80ec21420577582 level01.ck1
+      724       2d6b634fbce4aa357375d62300fb3e07 level02.ck1
+      3474      956f2bbf2ad4fe7c52ad90962bd92166 level03.ck1
+      1720      57b24d48be8748362a0c5e2277d2d859 level04.ck1
+      810       1b6cd04bffb03fe26b722260da3316f9 level05.ck1
+      928       7859497ced955aa87b4a935b43ae15b8 level06.ck1
+      5650      337259268ca2338ee4d16818cbcd59d4 level07.ck1
+      3416      51b099927527e88f8450163d05c2ca39 level08.ck1
+      1638      de0e0de6b46474e2f4f06fc9abfd3e61 level09.ck1
+      2086      0bb9ac865cdcbd46bdcacd493669d499 level10.ck1
+      1636      b341dd49e84d7580a9eb4280827a7251 level11.ck1
+      2178      edf1eb3db5a424360996e82ecf1dba93 level12.ck1
+      9908      0cb4b321cdbb2d69682c258788ce8e4b level13.ck1
+      7024      5d6d6814d7e7bf91dde2ec1792d45976 level14.ck1
+      2234      09b0dc88bdb234d6b2efd5b8ac973dc0 level15.ck1
+      5818      6ee167a36e7517320ff7ae6138f22e9d level16.ck1
+      5638      bfe6781e44056cbc248701ae192122ac level80.ck1
+      758       b86086e33b4fb169f96abdf002fd64e3 level81.ck1
+      1262      dd1a09d6e332e0ae13c78670763ed891 level90.ck1
+      27886     c8c4b2ce09a1d19d2763493c7e7ad44a preview2.ck1
+      25429     eaff03166eba1d1d5da749b0d687b3a6 preview3.ck1
+      2160      c480310fb66b36854b293264dbf6d8ff previews.ck1
+      #204       26490f13ba856e0383bddc3c30c49db6 scores.ck1
+      8898      c726f4948d49c5b212cc6f6bc8a72247 sounds.ck1
+      3504      0f6e2c7fc0ec2df428757386b072b071 storytxt.ck1
+
+  keen 2 assets: |
+      44        fcb13a7f080f0d4a8e2f447696aa5b65 ctlpanel.ck2
+      17488     0311f19326f87f4bcd95472d3a5f8e19 egahead.ck2
+      129856    11369fa63d5219ec9acba66f405a8781 egalatch.ck2
+      35120     2247c907e819be12fcb510d4d48b0a28 egasprit.ck2
+      12060     0b409a80da8b8883f48c7742014d62f9 finale.ck2
+      1248      6f5537332f39059d0e52e912a7e74a41 level01.ck2
+      2334      b9ed4769f2a61d13885695d24f4cf970 level02.ck2
+      2316      be0263f823071224055c42b3a5c12345 level03.ck2
+      3430      bab08532f4ba08aada35474638d7d419 level04.ck2
+      2618      1cf3b6bce9c81b035d0258143d91e9a4 level05.ck2
+      2936      403329b71eeeb9c4779228c7016e4a93 level06.ck2
+      2636      20448c54ba554785fd479263055a8774 level07.ck2
+      3852      62089b7d0bb4cc42cb8a0d8cdd6a32f4 level08.ck2
+      3352      b6b5d0d1c839ff7c2f4bd7fea5177e6f level09.ck2
+      4352      a3bb533ac0081d5af7f303de3f9ace2a level10.ck2
+      2792      c0a33cd02ad8d04e9585d5b7973df61c level11.ck2
+      3882      9776199572df8db0e9d69157c9e20118 level12.ck2
+      2504      2544ec5775dedfa8aa759ceec7ea9970 level13.ck2
+      2182      c202b8ee85e53b8c075f9f0e45bee6c7 level14.ck2
+      3620      00e702807a84301b080df1523262b7a6 level15.ck2
+      4318      14c93e7541131a9e7d1e6fb4f57c6ecf level16.ck2
+      5460      a84553d13129d9dad84e04044c83e83d level80.ck2
+      742       d314118e316d393060e9fa4906b8026b level81.ck2
+      1334      88c826e6c27b2762e482b2c732eade38 level90.ck2
+      #204       6d38d02b56b9d17d677802a7c4849c20 scores.ck2
+
+  keen 3 assets: |
+      44        4c9176ce7bb861e591c6bd2525e6d547 ctlpanel.ck3
+      19216     3f7c08d71323b77707e0a771dcee3eaa egahead.ck3
+      116800    075d605deb211396e55b84dc8f774dd7 egalatch.ck3
+      43840     815739653172d23c3fc839e80c111126 egasprit.ck3
+      18480     47ec73f0d727e756c9158b988a3f9a08 finale.ck3
+      1830      c5ea5d1e9797c14182afbc18aba63ba8 level01.ck3
+      2366      a85b95783ad529fca87d07a7dcf7a23e level02.ck3
+      2572      8cc6b40384d9c31b280a2aa0f025f958 level03.ck3
+      5978      76c92ee97b119c416fd692e8fe40a00c level04.ck3
+      5252      95ccd6db3c44e6758145136eb8138299 level05.ck3
+      1226      ffb27e921840f672ad1b4af19eda1c1d level06.ck3
+      3074      b7f4590036b56ad6fbeeba1ecb520651 level07.ck3
+      7226      e1a736a399c001b271d894ef1b380aae level08.ck3
+      9288      40ece39678d0f0379bee8f2f6529b0ae level09.ck3
+      2736      f06342986c7643f31e53328f9b8bcdd1 level10.ck3
+      1624      9b8429fd7aea5a458f2bd45339a87fb7 level11.ck3
+      3048      0c5217fda750948f21b940a537acccf2 level12.ck3
+      6172      ec34832741ef08ee787880d69748f07c level13.ck3
+      3130      1da7d7388b4e284fd71c16b229c8b689 level14.ck3
+      11018     8a0d0903810b5a3fc704f6bfbf86b2a8 level15.ck3
+      944       dd7716d8f6ff4f0f44d2a923fc7278f3 level16.ck3
+      6054      6082480ce083fe86663fea3753feea5c level80.ck3
+      320       11af6e2eeeeffe639fe48707c4757aba level81.ck3
+      1424      9e2ef055188ec4fbee75a9ead1cfc1c9 level90.ck3
+
+  keen dreams assets: |
+      3498      6b1fa2e08b4627f50b756a9df8e3e90e audio.kdr
+      213045    820efd208529f3b6950fa5fb551da49f egagraph.kdr
+      63497     a3f1b0a5b3f988725bfface3dcabc2f8 gamemaps.kdr
 
 size_and_md5: |
   592887    1470ba6a18df1b315380b194b28a7a27 4keen14.zip
