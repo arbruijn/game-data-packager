@@ -29,6 +29,8 @@ packages:
     steam:
       id: 2390
       path: "common/Heretic Shadow of the Serpent Riders"
+    gog:
+      url: heretic_shadow_of_the_serpent_riders
     install:
     - heretic.wad
 
