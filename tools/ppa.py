@@ -30,8 +30,6 @@ subprocess.check_call(['rm', '-rvf', 'ref.zip'],
                        cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                        cwd = GDP)
-subprocess.check_call(['git', 'checkout', 'debian/compat'],
-                       cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/control'],
                        cwd = GDP)
 
@@ -64,9 +62,13 @@ with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
           lts = release
 
 releases = sorted(set([lts, current]))
+print('RELEASES:', releases)
 
-with open('debian/compat', 'r') as compat:
-    current_debhelper =  int(compat.readline().strip())
+with open('debian/control', 'r') as compat:
+    for line in compat:
+        if 'debhelper-compat' in line:
+            current_debhelper =  int(line.split('(')[1].strip(' =),\n'))
+            break
 
 for release in sorted(releases):
 
@@ -76,13 +78,9 @@ for release in sorted(releases):
     BACKPORT = supported_debhelper < current_debhelper
 
     if BACKPORT:
-        with open('debian/compat', 'w') as compat:
-            compat.write('%d\n' % supported_debhelper)
-        build_dep = 'debhelper  (>= %d~)' %  supported_debhelper
-        if supported_debhelper == 9:
-            build_dep = build_dep + ',' + 'dh-systemd'
+        build_dep = 'debhelper-compat ( = %d)' %  supported_debhelper
         subprocess.check_call(['sed', '-i',
-                               's/\ *debhelper.*/ ' + build_dep + ',/',
+                               's/\ *debhelper-compat.*/ ' + build_dep + ',/',
                                'debian/control'],
                               cwd = GDP)
 
@@ -103,8 +101,6 @@ for release in sorted(releases):
     subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                           cwd = GDP)
     if BACKPORT:
-        subprocess.check_call(['git', 'checkout', 'debian/compat'],
-                               cwd = GDP)
         subprocess.check_call(['git', 'checkout', 'debian/control'],
                                cwd = GDP)
 
