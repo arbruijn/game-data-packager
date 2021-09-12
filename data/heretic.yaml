@@ -62,6 +62,11 @@ files:
     unpack:
       format: zip
 
+  setup_heretic_shadow_of_the_serpent_riders_1.3_(42801).exe:
+    unpack:
+      format: innoextract
+    provides: ['heretic.wad?1.3']
+
   heretic.wad:
     alternatives:
     - heretic.wad?1.3
@@ -92,6 +97,7 @@ groups:
     11096488 3117e399cdb4298eaa3941625f4b2923 heretic.wad?1.0
     11095516 1e4cb4ef075ad344dd63971637307e04 heretic.wad?1.2
     14189976 66d686b1ed6d35ff103f15dbd30e0341 heretic.wad?1.3
+    24813248 695301b720dee55fb9e394534c5c45de setup_heretic_shadow_of_the_serpent_riders_1.3_(42801).exe
 
 sha1sums: |
   c97b176fe0458039219eb426ad315dc5ff155324  license.doc
@@ -103,6 +109,7 @@ sha1sums: |
   15e536e2af20fb6e3cf21e35eb40d17df2276ee6  HTIC_V12.1
   ba5e52bffc34a9e16f1c20d3ce3465cc58fc9968  HTIC_V12.2
   4643f3bfcc5c2d0bdf304025f618e5cd1e32e2e0  htic_v12.exe
+  722132877b25fced7615d37c7c435d47a616f277  setup_heretic_shadow_of_the_serpent_riders_1.3_(42801).exe
 
 sha256sums: |
   5ffbb47e4a5750fef144c312973ee5782266b4a63474b77478103b6c1aaed39d  htic_v12.zip
@@ -110,6 +117,7 @@ sha256sums: |
   5ae52ee961636418e10f5fd71e4c44d56b4adf8116a299350ab3cae15a4a10a8  HTIC_V12.1
   62c9c88adc3e97dc301f155ab1651083c2e6a9b0dde44e817b2d4e39fbbc0176  HTIC_V12.2
   34c44e1153a636278daadcaa5904c9a02ab14cee58518f59bb88af6f481a2d5d  htic_v12.exe
+  e3dac562a6642aff2ffe5c3cf24923eda28eb22a32d73d56e0aae9bc95d6a594  setup_heretic_shadow_of_the_serpent_riders_1.3_(42801).exe
 
 ...
 # vim:set sw=2 sts=2 et:
