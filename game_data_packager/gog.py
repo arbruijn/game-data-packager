@@ -116,7 +116,6 @@ class Gog:
 GOG = Gog()
 
 def run_gog_meta_mode(parsed, games):
-    logger.info('Visit game-data-packager @ GOG.com: https://www.gog.com/mix/games_supported_by_debians_gamedatapackager')
     packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")

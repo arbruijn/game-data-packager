@@ -22,7 +22,7 @@ from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
 
 SHOPS=[('url_steam', 'Steam', 'https://steamcommunity.com/groups/debian_gdp#curation'),
-       ('url_gog', 'GOG.com', 'https://www.gog.com/mix/games_supported_by_debians_gamedatapackager'),
+       ('url_gog', 'GOG.com', None),
        ('url_misc', 'Misc.', None)]
 
 games = []
