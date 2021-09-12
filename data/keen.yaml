@@ -59,6 +59,19 @@ packages:
     - gamemaps.ck6
 
 files:
+  1keen.zip:
+    download: ftp://ftp.3drealms.com/share/1keen.zip
+    unpack:
+      format: zip
+    provides:
+    - CK1SW131.SHR
+
+  CK1SW131.SHR:
+    unpack:
+      format: id-shr-extract
+    provides:
+    - keen 1 assets
+
 # Omnispeak only works with the 3D Realms version, so we prefer that
 # (order is significant here)
   egagraph.ck4:
@@ -122,8 +135,14 @@ files:
 # - Commander Keen 6, versions 1.0, 1.4 and 1.5 (CGA and EGA)
 
 groups:
+  archives: |
+      244484    7375d0452276388d52c35d0b3ad6ab82 1keen.zip
+      178469    bb9316afc0c41f3703509ed24a2c0544 CK1SW131.SHR
+      592887    1470ba6a18df1b315380b194b28a7a27 4keen14.zip
+      729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
+      659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
+
   keen 1 assets: |
-      44        69ddd174a0774bd9d8cd5a54db59c7e7 ctlpanel.ck1
       15568     b1e632ee0483b66c2f1dff487547753b egahead.ck1
       57065     80a5870d9b48970333837fa0293561ed egalatch.ck1
       17633     ed9a0d1736034c155555543263939fe7 egasprit.ck1
@@ -157,7 +176,6 @@ groups:
       3504      0f6e2c7fc0ec2df428757386b072b071 storytxt.ck1
 
   keen 2 assets: |
-      44        fcb13a7f080f0d4a8e2f447696aa5b65 ctlpanel.ck2
       17488     0311f19326f87f4bcd95472d3a5f8e19 egahead.ck2
       129856    11369fa63d5219ec9acba66f405a8781 egalatch.ck2
       35120     2247c907e819be12fcb510d4d48b0a28 egasprit.ck2
@@ -184,7 +202,6 @@ groups:
       #204       6d38d02b56b9d17d677802a7c4849c20 scores.ck2
 
   keen 3 assets: |
-      44        4c9176ce7bb861e591c6bd2525e6d547 ctlpanel.ck3
       19216     3f7c08d71323b77707e0a771dcee3eaa egahead.ck3
       116800    075d605deb211396e55b84dc8f774dd7 egalatch.ck3
       43840     815739653172d23c3fc839e80c111126 egasprit.ck3
@@ -215,9 +232,6 @@ groups:
       63497     a3f1b0a5b3f988725bfface3dcabc2f8 gamemaps.kdr
 
 size_and_md5: |
-  592887    1470ba6a18df1b315380b194b28a7a27 4keen14.zip
-  729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
-  659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
   33325     125c93a549a3e5b2ab4c6c6ec1ad3e7d audio.ck4
   101990    d080b7c53b0b374813a7479b559d4eb4 audio.ck5
   56265     8078f8106cca87fe7bea6b0dca798e5b audio.ck6
@@ -237,6 +251,8 @@ size_and_md5: |
   95528     0002d6a9f5a23ba3427acb0337efb2f8 gamemaps.ck6?1.5
 
 sha1sums: |
+  0edd40a10a85fae75d7f4ba82f17a062d8e741bf 1keen.zip
+  85fd7115d81888c4ed44d79f00ee58d9e7c38fd0 CK1SW131.SHR
   bde2a69ad5ea36601dcfeb6dbfe2232fcc486161 4keen14.zip
   401b3ee98f633043ebd8bc7fbe0c397e60cc0558 4keen.zip
   e16308782c4fbf965bdb7d81d67a856f755e7aeb CK4SW14.SHR
