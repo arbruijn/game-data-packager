@@ -3,9 +3,13 @@ game-data-packager (68) UNRELEASED; urgency=medium
   * New games:
     - Keen Compander 1,2,3 & Keen Dreams [adetiste] (Closes: #786501)
   * New versions:
-    - Heretic: GOG.com archive [ Hans Joachim Desserud] (Closes: #990767)
+    - Heretic: GOG.com archive [Hans Joachim Desserud] (Closes: #990767)
+    - Nippon Safes Inc. is now freeware, add download url. [adetiste]
+    - Curse of Moneky Island: add Steam and GOG id's [Dmitry Baryshkov]
   * Bug fixes:
     - Remove dead url to GOG.cim Mix page [adetiste] (Closes: #963026)
+  * Internal changes:
+    - Use debhelper-compat 13 [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Sun, 12 Sep 2021 16:11:15 +0200
 
