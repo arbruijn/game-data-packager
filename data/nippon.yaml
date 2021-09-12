@@ -13,6 +13,14 @@ packages:
     install:
     - assets
 
+files:
+  nippon-1.0.zip:
+    download: https://downloads.scummvm.org/frs/extras/Nippon%20Safes/nippon-1.0.zip
+    unpack:
+      format: zip
+    provides:
+    - assets
+
 groups:
   assets: |
     1060142   d69dc923288e96a697c357f45b7ca611 disk1
@@ -59,6 +67,9 @@ groups:
     13006     897e179e467853052ac6018378524675 nuts.mid
     15818     06cd5a6951692467fe70ee9442c2ff8b soft.mid
 
+  archives: |
+    1977894   4a20b65cc3c6b06bbb3a90cb5f9a8d2f nippon-1.0.zip
+
 sha1sums: |
   9fa099b69466e20d2d26207a778eabb542d990df  disk1
   d26f61f3422a2eeae5232405a96f6a1ab9544f9b  disk2
@@ -94,4 +105,10 @@ sha1sums: |
   ccc515cb9643731079b60b99c43a18a2307fceec  intro.mid
   b02ef4a651f243e3b7e1687635e8eb4272b33bca  nuts.mid
   36d5d56dae0a3c5808846387260362aae67024f8  soft.mid
+
+  27b02ec3f518a3114ea0e3588ed3a6d7f7b7bed7 nippon-1.0.zip
+
+sha256sums: |
+  53e7e2c60065e4aed193169bbcdcfd1113fa68d3efe1c8240ba073c0e20d613f nippon-1.0.zip
+
 ...
