@@ -69,7 +69,7 @@ def owned_steam_games(steam_id=None):
         html = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}))
         tree = xml.etree.ElementTree.ElementTree()
         tree.parse(html)
-        games_xml = tree.getiterator('game')
+        games_xml = tree.iter('game')
         for game in games_xml:
             appid = int(game.find('appID').text)
             name = game.find('name').text
