@@ -26,11 +26,11 @@ packages:
     - keen 3 assets
 
   ## Lost episode ##
-  kean-dreams-data:
+  keen-dreams-data:
     longname: "Commander Keen: Keen Dreams"
     copyright: © 1991 Id Software, Inc.
     install:
-    - keen 3 assets
+    - keen dreams assets
 
   ## Goodbye Galaxy ##
   keen4-data:
