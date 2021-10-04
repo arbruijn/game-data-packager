@@ -8,6 +8,7 @@ game-data-packager (68) UNRELEASED; urgency=medium
     - Curse of Moneky Island: add Steam and GOG id's [Dmitry Baryshkov]
   * Bug fixes:
     - Remove dead url to GOG.cim Mix page [adetiste] (Closes: #963026)
+    - Fix Steam mode compatibility with Python 3.9 [Adam Robinson]
   * Internal changes:
     - Use debhelper-compat 13 [adetiste]
 
