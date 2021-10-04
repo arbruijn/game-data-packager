@@ -11,8 +11,9 @@ game-data-packager (68) UNRELEASED; urgency=medium
     - Fix Steam mode compatibility with Python 3.9 [Adam Robinson]
   * Internal changes:
     - Use debhelper-compat 13 [adetiste]
+    - d/control: Relax Python build-dependencies to :any [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 12 Sep 2021 16:11:15 +0200
+ -- Simon McVittie <smcv@debian.org>  Mon, 04 Oct 2021 11:20:00 +0100
 
 game-data-packager (67) unstable; urgency=medium
 
