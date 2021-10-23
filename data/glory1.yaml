@@ -6,6 +6,11 @@ genre: Role Playing
 plugin: scummvm_common
 wiki: Quest_for_Glory
 missing_langs: [ja]
+steam:
+  id: 502750
+  path:
+  - "common/Quest for Glory Collection/QG1"
+  - "common/Quest for Glory Collection/Manuals"
 
 packages:
   quest-for-glory1-ega-data:
