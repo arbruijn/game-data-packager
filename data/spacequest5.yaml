@@ -14,6 +14,11 @@ packages:
     gog:
       url: space_quest_4_5_6
       game: space_quest_5_the_next_mutation
+    steam:
+      id: 10110
+      path:
+      - "common/Space Quest Collection/2016_SpaceQuestCollection/sq5"
+      - "common/Police Quest Collection/2016_SpaceQuestCollection/Manuals"
     install:
     - shared assets
     - english version
@@ -66,7 +71,7 @@ files:
     - 119.scr
     - 335.scr
     - version
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_space_quest_5_-_the_next_mutation_1.04_(20240).exe:
     unpack:
@@ -77,7 +82,7 @@ files:
     - 119.scr
     - 335.scr
     - version
-    - manual.pdf
+    - manual.pdf?gog
 
   SQ5PAT.ZIP:
     download:
@@ -115,6 +120,12 @@ files:
     - 910.v56
     - 916.v56
     - 917.v56
+
+  manual.pdf:
+    alternatives:
+    - manual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
  shared assets: |
@@ -213,7 +224,7 @@ groups:
   536147110 d1909145d2b4007b25c27c4afbb3feac setup_space_quest.exe
   25912808  60a386865e46194fd4f917be819a91c7 setup_space_quest5_2.1.0.15.exe
   72318736  a95c61e1a9ab6772a1a233dbf96b7ca0 setup_space_quest_5_-_the_next_mutation_1.04_(20240).exe
-  5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
+  5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf?gog
 
  original archives: |
   17928     7099c08eab8f76826ec0974088d12e1c SQ5PAT.ZIP
@@ -312,6 +323,11 @@ groups:
   2816      6d1f223521eb690db06166c84238efaa 5220.fon
   446       71dfa6d6795b68b68ac36353870311aa message.map?fr
   140374    669db9ab3615c6de4a6fda0e0d2c680e resource.msg?fr
+
+ steam manuals:
+  doc: true
+  group_members: |
+   5229667   1494989ac0c0c97a52541fcaf248bd14 manual.pdf?steam
 
 sha1sums: |
   2a2ce2807ad71675dd5c2d2fbcf87def8d54dfee  setup_space_quest.exe

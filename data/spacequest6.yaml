@@ -9,6 +9,11 @@ wiki: Space_Quest_6
 gog:
   url: space_quest_4_5_6
   game: space_quest_6_roger_wilco_in_the_spinal_frontier
+steam:
+  id: 10110
+  path:
+  - "common/Space Quest Collection/2016_SpaceQuestCollection/sq6"
+  - "common/Police Quest Collection/2016_SpaceQuestCollection/Manuals"
 
 packages:
   spacequest6-data:

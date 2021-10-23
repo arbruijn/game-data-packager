@@ -11,6 +11,11 @@ packages:
     gog:
       url: space_quest_1_2_3
       game: space_quest_2_vohauls_revenge
+    steam:
+      id: 10110
+      path:
+      - "common/Space Quest Collection/2016_SpaceQuestCollection/sq2"
+      - "common/Space Quest Collection/2016_SpaceQuestCollection/Manuals"
     install:
     - assets
     doc:
@@ -23,21 +28,27 @@ files:
       prefix: "Space quest 2"
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_space_quest2_2.1.0.16.exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - manual.pdf?gog
+    - Manual.pdf?steam
+    install_as: manual.pdf
 
 groups:
   assets: |
@@ -53,10 +64,16 @@ groups:
     6828      552e2b31bf8825eea5a46e6eebb4cb3e words.tok
 
   gog archive: |
-    5456095   91185d0d657338941a177cb5f6a7c2f3 manual.pdf
+    5456095   91185d0d657338941a177cb5f6a7c2f3 manual.pdf?gog
     18505218  6ab36bf35f920828cdcb3f3b83156572 setup_space_quest_1_2_3.exe
     22222176  96eff8bcba39afb2b2d0154598ad961d setup_space_quest2_2.1.0.16.exe
     28225200  4f38133414eb0a2364544796c16891cf setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe
+
+  steam manual:
+    doc: true
+    group_members: |
+      9005982   a1b4f8093c50d61e7ef17db9d1ca2218 SQManual.pdf?steam
+      5357395   f251c4cd6ff3efc87cc756a54768b5c2 Manual.pdf?steam
 
 sha1sums: |
   698adf61f0d28d02d438536795cf07d75b7dfa7e  logdir
@@ -68,8 +85,10 @@ sha1sums: |
   79963ad0ce237966e8125a3c0b04bb6840212be4  vol.1
   1dd02bf49ccf480574984b3e9022cf54d3b0fcb7  vol.2
   4011fb5b691986f057baeda79c88d225355a59b4  words.tok
-  1fe5b92e25729c60672afba30adc2aef8c0ee836  manual.pdf
+  1fe5b92e25729c60672afba30adc2aef8c0ee836  manual.pdf?gog
   d70598bc1145062b5e6d2d5a844a7959e17e11d3  setup_space_quest_1_2_3.exe
   3207cc4264d6842368bbf26ed1094564487f6dd8  setup_space_quest2_2.1.0.16.exe
   c2446b38457104c209a32af03501dc7a719b4078  setup_space_quest_2_-_vohauls_revenge_2.0f_(20240).exe
+  7d9190e889b3bad89d5f69c1baae387566822d31  SQManual.pdf?steam
+  935c17418e94af68dfe37a8be39a0b538e03ed3d  Manual.pdf?steam
 ...
