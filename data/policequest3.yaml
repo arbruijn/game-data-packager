@@ -19,6 +19,11 @@ packages:
     gog:
       url: police_quest_1_2_3_4
       game: police_quest_3_the_kindred
+    steam:
+      id: 494740
+      path:
+      - "common/Police Quest Collection/PQ3"
+      - "common/Police Quest Collection/Manuals"
     install:
     - assets
     doc:
@@ -87,9 +92,11 @@ groups:
  default group: |
   72862     e6d58c020b4da9da8ddb026b274b95ce pq3_map_color.jpg
   65078     443726b38bcd15b772a1a5e4358cbe45 pq3pen.bmp
+  5067      5541fd54d666004d2642ad8900e6d81b PQ3PENT.ZIP
+
+ gog archives: |
   18718736  25b5dc1b66999f414740f8fa34c7a30c setup_police_quest3_2.1.0.10.exe
   18137464  ffc267113de2f8645af100a84f45c94c setup_police_quest_3_-_the_kindred_1.00_(28044).exe
-  5067      5541fd54d666004d2642ad8900e6d81b PQ3PENT.ZIP
 
 sha1sums: |
   d29365a858d7bccd1aea3d7582f00f2c9c1f35d1  setup_police_quest3_2.1.0.10.exe

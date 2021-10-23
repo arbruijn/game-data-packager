@@ -13,6 +13,11 @@ packages:
     gog:
       url: police_quest_1_2_3_4
       game: police_quest_4_open_season
+    steam:
+      id: 494740
+      path:
+      - "common/Police Quest Collection/PQ4"
+      - "common/Police Quest Collection/Manuals"
     install:
     - assets
     doc:
@@ -43,6 +48,10 @@ files:
   # unar weirdness
   version:
     look_for: [version,version.]
+
+  manual.pdf:
+    look_for: [manual.pdf,PQManual.pdf]
+    install_as: manual.pdf
 
 groups:
  assets: |
