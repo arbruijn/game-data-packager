@@ -12,6 +12,9 @@ packages:
     gog:
       url: kings_quest_4_5_6
       game: kings_quest_6_heir_today_gone_tomorrow
+    steam:
+      id: 10100
+      path: "common/King's Quest Collection/2016_KingsQuestCollection/kq6"
     install:
     - assets
     optional:
@@ -19,6 +22,7 @@ packages:
     - kq6cd
     doc:
     - manual.pdf
+    - reference_card.pdf
 
 files:
   setup_kings_quest_4_5_6.exe:
@@ -29,7 +33,7 @@ files:
     - assets
     - disk2
     - kq6cd
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest6_2.1.0.18.exe:
     unpack:
@@ -38,7 +42,7 @@ files:
     - assets
     - disk2
     - kq6cd
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe:
     unpack:
@@ -47,14 +51,25 @@ files:
     - assets
     - disk2
     - kq6cd
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
+
+  reference_card.pdf:
+    alternatives:
+    - KQ6_ref_Card.pdf?steam
+    install_as: reference_card.pdf 
 
 groups:
   default: |
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     257288336 6da5e0cd12fd5f87fa1942c2b5d214ea setup_kings_quest6_2.1.0.18.exe
     303268496 b9662c03112be4ba0d6be223f2a02f2a setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe
-    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
+    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf?gog
     7         fd30617b81e46074ac3cfad1133eba2c disk2
     9         a18b828becfb3d3436f417bad7ba1890 kq6cd
   assets: |
@@ -124,6 +139,12 @@ groups:
     2114190   ce7434f56b888693b59d3dd3442765c0 seq/open2.seq
     1207440   d74c28703133a8511eda2c9802e45830 seq/scan.seq
     1023651   d3b1da8793ae204285fb4b1ba5c43bec seq/scop.seq
+
+  steam manuals:
+    doc: true
+    group_members: |
+      960958    c10c91447c1e5569317911426803b606 KQ6_ref_Card.pdf?steam
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   87591b74ec985c21c09da8b0f2773448af07d86b  420.hep
@@ -198,5 +219,8 @@ sha1sums: |
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   93cc1f3778073843c2cdf031ba5cbaeccbf84800  setup_kings_quest6_2.1.0.18.exe
   55eceb22db159a6760ae21c4963c555479ddaf26  setup_kings_quest_6_-_heir_today_gone_tomorrow_1.034_(20239).exe
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
+  934048bb0df9e10b2bf77c1f5a485bd323122d6e  KQ6_ref_Card.pdf?steam
 ...
 

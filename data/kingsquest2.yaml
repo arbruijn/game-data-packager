@@ -11,6 +11,11 @@ packages:
     gog:
       url: kings_quest_1_2_3
       game: kings_quest_2_romancing_the_throne
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/2016_KingsQuestCollection/kq2"
+      - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
     install:
     - assets
     doc:
@@ -23,21 +28,27 @@ files:
       prefix: "Kings Quest 2"
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest2_2.1.0.18.exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_2_-_romancing_the_throne_2.1_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
   assets: |
@@ -54,7 +65,12 @@ groups:
     16447803  df5045d1f5b1b1ed3626bfc9673fab7a setup_kings_quest_1_2_3.exe
     15520832  1137e76126b8ec6a73c85e21be66b2e4 setup_kings_quest2_2.1.0.18.exe
     24917624  bcda258b89fe184573558e1a0a2a2b97 setup_kings_quest_2_-_romancing_the_throne_2.1_(20239).exe
-    2010988   de48c82fa50862bf6db2d5b1088034be manual.pdf
+    2010988   de48c82fa50862bf6db2d5b1088034be manual.pdf?gog
+
+  steam manual:
+    doc: true
+    group_members: |
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   693c576134d8938d8156287552be6cd6df033ebf  logdir
@@ -70,5 +86,7 @@ sha1sums: |
   437c29cf0c21a551a0bdfe6c0be614492096afe0  setup_kings_quest_1_2_3.exe
   bbb1c12883359cd0eb2afad3026dd6117bc42fe9  setup_kings_quest2_2.1.0.18.exe
   b7d069befbafde88a06789accfb7d9e05ccf7e41  setup_kings_quest_2_-_romancing_the_throne_2.1_(20239).exe
-  8cd72e00a27c6c860f90146e35b3c4a476164e80  manual.pdf
+  8cd72e00a27c6c860f90146e35b3c4a476164e80  manual.pdf?gog
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
 ...

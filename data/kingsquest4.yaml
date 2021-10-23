@@ -11,11 +11,17 @@ packages:
     gog:
       url: kings_quest_4_5_6
       game: kings_quest_4_the_perils_of_rosella
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/2016_KingsQuestCollection/kq4"
+      - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
     install:
     - assets
     # needed for password prompt on first screen
     doc:
     - manual.pdf
+    - reference_card.pdf
 
 files:
   setup_kings_quest_4_5_6.exe:
@@ -24,21 +30,21 @@ files:
       prefix: "Kings Quest 4"
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest4_2.1.0.18.exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   KQ4(KQ4FIX).zip:
     download: http://www.sierrahelp.com/Files/Patches/KingsQuest/KQ4(KQ4FIX).zip
@@ -47,6 +53,17 @@ files:
     provides:
     - view.653
     - view.997
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
+
+  reference_card.pdf:
+    alternatives:
+    - KQ4_ref_Card.pdf?steam
+    install_as: reference_card.pdf
 
 groups:
   assets: |
@@ -60,10 +77,15 @@ groups:
   patch: |
     2810      7d8f247ea23872a051528f8da94a0154 KQ4(KQ4FIX).zip
   gog packages: |
-    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf
+    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf?gog
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     20631744  ff066aeba1f7fe7ffb78a97d06b7e867 setup_kings_quest4_2.1.0.18.exe
     29409384  547c339e13ba0036b2bdc2abe2d64463 setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe
+  steam manuals:
+    doc: true
+    group_members: |
+      960958    c10c91447c1e5569317911426803b606 KQ4_ref_Card.pdf?steam
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   600dbc40ed731f359c0fddcc90f70d7ecd0e4be3  resource.001
@@ -76,4 +98,7 @@ sha1sums: |
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   213e12ed5709a118586573dbe44388f9bc1ba087  setup_kings_quest4_2.1.0.18.exe
   e74ab9c6bfbd0226c9aab555c8610ec500e111ed  setup_kings_quest_4_-_the_perils_of_rosella_1.0_(20239).exe
+  
+  934048bb0df9e10b2bf77c1f5a485bd323122d6e  KQ4_ref_Card.pdf?steam
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
 ...

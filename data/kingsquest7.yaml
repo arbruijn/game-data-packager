@@ -9,6 +9,11 @@ gameid: kq7
 gog:
   url: kings_quest_7_8
   game: kings_quest_7_the_princeless_bride
+steam:
+  id: 10100
+  path:
+  - "common/King's Quest Collection/2016_KingsQuestCollection/kq7"
+  - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
 
 packages:
   kings-quest7-data:
@@ -24,14 +29,20 @@ files:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
   archives: |
@@ -40,7 +51,7 @@ groups:
   doc:
     doc: true
     group_members: |
-      10893241  243f94c34fbccfd6aa445e52b5e2b76a manual.pdf
+      10893241  243f94c34fbccfd6aa445e52b5e2b76a manual.pdf?gog
   assets: |
     144978    abc45a09c1011aa9f6897b8d2e4d2cdc 0.chk
     130909    db6e081a5466b90191cbcef695571230 altres.000
@@ -63,6 +74,10 @@ groups:
     18709     bb7184bc765725c997d6b83f750fee3a resource.mdt
     50930358  f3f26f7b4d4608a668e3507a96ed1387 resource.sfx
     11        9119d1c400f43a5bdd55e9cacc56c710 version
+  steam manual:
+    doc: true
+    group_members: |
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   c9d8c5ac6f5edc3b3bff6161defd1984ecd0c03d 0.chk
@@ -87,9 +102,11 @@ sha1sums: |
   acc32f31f65e76fe6e6f223cd1846281800f015e resource.sfx
   1da818286737b9400d7d6561c5bcd919afce83c8 version
 
-  9c36636ed9527e566b05119685ffd4a60c5b3314 manual.pdf
+  9c36636ed9527e566b05119685ffd4a60c5b3314 manual.pdf?gog
   d026741b8c133fd366b5e96b33813b9233af7cda setup_kings_quest7_2.1.0.24.exe
   7bae17d9a78d1326eb33737c04447fd081fb289c setup_kings_quest_7_-_the_princeless_bride_2.00b_(20239).exe
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b KQManual.pdf?steam
 
 sha256sums: |
   2fd9795e73a27df91f72159c98770847bbc88f38afd142f153b0693e9ab1c1a5 setup_kings_quest7_2.1.0.24.exe
