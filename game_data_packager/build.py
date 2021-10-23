@@ -2205,8 +2205,18 @@ class PackagingTask(object):
         if packages is None:
             packages = self.game.packages.values()
 
-        suffixes = set(p.steam.get('path') for p in packages)
-        suffixes.add(self.game.steam.get('path'))
+        suffixes = set()
+        for p in packages:
+            if isinstance(p.steam.get('path'), list):
+                for path in p.steam.get('path'):
+                    suffixes.add(path)
+            else:
+                suffixes.add(p.steam.get('path'))
+        if isinstance(self.game.steam.get('path'), list):
+            for path in self.game.steam.get('path'):
+                suffixes.add(path)
+        else:
+            suffixes.add(self.game.steam.get('path'))
         suffixes.discard(None)
         if not suffixes:
             return
