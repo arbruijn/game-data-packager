@@ -10,6 +10,7 @@ gameid: sq1
 
 packages:
   spacequest1-data:
+    better_version: spacequest1-vga-data
     gog:
       url: space_quest_1_2_3
       game: space_quest_1_the_sarien_encounter

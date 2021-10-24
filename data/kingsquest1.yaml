@@ -8,6 +8,7 @@ gameid: kq1
 
 packages:
   kingsquest1-data:
+    better_version: kingsquest1-vga-data
     gog:
       url: kings_quest_1_2_3
       game: kings_quest
