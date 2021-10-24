@@ -16,8 +16,16 @@ packages:
     gog:
       url: kings_quest_4_5_6
       game: kings_quest_5_absence_makes_the_heart_go_yonder
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/2016_KingsQuestCollection/kq5"
+      - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
     install:
     - assets
+    doc:
+    - manual.pdf
+    - reference_card.pdf
 
   kingsquest5-de-data:
     provides: kingsquest5-data
@@ -47,18 +55,32 @@ files:
       prefix: "Kings Quest 5"
     provides:
     - assets
+    - manual.pdf?gog
 
   setup_kings_quest5_2.1.0.18.exe:
     unpack:
       format: innoextract
     provides:
     - assets
+    - manual.pdf?gog
 
   setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
+
+  reference_card.pdf:
+    alternatives:
+    - KQ5_ref_Card.pdf?steam
+    install_as: reference_card.pdf
 
 groups:
   assets: |
@@ -94,6 +116,13 @@ groups:
     305459671 00c153eb0f99d76b7778daf3cd0045c7 setup_kings_quest_4_5_6.exe
     66756232  8512167c7f4f5bf9b3e76d4ff58f8c57 setup_kings_quest5_2.1.0.18.exe
     88717104  eab7547aab3b31c431d4a36eba0b55fb setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe
+    4841227   bd897ec43bf416ee08a4a8e9b4bd7ff4 manual.pdf?gog
+
+  steam manuals:
+    doc: true
+    group_members: |
+      960958    c10c91447c1e5569317911426803b606 KQ5_ref_Card.pdf?steam
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   9941094d4b310dcc74b93f59cd055ed6fe9b9786  0.scr
@@ -121,5 +150,10 @@ sha1sums: |
   c8b7f666c75130c8cb40c2da9161fa6e3849de51  setup_kings_quest_4_5_6.exe
   383d04730cb9fbbc168686b04efd6e66dc26b1ce  setup_kings_quest5_2.1.0.18.exe
   561f660dd27c45b86b55146465cf75a248498140  setup_kings_quest_5_-_absence_makes_the_heart_go_yonder_1.000.052_(20239).exe
+  8cd72e00a27c6c860f90146e35b3c4a476164e80  manual.pdf?gog
+
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
+  934048bb0df9e10b2bf77c1f5a485bd323122d6e  KQ5_ref_Card.pdf?steam
 ...
 

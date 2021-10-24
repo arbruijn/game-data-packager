@@ -23,6 +23,11 @@ packages:
     gog:
       url: space_quest_4_5_6
       game: space_quest_4_roger_wilco_and_the_time_rippers
+    steam:
+      id: 10110
+      path:
+      - "common/Space Quest Collection/2016_SpaceQuestCollection/sq4"
+      - "common/Police Quest Collection/2016_SpaceQuestCollection/Manuals"
     install:
     - windows version
     doc:
@@ -70,14 +75,20 @@ files:
       format: innoextract
     provides:
     - windows version
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_space_quest_4_-_roger_wilco_and_the_time_rippers_1.0_(20240).exe:
     unpack:
       format: innoextract
     provides:
     - windows version
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - manual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
  windows version: |
@@ -142,7 +153,11 @@ groups:
   536147110 d1909145d2b4007b25c27c4afbb3feac setup_space_quest.exe
   83374312  6196c966b24eefa7141ac8259a031868 setup_space_quest4_2.1.0.15.exe
   113472800 6777176bb31bc53be0547eded3467ed6 setup_space_quest_4_-_roger_wilco_and_the_time_rippers_1.0_(20240).exe
-  5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf
+  5391542   4df81d35d77a2a2e153a32f29a470796 manual.pdf?gog
+ steam manuals:
+  doc: true
+  group_members: |
+   5229667   0ee86c05fa1ae91e12c6ac059c9e6a81 manual.pdf?steam
 
 sha1sums: |
   eb63cfd2f02078ce2b26217e65b2df2eed27310d  resource.000?dos

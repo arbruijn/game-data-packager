@@ -11,6 +11,11 @@ packages:
     gog:
       url: kings_quest_1_2_3
       game: kings_quest_3_to_heir_is_human
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/2016_KingsQuestCollection/kq3"
+      - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
     install:
     - assets
     doc:
@@ -23,21 +28,27 @@ files:
       prefix: "Kings Quest 3"
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest3_2.1.0.16.exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
   assets: |
@@ -55,7 +66,12 @@ groups:
     16447803  df5045d1f5b1b1ed3626bfc9673fab7a setup_kings_quest_1_2_3.exe
     15641688  1787139bab215f27e09aed48b5b9887d setup_kings_quest3_2.1.0.16.exe
     25498240  0444e63ff412d608ec7c1d2bbc198d0e setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe
-    2175266   02cc410606a44150dc0c168f27c137df manual.pdf
+    2175266   02cc410606a44150dc0c168f27c137df manual.pdf?gog
+
+  steam manual:
+    doc: true
+    group_members: |
+      6884155   c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   77ea4e5ba6443b94b0f2eb0df10f727d06ae5733  vol.0
@@ -66,5 +82,7 @@ sha1sums: |
   437c29cf0c21a551a0bdfe6c0be614492096afe0  setup_kings_quest_1_2_3.exe
   c8a725ed29cdff5d965bf673740e29fd7fa2391c  setup_kings_quest3_2.1.0.16.exe
   91b46ab934943536fee9e3f6860896cb6fcf08b0  setup_kings_quest_3_-_to_heir_is_human_2.14_(20239).exe
-  bf86d78a0c794ea30da7180183c0b21367cf13d6  manual.pdf
+  bf86d78a0c794ea30da7180183c0b21367cf13d6  manual.pdf?gog
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
 ...

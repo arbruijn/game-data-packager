@@ -30,6 +30,12 @@ help_text: |
   "game-data-packager make-template <directory with game assets>"
   to get this fixed.
 
+steam:
+  id: 494740
+  path:
+  - "common/Police Quest Collection/PQ1"
+  - "common/Police Quest Collection/Manuals"
+
 packages:
   policequest1-ega-data:
     longname: "Police Quest 1 (EGA)"
@@ -75,6 +81,10 @@ files:
     - 45.hep
     - 45.scr
     - 996.voc
+
+  ticketcodes.gif:
+    look_for: [ticketcodes.gif,PQ1_ticketcodes.gif]
+    install_as: ticketcodes.gif
 
 groups:
  ega assets: |

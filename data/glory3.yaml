@@ -13,6 +13,11 @@ packages:
     gog:
       url: quest_for_glory
       game: quest_for_glory_3
+    steam:
+      id: 502750
+      path:
+      - "common/Quest for Glory Collection/QG3"
+      - "common/Quest for Glory Collection/Manuals"
     install:
     - assets
     doc:

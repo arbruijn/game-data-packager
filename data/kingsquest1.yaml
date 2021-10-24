@@ -8,11 +8,30 @@ gameid: kq1
 
 packages:
   kingsquest1-data:
+    better_version: kingsquest1-vga-data
     gog:
       url: kings_quest_1_2_3
       game: kings_quest
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/2016_KingsQuestCollection/kq1"
+      - "common/King's Quest Collection/2016_KingsQuestCollection/Manuals"
     install:
     - assets
+    doc:
+    - manual.pdf
+  kingsquest1-vga-data:
+    longname: "King's Quest I: Quest for the Crown (VGA)"
+    copyright: © 1990 Sierra On-Line
+    gameid: kq1sci
+    steam:
+      id: 10100
+      path:
+      - "common/King's Quest Collection/kq1sci"
+      - "common/King's Quest Collection/Manuals"
+    install:
+    - vga assets
     doc:
     - manual.pdf
 
@@ -23,21 +42,27 @@ files:
       prefix: "Kings Quest 1"
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_2.1.0.16.exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
 
   setup_kings_quest_2.0f_(20239).exe:
     unpack:
       format: innoextract
     provides:
     - assets
-    - manual.pdf
+    - manual.pdf?gog
+
+  manual.pdf:
+    alternatives:
+    - KQManual.pdf?steam
+    - manual.pdf?gog
+    install_as: manual.pdf
 
 groups:
   assets: |
@@ -55,7 +80,18 @@ groups:
     16447803 df5045d1f5b1b1ed3626bfc9673fab7a setup_kings_quest_1_2_3.exe
     15420944 4985e1041db1b1458ceabf57e6503ff9 setup_kings_quest_2.1.0.16.exe
     25221216 44e5723f411a6beb26f5247b0ba382bf setup_kings_quest_2.0f_(20239).exe
-    2038442  cd321dcbaf43a4c2017bcabe3f18fcc8 manual.pdf
+    2038442  cd321dcbaf43a4c2017bcabe3f18fcc8 manual.pdf?gog
+
+  vga assets: |
+    555439    61d2c18d417757a243ee23530e2b66f7 resource.001
+    714062    535cff6caffa8a136a510b83e53e6a37 resource.002
+    717478    399526394f0f7174ba39f6cc99b777ef resource.003
+    5790      fcf6a00f2ff4715bf8ea65388458179d resource.map
+
+  steam manual:
+    doc: true
+    group_members: |
+      6884155  c70ca3146ecc1da8e75bc3b16dc059aa KQManual.pdf?steam
 
 sha1sums: |
   8dcdb16fa70c5b5a9a49ee95a57d4e1555ea310f  logdir
@@ -71,5 +107,12 @@ sha1sums: |
   437c29cf0c21a551a0bdfe6c0be614492096afe0  setup_kings_quest_1_2_3.exe
   3faa46361f90ecf240a2154782c417a6d062df91  setup_kings_quest_2.1.0.16.exe
   4d045d0e3154413ec460ae70c85ff1a87d12dc4b  setup_kings_quest_2.0f_(20239).exe
-  855aee30c392665060cf8b5ff3f0e81314961f70  manual.pdf
+  855aee30c392665060cf8b5ff3f0e81314961f70  manual.pdf?gog
+
+  e5bbb71b8733e736844110f4fa77ca730e1c3b8b  resource.001
+  350a9d5fbe63f225edfbac5b43559d6976401f00  resource.002
+  044e9d7e59846e6ef0a10e4491e4396cf4783fff  resource.003
+  3545e5cbd0d530ed1db14cb2170f7c383d333075  resource.map
+
+  1eb1e7f1031a582361ff3c5239a77cd6ca66a57b  KQManual.pdf?steam
 ...
