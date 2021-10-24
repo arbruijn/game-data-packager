@@ -1,3 +1,16 @@
+game-data-packager (69) UNRELEASED; urgency=medium
+
+  * New games:
+    - King's Quest 1 VGA [Adam Robinson]
+    - Space Quest 1 VGA [Adam Robinson]
+  * New versions:
+    - King's Quest Series: Add Steam IDs [Adam Robinson]
+    - Police Quest Series: Add Steam IDs [Adam Robinson]
+    - Space Quest Series: Add Steam IDs [Adam Robinson]
+    - Quest for Glory Series: Add Steam IDs [Adam Robinson]
+  * Internal changes:
+    - Support multiple Steam paths [Adam Robinson]
+
 game-data-packager (68) unstable; urgency=medium
 
   * New games:
