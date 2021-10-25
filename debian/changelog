@@ -3,6 +3,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
   * New games:
     - King's Quest 1 VGA [Adam Robinson]
     - Space Quest 1 VGA [Adam Robinson]
+    - Gabriel Knight 1 & 2 [Adam Robinson]
+    - Phantasmagoria 1 & 2 [Adam Robinson]
   * New versions:
     - King's Quest Series: Add Steam IDs [Adam Robinson]
     - Police Quest Series: Add Steam IDs [Adam Robinson]
@@ -10,6 +12,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Quest for Glory Series: Add Steam IDs [Adam Robinson]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 25 Oct 2021 09:46:45 -0400
 
 game-data-packager (68) unstable; urgency=medium
 
