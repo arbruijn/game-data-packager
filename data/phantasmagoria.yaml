@@ -1129,6 +1129,9 @@ groups:
     group_members: |
       5104602   137e884c2627eb2cbf29fbe7393ede15 Manual.pdf?steam
 
+  archives:
+    group_members: |
+      814799    764c81e62c4a54bba2bc35dc226b47c9 Phantasmagoria(PHANPAT).zip
 
 sha1sums: |
   0a3457beb44e81e1f1058d866968d3d939daadbd 0.HEP
@@ -2216,6 +2219,8 @@ sha1sums: |
   e6d15f9dea2d2b7f48cace844e983550269f94d4 VMD/9080.VMD
   32798b3af8dde688c427cd4516ac3935704b3fef VMD/9090.VMD
   85e4f75766c2914c8cc18fd97fbafbdb371e2271 VMD/9100.VMD
+
+  2d1b8a2040ea2b883ce9d0be240da6c84c359fd0 Phantasmagoria(PHANPAT).zip
   cb3e29e4ebad662614fa7fa12251dcefbecb37cd Manual.pdf?steam
 
 sha256sums: |
