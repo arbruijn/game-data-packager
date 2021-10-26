@@ -14,6 +14,7 @@ packages:
     version: '01.100.000'
     install:
     - assets
+    - patch
     doc:
     - manual.pdf
 
@@ -23,6 +24,13 @@ files:
       format: 7z
     provides:
     - assets
+
+  GK1CD(GKCDPAT).zip:
+    download: http://sierrahelp.com/Files/Patches/GabrielKnight/GK1CD(GKCDPAT).zip
+    unpack:
+      format: zip
+    provides:
+    - patch
 
   manual.pdf:
     alternatives:
@@ -184,8 +192,6 @@ groups:
       310       b4cd9627a2cf66309df2d0236e0d7908 PATCHES/372.HEP
       576       20bc077534c080cf55ed21bee456a67d PATCHES/372.SCR
       24632     1b041c86a1aff779532ae237252adf35 PATCHES/372.V56
-      1906      efb94f35bd995b368eb5ee39caaee7f4 PATCHES/391.HEP
-      4054      3fc9cd2e06361922a9c59dd0ec7cbf75 PATCHES/391.SCR
       1144      52b102456d7ad39174867992bb4362fb PATCHES/400.HEP
       2526      1cbf63c9fcb790ee35748b29cbb92b4f PATCHES/400.SCR
       2358      741850213e3df400a11320010a346714 PATCHES/401.HEP
@@ -223,12 +229,8 @@ groups:
       5690      4d0cd699405ef3bdf776ec5b2356b943 PATCHES/540.SCR
       2828      6c73560fbd31d67a58e8c9174da0c950 PATCHES/550.HEP
       6606      6241ed1e224b8ef51ab6f50dada39ccf PATCHES/550.SCR
-      98        c8601c88e4922145339e3ae097107a6c PATCHES/64921.HEP
-      3650      9b05233c9a224e3157d2ba6662709ed2 PATCHES/64921.SCR
       236       f4168a7e3c935e69b35711cdfc24dfb6 PATCHES/64924.HEP
       1302      090fcd9ac40425c78a4180a80f2683c6 PATCHES/64924.SCR
-      118       e7b2b987667bfa9c7768fa24e9609f59 PATCHES/64929.HEP
-      732       8b28219f3bba225d5c8c23b515f3656a PATCHES/64929.SCR
       14634     16a8cdfe80a2a0ac9407dc44b467a630 PATCHES/666.V56
       16970     a96c933721f854fd7b80cc6c4c793a9a PATCHES/675.V56
       1186      db601a74e81aa4c3e8f2863aacba9913 PATCHES/700.HEP
@@ -341,6 +343,15 @@ groups:
       189209    b84b94a89034da9fdffbe20721423c15 SFX/873.WAV
       5352671   fae2002ffbcf011f2a9b96ecaa01f083 SFX/99.WAV
       12        d671745aface29da70d839c9baf6c350 VERSION
+
+  patch:
+    group_members: |
+      1906      efb94f35bd995b368eb5ee39caaee7f4 PATCHES/391.HEP
+      4054      3fc9cd2e06361922a9c59dd0ec7cbf75 PATCHES/391.SCR
+      98        c8601c88e4922145339e3ae097107a6c PATCHES/64921.HEP
+      3650      9b05233c9a224e3157d2ba6662709ed2 PATCHES/64921.SCR
+      118       e7b2b987667bfa9c7768fa24e9609f59 PATCHES/64929.HEP
+      732       8b28219f3bba225d5c8c23b515f3656a PATCHES/64929.SCR
 
   steam manual:
     doc: true
