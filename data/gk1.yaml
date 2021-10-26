@@ -9,6 +9,9 @@ steam:
   id: 495700
   path: common/Gabriel Knight
 
+gog:
+  url: gabriel_knight_sins_of_the_fathers
+
 packages:
   gk1-data:
     version: '01.100.000'

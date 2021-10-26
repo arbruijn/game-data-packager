@@ -9,6 +9,9 @@ steam:
   id: 501970
   path: common/Phantasmagoria 2
 
+gog:
+  url: phantasmagoria_2
+
 packages:
   phantasmagoria2-data:
     version: '001.0.06'

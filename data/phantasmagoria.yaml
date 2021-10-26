@@ -9,6 +9,9 @@ steam:
   id: 501990
   path: common/Phantasmagoria
 
+gog:
+  url: phantasmagoria
+
 packages:
   phantasmagoria-data:
     version: '1.000.001UK'

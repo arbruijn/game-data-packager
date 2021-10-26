@@ -9,6 +9,9 @@ steam:
   id: 496760
   path: common/Gabriel Knight 2
 
+gog:
+  url: gabriel_knight_2_the_beast_within
+
 packages:
   gk2-data:
     version: '1.1'
