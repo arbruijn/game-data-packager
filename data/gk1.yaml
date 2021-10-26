@@ -38,9 +38,10 @@ files:
     install_as: manual.pdf
 
 groups:
-  iso:
+  archives:
     group_members: |
       633649152 925f71bbace00262c00670af5a11ae2a GK1.GOG
+      609809    6576b863dfd3ea50c9383cd41c2a190b GK1CD(GKCDPAT).zip
 
   assets:
     group_members: |
@@ -664,6 +665,8 @@ sha1sums: |
   be6892c93c7b5a8d48a68aafbf3e9d3a1947108c SFX/873.WAV
   16ffe10fcca05c853e6368137cae3a8ee1372bd0 SFX/99.WAV
   afcfefca89b4fe8891d231eac78f22976a76d79b VERSION
+
+  cd3722d82c5bee87967ee5fc038f90b13ff49824 GK1CD(GKCDPAT).zip
   5928bb17009db390fca8569fa6bed101a2960990 GK1.GOG
   b8e9cd16e3b73a638ea51963320580dcbd5cae41 Manual.pdf?steam
 
