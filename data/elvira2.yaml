@@ -11,6 +11,8 @@ packages:
   elvira2-en-data:
     url_misc: http://www.adventuresoft.com/acatalog/Other_Adventure_Soft_games.html
     provides: elvira2-data
+    gog:
+      url: elvira_ii_the_jaws_of_cerberus
     install:
     - music.drv
     - mylib.fxb

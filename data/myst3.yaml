@@ -9,6 +9,8 @@ wiki: Myst_III
 packages:
   myst3-en-data:
     provides: myst3-data
+    gog:
+      url: myst_3_exile
     install:
     - assets
 

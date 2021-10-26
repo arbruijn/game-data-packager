@@ -18,7 +18,7 @@ packages:
       path: common/The7thGuest
       native: true
     gog:
-      url: the_7th_guest
+      url: the_7th_guest_25th_anniversary_edition
     install:
     - at.gjd
     - assets

@@ -11,6 +11,8 @@ packages:
   elvira1-en-data:
     provides: elvira1-data
     url_misc: http://www.adventuresoft.com/acatalog/Other_Adventure_Soft_games.html
+    gog:
+      url: elvira_mistress_of_the_dark
     install:
     - gamepc
     - icon.dat
