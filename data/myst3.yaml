@@ -2,9 +2,8 @@
 franchise: Myst
 longname: Myst III Exile
 copyright: © 2001 Ubi Soft Entertainment
-plugin: residualvm_common
-gameid: myst3
-wiki: Myst_III
+plugin: scummvm_common
+wiki: Myst_III:_Exile
 
 packages:
   myst3-en-data:
@@ -16,7 +15,7 @@ packages:
 
 files:
   myst3v122patch.exe:
-    download: https://demos.residualvm.org/patches/myst3v122patch.exe
+    download: https://downloads.scummvm.org/frs/extras/patches/myst3v122patch.exe
     unpack:
       format: innoextract
     provides:

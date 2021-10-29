@@ -16,6 +16,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
          this requires current ScummVM >= 2.2.0 [adetiste]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
+    - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 25 Oct 2021 09:46:45 -0400
 

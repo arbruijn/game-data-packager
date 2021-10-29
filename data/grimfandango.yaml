@@ -1,7 +1,7 @@
 ---
 longname: Grim Fandango
 copyright: © 1998 LucasArts Entertainment Company LLC
-plugin: residualvm_common
+plugin: scummvm_common
 gameid: grim
 wiki: Grim_Fandango
 disks: 2
@@ -14,17 +14,14 @@ compression: false
 # for upgrade from versions where it was not multilingual
 try_repack_from:
   - /usr/share/games/grimfandango
-help_text: |
-  The german version works without a warning with ResidualVM 0.3.0 or GIT versions after 2015/02/08.
-  Versions before that may display warnings about the MD5SUMs, but these can safely be ignored, the game will still run.
 
 packages:
   grimfandango-en-data:
     provides: grimfandango-data
     # Yes, the right way to use gfupd101.exe is really to just put it in
-    # the data directory: residualvm can load files from there without a
+    # the data directory: scummvm can load files from there without a
     # separate unpacking step.
-    # See http://wiki.residualvm.org/index.php/Grim_Fandango_Patch
+    # See https://wiki.scummvm.org/index.php?title=GrimE/Grim_Fandango_Patch
     install:
     - gfupd101.exe
     - credits.lab
@@ -247,7 +244,6 @@ packages:
     - license.txt?demo_big
 
   grimfandango-demo-de-data:
-    engine: residualvm (>= 0.3.0)
     demo_for: grimfandango-de-data
     provides: grimfandango-demo-data
     lang: de
@@ -268,7 +264,6 @@ packages:
     - license.txt?demo_de
 
   grimfandango-demo-es-data:
-    engine: residualvm (>= 0.3.0)
     demo_for: grimfandango-es-data
     provides: grimfandango-demo-data
     lang: es
@@ -289,7 +284,6 @@ packages:
     - license.txt?demo_es
 
   grimfandango-demo-fr-data:
-    engine: residualvm (>= 0.3.0)
     demo_for: grimfandango-fr-data
     provides: grimfandango-demo-data
     lang: fr
@@ -310,7 +304,6 @@ packages:
     - license.txt?demo_fr
 
   grimfandango-demo-it-data:
-    engine: residualvm (>= 0.3.0)
     demo_for: grimfandango-it-data
     provides: grimfandango-demo-data
     lang: it
@@ -335,7 +328,7 @@ files:
   #######
 
   grim-win-demo1-en.zip:
-    download: http://demos.residualvm.org/grim-win-demo1-en.zip
+    download: http://downloads.scummvm.org/frs/demos/grim/grim-win-demo1-en.zip
     unpack:
       format: zip
     provides:
@@ -377,7 +370,6 @@ files:
     - readme.txt?demo
 
   grim-win-demo-de.zip:
-    download: http://demos.residualvm.org/grim-win-demo-de.zip
     unpack:
       format: zip
     provides:
@@ -395,7 +387,6 @@ files:
     - readme.txt?demo_de
 
   grim-win-demo-sp.zip:
-    download: http://demos.residualvm.org/grim-win-demo-sp.zip
     unpack:
       format: zip
     provides:
@@ -413,7 +404,6 @@ files:
     - readme.txt?demo_es
 
   grim-win-demo-fr.zip:
-    download: http://demos.residualvm.org/grim-win-demo-fr.zip
     unpack:
       format: zip
     provides:
@@ -431,7 +421,6 @@ files:
     - readme.txt?demo_fr
 
   grim-win-demo-it.zip:
-    download: http://demos.residualvm.org/grim-win-demo-it.zip
     unpack:
       format: zip
     provides:
@@ -451,7 +440,7 @@ files:
   # full games
   ############
   gfupd101.exe:
-    download: http://demos.residualvm.org/patches/gfupd101.exe
+    download: https://downloads.scummvm.org/frs/extras/patches/gfupd101.exe
 
   data000.lab:
     alternatives:
