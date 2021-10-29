@@ -1374,7 +1374,7 @@ class PackagingTask(object):
                         copy_from = self.found[alt]
                         md5 = self.game.files[alt].md5
                         if wanted.install_as == '$alternative':
-                            install_as = self.game.files[alt].install_as
+                            install_as = self.game.files[alt].install_as.split('?')[0]
                         break
                 else:
                     if wanted not in package.install_files:
