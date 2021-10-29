@@ -62,6 +62,17 @@ files:
     - license.txt
     - rtz.gog
 
+  setup_return_to_zork_1.1_(28045).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - rtzcd.dat?en_1.2
+    - gog.com music
+    - encyclopedia_frobozzica.pdf
+    - manual.pdf
+    - license.txt
+    - rtz.gog
+
   rtz.gog:
     unpack:
       format: unar
@@ -69,6 +80,82 @@ files:
     provides:
     - rtzcd.prj
     - videos
+
+  # rename cd music files for scummvm to find
+  music/rtz_02.ogg:
+    install_as: track1.ogg
+
+  music/rtz_03.ogg:
+    install_as: track2.ogg
+
+  music/rtz_04.ogg:
+    install_as: track3.ogg
+
+  music/rtz_05.ogg:
+    install_as: track4.ogg
+
+  music/rtz_06.ogg:
+    install_as: track5.ogg
+
+  music/rtz_07.ogg:
+    install_as: track6.ogg
+
+  music/rtz_08.ogg:
+    install_as: track7.ogg
+
+  music/rtz_09.ogg:
+    install_as: track8.ogg
+
+  music/rtz_10.ogg:
+    install_as: track9.ogg
+
+  music/rtz_11.ogg:
+    install_as: track10.ogg
+
+  music/rtz_12.ogg:
+    install_as: track11.ogg
+
+  music/rtz_13.ogg:
+    install_as: track12.ogg
+
+  music/rtz_14.ogg:
+    install_as: track13.ogg
+
+  music/rtz_15.ogg:
+    install_as: track14.ogg
+
+  music/rtz_16.ogg:
+    install_as: track15.ogg
+
+  music/rtz_17.ogg:
+    install_as: track16.ogg
+
+  music/rtz_18.ogg:
+    install_as: track17.ogg
+
+  music/rtz_19.ogg:
+    install_as: track18.ogg
+
+  music/rtz_20.ogg:
+    install_as: track19.ogg
+
+  music/rtz_21.ogg:
+    install_as: track20.ogg
+
+  music/rtz_22.ogg:
+    install_as: track21.ogg
+
+  music/rtz_23.ogg:
+    install_as: track22.ogg
+
+  music/rtz_24.ogg:
+    install_as: track23.ogg
+
+  music/rtz_25.ogg:
+    install_as: track24.ogg
+
+  music/rtz_26.ogg:
+    install_as: track25.ogg
 
 size_and_md5: |
   # Floppy version
@@ -88,6 +175,7 @@ size_and_md5: |
   6156018   5654dc609a246ab5afe884ed9820d821 manual.pdf
   15869     5c797d134fd1a26ece19c4e9d01a33b3 license.txt
   182031128 808c22635b76b4103ade54143ba5f61f setup_return_to_zork_2.0.0.7.exe
+  198946424 d16ab1fe4d8fd05baccd6ca389ca758a setup_return_to_zork_1.1_(28045).exe
 
 groups:
   videos:
@@ -213,5 +301,6 @@ sha1sums: |
   43d091e086fdae3568c47f064c156792d713e0d9  rtzcd.prj
   e8419ba86f18bbcb4d6f5968725f0f1974cc3d4a  rtz.gog
   ab2e4038e54e5f0e7c2fffca35be2f5c78841583  setup_return_to_zork_2.0.0.7.exe
+  a40d98535aed2b23a875349c8205a44afba29837  setup_return_to_zork_1.1_(28045).exe
 ...
 

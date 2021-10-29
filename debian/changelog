@@ -11,6 +11,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Space Quest Series: Add Steam IDs [Adam Robinson]
     - Quest for Glory Series: Add Steam IDs [Adam Robinson]
     - Return To Zork: support v1.1 and v1.2 [adetiste]
+    - Return To Zork: new GOG.com archive [Patrick Menschel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
 
