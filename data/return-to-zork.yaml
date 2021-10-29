@@ -157,6 +157,24 @@ files:
   music/rtz_26.ogg:
     install_as: track25.ogg
 
+  rtzcd.dat?it_1.2:
+    unsuitable: The Italian version is not yet supported by Game-Data-Packager, please provide details
+
+  rtzcd.red?it_1.2:
+    unsuitable: The Italian version is not yet supported by Game-Data-Packager, please provide details
+
+  rtzcd.dat?de_1.2:
+    unsuitable: The German version is not yet supported by Game-Data-Packager, please provide details
+
+  rtzcd.red?de_1.2:
+    unsuitable: The German version is not yet supported by Game-Data-Packager, please provide details
+
+  rtzcd.dat?fr_1.2:
+    unsuitable: The French version is not yet supported by Game-Data-Packager, please provide details
+
+  rtzcd.red?fr_1.2:
+    unsuitable: The French version is not yet supported by Game-Data-Packager, please provide details
+
 size_and_md5: |
   # Floppy version
   508928    eb9567c4dbdf8396e03034e2aa624c4c rtz.dat
@@ -168,6 +186,12 @@ size_and_md5: |
   276466    56e5811fdcf83b056322664998a4401e rtzcd.red?en_1.2
   536064    f3fd89a6d6931f7fd27c6d65d1215157 rtzcd.dat?en_1.1
   276584    31cd9197a352f58904fd8ea9ddc7924d rtzcd.red?en_1.1
+  523776    6e58e0287e923915b4bd16cd66898ad5 rtzcd.dat?it_1.2
+  354971    6417ef49c1928fe3771383fd68c397bd rtzcd.red?it_1.2
+  525824    c5ab04d1d4db2da70275f65de2b3fb99 rtzcd.dat?de_1.2
+  355442    89fea15dc4f81d15b43ae11ef59654be rtzcd.red?de_1.2
+  523776    1c6c0c72db84cceba5d9924c454235a6 rtzcd.dat?fr_1.2
+  354614    028d74c840f8ad6182218606c16ea88b rtzcd.red?fr_1.2
   43016792  75ad93c9886300c95df6b81ea4e8d64a rtzcd.prj
 
   163522800 bfd17c48e91e0f71c3f892354493303a rtz.gog
