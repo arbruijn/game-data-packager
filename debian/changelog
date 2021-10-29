@@ -12,6 +12,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Quest for Glory Series: Add Steam IDs [Adam Robinson]
     - Return To Zork: support v1.1 and v1.2 [adetiste]
     - Return To Zork: new GOG.com archive [Patrick Menschel]
+    - Eye of the Beholder: Spanish version,
+         this requires current ScummVM >= 2.2.0 [adetiste]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
 
