@@ -759,8 +759,8 @@ class Package(object):
             assert self.name != data['expansion_for'], \
                    "a game can't be an expansion for itself"
             if 'demo_for' in data:
-                raise AssertionError("%r can't be both a demo of %r and an " +
-                        "expansion for %r" % (self.name, data.demo_for,
+                raise AssertionError(("%r can't be both a demo of %r and an " +
+                        "expansion for %r") % (self.name, data.demo_for,
                             data.expansion_for))
 
         if 'install' in data:
