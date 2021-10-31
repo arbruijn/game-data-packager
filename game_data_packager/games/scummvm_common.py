@@ -75,23 +75,20 @@ class ScummvmTask(PackagingTask):
         for rcfile in (os.path.join(os.environ.get('XDG_DATA_HOME',
                                     os.path.expanduser('~/.local/share')),
                                               'scummvm/scummvm.ini'),
-                       os.path.expanduser('~/.scummvmrc')):
+                       os.path.expanduser('~/.scummvmrc'),
+                       os.path.expanduser('~/.residualvmrc')):
             if os.path.isfile(rcfile):
-                break
-        else:
-            return
-
-        config = configparser.ConfigParser(strict=False)
-        config.read(rcfile, encoding='utf-8')
-        for section in config.sections():
-            for gameid in gameids:
-                if section.split('-')[0] == gameid:
-                    if 'path' not in config[section]:
-                        # invalid .scummvmrc
-                        continue
-                    path = config[section]['path']
-                    if os.path.isdir(path):
-                        yield path
+                config = configparser.ConfigParser(strict=False)
+                config.read(rcfile, encoding='utf-8')
+                for section in config.sections():
+                    for gameid in gameids:
+                        if section.split('-')[0] == gameid:
+                            if 'path' not in config[section]:
+                                # invalid .scummvmrc
+                                continue
+                            path = config[section]['path']
+                            if os.path.isdir(path):
+                                yield path
 
     def fill_extra_files(self, package, destdir):
         super(ScummvmTask, self).fill_extra_files(package, destdir)
