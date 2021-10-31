@@ -4,6 +4,7 @@ longname: Myst III Exile
 copyright: © 2001 Ubi Soft Entertainment
 plugin: scummvm_common
 wiki: Myst_III:_Exile
+engine: scummvm (>= 2.2.0)
 
 packages:
   myst3-en-data:

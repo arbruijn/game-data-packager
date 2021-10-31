@@ -5,6 +5,7 @@ plugin: scummvm_common
 gameid: grim
 wiki: Grim_Fandango
 disks: 2
+engine: scummvm (>= 2.5.0)
 
 # xz compression reduces the full game from 1.3GB to 1.1GB, or the demo
 # from 71MB to 51MB... but it takes 10 minutes to do it (on a Core i7),
