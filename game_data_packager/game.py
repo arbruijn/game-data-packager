@@ -557,7 +557,10 @@ class GameData(object):
 
         if 'demo_for' in d:
             if not package.longname:
-                package.longname = self.longname + ' (demo)'
+                if package.lang != 'en':
+                    package.longname = self.longname + ' (demo %s)' % package.lang
+                else:
+                    package.longname = self.longname + ' (demo)'
         else:
             assert 'demo' not in package.name or len(self.packages) == 1, \
                 package.name + ' miss a demo_for tag.'
