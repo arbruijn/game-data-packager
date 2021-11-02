@@ -72,10 +72,10 @@ class ScummvmTask(PackagingTask):
 
         # http://wiki.scummvm.org/index.php/User_Manual/Configuring_ScummVM
         # https://github.com/scummvm/scummvm/pull/656
-        for rcfile in (os.path.join(os.environ.get('XDG_DATA_HOME',
-                                    os.path.expanduser('~/.local/share')),
-                                              'scummvm/scummvm.ini'),
+        config_home = os.environ.get('XDG_CONFIG_HOME', os.path.expanduser('~/.config'))
+        for rcfile in (os.path.join(config_home, 'scummvm/scummvm.ini'),
                        os.path.expanduser('~/.scummvmrc'),
+                       os.path.join(config_home, 'residualvm/residualvm.ini'),
                        os.path.expanduser('~/.residualvmrc')):
             if os.path.isfile(rcfile):
                 config = configparser.ConfigParser(strict=False)
