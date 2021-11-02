@@ -3,12 +3,14 @@ longname: Blade Runner
 copyright: © 1997 Westwood Studios
 plugin: scummvm_common
 wiki: Blade_Runner
+missing_langs: [de,es,fr,it,ru]
 
 packages:
   bladerunner-data:
     gog:
       url: blade_runner
     install:
+    - VQA2.MIX
     - assets
     - documentation
     - licenses
@@ -16,15 +18,30 @@ packages:
 files:
   blade_runner_1_0_svm_src_34722.sh:
     provides:
+    - VQA2.MIX?en_cd
     - assets
     - documentation
     - licenses
     unpack:
       format: zip
+
+  # single bit difference
+  VQA2.MIX:
+    alternatives:
+    - VQA2.MIX?en_cd
+    - VQA2.MIX?en_dvd
+
 groups:
   archives:
     group_members: |
       1277526096 d9dd6f98eb8dc9401d5499a1d48e5d76 blade_runner_1_0_svm_src_34722.sh
+      227921766 a13ec779ca00b58196471c6756e9334e VQA2.MIX?en_cd
+      227921766 14dad52c54f240163eb573ab1e143a4c VQA2.MIX?en_dvd
+      #?        43100447877a44139c1c467eff5b6b64 CDFRAMES1.DAT
+      #?        beb2d80ac1c4cc5b671030adcd171bb9 CDFRAMES2.DAT
+      #?        c18c733e9bcb991d4b541bd551df8ce6 CDFRAMES3.DAT
+      #?        039b7cba7eddce1cfc0b2dcbdf1676e5 CDFRAMES4.DAT
+
   assets:
     group_members: |
       5474131   8309be105294903cbb62bba4ea28ef01 1.TLK
@@ -43,7 +60,6 @@ groups:
       2025085   58fc3e14ea47e310c016d5a712bbbf5a SPCHSFX.TLK
       2312374   a700461e03b1e28e2b4d7f495997bace STARTUP.MIX
       91084510  789ba387bb56fb965787137efc05cc39 VQA1.MIX
-      227921766 a13ec779ca00b58196471c6756e9334e VQA2.MIX
       167370640 4f35283cdd5e697902620ae56d47e3a4 VQA3.MIX
   documentation:
     doc: true
@@ -74,7 +90,7 @@ sha1sums: |
   a252a00812f98ce62e0882420c28b81c24db22c3 SPCHSFX.TLK
   5fd175c0d9e9bc4cf30641d8d6f32e6681abddc5 STARTUP.MIX
   0a504c40b33f9c0ef01f5dd0ff4baf0fba09cba3 VQA1.MIX
-  bbd314a7f553d4a602c506ba037122efc89aef77 VQA2.MIX
+  bbd314a7f553d4a602c506ba037122efc89aef77 VQA2.MIX?en_cd
   9031673e3790df4bb217ef498d6c480043af0bc5 VQA3.MIX
 sha256sums: |
   d11e0c9a8a8054c7a73e812d227b6d6770f7b853be607fde504988dd6e41b139 blade_runner_1_0_svm_src_34722.sh
@@ -96,7 +112,7 @@ sha256sums: |
   a45d1c4ee1fd19d4e3544b94171bd00befeed104b8219ab4d5d44fc532ccc09d SPCHSFX.TLK
   38be361a8e8af9ef0dd8e20c4a53f78890eee6632d9dad62666088b4bd1c6e6d STARTUP.MIX
   52ae9f4a44b4bd634d31142cdc1899302c16b8370a364c1b8ea40c9ed3892195 VQA1.MIX
-  236064c3b4d0b720b153abb39d95384d4100ed1485f180a890b306b437c05716 VQA2.MIX
+  236064c3b4d0b720b153abb39d95384d4100ed1485f180a890b306b437c05716 VQA2.MIX?en_cd
   1361ca2aa5cdc4d73f63fb61af8786863b492fd0991f57d3259ed2f5391605c6 VQA3.MIX
 
 ...

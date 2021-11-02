@@ -16,6 +16,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Return To Zork: new GOG.com archive [Patrick Menschel]
     - Eye of the Beholder: Spanish version,
          this requires current ScummVM >= 2.2.0 [adetiste]
+    - Blade Runner English DVD release, W.I.P. [adetiste]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
