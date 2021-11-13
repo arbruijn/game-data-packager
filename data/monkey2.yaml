@@ -23,6 +23,16 @@ packages:
     optional:
     - midi roms
 
+  monkey-island2-de-alt-data:
+    version: "1.0"
+    provides: monkey-island2-data
+    lang: de
+    install:
+    - monkey2.000?de
+    - monkey2.001?de2
+    optional:
+    - midi roms
+
   monkey-island2-fr-data:
     provides: monkey-island2-data
     lang: fr
@@ -70,6 +80,7 @@ groups:
     11135     69ea626f1f87eecb78ea0d6c6b983a1d monkey2.000?it2
     9080329   50993d719990d2e212c50a915f6c50da monkey2.001
     9108377   30ca4b38eddd376dd79a90859f58ebe2 monkey2.001?de
+    9108377   0d470bf88a6eb143ad4080a558d7ee35 monkey2.001?de2
     9093581   d94451957ed859db5e206539c5d953ee monkey2.001?es
     9115980   7ebfefdeb0da649e1d194ee340409a9f monkey2.001?fr
     9097092   cc31937633f8f060b20ec095d50693cb monkey2.001?it
@@ -87,6 +98,7 @@ sha1sums: |
   c20e2b559e233d3123bd32ef9881cd1e53a7cbcd monkey2.000?it2
   5b006d71326b476157cb0fe492bb54558c5c2248 monkey2.001
   fc7a157e503e8730a444d4afb50b208e4e180f2d monkey2.001?de
+  08dabd0bc5d5d2b2acb5ce57785d25c49068c5a9 monkey2.001?de2
   1e77787648bb552638213181c1eb3dc9a1fa6ab7 monkey2.001?es
   4e30e05fb3da6aea7f24e1fcd728c614d31afb90 monkey2.001?fr
   d1e72e111758d2d619fde892799827ceda479988 monkey2.001?it
@@ -103,6 +115,7 @@ sha256sums: |
   bf6a511c0a46236a17460272591abb59e9613911783caf8be7bd27390e21f44c monkey2.000?it2
   ad045372e0d49626503bb50fca29a687ec8e01ef75d9b8bca702a366d143819e monkey2.001
   75243b465de863ee50b1748ef31b62f8a90a743c51b5ce720ce42e99c1d46e93 monkey2.001?de
+  c090e363846c95d78358b471420beeeabf89d78ecad2a541e21a9596fd45d43f monkey2.001?de2
   f5cb9fc59336edbf0731372a2236f860fb7ed02c5466bcfb67902d00a38dc8b3 monkey2.001?es
   e514ef5e26bad675282beff288e7f8a093d0944eae5578d176fce254fe93f8a1 monkey2.001?fr
   1995a8f1dba08c045bde5b5a3866fdc221f5859667444cdba7e68ab86a2cafad monkey2.001?it
