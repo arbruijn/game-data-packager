@@ -25,6 +25,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Monkey Island 2: LeChuck's Revenge: alternative German version 1.0
       [Dennis Menschel]
     - Loom: German version 1.2 [Dennis Menschel]
+    - Indiana Jones and the Last Crusade: German version 1.02
+      [Dennis Menschel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
