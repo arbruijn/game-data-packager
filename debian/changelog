@@ -27,6 +27,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Loom: German version 1.2 [Dennis Menschel]
     - Indiana Jones and the Last Crusade: German version 1.02
       [Dennis Menschel]
+    - Zak McKracken and the Alien Mindbenders: German version
+      [Dennis Menschel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
