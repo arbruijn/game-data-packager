@@ -53,6 +53,16 @@ files:
     - track1.ogg
     - track2.ogg
 
+  the_7th_guest_en_patch_3_21683.sh:
+    unpack:
+      format: zip
+    provides:
+    - at.gjd?gog
+    - assets
+    - manual.pdf
+    - track1.ogg
+    - track2.ogg
+
 flacsums: |
   5a8d98bb826366ebe10f481b3a879410  track1.flac
   d7325fb43db73a3e61d23026fd8aec6a  track2.flac
@@ -60,6 +70,7 @@ flacsums: |
 groups:
   default: |
     554267568 a7f0f3d634dfeca001ef10e5b468484b setup_the_7th_guest_2.0.0.17.exe
+    651381680 eb2cd92e06e0594297e1d38e3552df6d the_7th_guest_en_patch_3_21683.sh
     73422     6e1192307889e3e850d0c911cb617bf6 manual.pdf
     45171574  a24e6c5e22cfcf6d7653039e7256012a at.gjd?gog
     45171574  6e489e57e3aa06e5425a50956701757b at.gjd?alt
