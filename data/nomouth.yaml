@@ -187,6 +187,25 @@ files:
     - patch.re_
     - manual.pdf?gog
 
+  i_have_no_mouth_and_i_must_scream_en_1_0_17913.sh:
+    unpack:
+      format: zip
+    provides:
+    - musicfm.res
+    - musicgm.res
+    - patch.re_
+    - scream.res
+    - scripts.res
+    - sfx.res
+    - voices1.res
+    - voices2.res
+    - voices3.res
+    - voices4.res
+    - voices5.res
+    - voices6.res
+    - voicess.res
+    - manual.pdf?gog
+
   nomouth.dat:
     unpack:
       format: unar
@@ -232,6 +251,24 @@ files:
     provides:
     - nomouth.dat?de
     - patch.re_
+    - manual.pdf?gog
+
+  i_have_no_mouth_and_i_must_scream_de_1_0_17913.sh:
+    unpack:
+      format: zip
+    provides:
+    - musicfm.res
+    - musicgm.res
+    - patch.re_
+    - scream.res?de
+    - scripts.res?de
+    - sfx.res
+    - voices1.res?de
+    - voices2.res?de
+    - voices3.res?de
+    - voices5.res?de
+    - voices6.res?de
+    - voicess.res?de
     - manual.pdf?gog
 
   nomouth.dat?de:
@@ -280,6 +317,24 @@ files:
     provides:
     - nomouth.dat?fr
     - patch.re_
+    - manual.pdf?gog
+
+  i_have_no_mouth_and_i_must_scream_fr_1_0_17913.sh:
+    unpack:
+      format: zip
+    provides:
+    - musicfm.res
+    - musicgm.res
+    - patch.re_
+    - scream.res?fr
+    - scripts.res?fr
+    - sfx.res
+    - voices1.res?fr
+    - voices2.res?fr
+    - voices3.res?fr
+    - voices5.res?fr
+    - voices6.res?fr
+    - voicess.res?fr
     - manual.pdf?gog
 
   nomouth.dat?fr:
@@ -361,6 +416,25 @@ files:
     - voicess.res?es
     - manual.pdf?gog
 
+  i_have_no_mouth_and_i_must_scream_es_1_0_17913.sh:
+    unpack:
+      format: zip
+    provides:
+    - musicfm.res
+    - musicgm.res
+    - patch.re_
+    - scream.res?es
+    - scripts.res?es
+    - sfx.res
+    - voices1.res?es
+    - voices2.res?es
+    - voices3.res?es
+    - voices4.res?es
+    - voices5.res?es
+    - voices6.res?es
+    - voicess.res?es
+    - manual.pdf?gog
+
 size_and_md5: |
   302676    fe63a88b8c49baa69a814fc15659b1df musicfm.res
   314020    df2f4722f720780e3cb4abf330f1db2f musicgm.res
@@ -384,6 +458,7 @@ size_and_md5: |
   609886096 24e9afc5d6fc458135494b50680e9077 gog_i_have_no_mouth_and_i_must_scream_1.0.0.2.deb
   644030912 3881dcba2e804cbe28c294a839c334cc setup_i_have_no_mouth_and_i_must_scream_2.0.0.7.exe
   #unknown  34579fdea230298f0083f714295e1efc setup_i_have_no_mouth_and_i_must_scream_2.0.0.7.exe
+  610983934 93640c6a4dc73f4ed2d40b210b95ba4c i_have_no_mouth_and_i_must_scream_en_1_0_17913.sh
   776063568 ef90fcd1c3878dc8a75dbf9422f0710e nomouth.dat
 
   78517884  b60c33762572051e6c89ce086d456526 scream.res?de
@@ -397,6 +472,7 @@ size_and_md5: |
   497641164 4199682a2cc6a962c29bdf57a3d05f24 gog_i_have_no_mouth_and_i_must_scream_german_2.0.0.3.sh
   449285594 446bff58e9c5b53e9fe1915d73067a19 gog_i_have_no_mouth_and_i_must_scream_german_1.0.0.2.deb
   483413160 10931738d7d1ddc2b5e85a54ece31028 setup_i_have_no_mouth_and_i_must_scream_german_2.0.0.7.exe
+  525276801 152f85690abb5365e281e587c2cd8f0e i_have_no_mouth_and_i_must_scream_de_1_0_17913.sh
   553099264 0d7d5f50e028b7460e63794ab525bfc7 nomouth.dat?de
 
   78519324  5ceb5d5a51fc7de6e0c3167373282abc scream.res?fr
@@ -410,6 +486,7 @@ size_and_md5: |
   427070622 a134e43750b6d1dbbbbb4d3a105f5970 gog_i_have_no_mouth_and_i_must_scream_french_2.0.0.3.sh
   377492902 5ac01b3bbaea733d79dda162be4514eb gog_i_have_no_mouth_and_i_must_scream_french_1.0.0.2.deb
   387735944 5506b92c3d5f8de850de66e0157809fe setup_i_have_no_mouth_and_i_must_scream_french_2.1.0.8.exe
+  454710892 9124d7ccef36d4bb01dfae4d97cfbdea i_have_no_mouth_and_i_must_scream_fr_1_0_17913.sh
   487636992 3470d03b46b6fa2bfd2793580c9da1b0 nomouth.dat?fr
 
   78560025  b20dd4b2697cbb94ef018bc787049da9 scream.res?es
@@ -424,6 +501,7 @@ size_and_md5: |
   319715937 098bf9cc0b0778e840cc6951e3f5623f gog_i_have_no_mouth_and_i_must_scream_spanish_2.0.0.3.sh
   267414680 3de490d5bef0bde8afa729032614f9e0 gog_i_have_no_mouth_and_i_must_scream_spanish_1.0.0.2.deb
   304210112 b18cb7ecb4c73129fc42fd7ecb02a820 setup_i_have_no_mouth_and_i_must_scream_spanish_2.0.0.7.exe
+  348138794 e4eab61843d1d4105195b5c7fd25f8ac i_have_no_mouth_and_i_must_scream_es_1_0_17913.sh
 
   79211498  55e89ac27ea2eac4f21339f4bcf42edf scream.res?it
   500469    5fc31306c2cb0e50929a80c2022f449a scripts.res?it
