@@ -215,6 +215,24 @@ files:
     - DEMO3_3.DMO?darkwar
     - DEMO4_3.DMO?darkwar
 
+  gog_rise_of_the_triad_dark_war_2.0.0.9.sh:
+    unpack:
+      format: zip
+    provides:
+    - DARKWAR.RTL
+    - DARKWAR.WAD
+    - EXTREME.RTL
+    - HUNTBGIN.RTC
+    - HUNTBGIN.RTL
+    - LICENSE.TXT
+    - manual.pdf?gog
+    - REMOTE1.RTS
+    - ROTTCD.RTC
+    - DEMO1_3.DMO?darkwar
+    - DEMO2_3.DMO?darkwar
+    - DEMO3_3.DMO?darkwar
+    - DEMO4_3.DMO?darkwar
+
   # deprecated by GOG.com
   gog_rise_of_the_triad_dark_war_1.0.0.7.tar.gz:
     unpack:
@@ -284,6 +302,7 @@ size_and_md5: |
 
   31605104 92a132d4d25d6f96587e406bd9959ae8 setup_rise_of_the_triad_2.0.0.5.exe
   22951652 bd413e46648d9dbcf10bb579c9b867fd gog_rise_of_the_triad_dark_war_2.0.0.8.sh
+  23097909 5c65db6f851e6909a926c30352e36e9b gog_rise_of_the_triad_dark_war_2.0.0.9.sh
   21337749 5695390945993b841f1c0b72781d143c gog_rise_of_the_triad_dark_war_1.0.0.7.tar.gz
   18864246 7acfe7c8d48c4654604b90e955212793 gog_rise_of_the_triad_dark_war_1.0.0.7.deb
   9521526  34c7f39c23482a7ecab464a2dd76ef8f manual.pdf?gog
