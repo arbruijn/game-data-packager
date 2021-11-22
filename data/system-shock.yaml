@@ -50,6 +50,10 @@ groups:
     2048      45564e6d5d0032002d7c01d676f0dda6 data/whyttabl.dat
     511534    42e11a86a912ffc8757ee059a0b4eafa data/win1.res
 
+  discarded floppy assets: |
+      177286    48b2e0a1c849ac02274bf052095e6e87 data/intro.res?floppy
+      17951     547ecaecd5aa3c852b462f7b1da92bb6 data/objprop.dat?floppy
+
   floppy assets: |
       105834    e8727598d54c360eff5916b9b1570082 data/citmat.res
       170502    4d787cb54004df90220ab01c4bd68f6c data/cybstrng.res
@@ -59,14 +63,12 @@ groups:
       415710    dfc0a63443db9c74ec46997b89fab298 data/gamescr.res
       184806    dc234eeb3eaeda06bc0a3d201dc32697 data/gerstrng.res
       22638     789114bccd8d697d67244524464ad034 data/handart.res
-      #177286    48b2e0a1c849ac02274bf052095e6e87 data/intro.res
       150164    f5a180966ec19d418b5758abebc410ce data/mfdart.res
       150352    febeab6131efd363a7463c77af06e878 data/mfdfrn.res
       150548    01d47daa642eade7ed71d21ccd1f67b1 data/mfdger.res
       136314    54fb7e03f951525ade88e6391f9118a8 data/obj3d.res
       2653438   63f2042da3c725f3d8db9e99279ccd2a data/objart2.res
       3069734   fdd9d981829ba68eb8ec7a61198db5dd data/objart3.res
-      #17951     547ecaecd5aa3c852b462f7b1da92bb6 data/objprop.dat
       4176      f2059e67e855c1ce9775b240cd8661e8 data/sideart.res
       6138380   c81ca84e8852feff085cf0424462cb03 data/texture.res
       3622      90c2f0a1cca9607d8adaaa2c97adf40e sound/cit.ad
@@ -182,14 +184,14 @@ sha1sums: |
   8bad8a0d638fc34599a91be37c4d91c5bd6375b0 data/gamescr.res
   f87ed4a2e0110489c4990cb35e77c4dbc09a9579 data/gerstrng.res
   506a4a6a7f9430c6c3de77d8d3a4bafd842799ee data/handart.res
-  #eb56c5558020dd7dfb10390cedc95cd44e1850a6 data/intro.res
+  eb56c5558020dd7dfb10390cedc95cd44e1850a6 data/intro.res?floppy
   5e110176464603004a9f92af0e2c03cc6ab9aca2 data/mfdart.res
   ebeb01fcae5ae623fb11659369b7a5a11894544a data/mfdfrn.res
   025ba0d89e8d4ea90a2728f6b6f515b0344a8415 data/mfdger.res
   f8a62a77cff2ddc3d41ed7f9c80550a34b7894bd data/obj3d.res
   cfbbfc0bb974bfc866c1b33482b42228f3e42b1a data/objart2.res
   afe0bc85b7d3b420728a0a9e4b0fc93c2d46f06e data/objart3.res
-  #2ceca0389eb091074ac6511ebcf70f26421438f3 data/objprop.dat
+  2ceca0389eb091074ac6511ebcf70f26421438f3 data/objprop.dat?floppy
   3e1bdb87607750b18c8ae1d967b824591e936fd5 data/sideart.res
   5b614ef4cea20699b49effd967f59878aff1db4b data/texture.res
   140b3c711fc2f7b247e29554ff3239da5452aff8 sound/cit.ad
@@ -295,14 +297,14 @@ sha256sums: |
   93154bb6c5fc4a0a22f5f57c977b4c6cf709554e337bbc37cd80a484ae48af81 data/gamescr.res
   61e34eb53cd77469790b3899d3baba4f701a82b0f91da733610a2077a5c75e71 data/gerstrng.res
   bf89864461e20a655339aef3cc9cefc179aef4775a950a21846c672e5937acaf data/handart.res
-  #4d000f1ec8d17492594a4790eb1db9ccc82a40b9bff214d452a0ee514a51ce27 data/intro.res
+  4d000f1ec8d17492594a4790eb1db9ccc82a40b9bff214d452a0ee514a51ce27 data/intro.res?floppy
   ef618794e6d67f288c7bf0ba0cc592b1974ddf58324db2cc36d36207f6e3187d data/mfdart.res
   0fe577d42166a15a08a303cc397a27bb4b426f787b6751a175e149fae8cdb55a data/mfdfrn.res
   f9bc23d1a3c84ef1bac4ce6cc95edfd985414119673881bf1b07cff2c0d1d5e0 data/mfdger.res
   73820b4419392e1d6e0463dab6c8244959ea05623766749680bdaa80702a0c73 data/obj3d.res
   6671e481fd7d55f09c0e648c15cfa2ecaea2dbdb73216969462514cf7eec9123 data/objart2.res
   3c11ff6d54d0df69628c737b490c1c4eacafc796250cc75f49e7da4f48533342 data/objart3.res
-  #c233ed42c4b7db9343d3d5a8d7de32b37bf6467e5e1b3be86026f5c7ad70b816 data/objprop.dat
+  c233ed42c4b7db9343d3d5a8d7de32b37bf6467e5e1b3be86026f5c7ad70b816 data/objprop.dat?floppy
   14b7f530ef5f79157d85e416b08ac9afeb87c5e30185418f1d2f7d34091b08f2 data/sideart.res
   c277956df8a90e9d2d3b8941313f58d37b2c44328c1cc3d3a3e63768924bef48 data/texture.res
   1ad2fcd2a0eefafb859d86a36848de67d74e3ddacb121e3eb7388e9897f49b78 sound/cit.ad
