@@ -21,6 +21,14 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - I Have No Mouth and I Must Scream: update GOG versions [skitt]
     - The 7th Guest: update GOG version [skitt]
     - Rise of the Triad: update GOG version [skitt]
+    - The Secret of Monkey Island: German version 1.1 [Dennis Menschel]
+    - Monkey Island 2: LeChuck's Revenge: alternative German version 1.0
+      [Dennis Menschel]
+    - Loom: German version 1.2 [Dennis Menschel]
+    - Indiana Jones and the Last Crusade: German version 1.02
+      [Dennis Menschel]
+    - Zak McKracken and the Alien Mindbenders: German version
+      [Dennis Menschel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
