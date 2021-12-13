@@ -61,7 +61,25 @@ packages:
     longname: "Broken Sword 1 - original cutscenes"
     install_to: $assets/brokensword1/video
     install:
-    - original videos
+    - candle.smk
+    - credits.smk
+    - ferrari.smk
+    - finale.smk
+    - geodrop.smk
+    - grave.smk
+    - history.smk
+    - intro.smk
+    - ireland.smk
+    - ladder.smk
+    - montfcon.smk
+    - river.smk
+    - sewer.smk
+    - spanish.smk
+    - steps.smk
+    - tapestry.smk
+    - truck.smk
+    - vulture.smk
+    - well.smk
 
 files:
   # different versions in smackslo/ and smackshigh/
@@ -74,13 +92,21 @@ files:
   intro.smk:
     distinctive_name: false
   ireland.smk:
-    distinctive_name: false
+    alternatives:
+      - ireland.smk?hi
+      - ireland.smk?lo
   tapestry.smk:
-    distinctive_name: false
+    alternatives:
+      - tapestry.smk?hi
+      - tapestry.smk?lo
   truck.smk:
-    distinctive_name: false
+    alternatives:
+      - truck.smk?hi
+      - truck.smk?lo
   well.smk:
-    distinctive_name: false
+    alternatives:
+      - well.smk?hi
+      - well.smk?lo
 
   speech1:
     alternatives:
@@ -201,17 +227,21 @@ groups:
     879560    cb488c18ad7275e8b1521296f4cce560 grave.smk
     3382800   23f74e7408e45f86978119a1e97947ef history.smk
     13233268  1534a2a18783d7bbefe020bb2a7821a9 intro.smk
-    1543716   bd7492d06bcf95b6773fdfb8c8d8140b ireland.smk
+    1543716   bd7492d06bcf95b6773fdfb8c8d8140b ireland.smk?hi
+    1037184   99637f7d227bc2bc712f767ba2d3f104 ireland.smk?lo
     1232800   a47ce38bdf4c492a1d7999f8cb6daf09 ladder.smk
     1253304   2a02740095838cda16c92b5d8a91096d montfcon.smk
     400548    2c66b04763476a365f4d2f039d12f204 river.smk
     481348    43f1a44b3604eda3eb79a2de48ccb549 sewer.smk
     614252    e7bd3292cfd7d8010c1f2e13498b6755 spanish.smk
     770568    1e38ad94414de0176b690349dc55daf2 steps.smk
-    1681456   3880dbc2b39ddd66b412b4c321e0a923 tapestry.smk
-    9896516   1c2fc402ae89684cabad36319a5542e0 truck.smk
+    1681456   3880dbc2b39ddd66b412b4c321e0a923 tapestry.smk?hi
+    1146368   41062da29b6db54a3fe2f9b78bfa7baa tapestry.smk?lo
+    9896516   1c2fc402ae89684cabad36319a5542e0 truck.smk?hi
+    5916364   4fe753d6f76af7617f48b0d64b8522ac truck.smk?lo
     556588    52326045999a24bf853a86a34c13db6f vulture.smk
-    1881572   04862d68f73930528090c44fc267b233 well.smk
+    1881572   04862d68f73930528090c44fc267b233 well.smk?hi
+    1308884   3f3ddc9ab77f0c97c4234d83db630cd7 well.smk?lo
 
   music wav: |
     846792    6b7ec16b0dccd62a08658d9b2af1a9ed music/1m2.wav
@@ -1008,17 +1038,21 @@ sha1sums: |
   25753fa246f7f3af9401eefeca95b70b23c48bc2 grave.smk
   8e3dd28617c302536960e27b05cd35cfc50bd529 history.smk
   2840087e2353d595d59742f21a21da016c9cb723 intro.smk
-  c54c7a3ca1eedad281e2aaed0fb856f650469bb2 ireland.smk
+  c54c7a3ca1eedad281e2aaed0fb856f650469bb2 ireland.smk?hi
+  f1bc026689adbe4bbc9b555ebd1a4c4328662dc2 ireland.smk?lo
   038f6dad0f3d20218eceb769ac828398c074fcf6 ladder.smk
   c2f55545b0e1d06b004c921064740ead1b9a7770 montfcon.smk
   a346784b2939b7963280da9642776657e36934bf river.smk
   0760656e1ab17378b9cfef8bfe443d8780f80e46 sewer.smk
   3b2a2de70ff6a595b82218a31f051e3725a11440 spanish.smk
   8d41a412d55f86467d6e7e709f8654fa9c220a16 steps.smk
-  41b0e79a4ac872ffa26dcf9ed993a1b4fbaa3c16 tapestry.smk
-  40aef992757d8a4bf44319b9955ed0151b60e3ca truck.smk
+  41b0e79a4ac872ffa26dcf9ed993a1b4fbaa3c16 tapestry.smk?hi
+  f268e42d264854bf15a60083267e760b507906d8 tapestry.smk?lo
+  40aef992757d8a4bf44319b9955ed0151b60e3ca truck.smk?hi
+  8df45a7203acc12e4e01b0435b0181dfe2e0ea42 truck.smk?lo
   6b9da910d80e9da9e2ffde717f7a2da3c0a9af5e vulture.smk
-  dc656058b6a469f1245783eb3883be33298045a0 well.smk
+  dc656058b6a469f1245783eb3883be33298045a0 well.smk?hi
+  237ebd4608556130002fc2d1cd71363afa30a8a9 well.smk?lo
 
 # for a in *.fla ; do echo "  $(metaflac --show-md5sum $a)  $a" ; done
 #
