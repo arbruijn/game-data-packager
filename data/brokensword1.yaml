@@ -17,8 +17,15 @@ help_text: |
   [2] http://www.scummvm.org/games/#sword1
 
 packages:
-  brokensword1-data:
+  brokensword1-en-data:
     url_misc: http://www.mastertronic.com/product/broken-sword-trilogy-download
+    langs: [en,cz,de,es,fr,it]
+    provides: brokensword1-data
+    depends:
+    - brokensword1-music
+    symlinks:
+      $install_to/music:
+        $assets/brokensword1-common/music
     install:
     - base assets
     - speech1
@@ -40,10 +47,38 @@ packages:
       id: 57640
       path: common/Broken Sword Shadow of the Templars/Original
 
+  brokensword1-de-data:
+    langs: [de,en,es,fr,it]
+    provides: brokensword1-data
+    depends:
+    - brokensword1-music
+    symlinks:
+      $install_to/music:
+        $assets/brokensword1-common/music
+    install:
+    - german assets
+    - compacts.clu
+    - general.clu
+    - ireland.clu
+    - maps.clu
+    - paris1.clu
+    - paris2.clu
+    - paris3.clu
+    - paris4.clu
+    - scotland.clu
+    - scripts.clu
+    - spain.clu
+    - syria.clu
+    - train.clu
+    doc:
+    - liesmich.txt?de
+    - handbuch.pdf?de
+    - readme.txt?de
+
   brokensword1-orig-music:
     longname: 'Broken Sword 1 - music'
-    expansion_for: brokensword1-data
-    install_to: $assets/brokensword1
+    provides: brokensword1-music
+    install_to: $assets/brokensword1-common
     better_version: brokensword1-flac-music
     install:
     - music wav
@@ -51,15 +86,15 @@ packages:
 
   brokensword1-flac-music:
     longname: 'Broken Sword 1 - music compressed with FLAC'
-    expansion_for: brokensword1-data
-    install_to: $assets/brokensword1
+    provides: brokensword1-music
+    install_to: $assets/brokensword1-common
     install:
     - music flac
 
-  brokensword1-orig-video:
-    expansion_for: brokensword1-data
+  brokensword1-en-orig-video:
+    expansion_for: brokensword1-en-data
     longname: "Broken Sword 1 - original cutscenes"
-    install_to: $assets/brokensword1/video
+    install_to: $assets/brokensword1-en/video
     install:
     - candle.smk
     - credits.smk
@@ -81,16 +116,57 @@ packages:
     - vulture.smk
     - well.smk
 
+  brokensword1-de-orig-video:
+    expansion_for: brokensword1-de-data
+    longname: "Broken Sword 1 - original cutscenes (German)"
+    install_to: $assets/brokensword1-de/video
+    install:
+    - candle.smk
+    - credits.smk?de
+    - ferrari.smk?de
+    - finale.smk?de
+    - geodrop.smk
+    - grave.smk
+    - history.smk?de
+    - intro.smk?de
+    - ireland.smk
+    - ladder.smk
+    - montfcon.smk
+    - river.smk
+    - sewer.smk
+    - spanish.smk
+    - steps.smk
+    - tapestry.smk
+    - truck.smk
+    - vulture.smk
+    - well.smk
+
 files:
   # different versions in smackslo/ and smackshigh/
   credits.smk:
     distinctive_name: false
+  credits.smk?de:
+    alternatives:
+      - credits.smk?de_hi
+      - credits.smk?de_lo
   ferrari.smk:
     distinctive_name: false
+  ferrari.smk?de:
+    alternatives:
+      - ferrari.smk?de_hi
+      - ferrari.smk?de_lo
   finale.smk:
     distinctive_name: false
+  finale.smk?de:
+    alternatives:
+      - finale.smk?de_hi
+      - finale.smk?de_lo
   intro.smk:
     distinctive_name: false
+  intro.smk?de:
+    alternatives:
+      - intro.smk?de_hi
+      - intro.smk?de_lo
   ireland.smk:
     alternatives:
       - ireland.smk?hi
@@ -116,6 +192,9 @@ files:
   speech1.clu:
     install_as: speech/speech1.clu
     look_for: [speech.clu,speech1.clu]
+  speech1.clu?de:
+    install_as: speech/speech1.clu
+    look_for: [speech.clu,speech1.clu]
   speech1.clf:
     install_as: speech/speech1.clf
 
@@ -125,6 +204,9 @@ files:
     - speech2.clf
     install_as: $alternative
   speech2.clu:
+    install_as: speech/speech2.clu
+    look_for: [speech.clu,speech2.clu]
+  speech2.clu?de:
     install_as: speech/speech2.clu
     look_for: [speech.clu,speech2.clu]
   speech2.clf:
@@ -188,6 +270,9 @@ groups:
     1108450   aaabf7e11ef44b2450a7d17b280358af music/2m29.wav?cd2
     6095439   df0ec2b7cde59d71bb2908d12cdc062d manual.pdf
     15751     bc9f6b5401ffc288ffb2581238680885 readme.txt
+    21360     90cebe77b6e9df3346b4a5123a717645 readme.txt?de
+    21360     90cebe77b6e9df3346b4a5123a717645 liesmich.txt?de
+    2405817   b8eab6219d507d325b01eacb110aea42 handbuch.pdf?de
 
   base assets: |
     14011396  62337167c67fada0d0689e0e45584ac5 ireland.clu
@@ -197,6 +282,12 @@ groups:
     13466367  bfe0e1020272e9ce639981de909826c1 paris4.clu
     17354333  2595fd92d91bbaa604a820b9bf6d20ad syria.clu
     8247053   d3df148f058f4280e6166c8649aa5a1c train.clu
+
+  german assets: |
+    341542604 0468bf91a7dfd220fb662aa7e5846b98 speech1.clu?de
+    340035388 1b4a64d3af5b24d200d8d418affda481 speech2.clu?de
+    58916     317aedb4eb8271ce8e88087d3c5fa4e2 swordres.rif?de
+    2705446   162de9c9d894cc2430e4ae3f3d353f52 text.clu?de
 
   cd: |
     200852    7072952037a5e240c868d441ca4a6da9 compacts.clu?cd
@@ -221,12 +312,21 @@ groups:
   original videos: |
     1199032   0a82d2a778daecd481c08d3561a68961 candle.smk
     16315740  194c0853c1bf17643486eb0b6dd2dfa7 credits.smk
+    17795408  f8b9dc9171fe35152233aa10c1e2800d credits.smk?de_hi
+    12834132  8599c2e7c6814c8c1a373fff30b39f49 credits.smk?de_lo
     4191376   4667ab2fe6392ace5670c16a197f156d ferrari.smk
+    4190776   dbe930bffe0db82a7df82bb6863ea3fd ferrari.smk?de_hi
+    2968460   c43cb74ca77fef2ae89214591665902d ferrari.smk?de_lo
     3513540   314720bbf8e53851d5f24e261a1f26ff finale.smk
+    3472804   a0fe3df5e3f2ce612b32655145760f7c finale.smk?de_hi
+    2665768   2bf3f8f8d022138294b6e672cdbf43ac finale.smk?de_lo
     293244    19208187cfd38da7db5d786353374a66 geodrop.smk
     879560    cb488c18ad7275e8b1521296f4cce560 grave.smk
     3382800   23f74e7408e45f86978119a1e97947ef history.smk
+    3450080   93c91e6f62c7462755931fe3452f9cd3 history.smk?de
     13233268  1534a2a18783d7bbefe020bb2a7821a9 intro.smk
+    13281776  e482549156cdbb2aa641f4370a47a2d9 intro.smk?de_hi
+    10558632  93247a880213a050f7eefc3bc2b9643c intro.smk?de_lo
     1543716   bd7492d06bcf95b6773fdfb8c8d8140b ireland.smk?hi
     1037184   99637f7d227bc2bc712f767ba2d3f104 ireland.smk?lo
     1232800   a47ce38bdf4c492a1d7999f8cb6daf09 ladder.smk
@@ -754,18 +854,29 @@ sha1sums: |
   40e00051ccec2a728da2d93bece5bac1a9139abd compacts.clu?cd
   251ee86b352e3a6fc092d7069ad95b0ea6767c49 compacts.clu?steam
   1662fe7d3004a99f547e5fefe504de687856e16a credits.smk
+  3110edd76e333ebba263adc2861b304182697bda credits.smk?de_hi
+  a52a17b51b85324279664012b3aa6e1528810d7c credits.smk?de_lo
   00836a22c5134c859b14d0990c9c2e43cf173b4e ferrari.smk
+  52531bb0862eeec3a0e4711b6fa30fe76fd84eed ferrari.smk?de_hi
+  227cf637155fefea83f234e7b8f70cbdecd1b6fb ferrari.smk?de_lo
   4039edad567b3773a67932734f7b0abba455f24c finale.smk
+  894d8a5549590bea4c202f4bdb3aaabe7f25225b finale.smk?de_hi
+  71871892f8b929278d72666108b4036dde8b156a finale.smk?de_lo
   68be4f0ff45806616d1c5409898695cff75c3790 general.clu?cd
   3735f5a78835e0705795065238b30d045c48bbd5 general.clu?steam
   fb0f67a6ac4a3ea7b75dc2686b62a7bb39b09342 geodrop.smk
   25753fa246f7f3af9401eefeca95b70b23c48bc2 grave.smk
+  ab7865841d0836b5d2388dd58d3a8116235ecefb handbuch.pdf?de
   8e3dd28617c302536960e27b05cd35cfc50bd529 history.smk
+  23846d7bb18e6a143a95bfe8ad989c74b5e49b94 history.smk?de
   2840087e2353d595d59742f21a21da016c9cb723 intro.smk
+  e7382a6cdbe09f01f92fde8db32a34bd59e43ac1 intro.smk?de_hi
+  518326fc420bd23af72d58d3c093462a81ae61ce intro.smk?de_lo
   72edaabbb95ac93c9c21a3b71ccbdbeb41642ee4 ireland.clu
   c54c7a3ca1eedad281e2aaed0fb856f650469bb2 ireland.smk?hi
   f1bc026689adbe4bbc9b555ebd1a4c4328662dc2 ireland.smk?lo
   038f6dad0f3d20218eceb769ac828398c074fcf6 ladder.smk
+  78b15c05c0f29592037afac0f5e545a6d61c2787 liesmich.txt?de
   1cc60b0ab2dd97edca35d6ff9ab623b649930635 manual.pdf
   77c938bd7ad487aee2bfe80ec377601feeba791a maps.clu
   c2f55545b0e1d06b004c921064740ead1b9a7770 montfcon.smk
@@ -1279,6 +1390,7 @@ sha1sums: |
   65a351c87e29a72a43066b25e5baf02b08353fe8 paris3.clu
   716c75922830cc6c07ef29dcb841137d9670d70a paris4.clu
   202d48dbad1900e32afb2296e205f1ded771877b readme.txt
+  78b15c05c0f29592037afac0f5e545a6d61c2787 readme.txt?de
   a346784b2939b7963280da9642776657e36934bf river.smk
   a5b22bb49b5ee7aee3cf8c49ad8f77929f0caf80 scotland.clu?cd
   264c6178e6d8f7f28854a5b08e38488a1bfa0398 scotland.clu?steam
@@ -1290,15 +1402,19 @@ sha1sums: |
   3b2a2de70ff6a595b82218a31f051e3725a11440 spanish.smk
   ee91174587016019242a3df649deddea02ae450e speech1.clf
   40921d4ebb4160b4d55f018bff15d96a99bb5c17 speech1.clu
+  6d23eb9e280c5d1f43254d876ff229e68972ed20 speech1.clu?de
   7812011060f5320adb29d48243b7b516c2d7276a speech2.clf
   accb12d57b5ce5d21c07a09158bca94b63b54ca9 speech2.clu
+  696cd3b182d48131592f7a82a2967eb3bbe85aec speech2.clu?de
   8d41a412d55f86467d6e7e709f8654fa9c220a16 steps.smk
   baddca4dc1d6e7cfba6dde2ab22a99a2e439ebb3 swordres.rif?cd
+  43e0aa6b1bbfaa86a556d20632d0a23897a74326 swordres.rif?de
   5b428d6dc92f7b63d198187d87731456bfbca23c swordres.rif?steam
   63103b748ca718f80863392253b76811e962dcf6 syria.clu
   41b0e79a4ac872ffa26dcf9ed993a1b4fbaa3c16 tapestry.smk?hi
   f268e42d264854bf15a60083267e760b507906d8 tapestry.smk?lo
   055f0512cdb7e004bc747335da3e47e7249207b4 text.clu?cd
+  65ded8a4d339408b2e4be6954d2983d381096865 text.clu?de
   dd9192944a87dcb7d8ecf7aac4d86517b543ad06 text.clu?steam
   10dfd7a8f02e56778871e33e45e6ab14ad672f7c train.clu
   40aef992757d8a4bf44319b9955ed0151b60e3ca truck.smk?hi
@@ -1310,13 +1426,24 @@ sha1sums: |
 sha256sums: |
   5a8149d87ada6f4730996e3109c940128bce6b1ecddf8c51c0570949f8725ee6 candle.smk
   ab877b8c8affd4bb7d0700965ea1b3f7ac5bf224b4a98ef859c0cb7137be1bc8 compacts.clu?steam
+  df60c7c83e7e47887094e22c1753907200983427c062529b533a5694a3b20485 credits.smk?de_hi
+  c4838f8d71e3eb22e710028583e543b1694e2300fa287f1f91293e62b9f8aec2 credits.smk?de_lo
+  db6a935022eb5b3b0df69ab7e3a1daabda7f8bb65e9545a1ffa647cbbbf43e88 ferrari.smk?de_hi
+  95c66a54f95dec26fb8f60f9c7071548b1bc567a5a7350a0fd8b10bb5523cc48 ferrari.smk?de_lo
+  af1d750a16630f0659973d0039c361b224de4560734abdde7e8d6cf66bc6dc40 finale.smk?de_hi
+  494259ffd0921f3e4069294fa904b8a31a646ac1f35eb05a8d0181306c96ff61 finale.smk?de_lo
   47da32bab2732d6fd38661aeb9cd3dfecaac6483287001678c04b9aad046c0d9 general.clu?steam
   4ae563a8ec9126876cd2c0e8f5b9445b230d5d1462f491a3febbd5032d199688 geodrop.smk
   6a999145bbbe5af4d3ac6843776c2addf2dce62769aaa8602ba90a916c383d25 grave.smk
+  b58ab385d007bbe0bc44700f3c36cbd59fdffaf897b77faed2f0fa32ffdc06be handbuch.pdf?de
+  6ff0fc6abb4a5eb6f4336f2bb7104217f55c75297095a11ae06ee27db262e972 history.smk?de
+  dd2ab9b76d656814256015b0706b2a93fba46fb36f04b784d4177eacdbcbff1d intro.smk?de_hi
+  50758b921c8e0afb54019a8d84a2125ee2cfb701f7dfaf9f6e5adf6e72d2f25a intro.smk?de_lo
   707bf64fbaf936e316d12fd38fda1851d81c256706ab87ba42a7eb118944c9ee ireland.clu
   a50cd50af32e971c2edc5ae75058532b455bf1cfa23ce8af26041061577552f4 ireland.smk?hi
   ce3d8aa5606e13b3347ff5872ff7eff29f8aa5789636f748c918834a51304ebe ireland.smk?lo
   23e024264039cabe70a37ab21923eb3f16af2d5a3c74a0d4ff5bda712a54aa69 ladder.smk
+  38c91bd8f7f277b495e435466d65143ac055cc9d30e0c6faac26b38439cec8e7 liesmich.txt?de
   5e7f1314bcc87f9ec8fbe930186f41c1e7482e8b35f82921b271645694cd45a4 maps.clu
   0f64bc3b8249e818852c184d8f6c5d2f094531cfbd5b7ac4d5581ec9ef628265 montfcon.smk
   9654c60544ee2a109e19bc8b31c1f44d957edb0102e27f8f05330940e2828534 music/1m2.wav
@@ -1576,16 +1703,21 @@ sha256sums: |
   a00c9c433736ace60cb88411e1e64048c21d04aea649798d93835cb2a6b90540 paris2.clu?steam
   11f174fe9dde72bee1dd61bbd2203a760aa7d605a9c606d92d7cfabe0e10b56d paris3.clu
   6686dbc4d69f01c06580e3a4658d257d154c2260aa87357af85c5e7dc0d63d95 paris4.clu
+  38c91bd8f7f277b495e435466d65143ac055cc9d30e0c6faac26b38439cec8e7 readme.txt?de
   21b2ac94cabd56c8eb2a3ff653447c0462e13edabf24c3ae5b2933b1c300a566 river.smk
   ae26a17153f2097332593d24b68796d897605c166db53cec95f48c321615e3c9 scotland.clu?steam
   830afc7a00650559e6fa858166ed42e86e47139d58aff18c7dcb1aeca8f002f6 scripts.clu?steam
   1f9366b897d8d02e39c67e410337384a09d9e28fa8675b6be41a87e6be451d5f sewer.smk
   01bc719647a6fa4d600bde33b8976c08554d6fabd3fb256ba8eedd56e4c41ca8 spain.clu?steam
   4f5eb3c57c59aa870084fdb567eb1643af4d6f1e2ea89c4fc49739dd40295647 spanish.smk
+  46bdcc2d8e2ae02ac92072c8dee5606369ab7281ad6ec414d47101ed8fef7416 speech1.clu?de
+  3ea126e833c4e9188b47402a002c8806a34bbf7e7c1cab38e2a290329277817e speech2.clu?de
   03f7c5d5aa8538acb34b8eb962e3fcc82c2803f3f346af56ef1252a4b5d781a8 steps.smk
+  663b48f7321a4a0214baca5f59118fbbc493a15bf99b64ea23581df79a594daf swordres.rif?de
   e920debbf074e71ef6f03fadb0624e7137d5c8f50711b655b161dfef5ff7527c syria.clu
   3728afa7ad144c9a5a9869edcba41c62e64f3f010becd1f4a7de29b8b176be64 tapestry.smk?hi
   9e72f5048046e4beb2997ebd188886c356642b6c0e688e6ac0ec4332c72eabdc tapestry.smk?lo
+  6c65d07f8d1bbd1bccebbe0c7570b465e98418328982d03bd4a829c8d7b75aac text.clu?de
   cbc801397c4c373992421a8576725be9c5743f6435585df835a6f5cc4977629f train.clu
   b1ba91d8aca4508969aedadda84cd250ad3a1e644b31884e77bed57f5f9da10c truck.smk?hi
   655856a4945c09915e3643f69c78ced0ac0a2cf3e572f1b740ecd23a5d551752 truck.smk?lo
