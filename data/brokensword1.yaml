@@ -13,7 +13,7 @@ help_text: |
   As stated in README [1], video cutscenes were not available
   in all releases, but replacement videos are provided on the ScummVM website.
 
-  [1] https://github.com/scummvm/scummvm/blob/master/README §3.8
+  [1] https://github.com/scummvm/scummvm/blob/83acea8c0d635d09454827118db3c47d6238d209/README#L615-L704
   [2] http://www.scummvm.org/games/#sword1
 
 packages:
