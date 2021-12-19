@@ -281,6 +281,13 @@ files:
   music/2m29.wav?cd2:
     look_for: [music/2m29.wav]
 
+  sword1_dxa_cutscenes.zip:
+    download: https://downloads.scummvm.org/frs/extras/Broken%20Sword%20I%20and%20II/Sword1_DXA_Cutscenes.zip
+    unpack:
+      format: zip
+    provides:
+    - dxa videos
+
   # GOG.com installer (Linux)
   gog_broken_sword_the_shadow_of_the_templars_2.0.0.4.sh:
     unpack:
@@ -321,6 +328,7 @@ groups:
   default: |
     316026042 d326a04e32610549960b6b0a67779c81 gog_broken_sword_the_shadow_of_the_templars_2.0.0.4.sh
     289582528 5cf9d125157baa671725e1ec0c281ed2 setup_broken_sword1_2.0.0.8.exe
+    61369610  e2b2b8cfbdee2a4d8626a131c968f3bd sword1_dxa_cutscenes.zip
     348216568 2a36888b6b45cbb945dd45b1aecf02a3 speech1.clu
     239164273 71786b786e8299e282315ca726cc6faa speech1.clf
     82432245  f673b0d8cc6b94d74f666ef0c9f615e5 speech1.clv
@@ -2046,6 +2054,7 @@ sha1sums: |
   e95435bb07f2df0b53d4d364a0980cae622c4243 steps.dxa
   e8ad7ccfa6106eb4ac8c3f237182e61de4f95ff6 steps.fla
   8d41a412d55f86467d6e7e709f8654fa9c220a16 steps.smk
+  4d86afc16324510c2bd10d659407a4f9d306f22e sword1_dxa_cutscenes.zip
   baddca4dc1d6e7cfba6dde2ab22a99a2e439ebb3 swordres.rif?cd
   43e0aa6b1bbfaa86a556d20632d0a23897a74326 swordres.rif?de
   5b428d6dc92f7b63d198187d87731456bfbca23c swordres.rif?steam
@@ -2645,6 +2654,7 @@ sha256sums: |
   611f0e00c5799d42b70df31724b95f6c92cf38e74f482b187260bf4dd9c9bc2a steps.dxa
   15757352ca545e7d8e409d784de35ed0ee5ece66a4933855d06e815a3f404e3b steps.fla
   03f7c5d5aa8538acb34b8eb962e3fcc82c2803f3f346af56ef1252a4b5d781a8 steps.smk
+  97fc7ac3f63128b863a105f4c469f083ec2b0dc5dfac310ec2c5fea1f2a02e02 sword1_dxa_cutscenes.zip
   663b48f7321a4a0214baca5f59118fbbc493a15bf99b64ea23581df79a594daf swordres.rif?de
   e920debbf074e71ef6f03fadb0624e7137d5c8f50711b655b161dfef5ff7527c syria.clu
   21ea1d6b85a243ac0e19d4ea769e4ad60ae461449e628f5ec8bbee05b63febcf tapestry.dxa
