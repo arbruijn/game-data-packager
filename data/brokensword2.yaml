@@ -4,18 +4,20 @@ copyright: © 1997 Revolution Software
 plugin: scummvm_common
 gameid: sword2
 wiki: Broken_Sword_2
+disks: 2
 franchise: Broken Sword
 
 packages:
-  brokensword2-demo-data:
-    demo_for: brokensword2-data
+  brokensword2-demo-en-data:
+    demo_for: brokensword2-en-data
     gameid: sword2demo
     install:
     - demo
     optional:
     - demo smk
 
-  brokensword2-data:
+  brokensword2-en-data:
+    provides: brokensword2-data
     steam:
       id: 33600
       path: common/Broken Sword 2/Original
@@ -30,22 +32,79 @@ packages:
     license:
     - End User License Agreement.txt?gog
 
-  brokensword2-dxa-video:
-    expansion_for: brokensword2-data
+  brokensword2-de-data:
+    provides: brokensword2-data
+    install:
+    - carib1.clu
+    - carib2.clu
+    - carib3.clu
+    - cd.inf
+    - cluster.tab
+    - credits.bmp
+    - credits.clu?de
+    - docks.clu
+    - font.clu
+    - general.clu
+    - jungle.clu
+    - music1.clu
+    - music2.clu
+    - paris.clu
+    - players.clu
+    - pyramid1.clu
+    - pyramid2.clu
+    - quaramon.clu
+    - resource.inf
+    - resource.tab
+    - scripts.clu
+    - speech1.clu?de
+    - speech2.clu?de
+    - startup.inf
+    - text.clu?de
+    - warehous.clu
+    doc:
+    - handbuch.pdf?de
+    - liesmich.txt?de
+    - readme.txt?de
+
+  brokensword2-en-dxa-video:
+    expansion_for: brokensword2-en-data
     longname: "Broken Sword 2 - compressed cutscenes"
-    install_to: $assets/brokensword2
+    install_to: $assets/brokensword2-en
     install:
     - DXA videos
     better_versions:
       # if we assume "more canonical" means "better"...
-      - brokensword2-orig-video
+      - brokensword2-en-orig-video
 
-  brokensword2-orig-video:
-    expansion_for: brokensword2-data
+  brokensword2-en-orig-video:
+    expansion_for: brokensword2-en-data
     longname: "Broken Sword 2 - original cutscenes"
-    install_to: $assets/brokensword2
+    install_to: $assets/brokensword2-en
     install:
     - SMK videos
+
+  brokensword2-de-orig-video:
+    expansion_for: brokensword2-de-data
+    longname: "Broken Sword 2 - original cutscenes (German)"
+    install_to: $assets/brokensword2-de
+    install:
+    - carib.smk
+    - escape.smk
+    - eye.smk
+    - guard.smk
+    - finale.smk
+    - intro.smk?de
+    - jungle.smk
+    - museum.smk
+    - pablo.smk
+    - pyramid.smk
+    - quaram.smk
+    - river.smk
+    - sailing.smk
+    - shaman.smk
+    - stone1.smk
+    - stone2.smk
+    - stone3.smk
 
 files:
   bs2-demo.zip:
@@ -97,10 +156,25 @@ files:
       - speech.clu
       - speech1.clu
 
+  speech1.clu?de:
+    look_for:
+      - speech.clu
+      - speech1.clu
+
   speech2.clu:
     look_for:
       - speech.clu
       - speech2.clu
+
+  speech2.clu?de:
+    look_for:
+      - speech.clu
+      - speech2.clu
+
+  credits.clu?de:
+    alternatives:
+      - credits.clu?de_cd1
+      - credits.clu?de_cd2
 
   Sword2_DXA_Cutscenes.zip:
     download: https://www.scummvm.org/frs/extras/Broken%20Sword%20I%20and%20II/Sword2_DXA_Cutscenes.zip
@@ -183,6 +257,18 @@ groups:
       304968    21211f4d5fd1e3a41878adf118fb6fb0 text.clu
       26819225  117fa4b2d7770a399a73cd8d6dd2cb2b warehous.clu
 
+  german data:
+    group_members: |
+      6043      2d38794a750f19cfb444f48427e6b21d credits.clu?de_cd1
+      6044      3ae64272609b48504eaf65731afed270 credits.clu?de_cd2
+      35881184  b9ffaefdc62090b54434a167df3fe22b handbuch.pdf?de
+      38461524  de237e3bd9ce2ad5773b1e9e20ab4533 intro.smk?de
+      19504     519a8b4d3997ef34fc0647f2680a5bc0 liesmich.txt?de
+      19504     519a8b4d3997ef34fc0647f2680a5bc0 readme.txt?de
+      181309039 b5051b302ca169b32c7c9f3d7a2e3163 speech1.clu?de
+      212818647 84ee287e9e20d2cb98bcc83b13427549 speech2.clu?de
+      556961    5348a2df445fde479a6b38bb9acdddc1 text.clu?de
+
   DXA videos:
     group_members: |
       826474    dba41ea05837cbcb68ce56b8b8cfff94 Guard.dxa
@@ -241,6 +327,8 @@ sha1sums: |
   b51b0069a0deb71c4ffa3ea5de0242f16b2bcde0 cluster.tab
   7eb6d01dfe6f03c9474a176ebb0973a54b15d6aa credits.bmp
   28041e2bd8e6da8da9e49d7526ca6911f600bc92 credits.clu
+  a194e138561b765748ef9c062d60059bc622d1fc credits.clu?de_cd1
+  588976333a888891da8f65a24669dfc41f158f69 credits.clu?de_cd2
   bce4e3bb6d69bce9b3e75a118c751754d85e96d6 demo.smk
   80d27a6129892b89396f7c9f1ed934b5509236ac demo.smk?BS_DEMO
   4d105b5dce965fdcf3e4c1b56f0a1bab9833a794 docks.clu
@@ -261,13 +349,16 @@ sha1sums: |
   71ea21d33068ebcebb684a2e84caf7d462c9982a Guard.dxa
   5dbdb98cab5a5f9f0e0f522865c735c28f875279 Guard.fla
   c7d37c2056564000c5c95d1c1586f1ad122fd6cc guard.smk
+  b30be9303594d9055254a009555f7eafb93f470d handbuch.pdf?de
   d849d4b7c5cfc8bf8c5bd5f5ca7a1427969bf001 intro.dxa
   ec21f1ebb5f1900062e900e2ffa02c17514cb31a intro.fla
   a7b30b0750f378b9887c083590b7faaf003649b0 intro.smk
+  80da73a11d7ffe45f614d46f9a4d89a0b2567e15 intro.smk?de
   fcc2fbaff0712c5a00f91236676d8b065f317dc9 jungle.clu
   fd1db8810a80a5449876cc469e57dcc637560ae5 jungle.dxa
   1da740e23d04323cf6cb8d7487469994515980cb jungle.fla
   ce282289055930f05a0606641910272d322429a5 jungle.smk
+  c63b40ae8082552babf2981c5a93f97e8bac7c8b liesmich.txt?de
   605f5e2e5e55d4fdc0362184e809ab9073bf489d manual.pdf?gog
   66db307978a31b483c57753071f3b141a1755a1d manual.pdf?sold-out
   c63590d99b749faf86eed8cb663fbebd7922b123 Museum.dxa
@@ -289,6 +380,7 @@ sha1sums: |
   c9f0b3a4ae27512d2a2aad23c97739ca7bda0fa9 Quaram.fla
   ed82b5d6ea3854c8f956dbf98899381eb33c3671 quaramon.clu
   97c34d016d961daa5176f5b74e7487045250e813 quaram.smk
+  c63b40ae8082552babf2981c5a93f97e8bac7c8b readme.txt?de
   5eca4c521057e5fbb7a51890173dbf827b0fe338 resource.inf
   2b7968c91bc7478708bc0ce4be72e5d2b71ff74e resource.tab
   8655a5d4d493ab4c26dd5bc0caa06cd36c4e5713 resource.tab?demo
@@ -305,7 +397,9 @@ sha1sums: |
   2b641f127c8cb8858e7659943aa17782c9fb038f shaman.fla
   d08f3901bbc9865acf11e0dba46ea6cb75479aa5 shaman.smk
   f9177e53e7a3a05eb49b64a032cad26d28de14e6 speech1.clu
+  b2e528768833204ffd030e6f45a2b5a78b974604 speech1.clu?de
   3163c712be2450aa2fc7c9db5cf54f2d724254fd speech2.clu
+  4c49d4adc55ea8724a3f329060a62b5afb76cb4f speech2.clu?de
   a09eea025c8823067426d22875cf031ab146dcc8 startup.inf
   d5663741977b586127583f143c13adfafc9f701e Stone1.dxa
   a953da236dc2cd00839ba5233c7365a9122da34b stone1.smk
@@ -317,6 +411,7 @@ sha1sums: |
   d9e97f75bbddf692fa3d66f73a6d2422ec3be40b stone3.smk
   a89dd122150aa2c1d158e045134cedf6fe5b0983 Sword2_DXA_Cutscenes.zip
   9382297b6c1fabaf89afb39c6ae8b26e0c80927f text.clu
+  1d430795b36caf3c246e70f5b3db07e715f69db7 text.clu?de
   7383ce5a8e829e269dd05f84ba409776f9aa51cb warehous.clu
 
 sha256sums: |
@@ -332,6 +427,8 @@ sha256sums: |
   9b8e58f0435351b3450406c3120e8a6b3c4191d54556217257f50a8e3bdff326 cluster.tab
   5b19737b4b10b64514723338e652ca9ace1eb46cb6a4e5e44e6f055cc9e38909 credits.bmp
   9ef5b3aa88384963a55f31628902cdeab80a3a585f412a77fd96d087799c5f22 credits.clu
+  0169780c7561344042cd6ac7e8842a596607d09949a81e9274b66f980dbb8a58 credits.clu?de_cd1
+  36a0eb13a88efc642e1faafd70d26d3a46f91f9ba2fb1ca69670b6ff0603e9b9 credits.clu?de_cd2
   488f203b42b174a4faccb721fa54b0e3a4db2ba2332479700b518a23fd53330c demo.smk
   be60144eb476b74102f552a3655f1c0901e31ac87c0d80213561254247b0f08d demo.smk?BS_DEMO
   65df621265966bab1847445d98fafd094748b0d51ef644f1005ed3deee44705d docks.clu
@@ -352,13 +449,16 @@ sha256sums: |
   419e3dab3da632eac51706d7d92f9b38a5585b659459a44f7ba94462b6eff5a3 Guard.dxa
   d28965acce95ef5c5c78f34d825f8819d25d4e39e7e8b99d4489680f45853fc0 Guard.fla
   e6c1267768412c3c647baf74d1ffc93064eba37a22ed80a34e989e5debad790f guard.smk
+  d6196c0f9b2db261ec83de1f3a60b5efa94ba2bff97584e1da424db3eae298c7 handbuch.pdf?de
   fa7bf09d82c4ef5b364b7c4acf4b290a97a54096437c2134039756c4a794458b intro.dxa
   7174bb0ca12074b260858a82324581021e3985f6d4221462c1a18af6342b65e6 intro.fla
   3d33b5a7a50c3733d70646d0e88b72e04d7c51027a353d359de389d8d6853cfe intro.smk
+  fa95a399b9706e3e2d478b15f394a3a6c0c71347dc0dc39d009047068c7d27ea intro.smk?de
   9e5cc7fa0a15bd1136fd7b715cf66cd8d33555acc166a08e2a0730192b4a6c2d jungle.clu
   f062320805253ace280e861d118898f8b28b220a4005c0e5a71ea7ab6d4b8075 jungle.dxa
   26377bb18fd423f467a374870f357ffd8b3afd59a3f61e6a8a5e908e6505c733 jungle.fla
   803a6adb1630e7f0c1a608a11eab9f36df531c11bd6fe8318025c13b3015970d jungle.smk
+  a5e30fec3a0ac42a4d166d1e8cd562348bece0d3b205a939d19c93313fcc555a liesmich.txt?de
   df39beb02f04fe169665ddad839f6cb2c0ad8c2d3685336a4c00cac8e1b63744 manual.pdf?gog
   ff6c13bae6b7227554055e8ffae627f39a317f599fcff58dcbd094cb38d95f4b manual.pdf?sold-out
   c5e69bac3557c43f4ccb61402a109128d66bd31718a8553961816cea7f4b7673 Museum.dxa
@@ -380,6 +480,7 @@ sha256sums: |
   ac06838aa960c0a6cf102108f726ec1b5136c061bdebeac6ccdd7f56209cf018 Quaram.fla
   a29f6e11da334bb8d44c553294e0f057ed13a540e05b7da8e50a227b347c4582 quaramon.clu
   e3555dcb44c4b67090e8ec59cb4dd8a5528bf555ac5f83061167fdb30f257bed quaram.smk
+  a5e30fec3a0ac42a4d166d1e8cd562348bece0d3b205a939d19c93313fcc555a readme.txt?de
   9ecfdfda592c05f3dc7b8cbe52f6deb872af95c7e66fc2df4e2b82f803121ff1 resource.inf
   90a53d9e1a56caa7cf727cdea68d43bc7bef17814760c6a111532d5cc30af57e resource.tab
   0ae6a1504fb3c1f75cb9df21139db260ac2492f5266add09bc112aeda2918f76 resource.tab?demo
@@ -396,7 +497,9 @@ sha256sums: |
   c5092acaa166489f3d9703570696b5a711036ce5995d9440b67572e0f8239016 shaman.fla
   dd3efc34fd0aff8c929097688967903762da28e43440f76615b439a60515dad0 shaman.smk
   0fe765aac82ab906d2b69f467985f62ea1abe635a6255b5f94522262d14f653a speech1.clu
+  b562ddb5283123423969519be40d66b89d292c0771984c84516aa01a77efdc2e speech1.clu?de
   9c44dbc91075bbaaa183fe9ff7916ffffef9186d7db98bcd9ea82b3b94d87667 speech2.clu
+  68548ab80e52d4cada58c8a11978adaa0dbd753e5d003423d05472b8a47f41f1 speech2.clu?de
   be78e7405f48545dd2352d870d0bc47d21fec461a2379746d8712ec3210f9dea startup.inf
   aff645b2f7832abde69f405426b8da34b0319176c6e24853a7d19292aed010f5 Stone1.dxa
   b66b4337c98e7b4e17b5f51717c24a4ad04cd55fb8af7b83325e7ca6beafdc9a stone1.smk
@@ -408,6 +511,7 @@ sha256sums: |
   9e3290fc5c63fa4b639f8072dd5ae8b3af0a9821b33547ad693e2b98dcf8290c stone3.smk
   8f94c889bcc31e47d0fb477bafa438f6c0a3ae378e6edcebf92e596144b776bb Sword2_DXA_Cutscenes.zip
   d6f563b646eb3f3df0476705e23bb6c793380ca450ab7fc0108b270daa231586 text.clu
+  b3ebd68d8a1da41cbcab83cb8c1ec32d3add99e6c3071091a6642eeffeef9d46 text.clu?de
   9d5cd5d37ff57f54782a7d4d10a0d3216ad7e1acd89a0fc2e54b8cd5a80ff359 warehous.clu
 
 ...
