@@ -1,0 +1,76 @@
+---
+longname: Gemini Rue
+copyright: © 2011 Wadjet Eye Games / Joshua Nuernberger
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+gameid: geminirue
+wiki: Gemini_Rue
+gog:
+  url: gemini_rue
+
+packages:
+  gemini-rue-data:
+    install:
+      - acsetup.cfg
+      - agsgame.dat
+      - audio.vox
+      - German.tra
+      - preload.pcx
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+files:
+  # GOG.com installer (Linux)
+  gog_gemini_rue_2.0.0.3.sh:
+    provides:
+      - acsetup.cfg
+      - agsgame.dat
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - German.tra
+      - preload.pcx
+      - speech.vox
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      249382505 49541b9881a0bd51a5b04d3a6691c78a gog_gemini_rue_2.0.0.3.sh
+
+  assets:
+    group_members: |
+      293       e3788c123a74062525a7cf8128bf13e3 acsetup.cfg
+      62069353  97a539ad514a568993c557a1208f13c5 agsgame.dat
+      65882884  66cb8d2b0368e8544a8108d4b2f3f7be audio.vox
+      591883    c67c8879c9d4b9f346025ae905d914cd German.tra
+      7448      a914dbbb42e9bde3986c05d4d6f63a20 preload.pcx
+      152149420 eedddcda0faeb8cb79b7bdee3d40e043 speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+    license: true
+
+sha1sums: |
+  044c081dd2d01be3fd43a4a0ec2c9dc7ba83d0b7 acsetup.cfg
+  488a9d263a373f226c7ce105de98d6835f490ed1 agsgame.dat
+  bd43c85d290503ae5227e2c7d5bba985d3414da9 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  2a58a0b3e1e6711267de5d49cc233ff177947760 German.tra
+  7591d37ceb8b25e012d1460bd60c9539aa1c282f gog_gemini_rue_2.0.0.3.sh
+  9cc70333c15ea90062cf757259a9d9e0c87b1316 preload.pcx
+  12ac681a1b2ff26e1c6d43c6c9af5e02ed3a510a speech.vox
+
+sha256sums: |
+  b88c1653e8c7c4104f96a386f82fd65ae59f930b44237993877af35650de4c82 acsetup.cfg
+  69654b40358294df6175ae2af4c2b0a24ba78accd17641ec90e70db119f4e0a9 agsgame.dat
+  c0264202e39adc997a2b55e878836e6120cf0c75178ee53cf3e8133693182c13 audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  c085d8f678e8acac2d3a22b62af6b55ca6657d02602b6852a2c82727b68d0c6d German.tra
+  a3c3aa779f3e0933eaa1c1f4d7c8dda03d8b0cca1580ca375c105820d0ec310d gog_gemini_rue_2.0.0.3.sh
+  0ce5af5881ac73252015d4b41a8b238ce42bd39b5576c195b12a4af086c8c0f1 preload.pcx
+  5961862a03d62c27f6df4381cabe1047023600a38ea2639a969970ad7819fd32 speech.vox
+
+...
