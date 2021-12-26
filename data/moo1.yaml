@@ -1,0 +1,89 @@
+---
+longname: "Master Of Orion"
+franchise: "Master Of Orion"
+copyright: "© 1993 Simtex"
+engine: 1oom
+
+packages:
+  master-of-orion-data:
+    install:
+    - assets
+
+groups:
+  assets:
+    group_members: |
+      326083    a46e6ad9e8cc23893da78467d8a29e28 backgrnd.lbx
+      175728    fd8612f703c57d680385abdca17105d1 colonies.lbx
+      278398    ad4603e8a311e347a65e4d361573046a council.lbx
+      48830     64984d5a57c7cf0f977233c06e5047ee design.lbx
+      243746    e5fc3f6f1c54765df64635922d3c136a diplomat.lbx
+      440746    95d07952c2e00f5b54e195e213fd10ab embassy.lbx
+      31348     1acbba8b9b9fdd613332007e8243d341 eventmsg.lbx
+      4664      aa75c8712b36826b12456fe677c08b54 firing.lbx
+      73636     90185afbfee99bd0880975607e540906 fonts.lbx
+      61668     7b6bdb4d3473bf4c92728c322cf6d990 help.lbx
+      1859531   bb67559b324a39c08b8499f6b644c72c intro.lbx
+      1162795   9d2939f54fd0afd598540ee6cff38702 intro2.lbx
+      115133    231249611c30549de45832c3ea3b7950 introsnd.lbx
+      1273514   da2821237a1a6fc5e1c815165b4798ab landing.lbx
+      12894     4783bf2a2a80d2271a8b765860c6d42d missile.lbx
+      104646    895a69c82771681d7f03a464387503f5 music.lbx
+      1748      c5a389047b06046edeb3b88a52cf0ccf names.lbx
+      17668     cf760ca4317576017b2e639f90723966 nebula.lbx
+      136230    24c92d46fa767d44ce547e7b04bfc1c2 newscast.lbx
+      37532     468dece5e73d06e1b6b548f86fcde51d planets.lbx
+      1172      d31ec5e7cbdbbddb5e35ce9db38fa309 reqd.lbx
+      64820     690ab296de5d0bce8436fa5174bb7048 research.lbx
+      15923     0756b968b1f10179571360aac2f6b302 screens.lbx
+      48014     7af514d3126245a4dc8a15712eed7fa5 ships.lbx
+      48483     6eba05956be3ed6f5139bd6638920a26 ships2.lbx
+      183011    f3533498a2a5052ec6431f74a987a649 snddrv.lbx
+      355385    7bb71fb62fba0fef557d37ee054bbcc9 soundfx.lbx
+      77134     db4deda97ad23b8107762cb169f7eae0 space.lbx
+      834214    d2e2fa83b239ca1218f205bbe965ebea spies.lbx
+      220383    59200e5ea204447bf680e681ad405b9a starmap.lbx
+      870055    6f41a8fd1f736a2eba6a1ee4c1536378 starview.lbx
+      266857    ee9ab3ed71a6d70d614fa3a8cb857da6 techno.lbx
+      8887      d2bb2f627bde3ca9b7260f9961d98c6e v11.lbx
+      490093    581424657fc5427ad654405c6a1d03e7 vortex.lbx
+      1045576   c0399f0c67473874d944aebf1a5dfc88 winlose.lbx
+
+      .211008   b3d04fca9a7714bd92178b98c0119bc0 orion.exe
+
+sha1sums: |
+  e3f3dbb5a5864c45be7bc552bb39902fe896dea7 backgrnd.lbx
+  f6675f3c029eb24fab0ea9f10f443402e7f46edd colonies.lbx
+  c4e0d198a4300ba48939e1ea43b78cdfb3758d0e council.lbx
+  2ff359bc1eeead00d2315ae07572a7de0fda975a design.lbx
+  aff2432417953659b9c7249e51f9a849c1098a24 diplomat.lbx
+  c10d37abc3c67a9df3ed7d319b1aa720d7943829 embassy.lbx
+  5d4f03d20d2e43c15c2c0824f266d1c366f1f861 eventmsg.lbx
+  86f779934647cce9aa089747d78ad5473fbbb511 firing.lbx
+  f791d3e757e04c032d1966816e2bc019b13f75d7 fonts.lbx
+  e45b5581d64d0aa8bc8354c489a9de291c8f0524 help.lbx
+  6db052d6eafcfe6799eab2b16619f6b6f8b98d14 intro.lbx
+  5d76ab87d1a2f20e414d7f5cd325763209a35962 intro2.lbx
+  0780318a25da08503a6daa75f4aea287ffc66e2a introsnd.lbx
+  bfc998d105154e935449b7ae58201dfaac5b58ad landing.lbx
+  5d50b68c9bc9b53c53b5b912667dbc32e857ba90 missile.lbx
+  25091530e9c9ee33b91e5315732dcda4bca5d01e music.lbx
+  b76cdb7e2cd6771ef910abee061c9d4c273f2de1 names.lbx
+  15b59d7b9e78468e736871fd39b8f6f978fc4223 nebula.lbx
+  d083f83e1561e0b600dff7ba2465c6172c129911 newscast.lbx
+  6f4c63dbad1f4c45867fed3fadb5e0610e77e54e planets.lbx
+  6587e5700d1e510eef858294ef85ff73fbd42a78 reqd.lbx
+  7d4810493e4ec59bec0f3ad5ede57f6b13ecb329 research.lbx
+  12eb7860766ad7549ef8a509eee84fc9e61c4aba screens.lbx
+  4788505140d39d7094c3cc65b55c6e144a5eb6bb ships.lbx
+  1ccc67a496066cf9f6ac8a5ead51c080f3e908f4 ships2.lbx
+  e6b665ad4f149615bdaf62483c889b692dac4868 snddrv.lbx
+  6de191fef83f15c183f04867b0af5901b8c10446 soundfx.lbx
+  1e01f2e03b6fbcd73648b6a21d1303d729888620 space.lbx
+  3b1347e63183a4c78e44797596a6b621a0daf7b5 spies.lbx
+  cfb5d181c0bcd57dea9557b69b03a26781d225b3 starmap.lbx
+  e863ef74d28eeb31757c05043992e4af93275b67 starview.lbx
+  e11eb9a4643051ba524dfa0b3f5b1a32b36c84e8 techno.lbx
+  18fa0b2f2e6a73bed7a5c6f4c5ae6af745b32b8b v11.lbx
+  f382f97f51979c2f94e245952b208bdd1d6698f4 vortex.lbx
+  8e833dd6732e801a17415a00e14779156e4eaaa7 winlose.lbx
+...
