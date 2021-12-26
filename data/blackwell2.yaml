@@ -1,0 +1,112 @@
+---
+longname: Blackwell Unbound
+franchise: Blackwell
+copyright: © 2007 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: Blackwell_Unbound
+gog:
+  url: blackwell_bundle
+  game: episode_2_blackwell_unbound
+
+packages:
+  blackwell2-data:
+    install:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - speech.vox?linux
+    license:
+      - End User License Agreement.txt?gog
+
+  blackwell2-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - speech.vox?windows
+      - unbound.001
+      - unbound.002
+      - unbound.exe
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Linux)
+  gog_blackwell_unbound_2.0.0.2.sh:
+    provides:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox?linux
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_blackwell_unbound_2.1.0.12.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - gog_eula.txt
+      - speech.vox?windows
+      - unbound.001
+      - unbound.002
+      - unbound.exe
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      169217290 e694b6638f49535224ed474d3c8ce128 gog_blackwell_unbound_2.0.0.2.sh
+      168449680 3c38b22ee0545f7d00aa3e5eff109ff8 setup_blackwell_unbound_2.1.0.12.exe
+
+  assets:
+    group_members: |
+      57670660  76804f127bf4dd1bcba3ede392408047 ac2game.dat
+      305       5f055d1981f8c278151343e111f91923 acsetup.cfg?linux
+      317       32555ee3a989ed812a2c844eb3b80b80 acsetup.cfg?windows
+      36257084  2705cc6dac7aee10a6a7e1d2addea402 audio.vox
+      121376054 5e1d75630c781a3173bc1fd8ae8b285d speech.vox?linux
+      121376054 31dadc3de22fa67a60d25897c1adfe17 speech.vox?windows
+      41571278  a34ea3277b953bdb1d308a7c53806608 unbound.001
+      3417728   cf24a210dbcfdd1f7b7c7903d8834eea unbound.002
+      14493753  0bf7581428ac83b253f7a0e236c950fc unbound.exe
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  e8b137ae0781ec583452d6de4c32570ab0c9a8e5 ac2game.dat
+  f745dba3d04f92b1fb40e8d7e1bdb3858d12ff7c acsetup.cfg?linux
+  b0cdbd191d6a0feb772da42f356a569370b0da36 acsetup.cfg?windows
+  322cdda3b85bd364e48020445c1eb97dd0e0c235 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  a389e3e10284d18cc7153075e7d8c0059bb0df03 gog_blackwell_unbound_2.0.0.2.sh
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  4fc297d8ef1af9203c59ade2b1f07545d7f6d791 setup_blackwell_unbound_2.1.0.12.exe
+  4084c61601d022c354c07dcf0985cd34cc806feb speech.vox?linux
+  512ce6af51bd8f43efb795d618b0711bc0731472 speech.vox?windows
+  a3f523fcd6b462cb774c28cde25c6368e919dbfc unbound.001
+  8874658922ce1988b4fd4e82f3fe9225f80aae6a unbound.002
+  f4603545734158fc1ce85f041cb35db87cf29e1f unbound.exe
+
+sha256sums: |
+  e89a38d7a88fe7be4ad9d72cd17c536239bd349e39633b17930dc493150d25e7 ac2game.dat
+  ac4a1ad59be36d1752ab0e7516816309ce78fd4feedf7f1b599221610490e51c acsetup.cfg?linux
+  28ae6f78247db9da51ee9bc6fc6bdc59b59efb0626efafacc4ec32d7a6179edc acsetup.cfg?windows
+  ba8bb0a86353a2248220f2a07bfa0a86de1db1a0c67be9ec3f182af9bb4582ce audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  2509feaa6d8565f150204623b6da9e1abfc4a8d54c3004cc32e31f7758084451 gog_blackwell_unbound_2.0.0.2.sh
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  4bbb214cb056f876dc048c65c26f13757925ce10ddfb6823d17061578b0b4e65 setup_blackwell_unbound_2.1.0.12.exe
+  52342cf242930ff85d57c7c967fb7d8e0e322e81fdebd3eed4aff3e5e6ac4542 speech.vox?linux
+  75dabd85202ded171406509bdce1b9234606087057e1ac427f06cfd8191e5384 speech.vox?windows
+  a94f5dff829b86432a81546a42b82113d868f5cf4bb32bb3bd66947e73fe864a unbound.001
+  4bb24f0288e8323341262e763d13b3c6d309b6411bd3075ab124386996eae8b9 unbound.002
+  fa97b22200d240efbb5a7819e744fe370084b00267564001a265071eff867159 unbound.exe
+
+...
