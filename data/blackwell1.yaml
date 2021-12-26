@@ -1,0 +1,114 @@
+---
+longname: The Blackwell Legacy
+franchise: Blackwell
+copyright: © 2006 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: The_Blackwell_Legacy
+gog:
+  url: blackwell_bundle
+  game: episode_1_the_blackwell_legacy
+
+packages:
+  blackwell1-data:
+    install:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - speech.vox?linux
+    license:
+      - End User License Agreement.txt?gog
+    version: '1.7'
+
+  blackwell1-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - blackwell1.001
+      - blackwell1.002
+      - blackwell1.exe
+      - speech.vox?windows
+    license:
+      - gog_eula.txt
+    version: '1.7'
+
+files:
+  # GOG.com installer (Linux)
+  gog_blackwell_legacy_2.0.0.2.sh:
+    provides:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox?linux
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_the_blackwell_legacy_2.1.0.12.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - blackwell1.001
+      - blackwell1.002
+      - blackwell1.exe
+      - gog_eula.txt
+      - speech.vox?windows
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      215538582 f16c09c0ca29b579a0d87c9be7361375 gog_blackwell_legacy_2.0.0.2.sh
+      209183288 dc1aef0fe59815442918f8bf91868eff setup_the_blackwell_legacy_2.1.0.12.exe
+
+  assets:
+    group_members: |
+      64200367  deb6e718304f0792ce692e1a875a0c26 ac2game.dat
+      305       5f055d1981f8c278151343e111f91923 acsetup.cfg?linux
+      334       012276f2d486b3b8ed6fcbbd2cc22f5f acsetup.cfg?windows
+      41666393  368373f776831f7406deeafbd7fbb39d audio.vox
+      42074966  07874961e788f50087581157765023d6 blackwell1.001
+      5118357   f4352e70b834c3b77e87ca5db575ae73 blackwell1.002
+      18822697  a3d7533cf7bd0081f56b161528304934 blackwell1.exe
+      159196017 e0b52e3628049be0a4bf1c7acf2de200 speech.vox?linux
+      159196017 fa796e7a2c8ef7f416b992cd531c75ce speech.vox?windows
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  27a74c145043015a01c483c831e54194da5dd303 ac2game.dat
+  f745dba3d04f92b1fb40e8d7e1bdb3858d12ff7c acsetup.cfg?linux
+  f6aa56430baeceeb2cb0694f28a369a0b8268e19 acsetup.cfg?windows
+  690d632e31dac6e0685701e064e474042ff44738 audio.vox
+  225e9cd18cefb67fb897bbfc6aacbd85c67a333f blackwell1.001
+  e24e6549435944df5ffb2a1262ac1c76d3974c87 blackwell1.002
+  9356204a84105126fb3e912b5a207b95f1d6e22f blackwell1.exe
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  6ab5ba45cdbd8afef12f6b9635f9d33610628c30 gog_blackwell_legacy_2.0.0.2.sh
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  0b8839a3bda9b5e4ec1fc1dc2cb0780b479aa730 setup_the_blackwell_legacy_2.1.0.12.exe
+  bd0415a0f788acb348bd0f00a2b835284e633835 speech.vox?linux
+  36013383fdf4ea05d0e0c54bfeda8c9509f0d0e0 speech.vox?windows
+
+sha256sums: |
+  cc96f864a3dead32c227198ce97ae99769a6cbfd107d539a722cd9faf245de59 ac2game.dat
+  ac4a1ad59be36d1752ab0e7516816309ce78fd4feedf7f1b599221610490e51c acsetup.cfg?linux
+  b5e3442d9c9c0d5e706d28219408d6f2f75914a1dd3f42912ffbff5dbf24238c acsetup.cfg?windows
+  c2d9c33561c5694800bc047cee89e4cb6016368632cd409642b66ec74436276a audio.vox
+  e992767f8bf80f8151145761363e50231a54c963931419522aad152b2c769027 blackwell1.001
+  82d5c06bcd14bd330c56235afff253d3cb32eb7f9561cc83ead616faf4bed41f blackwell1.002
+  f28f48c925f54873a8da8a954df5540825b2d7ca2cbce93900ba73591152e250 blackwell1.exe
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  759e938b46097894b9669b65a31ed2e10ff2f172f0d8b10cc608c38d3c03f8c9 gog_blackwell_legacy_2.0.0.2.sh
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  624dfd71d55481719bfac20d8e39b05a1137a5fc148f059d985981593e5657bb setup_the_blackwell_legacy_2.1.0.12.exe
+  2c26ad380a6b98a7cd0dcf33ff0b08d50af6e4d08bb2149a984837aa6769ad53 speech.vox?linux
+  67431230dbf2b5340dcb082a32c79dd12e0da0d91565ac3da86b79a87c5424f9 speech.vox?windows
+
+...
