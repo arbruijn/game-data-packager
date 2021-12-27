@@ -1,0 +1,65 @@
+---
+longname: Technobabylon
+copyright: © 2015 Wadjet Eye Games / Technocrat Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: Technobabylon
+gog:
+  url: technobabylon
+
+packages:
+  technobabylon-data:
+    install:
+      - acsetup.cfg
+      - audio.vox
+      - speech.vox
+      - technobabylon.exe
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Windows)
+  setup_technobabylon_2.0.0.3.exe:
+    provides:
+      - acsetup.cfg
+      - audio.vox
+      - gog_eula.txt
+      - speech.vox
+      - technobabylon.exe
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      1028781368 8a7d38fcbedcccb9d84197f1a0b394ef setup_technobabylon_2.0.0.3.exe
+
+  assets:
+    group_members: |
+      313       7e639667512c056180917f007f871520 acsetup.cfg
+      202784051 142981b7b5fddee365f8431b80ef8cd5 audio.vox
+      714492649 e45b81f56ab50fc361bd8593be868a57 speech.vox
+      447894701 574f73a94fca8d890d358a878de8662e technobabylon.exe
+
+  licenses:
+    group_members: |
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  5c9ed69e90698309dbe03e99a516aa112530f4ae acsetup.cfg
+  cd57bade7b3ef8c0b38d33bba5a7b31ae49834b5 audio.vox
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  a9c1f41aceaf16686180a65c90855af6ccfa0452 setup_technobabylon_2.0.0.3.exe
+  97351871d589b71139e4fcce9086ada99720ff17 speech.vox
+  db8778d604468e41feed0e5cedbfbff72422f28e technobabylon.exe
+
+sha256sums: |
+  1a28a71ebca451b6cd1f3a7622cf46e2abd5f5d3598014fb55f9ce718afe4669 acsetup.cfg
+  5b2f2678e175b642f0e7b15c1ca70df80d93913abec86998c9c7d2c29052ef51 audio.vox
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  71ed4cd40fd982b2472519886c2e01fb57edcfd45ccc3674cd7bfbe48e61e1f0 setup_technobabylon_2.0.0.3.exe
+  b51531b3173f26c71adba705d1c46dee9e7dbdaa82c836f881814e7f8d5e5078 speech.vox
+  e0be3fd546007a0a2425acf9db0895934591213a5761e169b37e9cfaff192136 technobabylon.exe
+
+...
