@@ -1,0 +1,66 @@
+---
+longname: The Blackwell Epiphany
+franchise: Blackwell
+copyright: © 2014 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: The_Blackwell_Epiphany
+gog:
+  url: the_blackwell_epiphany
+
+packages:
+  blackwell5-data:
+    install:
+      - acsetup.cfg
+      - agsgame.dat
+      - audio.vox
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+files:
+  # GOG.com installer (Linux)
+  gog_blackwell_epiphany_2.0.0.2.sh:
+    provides:
+      - acsetup.cfg
+      - agsgame.dat
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      636157996 058091975ee359d7bc0f9d9848052296 gog_blackwell_epiphany_2.0.0.2.sh
+
+  assets:
+    group_members: |
+      251       39dcfbca5333d1175f56055b7c422da5 acsetup.cfg
+      281849897 b9a2b0c1d00eea55f47490803fefe10d agsgame.dat
+      112131703 b79c0356f7c66959a3c2ccea027a700a audio.vox
+      455678218 0c058401805bb810c2feca4d9ec3fe2c speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+    license: true
+
+sha1sums: |
+  59b116e2214860947860a1ce4b57785e6c939698 acsetup.cfg
+  2f5ad3d6794c078c7d69b72e052d4ad162afbf47 agsgame.dat
+  855cf094a4a209cd3d51198f2e5f97db2665adb0 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  2304f2caffff0ef5b409d02e11f0b12cc9628120 gog_blackwell_epiphany_2.0.0.2.sh
+  9a2edd56eed36162815b8dad4d538a5ec62da24a speech.vox
+
+sha256sums: |
+  b3b5e65661589134efcae6fc21626a1e77319b9514a32a5021b1ab7c60a73544 acsetup.cfg
+  6207d7c26f88cf5f10a9d5d2300c7600c363d4722a73583214bc7e5c56db8eec agsgame.dat
+  b2022ecc0a24400ac56518020259d7593ebc24d48a38bd94f93d7d3a3f9e2843 audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  fb3686995f158af7717176721093a8fc758ded976be764b3f19821d5218e1b21 gog_blackwell_epiphany_2.0.0.2.sh
+  e1c7bd5b4c5d371e71f343c597f30aee1a4d747cf4154c6ff1f2b01e8452b1cd speech.vox
+
+...
