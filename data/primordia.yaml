@@ -1,0 +1,97 @@
+---
+longname: Primordia
+copyright: © 2012 Wadjet Eye Games / Wormwood Studios
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: Primordia
+gog:
+  url: primordia
+
+packages:
+  primordia-data:
+    install:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+  primordia-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - primordia.exe
+      - speech.vox
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Linux)
+  gog_primordia_2.0.0.2.sh:
+    provides:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_primordia_2.1.0.10.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - gog_eula.txt
+      - primordia.exe
+      - speech.vox
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      1142909515 13a17229a3316811492ac3ba099e033a gog_primordia_2.0.0.2.sh
+      1100975144 938438c8c4dc4add060abb9e9524f068 setup_primordia_2.1.0.10.exe
+
+  assets:
+    group_members: |
+      309       ca90e837b46409f058e4b07f0b42a509 acsetup.cfg?linux
+      309       0837bc7b711d7e39c80357a0d1a22cac acsetup.cfg?windows
+      973495830 8cbd4bdd3e7afd5b1ab0b3f7a40a0570 agsgame.dat
+      2862062   15d5826f41446c9d54db393e9554b61c audio.vox
+      973495830 8cbd4bdd3e7afd5b1ab0b3f7a40a0570 primordia.exe
+      514431674 d0b284b93e95760f9475468381666ab1 speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  501aba054c4a57d35d495ebba2b2f17e4cd5d10f acsetup.cfg?linux
+  4141962ca4ea0f5808843a2ff741149db1dceb63 acsetup.cfg?windows
+  5c80913177d77f34dbea5dc7f099a1641667cbf2 agsgame.dat
+  79625ce04c099e83e6c4e13a2b5bd76be7a08df8 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  7b76a4c3e3651e57587d677e73816e1a921c5861 gog_primordia_2.0.0.2.sh
+  5c80913177d77f34dbea5dc7f099a1641667cbf2 primordia.exe
+  b1f631d1e2d782174233dacc529355f36945d1bf setup_primordia_2.1.0.10.exe
+  3094090061780f67c1405188e9a733e5caf6b211 speech.vox
+
+sha256sums: |
+  90eedb85dfac87cffb2d8eb76542442a1b059bc4ba0a13add3f365755a77b2d2 acsetup.cfg?linux
+  1881118ab08c8db61b5e26a2d5f284065bd8d610228d58b005ca64368884c0f3 acsetup.cfg?windows
+  288d047f62fa52a9fbfa5e60ef025dcc8ba04bc3a20238992b499293c247082c agsgame.dat
+  466a92d07e29a87275f419febef747e1a00e96c7636b378cac34f7ae38f85117 audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  0b222ad92ab1e1b0b55b70ac22549def8af2986f93902dab358dc47e226f4e91 gog_primordia_2.0.0.2.sh
+  288d047f62fa52a9fbfa5e60ef025dcc8ba04bc3a20238992b499293c247082c primordia.exe
+  22e5fbba49e53b539978e76faae5eb7b8aabbdaed50a7ca6c0fdfac9908d5b5e setup_primordia_2.1.0.10.exe
+  ad30bb1eb36298018e6fa7d169c5349fecc6c1ba9e73bb004e66d51ec8e684e6 speech.vox
+
+...
