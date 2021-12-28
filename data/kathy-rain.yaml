@@ -1,0 +1,127 @@
+---
+longname: Kathy Rain
+copyright: © 2016 Raw Fury / Clifftop Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+gameid: kathyrain
+wiki: Kathy_Rain
+gog:
+  url: kathy_rain
+
+packages:
+  kathy-rain-data:
+    install:
+      - acsetup.cfg
+      - audio.vox
+      - deutsch.tra
+      - espanol.tra
+      - francais.tra
+      - italiano.tra
+      - kathyrain.exe
+      - polski.tra
+      - speech.vox
+    license:
+      - eula.txt
+      - eula_de-de.txt
+      - eula_en-us.txt
+      - eula_fr-fr.txt
+      - eula_pl-pl.txt
+      - eula_pt-br.txt
+      - eula_ru-ru.txt
+      - eula_zh-hans.txt
+    version: '1.0.4'
+
+files:
+  # GOG.com installer (Windows)
+  setup_kathy_rain_1.0.4_(19094).exe:
+    provides:
+      - acsetup.cfg
+      - audio.vox
+      - deutsch.tra
+      - espanol.tra
+      - eula.txt
+      - eula_de-de.txt
+      - eula_en-us.txt
+      - eula_fr-fr.txt
+      - eula_pl-pl.txt
+      - eula_pt-br.txt
+      - eula_ru-ru.txt
+      - eula_zh-hans.txt
+      - francais.tra
+      - italiano.tra
+      - kathyrain.exe
+      - polski.tra
+      - speech.vox
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      370148888 20c796f2f0f8aa5ddbf171a6713e4e8b setup_kathy_rain_1.0.4_(19094).exe
+
+  assets:
+    group_members: |
+      458       1056d99659d0e69aa0d67c8d74e829f3 acsetup.cfg
+      137052742 073a3595ee6eee6aaeecfbd84f91ab55 audio.vox
+      555677    d11f48b1027e99681aa1b37e4b189c1a deutsch.tra
+      517814    22afec48a42dcb183f79335f90b23708 espanol.tra
+      552266    504074c63e28e4a941714003c051ea50 francais.tra
+      526947    d93714e1394a4890f6d96f98b0a4a2a2 italiano.tra
+      197489719 af2387de810f6afd591b71cb30fdbeaf kathyrain.exe
+      495045    2569353e94eb1ee10d9971fd7c18fc45 polski.tra
+      199323766 5411a044c129fef518f1388884156c15 speech.vox
+
+  licenses:
+    group_members: |
+      34999     d92d8c00768fae1ad63d04272938d9b8 eula.txt
+      41633     43a564f6ab6fa72004bd4850ef280312 eula_de-de.txt
+      34999     d92d8c00768fae1ad63d04272938d9b8 eula_en-us.txt
+      43539     dde4afcffd26586407f185536392c244 eula_fr-fr.txt
+      37911     0a9a721cbc67414882b12fe5afc8b2d8 eula_pl-pl.txt
+      39295     c1ef6c354df88473490c57b950890935 eula_pt-br.txt
+      71818     da6026cb4d03fc3086085e74d5804a85 eula_ru-ru.txt
+      34544     59207ce7715f2f12fec0e79e43d65af0 eula_zh-hans.txt
+    license: true
+
+sha1sums: |
+  be41849c5af928d3bed0d7375b292fd61dd3a99f acsetup.cfg
+  079690f079a49255f275a6515d1ce002319638f0 audio.vox
+  87ac9d00735217afd61a93ecd46e585e10398aeb deutsch.tra
+  b1e508592b490cae0905e801a8ac414ede3fa872 espanol.tra
+  c5c05fdb22205a3005fc94b70f19c66b9f59f497 eula.txt
+  b1ee1cd344b4b918beeea2e6ea7fcf524297f320 eula_de-de.txt
+  c5c05fdb22205a3005fc94b70f19c66b9f59f497 eula_en-us.txt
+  a3488e6501522f5662f745516c188d462c2e1dce eula_fr-fr.txt
+  923bbc313da3f0fd392ae2cd7f93fd88080892cf eula_pl-pl.txt
+  65013e620e4d814171e2782aacb41ddb5f482296 eula_pt-br.txt
+  ab3845e81b429327846efbf0b016de09303e180e eula_ru-ru.txt
+  93395589644c493635c4127dc9a5b3ef3b9c466e eula_zh-hans.txt
+  c54d352725580f9b86559849cd5a1e6ed3f1d433 francais.tra
+  65e863adc653687bab1c3a0f8cd0f70b98b305ed italiano.tra
+  919c63ed27eace94ff88782f35a51b58cb47d2b8 kathyrain.exe
+  b7857a226540d709fae90cd5de5b8749c6850d6a polski.tra
+  5410caf5004af688284fa069c1a569ec6a3d2a0a setup_kathy_rain_1.0.4_(19094).exe
+  81c990393dd68557b27f1d8b9ae6fe00bb4b65a7 speech.vox
+
+sha256sums: |
+  8987954f80e0fc4054aaebe67e321a1b903dc223ba13d10f9a5f4ebe1ba0cc8f acsetup.cfg
+  b41b493d6c8e177d31c08415fb9070d6f71776c96536cc9633cd9616fadd849b audio.vox
+  bbcd1aef6986ce7809a2c19693214c34521a39cd10913abdc1dfbf32bd543010 deutsch.tra
+  f7364746194326ab46c473ad6871729af51bb6906ac77aba293dc515897ad33a espanol.tra
+  2b93b19a089e67a57fabb4e5b29f9361286f41010af0ba80fd285c9e20dc4c82 eula.txt
+  d1c600ecfb54d2c158247ad6b8d4fd79af96167a6bbb0beaa9d85e8cf6f5bc6b eula_de-de.txt
+  2b93b19a089e67a57fabb4e5b29f9361286f41010af0ba80fd285c9e20dc4c82 eula_en-us.txt
+  f3f37a81b69883b99a816d89bfaaa84e1418565741a244ef40ee3835a164a8c3 eula_fr-fr.txt
+  e28c562fa68cb08c4156e9d8e2d58062229b83608b7c52ff0937c34302b664fd eula_pl-pl.txt
+  e6c6f879191bf7a056887bdc3bcf5d668eaa7046ef605149fb73ed1b9462d58a eula_pt-br.txt
+  54d40ca3767779f5542cbbbb4caebe511be37376adeb52681348d6d241607d67 eula_ru-ru.txt
+  7ba3839ac847714e91698e47724d3babe86c2979b38b5109b0b96f7a7fd94712 eula_zh-hans.txt
+  00954aff999958e8371afb3d0c539ae1c467c48d96f2e81364e3a6975df3b109 francais.tra
+  0a4787a1f326497dbe894255d44154b0199be75c5d7cb6f561d8609b217a3ef9 italiano.tra
+  af303d31308f729a3e8b820e2f943d3177edc09f138f05ea29a88fdccb2e04b3 kathyrain.exe
+  36bb69b5e99c398f1f527a6e1420dffeae081b7c7211c7dc555a51a6e05a0110 polski.tra
+  427e149186ced3dfe2f6ef72f97d4e9968580b551e26732c27d0eb45b73c4a0b setup_kathy_rain_1.0.4_(19094).exe
+  c2493112efba031d9250dc72a2b022c4e41be7fc20ccfae2924e44b82c614562 speech.vox
+
+...
