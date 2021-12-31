@@ -2,6 +2,8 @@
 longname: "Commander Keen"
 franchise: "Commander Keen"
 genre: Platformer
+# ITP: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=737587
+engine: commander-genius
 
 # https://keenwiki.shikadi.net/wiki/Main_Page
 
@@ -29,6 +31,7 @@ packages:
   keen-dreams-data:
     longname: "Commander Keen: Keen Dreams"
     copyright: © 1991 Id Software, Inc.
+    engine: ReflectionHLE
     install:
     - keen dreams assets
 
