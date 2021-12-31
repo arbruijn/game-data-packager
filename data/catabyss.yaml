@@ -1,0 +1,140 @@
+---
+franchise: "Catacomb 3D"
+longname: "The Catacomb: Abyss"
+copyright: "© 1992 Softdisk"
+engine: reflectionhle
+
+packages:
+  catacomb-abyss-data:
+    install:
+    - assets
+
+groups:
+  assets:
+    group_members: |
+      15014     9c7ffad66da37205252a40a6bc8521ef altar.cat
+      12828     9fbf80d39fa20b0770550570f95cfc43 apc.cat
+      10489     842f6ffe706f9d735846bc75574e4b79 armapc.abs
+      6904      74ef34f8cf0eca1bb91f87f40edc29b7 audio.abs
+      285       7d5bcaa9f8219fb033d8a88cb3ffefc8 bkgnd.shl
+      14983     2257a73d7ffaabb3daec52a990868ba6 cemetry.cat
+      474       10b9be99b6c880948962e5e14ca9f10d config.abs
+      16837     35e7b8f19f466fb33c2fee646c4ef153 cookie.cat
+      15320     64218f6603a6fd2fd6e3a32032b397bf crystal.cat
+      7107      27a57e6e0395ad5c0673ddd9ffd75fbd dragons.cat
+      336143    44e6e1f1cdb57fddfc65c52ef0bffebd egagraph.abs
+      8863      813d7860c2f4d32919c2369a47a54346 egypt.cat
+      7062      1e0aed7e9812ac010de16a50ff9c025e flame.cat
+      10437     275d7fc04dd9eaa4c5de3b8d7f90525b follow.cat
+      20433     a23408d944ce38f8b25211906e4f1f47 gamemaps.abs
+      8306      9e5af0bf3217d77f4f917ceb4f69ed79 grate.cat
+      20563     191ff7a707489062bd07b3bd4be18c73 groupic.cat
+      15491     0e040d178f9633bd36f9fd8759ea67b0 help.txt
+      979       c46efd7d775760d1b850e7603b4ec247 helpinfo.txt
+      3233      7df658da17a3f2b739b2efb9d18218e2 homebbs.cat
+      13934     9cf3d6404848ae1f499ea80d6f036f00 inferno.cat
+      6193      1e4d401168a7a5d34e7ce05c8ac6fe8d instruct.shl
+      9723      0943efaae8d3c3e085af079fc9bcfd03 invited.cat
+      1290      b14126f2989c23516cabee4ce9839739 last.abs
+      1247      a8d8e60059369ceba18214301ffd5542 last.cat
+      10977     20bd787e4599bf641920de25a02f12cc legend.cat
+      10665     33f24c0880b19bb895f7812c10128476 lounge.cat
+      470       ff9c5755d02507680fe172e1468e950c menu.shl
+      19        6d2d07278123da12bb65ad391c16f95f name.shl
+      4445      4817fffc8d93fc6b56adf844262109b5 open.cat
+      8903      b157b71a7c2c29aaa8acafca2ef28dab orcmine.cat
+      1465      9c7f9df2c8e768da13b40843db66b506 order.shl
+      4515      28c5fd7ef62b0bc6ab708206b28eb992 products.shl
+      13076     686cb76022ff4737bfb8e1c420fd6001 quest.cat
+      3701      43335d3d63f7106dcf745a3a39d45347 quick.shl
+      8214      4d643a13d0db0ac07c16a7df67d01624 redhall.cat
+      174       1c8f73c66cf657fa4558f5492c83ac32 script.cat
+      1376      c77b75d11835db35047de73a67553d4e shp01.abs
+      15181     61d55830f8cde28c9b733d0030906c0c shp02.abs
+      13158     103fa6502ece96c018569537faae11d6 shp03.abs
+      12648     6a42d1061839c7b25808b0704234da72 shp04.abs
+      724       22bf29de1e2854b581d10126d7a51d50 shp05.abs
+      9182      94c2239ab275e0321eabc0d29140ccdb shp06.abs
+      9930      a9a48928bdd8093170a891f495466355 shp07.abs
+      398       41f8f10b2b997bdea2b89f1fd17b5889 shp08.abs
+      417       41489c3f83941a0882fa881d1ae49fbb shp09.abs
+      329       54bcf8b460c340136196accf44d686ee shp10.abs
+      10595     e2dc4d9bcab6b725b1c346d3b034e47e shp11.abs
+      9182      15887624475a1afbf446a7e8ab951440 shp12.abs
+      11397     c74e70311c9e68ff2cbab88eaddf4398 trilogy.cat
+      8737      f5dd943db5c16d66d61a6bba02cf2393 vault.cat
+      7194      0cac83a75c7c170cb9d7427c88f48219 victory.cat
+
+  documentation:
+    doc: true
+    group_members: |
+      1655      4aed8baa313b861d76892025e234e6f0 readme.txt
+
+  licenses:
+    license: true
+    group_members: |
+      9981      aa48e009d64bbe89877bec72dcf1c462 license.doc
+
+      .82662     de8ec146f7ee2f1ef241b401d1b1da7e catabyss.exe
+      .32066     c81bad596e421b84609d58e221741f5c democat.exe
+      .16857     7b5a371b27d3b752f559e5e544932a8a intro.exe
+      .13425     28fb2055fa33f66d205efd541a719357 loadscn.exe
+      .17622     cae0b80ab5b3fc8ede0842101adb8ad0 start.exe
+
+sha1sums: |
+  0a5f813e60d85ead098ee24f7f5d95a1c64c604b altar.cat
+  1ebe700d1dd91d36bc39a1f141a795f4d4818d2c apc.cat
+  60ecd8251c7dd3f66b1450874c1b57030ba0ee5a armapc.abs
+  1548edea78c12f0fdba73f6205026dba8d47c307 audio.abs
+  4f1f458ef04a04943bca055760e14a94e708c12a bkgnd.shl
+  0c8e530fd3ca3e835c60c0c46dcc597a45bf8bcc cemetry.cat
+  e38d68688b44312d77bf66bac01681644ab0c3f8 config.abs
+  150d07c74b23aa857a421124b9097cd0555ec1eb cookie.cat
+  256d10b838f735f1f26f80032f77d34a9e3923eb crystal.cat
+  f6a6934dcafd6dc9c776f0039cb4f8e97cc897bb dragons.cat
+  69556566c7db7ba4df9f505ddf6fdd024079ee89 egagraph.abs
+  e82c03e59425144dc9912a30769e6a3d01199b17 egypt.cat
+  7bfaa46fc64e60111163319e41d207b548005207 flame.cat
+  a0f4ebcd639464fe86badea67134aae2f21500ff follow.cat
+  5a103946af659b5528840d3f74fb7d6bfe98e45b gamemaps.abs
+  2ea685c7d09233a556b0af7e92b3ced3a54950d2 grate.cat
+  1e81bc130260c75aaebbd41b09c1021a4a8b195a groupic.cat
+  505fd856216fb6d57c7601bf6ef823f05fde6c45 help.txt
+  ba2ddf5b90e995966d6c37f6158c87d9faed6897 helpinfo.txt
+  c38653fb44450fb893af56f77bfe572ad54a955b homebbs.cat
+  fc90e8ab8d19c81b2750e82fdc5cda4d0f5b28f4 inferno.cat
+  d4a1730e9971a7027e8f1cebd666834f2b048aab instruct.shl
+  2ef9dd86e726183f4a64bd4003014c4eb8744149 invited.cat
+  4309d50797d30c2c1c3f2c780c53aace54fa91f9 last.abs
+  8725a9eea02a176ffed3de5fae195099295d9323 last.cat
+  a0ba4569b42da9df5a24bb6d1f54462f32ff63d4 legend.cat
+  dc8a59650047e846c4a6a7fa4c8747e57917b25c lounge.cat
+  bee4647c7bd367239b0be354f93973910b484a78 menu.shl
+  35879e25c1f06a277a391c006471a3516baf6c52 name.shl
+  b51f4075c39f5f43bea2c428eb2be3f3f27eaec4 open.cat
+  628e37d23a290ff8b6cc59ceab526c34b098016c orcmine.cat
+  7135a76556c264e5f05b6e0454018bccbce559d7 order.shl
+  ea53249ae6f339cc75833d444adc7ce08ead1d8e products.shl
+  97ba803b16a1253faddf5d412b3d4c7501742263 quest.cat
+  440e96aa9773fe7e52ceccd0de9e5440abe9b036 quick.shl
+  319d423f9550c0c573fbebd21d6a6d1d04a23751 redhall.cat
+  e86c1c41a2bf9028936cdba6ce1fb9fe91bf13c5 script.cat
+  b64369d86ec9f7bf601b9b6da7ed3dfa13e2d88f shp01.abs
+  5a8840c432c3d6463d78ec6e980687cb1e3c4d1c shp02.abs
+  a0a75fd2c4db7a83e5d4b039fecca3e0b2470b43 shp03.abs
+  42af4af38644d1dd140301543e21f7c651a835d2 shp04.abs
+  9d373a3a750652deb691cf5cf9ca84fa559f54d3 shp05.abs
+  37c612a5bda088953dcf517c751adb6b38df34d6 shp06.abs
+  f83e63d8bfaa4db633d3a5093d85d94e66bf4e51 shp07.abs
+  f5484279becfd0e4e251ef99b619caf80aac3d95 shp08.abs
+  1607595b8e63c0c3fd345eee8b9b1e64cc711470 shp09.abs
+  4bd2fe1fe5efd452c05eeb7a3c9790d8465fec5c shp10.abs
+  84ee220b7274682827ff4354094d859d12b31643 shp11.abs
+  6074fb023b22c1b161ce5aae6b8de5cfb1c64377 shp12.abs
+  6266d21782b527c8f1c87dc37dfb6a6d795bdf82 trilogy.cat
+  2d3d01a7f754be8d3654b13c91d778a9ab5f993b vault.cat
+  cda312fc8142383d2e91455f4285361603bd72cc victory.cat
+
+  e491251f9952d0d96c34e7006728b5b695251a66 readme.txt
+  4646a19f27e36c7d69dff72a0459b47ed86b481d license.doc
+...
