@@ -1,0 +1,127 @@
+---
+longname: Resonance
+copyright: © 2012 Wadjet Eye Games / XII Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+gameid: ags:resonance
+wiki: Resonance
+gog:
+  url: resonance
+
+packages:
+  # TODO: ScummVM 2.5.0 does not seem to recognize this Linux version yet [1].
+  # In the meantime, the Windows version can be used.
+  #
+  # [1] https://www.scummvm.org/compatibility/2.5.0/resonance/
+  resonance-data:
+    install:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - data.100
+      - speech.vox?linux
+    license:
+      - End User License Agreement.txt?gog
+
+  resonance-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - data.100
+      - resonance.exe
+      - speech.vox?windows
+    doc:
+      - readme.txt
+    license:
+      - eula.txt?gog
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Linux)
+  gog_resonance_2.0.0.2.sh:
+    provides:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - data.100
+      - End User License Agreement.txt?gog
+      - speech.vox?linux
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_resonance_2.1.0.11.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - data.100
+      - eula.txt?gog
+      - gog_eula.txt
+      - readme.txt
+      - resonance.exe
+      - speech.vox?windows
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      501492358 13ef85968d2b6a97c39116413b6b6429 gog_resonance_2.0.0.2.sh
+      429789440 b58671f5cc7d053f387bd40d2429b214 setup_resonance_2.1.0.11.exe
+
+  assets:
+    group_members: |
+      326       9fdcb37032867d8fdb69f81c8e5bd70a acsetup.cfg?linux
+      326       c55880dd3a584d564ad44b61c5dad747 acsetup.cfg?windows
+      849404957 6634f77eaa066d3bdd0325a7e235cf4b agsgame.dat
+      49934037  623fa84d57dd2d1ff2f8103c5e9f96d5 audio.vox
+      114       0b753d635dab8fb8f6c78d004744056b data.100
+      849404957 aaf9570655d55adff3cb3d805c996dd3 resonance.exe
+      211934152 99a7b4cd7c4230fef79cd4351e2c77ec speech.vox?linux
+      211934152 17485981f79940b362492dddd390e77c speech.vox?windows
+
+  documentation:
+    doc: true
+    group_members: |
+      3254      740fa2a22767ce83fe7ecfe622de24ba readme.txt
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      6752      b9bb6a1bbe5232c845d2f0b350f27bfc eula.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  5bf595e7a79cbdf5bf8ce27992d2d58615b91285 acsetup.cfg?linux
+  6ca7e7d56ddefe2dd8ab708230006d98d6be3975 acsetup.cfg?windows
+  1271d7e02b041ab69897c053332201c25b4a40a8 agsgame.dat
+  5a0c2dbffb3c6e8d2a1fa2c039dac5b57b332caa audio.vox
+  8b40c931718b2673003e7f6040279b3ba62259e9 data.100
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  f80036e667691aded6999e15468c9522db17f5af eula.txt?gog
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  7e7346092e5cff404f45c2014b30aa6ee7ed2920 gog_resonance_2.0.0.2.sh
+  d8f3c3eae337f40adc84f1d2bdb76e3a6a2b3741 readme.txt
+  9be6f9283bcc1276ff42e6456f777d3665d785b1 resonance.exe
+  d99ce7403b8bc25ede281885b5976f805e3c686a setup_resonance_2.1.0.11.exe
+  dac0bc1f8cf4a18d48e9304645b369ed9aa30aa0 speech.vox?linux
+  a7ec76b3cb1adc7d75790e1847ac60534bbe905c speech.vox?windows
+
+sha256sums: |
+  90bfed244f91f9f75ab672c9d4574edf422667df8aced3f6ff3e100801133f46 acsetup.cfg?linux
+  6451a204a36bf6383cccc34281691d5afc6b812ee9b35394262fa69015fa2df0 acsetup.cfg?windows
+  c3380e0630ac2bc4119cd99f70ce6690b861c9fed1ed839858759e9ba9862441 agsgame.dat
+  ec9af225ea9e34ae9537de9afaae56173cc5c45d725b38bb1adc44436c2b5632 audio.vox
+  62fdca6f3997cd70d697febd733fbbaedcc49e222c782dd945915493ec19d42d data.100
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  d421e68f61eae13f7f907f247a54127a4ddb5eb48efb8acc4f2ae1f5abfaca4f eula.txt?gog
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  f9845c14166594093ed931e4d9dd407fc627f64705b4082f1393846a0fb9bfeb gog_resonance_2.0.0.2.sh
+  995622ea8684527d11005792c6e99f8ed3bfc599592716d66537ba3c3edfec92 readme.txt
+  7ea1a393c1f60698035b25e4f520ed23672a6b120eb8563bc81969d9d8893e11 resonance.exe
+  78e01c09296eee589266b4f9f818d58da3cfdab8ab5057a1df29abeeced4c131 setup_resonance_2.1.0.11.exe
+  8494850b205c23d24e784750cd0573fddde1a2f64693516f55cd73db67f5831f speech.vox?linux
+  3cbc7d8d01a2021ce39da0f650e111a4b191d42f90112dec0241bb589bc50949 speech.vox?windows
+
+...

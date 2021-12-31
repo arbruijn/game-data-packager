@@ -1,0 +1,65 @@
+---
+longname: A Golden Wake
+copyright: © 2014 Wadjet Eye Games / Grundislav Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: A_Golden_Wake
+gog:
+  url: a_golden_wake
+
+packages:
+  goldenwake-data:
+    install:
+      - ac2game.dat
+      - acsetup.cfg
+      - audio.vox
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+files:
+  # GOG.com installer (Linux)
+  gog_a_golden_wake_2.0.0.4.sh:
+    provides:
+      - ac2game.dat
+      - acsetup.cfg
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      381550767 dcf96f822b7ea3da1bf76ac96abe42b3 gog_a_golden_wake_2.0.0.4.sh
+
+  assets:
+    group_members: |
+      128018546 d890945593eb9143198a1a0fb11a53d7 ac2game.dat
+      310       141ebcf837f0e4551601c1ab2be4e4df acsetup.cfg
+      81148959  b2f6a601a7358ede5fefc0fd1baee234 audio.vox
+      238786071 a3aac726370bbed700d2db5967a705ee speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+    license: true
+
+sha1sums: |
+  f79a12dc78131a9925ad92bb6e3c7f3d8113699a ac2game.dat
+  89ee84db6b792e54caceb87fdce875b2349a167e acsetup.cfg
+  33e12245b0058668eb7d1576340667d1eb6e7a49 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  5325d6e50a786e5d01bc3868a42d45bdb03e4a9e gog_a_golden_wake_2.0.0.4.sh
+  50916ecaff532c2815366aed153fa3ff72726fd4 speech.vox
+
+sha256sums: |
+  0aa2543347311db2adaffa981b6280415c8bc4601459a5fb3ca0c94102987bb4 ac2game.dat
+  136210b79de667bbb8403777716906036ca1ab13914aa73e91fda4efb66d37f8 acsetup.cfg
+  1d770040ccbf42e0d97987009a113dff8084976f692b07ab5dd3dc1a3e0d0750 audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  c855b7b5e8253468b44c4208cab825ad10111cd57b443e34867d5cb81c176e25 gog_a_golden_wake_2.0.0.4.sh
+  d4d73bb56b531776d54e857d7c31e029ce791a46ffc422525ce4ec864a9e3481 speech.vox
+
+...

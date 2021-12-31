@@ -1,0 +1,102 @@
+---
+longname: The Blackwell Convergence
+franchise: Blackwell
+copyright: © 2009 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: The_Blackwell_Convergence
+gog:
+  url: blackwell_bundle
+  game: episode_3_blackwell_convergence
+
+packages:
+  blackwell3-data:
+    install:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - speech.vox?linux
+    license:
+      - End User License Agreement.txt?gog
+
+  blackwell3-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - convergence.exe
+      - speech.vox?windows
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Linux)
+  gog_blackwell_convergence_2.0.0.2.sh:
+    provides:
+      - ac2game.dat
+      - acsetup.cfg?linux
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox?linux
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_blackwell_convergence_2.1.0.12.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - convergence.exe
+      - gog_eula.txt
+      - speech.vox?windows
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      184344018 784f9a8cf70213c938c801dadcd0b5e3 gog_blackwell_convergence_2.0.0.2.sh
+      172732456 18cb5129d546c94f52ac1a23ae5de32a setup_blackwell_convergence_2.1.0.12.exe
+
+  assets:
+    group_members: |
+      170700456 2265dca07d54d00b64254e8bfbf57a7c ac2game.dat
+      310       b472c38dbbf19e4b7c8e2615890c70a6 acsetup.cfg?linux
+      334       8db1937158f696a4625555b4af278294 acsetup.cfg?windows
+      27098029  521d09f0bc5f456196751cf1548bc48b audio.vox
+      172575801 9c90a516daa968d34873157b13ce6873 convergence.exe
+      130863611 7c954369945fac3424edd617a42df150 speech.vox?linux
+      130863611 76653b2f22141aa30474ed2332b7fbb9 speech.vox?windows
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  7fc9885a788ef703fa2d878dedd40a203879b706 ac2game.dat
+  ef17d4e1f249fb4492fec970bc04e06ae8b4d7bf acsetup.cfg?linux
+  1cec7daa95bc69d8351676a9805c6f9254583235 acsetup.cfg?windows
+  48d9a40bb3773d596a8014692f232d59fc88940f audio.vox
+  bf01aff4a2a62315928f124b7e781089f4457276 convergence.exe
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  c59160cb498b86a507528e2f1ac9f3ca2a49a6ac gog_blackwell_convergence_2.0.0.2.sh
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  f8ed2612db94962fbee8aed48d61f8774f9cde3a setup_blackwell_convergence_2.1.0.12.exe
+  56fc42abfa29dd3d4e3393ef469507a095976291 speech.vox?linux
+  287649c25b9017e6b1dbc7bf212d3991203ddef2 speech.vox?windows
+
+sha256sums: |
+  b51a2e4c2e320dac9ce04cc7c935f05f098efa200df96444dee53448d0b3b1c3 ac2game.dat
+  3dbb4bcba0ab71879098ddf7c4573ca066f6a40a2c67723ea5ff9e2d107b5186 acsetup.cfg?linux
+  4c67d56bc43ddc49e291bcca6b625de1580be50b1228c80d2c540baeb49b10e5 acsetup.cfg?windows
+  c248120b5a19a1d3ff306108e2abb99d866e49a9d72130b956f8efbe406720c5 audio.vox
+  a3a67e39e4e9aa534f2319cbd824a68e92b689132a545103cff6f22e510c2bef convergence.exe
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  4f8b0d6c74f95af448130a05c8a4abb9920dcb096ffd0400bc24081beedad81b gog_blackwell_convergence_2.0.0.2.sh
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  9b43daa2fe7470eafd4bd59acd3a4c4a7345c9df67064a9ecfbc7e0653203ce7 setup_blackwell_convergence_2.1.0.12.exe
+  7ffe9bd3f00f1674cbb8dade0ade62228944d07267f95ec5ae921d0a4c72cf65 speech.vox?linux
+  20203adc3d1a9b407c4af7c62827d4c7f0d958475fdedab33c612f970a655f3e speech.vox?windows
+
+...

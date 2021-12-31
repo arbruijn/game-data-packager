@@ -1,0 +1,65 @@
+---
+longname: The Shivah
+copyright: © 2006-2013 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: Shivah
+gog:
+  url: the_shivah
+
+packages:
+  shivah-data:
+    install:
+      - ac2game.dat
+      - acsetup.cfg
+      - audio.vox
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+files:
+  # GOG.com installer (Linux)
+  gog_the_shivah_2.0.0.2.sh:
+    provides:
+      - ac2game.dat
+      - acsetup.cfg
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      85854773  bfb1ca5378fc3ed5d44628e033f66085 gog_the_shivah_2.0.0.2.sh
+
+  assets:
+    group_members: |
+      30446404  89a75d64dcfaffa53c2fc4beb1f345c2 ac2game.dat
+      305       bc14d0f7e72e5cba2a55dcaf52618fc7 acsetup.cfg
+      28532746  d7d2d446752c0798137b42d3c69bc749 audio.vox
+      49180314  b695581a8d572afd67de4eeada4bc762 speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+    license: true
+
+sha1sums: |
+  70e36ba507538b855018b601b98746617a8b471d ac2game.dat
+  4662161fb03209adcbc46a3c1520536538419d3f acsetup.cfg
+  4dbcb81237d1bb27f8ebfa6888c6e3650528ac87 audio.vox
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  79598c29b76d9a01796ebb1cb12246688f4eb87e gog_the_shivah_2.0.0.2.sh
+  2fd949a2aa889f9570524089afdfb4dc80834585 speech.vox
+
+sha256sums: |
+  346a1cfa6e2e315bdcc650562f94568fd7de91e44d33e06ce15c0a3976fa487c ac2game.dat
+  c789e7c904950fd02ba0405840dfee9cb2ea08a3632df1a62b0e0b22557944f9 acsetup.cfg
+  188088d9d3d7830933e7f6a9c57be540c66a607fb6e2e52f4a28338494400e8b audio.vox
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  f351c34b5136230aa971c47516861731621d5a11fb532737db856702c50ca89a gog_the_shivah_2.0.0.2.sh
+  157082022638dd6e6a8ea3b3c6f511f69fb4cdb9a44c1f6575e8a07e628c5359 speech.vox
+
+...

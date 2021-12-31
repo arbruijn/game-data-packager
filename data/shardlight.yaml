@@ -1,0 +1,65 @@
+---
+longname: Shardlight
+copyright: © 2016 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: Shardlight
+gog:
+  url: shardlight
+
+packages:
+  shardlight-data:
+    install:
+      - acsetup.cfg
+      - audio.vox
+      - shardlight.exe
+      - speech.vox
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Windows)
+  setup_shardlight_2.1.0.4.exe:
+    provides:
+      - acsetup.cfg
+      - audio.vox
+      - gog_eula.txt
+      - shardlight.exe
+      - speech.vox
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      576764112 82668ea3e4a49481aceade17899fa2de setup_shardlight_2.1.0.4.exe
+
+  assets:
+    group_members: |
+      350       d8bd2f87b0c5c7b4a4593ec7697690b8 acsetup.cfg
+      245032945 595afa0d911af11e34b52f10ed9a86a2 audio.vox
+      642151325 ac8aa5563d55a72937e1450ced1d3d5e shardlight.exe
+      269026058 359e3ee64c89bb188f56fbf50ad116af speech.vox
+
+  licenses:
+    group_members: |
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  f602472b680e1fa0b3249731aaf3f58c189e9f55 acsetup.cfg
+  6ef5692b0f594834b7b517f0fcd2026cf9f49b78 audio.vox
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  55cdc780fc9cf089fffd96a7d02c8e34fe89661a setup_shardlight_2.1.0.4.exe
+  db364c0fada488a9f9fb95576f964e7b1d3ef07f shardlight.exe
+  10dd900921296cd0c935bae27062bf855fe6383e speech.vox
+
+sha256sums: |
+  eb73bc0d40ef27005761c5911c757e455ec68485ab238dad45f4f14479035c1a acsetup.cfg
+  2786e5d4b443a7bb04117f9b16890cc54e962943bba677fb7ecd08f293d366d5 audio.vox
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  5cada6be785f13451eb7a9e0836ccea21820a12fda5dce7d418bbfee53dd96c7 setup_shardlight_2.1.0.4.exe
+  4df7061d37d1df596fcd421f71bbd790206d303abef78ba2dbf8acad5be0068c shardlight.exe
+  7db472cb6a9a64257ba140bd25b0fc77fd3e349fc8f46d87053a8c46cac1c293 speech.vox
+
+...

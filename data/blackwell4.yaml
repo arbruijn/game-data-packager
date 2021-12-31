@@ -1,0 +1,99 @@
+---
+longname: The Blackwell Deception
+franchise: Blackwell
+copyright: © 2011 Wadjet Eye Games
+engine: scummvm (>= 2.5.0)
+plugin: scummvm_common
+wiki: The_Blackwell_Deception
+gog:
+  url: blackwell_bundle
+  game: episode_4_blackwell_deception
+
+packages:
+  blackwell4-data:
+    install:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - speech.vox
+    license:
+      - End User License Agreement.txt?gog
+
+  blackwell4-win-data:
+    install:
+      - acsetup.cfg?windows
+      - audio.vox
+      - deception.exe
+      - speech.vox
+    license:
+      - gog_eula.txt
+
+files:
+  # GOG.com installer (Linux)
+  gog_blackwell_deception_2.0.0.3.sh:
+    provides:
+      - acsetup.cfg?linux
+      - agsgame.dat
+      - audio.vox
+      - End User License Agreement.txt?gog
+      - speech.vox
+    unpack:
+      format: zip
+
+  # GOG.com installer (Windows)
+  setup_blackwell_deception_2.1.0.13.exe:
+    provides:
+      - acsetup.cfg?windows
+      - audio.vox
+      - deception.exe
+      - gog_eula.txt
+      - speech.vox
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      345237948 1c2684697a98eee4d64c7e34311fac6c gog_blackwell_deception_2.0.0.3.sh
+      329171872 d0e665fcef0a7b4228194d3c62428d64 setup_blackwell_deception_2.1.0.13.exe
+
+  assets:
+    group_members: |
+      314       6baeea35b05e80a960cb8f4209864c5c acsetup.cfg?linux
+      319       539c3e9d7c8900e2f51095dee8e3eb26 acsetup.cfg?windows
+      304040703 6c56bd8abbe6ac2c0279bbd3f0a5b484 agsgame.dat
+      56547139  aba58c27cb62ae3e2f251958336515f5 audio.vox
+      304040703 6c56bd8abbe6ac2c0279bbd3f0a5b484 deception.exe
+      253040953 5f7cb6979cffd4b2de8f111069a70275 speech.vox
+
+  licenses:
+    group_members: |
+      57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+    license: true
+
+sha1sums: |
+  a70ac870fb6e22671c050a6163fb63755234538a acsetup.cfg?linux
+  4e74ddfdf308e77afe0f132037614b63b6271166 acsetup.cfg?windows
+  73d39964c4699fb965f2088454ebe1a3680d6a7c agsgame.dat
+  b08dc7d8841267b6316285051bc90dd6635940ce audio.vox
+  73d39964c4699fb965f2088454ebe1a3680d6a7c deception.exe
+  fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
+  98d01fdc78719586a76f433e6b60c3b5e8c4b55b gog_blackwell_deception_2.0.0.3.sh
+  8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
+  f67a2e95cbf958f1924ebf18ad2cd08113ff4bdc setup_blackwell_deception_2.1.0.13.exe
+  35bdb6e55fc495f469f80f9ed500f2ccb870c334 speech.vox
+
+sha256sums: |
+  e8197824c320ab857ee5fe16367d5cc4c2781d2fc7444dbc1308253535de2e7b acsetup.cfg?linux
+  ce41ee374a93a659834a1d6eb2ca6b611293011cc8cff056ee84d1fb67f4a9cf acsetup.cfg?windows
+  6dd15528762962fd1c86c80e5fae36428785b16f0ce658c48f715b432d66c374 agsgame.dat
+  3ca6c5b26ff1d35f7dc1d2ceca177605ac944396fa589f8266e205ee8fea5c8a audio.vox
+  6dd15528762962fd1c86c80e5fae36428785b16f0ce658c48f715b432d66c374 deception.exe
+  ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
+  f4d0d086d327a25553f2aa12eedeed0d8084c7725ac489877c9f064a90823e32 gog_blackwell_deception_2.0.0.3.sh
+  5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
+  7daad7e56f85847ea9124e7594148a5cca9afda7dba2e09d772b0393b01826b4 setup_blackwell_deception_2.1.0.13.exe
+  023411b8f90323233263cd7eeac47f16afa54ee397cbb719711d67b2f9f1cb73 speech.vox
+
+...
