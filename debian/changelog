@@ -22,6 +22,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - The Shivah [Dennis Menschel]
     - A Golden Wake [Dennis Menschel]
     - Kathy Rain [Dennis Menschel]
+    - Catacomb: Abyss [adetiste]
   * New versions:
     - King's Quest Series: Add Steam IDs [Adam Robinson]
     - Police Quest Series: Add Steam IDs [Adam Robinson]
@@ -45,7 +46,6 @@ game-data-packager (69) UNRELEASED; urgency=medium
       [Dennis Menschel]
     - Broken Sword 1: German version [Dennis Menschel]
     - Broken Sword 1: GOG.com archive [Dennis Menschel]
-    - Catacomb: Abyss [adetiste]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
