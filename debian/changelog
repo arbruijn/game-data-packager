@@ -99,6 +99,7 @@ game-data-packager (66) unstable; urgency=medium
       add VGA version [Adam Robinson]
     - Jedi Knight II: new GOG.com archive [Jan Braun]
     - Myst: Ubisoft 10th Anniversary DVD release [Ryan Armstrong]
+      this also fix ScummVM gameid 'myst-win'->'myst' (Closes: #959970)
   * Bug fixes:
     - Hoyle's Official Book of Games: add ScummVM gameid so launchers work
       [Adam Robinson]
