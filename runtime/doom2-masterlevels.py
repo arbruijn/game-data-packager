@@ -236,10 +236,16 @@ class Launcher:
                 radiobutton.connect('toggled', self.select_engine)
                 radiogrid.attach(radiobutton, 0, i, 1, 1)
 
-            if alternative.split('/')[-1] == 'chocolate-doom' and which('chocolate-doom-setup'):
+            if os.path.basename(alternative) == 'chocolate-doom' and which('chocolate-doom-setup'):
                 self.button_conf = Gtk.Button(label="Configure")
                 radiogrid.attach(self.button_conf,1, i, 1, 1)
                 self.button_conf.connect("clicked", self.chocolate_setup)
+
+            if os.path.basename(alternative) == 'crispy-doom' and which('crispy-setup'):
+                self.button_conf = Gtk.Button(label="Configure")
+                radiogrid.attach(self.button_conf,1, i, 1, 1)
+                self.button_conf.connect("clicked", self.crispy_setup)
+
             i += 1
 
         if i > 1 and os.path.isfile('/etc/debian_version'):
@@ -304,7 +310,10 @@ class Launcher:
             '-skill', '%d' % self.difficulty])
 
     def chocolate_setup(self, event):
-        subprocess.call('chocolate-doom-setup')
+        subprocess.call(['chocolate-doom-setup'])
+
+    def crispy_setup(self, event):
+        subprocess.call(['crispy-setup'])
 
     def main(self):
         if not self.engine:

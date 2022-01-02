@@ -49,6 +49,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
+    - Improve support for crispy-doom engine [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 25 Oct 2021 09:46:45 -0400
 

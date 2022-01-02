@@ -85,6 +85,7 @@ class DebPackaging(PackagingSystem):
         # FIXME: this shouldn't be hard-coded
         if package == 'doom-engine':
             return (self.is_installed('chocolate-doom')
+                 or self.is_installed('crispy-doom')
                  or self.is_installed('prboom-plus')
                  or self.is_installed('doomsday'))
         if package == 'boom-engine':
