@@ -1,0 +1,198 @@
+---
+longname: "Torin's Passage"
+copyright: © 1995 Sierra On-Line
+engine: scummvm (>= 2.0.0)
+plugin: scummvm_common
+wiki: "Torin's_Passage"
+gog:
+  url: torins_passage
+
+packages:
+  torins-passage-data:
+    doc:
+      - documentation
+    install:
+      - assets
+      - patches
+    license:
+      - licenses
+    version: "1.0"
+
+files:
+  # GOG.com installer (Windows)
+  setup_torins_passage_1.0_(20240).exe:
+    provides:
+      - documentation
+      - assets
+      - patches
+      - licenses
+    unpack:
+      format: innoextract
+
+  # Update for Torin's Passage from 1995-12-20
+  torinpat.zip:
+    download: https://archive.org/download/TORINPAT_ZIP/TORINPAT.ZIP
+    provides:
+      - patches
+    unpack:
+      format: zip
+
+groups:
+  archives:
+    group_members: |
+      296725616 8d6dae383f0890d3f9cd629da56c8836 setup_torins_passage_1.0_(20240).exe
+      34597     cc3c2c04d43a6a42d42200c2f4f79eec torinpat.zip
+
+  assets:
+    group_members: |
+      21034036  312df7afc04deb43e7c17545b2078148 movie/10000.vmd
+      7031530   caa4e3e0af55898cb4828fbc6b4f9ed4 movie/10001.vmd
+      9799      ee6153332da64cb10c2d5cfc04226569 resmap.000
+      9799      acc2929baf7ab458c2be1f81eefdf440 resmdt.000
+      181100846 d056daacf4235df4a1e6acc2dc553936 resource.aud
+      68626121  36e8598631f5c6580375e22fef41ced4 resource.sfx
+      55973887  b7af63d2ee98a60b0bb9afcaa0741d55 ressci.000
+      5         07f863c37a2ce25df345667e0cfaf63a version
+#     576       f31ddde79267d13c90cdb1ab5894b20c resource.cfg
+
+  patches:
+    group_members: |
+      274       35831b238571bd2bff1b297388e90d05 8000.hep
+      532       68ca01bc9e7d6a45ca9d4fe681319ec3 8000.scr
+      1374      ca809a91bd44c9d52ccb92a574683cb8 12000.hep
+      2932      5693d6ec7932c24dffbd9c5d187fd54f 12000.scr
+      1866      1c78eeaad80cec774b3009f8b943119d 20400.hep
+      6374      81a25e1a65d8b9bb4c84c1203d7e0ea4 20400.scr
+      1946      7114d0f6a7071e9ec305aa3fb7c637a3 20700.hep
+      6068      90e16d2ae5d235a604ce7ec4942f94f5 20700.scr
+      1764      d672a9e3751afa50a65aa635ef56ac92 51200.hep
+      4414      9f80fddb0fd232a06960c9c1178616aa 51200.scr
+      454       175f32739d6811ad0270c34e11e8a0bf 51500.hep
+      966       64ad686ddc5ae5494cfb6fe3cca2bf90 51500.scr
+      3468      5f6b0c4646238ace82207b2c5f42789f 64000.hep
+      2484      411b56f9caf1870cc9554208ae071de3 64000.scr
+      504       48d9ea72764a580c19edf3463091a4f2 64865.hep
+      3786      d31ddc44981f99fc99ee4d35bf23868a 64865.scr
+      1224      4a8163c2af7384a0db85e5237a3dcb1f 64866.hep
+      4856      f37f0335cd6367985621aabe80b872b9 64866.scr
+      496       ab9198350cd5e84d9eb18f6657a5450a 64892.hep
+      3570      661eeffb7d20024012a0b715eec72467 64892.scr
+      278       f6a46f95b2ea588ce7f5237d80d145d7 64893.hep
+      5682      1b99f7557b08c38bc624d0f463f12689 64893.scr
+      1934      f5d789298a8855332fcfcbe54364e87c 64897.hep
+      4364      03c09e23c25bd5f54a10f71ab2bb7a93 64897.scr
+    install_to: $install_to/patches
+
+  documentation:
+    doc: true
+    group_members: |
+      2752813   d310aa7f0bd1ab6d2b50256a636ee4b0 manual.pdf
+      355       51426899cf7b431f32b34c002efca218 torin.txt
+
+  licenses:
+    group_members: |
+      100302    f64dd567a6da3762dbcf488102e06244 eula.txt
+      106936    7a091645ceb8d9cec0a08461ae04beca eula_de-de.txt
+      100302    f64dd567a6da3762dbcf488102e06244 eula_en-us.txt
+      108842    b61b2f7616f7f55956f64bac22d66232 eula_fr-fr.txt
+      103214    0f2c8667d55322f9546fbca431c9091c eula_pl-pl.txt
+      104598    9b5f0d40189aa8b75dcfe96d8f5f284d eula_pt-br.txt
+      137121    aff18dd8468f5d6d1d8c6bfcd03e72e9 eula_ru-ru.txt
+      99847     530303b30b5f3957c043cb7ecff848ae eula_zh-hans.txt
+    license: true
+
+sha1sums: |
+  6d78f5b2e41dc9aa9850dc879944027e3a317197 8000.hep
+  afaf2a286f354dce9b7e9c258778521602f2e8b3 8000.scr
+  7d4f6db7b6bc993875dff2e4b6f625af8a432519 12000.hep
+  249259e07d145df59610f2d4d2ca9e417264be7b 12000.scr
+  25fde6b4d8cbb288a7c8ba88d45c6b5f118982fc 20400.hep
+  8921572aa68b27e6a505c88571ffc9640481f167 20400.scr
+  1fd6370b97bc9602b7e13b772826b2012a5418a8 20700.hep
+  55ba019b2050a6088d3dd8b498a097e086dca020 20700.scr
+  59bf8cff5e988b5d0c85c57bfe5458556ec1b2bc 51200.hep
+  5c5a3610a85254cf3246e9c50ff7fc7a94114e6f 51200.scr
+  7af66591baf5ebcab78a5e8e4bb43512da6fe3b8 51500.hep
+  2d960c96237353fe55698dd386a66844b9515603 51500.scr
+  d088c43c2af127128616b9b857348e5499cfb376 64000.hep
+  662f99b9e4857a5c87d5dacf9c0c7ac5d67ef7aa 64000.scr
+  521eee076228953424dee0cbe9b908b6c3ff5127 64865.hep
+  30a970678ed9f1838233cd5b7f866420ce922d2d 64865.scr
+  6b33f93f2ea1b034b553607c4284b6b39df374a5 64866.hep
+  4829607b38934a8e6e7afbe3ab30a4bc4095279f 64866.scr
+  1c6f6effecd56456e28b4814471c92b5d253df38 64892.hep
+  d67de27c5de9668726afa600eea1d38120f605bb 64892.scr
+  a2fcc993e4ded883cc670b5cdc13b61afd2db8cd 64893.hep
+  a7e3e595d7b02d2686a9715ae33611a48c056d80 64893.scr
+  59d5b665c1b5c6683638f5ce8a9401dc348ced4b 64897.hep
+  663e9240bf3e1800c681e97c03f5e4012f012fad 64897.scr
+  4e1e10325d962160a59ad16b7c13e1f61664c719 eula.txt
+  f3cd24361b4d3c06b63a2a49c5626f9c4e030b1d eula_de-de.txt
+  4e1e10325d962160a59ad16b7c13e1f61664c719 eula_en-us.txt
+  60db68c7288c6eed4abb02ccbd868d097f458275 eula_fr-fr.txt
+  74b7a65b308051553a9cfc43d049b02fca6af7bb eula_pl-pl.txt
+  cafad5a92d4689dd5092c3e98740af8e5b6bab47 eula_pt-br.txt
+  fc6fd5fdbbf24565685836dfdd0d1478b6ad6fef eula_ru-ru.txt
+  a59c8571dced8700a2c131da3b3ddd3f47ec04d9 eula_zh-hans.txt
+  4bc3f0d88e93714f76a7fd47bae8d1fea30fd47a manual.pdf
+  f61b0ef889ba48b9f414af795ec75b6dcdbb2592 movie/10000.vmd
+  888f46cac0ec0abe9f994f22a9a217d2d61e8a73 movie/10001.vmd
+  e59cda708ec6b1f9e2a1cbb3d851a234833ec8c8 resmap.000
+  85f983cdd0619ee3f2f1b9a7842e99ed9abe6d33 resmdt.000
+  dfe5041815bac8fae0d6b2f59844bd9bc347b88a resource.aud
+  3edb07055db9f822c19f4a27d81e8154a5a8fb9e resource.sfx
+  740fd9ef9a49b39fb0ce18dd3c0e19dbd0f9acc6 ressci.000
+  15be9ef9205de60f7d8e1d47a4743daa2f9da541 setup_torins_passage_1.0_(20240).exe
+  3011a21cdf582f6f95bb7b41f5c2e68ccb7adc9d torin.txt
+  334002716d5ca3ca21cf7ee84e7d65bf7f9277a3 torinpat.zip
+  79c6f884e081a737ac73179c46a983b890b1a8da version
+# afb91bd0897b594ffa63dc80d3eec2761160e03d resource.cfg
+
+sha256sums: |
+  34f211c5588e8340fcdb9fc5256679c87413f115931e3067d00f3d50619305e2 8000.hep
+  0647bbbd6f33e0f1011fc5f4378d7abedec30a5b99fc5b84a9c52a5b946428e8 8000.scr
+  5bf5c20c95aec1ee9ed441db99f3bb3c72219211591058368c77716d79d95ce0 12000.hep
+  1d4344128aeba68a0b47dd91be933931da43260c62a179b569a1b4b5350d626b 12000.scr
+  8dfe31aaeb8b2d9ee6dfbfc0cd895a0f9c289b73311dec9e8839f7d4231a225f 20400.hep
+  fdd847e8c4681291394ebe43be291aeb9cf7834bcfc3f3104ef7c5c5eb9d950d 20400.scr
+  cab5010dc5e738794aae13582ca29544f2330ab4b19a72ea1a3b7d89b807070b 20700.hep
+  a9d08d3a9475196956a6e0a022f0fb2af16dcd3711571c93cf3e7da9469a89bf 20700.scr
+  0e3a5cfe5120811f4c7eefd14883d10bae813f9baca4fa281a821bab44653313 51200.hep
+  27aa9934800db0d8dbe664778be3b29cb312be2f3bdebc4de5c0d0b21335f442 51200.scr
+  8a8ec81846eb84391217869ede4975907c6b3682b005bcf5d5af4c2098cc640c 51500.hep
+  e59c253ab40f2ad526ff0e8ddd49458bd05a0077cdcdbc470a30916a92faa4c3 51500.scr
+  9fc36ca551231073c7af50d66478c90ae192f17772161e61acd3567ee30ce854 64000.hep
+  15ac8b9fcb3e773220534a03de80739bf1947d5319a84a62c96eefe60ced1465 64000.scr
+  26a2d1f5af658a7d5df83dfca779a1f52c42b90cb859483541bf6a1cc0c6281c 64865.hep
+  4bc3e5eb5448eab160b8567af5e7497a85fc532f5e33b2de27249f54f87c59c2 64865.scr
+  e2a4642473500edaf332c3fde218fd2c42eeb8046ee063f38f0ba0782a1d87c6 64866.hep
+  6a90f457d0837748879bb95e34a3ee757194fc9cd289f6db053a180be95987e0 64866.scr
+  3f77cb3ea26bcd9f10eb11fd2813a0ab23496a22a7045b1a65d5f9303c2f59b8 64892.hep
+  c87cfed2d30e6f52a9594dc6a963358f2bfad378abed869cf602a6ebad9404dc 64892.scr
+  5c3e744f08354206910609d71d55df7b56766ca7681438da1cb4baa34cd6aae1 64893.hep
+  663beddea09b6eb8df415dc018753f86b66bfb93843edc9666fd768d1034172d 64893.scr
+  e5ac2bdc54895e363b71f4e68a8746aa9f8fefe44c1e3402ec729d8ea4e47ba4 64897.hep
+  abc1917aac3f8e56c8ab01e2d4fd35d5bb0ee21e253034063391989e127d3f71 64897.scr
+  37955fd6f8ddaa98a3c9c38a8c40369ad41dbee05d21b3723f441518508bdace eula.txt
+  b728f92a6179b4e462cb540a3297a856adeaea4ce2d65ad56ee4203e7f91a2d9 eula_de-de.txt
+  37955fd6f8ddaa98a3c9c38a8c40369ad41dbee05d21b3723f441518508bdace eula_en-us.txt
+  092e395856c1970d77b31f4f3adcc3829a8018eeae27aabcb9aeee98d341191c eula_fr-fr.txt
+  b790a23dae609f75af891bd7a488b9713ceefb96a5e4926a1f23c9ba723eb5b7 eula_pl-pl.txt
+  a6ac13fd9bf6c457e23cda7c511eebc51c24af1808db124a20f13d877ffcab9d eula_pt-br.txt
+  92d59435f64570f00ed6ccc7d8ac7fe5566c88d257255080fb9c2f14f5610054 eula_ru-ru.txt
+  507dccf6cbccffd7a6abc956ccb0dd6df8a475cd4af2a777142f3ede60456f1a eula_zh-hans.txt
+  d3a2cd96e08cc73f5f44a5ad71bdafa9a3efd2f694bc562c33650bcb16fa3f55 manual.pdf
+  6a4373b4eb758f2bfedb4cb7479d5d75c5af6bb0633253e30f98896e0593092a movie/10000.vmd
+  01df2d6dba4cdd6881f759d5d3e55a3921815472e646354a0044bcfcd988b586 movie/10001.vmd
+  5f2a2032b92c19540eaef1320f2bc32c7035328281b3f88cdc8e4b8b80c6156f resmap.000
+  0c714e892151b1b00a9fef972fc0ba563cd3a1c80319d48f29d5b241e86d6a98 resmdt.000
+  450b03703da164e0fa28e2ab12329cb10e7f535fda2ad0d6dbdf81f92640ecbe resource.aud
+  a7f8d6462e454edeb5cb05c634e704683e355b5dc865c48ce87c95fd7b3ce4e1 resource.sfx
+  a0cc22c2642c4f862a017ad6424dca9473cc4ad5c2e2db1c45b7f640d412a0c0 ressci.000
+  7c73c65a79e1f201cc1c8956ccf98072f9da847c7f881b3957df5414fd9455cd setup_torins_passage_1.0_(20240).exe
+  670f35c26fd8b1461bf0f12e44488348eec58efddc01694d922534aa60517f97 torin.txt
+  e2d386fa201b5b534a810ce5a6469f8e3eb7c566e903d16dcd46cacfd8b20b95 torinpat.zip
+  8a4434489576de41f28a2d1d6e9d15e53deac6b48c2a4f416a52b7584a92964f version
+# 2d68bf03e46689a4a5aa1da222996924240f1bf455e42b2b3addcd351bdbccb1 resource.cfg
+
+...
