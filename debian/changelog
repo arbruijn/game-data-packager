@@ -47,6 +47,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Broken Sword 1: German version [Dennis Menschel]
     - Broken Sword 1: GOG.com archive [Dennis Menschel]
     - Broken Sword 2: German version [Dennis Menschel]
+    - Myst: Masterpiece Edition: German version [Dennis Menschel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
