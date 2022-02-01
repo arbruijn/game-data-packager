@@ -32,7 +32,7 @@ packages:
     install:
     - assets common
     - assets german
-    - qtw/intro/broder.mov?download
+    - qtw/intro/broder.mov
     doc:
     - liesmich.txt?de
     version: "1.0"
