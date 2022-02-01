@@ -187,7 +187,7 @@ groups:
   3282      7a00fb5985031d240e1eaeaac365364e patches/840.scr
   2862      0855f9f4243fb467ddd33fd6d24eeefa patches/860.hep
   9512      4ca223cac19191c46ecd803d928c9a59 patches/860.scr
-  340       26aaeca64a886568865b967113249c9a resource.cfg
+  #340       26aaeca64a886568865b967113249c9a resource.cfg
 
  gog packaging: |
   5503      a745e4ac750f27fff9905ce1160c6fae README.TXT
@@ -298,7 +298,6 @@ sha1sums: |
   2c2b9ce9c4f54483eceee8d6356e7d43b2dde7e0  patches/93.msg
   a22488268b8ed1373df93385d50cb277757bf958  resource.000
   4b0d6c04541fdd433e1722ebb4ea30ec4beb0925  resource.000?svga
-  ab2716c62c28d67713ae1d447fa3ce2ef0a3a04f  resource.cfg
   889374ef008ac1d65c88e66ffa455cf470d5cb27  resource.map
   e391d3b382ff803faa6b38c8ebfbdd6329b2220c  resource.map?svga
   8a694e251d5f68e89cc78726f8bfc9836aaffbe2  resource.sfx
@@ -405,7 +404,6 @@ sha256sums: |
   3203ccdca31cc4c73fb14a11f340da38c9857214b136a2ad83310930b08b9410 patches/860.scr
   fe81e85bd12486937ea6267a9e2edb93d66881466d74b59212d3542a1abdacba patches/93.msg
   1eeb758d52d8d5d5cb3c675de8574391cea9fc8f66704b44c76959a89d2219bb resource.000?svga
-  fc8634c8d014f122e5a444889bcbbb184e9748eb6ed4032ea1c2037d2af6b4c4 resource.cfg
   de5a6861033fbe2d650fe8b42a3f01ffdc0f76ce1af658f675a8cae3e756c05d resource.map?svga
   624897a0e82a7de0bad84bd49f80d812cad235365d85432b4f3b20bee2f5557f resource.sfx
   d13df04644b0481bc6fd4159172e7784aeaaca9a3204994a57b540698b0a95d1 version
