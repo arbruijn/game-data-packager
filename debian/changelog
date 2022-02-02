@@ -25,7 +25,9 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Catacomb: Abyss [adetiste]
     - Little Big Adventure [Dennis Menschel]
     - Torin's Passage [Dennis Menschel]
-    - Lighthouse: The Dark Being: German version [Dennis Menschel]
+    - Lighthouse: The Dark Being:
+      - German version [Dennis Menschel]
+      - French version [adetiste]
   * New versions:
     - King's Quest Series: Add Steam IDs [Adam Robinson]
     - Police Quest Series: Add Steam IDs [Adam Robinson]
