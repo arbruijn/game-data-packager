@@ -54,6 +54,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Broken Sword 2: German version [Dennis Menschel]
     - Myst: Masterpiece Edition: German version [Dennis Menschel]
     - Leisure Suit Larry 7: German version [Dennis Menschel]
+    - Flight of the Amazon Queen: all non-English versions [adetiste]
+      (Closes: #783925)
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
