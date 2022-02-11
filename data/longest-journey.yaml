@@ -30,10 +30,26 @@ files:
     unpack:
       format: innoextract
 
+  # English Windows demo
+  #
+  # According to the ScummVM wiki, the Steam version of the game does not
+  # contain the fonts directory [1].
+  # In such a case, the missing fonts can be acquired for example from the
+  # game's demo version.
+  #
+  # [1] https://wiki.scummvm.org/index.php?title=The_Longest_Journey&oldid=34012#Steam_Version
+  tlj-demo-en.zip:
+    download: https://downloads.scummvm.org/frs/demos/stark/tlj-demo-en.zip
+    provides:
+      - fonts
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
       1654701488 89b3cae144856579ed5fee10ecc76154 setup_the_longest_journey_2.0.0.12.exe
+      82297504  c227a1ff2b6cbae9f23bbe0baee855fa tlj-demo-en.zip
 
   assets:
     group_members: |
@@ -19412,6 +19428,7 @@ sha1sums: |
   047aee8ba04a3017fc2ff9f70b306b334f6820ec static/static.xarc
   547e3440d75f1ca3d7cc15fab04c815f79ec708e station_fix/readme_first.txt
   dfffc4e2f49d7a08337d213639244e2ebfa53742 tljregfix.ini
+  9994b740ac4f79476bf7a0e0c53ab7ca954a3070 tlj-demo-en.zip
   2b40086a1f970a6b28bfc23151c788068f5cbf5d tweak.ini
   22704a4dcb8d24a7d4d77bd45bf640ddacc2bb90 w_world.ini
   5202e56a0465c93b80c33f5859dd9cf78333e474 x.xarc
@@ -29097,6 +29114,7 @@ sha256sums: |
   a0b4aedd482abe43e0ff01b7a1528a6751910990da22f6f0e97168e10baf0053 static/static.xarc
   92c1c7723c2b2da26f02c3a94cf0fabd25c7e73b5f30648885329bd5e76e1352 station_fix/readme_first.txt
   2a03ea48547ca72970c61e7ecaf9ad6649cbd53c86ddcb6f82b1408dcb532317 tljregfix.ini
+  699146687facd3e4b27008322f9d3cf20c3c018a42e33dfa17fd250192b0f968 tlj-demo-en.zip
   9894cc9b091d2b7116956803f5831357c6d0c0ba970b152d018c27789935a008 tweak.ini
   483ae8283ca5543e75aba2e2ab3d1f8b2ce6e92abdb129a2c04ea04e6deda58f w_world.ini
   e8f217666a04cf4df537df901f350a5bf716bcd22256dac5aa88f1f76b6693f0 x.xarc
