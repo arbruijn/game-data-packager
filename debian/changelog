@@ -31,7 +31,9 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - The Journeyman Project: Pegasus Prime [Dennis Menschel]
     - The Journeyman Project 2: Buried in Time [Dennis Menschel]
     - Starship Titanic [Dennis Menschel]
-    - The Longest Journey [Dennis Menschel]
+    - The Longest Journey:
+      - English version [Dennis Menschel]
+      - German version [Dennis Menschel]
   * New versions:
     - King's Quest Series: Add Steam IDs [Adam Robinson]
     - Police Quest Series: Add Steam IDs [Adam Robinson]
