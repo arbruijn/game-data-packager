@@ -547,7 +547,6 @@ groups:
       816052    96f2c55bbee91217b103e3fdc2144f44 79/00/xarc/000501.sss
       3515028   89ddcb8c1823e55e2c11f23e3574c68b 79/00/xarc/010401.sss
       353072    81dd250700ab7bf3db4da410a9f4f203 79/00/xarc/010701.sss
-      933       83978c2ac8e74cdc1a88b9af824f8d68 tweak.ini
 
   assets common bbb:
     group_members: |
@@ -9476,7 +9475,6 @@ groups:
       162364    6b052fc334cab5841df7d2474b53ec1b 79/00/xarc/0019030103.iss
       757       be70eb2f603a81c6f77fe94a028da1b4 79/79.xarc
       485       5b5a1f1dd2297d9ce0d3d12216d5d2c5 chapters.ini
-      1315      3a7d12a0656ec5b28c35ea266a585dca dxsetup.ini
       434176    d8c56f918f863c0fd4193016551ab7ba game.exe
       10418946  bbfa14a722ec43352900ce3f1144724b global/global.xarc
       32828     6e749467ac85acc88e141023160e847b global/xarc/000000000000.iss
@@ -9684,7 +9682,6 @@ groups:
       19004     9c816a3150b0c8d2d0aeafcb0225655a global/xarc/010001001901.iss
       386       613f7d355a1297705df4364cd97ebd1a gui.ini
       3166      48119a2d18844e96adff3d2853707037 language.ini
-      768       489c5a24a021063cd4c2bc9ca9891549 preferences.ini
       485318    0b5ae128eb81c6a39ec456c0cbd4f2ea static/diaryfmv/diaryfmv.xarc
       487608    621a8ae17a8afa6f06743ab3059c87a8 static/diaryindexlocation/diaryindexlocation.xarc
       487699    da8adf10f75254427b21f166c0028fd0 static/diarylog/diarylog.xarc
@@ -9697,8 +9694,6 @@ groups:
       22068     9f6ded958f2d4594914e29f63768b4f5 static/optionlocation/xarc/0101.iss
       79925     d068ba55a95f946f411f2ff503526f54 static/optionlocation/xarc/0201.iss
       624227    b7dc4419ced92dafe56aed11e98ec121 static/static.xarc
-      1544      fc983de56d93d3d09c1cc8fc2467b0ae tljregfix.ini
-      118       fde78414d1f3f400cb129dd371a0dd45 w_world.ini
       3032      a0559457126caadab0cadac02d35f26f x.xarc
 
   assets english bbb:
@@ -19960,7 +19955,6 @@ groups:
       8588      3bd2ff7ef4d74c845e81b2e7f140b523 global/xarc/010001001901.ovs?de
       386       1f69eabc161e794220f09c915ce05968 gui.ini?de
       3312      b7bbf2ba879af83fad47ae75bf4ae5c5 language.ini?de
-      589       61e9eca40871bf5a481d1c896955be09 preferences.ini?de
       482643    e9d87c01323975de036f416d42117f91 static/diaryfmv/diaryfmv.xarc?de
       4281      fcc586db38a50fc1b888a3fd81f13e13 static/diaryfmv/xarc/0001.ovs?de
       4417      a0ac156733f9b81f1504baa4afc2fafe static/diaryfmv/xarc/0101.ovs?de
@@ -19990,7 +19984,6 @@ groups:
       10194     49b51cbe08aa4c57ee6a8d5b316052dd static/xarc/0c000900.ovs?de
       31594     249bc22c7b6ce3cefd712527d3f9a9c3 static/xarc/0d000900.ovs?de
       10082     df84c7edf157875f360ea11e63569925 static/xarc/03000900.ovs?de
-      112       cabfde51c455a1ee4d27ff32cee0acdb w_world.ini?de
       3032      de8327850d7bba90b690b141eaa23f61 x.xarc?de
 
   assets german bbb:
@@ -39330,7 +39323,6 @@ sha1sums: |
   49eb418564bf4ba05cd95aa24d80533adc1d7493 data1.hdr?de
   903ffc7dd3db8f05afb302775781c6cb03650e08 data2.cab?de
   d835f6f0d85b8c416bfbfb1d7baa718966400411 data3.cab?de
-  f121d4c8f32476ce4f25ccce9a3a56aa98a273d9 dxsetup.ini
   2ba93371b9ad827d33b3f4f77bc823bcc601ad39 fonts/arial.ttf
   48373beabcfb3458b0ccd4e9ec7f819f8307a7c6 fonts/attic.ttf
   08ba30dda6748e00c8e1f54762eacf803a836d0a fonts/bigfish.ttf
@@ -39913,8 +39905,6 @@ sha1sums: |
   b4ed609e7875254a4d9459ee178a212f7b6a6e30 manual.pdf?cd
   917c2a73d641a7c5de231a47b1a72da371507978 manual.pdf?dvd
   5a0aae0c254b066da1bcd6622fc3f11fe95b9a68 manual.pdf?gog
-  0ede8d1afee5af79476ad5aaeabc765a7082b19c preferences.ini
-  c4c8fbbef5742214b7f49058c58a77cf1e9075bf preferences.ini?de
   b7df1acaea4be7395fa0e1fc07f1d9e126a8e953 readme.txt
   c3b224fc9557908be7dcb85b1b8bacd0bdb82f90 readme.txt?de
   4997fd905734bc34af624555fb7c491724aedabf setup_the_longest_journey_2.0.0.12.exe
@@ -39961,11 +39951,7 @@ sha1sums: |
   2ea60c10577e71a95b85a41f5017090951ef5b70 static/xarc/03000900.ovs?de
   547e3440d75f1ca3d7cc15fab04c815f79ec708e station_fix/readme_first.txt
   28541112ed6aaaf64697500f07005d3f4bb1f121 the longest journey komplettlösung.pdf?de
-  dfffc4e2f49d7a08337d213639244e2ebfa53742 tljregfix.ini
   9994b740ac4f79476bf7a0e0c53ab7ca954a3070 tlj-demo-en.zip
-  2b40086a1f970a6b28bfc23151c788068f5cbf5d tweak.ini
-  22704a4dcb8d24a7d4d77bd45bf640ddacc2bb90 w_world.ini
-  f0cd3ed12c090a5ccfbd61959aafdfe6852f2660 w_world.ini?de
   5202e56a0465c93b80c33f5859dd9cf78333e474 x.xarc
   332201a9eb034a8e5c8fa46940fe58fe4c044079 x.xarc?de
 
@@ -59250,7 +59236,6 @@ sha256sums: |
   8ffe32981f169d872d6ec986442b9b6bb85db66f07e1d43778391a293c3c78ac data1.hdr?de
   0750fef287a50a30da5dbe8db2b115a9bc592fc6ad241d3d657d54486213f5e7 data2.cab?de
   cfe3041babbe5c9b0bd2f1114ee30e9379c94161b0ce9ae02fafeafc0bfd0fa0 data3.cab?de
-  65976c151aacbf7fbb9fe32d1b6156448c35fc531c165d7c936e0016840144d2 dxsetup.ini
   ca6714459a58eca52ff85d9b36bf8fcc4713a936a39877d5746f09634877cceb fonts/arial.ttf
   f40f0f8e48949148b8d6469b1489f7bea39d045f4f33c55c0c0916f51f6fe576 fonts/attic.ttf
   db8cd15e476f1e45de8465cd050b7efa5fd52926ba33fc90971f17943eb68f06 fonts/bigfish.ttf
@@ -59833,8 +59818,6 @@ sha256sums: |
   d48aae71ac5a74c13136c68a16cb3c5d9c6be0bd15f0f1cbe18354f3abd38b4c manual.pdf?cd
   2ca887c6250035b6c383cbf724e1d5328ee1c5424b68ba16dd0373548fc04373 manual.pdf?dvd
   a29942988cf1861ba9bb0da6060b89c9a564cc351977490d7c7f594c33e985be manual.pdf?gog
-  dd721c9d3105d2cef9f7efa46ab83bb76383365f24909a11b58ff01cb33ab5c7 preferences.ini
-  e18d9f95f94d88335693c9d223b6dd31f38405e6ebf2c2089e809e8d70df5305 preferences.ini?de
   d47f161b027764dbb03cfe06a9a43e2ba591cf58faa569564e61b2d9a6d44446 readme.txt
   79c9cd0b087bd96c596377d331da276c766a075352c1806b7c0df928ea7dfe6c readme.txt?de
   4de1f0caaebe3b889dce27ab860a61ab033f26aeedef17163be2bfff1e71e0db setup_the_longest_journey_2.0.0.12.exe
@@ -59881,11 +59864,7 @@ sha256sums: |
   d14e46725f1646f744d5fa83ea63d3688487621a8c9396ce1606d93f63b75d8b static/xarc/03000900.ovs?de
   92c1c7723c2b2da26f02c3a94cf0fabd25c7e73b5f30648885329bd5e76e1352 station_fix/readme_first.txt
   43e912dce6b8beeea4fb0abbd2a5d2e38311895fb0d613345d2130858a22cf2f the longest journey komplettlösung.pdf?de
-  2a03ea48547ca72970c61e7ecaf9ad6649cbd53c86ddcb6f82b1408dcb532317 tljregfix.ini
   699146687facd3e4b27008322f9d3cf20c3c018a42e33dfa17fd250192b0f968 tlj-demo-en.zip
-  9894cc9b091d2b7116956803f5831357c6d0c0ba970b152d018c27789935a008 tweak.ini
-  483ae8283ca5543e75aba2e2ab3d1f8b2ce6e92abdb129a2c04ea04e6deda58f w_world.ini
-  4adde52864d49790458a2da2a35a7e7c70b4b7357d8d11594b5312c3c36b6cd2 w_world.ini?de
   e8f217666a04cf4df537df901f350a5bf716bcd22256dac5aa88f1f76b6693f0 x.xarc
   2b1545a9ac40493f9e16ddb19522ddc57c2134e5af77eb39465d8c21352731f8 x.xarc?de
 
