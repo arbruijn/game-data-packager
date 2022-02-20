@@ -31,6 +31,7 @@ packages:
     doc:
       - fonts/fonts.txt
       - manual.pdf
+      - manual.pdf?de
       - readme.txt?de
       - the longest journey komplettlösung.pdf?de
     install:
@@ -38,7 +39,9 @@ packages:
       - assets common bbb
       - assets german
       - assets german bbb
-      - assets german misc
+      - game.exe?de
+      - gui.ini?de
+      - language.ini?de
     optional:
       - fonts
 
@@ -78,9 +81,11 @@ files:
     provides:
       - assets common
       - assets german
-      - assets german misc
       - fonts
+      - game.exe?de_dvd
       - global/xarc/1402.bbb
+      - gui.ini?de_dvd
+      - language.ini?de_dvd
       - manual.pdf?dvd
     unpack:
       format: unshield
@@ -89,11 +94,48 @@ files:
         - data2.cab?de
         - data3.cab?de
 
+  game.exe?de:
+    alternatives:
+      - game.exe?de_col
+      - game.exe?de_dvd
+
+  gui.ini?de:
+    alternatives:
+      - gui.ini?de_col
+      - gui.ini?de_dvd
+
+  language.ini?de:
+    alternatives:
+      - language.ini?de_col
+      - language.ini?de_dvd
+
   manual.pdf:
     alternatives:
       - manual.pdf?gog
       - manual.pdf?dvd
       - manual.pdf?cd
+
+  manual.pdf?de:
+    install_as: manual_de.pdf
+
+  # Installer archive of German DVD version as part of a games collection
+  # called "Adventure Collection 3: The Journey Never Ends".
+  setup.exe?de:
+    other_parts:
+      - setup-1.bin?de
+      - setup-2.bin?de
+    unpack:
+      format: innoextract
+    provides:
+      - assets common
+      - assets common bbb
+      - assets german
+      - assets german bbb
+      - fonts
+      - gui.ini?de_col
+      - language.ini?de_col
+      - manual.pdf?dvd
+      - readme.txt?de
 
 groups:
   archives:
@@ -102,6 +144,9 @@ groups:
       1006000   bcbe2bf2087a9309c0fb2dc752d237df data1.hdr?de
       624347260 52e2bf41e10029ca9d7409d5e1beba77 data2.cab?de
       34766337  c506a34b14e2786ea529720fe937cdfd data3.cab?de
+      711919104 931f0dc39780f21f64e2162327f4f16a setup-1.bin?de
+      415142447 4da268668f560efb01834a35076fddfc setup-2.bin?de
+      1112564   7ffe8c1102d539c96ad28358d61634be setup.exe?de
       1654701488 89b3cae144856579ed5fee10ecc76154 setup_the_longest_journey_2.0.0.12.exe
       82297504  c227a1ff2b6cbae9f23bbe0baee855fa tlj-demo-en.zip
 
@@ -19953,8 +19998,6 @@ groups:
       17803     06c2b5606f690aa5c64632aad85d90ec global/xarc/001901000001.ovs?de
       15560     27cf79431c9f1583d5ebc3da9aba7402 global/xarc/001905000001.ovs?de
       8588      3bd2ff7ef4d74c845e81b2e7f140b523 global/xarc/010001001901.ovs?de
-      386       1f69eabc161e794220f09c915ce05968 gui.ini?de
-      3312      b7bbf2ba879af83fad47ae75bf4ae5c5 language.ini?de
       482643    e9d87c01323975de036f416d42117f91 static/diaryfmv/diaryfmv.xarc?de
       4281      fcc586db38a50fc1b888a3fd81f13e13 static/diaryfmv/xarc/0001.ovs?de
       4417      a0ac156733f9b81f1504baa4afc2fafe static/diaryfmv/xarc/0101.ovs?de
@@ -20009,7 +20052,12 @@ groups:
 
   assets german misc:
     group_members: |
-      421888    a8388536697bc36c2a8395e66fa9dd46 game.exe?de
+      278528    4ff885f3fde454055eca3d7c2adac375 game.exe?de_col
+      421888    a8388536697bc36c2a8395e66fa9dd46 game.exe?de_dvd
+      1213      a7d6bbd90ee2d177d592ddb9a8d5676b gui.ini?de_col
+      386       1f69eabc161e794220f09c915ce05968 gui.ini?de_dvd
+      3341      871413ba3c00ddad182b7b1dd910d781 language.ini?de_col
+      3312      b7bbf2ba879af83fad47ae75bf4ae5c5 language.ini?de_dvd
 
   fonts:
     group_members: |
@@ -20030,6 +20078,7 @@ groups:
     group_members: |
       354       109c3afecf76d2ff3500adf7d6606eb0 fonts/fonts.txt
       2115567   3979b1ee3411687226d24a82a792d96d manual.pdf?cd
+      7653695   9c1a3cff0e24bc0b2532e05ccc546271 manual.pdf?de
       2146830   85c40386ba9fed594bbfe6914792a76a manual.pdf?dvd
       3112538   3cbbb08bedb61b6a8a730cf8cf171b45 manual.pdf?gog
       16352     a212e49409538afd4deadbe0c930f428 readme.txt
@@ -39336,7 +39385,8 @@ sha1sums: |
   55fb7992b3dbb99ec656c63cb18d247b506cbcfb fonts/slurry.ttf
   128264b2ebae08bd59e97260d663b8eb2f455fe1 fonts/times.ttf
   241275633ed1112b8470d30c8533e466f6867c8c game.exe
-  6d60708e3dee4d0fb1f1734257fd24bd7d572f95 game.exe?de
+  839a84952dcbe5762fac3d0277a9ce125323d9b2 game.exe?de_col
+  6d60708e3dee4d0fb1f1734257fd24bd7d572f95 game.exe?de_dvd
   774b83b22f65bf0b2eeaad892bfba0310d12100e global/global.xarc
   55c44988798faf5b95bc5d673e2e1f99a34db7ba global/global.xarc?de
   06e20792283f35792871e91e8e4124aa6ec5df02 global/xarc/000000000000.iss
@@ -39899,14 +39949,20 @@ sha1sums: |
   de6bb02c3514202765fecbdbaa07d676cc60a445 global/xarc/010001001901.ovs?de
   554bac781080918b878fd7626572471a7d14dbd2 gog_eula.txt
   6e51929b76a5b8eeb4d223a949d3ea6a8607c0b3 gui.ini
-  a5d6dd740dfa780f0e6bbad1b8e2f5a2e68a763a gui.ini?de
+  203ab5ab66d0347f3889e3951e522bf4e0f51a20 gui.ini?de_col
+  a5d6dd740dfa780f0e6bbad1b8e2f5a2e68a763a gui.ini?de_dvd
   fd81305601d2b16ee7a55feb0e465018d78bb7cd language.ini
-  45ae0d2a1d171dd6612a30f245edcf6fd8735f72 language.ini?de
+  b2943968481667023523fae7b1e7f7f291a3bb63 language.ini?de_col
+  45ae0d2a1d171dd6612a30f245edcf6fd8735f72 language.ini?de_dvd
   b4ed609e7875254a4d9459ee178a212f7b6a6e30 manual.pdf?cd
+  bd27b1f0ad379347819cdbfeed5af2991ce6b541 manual.pdf?de
   917c2a73d641a7c5de231a47b1a72da371507978 manual.pdf?dvd
   5a0aae0c254b066da1bcd6622fc3f11fe95b9a68 manual.pdf?gog
   b7df1acaea4be7395fa0e1fc07f1d9e126a8e953 readme.txt
   c3b224fc9557908be7dcb85b1b8bacd0bdb82f90 readme.txt?de
+  2532bbc8d5315a6621cb8a5c50d33f8565d474dd setup-1.bin?de
+  ceaf0e5be9d7bade180a761fa806bdcdfa1d2ffd setup-2.bin?de
+  cdfda8fa7d617e6ae7ce6a55c3ccfa47bc0c9885 setup.exe?de
   4997fd905734bc34af624555fb7c491724aedabf setup_the_longest_journey_2.0.0.12.exe
   110135400918f33f44e9ca52853f068dfe0b7451 static/diaryfmv/diaryfmv.xarc
   0f9b0d50dcd706017c26e9d3b292008673c6eeec static/diaryfmv/diaryfmv.xarc?de
@@ -59249,7 +59305,8 @@ sha256sums: |
   4e97d66d015447084b8d933e03236538df79359dbe23fa57fc420704281dac7f fonts/slurry.ttf
   c16966e930501e033768c32bfbb205588c99a304fb5952254700b757f225b55a fonts/times.ttf
   7a431e0a1eee1247d04bc1547682af72e92147c59bb97658ab1120b19559a4b1 game.exe
-  88b7cd541be9708b60b4ac5340483c200fc1fa31d589db157ab582dc7f75d0e6 game.exe?de
+  d4f4c7aff1d31b426c69ccc9b60b12708520f2dad0d19d4f5e5ec6007544f0ba game.exe?de_col
+  88b7cd541be9708b60b4ac5340483c200fc1fa31d589db157ab582dc7f75d0e6 game.exe?de_dvd
   abeda260ee22b255bdb7bbd565e2793aa6fb9215b62d82306f780ede8c35b0a9 global/global.xarc
   65934fcdb92e00787a75dcb3db492f9412bef8eb8be00431e2d868eddb3220f1 global/global.xarc?de
   5add7287be1a8a54a1d073e5e3f441e0d92fdab5ce7698d269a723a41f505850 global/xarc/000000000000.iss
@@ -59812,14 +59869,20 @@ sha256sums: |
   4e535da7e6a22c2f1736934a54acfb4a389b5c03106687be9e9ecdcaf55d9f82 global/xarc/010001001901.ovs?de
   cf9b007fe671381115fdbd5ea757a2f78912a0d9bd2e1cb57e09c35e33b239d0 gog_eula.txt
   85cabebbe9b6e62fa297829280a0dd6b0a14916a099223574ce521ae90bddd49 gui.ini
-  db832aff206fbf19cd212c73a5a66452dee13273640eda7fa73fe0afce50d698 gui.ini?de
+  cbe42f897f7e5c3fab28a6dc182f0adb77a46dfd6a426593b75945d28651d069 gui.ini?de_col
+  db832aff206fbf19cd212c73a5a66452dee13273640eda7fa73fe0afce50d698 gui.ini?de_dvd
   e511faa394c7e58e418f7e84d621300e44a6fb6de207dffc20e399a8114712b4 language.ini
-  a8705381b4e9627096eb0ac5369fe05e374d6d71605caadf29334c8bad6470d4 language.ini?de
+  33c2bfe9ff6149c57bade919706467da1f558b8223a563b5be16c90e002d1e15 language.ini?de_col
+  a8705381b4e9627096eb0ac5369fe05e374d6d71605caadf29334c8bad6470d4 language.ini?de_dvd
   d48aae71ac5a74c13136c68a16cb3c5d9c6be0bd15f0f1cbe18354f3abd38b4c manual.pdf?cd
+  e19b7c1b7d5927138964cc694d649821658f0d8e3c61a9e9efda9fa67dd53bea manual.pdf?de
   2ca887c6250035b6c383cbf724e1d5328ee1c5424b68ba16dd0373548fc04373 manual.pdf?dvd
   a29942988cf1861ba9bb0da6060b89c9a564cc351977490d7c7f594c33e985be manual.pdf?gog
   d47f161b027764dbb03cfe06a9a43e2ba591cf58faa569564e61b2d9a6d44446 readme.txt
   79c9cd0b087bd96c596377d331da276c766a075352c1806b7c0df928ea7dfe6c readme.txt?de
+  cca04d779272e8b2da738c03ca1400b246768f17dc058a39cfa707bdd5bdc02f setup-1.bin?de
+  c36d102d00836052a0549ef16472ba086ba1227c58a4eb14663194de51e28e6d setup-2.bin?de
+  c68e0ccbe19580c3b96a5984c5a36ff1cab52b1b7546355048a6076f9cd17c74 setup.exe?de
   4de1f0caaebe3b889dce27ab860a61ab033f26aeedef17163be2bfff1e71e0db setup_the_longest_journey_2.0.0.12.exe
   96523d2cdfee4acf7bb94e47619a0845c3d9f7f4cbaa7b807a42ecfe8d60c10f static/diaryfmv/diaryfmv.xarc
   f47de8169379f08d14372e70d09e99a8f10c6881327fdfc0540b2c4a9baa2dde static/diaryfmv/diaryfmv.xarc?de
