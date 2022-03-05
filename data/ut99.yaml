@@ -60,7 +60,7 @@ packages:
     install_to: usr/lib/ut99
     version: "469b"
     depends:
-      - game-data-packager-runtime (>= 50~)
+      - game-data-packager-runtime (>= 69~)
       - libbsd.so.0
       - libc.so.6
 #      - libcurl.so

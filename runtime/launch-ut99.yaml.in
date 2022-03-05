@@ -10,6 +10,8 @@ base_directories:
   - $assets/ut99
   - $assets/unreal-ut99-shared
 dot_directory: ~/.utpg
+old_dot_directories:
+  - ~/.loki/ut
 working_directory: $prefix/lib/ut99/System
 library_path: [$prefix/lib/ut99/System]
 argv: [$prefix/lib/ut99/System/ut-bin, "-log"]

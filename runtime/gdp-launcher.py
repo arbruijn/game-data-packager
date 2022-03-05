@@ -230,6 +230,28 @@ class FullLauncher(Launcher):
     def __init__(self):
         super(FullLauncher, self).__init__()
 
+        # Migrate old directories to new, e.g. ~/.loki/ut -> ~/.utpg
+        for old in self.old_dot_directories:
+            new = self.dot_directory
+            assert new is not None
+            os.makedirs(os.path.dirname(new), exist_ok=True)
+
+            have_old = os.path.exists(old)
+            have_new = os.path.exists(new)
+
+            if have_old and not have_new:
+                logger.debug('Migrating from %s to %s', old, new)
+                try:
+                    os.rename(old, new)
+                except OSError as e:
+                    logger.debug(
+                        'Unable to rename, falling back to symlink: %s',
+                        e,
+                    )
+                    rel = os.path.relpath(old, start=os.path.dirname(new))
+                    logger.debug('Creating symlink %s -> %s', new, rel)
+                    os.symlink(rel, new)
+
         self.window = Gtk.Window()
         self.window.set_default_size(600, 300)
         self.window.connect('delete-event', Gtk.main_quit)
