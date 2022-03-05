@@ -712,7 +712,6 @@ groups:
       3210994   b05d52dfdd025fdff716121bbbf93bbc Textures/Indus5.utx
       2863307   1afb7df6977c58964fdab2bed1bad06d Textures/Indus6.utx
       497204    d92d30c12250e6ccba9d2212637491fc Textures/Indus7.utx
-      #1103697   f998e3e18c46b55c7cb6b6a286b5324c Textures/LadderFonts.utx
       46433     63d2e81362cf0055d373a8fbddd04986 Textures/LadrArrow.utx
       264025    b8fb12ef5cc32ae80d3e1014292aba0f Textures/LadrStatic.utx
       670538    91a4986dd7d8119afe36a04ab4b4e9d4 Textures/Lian-X.utx
@@ -736,7 +735,6 @@ groups:
       11206345  bd0763bd170b2a528d239fab59c9e5ed Textures/UTtech1.utx
       3404233   d765b883618deb4be303806307e347d2 Textures/UTtech2.utx
       285894    cfa37863b4fb473a64157c08966314e7 Textures/UTtech3.utx
-      #1755486   a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx
       2431423   b73d5fb86f101a3f2b38f24d58640966 Textures/XbpFX.utx
       853804    4a0029cfa461718c4fcd49861394e8d9 Textures/Xtortion.utx
       5839832   f2f2b63fc9374958a63926df71e9ca7f Textures/city.utx
@@ -774,6 +772,9 @@ groups:
       # patch that supersedes them
       301       d4c726ec842b95e4d4ba62ad81ec3526 System/IpServer.int?gold
       38        e5601bb9c2fb847ff36e35919ec8223c System/UnrealEd.int?gold
+
+      1103697   f998e3e18c46b55c7cb6b6a286b5324c Textures/LadderFonts.utx?400
+      1755486   a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx?400
 
   required assets in 436 Linux installer data:
     group_members: |
@@ -1652,20 +1653,24 @@ groups:
       1092311   bfb7317c1e841c3a4a33bd8754f82b82 Maps/DM-Malevolence.unr
       1734849   d367423ae5afdcbb5e3df8999e5e6dc8 Maps/DM-Mojo][.unr
       2016362   0a6537b4388f034382d1ab20b3d54d94 Maps/DM-Shrapnel][.unr
-      #1220      8eeb59005677abed2d1835b12c6446ee System/multimesh.int
-      #1000      66f8ccec4c7e66199a6122b93367d62c System/relics.int
-      #108       d1e90c7fb3f1a0610606caae182f6351 System/relicsbindings.int
-      #362       8c864b8bd4ef12a5d8a5472861196456 System/tcowmeshskins.int
-      #370       24326bc4b9a35dcd018b2f854b746758 System/tnalimeshskins.int
-      #2823      9a1fc6d8ba1f1dfe1ef6548e4637b6d3 System/tskmskins.int
       613832    1eefab10ac8cca0b65e0ef8b51d8ecfe Textures/tcowmeshskins.utx
       542925    9e8b95028ed7e38dee9613259b62a731 Textures/tnalimeshskins.utx
       4076854   34995a84f500e221c7d573cab1fa4ab2 Textures/tskmskins.utx
 
+  outdated files from bonus packs:
+    group_members: |
+      2337681   21a194a550009b4135c1be892b931dbe System/epiccustommodels.u?original
+      1220      8eeb59005677abed2d1835b12c6446ee System/multimesh.int?original
+      1000      66f8ccec4c7e66199a6122b93367d62c System/relics.int?original
+      108       d1e90c7fb3f1a0610606caae182f6351 System/relicsbindings.int?original
+      420       3723834b24af8105123fa1cabce8b49f System/skeletalchars.int?original
+      362       8c864b8bd4ef12a5d8a5472861196456 System/tcowmeshskins.int?original
+      370       24326bc4b9a35dcd018b2f854b746758 System/tnalimeshskins.int?original
+      2823      9a1fc6d8ba1f1dfe1ef6548e4637b6d3 System/tskmskins.int?original
+
   assets from UTBonusPack.umod only:
     # These have different versions in the GoTY edition.
     group_members: |
-      #2337681   21a194a550009b4135c1be892b931dbe System/epiccustommodels.u
       564       901f7db1c41e807e11002d3bb1f0679a System/relicsbindings.u
 
   documentation from bonus packs:
@@ -1702,7 +1707,6 @@ groups:
       2160471   f640175b023ebe6761ee6c10fbe0bc9b Maps/DOM-Lament][.unr
       2706406   6d3fa63ff5edbd2e4a5cfa3729ba7e88 Maps/DOM-WolfsBay.unr
       1591818   67fcb01945fc2cfac1c78a7e55b56d36 System/SkeletalChars.u
-      #420       3723834b24af8105123fa1cabce8b49f System/skeletalchars.int
       558319    ec899e18932043d16c2a56975d24075f Textures/Factory.utx
       7953567   6596727a9f7a5f241127c0a2dbc8d389 Textures/SGTech1.utx
 
@@ -2411,8 +2415,8 @@ sha1sums: |
   06e58cde0edfc08b303b941bcc5b6765cc204303 Textures/Indus6.utx
   5993e6b55f86af34c8cd2de6709bf3f39631c424 Textures/Indus7.utx
   3a804ff079c872f2c04dbcee8372b609c1e26400 Textures/JWSky.utx
-  #83d39c296a1fbd673ae05f4fd324e24f8487d64f Textures/LadderFonts.utx
-  fd48b5e92c9384e4c64ed5b5a8cc04ab0f30c129  Textures/LadderFonts.utx?469b
+  #83d39c296a1fbd673ae05f4fd324e24f8487d64f Textures/LadderFonts.utx?400
+  fd48b5e92c9384e4c64ed5b5a8cc04ab0f30c129 Textures/LadderFonts.utx?469b
   3897135e3195e3637be9503d9e45ba07fa7f4e7f Textures/LadrArrow.utx
   e5ece8e65c90592b816c76336fe2f75527b79386 Textures/LadrStatic.utx
   af4e5d2f39c88eeaba5b2ba75dfa42d432490471 Textures/LavaFX.utx
@@ -2460,7 +2464,7 @@ sha1sums: |
   0a2cc068a89391b7cde94729d2a30abd80c2274e Textures/UTtech1.utx
   3c298abec256301fc9804e4e6a4579b409c0bc8c Textures/UTtech2.utx
   eb3abb9c35a0c193ac20cba47973418669038486 Textures/UTtech3.utx
-  #a196c0715a854655c0b888175222f270b674eb52 Textures/UWindowFonts.utx
+  #a196c0715a854655c0b888175222f270b674eb52 Textures/UWindowFonts.utx?400
   e720db8603a12708b49d90a29af14b7ed1795a5c Textures/UWindowFonts.utx?469b
   238a8557b677078667b228f0553ef10c3efc604d Textures/XFX.utx
   3c9a99f5ff60baca8e9cb0046564efba645233fa Textures/XbpFX.utx
@@ -3330,8 +3334,8 @@ sha256sums: |
   5cd8e64eb7656852a42325135c4f692f0f2131e872bc954d87cc0216c45c1a37 Textures/Indus6.utx
   e89e7aeaca56ae84a3dd34c98de04f0c4415efd040f4cfdc0eb993af7f208954 Textures/Indus7.utx
   855fc831bbd04f3ddd1b87e9441aeab8299f8267b40767c7795d535a0ea311fb Textures/JWSky.utx
-  #f9bfa74c37f7be1b3ccbaa5749f109d6f6fa5485c14113082304232e2912cd1b Textures/LadderFonts.utx
-  feff72ddc5895afec1e3490d6c39fea6cdc95f209cd69435d31bc0a0fc23ecf9  Textures/LadderFonts.utx?469b
+  #f9bfa74c37f7be1b3ccbaa5749f109d6f6fa5485c14113082304232e2912cd1b Textures/LadderFonts.utx?400
+  feff72ddc5895afec1e3490d6c39fea6cdc95f209cd69435d31bc0a0fc23ecf9 Textures/LadderFonts.utx?469b
   3f225d7205d6003cf05658f13f33c26527b408b5b81d9fe4d4dd81d0703ff522 Textures/LadrArrow.utx
   e5cea3096461ab7c811f1b4322032f902967d259c290a8ba8547ed9c13b09432 Textures/LadrStatic.utx
   f88f3ea30021d470a7cd9a22df595a9ea0abbfb41b0b71e401cea2031c47d102 Textures/LavaFX.utx
@@ -3379,7 +3383,7 @@ sha256sums: |
   097dca43322da09b398b5c87feb85287e93deba2ab1b06dc7ef94b4db32fd885 Textures/UTtech1.utx
   9f8dbf584f43635fc2a77a465fb193177f2b8aee04062248cc1d5963fcc038ef Textures/UTtech2.utx
   09254a61f474893c1b6c9020e7802bf1a7d91b644b8161956a396d6f6ab3209a Textures/UTtech3.utx
-  #91ac2a325d361f46948ebbbda5cf5431add4930e7466667f0fa36819606642c7 Textures/UWindowFonts.utx
+  #91ac2a325d361f46948ebbbda5cf5431add4930e7466667f0fa36819606642c7 Textures/UWindowFonts.utx?400
   2e0490a7d7b20b6fc577b08d2f85c313b5cf1dd8381ff1c98d382da0ed8309f6 Textures/UWindowFonts.utx?469b
   54fe1249f498f56e4f419ba298445e9728392f1b05050be4fdaa5ba9081d3bf0 Textures/XFX.utx
   d84b72c643e5e925c9046ceaed0327816089c658f525cd3842dd4f11f8716083 Textures/XbpFX.utx
