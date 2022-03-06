@@ -887,7 +887,6 @@ groups:
       2910232	fb95169444a71a72872adc0d4c942de2 System/Engine.so?469b
       145720	af3b06725ebe322d09de49f664f5172c System/Fire.so?469b
       323040	c000f5db7436480d93fc04a2406b29d0 System/IpDrv.so?469b
-      #376472	04221e9a105effc5c3e4ffca2ce5467c System/libcurl.so
       1666636	8bf735c1af032b664e77083dc2d0a6da System/libfmod.so.12
       51224	548c93d3a5242a5f7a27f5f6488fa5b7 System/NullNetDriver.so?469b
       1314312	c188918c197c512bd58d9e4149fca31c System/OpenGLDrv.so?469b
@@ -897,8 +896,12 @@ groups:
       249232	616469c30408f03918d0ea291ee6d9f9 System/udemo.so
       149996	7bc7da0f5d5a9811d841f6819c7f48d8 System/ut-bin?469b
       80000	cc647b3552bded828402b0feff2fcf45 System/UWeb.so?469b
-      1603048	9d25632796aea65838804e4c0ee0222d System/wx-ut-bin
       748000	0b4701eae6085104e2414b9a5ca1c7cc System/XOpenGLDrv.so
+
+  excluded from 469b:
+    group_members: |
+      376472	04221e9a105effc5c3e4ffca2ce5467c System/libcurl.so
+      1603048	9d25632796aea65838804e4c0ee0222d System/wx-ut-bin
 
   required assets in both 436nodelta and 451:
     group_members: |
@@ -2351,7 +2354,7 @@ sha1sums: |
   32e208c38d9a5b4a505f4d7a608f90c9b36954b8 System/ut-bin?469b
   #7737336b22c32cc73d05b0e9f5997e155ea35cf3 System/uweb.dll?436
   #07cd63d1e81088f536fde9ae0d19147247d0dbd1 System/windrv.dll?436
-  253e8aa714247518f4952f853c0f0159c6ebb387 System/wx-ut-bin
+  #253e8aa714247518f4952f853c0f0159c6ebb387 System/wx-ut-bin
   db2da0aa193d977de09ddde4dd9b8ef29ff38129 System/xopengl/DrawComplexSinglePass.frag
   e69c78fe415ac0a07d2a1383f294a3a4f1136090 System/xopengl/DrawComplexSinglePass.vert
   cec39f37e361edc456fa8560ec5367774e70eaf7 System/xopengl/DrawGouraud.frag
@@ -3270,7 +3273,7 @@ sha256sums: |
   #4ffc178422766fe56aac314a14447836d16e2723d32e2664c5c67891993596ba System/uweb.dll?436
   #f53f6605a25060e4100e7968264fbed0484dc88193cbbc033a6654c6fd09832f System/window.dll?436
   #48073734c2a106057b960ec65f54fe05b387b486720779ebf30ae50c562db485 System/windrv.dll?436
-  e59db0ca10ced7f35dd7c6e9954877f1589adc874f90335e7e25c7a801695f6e System/wx-ut-bin
+  #e59db0ca10ced7f35dd7c6e9954877f1589adc874f90335e7e25c7a801695f6e System/wx-ut-bin
   1de38977b6d840865ac49a841c584898c250759a3331deb736a3e0800cd0ee39 System/xopengl/DrawComplexSinglePass.frag
   5056e2ef9a586d227f8457f67fc322fe2345a914e26bb9b93cacbdf0e117fe2b System/xopengl/DrawComplexSinglePass.vert
   72b844629f17ecd76235f6da1a77304bd70c452e7f2b324b8109e4c52ac3bfc8 System/xopengl/DrawGouraud.frag
