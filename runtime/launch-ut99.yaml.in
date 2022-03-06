@@ -9,7 +9,9 @@ base_directories:
   - $prefix/lib/ut99
   - $assets/ut99
   - $assets/unreal-ut99-shared
-dot_directory: ~/.loki/ut
+dot_directory: ~/.utpg
+old_dot_directories:
+  - ~/.loki/ut
 working_directory: $prefix/lib/ut99/System
 library_path: [$prefix/lib/ut99/System]
 argv: [$prefix/lib/ut99/System/ut-bin, "-log"]
@@ -34,7 +36,8 @@ edit_unreal_ini:
       # Security hardening: remove the UDP "beacon" (announcement to LAN),
       # server query (fetching details from server) and "uplink"
       # (announcement to a master server). Probably only UdpServerQuery
-      # is actually vulnerable, but it seems best to be cautious.
+      # was actually vulnerable, and hopefully the 469b unofficial patch
+      # is no longer vulnerable, but it seems best to be cautious.
       - section: Engine.GameEngine
         comment_out_reason: >
           commented out to prevent exploitation of security vulnerability

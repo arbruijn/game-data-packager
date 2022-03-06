@@ -145,6 +145,12 @@ class Launcher:
                     '${XDG_DATA_HOME}/' + self.id))
         logger.debug('Dot directory: %s', self.dot_directory)
 
+        self.old_dot_directories = []
+
+        for old in self.data.get('old_dot_directories', []):
+            self.old_dot_directories.append(expand(old))
+            logger.debug('Migrating from old dot directory: %s', expand(old))
+
         if 'engine' in self.data:
             self.engines = [self.data['engine']]
         elif 'engines' in self.data:

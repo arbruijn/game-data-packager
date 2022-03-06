@@ -62,6 +62,7 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Leisure Suit Larry 7: German version [Dennis Menschel]
     - Flight of the Amazon Queen: all non-English versions [adetiste]
       (Closes: #783925)
+    - Unreal Tournament (1999): update to patch 469b [Sébastien Noel]
   * Internal changes:
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
