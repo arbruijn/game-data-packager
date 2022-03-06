@@ -447,7 +447,7 @@ install:
 	install -m644 out/version.py                           $(DESTDIR)${libdir}/etqw/gdp_launcher_version.py
 	install -m755 runtime/gdp_launcher_base.py             $(DESTDIR)${libdir}/etqw/etqw-dedicated
 	install -d                                             $(DESTDIR)${sysconfdir}/apparmor.d/
-	install -m0644 etc/apparmor.d/*                        $(DESTDIR)${sysconfdir}/apparmor.d/
+	install -m0644 etc/apparmor.d/usr.*                    $(DESTDIR)${sysconfdir}/apparmor.d/
 
 	mkdir -p $(DESTDIR)${datadir}/bash-completion/completions
 	install -m0644 data/bash-completion/game-data-packager $(DESTDIR)${datadir}/bash-completion/completions/

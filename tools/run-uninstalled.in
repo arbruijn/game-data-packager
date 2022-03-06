@@ -8,7 +8,9 @@ GDP_SRCDIR="@srcdir@"
 export GDP_SRCDIR
 GDP_BUILDDIR="@builddir@"
 export GDP_BUILDDIR
-GDP_PKGDATADIR="@builddir@"
+if [ -z "${GDP_PKGDATADIR-}" ]; then
+    GDP_PKGDATADIR="@builddir@"
+fi
 export GDP_PKGDATADIR
 PYTHONPATH="@srcdir@"
 export PYTHONPATH

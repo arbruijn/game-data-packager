@@ -55,24 +55,29 @@ class IntegrationTestCase(unittest.TestCase):
             with open(os.path.join(tmp, 'in', 'booklet.pdf'), 'wb') as writer:
                 writer.write(b'this is not a PDF either\n')
 
-            # TODO: Adapt for Meson
-            subprocess.check_call([
-                os.environ.get('MAKE', 'make'),
-                'out/tests/changelog.gz',
-                'out/tests/copyright',
-                'out/tests/vfs.zip',
-            ])
-
             if 'GDP_BUILDDIR' in os.environ:
                 builddir = os.environ['GDP_BUILDDIR']
             else:
                 builddir = os.path.join(os.getcwd(), 'out')
 
+            if not os.path.exists(os.path.join(builddir, 'meson-info')):
+                subprocess.check_call([
+                    os.environ.get('MAKE', 'make'),
+                    'out/tests/changelog.gz',
+                    'out/tests/copyright',
+                    'out/tests/vfs.zip',
+                ])
+
             env = os.environ.copy()
             env['GDP_PKGDATADIR'] = os.path.join(builddir, 'tests')
 
             if 'GDP_UNINSTALLED' in os.environ:
-                argv = ['./run']
+                argv = [
+                    os.path.join(
+                        os.environ.get('GDP_BUILDDIR', 'out'),
+                        'run-uninstalled',
+                    )
+                ]
             else:
                 argv = ['game-data-packager']
 

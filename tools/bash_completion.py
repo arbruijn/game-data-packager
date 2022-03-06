@@ -21,7 +21,13 @@
 import os
 import glob
 
-for yaml_file in sorted(glob.glob('data/*.yaml')):
+srcdir = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+for yaml_file in sorted(glob.glob(os.path.join(srcdir, 'data', '*.yaml'))):
     print(os.path.splitext(os.path.basename(yaml_file))[0])
     with open(yaml_file, encoding='utf-8') as raw:
         for line in raw:

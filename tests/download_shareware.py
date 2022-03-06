@@ -65,7 +65,12 @@ class DownloadSharewareTestCase(unittest.TestCase):
 
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             if 'GDP_UNINSTALLED' in os.environ:
-                argv = ['./run']
+                argv = [
+                    os.path.join(
+                        os.environ.get('GDP_BUILDDIR', 'out'),
+                        'run-uninstalled',
+                    )
+                ]
             else:
                 argv = ['game-data-packager']
 
