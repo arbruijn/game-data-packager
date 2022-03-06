@@ -63,7 +63,6 @@ packages:
       - game-data-packager-runtime (>= 69~)
       - libbsd.so.0
       - libc.so.6
-#      - libcurl.so
       - libopenal.so.1
       - libSDL2-2.0.so.0
       - libSDL2_ttf-2.0.so.0
@@ -888,7 +887,7 @@ groups:
       2910232	fb95169444a71a72872adc0d4c942de2 System/Engine.so?469b
       145720	af3b06725ebe322d09de49f664f5172c System/Fire.so?469b
       323040	c000f5db7436480d93fc04a2406b29d0 System/IpDrv.so?469b
-      376472	04221e9a105effc5c3e4ffca2ce5467c System/libcurl.so
+      #376472	04221e9a105effc5c3e4ffca2ce5467c System/libcurl.so
       1666636	8bf735c1af032b664e77083dc2d0a6da System/libfmod.so.12
       51224	548c93d3a5242a5f7a27f5f6488fa5b7 System/NullNetDriver.so?469b
       1314312	c188918c197c512bd58d9e4149fca31c System/OpenGLDrv.so?469b
@@ -2309,7 +2308,7 @@ sha1sums: |
   #427331e94608b5c0d5f6de232593451f274a2bd4 System/libSDL-1.1.so.0?436
   #cc39fb7de8d560ec408d3752146872d95eee2415 System/libmikmod.so.2?436
   #423364cf611779782dde2ae9d0576737e86748e0 System/libopenal-0.0.so?436
-  38b0972fa4b5e5c13e72d4e1a8837db2c3e8c094 System/libcurl.so
+  #38b0972fa4b5e5c13e72d4e1a8837db2c3e8c094 System/libcurl.so
   34b1cb450883f2da610d889da37664f3f3718f88 System/libfmod.so.12
   7874ce7e1d4e204671ebeaa2c45297f098f0b993 System/mplaynow.ini
   e80dd198086f734d1a27e85f3fc2e6b1f6bee26a System/mput.mpi
@@ -3226,7 +3225,7 @@ sha256sums: |
   #7dbca7f5ae47a23b469df955c3cb21698d632b7c9a2d8a534b01facdbac00fb1 System/libSDL-1.1.so.0?436
   #c9ae1825d4c5155290891691fab1ee570fd9962690d766d73f40936cb89f2773 System/libmikmod.so.2?436
   #5593769d4ac8619cd23c2279b5bc11d1d87833911258c4ab1130025a83f0fea3 System/libopenal-0.0.so?436
-  bde39989517cbc08faeda97259cb6cec594c2ebdb3e3237914498f0ee56d9a04 System/libcurl.so
+  #bde39989517cbc08faeda97259cb6cec594c2ebdb3e3237914498f0ee56d9a04 System/libcurl.so
   13549286a65c97b2b480e5a0d5a8f425ad1fca57a0c90753035d92ef5868a412 System/libfmod.so.12
   9eda55a8095de1edfb9a515d7e2ac1e9b72e80c50d9f698d1628c900ce298f36 System/mplaynow.ini
   357ba93b7531f7e2b979806315d0eaedf4e61b7ee959d5ba735110169ea147bb System/mput.mpi
