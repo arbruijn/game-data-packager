@@ -32,6 +32,25 @@ configure_file(
 )
 
 foreach t : [
+  'pyflakes',
+]
+  test(
+    t,
+    files(t + '.sh'),
+    env : [
+      'GDP_BUILDDIR=' + meson.project_build_root(),
+      'GDP_PKGDATADIR=' + meson.project_build_root(),
+      'GDP_SRCDIR=' + meson.project_source_root(),
+      'GDP_UNINSTALLED=1',
+      'LC_ALL=C.UTF-8',
+      'PYTHONPATH=' + meson.project_source_root(),
+    ],
+    protocol : 'tap',
+    suite : 'lint',
+  )
+endforeach
+
+foreach t : [
   'deb',
   'hashed_file',
   'integration',
