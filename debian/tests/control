@@ -6,6 +6,10 @@ Tests: check-syntax deb hashed-file rpm umod
 Depends: game-data-packager
 Restrictions: allow-stderr
 
-Tests: download-shareware integration
-Depends: game-data-packager, make, python3-gi, zip
-Restrictions: allow-stderr
+Tests: download-shareware
+Depends: game-data-packager
+Restrictions: allow-stderr, needs-internet
+
+Tests: integration
+Depends: @builddeps@, game-data-packager, python3-gi, zip
+Restrictions: allow-stderr, needs-build

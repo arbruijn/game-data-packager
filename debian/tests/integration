@@ -1,1 +1,4 @@
-../../tests/integration.py
+#!/bin/sh
+set -eu
+export GDP_BUILDDIR="$(echo obj-*)"
+exec ./tests/integration.py
