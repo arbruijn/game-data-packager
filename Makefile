@@ -64,6 +64,7 @@ all: $(png) $(svgz) $(json_from_data) $(launcher_json) \
       $(json_from_tests) \
       out/bash_completion out/changelog.gz \
       out/game-data-packager out/vfs.zip \
+      out/run-uninstalled \
       out/tests/changelog.gz out/tests/vfs.zip out/tests/copyright
 
 configure.mk: configure game_data_packager/version.py
@@ -379,6 +380,14 @@ check: check-tests
 manual-check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_gog.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_steam.py
+
+out/run-uninstalled: tools/run-uninstalled.in out/CACHEDIR.TAG
+	sed \
+		-e 's#@srcdir@#$(CURDIR)#g' \
+		-e 's#@builddir@#$(CURDIR)/out#g' \
+		< $< > $@.tmp
+	chmod 0755 $@.tmp
+	mv $@.tmp $@
 
 install:
 	mkdir -p $(DESTDIR)$(bindir)

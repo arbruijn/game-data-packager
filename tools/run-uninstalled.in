@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+set -u
+
+GDP_UNINSTALLED=1
+export GDP_UNINSTALLED
+GDP_SRCDIR="@srcdir@"
+export GDP_SRCDIR
+GDP_BUILDDIR="@builddir@"
+export GDP_BUILDDIR
+GDP_PKGDATADIR="@builddir@"
+export GDP_PKGDATADIR
+PYTHONPATH="@srcdir@"
+export PYTHONPATH
+
+exec python3 -m game_data_packager.command_line "$@"
