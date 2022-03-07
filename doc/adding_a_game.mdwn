@@ -2,14 +2,26 @@
 
 ### Step 0: working with the git tree
 
-$ git clone https://salsa.debian.org/games-team/game-data-packager.git
-$ make
+    $ git clone https://salsa.debian.org/games-team/game-data-packager.git
+    $ meson out \
+        --prefix=/usr \
+        --sysconfdir=/etc \
+        --libdir=lib \
+        --bindir=games \
+        -Dgamedatadir=share/games
+    $ meson compile -C out
 
-Then the `./run` command can be used instead of the
+Then the `out/run-gdp-uninstalled` command can be used instead of the
 system-installed `game-data-packager` command.
 
-Further calls to `make` will only process modified
-new game description data in data/.
+Further calls to `meson compile -C _build` will only process modified
+new game description data in `data/`.
+
+The `out/run-tool-uninstalled` command can be used to run ancillary
+tools like `tools/check_steam.py`.
+
+For historical reasons, some scripts assume that the build directory is
+named `out` if they are run directly.
 
 ### Step 1: locate and describe the necessary files
 
