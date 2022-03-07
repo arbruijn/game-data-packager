@@ -394,7 +394,13 @@ install:
 	install -m0755 out/game-data-packager                  $(DESTDIR)$(bindir)/${program_prefix}game-data-packager
 
 	mkdir -p $(DESTDIR)$(pkgdatadir)
-	cp -ar game_data_packager/                             $(DESTDIR)$(pkgdatadir)/
+	mkdir -p $(DESTDIR)$(pkgdatadir)/game_data_packager/games
+	mkdir -p $(DESTDIR)$(pkgdatadir)/game_data_packager/packaging
+	mkdir -p $(DESTDIR)$(pkgdatadir)/game_data_packager/unpack
+	cp -a game_data_packager/*.py                          $(DESTDIR)$(pkgdatadir)/game_data_packager/
+	cp -a game_data_packager/games/*.py                    $(DESTDIR)$(pkgdatadir)/game_data_packager/games/
+	cp -a game_data_packager/packaging/*.py                $(DESTDIR)$(pkgdatadir)/game_data_packager/packaging/
+	cp -a game_data_packager/unpack/*.py                   $(DESTDIR)$(pkgdatadir)/game_data_packager/unpack/
 	install -m0644 out/version.py                          $(DESTDIR)$(pkgdatadir)/game_data_packager/
 	install -m0644 out/*.copyright                         $(DESTDIR)$(pkgdatadir)/
 	install -m0644 out/*.png                               $(DESTDIR)$(pkgdatadir)/
