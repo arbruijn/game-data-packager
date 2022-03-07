@@ -15,4 +15,4 @@ export GDP_PKGDATADIR
 PYTHONPATH="@srcdir@"
 export PYTHONPATH
 
-exec python3 -m game_data_packager.command_line "$@"
+exec @command@ "$@"

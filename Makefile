@@ -64,7 +64,7 @@ all: $(png) $(svgz) $(json_from_data) $(launcher_json) \
       $(json_from_tests) \
       out/bash_completion out/changelog.gz \
       out/game-data-packager out/vfs.zip \
-      out/run-uninstalled \
+      out/run-gdp-uninstalled out/run-tool-uninstalled \
       out/tests/changelog.gz out/tests/vfs.zip out/tests/copyright
 
 configure.mk: configure game_data_packager/version.py
@@ -381,10 +381,20 @@ manual-check:
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_gog.py
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. $(PYTHON) tools/check_steam.py
 
-out/run-uninstalled: tools/run-uninstalled.in out/CACHEDIR.TAG
+out/run-gdp-uninstalled: tools/run-uninstalled.in out/CACHEDIR.TAG
 	sed \
 		-e 's#@srcdir@#$(CURDIR)#g' \
 		-e 's#@builddir@#$(CURDIR)/out#g' \
+		-e 's#@command@#python3 -m game_data_packager.command_line#g' \
+		< $< > $@.tmp
+	chmod 0755 $@.tmp
+	mv $@.tmp $@
+
+out/run-tool-uninstalled: tools/run-uninstalled.in out/CACHEDIR.TAG
+	sed \
+		-e 's#@srcdir@#$(CURDIR)#g' \
+		-e 's#@builddir@#$(CURDIR)/out#g' \
+		-e 's#@command@##g' \
 		< $< > $@.tmp
 	chmod 0755 $@.tmp
 	mv $@.tmp $@

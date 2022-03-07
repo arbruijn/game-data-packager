@@ -25,10 +25,21 @@ program_prefix = get_option('program_prefix')
 
 configure_file(
   input : 'tools/run-uninstalled.in',
-  output : 'run-uninstalled',
+  output : 'run-gdp-uninstalled',
   configuration : {
     'srcdir' : meson.project_source_root(),
     'builddir' : meson.project_build_root(),
+    'command' : 'python3 -m game_data_packager.command_line',
+  },
+)
+
+configure_file(
+  input : 'tools/run-uninstalled.in',
+  output : 'run-tool-uninstalled',
+  configuration : {
+    'srcdir' : meson.project_source_root(),
+    'builddir' : meson.project_build_root(),
+    'command' : '',
   },
 )
 

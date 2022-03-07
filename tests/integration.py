@@ -75,7 +75,7 @@ class IntegrationTestCase(unittest.TestCase):
                 argv = [
                     os.path.join(
                         os.environ.get('GDP_BUILDDIR', 'out'),
-                        'run-uninstalled',
+                        'run-gdp-uninstalled',
                     )
                 ]
             else:
