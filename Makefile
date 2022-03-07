@@ -141,7 +141,7 @@ out/quake.svg: data/quake1+2.svg out/CACHEDIR.TAG
 		out/tmp/quake.svg
 	rm -f out/tmp/quake.svg
 
-out/quake-%.svg: out/tmp/recolour-%.svg out/CACHEDIR.TAG
+out/quake-%.svg: out/recolour-%.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake-256']" < $< > out/tmp/quake-$*.svg
 	inkscape \
 		--export-area-page \
@@ -168,7 +168,7 @@ out/quake4.svg: data/quake1+2.svg out/CACHEDIR.TAG
 		out/tmp/quake4.svg
 	rm -f out/tmp/quake4.svg
 
-out/quake2-%.svg: out/tmp/recolour-%.svg out/CACHEDIR.TAG
+out/quake2-%.svg: out/recolour-%.svg out/CACHEDIR.TAG
 	xmlstarlet ed -d "//*[local-name() = 'g' and @inkscape:groupmode = 'layer' and @id != 'layer-quake2-256']" < $< > out/tmp/quake2-$*.svg
 	inkscape \
 		--export-area-page \
@@ -193,7 +193,7 @@ out/48/quake3-team-arena.png: out/256/quake3-team-arena.png out/CACHEDIR.TAG
 	install -d out/48
 	convert -resize 48x48 $< $@
 
-out/tmp/recolour-dissolution.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
+out/recolour-dissolution.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 	install -d out/tmp
 	sed -e 's/#c17d11/#999984/' \
 		-e 's/#d5b582/#dede95/' \
@@ -201,7 +201,7 @@ out/tmp/recolour-dissolution.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 		-e 's/#e9b96e/#dede95/' \
 		< $< > $@
 
-out/tmp/recolour-armagon.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
+out/recolour-armagon.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 	install -d out/tmp
 	sed -e 's/#c17d11/#565248/' \
 		-e 's/#d5b582/#aba390/' \
@@ -209,7 +209,7 @@ out/tmp/recolour-armagon.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 		-e 's/#e9b96e/#aba390/' \
 		< $< > $@
 
-out/tmp/recolour-reckoning.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
+out/recolour-reckoning.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 	install -d out/tmp
 	sed -e 's/#3a5a1e/#999984/' \
 		-e 's/#73ae3a/#eeeeec/' \
@@ -217,7 +217,7 @@ out/tmp/recolour-reckoning.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 		-e 's/#132601/#233436/' \
 		< $< > $@
 
-out/tmp/recolour-groundzero.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
+out/recolour-groundzero.svg: data/quake1+2.svg Makefile out/CACHEDIR.TAG
 	install -d out/tmp
 	sed -e 's/#3a5a1e/#ce5c00/' \
 		-e 's/#73ae3a/#fce94f/' \
@@ -256,7 +256,7 @@ $(patsubst %,out/%/quake.png,$(quake_layer_sizes)): out/%/quake.png: data/quake1
 		--export-filename=$@ \
 		$<
 
-$(patsubst %,out/%/quake-armagon.png,$(quake_layer_sizes)): out/%/quake-armagon.png: out/tmp/recolour-armagon.svg out/CACHEDIR.TAG
+$(patsubst %,out/%/quake-armagon.png,$(quake_layer_sizes)): out/%/quake-armagon.png: out/recolour-armagon.svg out/CACHEDIR.TAG
 	install -d out/$*
 	inkscape \
 		--export-area=0:0:$*:$* \
@@ -267,7 +267,7 @@ $(patsubst %,out/%/quake-armagon.png,$(quake_layer_sizes)): out/%/quake-armagon.
 		--export-filename=$@ \
 		$<
 
-$(patsubst %,out/%/quake-dissolution.png,$(quake_layer_sizes)): out/%/quake-dissolution.png: out/tmp/recolour-dissolution.svg out/CACHEDIR.TAG
+$(patsubst %,out/%/quake-dissolution.png,$(quake_layer_sizes)): out/%/quake-dissolution.png: out/recolour-dissolution.svg out/CACHEDIR.TAG
 	install -d out/$*
 	inkscape \
 		--export-area=0:0:$*:$* \
@@ -311,7 +311,7 @@ $(patsubst %,out/%/quake4.png,48 256): out/%/quake4.png: data/quake1+2.svg out/C
 		--export-filename=$@ \
 		$<
 
-$(patsubst %,out/%/quake2-reckoning.png,$(quake_layer_sizes)): out/%/quake2-reckoning.png: out/tmp/recolour-reckoning.svg out/CACHEDIR.TAG
+$(patsubst %,out/%/quake2-reckoning.png,$(quake_layer_sizes)): out/%/quake2-reckoning.png: out/recolour-reckoning.svg out/CACHEDIR.TAG
 	install -d out/$*
 	inkscape \
 		--export-area=0:0:$*:$* \
@@ -322,7 +322,7 @@ $(patsubst %,out/%/quake2-reckoning.png,$(quake_layer_sizes)): out/%/quake2-reck
 		--export-filename=$@ \
 		$<
 
-$(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-groundzero.png: out/tmp/recolour-groundzero.svg out/CACHEDIR.TAG
+$(patsubst %,out/%/quake2-groundzero.png,$(quake_layer_sizes)): out/%/quake2-groundzero.png: out/recolour-groundzero.svg out/CACHEDIR.TAG
 	install -d out/$*
 	inkscape \
 		--export-area=0:0:$*:$* \
