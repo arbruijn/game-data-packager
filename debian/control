@@ -16,6 +16,7 @@ Build-Depends:
  dh-python,
  imagemagick,
  inkscape (>= 1.0~),
+ meson (>= 0.56.0),
  pyflakes3 | pyflakes (<< 1.1.0),
  python3:any,
  python3-debian,
