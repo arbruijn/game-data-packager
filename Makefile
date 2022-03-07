@@ -515,6 +515,6 @@ install:
 
 html: $(DIRS) $(json)
 	LC_ALL=C.UTF-8 GDP_UNINSTALLED=1 PYTHONPATH=. python3 -m tools.babel
-	rsync -P -e ssh out/index.html illusion.pseudorandom.co.uk:/srv/game-data-packager.debian.net/www/available.html -e ssh
+	rsync -P -e ssh out/available.html illusion.pseudorandom.co.uk:/srv/game-data-packager.debian.net/www/available.html -e ssh
 
 .PHONY: all clean distclean check install html

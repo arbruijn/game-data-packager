@@ -15,7 +15,9 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-# GDP_UNINSTALLED=1 python3 -m tools.check_scummvm
+# Usage:
+# curl -s -D headers.html http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
+# _build/run-tool-uninstalled tools/check_scummvm.py
 
 import os
 import re

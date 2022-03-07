@@ -15,6 +15,8 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
+# Usage: _build/run-tool-uninstalled tools/check_steam.py
+
 import json
 import os
 import urllib.request
