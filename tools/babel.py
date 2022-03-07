@@ -18,6 +18,8 @@
 
 # Online at https://game-data-packager.debian.net/available.html
 
+import os
+
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
 
@@ -123,7 +125,9 @@ games = sorted(games, key=lambda k: (k['genre'], k['sort_key']))
 
 langs_order = [k for k, v in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))]
 
-html = open('out/index.html', 'w', encoding='utf8')
+output = os.path.join(os.environ.get('GDP_BUILDDIR', 'out'), 'index.html')
+
+html = open(output, 'w', encoding='utf8')
 html.write('''<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>

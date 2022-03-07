@@ -36,7 +36,9 @@ def decode_filename(archive):
     return(archive, game, version)
 
 print('# Reading data from YAML...')
-for name, game in load_games(datadir='out').items():
+for name, game in load_games(
+    datadir=os.environ.get('GDP_BUILDDIR', 'out')
+).items():
     game.load_file_data()
     has_tags = has_archive = is_removed = False
     for package in game.packages.values():

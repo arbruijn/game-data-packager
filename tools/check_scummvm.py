@@ -17,6 +17,7 @@
 
 # GDP_UNINSTALLED=1 python3 -m tools.check_scummvm
 
+import os
 import re
 from bs4 import BeautifulSoup
 
@@ -24,7 +25,10 @@ from game_data_packager.game import load_games
 
 games = {}
 print('# Reading data from YAML...')
-for name, game in load_games(datadir='out').items():
+
+for name, game in load_games(
+    datadir=os.environ.get('GDP_BUILDDIR', 'out')
+).items():
     game.load_file_data()
     if game.wikibase != 'http://wiki.scummvm.org/index.php/':
          continue

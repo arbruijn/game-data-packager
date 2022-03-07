@@ -16,6 +16,7 @@
 # /usr/share/common-licenses/GPL-2.
 
 import json
+import os
 import urllib.request
 
 from game_data_packager.game import load_games
@@ -26,7 +27,9 @@ response = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Age
 native = json.loads(response.read().decode('utf8'))
 native = set(int(id) for id in native.keys())
 
-for shortname, game in load_games(datadir='out').items():
+for shortname, game in load_games(
+    datadir=os.environ.get('GDP_BUILDDIR', 'out')
+).items():
    for package in game.packages.values():
        steam = package.steam or game.steam
        if not steam:

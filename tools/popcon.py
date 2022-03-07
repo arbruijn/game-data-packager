@@ -17,10 +17,14 @@
 
 import glob
 import gzip
+import os
 import sys
 
 scope = set()
-with open('out/bash_completion', 'r') as bash:
+with open(
+    os.path.join(os.environ.getenv('GDP_BUILDDIR', 'out'), 'bash_completion'),
+    'r',
+) as bash:
     # keep each even line
     while bash.readline():
         scope |= set(bash.readline().rstrip().split())

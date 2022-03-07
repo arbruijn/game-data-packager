@@ -62,6 +62,8 @@ def compare(
 if __name__ == '__main__':
     games = '*'
 
+    output = os.environ.get('GDP_BUILDDIR', 'out')
+
     if 'DEB_BUILD_TIME_TESTS' in os.environ:
         print('# SKIP: not doing memory-hungry test at build-time')
         sys.exit(0)
@@ -110,7 +112,7 @@ if __name__ == '__main__':
         print('# %s -----------------------------------------' % name)
 
         with suppress(FileNotFoundError):
-            os.remove('out/%s-unexpanded-yaml.txt' % name)
+            os.remove(os.path.join(output, '%s-unexpanded-yaml.txt' % name))
 
         # Do this one without checking consistency, so that we can assert
         # that skipping the consistency checks does not affect the outcome
@@ -153,16 +155,22 @@ if __name__ == '__main__':
                 ref_to_data, ref_to_json, '%s loaded from ref.zip' % name,
                 vfs_to_data, vfs_to_json, '%s loaded from vfs.zip' % name)
 
-        with open('out/%s-derived.txt' % name, 'w') as writer:
+        with open(
+            os.path.join(output, '%s-derived.txt' % name), 'w'
+        ) as writer:
             writer.write(vfs_to_json)
 
-        with open('out/%s-unexpanded.txt' % name, 'w') as writer:
+        with open(
+            os.path.join(output, '%s-unexpanded.txt' % name), 'w'
+        ) as writer:
             writer.write(json_to_json_unexpanded)
 
         # JSON is a subset of YAML so we can treat this as if YAML
         json_to_json_game = load_game(
-            False, 'out/%s-unexpanded.txt' % name,
-            None, name=name, yaml_file='out/%s-unexpanded.txt' % name)
+            False, os.path.join(output, '%s-unexpanded.txt' % name),
+            None, name=name,
+            yaml_file=os.path.join(output, '%s-unexpanded.txt' % name),
+        )
         json_to_json_game.load_file_data()
 
         json_to_json_to_data = json_to_json_game.to_data()
@@ -173,7 +181,9 @@ if __name__ == '__main__':
             '%s loaded from unexpanded YAML' % name,
             vfs_to_data, vfs_to_json, '%s loaded from vfs.zip' % name):
 
-            with open('out/%s-unexpanded-yaml.txt' % name, 'w') as writer:
+            with open(
+                os.path.join(output, '%s-unexpanded-yaml.txt' % name), 'w'
+            ) as writer:
                 writer.write(yaml_dump(json_to_data_unexpanded))
 
             fail = True
