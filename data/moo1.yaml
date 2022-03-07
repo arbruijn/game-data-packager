@@ -50,7 +50,7 @@ groups:
       266857    ee9ab3ed71a6d70d614fa3a8cb857da6 techno.lbx
       490093    581424657fc5427ad654405c6a1d03e7 vortex.lbx
   patch1.3: |
-      .211008   b3d04fca9a7714bd92178b98c0119bc0 orion.exe
+      #211008   b3d04fca9a7714bd92178b98c0119bc0 orion.exe
       243746    e5fc3f6f1c54765df64635922d3c136a diplomat.lbx
       61668     7b6bdb4d3473bf4c92728c322cf6d990 help.lbx
       1162795   9d2939f54fd0afd598540ee6cff38702 intro2.lbx
