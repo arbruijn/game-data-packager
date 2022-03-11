@@ -4,9 +4,14 @@
 # with a generated version during installation.
 
 import os
-import sys
 
-with open('debian/changelog', encoding='utf-8') as cl:
+srcdir = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+with open(os.path.join(srcdir, 'debian', 'changelog'), encoding='utf-8') as cl:
     try:
         from debian.changelog import Changelog
     except ImportError:
@@ -51,8 +56,22 @@ else:
     exit('ERROR: Unknown distribution')
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        GAME_PACKAGE_RELEASE = sys.argv[1]
-    print('#!/usr/bin/python3')
-    for const in ('GAME_PACKAGE_VERSION', 'GAME_PACKAGE_RELEASE', 'FORMAT', 'DISTRO'):
-        print('%s = "%s"' % (const, eval(const)))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--distro', default='')
+    parser.add_argument('--format', default='')
+    parser.add_argument('release', nargs='?', default='')
+    args = parser.parse_args()
+
+    if args.release:
+        GAME_PACKAGE_RELEASE = args.release
+
+    if args.format:
+        FORMAT = args.format
+
+    if args.distro:
+        DISTRO = args.distro
+
+    print('# Generated file, do not edit')
+    for const in ('DISTRO', 'FORMAT', 'GAME_PACKAGE_VERSION', 'GAME_PACKAGE_RELEASE'):
+        print('%s = %r' % (const, eval(const)))

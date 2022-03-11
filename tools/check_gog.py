@@ -15,7 +15,7 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-# GDP_UNINSTALLED=1 python3 -m tools.check_gog
+# Usage: _build/run-tool-uninstalled tools/check_gog.py
 
 import json
 import os
@@ -36,7 +36,9 @@ def decode_filename(archive):
     return(archive, game, version)
 
 print('# Reading data from YAML...')
-for name, game in load_games(datadir='out').items():
+for name, game in load_games(
+    datadir=os.environ.get('GDP_BUILDDIR', 'out')
+).items():
     game.load_file_data()
     has_tags = has_archive = is_removed = False
     for package in game.packages.values():

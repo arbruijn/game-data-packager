@@ -1,0 +1,3 @@
+test_games = [
+  'scummvm',
+]

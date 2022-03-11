@@ -21,11 +21,20 @@ import sys
 
 from game_data_packager.util import load_yaml
 
+srcdir = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
 def main(f, out):
     data = load_yaml(open(f, encoding='utf-8'))
-    game = f[5:].split('.')[0]
+    game = os.path.basename(f)[5:].split('.')[0]
 
-    with open('data/wikipedia.csv', 'r', encoding='utf8') as csv:
+    with open(
+        os.path.join(srcdir, 'data', 'wikipedia.csv'),
+        'r', encoding='utf8',
+    ) as csv:
         for line in csv.readlines():
             shortname, url = line.strip().split(';', 1)
             if shortname == game:
@@ -47,7 +56,9 @@ def main(f, out):
         with open(offload + '.tmp', 'w', encoding='utf-8') as writer:
             writer.write('# Generated file, do not edit.\n')
             writer.write(
-                '# Edit %s.yaml and put it next to vfs.zip instead.\n' % game)
+                '# Edit %s.yaml and put it next to vfs.zip instead.\n' %
+                os.path.basename(game)
+            )
 
             assert isinstance(groups, dict)
             # The group data starts with a list of groups. This is necessary

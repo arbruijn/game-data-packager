@@ -4,14 +4,20 @@
 import os
 
 if os.environ.get('GDP_UNINSTALLED'):
-    CONFIG = './etc/game-data-packager.conf'
+    _srcdir = os.path.dirname(
+        os.path.dirname(
+            os.path.abspath(__file__)
+        )
+    )
+
+    CONFIG = os.path.join(_srcdir, 'etc', 'game-data-packager.conf')
 
     if 'GDP_PKGDATADIR' in os.environ:
         DATADIR = os.environ['GDP_PKGDATADIR']
     else:
-        DATADIR = './out'
+        DATADIR = os.path.join(_srcdir, 'out')
 
-    ETCDIR = './etc'
+    ETCDIR = os.path.join(_srcdir, 'etc')
 else:
     CONFIG = '/etc/game-data-packager.conf'
 

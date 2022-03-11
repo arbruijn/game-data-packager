@@ -31,8 +31,14 @@ import traceback
 from gdp_launcher_version import GAME_PACKAGE_VERSION
 
 if 'GDP_UNINSTALLED' in os.environ:
-    RUNTIME_BUILT = './out'
-    RUNTIME_SOURCE = './runtime'
+    _srcdir = os.path.dirname(os.path.abspath(__file__))
+
+    if 'GDP_BUILDDIR' in os.environ:
+        RUNTIME_BUILT = os.environ['GDP_BUILDDIR']
+    else:
+        RUNTIME_BUILT = os.path.join(_srcdir, 'out')
+
+    RUNTIME_SOURCE = os.path.join(_srcdir, 'runtime')
 else:
     RUNTIME_BUILT = '/usr/share/games/game-data-packager-runtime'
     RUNTIME_SOURCE = '/usr/share/games/game-data-packager-runtime'

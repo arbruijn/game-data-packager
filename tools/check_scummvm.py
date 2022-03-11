@@ -15,8 +15,11 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
-# GDP_UNINSTALLED=1 python3 -m tools.check_scummvm
+# Usage:
+# curl -s -D headers.html http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
+# _build/run-tool-uninstalled tools/check_scummvm.py
 
+import os
 import re
 from bs4 import BeautifulSoup
 
@@ -24,7 +27,10 @@ from game_data_packager.game import load_games
 
 games = {}
 print('# Reading data from YAML...')
-for name, game in load_games(datadir='out').items():
+
+for name, game in load_games(
+    datadir=os.environ.get('GDP_BUILDDIR', 'out')
+).items():
     game.load_file_data()
     if game.wikibase != 'http://wiki.scummvm.org/index.php/':
          continue
