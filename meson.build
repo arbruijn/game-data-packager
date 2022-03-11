@@ -24,6 +24,17 @@ runtimedir = gamedatadir / meson.project_name() + '-runtime'
 program_prefix = get_option('program_prefix')
 
 configure_file(
+  input : 'tools/gdp.in',
+  output : 'game-data-packager',
+  configuration : {
+    'pkgdatadir' : get_option('prefix') / pkgdatadir,
+  },
+  install : true,
+  install_dir : bindir,
+  install_mode : 'rwxr-xr-x',
+)
+
+configure_file(
   input : 'tools/run-uninstalled.in',
   output : 'run-gdp-uninstalled',
   configuration : {
@@ -193,14 +204,6 @@ subdir('22')
 subdir('16')
 # must be after 22
 subdir('24')
-
-configure_file(
-  copy : true,
-  input : 'run',
-  output : program_prefix + 'game-data-packager',
-  install_dir : bindir,
-  install_mode : 'rwxr-xr-x',
-)
 
 make_vfs_zip = [
   python,
