@@ -47,7 +47,7 @@ The free parts can be obtained this way:
   ''' + command + '''
 
 The .wad files can be for example bought on Steam:
-http://store.steampowered.com/app/9160/ or found
+https://store.steampowered.com/app/9160/ or found
 on "Doom 3: Resurrection of Evil" Xbox game disc.
 
 The data then need to be put at the right location.
@@ -72,7 +72,7 @@ except (ImportError,ValueError):
         subprocess.call(['xmessage', '-center', message])
     exit(message)
 
-# wad : (warp, longname,  'http://doomwiki.org/wiki/' + url)
+# wad : (warp, longname,  'https://doomwiki.org/wiki/' + url)
 levels = {
     'attack.wad':   ( 1, 'Attack'                                 , 'MAP01:_Attack_(Master_Levels)'),
     'blacktwr.wad': (25, 'Black Tower'                            , 'MAP25:_Black_Tower_(Master_Levels)'),
@@ -162,15 +162,15 @@ class Launcher:
         textview.set_vexpand(True)
         textview.set_hexpand(True)
         textview.set_property('editable', False)
-        textview.modify_font(Pango.FontDescription('Monospace 11'))
+        textview.set_monospace(True)
         scrolledwindow.add(textview)
 
-        self.doomwiki = Gtk.LinkButton("http://doomwiki.org/wiki/Master_Levels_for_Doom_II",
-                                  label="http://doomwiki.org/wiki/Master_Levels_for_Doom_II")
+        self.doomwiki = Gtk.LinkButton(uri="https://doomwiki.org/wiki/Master_Levels_for_Doom_II",
+                                  label="https://doomwiki.org/wiki/Master_Levels_for_Doom_II")
         grid.attach(self.doomwiki, 1, 2, 2, 1)
 
         # difficulty
-        difflabel = Gtk.Label("Choose your difficulty")
+        difflabel = Gtk.Label(label="Choose your difficulty")
         grid.attach(difflabel, 1, 3, 1, 1)
 
         diffgrid = Gtk.Grid()
@@ -189,7 +189,7 @@ class Launcher:
         grid.attach(diffgrid, 1, 4, 1, 1)
 
         # engine
-        label = Gtk.Label("Choose your engine")
+        label = Gtk.Label(label="Choose your engine")
         grid.attach(label, 2, 3, 1, 1)
         radiogrid = Gtk.Grid()
         radiobuttonDefault = Gtk.RadioButton(group=None, label="n/a")
@@ -276,7 +276,7 @@ class Launcher:
             wad = self.game + '.wad'
             if self.game == 'teeth' and self.warp == 32:
                 wad += '*'
-            url = 'http://doomwiki.org/wiki/' + levels[wad][2]
+            url = 'https://doomwiki.org/wiki/' + levels[wad][2]
             self.doomwiki.set_uri(url)
             self.doomwiki.set_label(url)
 
