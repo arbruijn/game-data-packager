@@ -18,28 +18,16 @@ foreach pair : [
     install_dir : gamedatadir / pair[0],
     rename : pair[1],
   )
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    program_prefix + pair[0],
-    # install_dir :
-    get_option('bindir'),
-    # pointing_to :
-    get_option('prefix') / runtimedir / 'gdp-launcher',
-  )
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    program_prefix + pair[1],
-    # install_dir :
-    get_option('bindir'),
-    # pointing_to :
-    get_option('prefix') / gamedatadir / pair[0] / pair[1],
-  )
+  install_symlinks += {
+    'link_name' : program_prefix + pair[0],
+    'install_dir' : get_option('bindir'),
+    'pointing_to' : get_option('prefix') / runtimedir / 'gdp-launcher',
+  }
+  install_symlinks += {
+    'link_name' : program_prefix + pair[1],
+    'install_dir' : get_option('bindir'),
+    'pointing_to' : get_option('prefix') / gamedatadir / pair[0] / pair[1],
+  }
 endforeach
 
 foreach pair : [
@@ -50,28 +38,16 @@ foreach pair : [
     install_dir : libdir / pair[0],
     rename : pair[1],
   )
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    program_prefix + pair[0],
-    # install_dir :
-    get_option('bindir'),
-    # pointing_to :
-    get_option('prefix') / runtimedir / 'gdp-launcher',
-  )
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    program_prefix + pair[1],
-    # install_dir :
-    get_option('bindir'),
-    # pointing_to :
-    get_option('prefix') / libdir / pair[0] / pair[1],
-  )
+  install_symlinks += {
+    'link_name' : program_prefix + pair[0],
+    'install_dir' : get_option('bindir'),
+    'pointing_to' : get_option('prefix') / runtimedir / 'gdp-launcher',
+  }
+  install_symlinks += {
+    'link_name' : program_prefix + pair[1],
+    'install_dir' : get_option('bindir'),
+    'pointing_to' : get_option('prefix') / libdir / pair[0] / pair[1],
+  }
 endforeach
 
 install_data(
@@ -93,45 +69,28 @@ install_data(
 )
 
 foreach game : ['unreal', 'ut99']
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    game + '.missing-engine.txt',
-    # install_dir :
-    runtimedir,
-    # pointing_to :
-    'missing-data.txt',
-  )
+  install_symlinks += {
+    'link_name' : game + '.missing-engine.txt',
+    'install_dir' : runtimedir,
+    'pointing_to' : 'missing-data.txt',
+  }
 endforeach
 
 foreach game : ['etqw', 'quake', 'quake2', 'quake3', 'quake4']
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    game + '.missing-data.txt',
-    # install_dir :
-    runtimedir,
-    # pointing_to :
-    'quakeX.missing-data.txt',
-  )
+  install_symlinks += {
+    'link_name' : game + '.missing-data.txt',
+    'install_dir' : runtimedir,
+    'pointing_to' : 'quakeX.missing-data.txt',
+  }
 endforeach
 
 foreach game : ['etqw', 'quake4']
-  meson.add_install_script(
-    'sh',
-    '-euc',
-    'ln -fns "$3" "$MESON_INSTALL_DESTDIR_PREFIX/$2/$1"',
-    'sh',
-    game + '.missing-engine.txt',
-    # install_dir :
-    runtimedir,
-    # pointing_to :
-    'quakeX.missing-data.txt',
-  )
+  install_symlinks += {
+    'link_name' : game + '.missing-engine.txt',
+    # TODO: Remove prefix after testing
+    'install_dir' : get_option('prefix') / runtimedir,
+    'pointing_to' : 'quakeX.missing-data.txt',
+  }
 endforeach
 
 install_data(

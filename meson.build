@@ -26,6 +26,8 @@ libdir = get_option('libdir')
 runtimedir = gamedatadir / meson.project_name() + '-runtime'
 program_prefix = get_option('program_prefix')
 
+install_symlinks = []
+
 configure_file(
   input : 'tools/gdp.in',
   output : 'game-data-packager',
@@ -244,3 +246,20 @@ foreach game : [
 endforeach
 
 subdir('tests')
+
+foreach symlink : install_symlinks
+  if meson.version().version_compare('>=0.61.0')
+    install_symlink(
+      symlink['link_name'],
+      install_dir : symlink['install_dir'],
+      pointing_to : symlink['pointing_to'],
+    )
+  else
+    meson.add_install_script(
+      'tools/meson-compat-install-symlink.sh',
+      symlink['link_name'],
+      symlink['install_dir'],
+      symlink['pointing_to'],
+    )
+  endif
+endforeach
