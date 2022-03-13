@@ -256,11 +256,4 @@ foreach game : supported_games
   supported_games_yaml += files(game + '.yaml')
 endforeach
 
-install_data(
-  'quake3-tango.png',
-  'quake3-teamarena-tango.png',
-  'soltys.png',
-  install_dir : pkgdatadir,
-)
-
 subdir('bash-completion')

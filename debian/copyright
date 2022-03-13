@@ -43,7 +43,7 @@ Copyright:
  © 2016 Stephen Kitt
 License: GPL-2+
 
-Files: data/quake3-tango.xcf
+Files: icons/quake3-tango.xcf
 Copyright:
   © 2007 mister fork <f0rqu3 at gmail.com>
 License: GPL-2+
@@ -65,7 +65,7 @@ Comment:
   <http://icculus.org/pipermail/quake3/2007-September/001984.html>:
     yes. I cant choose GPL as license in DA so I use CC :/
 
-Files: data/quake3-teamarena-tango.xcf
+Files: icons/quake3-teamarena-tango.xcf
 Copyright:
   © 2007 mister fork
   © 2013 Simon McVittie
@@ -73,7 +73,7 @@ License: GPL-2+
 Comment: Based on quake3-tango.xcf
 
 Files:
- data/quake1+2.svg
+ icons/quake1+2.svg
  etc/apparmor.d/*
  runtime/openurl.py
 Copyright:
@@ -83,7 +83,7 @@ License: ikiwiki-basewiki
   modification, are permitted under any circumstances. No warranty.
 
 Files:
- data/draci.xpm
+ icons/draci.xpm
 Copyright:
  © 1995 NoSense
 License: GPL-2
@@ -97,8 +97,8 @@ Comment:
  hence you can download it for free including full source codes.
 
 Files:
- data/soltys.png
- data/sfinx.xpm
+ icons/soltys.png
+ icons/sfinx.xpm
 Copyright:
  © 1994-2014 Laboratorium Komputerowe Avalon
 License: LK_Avalon
@@ -126,7 +126,7 @@ License: LK_Avalon
  MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 Files:
- data/doom-common.xpm
+ icons/doom-common.xpm
 Copyright:
  © 2006 Fredrick Johansson
  © 2007 Jon Dowland
@@ -146,13 +146,13 @@ Comment:
  > Absolutely. Fredrik 16:11, 3 December 2007 (UTC)
 
 Files:
- data/wolf-common.svg
+ icons/wolf-common.svg
 Copyright:
  © 2013, Fabian Greffrath <fabian+debian@greffrath.com>
 License: GPL-2+
 
 Files:
- data/zork-inquisitor.svg
+ icons/zork-inquisitor.svg
 Copyright:
  © 2015, Sri Kadimisetty
 License: CC-BY-3.0-US
@@ -162,7 +162,7 @@ Comment:
  add metadata.
 
 Files:
- data/spacequest.svg
+ icons/spacequest.svg
 Copyright:
  © 2015, theSquid.ink
 License: CC-BY-3.0-Unported
@@ -170,8 +170,8 @@ Comment:
  Taken from https://www.iconfinder.com/icons/416398/aliens_exploration_fuel_nasa_rocket_space_spaceship_icon
 
 Files:
- data/comi.svg
- data/zork-nemesis.svg
+ icons/comi.svg
+ icons/zork-nemesis.svg
 Copyright:
  © 2005-2009, The people from the Tango! project
    Ulisse Perusin <uli.peru@gmail.com>
@@ -197,7 +197,7 @@ Comment:
  the public domain as part of the Tango project.
 
 Files:
- data/inherit.svg
+ icons/inherit.svg
 Copyright: none
 License: wikimedia-Public-Domain
 Comment:
@@ -208,7 +208,7 @@ Comment:
  Wikimedia user "Inductiveload" and again released as PD.
 
 Files:
- data/kyrandia2.svg
+ icons/kyrandia2.svg
 Copyright: none
 License: wikimedia-Public-Domain
 Comment:
@@ -220,7 +220,7 @@ Comment:
  released as PD.
 
 Files:
- data/kingsquest.svg
+ icons/kingsquest.svg
 Copyright:
  © 2007-2014 Jakub Steiner <jimmac@novell.com>
   Lapo Calamandrei <calamandrei@gmail.com>

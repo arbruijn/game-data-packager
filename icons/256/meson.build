@@ -1,13 +1,13 @@
 configure_file(
   copy : true,
-  input : meson.project_source_root() / 'data' / 'quake3-tango.png',
+  input : meson.project_source_root() / 'icons' / 'quake3-tango.png',
   output : 'quake3.png',
   install_dir : get_option('datadir') / 'icons' / 'hicolor' / '256x256' / 'apps',
 )
 
 configure_file(
   copy : true,
-  input : meson.project_source_root() / 'data' / 'quake3-teamarena-tango.png',
+  input : meson.project_source_root() / 'icons' / 'quake3-teamarena-tango.png',
   output : 'quake3-team-arena.png',
   install_dir : get_option('datadir') / 'icons' / 'hicolor' / '256x256' / 'apps',
 )

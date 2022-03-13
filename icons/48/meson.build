@@ -1,7 +1,7 @@
 custom_target(
   'quake3.png',
   build_by_default : true,
-  input : meson.project_source_root() / 'data' / 'quake3-tango.png',
+  input : meson.project_source_root() / 'icons' / 'quake3-tango.png',
   output : 'quake3.png',
   command : [
     'convert',
@@ -16,7 +16,7 @@ custom_target(
 custom_target(
   'quake3-team-arena.png',
   build_by_default : true,
-  input : meson.project_source_root() / 'data' / 'quake3-teamarena-tango.png',
+  input : meson.project_source_root() / 'icons' / 'quake3-teamarena-tango.png',
   output : 'quake3-team-arena.png',
   command : [
     'convert',
