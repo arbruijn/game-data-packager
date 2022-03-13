@@ -1,7 +1,7 @@
 ---
 longname: Quake II
 franchise: Quake
-copyright: © 1997 id Software
+copyright: \u00a9 1997 id Software
 aliases: [q2rogue, q2xatrix]
 engine: quake2 | quake2-server
 genre: First-person shooter
@@ -134,7 +134,7 @@ packages:
   quake2-reckoning-data:
     data_type: data and binaries
     aliases: [xatrix, q2xatrix, reckoning, mp1, "1"]
-    copyright: © 1998 Xatrix Entertainment
+    copyright: \u00a9 1998 Xatrix Entertainment
     description: |
       The game-code in this package was compiled from a version maintained
       by the author of yamagi-quake2, derived from the Quake II mod SDK.
@@ -174,7 +174,7 @@ packages:
   quake2-reckoning-music:
     data_type: music
     aliases: [mp1music]
-    copyright: © 1998 Xatrix Entertainment
+    copyright: \u00a9 1998 Xatrix Entertainment
     expansion_for: quake2-reckoning-data
     # http://musicbrainz.org/release/a1eb0af4-6348-4aa6-a586-4f41a33c5dea
     # 01 [data]
@@ -205,7 +205,7 @@ packages:
     aliases: [rogue, q2rogue, groundzero, mp2, "2"]
     longname: "Quake II Mission Pack 2: Ground Zero"
     wiki: "Quake_II_Mission_Pack:_Ground_Zero"
-    copyright: © 1998 Rogue Entertainment
+    copyright: \u00a9 1998 Rogue Entertainment
     description: |
       The game-code in this package was compiled from a version maintained
       by the author of yamagi-quake2, derived from the Quake II mod SDK.
@@ -243,7 +243,7 @@ packages:
   quake2-groundzero-music:
     data_type: music
     expansion_for: quake2-groundzero-data
-    copyright: © 1998 Rogue Entertainment
+    copyright: \u00a9 1998 Rogue Entertainment
     aliases: [mp2music]
     # http://musicbrainz.org/release/7590e38c-f203-425a-b726-37a55b6d2937
     # 01 [data]

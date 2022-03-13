@@ -1,6 +1,6 @@
 ---
 longname: Starship Titanic
-copyright: © 1998 Simon & Schuster Interactive / The Digital Village
+copyright: \u00a9 1998 Simon & Schuster Interactive / The Digital Village
 engine: scummvm (>= 2.0.0)
 plugin: scummvm_common
 gameid: titanic:titanic

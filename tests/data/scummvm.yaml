@@ -2,7 +2,7 @@
 longname: "A ScummVM test vaguely resembling Leisure Suit Larry 6"
 plugin: scummvm_common
 gameid: lsl6-cd
-copyright: © 1970 nobody
+copyright: '\u00a9 1970 nobody'
 wiki: Nope
 
 packages:

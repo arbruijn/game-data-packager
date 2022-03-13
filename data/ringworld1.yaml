@@ -1,7 +1,7 @@
 ---
 franchise: Ringworld
 longname: "Ringworld: Revenge of the Patriarch"
-copyright: © 1992 Tsunami Games
+copyright: \u00a9 1992 Tsunami Games
 plugin: scummvm_common
 wiki: Ringworld
 try_repack_from: [~/.dosbox/RING]

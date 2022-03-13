@@ -1,7 +1,7 @@
 ---
 longname: "Suspect: An Interactive Mystery"
 plugin: z_code
-copyright: © 1984 Infocom
+copyright: \u00a9 1984 Infocom
 
 packages:
   suspect-data:

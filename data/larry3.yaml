@@ -1,7 +1,7 @@
 ---
 longname: "Leisure Suit Larry III: Passionate Patti in Pursuit of the Pulsating Pectorals"
 franchise: Leisure Suit Larry
-copyright: © 1989 Sierra On-Line
+copyright: \u00a9 1989 Sierra On-Line
 plugin: scummvm_common
 wiki: Leisure_Suit_Larry_3
 gameid: lsl3
@@ -22,7 +22,7 @@ packages:
 
   larry-doc:
     longname: "Leisure Suit Larry Hits and Misses booklet"
-    copyright: © 1987-1994 Sierra On-Line
+    copyright: \u00a9 1987-1994 Sierra On-Line
     section: doc
     depends:
       deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data

@@ -1,7 +1,7 @@
 ---
 franchise: Mixed-Up series
 longname: "Mixed-Up Mother Goose"
-copyright: © 1987-1992 Sierra On-Line
+copyright: \u00a9 1987-1992 Sierra On-Line
 plugin: scummvm_common
 wiki: Mixed-Up_Mother_Goose
 genre: Kids
@@ -13,7 +13,7 @@ packages:
     provides: mixed-up-mother-goose-data
     version: '2.000'
     gameid: mothergoose256
-    copyright: © 1992 Sierra On-Line
+    copyright: \u00a9 1992 Sierra On-Line
     install:
     - vga assets
 
@@ -23,7 +23,7 @@ packages:
     better_version: mixed-up-mother-goose-en-data
     version: '1.011'
     gameid: mothergoose
-    copyright: © 1990 Sierra On-Line
+    copyright: \u00a9 1990 Sierra On-Line
     install:
     - sci assets
 
@@ -32,7 +32,7 @@ packages:
     provides: mixed-up-mother-goose-data
     better_version: mixed-up-mother-goose-sci-data
     gameid: mixedup
-    copyright: © 1987 Sierra On-Line
+    copyright: \u00a9 1987 Sierra On-Line
     install:
     - agi assets
 

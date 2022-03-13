@@ -1,7 +1,7 @@
 ---
 longname: "Starcross: Interlogic Science Fiction"
 plugin: z_code
-copyright: © 1982 Infocom
+copyright: \u00a9 1982 Infocom
 
 packages:
   starcross-data:

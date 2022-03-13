@@ -1,7 +1,7 @@
 ---
 franchise: "Catacomb 3D"
 longname: "The Catacomb: Abyss"
-copyright: "© 1992 Softdisk"
+copyright: "\u00a9 1992 Softdisk"
 engine: reflectionhle
 
 packages:

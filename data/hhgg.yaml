@@ -1,12 +1,12 @@
 ---
 longname: The Hitchhiker's Guide to the Galaxy
 plugin: z_code
-copyright: © 1984 Infocom
+copyright: \u00a9 1984 Infocom
 try_repack_from: [/usr/share/pixmaps]
 
 copyright_notice: |
   "/usr/share/pixmaps/hhgg.png", if present,
-  is subject to copyright © 2009 iconShock
+  is subject to copyright \u00a9 2009 iconShock
 
   If was downloaded from this mirror:
   http://www.iconarchive.com/show/hitchhikers-guide-icons-by-iconshock/Arthur-Dent-icon.html

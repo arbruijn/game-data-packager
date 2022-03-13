@@ -1,7 +1,7 @@
 ---
 longname: Descent II
 franchise: Descent
-copyright: © 1995 Parallax Software Corporation
+copyright: \u00a9 1995 Parallax Software Corporation
 engine: d2x-rebirth
 genre: Flight simulator
 
@@ -36,7 +36,7 @@ packages:
   descent2-vertigo-data:
     expansion_for: descent2-data
     longname: "Descent II: The Vertigo Series"
-    copyright: © 1996 Parallax Software Corporation
+    copyright: \u00a9 1996 Parallax Software Corporation
 
     install_to: $assets/d2x-rebirth
     install:

@@ -1,7 +1,7 @@
 ---
 longname: "Quest for Glory: So You Want to Be a Hero"
 franchise: Quest for Glory
-copyright: © 1989 Sierra
+copyright: \u00a9 1989 Sierra
 genre: Role Playing
 plugin: scummvm_common
 wiki: Quest_for_Glory
@@ -23,7 +23,7 @@ packages:
   quest-for-glory1-en-data:
     provides: quest-for-glory1-data
     version: '2.000'
-    copyright: © 1992 Sierra
+    copyright: \u00a9 1992 Sierra
     gog:
       url: quest_for_glory
       game: quest_for_glory_vga_remake

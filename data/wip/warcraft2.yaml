@@ -1,7 +1,7 @@
 ---
 longname: 'Warcraft II: Tides of Darkness'
 engine: wargus
-copyright: © 1995 Blizzard
+copyright: '\u00a9 1995 Blizzard'
 genre: Strategy
 
 # attempt at repacking an existing "wartool" output

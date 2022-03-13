@@ -1,7 +1,7 @@
 ---
 longname: "The Journeyman Project 2: Buried in Time"
 franchise: The Journeyman Project
-copyright: © 1995 Presto Studios
+copyright: \u00a9 1995 Presto Studios
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: buried:buried

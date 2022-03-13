@@ -3,7 +3,7 @@
 # http://doomwiki.org/wiki/HEXEN.WAD
 longname: "Hexen: Beyond Heretic"
 franchise: Heretic
-copyright: © 1995 Raven Software
+copyright: \u00a9 1995 Raven Software
 
 help_text: |
   hexen-wad requires HEXEN.WAD from Hexen v1.1.

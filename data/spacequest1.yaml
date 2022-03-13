@@ -1,7 +1,7 @@
 ---
 longname: "Space Quest I: The Sarien Encounter"
 franchise: Space Quest
-copyright: © 1986 Sierra
+copyright: \u00a9 1986 Sierra
 plugin: scummvm_common
 wiki: Space_Quest
 gameid: sq1
@@ -27,7 +27,7 @@ packages:
     gameid: sq1sci
     longname: "Space Quest I: The Sarien Encounter (VGA)"
     version: '2.000'
-    copyright: © 1991 Sierra
+    copyright: \u00a9 1991 Sierra
     steam:
       id: 10110
       path:

@@ -1,6 +1,6 @@
 ---
 longname: The Hugo Trilogy
-copyright: © 1990-1992 Gray Design Associates
+copyright: \u00a9 1990-1992 Gray Design Associates
 plugin: scummvm_common
 wiki: Hugo
 gog:
@@ -10,7 +10,7 @@ gog:
 packages:
   hugo1-data:
     longname: "Hugo's House of Horrors"
-    copyright: © 1990 Gray Design Associates
+    copyright: \u00a9 1990 Gray Design Associates
     gameid: hugo1
     install:
     - hugo.bsf
@@ -24,7 +24,7 @@ packages:
 
   hugo2-data:
     longname: "Hugo II, Whodunit?"
-    copyright: © 1991 Gray Design Associates
+    copyright: \u00a9 1991 Gray Design Associates
     gameid: hugo2
     install:
     - hugo.bsf
@@ -38,7 +38,7 @@ packages:
 
   hugo3-data:
     longname: "Hugo III, Jungle of Doom!"
-    copyright: © 1992 Gray Design Associates
+    copyright: \u00a9 1992 Gray Design Associates
     gameid: hugo3
     install:
     - hugo.bsf

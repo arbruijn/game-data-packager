@@ -9,7 +9,7 @@ genre: First-person shooter
 packages:
   doom3-data:
     longname: 'Doom 3'
-    copyright: © 2004 id Software
+    copyright: \u00a9 2004 id Software
     steam:
       id: 9050
       path: common/Doom 3
@@ -22,7 +22,7 @@ packages:
 
   doom3-resurrection-data:
     longname: 'Doom 3: Resurrection of Evil'
-    copyright: © 2005 id Software
+    copyright: \u00a9 2005 id Software
     expansion_for: doom3-data
     engine: dhewm3-d3xp
     steam:
@@ -38,7 +38,7 @@ packages:
   doom3-classic-data:
     DISABLED:
     longname: 'Classic Doom 3 (mod)'
-    copyright: © 2007 id Software
+    copyright: \u00a9 2007 id Software
     expansion_for: doom3-data
     install_to: $assets/doom3
     install:
@@ -52,7 +52,7 @@ packages:
   doom3-classic-dev:
     DISABLED:
     longname: 'Classic Doom 3 (devkit)'
-    copyright: © 2007 id Software
+    copyright: \u00a9 2007 id Software
     expansion_for: doom3-classic-data
     install_to: $assets/doom3
     install:
@@ -60,7 +60,7 @@ packages:
 
   doom3bfg-data:
     longname: 'Doom 3: BFG Edition'
-    copyright: © 2012 id Software
+    copyright: \u00a9 2012 id Software
     engine: rbdoom3bfg
     steam:
       id: 208200

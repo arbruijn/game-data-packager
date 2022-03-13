@@ -1,6 +1,6 @@
 ---
 longname: "Lighthouse: The Dark Being"
-copyright: © 1996 Sierra On-Line
+copyright: \u00a9 1996 Sierra On-Line
 engine: scummvm (>= 2.0.0)
 plugin: scummvm_common
 gameid: sci:lighthouse

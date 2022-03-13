@@ -1,7 +1,7 @@
 ---
 longname: "The Journeyman Project: Pegasus Prime"
 franchise: The Journeyman Project
-copyright: © 1997 Presto Studios
+copyright: \u00a9 1997 Presto Studios
 engine: scummvm (>= 1.6.0)
 plugin: scummvm_common
 gameid: pegasus:pegasus

@@ -1,7 +1,7 @@
 ---
 franchise: Myst
 longname: Riven
-copyright: © 1997 Cyan, Inc. and Ubi Soft Entertainment
+copyright: \u00a9 1997 Cyan, Inc. and Ubi Soft Entertainment
 plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Riven
@@ -11,7 +11,7 @@ packages:
     provides: riven-data
     mutually_exclusive: True
     longname: "Riven: the Sequel to Myst"
-    copyright: © 1997 Cyan, Inc. and Ubi Soft Entertainment
+    copyright: \u00a9 1997 Cyan, Inc. and Ubi Soft Entertainment
     gameid: riven
     install:
     - common assets
@@ -25,7 +25,7 @@ packages:
     provides: riven-data
     mutually_exclusive: True
     longname: "Riven: the Sequel to Myst"
-    copyright: © 1997 Cyan, Inc. and Ubi Soft Entertainment
+    copyright: \u00a9 1997 Cyan, Inc. and Ubi Soft Entertainment
     gameid: riven
     install:
     - common assets

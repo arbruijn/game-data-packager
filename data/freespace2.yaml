@@ -18,7 +18,7 @@ try_repack_from: [usr/share/games/freespace2-open/packages/freespace2-data-gog/d
 # a6f049c72e7a6883e6f612207ebd53c8f97c2384 *multi-mission-pack.vp
 # 9ac4f3620e69ec5a5c038c279cbd2b169f34b9dc *multi-voice-pack.vp
 
-copyright: © 1999 Volition, Inc.
+copyright: \u00a9 1999 Volition, Inc.
 packages:
   freespace2-data:
     install_to: $assets/freespace2-open

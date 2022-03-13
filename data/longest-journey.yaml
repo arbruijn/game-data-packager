@@ -1,6 +1,6 @@
 ---
 longname: The Longest Journey
-copyright: © 1999 Funcom
+copyright: \u00a9 1999 Funcom
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: stark:tlj

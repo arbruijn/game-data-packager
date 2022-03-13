@@ -1,7 +1,7 @@
 ---
 longname: "The Witness: An Interlogic Mystery"
 plugin: z_code
-copyright: © 1983 Infocom
+copyright: \u00a9 1983 Infocom
 
 packages:
   witness-data:

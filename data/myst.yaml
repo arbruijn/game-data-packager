@@ -1,7 +1,7 @@
 ---
 franchise: Myst
 longname: Myst
-copyright: © 1993 Brøderbund
+copyright: \u00a9 1993 Brøderbund
 plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Myst
@@ -10,7 +10,7 @@ packages:
   myst-masterpiece-en-data:
     provides: myst-masterpiece-data
     longname: Myst Masterpiece Edition
-    copyright: © 2000 Brøderbund
+    copyright: \u00a9 2000 Brøderbund
     gameid: myst
     gog:
       url: myst_masterpiece_edition
@@ -28,7 +28,7 @@ packages:
     provides: myst-masterpiece-data
     lang: de
     longname: Myst Masterpiece Edition
-    copyright: © 1999 Brøderbund
+    copyright: \u00a9 1999 Brøderbund
     install:
     - assets common
     - assets german

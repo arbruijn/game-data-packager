@@ -1,7 +1,7 @@
 ---
 longname: "Border Zone: A Game of Intrigue"
 plugin: z_code
-copyright: © 1987 Infocom
+copyright: \u00a9 1987 Infocom
 
 packages:
   border-zone-data:

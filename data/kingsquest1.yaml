@@ -1,7 +1,7 @@
 ---
 longname: "King's Quest: Quest for the Crown"
 franchise: "King's Quest"
-copyright: © 1983 Sierra On-Line
+copyright: \u00a9 1983 Sierra On-Line
 plugin: scummvm_common
 wiki: King%27s_Quest
 gameid: kq1
@@ -23,7 +23,7 @@ packages:
     - manual.pdf
   kingsquest1-vga-data:
     longname: "King's Quest I: Quest for the Crown (VGA)"
-    copyright: © 1990 Sierra On-Line
+    copyright: \u00a9 1990 Sierra On-Line
     gameid: kq1sci
     steam:
       id: 10100

@@ -2,7 +2,7 @@
 plugin: scummvm_common
 gameid: queen
 longname: "Flight of the Amazon Queen"
-copyright: "© 1995 Interactive Binary Illusion"
+copyright: "\u00a9 1995 Interactive Binary Illusion"
 wiki: Flight_of_the_Amazon_Queen
 help_text: |
   On Debian, if you are interrested in the English version,
