@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 install_data(
   'quake3-tango.png',
   'quake3-teamarena-tango.png',

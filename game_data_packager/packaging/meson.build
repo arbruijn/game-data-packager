@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 install_data(
   '__init__.py',
   'arch.py',

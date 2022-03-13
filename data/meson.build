@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 supported_games = [
   'amazon',
   'amfv',

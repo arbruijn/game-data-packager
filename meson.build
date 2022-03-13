@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 project(
   'game-data-packager',
   version : '69',

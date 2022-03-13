@@ -15,6 +15,8 @@
 # You can find the GPL license text on a Debian system under
 # /usr/share/common-licenses/GPL-2.
 
+import textwrap
+
 if __name__ == '__main__':
     cin = open('debian/copyright.in', encoding='utf-8')
     copy = open('debian/copyright', 'w', encoding='utf-8')
@@ -29,6 +31,20 @@ if __name__ == '__main__':
             for line in open(license, encoding='utf-8'):
                 if line.strip():
                     copy.write('  ' + line)
+                else:
+                    copy.write(' .\n')
+        elif line.lower().startswith('include-license-wrap:'):
+            license = line.split(':', 1)[1].strip()
+            for line in open(license, encoding='utf-8'):
+                if line.strip():
+                    for l in textwrap.wrap(
+                        line,
+                        break_long_words=False,
+                        initial_indent=' ',
+                        subsequent_indent=' ',
+                        tabsize=2,
+                    ):
+                        copy.write(l + '\n')
                 else:
                     copy.write(' .\n')
         else:

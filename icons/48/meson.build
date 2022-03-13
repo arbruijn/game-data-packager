@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 custom_target(
   'quake3.png',
   build_by_default : true,

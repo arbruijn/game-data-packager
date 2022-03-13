@@ -19,11 +19,11 @@ Disclaimer:
 Files: *
 Copyright:
  © 2005-2014 Jonathan Dowland <jmtd@debian.org>
- © 2009-2017 Simon McVittie
+ © 2009-2022 Simon McVittie
  © 2011-2016 Stephen Kitt
  © 2012-2015 Markus Koschany
  © 2014-2017 Alexandre Detiste
-License: GPL-2
+License: GPL-2 and FSFAP
 
 Files:
  debian/etqw*
@@ -239,6 +239,12 @@ Comment:
  See below for the complete text of the CC-BY-SA-3.0-US license.
 
 # ---- License text below this point -------------------------------
+
+License: FSFAP
+ Copying and distribution of this file, with or without modification,
+ are permitted in any medium without royalty provided the copyright
+ notice and this notice are preserved.  This file is offered as-is,
+ without any warranty.
 
 License: GPL-2
  This package is distributed under the terms of version 2 of the GNU

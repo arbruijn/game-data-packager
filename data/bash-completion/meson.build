@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 bash_completion_dir = get_option('bash_completion_dir')
 
 if bash_completion_dir == ''

@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 foreach icon : quake_icons
   custom_target(
     icon['name'] + '.png',

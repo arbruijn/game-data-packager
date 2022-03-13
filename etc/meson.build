@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 install_data(
   'game-data-packager.conf',
   install_dir : get_option('sysconfdir'),

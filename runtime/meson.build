@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 install_data(
   'gdp_launcher_base.py',
   install_dir : runtimedir,

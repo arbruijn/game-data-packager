@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 install_man(
   'doom2-masterlevels.6',
   'game-data-packager.6',

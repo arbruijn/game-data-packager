@@ -1,3 +1,6 @@
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 configure_file(
   copy : true,
   input : meson.project_source_root() / 'icons' / 'quake3-tango.png',
