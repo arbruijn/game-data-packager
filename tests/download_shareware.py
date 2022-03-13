@@ -94,4 +94,5 @@ if __name__ == '__main__':
         print('# SKIP: not doing test that requires network access at '
               'build-time')
     else:
-        unittest.main(verbosity=2)
+        from tests.common import main
+        main()

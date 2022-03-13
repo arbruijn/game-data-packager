@@ -79,7 +79,8 @@ class IntegrationTestCase(unittest.TestCase):
                 os.path.join(tmp, 'in'),
             ]
 
-            subprocess.check_call(argv, env=env)
+            # stdout=2 is effectively 2>&1
+            subprocess.check_call(argv, env=env, stdout=2)
 
             if FORMAT == 'deb':
                 import debian.deb822
@@ -244,4 +245,5 @@ class IntegrationTestCase(unittest.TestCase):
         pass
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    from tests.common import main
+    main()

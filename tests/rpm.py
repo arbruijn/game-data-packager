@@ -46,4 +46,5 @@ class RpmTestCase(unittest.TestCase):
         pass
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    from tests.common import main
+    main()

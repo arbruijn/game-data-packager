@@ -73,6 +73,7 @@ foreach t : [
       'LC_ALL=C.UTF-8',
       'PYTHONPATH=' + meson.project_source_root(),
     ],
+    protocol : 'tap',
   )
 endforeach
 

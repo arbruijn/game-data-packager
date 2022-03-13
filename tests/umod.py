@@ -110,4 +110,5 @@ class UmodTestCase(unittest.TestCase):
         del self.umod
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    from tests.common import main
+    main()
