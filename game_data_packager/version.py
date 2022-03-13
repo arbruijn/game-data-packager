@@ -1,5 +1,9 @@
 # encoding=utf-8
 
+# Copyright 2015-2022 Simon McVittie
+# Copyright 2015-2016 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 # This version of this file is only used when run uninstalled. It is replaced
 # with a generated version during installation.
 
