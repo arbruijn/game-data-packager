@@ -1,4 +1,11 @@
 ---
+# Copyright 2011-2013 Jonathan Dowland
+# Copyright 2011-2013 Stephen Kitt
+# Copyright 2013 Fabian Greffrath
+# Copyright 2013 Dwayne Litzenberger
+# Copyright 2013-2018 Simon McVittie
+# Copyright 2015-2016 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-only
 longname: Quake
 franchise: Quake
 copyright: \u00a9 1996 id Software

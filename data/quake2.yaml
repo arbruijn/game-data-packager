@@ -1,4 +1,10 @@
 ---
+# Copyright 2013-2021 Simon McVittie
+# Copyright 2013 Stephen Kitt
+# Copyright 2013 Jonathan Dowland
+# Copyright 2015-2017 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-only
+
 longname: Quake II
 franchise: Quake
 copyright: \u00a9 1997 id Software

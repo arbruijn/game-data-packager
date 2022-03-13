@@ -1,4 +1,11 @@
 ---
+# Copyright 2005-2014 Jonathan Dowland
+# Copyright 2011 Simon Howard
+# Copyright 2015-2017 Simon McVittie
+# Copyright 2015-2019 Alexandre Detiste
+# Copyright 2016-2019 Fabian Greffrath
+# SPDX-License-Identifier: GPL-2.0-only
+
 # Version reference:
 # http://doomwiki.org/wiki/DOOM2.WAD
 longname: "Doom 2: Hell on Earth"

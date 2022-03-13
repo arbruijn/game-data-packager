@@ -1,4 +1,9 @@
 ---
+# Copyright 2016-2022 Simon McVittie
+# Copyright 2017 Alexandre Detiste
+# Copyright 2017 Dmitry Eremin-Solenikov
+# Copyright 2022 Sébastien Noel
+# SPDX-License-Identifier: GPL-2.0-only
 longname: Unreal Tournament (1999)
 franchise: Unreal
 plugin: unreal

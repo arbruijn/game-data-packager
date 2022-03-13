@@ -1,4 +1,9 @@
 ---
+# Copyright 2011-2013 Jonathan Dowland
+# Copyright 2015-2017 Alexandre Detiste
+# Copyright 2015-2018 Simon McVittie
+# SPDX-License-Identifier: GPL-2.0-only
+
 longname: Wolfenstein 3D
 franchise: Wolfenstein
 copyright: \u00a9 1992 Apogee

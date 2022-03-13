@@ -1,4 +1,8 @@
 ---
+# Copyright 2014-2015 Alexandre Detiste
+# Copyright 2015-2016 Simon McVittie
+# SPDX-License-Identifier: GPL-2.0-only
+
 copyright: \u00a9 1995 Eclipse Productions, Epic MegaGames
 engine: opentyrian
 genre: "Shoot 'em up"

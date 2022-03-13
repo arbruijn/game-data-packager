@@ -1,4 +1,9 @@
 ---
+# Copyright 2009-2010 Jonathan Dowland
+# Copyright 2009-2018 Simon McVittie
+# Copyright 2015-2016 Alexandre Detiste
+# Copyright 2021 Stephen Kitt
+# SPDX-License-Identifier: GPL-2.0-only
 longname: Rise of the Triad
 copyright: \u00a9 1995 Apogee Software
 engine:
