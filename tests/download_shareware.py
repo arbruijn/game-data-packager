@@ -14,6 +14,8 @@ try:
 except:
     GLib = None
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 class DownloadSharewareTestCase(unittest.TestCase):
     '''
     Test some cherry picked games that:
@@ -94,5 +96,5 @@ if __name__ == '__main__':
         print('# SKIP: not doing test that requires network access at '
               'build-time')
     else:
-        from tests.common import main
+        from gdp_test_common import main
         main()

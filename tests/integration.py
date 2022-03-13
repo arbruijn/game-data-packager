@@ -14,6 +14,8 @@ if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
     sys.path.insert(0, '/usr/share/games/game-data-packager')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from game_data_packager.version import (FORMAT, GAME_PACKAGE_VERSION)
 
 class IntegrationTestCase(unittest.TestCase):
@@ -245,5 +247,5 @@ class IntegrationTestCase(unittest.TestCase):
         pass
 
 if __name__ == '__main__':
-    from tests.common import main
+    from gdp_test_common import main
     main()

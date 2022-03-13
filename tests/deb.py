@@ -8,6 +8,8 @@ import os
 import sys
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
     sys.path.insert(0, '/usr/share/games/game-data-packager')
@@ -60,5 +62,5 @@ class DebTestCase(unittest.TestCase):
         pass
 
 if __name__ == '__main__':
-    from tests.common import main
+    from gdp_test_common import main
     main()
