@@ -1,4 +1,7 @@
 ---
+# Copyright 2015-2018 Alexandre Detiste
+# Copyright 2018 Simon McVittie
+# SPDX-License-Identifier: GPL-2.0-only
 longname: "A ScummVM test vaguely resembling Leisure Suit Larry 6"
 plugin: scummvm_common
 gameid: lsl6-cd
