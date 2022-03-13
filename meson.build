@@ -247,7 +247,7 @@ endforeach
 subdir('tests')
 
 foreach symlink : install_symlinks
-  if meson.version().version_compare('>=0.61.0')
+  if meson.version().version_compare('>=0.61.0') and not symlink['pointing_to'].startswith('/')
     install_symlink(
       symlink['link_name'],
       install_dir : symlink['install_dir'],
