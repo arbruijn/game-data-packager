@@ -107,7 +107,6 @@ subdir('doc')
 subdir('game_data_packager')
 subdir('icons')
 subdir('runtime')
-subdir('vfs')
 
 make_vfs_zip = [
   python,

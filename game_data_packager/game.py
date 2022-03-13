@@ -821,7 +821,7 @@ class GameData(object):
                         for line in rawdata.splitlines():
                             self._add_hash(line.rstrip('\n'), alg)
         else:
-            vfs = os.path.join(DATADIR, 'vfs')
+            vfs = os.path.join(DATADIR, 'data')
 
             if not os.path.isdir(vfs):
                 vfs = DATADIR
@@ -1198,7 +1198,7 @@ def load_games(game='*', datadir=DATADIR, use_vfs=True):
                 games[game] = load_game(
                         progress, '%s/%s' % (zip, jsonfile), jsondata)
     else:
-        vfs = os.path.join(DATADIR, 'vfs')
+        vfs = os.path.join(DATADIR, 'data')
 
         if not os.path.isdir(vfs):
             vfs = DATADIR
