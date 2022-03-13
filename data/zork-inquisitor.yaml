@@ -1,4 +1,7 @@
 ---
+# Copyright 2015-2016 Alexandre Detiste
+# Copyright 2016 Simon McVittie
+# SPDX-License-Identifier: GPL-2.0-only
 longname: "Zork: Grand Inquisitor"
 franchise: Zork
 copyright: \u00a9 1997 Activision
@@ -27,10 +30,8 @@ help_text: |
 
   Inside this you'll find ZGIPAT.EXE that can only be applied with Wine;
   this archive format has not yet been reverse-engineered.
-
-   $ strings /tmp/ZGIPAT.EXE  | grep -i copyright
-   ".RTPatch Software Update System DLL version 4.10
-   (C) Copyright Pocket Soft, Inc. 1994-1997.  All Rights Reserved."
+  Strings in the executable describe it as
+   ".RTPatch Software Update System DLL version 4.10".
 
    $ wine /tmp/ZGIPAT.EXE
 

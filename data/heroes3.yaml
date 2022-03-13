@@ -1,4 +1,7 @@
 ---
+# SPDX-FileCopyrightText: 2015-2018 Alexandre Detiste
+# SPDX-FileCopyrightText: 2018 Johannes Schauer
+# SPDX-License-Identifier: GPL-2.0-only
 copyright: \u00a9 1999 New World Computing
 longname: Heroes of Might and Magic III
 genre: Strategy
@@ -48,10 +51,6 @@ packages:
 files:
   #http://www.celestialheavens.com/viewpage.php?id=565
   # h310to14.zip contains h310to14.exe
-  #
-  # strings h310to14.exe | grep -i -e copy
-  # ".RTPatch Software Update System DLL version 5.11
-  #  (C) Copyright Pocket Soft, Inc. 1994-1999.  All Rights Reserved."
   #
   # strings h310to14.exe | grep -i -e data -e h3m | grep '\\' | sort
   # Data\H3BITMAP.LOD

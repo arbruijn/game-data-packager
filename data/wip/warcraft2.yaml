@@ -1,4 +1,6 @@
 ---
+# Copyright 2015 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-only
 longname: 'Warcraft II: Tides of Darkness'
 engine: wargus
 copyright: '\u00a9 1995 Blizzard'

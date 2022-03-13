@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2021 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-only
 
 set -e
 

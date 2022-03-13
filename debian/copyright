@@ -91,29 +91,29 @@ Files:
  icons/sfinx.xpm
 Copyright:
  © 1994-2014 Laboratorium Komputerowe Avalon
-License: LK_Avalon
- 1) You may distribute this game for free on any medium, provided this license
- and all associated copyright notices and disclaimers are left intact.
+License: LicenseRef-LK-Avalon
+  1) You may distribute this game for free on any medium, provided this license
+  and all associated copyright notices and disclaimers are left intact.
  .
- 2) You may charge a reasonable copying fee for this archive, and may distribute
- it in aggregate as part of a larger & possibly commercial software distribution
- (such as a Linux distribution or magazine coverdisk). You must provide proper
- attribution and ensure this license and all associated copyright notices, and
- disclaimers are left intact.
+  2) You may charge a reasonable copying fee for this archive, and may distribute
+  it in aggregate as part of a larger & possibly commercial software distribution
+  (such as a Linux distribution or magazine coverdisk). You must provide proper
+  attribution and ensure this license and all associated copyright notices, and
+  disclaimers are left intact.
  .
- 3) You may not charge a fee for the game itself. This includes reselling the
- game as an individual item.
+  3) You may not charge a fee for the game itself. This includes reselling the
+  game as an individual item.
  .
- 4) You may modify the game as you wish.  You may also distribute modified
- versions under the terms set forth in this license, but with the additional
- requirement that the work is marked with a prominent notice which states that
- it is a modified version.
+  4) You may modify the game as you wish.  You may also distribute modified
+  versions under the terms set forth in this license, but with the additional
+  requirement that the work is marked with a prominent notice which states that
+  it is a modified version.
  .
- 5) All game content is (C) Laboratorium Komputerowe Avalon.
+  5) All game content is (C) Laboratorium Komputerowe Avalon.
  .
- 6) THE GAMEDATA IN THIS ARCHIVE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
- IMPLIED WARRANTIES, INCLUDING AND NOT LIMITED TO ANY IMPLIED WARRANTIES OF
- MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+  6) THE GAMEDATA IN THIS ARCHIVE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
+  IMPLIED WARRANTIES, INCLUDING AND NOT LIMITED TO ANY IMPLIED WARRANTIES OF
+  MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 Files:
  icons/doom-common.xpm
@@ -155,7 +155,7 @@ Files:
  icons/spacequest.svg
 Copyright:
  © 2015, theSquid.ink
-License: CC-BY-3.0-Unported
+License: CC-BY-3.0
 Comment:
  Taken from https://www.iconfinder.com/icons/416398/aliens_exploration_fuel_nasa_rocket_space_spaceship_icon
 
@@ -173,7 +173,7 @@ Copyright:
    Tuomas Kuosmanen <tigert@tigert.com>
    Garrett LeSage <garrett@novell.com>
    Jakub Steiner <jimmac@novell.com>
-License: Tango-Public-Domain
+License: LicenseRef-Tango-Public-Domain
  The icons in this repository are herefore released into the Public Domain.
 Comment:
  comi.svg is a repurposed monkey emoticon. Metadata in the file
@@ -189,7 +189,7 @@ Comment:
 Files:
  icons/inherit.svg
 Copyright: none
-License: wikimedia-Public-Domain
+License: LicenseRef-wikimedia-Public-Domain
 Comment:
  Taken from https://commons.wikimedia.org/wiki/File:Emblem-earth.svg
  Metadata in the file marks it as made by Jakub Steiner and Tuomas Kuosmanen
@@ -200,7 +200,7 @@ Comment:
 Files:
  icons/kyrandia2.svg
 Copyright: none
-License: wikimedia-Public-Domain
+License: LicenseRef-wikimedia-Public-Domain
 Comment:
  Taken from https://commons.wikimedia.org/wiki/File:Conical_flask_blue.svg
  Metadata in the file marks it as made by André Wyrwa and Frederic Bellaiche
@@ -214,7 +214,7 @@ Files:
 Copyright:
  © 2007-2014 Jakub Steiner <jimmac@novell.com>
   Lapo Calamandrei <calamandrei@gmail.com>
-License: CC-BY-SA-3.0-US or LGPL-3
+License: LicenseRef-CC-BY-SA-3.0-US or LGPL-3
 Comment:
  This work is licenced under the terms of either the GNU LGPL v3 or
  Creative Commons Attribution-Share Alike 3.0 United States License.
@@ -259,11 +259,11 @@ License: LGPL-3
  On Debian GNU/Linux systems, the complete text of the GNU Lesser General
  Public License can be found in `/usr/share/common-licenses/LGPL-3'.
 
-License: wikimedia-Public-Domain
- I, the copyright holder of this work, release this work into the
- public domain. This applies worldwide.
+License: LicenseRef-wikimedia-Public-Domain
+  I, the copyright holder of this work, release this work into the
+  public domain. This applies worldwide.
 
-License: CC-BY-3.0-Unported
+License: CC-BY-3.0
   <https://creativecommons.org/licenses/by/3.0/>
  .
   Creative Commons Legal Code
@@ -845,7 +845,7 @@ License: CC-BY-3.0-US
  .
     Creative Commons may be contacted at http://creativecommons.org/.
 
-License: CC-BY-SA-3.0-US
+License: LicenseRef-CC-BY-SA-3.0-US
   <https://creativecommons.org/licenses/by-sa/3.0/us/>
  .
   Creative Commons Legal Code

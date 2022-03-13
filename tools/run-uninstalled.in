@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright 2022 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 set -e
 set -u
 

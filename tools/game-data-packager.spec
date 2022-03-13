@@ -1,3 +1,7 @@
+# Copyright 2015-2016 Alexandre Detiste
+# Copyright 2016-2018 Simon McVittie
+# SPDX-License-Identifier: GPL-2.0-only
+
 # Fedora/RPMFusion version now at:
 # https://pkgs.rpmfusion.org/cgit/free/game-data-packager.git/tree/game-data-packager.spec
 

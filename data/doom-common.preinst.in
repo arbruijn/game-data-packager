@@ -1,5 +1,9 @@
 #!/bin/sh
+# Copyright 2009 Jon Dowland
+# SPDX-License-Identifier: GPL-2.0-only
+#
 # preinst script for IWAD
+
 set -e
 
 case "$1" in

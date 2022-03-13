@@ -1,0 +1,32 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+
+Files:
+ data/*.yaml
+ debian/*
+ doc/*
+ etc/*
+Copyright:
+ © 2005-2014 Jonathan Dowland <jmtd@debian.org>
+ © 2009-2022 Simon McVittie
+ © 2011-2016 Stephen Kitt
+ © 2012-2015 Markus Koschany
+ © 2014-2017 Alexandre Detiste
+License: GPL-2.0-only
+
+Files:
+ debian/copyright.py
+ debian/etqw*
+ debian/q?/*
+ debian/quake*
+ runtime/*.txt
+ runtime/*.desktop.in
+ runtime/*.yaml.in
+Copyright:
+ © 2006 Damien Laniel
+ © 2008 Jack Coulter
+ © 2008 Peter Eisentraut
+ © 2010-2017 Simon McVittie
+ © 2011-2013 David Banks
+ © 2015-2016 Alexandre Detiste
+ © 2016 Stephen Kitt
+License: GPL-2.0-or-later

@@ -36,6 +36,7 @@ configure_file(
 
 foreach t : [
   'pyflakes',
+  'reuse',
 ]
   test(
     t,

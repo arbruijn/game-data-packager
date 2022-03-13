@@ -1,4 +1,6 @@
 # encoding=utf-8
+# Copyright 2016 Simon McVittie
+# SPDX-License-Identifier: FSFAP
 
 # This version of this file is only used when run uninstalled. It is replaced
 # with a generated version during installation.
