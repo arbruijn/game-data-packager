@@ -2,43 +2,24 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    width="256"
    height="256"
    id="svg2"
    version="1.1"
-   inkscape:version="0.91 r13725"
-   sodipodi:docname="quake1+2.svg">
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   sodipodi:docname="quake1+2.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <title
      id="title3063">Tango-style Quake 1, 2 and 4 logos</title>
   <defs
      id="defs4">
-    <linearGradient
-       id="linearGradient3947-5">
-      <stop
-         id="stop4457"
-         offset="0"
-         style="stop-color:#3a5a1e;stop-opacity:1;" />
-      <stop
-         style="stop-color:#73ae3a;stop-opacity:1;"
-         offset="0.25"
-         id="stop4459" />
-      <stop
-         style="stop-color:#3a5a1e;stop-opacity:1;"
-         offset="0.75"
-         id="stop4461" />
-      <stop
-         id="stop4463"
-         offset="1"
-         style="stop-color:#3a5a1e;stop-opacity:1;" />
-    </linearGradient>
     <linearGradient
        id="linearGradient3947">
       <stop
@@ -62,16 +43,6 @@
        inkscape:collect="always"
        xlink:href="#linearGradient3947"
        id="linearGradient3953"
-       x1="-1.5"
-       y1="128"
-       x2="257.5"
-       y2="128"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="translate(445.03234,608.52113)" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient3947-3"
-       id="linearGradient3953-4"
        x1="-1.5"
        y1="128"
        x2="257.5"
@@ -197,16 +168,6 @@
        y1="128"
        x2="257.5"
        y2="128" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient3947-3"
-       id="linearGradient3054"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.8660254,0.5,-0.5,0.8660254,-178.85125,-22.851255)"
-       x1="-1.5"
-       y1="128"
-       x2="257.5"
-       y2="128" />
     <clipPath
        clipPathUnits="userSpaceOnUse"
        id="clipPath3862">
@@ -215,15 +176,6 @@
          id="path3864"
          d="M 100,12.34375 C 71.310852,28.243604 52,57.952947 52,92 c 0,46.91303 36.648021,85.61882 84,91.28125 L 136,208 l 12,48 12,-48 0,-24.71875 C 207.35198,177.61882 244,138.91303 244,92 244,57.952947 224.68915,28.243604 196,12.34375 L 196,16 c 19.434,14.599292 32,37.82443 32,64 0,40.1057 -29.50793,73.33691 -68,79.125 L 160,112 c 2.54991,-3.69734 8.90346,-7.4041 11.1875,-8 L 160,104 l -24,0 -10.59375,0 c 2.50649,0.35039 7.74962,2.07991 10.59375,8 l 0,47.125 C 97.507928,153.33691 68,120.1057 68,80 68,53.82443 80.566002,30.599292 100,16 l 0,-3.65625 z M 125.40625,104 c -0.8355,-0.1168 -1.37019,-0.0881 -1.40625,0 l 1.40625,0 z m 45.78125,0 0.8125,0 c -0.0927,-0.12364 -0.38953,-0.11035 -0.8125,0 z"
          style="color:#000000;fill:none;stroke:#241703;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
-    </clipPath>
-    <clipPath
-       clipPathUnits="userSpaceOnUse"
-       id="clipPath3954">
-      <path
-         inkscape:connector-curvature="0"
-         id="path3956"
-         d="M 120,12.34375 C 91.310852,28.243604 72,57.952947 72,92 c 0,41.47923 28.63424,76.55017 68,88.03125 L 140,208 l 12,48 12,-48 0,-24.09375 c 1.32891,0.0523 2.65768,0.0937 4,0.0937 1.34232,0 2.67109,-0.0415 4,-0.0937 L 172,208 l 12,48 12,-48 0,-27.96875 C 235.36576,168.55017 264,133.47923 264,92 264,57.952947 244.68915,28.243604 216,12.34375 L 216,16 c 19.434,14.599292 32,37.82443 32,64 0,34.32876 -21.63147,63.6164 -52,74.96875 L 196,112 c 2.54991,-3.69734 8.90346,-7.4041 11.1875,-8 L 196,104 l -20,0 c -0.0927,-0.12364 -0.38953,-0.11035 -0.8125,0 L 164,104 l -2.59375,0 c -0.8355,-0.1168 -1.37019,-0.0881 -1.40625,0 l -30.59375,0 c 2.50649,0.35039 7.74962,2.07991 10.59375,8 l 0,42.96875 C 109.63147,143.6164 88,114.32876 88,80 88,53.82443 100.566,30.599292 120,16 l 0,-3.65625 z M 129.40625,104 c -0.8355,-0.1168 -1.37019,-0.0881 -1.40625,0 l 1.40625,0 z m 77.78125,0 0.8125,0 c -0.0927,-0.12364 -0.38953,-0.11035 -0.8125,0 z m -38.46875,3.53125 c 1.22623,1.12709 2.376,2.58446 3.28125,4.46875 l 0,47.90625 c -1.32278,0.065 -2.66109,0.0937 -4,0.0937 -1.33891,0 -2.67722,-0.0287 -4,-0.0937 L 164,112 c 1.08385,-1.57157 2.86223,-3.13133 4.71875,-4.46875 z"
-         style="color:#000000;fill:none;stroke:#132601;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
     </clipPath>
     <clipPath
        clipPathUnits="userSpaceOnUse"
@@ -236,7 +188,11 @@
     </clipPath>
     <filter
        inkscape:collect="always"
-       id="filter3896">
+       id="filter3896"
+       x="-0.035041016"
+       y="-0.03190623"
+       width="1.070082"
+       height="1.0548553">
       <feGaussianBlur
          inkscape:collect="always"
          stdDeviation="2.1782812"
@@ -244,25 +200,24 @@
     </filter>
     <filter
        inkscape:collect="always"
-       id="filter3900">
+       id="filter3900"
+       x="-0.035041016"
+       y="-0.03190623"
+       width="1.070082"
+       height="1.0548553">
       <feGaussianBlur
          inkscape:collect="always"
          stdDeviation="2.1782812"
          id="feGaussianBlur3902" />
     </filter>
-    <clipPath
-       clipPathUnits="userSpaceOnUse"
-       id="clipPath3862-4">
-      <path
-         inkscape:connector-curvature="0"
-         id="path3864-8"
-         d="M 100,12.34375 C 71.310852,28.243604 52,57.952947 52,92 c 0,46.91303 36.648021,85.61882 84,91.28125 L 136,208 l 12,48 12,-48 0,-24.71875 C 207.35198,177.61882 244,138.91303 244,92 244,57.952947 224.68915,28.243604 196,12.34375 L 196,16 c 19.434,14.599292 32,37.82443 32,64 0,40.1057 -29.50793,73.33691 -68,79.125 L 160,112 c 2.54991,-3.69734 8.90346,-7.4041 11.1875,-8 L 160,104 l -24,0 -10.59375,0 c 2.50649,0.35039 7.74962,2.07991 10.59375,8 l 0,47.125 C 97.507928,153.33691 68,120.1057 68,80 68,53.82443 80.566002,30.599292 100,16 l 0,-3.65625 z M 125.40625,104 c -0.8355,-0.1168 -1.37019,-0.0881 -1.40625,0 l 1.40625,0 z m 45.78125,0 0.8125,0 c -0.0927,-0.12364 -0.38953,-0.11035 -0.8125,0 z"
-         style="color:#000000;display:inline;overflow:visible;visibility:visible;fill:none;stroke:#241703;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;enable-background:accumulate" />
-    </clipPath>
     <filter
        style="color-interpolation-filters:sRGB;"
        inkscape:label="Blur"
-       id="filter4467">
+       id="filter4467"
+       x="-0.060954746"
+       y="-0.049317654"
+       width="1.1219095"
+       height="1.0897236">
       <feGaussianBlur
          stdDeviation="2 2"
          result="fbSourceGraphic"
@@ -281,7 +236,11 @@
     <filter
        style="color-interpolation-filters:sRGB;"
        inkscape:label="Blur"
-       id="filter4318">
+       id="filter4318"
+       x="-0.15504713"
+       y="-0.12218966"
+       width="1.3100943"
+       height="1.2285543">
       <feGaussianBlur
          stdDeviation="2 2"
          result="blur"
@@ -296,19 +255,20 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="11.07438"
-     inkscape:cx="-0.073320826"
-     inkscape:cy="15.638382"
+     inkscape:cx="-14.131717"
+     inkscape:cy="15.621642"
      inkscape:document-units="px"
      inkscape:current-layer="layer-quake-32"
      showgrid="true"
      gridtolerance="10"
      showguides="true"
      inkscape:guide-bbox="true"
-     inkscape:window-width="1366"
-     inkscape:window-height="704"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
      inkscape:window-x="0"
-     inkscape:window-y="27"
-     inkscape:window-maximized="1">
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:pagecheckerboard="0">
     <inkscape:grid
        type="xygrid"
        id="grid2985"
@@ -316,10 +276,10 @@
        visible="true"
        enabled="true"
        snapvisiblegridlinesonly="true"
-       originx="0px"
-       originy="0px"
-       spacingx="0.5px"
-       spacingy="0.5px" />
+       originx="0"
+       originy="0"
+       spacingx="0.5"
+       spacingy="0.5" />
     <sodipodi:guide
        orientation="1,0"
        position="48,471.99378"
@@ -378,8 +338,6 @@
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
         <dc:title>Tango-style Quake 1, 2 and 4 logos</dc:title>
-        <cc:license
-           rdf:resource="data:text/plain,Redistribution%20and%20use%20in%20source%20and%20compiled%20forms%2C%20with%20or%20without%20modification%2C%20are%20permitted%20under%20any%20circumstances.%20No%20warranty." />
         <dc:date>2015-10-25</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -387,6 +345,8 @@
           </cc:Agent>
         </dc:creator>
         <dc:description>Based on the Tango colour palette and &lt;http://tango.freedesktop.org/Tango_Icon_Theme_Guidelines&gt;. Quake I and II box art on Wikipedia was used as a rough guide for the shape, but was not traced.</dc:description>
+        <cc:license
+           rdf:resource="https://spdx.org/licenses/FSFAP.html" />
       </cc:Work>
     </rdf:RDF>
   </metadata>

@@ -6,8 +6,7 @@
 # xdg-desktop-portal).
 
 # Copyright © 2016 Simon McVittie <smcv@debian.org>
-# Redistribution and use in source and compiled forms, with or without
-# modification, are permitted under any circumstances. No warranty.
+# SPDX-License-Identifier: FSFAP
 
 import argparse
 
