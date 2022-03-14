@@ -22,8 +22,9 @@ if meson.version().version_compare('>=0.58')
     locale : 'fr',
   )
 else
-  install_man(
+  install_data(
     'game-data-packager.fr.6',
     install_dir : get_option('mandir') / 'fr' / 'man6',
+    rename : 'game-data-packager.6',
   )
 endif
