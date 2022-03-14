@@ -1,3 +1,9 @@
+game-data-packager (70) UNRELEASED; urgency=medium
+
+  * TODO: Add release notes here
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 14 Mar 2022 11:37:11 +0000
+
 game-data-packager (69) unstable; urgency=medium
 
   * New games:
