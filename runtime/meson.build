@@ -100,34 +100,15 @@ install_data(
   rename : program_prefix + 'doom2-masterlevels',
 )
 
-custom_target(
-  'gdp_launcher_version.py',
-  build_by_default : true,
-  command : [
-    'cp',
-    '-a',
-    '@INPUT@',
-    '@OUTPUT@',
-  ],
-  input : version_py,
-  output : 'gdp_launcher_version.py',
-  install_dir : pkgdatadir / 'game_data_packager',
-)
-
 meson.add_install_script(
-  'sh',
-  '-euc',
-  '''
-  for other_dir in "$@"; do
-    install -d "$MESON_INSTALL_DESTDIR_PREFIX/$other_dir"
-    install -m644 "$MESON_BUILD_ROOT/runtime/gdp_launcher_version.py" "$MESON_INSTALL_DESTDIR_PREFIX/$other_dir/"
-  done
-  ''',
-  'sh',
-  runtimedir,
-  gamedatadir / 'quake',
-  gamedatadir / 'quake2',
-  gamedatadir / 'quake3',
-  gamedatadir / 'quake4',
-  libdir / 'etqw',
+  meson.project_source_root() / 'tools' / 'meson-install-multiple-copies.sh',
+  version_py,
+  '644',
+  pkgdatadir / 'game_data_packager' / 'gdp_launcher_version.py',
+  runtimedir / 'gdp_launcher_version.py',
+  gamedatadir / 'quake' / 'gdp_launcher_version.py',
+  gamedatadir / 'quake2' / 'gdp_launcher_version.py',
+  gamedatadir / 'quake3' / 'gdp_launcher_version.py',
+  gamedatadir / 'quake4' / 'gdp_launcher_version.py',
+  libdir / 'etqw' / 'gdp_launcher_version.py',
 )
