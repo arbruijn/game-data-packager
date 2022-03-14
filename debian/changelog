@@ -41,8 +41,8 @@ game-data-packager (69) UNRELEASED; urgency=medium
     - Quest for Glory Series: Add Steam IDs [Adam Robinson]
     - Return To Zork: support v1.1 and v1.2 [adetiste]
     - Return To Zork: new GOG.com archive [Patrick Menschel]
-    - Eye of the Beholder: Spanish version,
-         this requires current ScummVM >= 2.2.0 [adetiste]
+    - Eye of the Beholder: Spanish version
+      (this requires current ScummVM >= 2.2.0) [adetiste]
     - Blade Runner English DVD release, W.I.P. [adetiste]
     - I Have No Mouth and I Must Scream: update GOG versions [skitt]
     - The 7th Guest: update GOG version [skitt]
@@ -64,11 +64,12 @@ game-data-packager (69) UNRELEASED; urgency=medium
       (Closes: #783925)
     - Unreal Tournament (1999): update to patch 469b [Sébastien Noel]
   * Internal changes:
+    - Switch build system to Meson [smcv]
     - Support multiple Steam paths [Adam Robinson]
     - Move ResidualVM games (Grim Fandango, Myst 3) to ScummVM [adetiste]
     - Improve support for crispy-doom engine [Sébastien Noel]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 25 Oct 2021 09:46:45 -0400
+ -- Simon McVittie <smcv@debian.org>  Mon, 14 Mar 2022 10:27:22 +0000
 
 game-data-packager (68) unstable; urgency=medium
 
