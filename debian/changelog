@@ -1,6 +1,8 @@
 game-data-packager (70) UNRELEASED; urgency=medium
 
-  * TODO: Add release notes here
+  * Bug fixes:
+    - Doom2 MasterLevels: fix TryExec location
+      and some DeprecationWarning.s [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 14 Mar 2022 11:37:11 +0000
 
