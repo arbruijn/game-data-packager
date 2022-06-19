@@ -7,6 +7,8 @@ wiki: Leisure_Suit_Larry_5
 gameid: lsl5
 genre: Adult Humor
 missing_langs: [de]
+oars:
+  sex-themes: intense
 
 help_text: |
   The french version is not currently sold on GOG.com.

@@ -7,6 +7,8 @@ wiki: Leisure_Suit_Larry_3
 gameid: lsl3
 genre: Adult Humor
 missing_langs: [de,fr]
+oars:
+  sex-themes: intense
 
 packages:
   larry3-en-data:

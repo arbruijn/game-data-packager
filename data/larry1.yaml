@@ -7,6 +7,8 @@ wiki: Leisure_Suit_Larry
 gameid: lsl1
 genre: Adult Humor
 missing_langs: [es,ru]
+oars:
+  sex-themes: intense
 
 help_text: |
   Here are the answers to the age test at the begin of the game:

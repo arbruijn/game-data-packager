@@ -6,6 +6,8 @@ plugin: scummvm_common
 wiki: Leisure_Suit_Larry_7
 gameid: lsl7
 genre: Adult Humor
+oars:
+  sex-themes: intense
 
 packages:
   larry7-en-data:
