@@ -10,22 +10,32 @@ engine: commander-genius
 packages:
   ## Invasion of the Vorticons ##
   keen1-data:
+    gog:
+      url: commander_keen_complete_pack
     longname: "Commander Keen: Marooned on Mars"
     copyright: \u00a9 1990 Id Software, Inc.
     install:
     - keen 1 assets
 
   keen2-data:
+    gog:
+      url: commander_keen_complete_pack
     longname: "Commander Keen: The Earth Explodes"
     copyright: \u00a9 1991 Id Software, Inc.
     install:
     - keen 2 assets
 
   keen3-data:
+    gog:
+      url: commander_keen_complete_pack
     longname: "Commander Keen: Keen Must Die!"
     copyright: \u00a9 1991 Id Software, Inc.
     install:
     - keen 3 assets
+    # GOG has different versions of these files so they are split out
+    - egalatch.ck3
+    - level10.ck3
+    - level13.ck3
 
   ## Lost episode ##
   keen-dreams-data:
@@ -37,6 +47,8 @@ packages:
 
   ## Goodbye Galaxy ##
   keen4-data:
+    gog:
+      url: commander_keen_complete_pack
     longname: "Commander Keen: Secret of the Oracle"
     copyright: \u00a9 1992 Id Software, Inc.
     install:
@@ -45,6 +57,8 @@ packages:
     - gamemaps.ck4
 
   keen5-data:
+    gog:
+      url: commander_keen_complete_pack
     longname: "Commander Keen: The Armageddon Machine"
     copyright: \u00a9 1992 Id Software, Inc.
     install:
@@ -74,6 +88,41 @@ files:
       format: id-shr-extract
     provides:
     - keen 1 assets
+
+  setup_commander_keen_1.4_(42493).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - keen 1 assets
+    - keen 2 assets
+    - keen 3 assets
+    - egalatch.ck3?gog
+    - level10.ck3?gog
+    - level13.ck3?gog
+    - audio.ck4
+    - egagraph.ck4?1.43d
+    - gamemaps.ck4
+    - audio.ck5
+    - egagraph.ck5?1.43d
+    - gamemaps.ck5?1.43d
+
+  # egalatch.ck3 from GOG is different
+  egalatch.ck3:
+    alternatives:
+    - egalatch.ck3?orig
+    - egalatch.ck3?gog
+
+  # level10.ck3 from GOG is different
+  level10.ck3:
+    alternatives:
+    - level10.ck3?orig
+    - level10.ck3?gog
+
+  # level13.ck3 from GOG is different
+  level13.ck3:
+    alternatives:
+    - level13.ck3?orig
+    - level13.ck3?gog
 
 # Omnispeak only works with the 3D Realms version, so we prefer that
 # (order is significant here)
@@ -145,6 +194,9 @@ groups:
       729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
       659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
 
+  gog archives: |
+      14465576  7aa427c367531ab3e2fcdd3c50ad6495 setup_commander_keen_1.4_(42493).exe
+
   keen 1 assets: |
       15568     b1e632ee0483b66c2f1dff487547753b egahead.ck1
       57065     80a5870d9b48970333837fa0293561ed egalatch.ck1
@@ -206,7 +258,6 @@ groups:
 
   keen 3 assets: |
       19216     3f7c08d71323b77707e0a771dcee3eaa egahead.ck3
-      116800    075d605deb211396e55b84dc8f774dd7 egalatch.ck3
       43840     815739653172d23c3fc839e80c111126 egasprit.ck3
       18480     47ec73f0d727e756c9158b988a3f9a08 finale.ck3
       1830      c5ea5d1e9797c14182afbc18aba63ba8 level01.ck3
@@ -218,10 +269,8 @@ groups:
       3074      b7f4590036b56ad6fbeeba1ecb520651 level07.ck3
       7226      e1a736a399c001b271d894ef1b380aae level08.ck3
       9288      40ece39678d0f0379bee8f2f6529b0ae level09.ck3
-      2736      f06342986c7643f31e53328f9b8bcdd1 level10.ck3
       1624      9b8429fd7aea5a458f2bd45339a87fb7 level11.ck3
       3048      0c5217fda750948f21b940a537acccf2 level12.ck3
-      6172      ec34832741ef08ee787880d69748f07c level13.ck3
       3130      1da7d7388b4e284fd71c16b229c8b689 level14.ck3
       11018     8a0d0903810b5a3fc704f6bfbf86b2a8 level15.ck3
       944       dd7716d8f6ff4f0f44d2a923fc7278f3 level16.ck3
@@ -252,6 +301,12 @@ size_and_md5: |
   95421     99e5514817e46f619d62237052679757 gamemaps.ck6?1.0
   95541     161bb004fb820cd1dea2674af234c249 gamemaps.ck6?1.4
   95528     0002d6a9f5a23ba3427acb0337efb2f8 gamemaps.ck6?1.5
+  116800    075d605deb211396e55b84dc8f774dd7 egalatch.ck3?orig
+  116800    de588c164eae25403a144e2b6f53b4b7 egalatch.ck3?gog
+  2736      f06342986c7643f31e53328f9b8bcdd1 level10.ck3?orig
+  2736      e7e63cecf3e04600b359181e66b8a5e2 level10.ck3?gog
+  6172      ec34832741ef08ee787880d69748f07c level13.ck3?orig
+  6172      2537f8cec4914b40515e2deb70e82b9b level13.ck3?gog
 
 sha1sums: |
   0edd40a10a85fae75d7f4ba82f17a062d8e741bf 1keen.zip
@@ -276,6 +331,7 @@ sha1sums: |
   62aad31e5cf91518e269e5d0d513bf178e0c6ae9 gamemaps.ck6?1.0
   14b054d4c0752aba4f7651998b85f446114bd235 gamemaps.ck6?1.4
   27f9dd03e99176eede3ccf65a06260a5d91da96b gamemaps.ck6?1.5
+  bf9ceef2215d7fe8269724ab6114b182d273b7ae setup_commander_keen_1.4_(42493).exe
 
 sha256sums: |
   2fa260d48a1c7710c819e89594fff727ba6bc3e42065b5d8cedeccea256c2983 4keen14.zip
@@ -298,5 +354,6 @@ sha256sums: |
   48047f19d0f7a69db5f351f342868d52a5101e1732129ba297acb35439f8b50e gamemaps.ck6?1.0
   518e4179039e307430c419386ba5fc55ff49b2844aeec27de8eb4b1e9409b3b8 gamemaps.ck6?1.4
   50dfc40a055076c3d4aca3d8335e7291759f1e8416bd2086d0cff2a52a90d8d3 gamemaps.ck6?1.5
+  1c5322e3bc9e5c6be1295e981a310e47b1113d987e6be2720fe975c149b4cf41 setup_commander_keen_1.4_(42493).exe
 
 ...
