@@ -17,7 +17,7 @@ md5_new=$(md5sum tmp/ubuntu_$date.gz | cut -f 1 -d ' ')
 if [ ! "$md5_old" = "$md5_new" ]
 then
         echo "New Ubuntu file"
-	mv tmp/ubuntu_$date.gz /var/cache/popcon/ -v
+        mv tmp/ubuntu_$date.gz /var/cache/popcon/ -v
 else
         echo "No Ubuntu update"
         rm tmp/ubuntu_$date.gz

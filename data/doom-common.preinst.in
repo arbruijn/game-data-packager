@@ -8,7 +8,7 @@ set -e
 
 case "$1" in
 	upgrade)
-        if dpkg --compare-versions "$2" lt "22"; then
+	if dpkg --compare-versions "$2" lt "22"; then
 			update-alternatives --remove IWAD \
 				/usr/share/games/game-data-packager/IWAD
 		fi

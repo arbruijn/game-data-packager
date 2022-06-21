@@ -8,7 +8,7 @@ case "$1" in
       adduser --disabled-password --quiet --system \
         --home /var/games/quake-server --no-create-home \
         --gecos "Quake dedicated server" \
-	--ingroup games --force-badname quake-server
+        --ingroup games --force-badname quake-server
     fi
     # Unlock account, if it was locked by our postrm
     if [ -f /etc/shadow ]; then

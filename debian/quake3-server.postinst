@@ -8,7 +8,7 @@ case "$1" in
       adduser --disabled-password --quiet --system \
         --home /var/games/quake3-server --no-create-home \
         --gecos "Quake III Arena dedicated server" \
-	--ingroup games --force-badname Debian-quake3
+        --ingroup games --force-badname Debian-quake3
     fi
     # Unlock account, if it was locked by our postrm
     if [ -f /etc/shadow ]; then
