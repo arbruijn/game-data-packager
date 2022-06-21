@@ -1,5 +1,7 @@
 game-data-packager (70) UNRELEASED; urgency=medium
 
+  * New versions:
+    - Commander Keen Series: Add GOG version [Adam Robinson]
   * Bug fixes:
     - Doom2 MasterLevels: fix TryExec location
       and some DeprecationWarning.s [Sébastien Noel]
