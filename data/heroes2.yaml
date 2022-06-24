@@ -1,0 +1,1367 @@
+---
+longname: Heroes of Might and Magic II
+franchise: Heroes of Might and Magic
+copyright: \u00a9 1996 New World Computing / The 3DO Company
+genre: Strategy
+engine: fheroes2
+gog:
+  url: heroes_of_might_and_magic_2_gold_edition
+
+help_text: |
+  For homm2-data, provide a directory containing Gold version of the game.
+  You could use gog versions of the game.
+
+  For homm2-music, provide directory with ripped CD audio tracks in OGG or FLAC
+  formats. Tracks must be named as "Track%02d" with ogg or flac extensions.
+
+packages:
+  homm2-demo-data:
+    mutually_exclusive: true
+    demo_for:
+    - homm2-data
+    install_to: $assets/fheroes2
+    install:
+    - data/HEROES2.AGG?demo
+    - maps/BROKENA.MP2
+    license:
+    - license.txt
+
+  homm2-data:
+    install_to: $assets/fheroes2
+    install:
+    - en assets
+    - en anim
+    - anim/H2XINTRO.SMK
+    - data/HEROES2X.AGG
+    - maps/CAMP1_02.HXC
+    - maps/CAMP1_03.HXC
+    - maps/CAMP1_08.HXC
+    - maps/CAMP2_03.HXC
+    - maps/CAMP2_04.HXC
+    - maps/CAMP2_08.HXC
+    - maps/CAMP3_04.HXC
+    - maps/FORTRESS.MX2
+    - maps/NEWENEMY.MX2
+    - maps/NVSS.MX2
+    - maps/PIRATE.MX2
+    - maps/SHRKANIA.MX2
+    doc:
+    - manual.pdf
+
+  # Original CD-ROM contains 1 data track and 42 audio tracks.
+  # Tracks 25, 26, 27 are identical.
+
+  homm2-ogg-music:
+    mutually_exclusive: true
+    expansion_for: homm2-data
+    better_versions: [homm2-flac-music]
+    provides: homm2-music
+    description: |
+      This package contains the Heroes of Might and Magic II soundtrack
+      encoded in Ogg Vorbis.
+    install_to: $assets/fheroes2/music
+    install:
+    - ogg music
+    symlinks:
+      $install_to/Track26.ogg: $install_to/Track25.ogg
+      $install_to/Track27.ogg: $install_to/Track25.ogg
+
+  homm2-flac-music:
+    mutually_exclusive: true
+    expansion_for: homm2-data
+    provides: homm2-music
+    description: |
+      This package contains the Heroes of Might and Magic II soundtrack
+      encoded in FLAC.
+    install_to: $assets/fheroes2/music
+    install:
+    - flac music
+    symlinks:
+      $install_to/Track26.flac: $install_to/Track25.flac
+      $install_to/Track27.flac: $install_to/Track25.flac
+
+files:
+  h2demo.zip:
+    download: https://archive.org/download/HeroesofMightandMagicIITheSuccessionWars_1020/h2demo.zip
+    unpack:
+      format: zip
+    provides:
+    - data/HEROES2.AGG?demo
+    - maps/BROKENA.MP2
+    - license.txt
+
+  setup_heroes_of_might_and_magic_2_gold_1.01_(2.1)_(33438).exe:
+    unpack:
+      format: innoextract
+    provides:
+     - homm2.gog
+     - en assets
+     - ogg music
+     - manual.pdf?alt
+
+  setup_homm2_gold_win_2.0.0.7.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - en assets
+    - win assets
+    - en anim
+    - ogg music
+    - manual.pdf?gog
+
+  homm2.gog:
+    unpack:
+      format: unar
+      unpack: ['*']
+    provides:
+    - dos assets
+    - en anim
+
+  anim/H2XINTRO.SMK:
+    alternatives:
+    - H2XINTRO.SMK?win
+    - H2XINTRO.SMK?dos1
+    - H2XINTRO.SMK?dos2
+
+  data/HEROES2X.AGG:
+    alternatives:
+    - data/HEROES2X.AGG?win
+    - data/HEROES2X.AGG?dos
+
+  maps/CAMP1_02.HXC:
+    alternatives:
+    - maps/CAMP1_02.HXC?win
+    - maps/CAMP1_02.HXC?dos
+
+  maps/CAMP1_03.HXC:
+    alternatives:
+    - maps/CAMP1_03.HXC?win
+    - maps/CAMP1_03.HXC?dos
+
+  maps/CAMP1_08.HXC:
+    alternatives:
+    - maps/CAMP1_08.HXC?win
+    - maps/CAMP1_08.HXC?dos
+
+  maps/CAMP2_03.HXC:
+    alternatives:
+    - maps/CAMP2_03.HXC?win
+    - maps/CAMP2_03.HXC?dos
+
+  maps/CAMP2_04.HXC:
+    alternatives:
+    - maps/CAMP2_04.HXC?win
+    - maps/CAMP2_04.HXC?dos
+
+  maps/CAMP2_08.HXC:
+    alternatives:
+    - maps/CAMP2_08.HXC?win
+    - maps/CAMP2_08.HXC?dos
+
+  maps/CAMP3_04.HXC:
+    alternatives:
+    - maps/CAMP3_04.HXC?win
+    - maps/CAMP3_04.HXC?dos
+
+  maps/FORTRESS.MX2:
+    alternatives:
+    - maps/FORTRESS.MX2?win
+    - maps/FORTRESS.MX2?dos
+
+  maps/NEWENEMY.MX2:
+    alternatives:
+    - maps/NEWENEMY.MX2?win
+    - maps/NEWENEMY.MX2?dos
+
+  maps/NVSS.MX2:
+    alternatives:
+    - maps/NVSS.MX2?win
+    - maps/NVSS.MX2?dos
+
+  maps/PIRATE.MX2:
+    alternatives:
+    - maps/PIRATE.MX2?win
+    - maps/PIRATE.MX2?dos
+
+  maps/SHRKANIA.MX2:
+    alternatives:
+    - maps/SHRKANIA.MX2?win
+    - maps/SHRKANIA.MX2?dos
+
+  manual.pdf:
+    alternatives:
+    - manual.pdf?gog
+    - manual.pdf?alt
+
+  Track02.ogg:
+    look_for: [Track02.ogg,homm2_01.ogg]
+
+  Track03.ogg:
+    look_for: [Track03.ogg,homm2_02.ogg]
+
+  Track04.ogg:
+    look_for: [Track04.ogg,homm2_03.ogg]
+
+  Track05.ogg:
+    look_for: [Track05.ogg,homm2_04.ogg]
+
+  Track06.ogg:
+    look_for: [Track06.ogg,homm2_05.ogg]
+
+  Track07.ogg:
+    look_for: [Track07.ogg,homm2_06.ogg]
+
+  Track08.ogg:
+    look_for: [Track08.ogg,homm2_07.ogg]
+
+  Track09.ogg:
+    look_for: [Track09.ogg,homm2_08.ogg]
+
+  Track10.ogg:
+    look_for: [Track10.ogg,homm2_09.ogg]
+
+  Track11.ogg:
+    look_for: [Track11.ogg,homm2_10.ogg]
+
+  Track12.ogg:
+    look_for: [Track12.ogg,homm2_11.ogg]
+
+  Track13.ogg:
+    look_for: [Track13.ogg,homm2_12.ogg]
+
+  Track14.ogg:
+    look_for: [Track14.ogg,homm2_13.ogg]
+
+  Track15.ogg:
+    look_for: [Track15.ogg,homm2_14.ogg]
+
+  Track16.ogg:
+    look_for: [Track16.ogg,homm2_15.ogg]
+
+  Track17.ogg:
+    look_for: [Track17.ogg,homm2_16.ogg]
+
+  Track18.ogg:
+    look_for: [Track18.ogg,homm2_17.ogg]
+
+  Track19.ogg:
+    look_for: [Track19.ogg,homm2_18.ogg]
+
+  Track20.ogg:
+    look_for: [Track20.ogg,homm2_19.ogg]
+
+  Track21.ogg:
+    look_for: [Track21.ogg,homm2_20.ogg]
+
+  Track22.ogg:
+    look_for: [Track22.ogg,homm2_21.ogg]
+
+  Track23.ogg:
+    look_for: [Track23.ogg,homm2_22.ogg]
+
+  Track24.ogg:
+    look_for: [Track24.ogg,homm2_23.ogg]
+
+  Track25.ogg:
+    look_for: [Track25.ogg,homm2_24.ogg]
+
+  Track28.ogg:
+    look_for: [Track28.ogg,homm2_27.ogg]
+
+  Track29.ogg:
+    look_for: [Track29.ogg,homm2_28.ogg]
+
+  Track30.ogg:
+    look_for: [Track30.ogg,homm2_29.ogg]
+
+  Track31.ogg:
+    look_for: [Track31.ogg,homm2_30.ogg]
+
+  Track32.ogg:
+    look_for: [Track32.ogg,homm2_31.ogg]
+
+  Track33.ogg:
+    look_for: [Track33.ogg,homm2_32.ogg]
+
+  Track34.ogg:
+    look_for: [Track34.ogg,homm2_33.ogg]
+
+  Track35.ogg:
+    look_for: [Track35.ogg,homm2_34.ogg]
+
+  Track36.ogg:
+    look_for: [Track36.ogg,homm2_35.ogg]
+
+  Track37.ogg:
+    look_for: [Track37.ogg,homm2_36.ogg]
+
+  Track38.ogg:
+    look_for: [Track38.ogg,homm2_37.ogg]
+
+  Track39.ogg:
+    look_for: [Track39.ogg,homm2_38.ogg]
+
+  Track40.ogg:
+    look_for: [Track40.ogg,homm2_39.ogg]
+
+  Track41.ogg:
+    look_for: [Track41.ogg,homm2_40.ogg]
+
+  Track42.ogg:
+    look_for: [Track42.ogg,homm2_41.ogg]
+
+  Track43.ogg:
+    look_for: [Track43.ogg,homm2_42.ogg]
+
+groups:
+  archives:
+    group_members: |
+      21848903  2a67d3b21b4dbdb2694720b8e75eed99 h2demo.zip
+      280706496 1b3cae55639d465a28c93d017c426b48 homm2.gog
+      489016360 ff7738a587f10a16116743fe26267f65 setup_heroes_of_might_and_magic_2_gold_1.01_(2.1)_(33438).exe
+      265444328 b46390242ffd533bd8680eb2366b07bd setup_homm2_gold_win_2.0.0.7.exe
+
+  en assets:
+    group_members: |
+      43363026  12a9cfe97ad563b0bdc9ccc894958f47 data/HEROES2.AGG
+      47986     c9ecd938c5b50c5c5398e2f4e7edec0d maps/ARRAX.MX2
+      268562    ac4827c07ee232442289a8d850a78c9c maps/Alteris.mp2
+      304160    d15c6333df634e6481e90d4ef2ec8ebd maps/Alteris2.mp2
+      144738    03599624ab092860938804f72e9ee83c maps/BELTWAY.MP2
+      139387    3e8080cf6e666d21f610eeaf9a9347d4 maps/BROKENA.MP2
+      597083    fa26324379c135606b683ebe6128c221 maps/Betrayal.mp2
+      377301    3bd612f74656c0c03de8a6d8d282e78f maps/BlackFor.mp2
+      48167     6471618d69162a9163a92cec7286ed16 maps/CAMP1_01.HXC
+      47443     52fc7de4d12b8724ae6c2c0710a9b7aa maps/CAMP1_04.HXC
+      46170     0abdeac50cca8f5ce2181926bfa5ab64 maps/CAMP1_05.HXC
+      130302    d1e62d43f5a40f66faa0cbb53f548e4f maps/CAMP1_06.HXC
+      177122    897db29a93df09bc228db4f462075149 maps/CAMP1_07.HXC
+      41541     3449180e1f156d361833e636ee9c8831 maps/CAMP2_01.HXC
+      144933    f7b730e50d41da881c840557a84de60c maps/CAMP2_02.HXC
+      330877    cfdc4e72974ce97f8cdf73fa4dbe1339 maps/CAMP2_05.HXC
+      162770    ebf014da1d487069930389cd77c7d409 maps/CAMP2_06.HXC
+      171196    3fa8560dcaef80bfc6ded8a43d5ebc40 maps/CAMP2_07.HXC
+      141440    afedaa69cab1e3523bbe9587aef7e48f maps/CAMP3_01.HXC
+      145547    4d16eba7d9e859931075df8a54427720 maps/CAMP3_02.HXC
+      222534    9a432c40fcf642c487459a4da0c7e059 maps/CAMP3_03.HXC
+      37829     42c11f4b9d5da24597a3d5cf42fd5727 maps/CAMP4_01.HXC
+      254327    3767a9aeed6f8ba24ad4dd1a20ffe232 maps/CAMP4_02.HXC
+      317933    af26dcba5952c0ca1a5f27902b1f6824 maps/CAMP4_03.HXC
+      324383    ace25511e650fa17a1b50ea6d69188f9 maps/CAMP4_04.HXC
+      144439    b01ee04030b7f86cd257daadec47ea05 maps/CAMPE01.H2C
+      41225     cc651cffe3be1a339077278826ed3c85 maps/CAMPE02.H2C
+      214743    e9aced0625f1312d625b60223133b2a8 maps/CAMPE03.H2C
+      153469    d8c9870a8d3cc9c79406ba607fd374ff maps/CAMPE04.H2C
+      41081     a1ee78024979d9c2277a08b3db9fe73a maps/CAMPE05.H2C
+      40638     2c5b1ea09a6d70d75e098b6164de16af maps/CAMPE05B.H2C
+      132980    9f83997e7f2cb45194d83a628fe18d24 maps/CAMPE06.H2C
+      161513    f445f4f97963880af3346ef94c72f136 maps/CAMPE07.H2C
+      141575    3ab6259d41064311a002fae264240292 maps/CAMPE08.H2C
+      133376    d00286a7478e58049a9ae1e4cda55941 maps/CAMPE09.H2C
+      203367    f574b4e54b35d10989fb92314311ff43 maps/CAMPE10.H2C
+      443041    8fa54674253668be211354e1a8faa28e maps/CAMPE11.H2C
+      163614    322a0d21e4eca6be364d723e7f10c113 maps/CAMPG01.H2C
+      45165     f73376070fe714ccee80afbf7a32f84a maps/CAMPG02.H2C
+      153477    60ea8eabc893719853a029e2d7551382 maps/CAMPG03.H2C
+      146498    ef993732851bc5553e47a3df038c3229 maps/CAMPG04.H2C
+      41006     be4695929bea9b4a8ff9fa904edb8bf8 maps/CAMPG05.H2C
+      40631     0d51f993f65e1641226b0ec87fc89a5c maps/CAMPG05B.H2C
+      125743    25af41bab83a89d74dcc4043f549e385 maps/CAMPG06.H2C
+      203196    79b5860da61a666b39f8833e635f6f0f maps/CAMPG07.H2C
+      133387    429adb1f3cec5448c5bf1fe03e98b08e maps/CAMPG08.H2C
+      158357    d430976d41481084b6099d8e201647e1 maps/CAMPG09.H2C
+      423254    2d8677ed22b1aecc0e9d24602107e5cb maps/CAMPG10.H2C
+      141962    03498cfae02a487aece0c165d3db2e27 maps/CARMINE.MX2
+      490775    95021620ec5366d1e57e892cd38417c6 maps/ClouXeen.MX2
+      653981    ea44140757b7c666bb5ce3d35d16f279 maps/ColosCav.MX2
+      151972    826c8a2d70af4d276fbd77746620ffc1 maps/DEATHG.MP2
+      267908    7b42129084af6edb0662f8f02155a109 maps/DECISION.MX2
+      582746    63ee3d989230e2f1a7308dc1026285f7 maps/DOMINION.MX2
+      131424    6c2b7bd37486b40785744e387f9152a0 maps/DRAGON.MX2
+      167026    2ea51cdf45a85d93f7b55ebf2bc29aa5 maps/DRAGONR.MP2
+      659250    e035992c97523af391f1170da6e2b582 maps/DRAGONW.MP2
+      561888    ba34861b6b5b20c8fe139ae0a5018bd6 maps/DdDragon.mp2
+      44511     71986d0e881147893e3e2bc1af5e9bdd maps/Dungeonb.mx2
+      294681    9f398f5dea9870371c72285e81d53ae4 maps/ENROTH.MP2
+      132880    6efa566ecb750f04c30b29773fa532a3 maps/FOOLGOLD.MX2
+      139907    1c1ed8c238617e5131e0fe2b8987c26b maps/FORHONOR.MX2
+      129555    7e50aa86d5fdb136036556421d8c4f58 maps/FORSAKEN.MP2
+      546783    f4e8d7e367878a2c8bc63edd2c7212f0 maps/FULLHSE.MX2
+      153264    f586ae40a3bd37b1696911bff93fc9f5 maps/FamReun.MX2
+      294397    8fdb6acc386025fa75b73c1c76ed36da maps/GOODVS.MP2
+      146359    7bf3a1d4018de28f1196e4ecd32a1474 maps/GREED.MX2
+      149689    d960370623dd190fd39123366fe3ba4d maps/GROUNDZE.MX2
+      553802    a833dafd8d02ce6fae0511866514acfd maps/GRWar2.MX2
+      127428    130ddf7329f2b121389127ab1e680c45 maps/GUARDWAR.MX2
+      748431    8dc66d42eba0b388092aad8b79eb4108 maps/GateHell.mp2
+      655993    72b9b8e540c18ef5d4f8882c2ddfc3aa maps/GhostPlt.MX2
+      152116    d75145212bec76db92984daf3f0fed66 maps/GoAskAli.mp2
+      565794    01ce4822ad3e233c76386009a4b562a2 maps/GrimReap.MP2
+      381804    7930e2c4db48678a3de93d0cdea6a707 maps/HEROES.MP2
+      132267    7273e566ae3d5ed086c4a28227bb8a4b maps/HOTSPOT.MP2
+      154866    2e84c2a458a51d127f0f06b32a1a5d32 maps/HUNICORN.MX2
+      124396    14a92d625756c2b0948e776303bd1f54 maps/ISLEMAZE.MX2
+      41433     6e745be272d798ece109800f2f0910b1 maps/KINGDTH.MX2
+      478104    6e1a9bd0949132f7bedebfe55b396a5b maps/LOSTCON.MP2
+      167585    ce89e508a2b6c6202c4f80b65eb0b10d maps/LOSTRELI.MP2
+      45171     83d8846a019715c32b874ac516688bbc maps/LastHope.mx2
+      598374    ff350ca8c8863ffc07e10ea89a2f319f maps/Leopoldv.mx2
+      247026    d8ad5d625f45cb8a4deb211fe13f6295 maps/Ludicrou.mx2
+      132867    aa0822f5ca8aaf2d157092d15978fb1d maps/MAGIC3.MX2
+      283480    be6f2ce5dc5671566eabad1f6c9bf5b1 maps/MIGHTV.MP2
+      157809    1799a94f193cd40264d9161140a0adea maps/MINERALW.MP2
+      150474    c86a6c736978757b1fea052f35168e4b maps/MOUNT.MP2
+      163573    88fa3232314ab2720571720644c7e750 maps/MerryMen.mp2
+      136868    e7d1b96f661473ef3c5c8a674558d250 maps/MireStra.MX2
+      145916    6ddaa47f50d04d3ca0ca19a25da3ea41 maps/OVERLORD.MP2
+      56962     50ca35ab5c64aee27d6780bbdc5fd0fd maps/PANDAMON.MP2
+      154086    814623b8d7d97c0cea9c39cb17e97fdf maps/PEASANTS.MX2
+      122144    ebcfa5f686f736ea65eb9e0970053c7b maps/PORTALS.MX2
+      137692    ea487780fae5d9f146db16b3b56bb05b maps/PYRAMID.MP2
+      645174    41bdbce33d8848e3e4a5b342ea829725 maps/PlainAek.MX2
+      181343    ab06695016227bd55b5fd88b78597040 maps/Quadrup.mx2
+      295377    a20fd5e67a575ede625091b99661e916 maps/REVOLU.MP2
+      42440     0543019d0b1fbea3785762f7df6e63ed maps/RIVER.MP2
+      377639    450e8fb6da74c8682c5906906e08b287 maps/RdHome.mp2
+      520731    1a80ed6bb8b2d758d7d20b8be553976a maps/RiddleMe.mp2
+      228044    eab19e0f2dc3b642b22afdf26c1308c4 maps/RocRound.MX2
+      116014    0719c74ac0f64416ee655f497844c025 maps/SANDTIME.MX2
+      124275    eb3bc51b3819dd7e79ecaac9cb6ad713 maps/SCORCH.MP2
+      139662    16369fd0ad5e48f1331bd7ac85bf24dd maps/SEASONS.MX2
+      292469    c81c34470e444132347ae03f892bb881 maps/SEVENL.MP2
+      137882    936cfadd77c677a2f0a3ebf7407f9786 maps/SHIPW.MP2
+      33623     2ea130f613a0d8a9aad31c2fed56ef6a maps/SKIRMISH.MX2
+      41586     3bc450c99a94e1e1238a072bf00abaf5 maps/SLUGFEST.MP2
+      148086    9b2fd3e6da204789669ca83de568c480 maps/SPELLC.MP2
+      444270    2d99f960af90c5a4591cafbc3bb0ae3c maps/SURFTURF.MX2
+      650790    46fda824a770266ddcdf17a6d5c827c5 maps/SlayerLeg.mp2
+      479953    b9b286b44dbd59d472224a318affa26e maps/SuddenSe.mp2
+      274031    800f78996c41a744265ceac736f6f58c maps/TELEPORT.MP2
+      123396    467811b5145ee1d4b527697debc2a7f3 maps/TERRAF.MP2
+      314007    c1f6095ca5e27486ca58d5110e451a4a maps/TERRAIN.MX2
+      36534     47dd5f19b698c34b69243f5ada9c5bbf maps/THEBACK.MX2
+      45819     ce0602d0e5b9c8e53ef9b37d18fccd44 maps/THECLEAR.MP2
+      37315     5112bee42cf00cfb403f9a2657b8308d maps/THEOTHER.MP2
+      175456    8dfc4c33f954de5c920e5d0497a7afc7 maps/Threedom.mx2
+      367073    bef34d8415679f73a9a9cfc0810311d7 maps/Thunk.mx2
+      134475    553505a2b9072ad157de929d1f86976e maps/UNDEADA.MP2
+      160047    ca68b1d4910e43941e8566556e06e62d maps/UNHOLY.MP2
+      135383    abed55ad4e4e5d9a545ef598952cc98e maps/VALLEY.MX2
+      167571    fdce8fe18b90584a0cdddf2c0ab5f3a9 maps/VIKINGS.MP2
+      272154    91784382ac9b3620d42ac7d745063958 maps/WARIORK.MP2
+      124726    abe2372346c04ca7d7a606309e24a6c7 maps/WASTL.MP2
+      165981    be50018e26302bd4c576dadb99b8157d maps/WHOAM.MP2
+      349303    fb4461a30c62dee24af4d61456cabf93 maps/WINTERL.MP2
+      285603    25787f2db29b5fbc9460af9addee5259 maps/WITCHHNT.MX2
+      141330    af8438287a17b560bfbfc66fd14c55b9 maps/WIZLAND1.MP2
+      42714     54542a0603c5444aef9cffe7c25d79bb maps/WIZLAND2.MX2
+      44814     2fb6e476df49af962fce085bcd4f8a29 maps/WIZLAND3.MX2
+
+  en anim:
+    install_to: $assets/fheroes2/anim
+    group_members: |
+      1742576   ddbf4f106823e2f1b0e56ce79fc68b2e CHOOSE.SMK
+      22972     556b14f1a6b4db681b985f741f43214a CHOOSEW.SMK
+      914564    687fea40b146f5275faea710c42a6225 DES9.SMK
+      1541524   168112a3f045d5360f35bf3c0384e4be DES10.SMK
+      1126408   5682efd759d4a365d9381c9f0124549c DES11.SMK
+      1135200   d58c4e7342b8c69e243b7387700c101c DES12.SMK
+      1167364   79b28c77b062c2cdac8a1a55711bd8b7 DES13.SMK
+      1082064   c4b819b7fda0e827aff16fdc3e6a59f2 DES14.SMK
+      1082072   d3f281cd7ae0b255f91fca9b3c2affca DES15.SMK
+      345268    1ac3e848fbe7f5abb571cede4f078dc5 EVIL01.SMK
+      648820    45b758cfeaa14f1f106ce4708487f6ad EVIL01V.SMK
+      564136    93600240d00d68ce75af7996b46f915b EVIL02.SMK
+      601272    b5e8ece08a4bd49dc7f128d3083e6457 EVIL02W.SMK
+      2021360   ad596906f39ca2ff634cf773ab280381 EVIL03.SMK
+      472892    26e6803df74a3536aad14a4ca020a526 EVIL03QW.SMK
+      155000    f3f50d3647661b73819a7d65cb678512 EVIL05.SMK
+      1902796   12c51819eb54b2bcd82e5a7fe0c116a0 EVIL05AV.SMK
+      3002644   8e04d1e10a8b268a0a0cf46a5f1f703e EVIL05BV.SMK
+      888488    b3f8b2db2bf8b7b9f768a9493a99c34f EVIL06.SMK
+      539096    c05f45eb09a5467b6e2cce69c9be891c EVIL06AW.SMK
+      407016    a1c1d21117b7db509dd5f06fe45b60f0 EVIL06BW.SMK
+      1109692   5f3f863a528ac2ece3eea0e4dd5fad16 EVIL07.SMK
+      514444    a4c37c858652bd25f6377c9d6f081697 EVIL07W.SMK
+      4271016   849d58c170657c5b2a9040b2008e848a EVIL08.SMK
+      965888    fccf01265ead678c582937a926f577dc EVIL09.SMK
+      550304    592e6712d08d537993ba7bef8e0a6b92 EVIL09W.SMK
+      546804    cd136da28dc73517cb27451cb7960133 EVIL10.SMK
+      376252    9e31c8789c1f78692048a11599a9ff68 EVIL11W.SMK
+      228156    34586ded45639c60dc17fdd134730dec GOOD01.SMK
+      1649372   89a604abd15b94a2c416ba0aafafac0c GOOD01V.SMK
+      409872    ba00b05805230d0e1b49fabeca2484c9 GOOD02.SMK
+      783336    3a38800fd17584732c347b0a3edd42c2 GOOD02W.SMK
+      940348    35c21c77a541e77aab352b5f1d236fcb GOOD03.SMK
+      775660    eaefaec87134a6e87e7afce5d0b10f33 GOOD03QW.SMK
+      1005756   f3037c104935aa772b91e005fae79e9f GOOD04.SMK
+      325760    e0183cfac919befd98391613699904f8 GOOD04W.SMK
+      155000    f3f50d3647661b73819a7d65cb678512 GOOD05.SMK
+      2639972   b61497b8f7efc5e1623d9dd78ddff847 GOOD05V.SMK
+      180688    dbfddec0286cea3560abe8a0863c0a88 GOOD06.SMK
+      1025824   ae58c57ac79189498f94d13911fac385 GOOD06AV.SMK
+      906032    04480c251921ed43d6bcbec72e891d30 GOOD06BV.SMK
+      649872    3733ac9185e93aca1255f654a5f78bfd GOOD07.SMK
+      462508    5ed9c91dbd1ea165bb5f3b5c5cfe7c20 GOOD07QW.SMK
+      510436    43d108e6ab9844ee90cd3bc0f13e38ee GOOD09.SMK
+      565776    9cc3122c9c008c262b274ba0b1c65087 GOOD09W.SMK
+      2828080   80dee7f6d3167f3744a0715e48192af4 GOOD10.SMK
+      589292    83dd664b761d6efd984dbb4e30e9e7d0 GOOD10W.SMK
+      21067816  82ba1998717b4f420cc9b61255bcd602 INTRO.SMK
+      194808    afc464ef92b7812e6bb20ef9d3765b20 IVYDES.SMK
+      185696    988ed21e9613d3afc93b61ab8b9a9de8 IVYPOL.SMK
+      188080    74e561bcb803c0a9084c84b25c638e9c IVYVOY.SMK
+      151548    9127cae2219d0af0576f58ac079a35af IVYWIZ.SMK
+      695872    ff34a917e0bd145fa9a7fa03514fe045 LIBRARY.SMK
+      325672    853aff605c2a95bf558132656089f065 LIBRARYW.SMK
+      445112    0bbeea1768cb2e033848a2ac31688889 LOSE.SMK
+      213264    3a2d81d64fa272655b2a4604423e9028 MIXDES9.SMK
+      218736    0e610033ad9ff5d232c65ccd062f83bc MIXDES10.SMK
+      454056    009a2e84db679f21b0f63301e5f57c6b MIXDES11.SMK
+      365300    d03b1ff3fab5f92cc84ad21082bc94ac MIXDES12.SMK
+      339224    2c86a0a4253a2b7b1db05000edab9a7f MIXDES13.SMK
+      415672    cd9b062bcba32dcab8f86c086fbac637 MIXDES14.SMK
+      163496    76cbc8a00dc2360bf8816bad570d8de5 MIXDES15.SMK
+      335212    21a7fbbec2a3ffb39e99ff545b697cf7 MIXPOL1.SMK
+      400920    30c12c1c70af2018ba77777e4b720595 MIXPOL2.SMK
+      426860    30c078dcdfe2137b19c5ccd89ef523c5 MIXPOL3.SMK
+      409772    2f221a3ce07f594e7d69fab5dabbda6d MIXPOL4.SMK
+      288172    f12297bb8e5ba7f65307ff1065ea6b4c MIXPOL5.SMK
+      318140    1055b0e9e914e458fc4cdc19ac5a1bcf MIXPOL6.SMK
+      330284    d36c02f4a98adc77a2f8dfa28cfe9f32 MIXPOL7.SMK
+      473804    7f793621362adda59697de985d96d0bd MIXPOL8.SMK
+      200376    f9ec43ff5b7022ead9fef980f29f944b MIXVOY21.SMK
+      214120    d310aced879ccaa7ad406cbdfcc18e71 MIXVOY22.SMK
+      374712    3ea869dc9303235379006d2deb5d6ac9 MIXVOY23.SMK
+      161348    ae9661af945d4d20d6ddcb73d8ebe5dc MIXVOY24.SMK
+      146660    fb3334e7229c7250e20691cc82bae4e7 MIXVOY25.SMK
+      386812    699de9f83ade8d5d721471864c8b73b7 MIXWIZ16.SMK
+      331512    e6255e6fe634131ecf34b02d58803272 MIXWIZ17.SMK
+      369764    f3fe3916ee39a7861da67214559553e3 MIXWIZ18.SMK
+      181852    0da507aedd0a52d9769d31da5caeafd2 MIXWIZ19.SMK
+      242212    d2d60a4376bf1c8a65de0f7e5412e391 MIXWIZ20.SMK
+      1134204   d68c8915225ec5eed3dc4b03a3db9a1b POL1.SMK
+      1094884   9f69d9084333cad3c2e9226e43fb2976 POL2.SMK
+      1138196   233adf09a8d9389e7cecaf937bdda05f POL3.SMK
+      923372    f836932be44a8a34c079c70a58ef2a86 POL4.SMK
+      1152840   8816fd17b3592db9a8964f3a03ce2442 POL5.SMK
+      1015304   33624fc911770cf76dbd026f0bd7e9d1 POL6.SMK
+      950180    b4b48a96a681f380c8a4e271db737322 POL7.SMK
+      1128348   53d72cc6703c1b65a366c85b86ad1bc9 POL8.SMK
+      7388460   ea6ce5266085cca3d4cc19fb729110b9 PRISON.SMK
+      355932    7bdc385cc95bc5d78a17c3e38eca7ee8 SBETRAYV.SMK
+      1225136   fbe8592090083c3b11cbd2155ae125d5 VOY21.SMK
+      1091228   30d2edc317f85fd7a4bac74a2b47d52f VOY22.SMK
+      1954264   3cf3f5ba5094caeef1abd18f5c53d7ae VOY23.SMK
+      2095708   ee0f4a867c44c836623f2d88c0fb7b99 VOY24.SMK
+      849712    32315d3a3fc291855f1de49e2b81811d VOY25.SMK
+      2534028   55543c3a482d0e1add606a7236a08bdb WIN.SMK
+      1047304   09e6214732aa6f3d0d5ee4b54ff5a8c2 WIZ16.SMK
+      1054284   21411192440a3e3b60f3ad285c99ca47 WIZ17.SMK
+      899888    4963e21bbf4292f0f63f2eadb7247cc5 WIZ18.SMK
+      1135764   f82b7633fe8102fd553c2357c22ef26c WIZ19.SMK
+      852776    f39e7ac1e7adbdf44a49197df1477148 WIZ20.SMK
+
+  win assets:
+    group_members: |
+      2598847   70b10454571d84c47373bee8aa404ac6 data/HEROES2X.AGG?win
+      153838    912e5a4b6f3391515a5b864799ca02e3 maps/CAMP1_02.HXC?win
+      150549    69c4dd9ed0611b7a29b0c4a36cf1219d maps/CAMP1_03.HXC?win
+      310407    00bc59668f981dcc90a044ab973db6bf maps/CAMP1_08.HXC?win
+      130866    5e882bbc13c23b8d449bb475e86b1dd7 maps/CAMP2_03.HXC?win
+      147724    ab537528fba23a1ddd1b8537e2f73bdd maps/CAMP2_04.HXC?win
+      326042    62a156f72ddba86dc91ef1ed9d8bbc17 maps/CAMP2_08.HXC?win
+      325736    736b77895127d5d4b09c3ac4bcf68a20 maps/CAMP3_04.HXC?win
+      280472    2de115a4f801968702e44818ab3019f9 maps/FORTRESS.MX2?win
+      144655    b67cb828ddd3808c20241bf3b7712547 maps/NEWENEMY.MX2?win
+      134226    b493970adf4c5f1756e3ffe8ea5822b5 maps/NVSS.MX2?win
+      516333    d050614d48e6dfb5ab03152cff765d1a maps/PIRATE.MX2?win
+      137974    7d794abada065a1652a24489e236e1fc maps/SHRKANIA.MX2?win
+      2754216   947aa057505ed18a1b095933823113de H2XINTRO.SMK?win
+
+  dos assets:
+    group_members: |
+      2596137   9f06922a247bcd78580da665bf53067a data/HEROES2X.AGG?dos
+      153853    16a2d6e664e6f5e8f215dfe9fd7457de maps/CAMP1_02.HXC?dos
+      150429    b3902b82fc7d2e74964fdff7f8a77e64 maps/CAMP1_03.HXC?dos
+      310677    96f36b2b7a55bb625010447020692efc maps/CAMP1_08.HXC?dos
+      130791    143df811f7feefa1ddef8d8daaff2284 maps/CAMP2_03.HXC?dos
+      147949    6dee9b283ecfb97bdfd67a4672847e15 maps/CAMP2_04.HXC?dos
+      325757    ba53ae620fd7e538178a6d086cad2823 maps/CAMP2_08.HXC?dos
+      325721    2ff39da161bc7d3511d2fc2b99034ba7 maps/CAMP3_04.HXC?dos
+      280502    0f041930e7efa7576e875766029c1efb maps/FORTRESS.MX2?dos
+      144640    bee38a49d3c9ace47084343dd07a58a8 maps/NEWENEMY.MX2?dos
+      134211    1f650422c20fea2b83302aaadf856838 maps/NVSS.MX2?dos
+      516318    22446ea1b000ec093a0316977c364957 maps/PIRATE.MX2?dos
+      138109    981f87de70ed372f1df8a2c0d0eec5bb maps/SHRKANIA.MX2?dos
+      2560400   a76f00b9f1119580b428edb48a173108 H2XINTRO.SMK?dos1
+      2833376   0edead20ce6a91ea9afa166a0a096103 H2XINTRO.SMK?dos2
+
+  misc:
+    group_members: |
+      43362148  6ac5232851743ab106a763cc7d169e72 data/HEROES2.AGG?demo
+      13056962  dea79414a542e11723374fbf004c642f manual.pdf?gog
+      3262004   2b1de039971c77e60f980de5dee9e748 manual.pdf?alt
+      1196      f7befd0e88b94e5ce4482639ad0a1a00 license.txt
+
+  ogg music:
+    group_members: |
+      2568894   4c7bd0344c696b1e2b08cc329c20c641 Track02.ogg
+      2794265   7c36d4dce0abf36d12f7562aa54f38a6 Track03.ogg
+      2580682   c6d71fe9742f6ba3650d2dc3088eedce Track04.ogg
+      3593738   eadcb6dc44a2b3960c9d53111397f69b Track05.ogg
+      3105406   e7c1ff7628e53e78c45b56eceae4e3fa Track06.ogg
+      3246075   bbacec6aba7ea23fa5ab2c0c1773f29a Track07.ogg
+      3169030   60ef3dd88c552a8fd95a187e9a758fe5 Track08.ogg
+      3044483   7ed896ac2d74aabae727e95f1b38cb7b Track09.ogg
+      3679247   cbb91a040141ea5923cba21b5eaeb5a3 Track10.ogg
+      2399572   940a29383cc5b1f0bc39528537f46c05 Track11.ogg
+      2496767   8a22883b3c46a29f4305ce26a1c2e1f3 Track12.ogg
+      2454062   4b42d522fa6a477841064439f25fb361 Track13.ogg
+      2766772   e140984e563feb28ce14ae1e945ffe33 Track14.ogg
+      3329621   e133d93881aaccdd83bb6ae9cf0eeefd Track15.ogg
+      2366213   a41fe1e4737c5678530157b00a79c0ba Track16.ogg
+      2665750   4196fec90c7fe5dec29a14c943173a2e Track17.ogg
+      2977831   a9a48c25764ecaae3b00f60d2ac154bf Track18.ogg
+      415885    1caa08864b29da414b11a3c92ed8d13d Track19.ogg
+      98445     efa5ddd9cd7b2ca0b73e0c32d27ed0c9 Track20.ogg
+      134301    3698e6a2433954c9c498b9ad437743eb Track21.ogg
+      1138787   5e9a16de15404d5d26080f71fb5d4500 Track22.ogg
+      192131    69e6668711cd0aa17bf296dd3e2fffa6 Track23.ogg
+      1114179   72b80c712281ec40e84e6dd2ffe5eb6d Track24.ogg
+      55380     eefa005bf0abb35d9130e0650e7e4c1b Track25.ogg
+      1237042   60756b7f6271ea14c304ee90e5890e26 Track28.ogg
+      109657    fe25f7203de4884eb33a35d22849885f Track29.ogg
+      71437     087cc04c431f9c0dd6b1ea741350ecce Track30.ogg
+      107632    114692d2ded2ec2962d876699a821d93 Track31.ogg
+      101554    bbcfe483cb64f0ebd1d0259592dc2842 Track32.ogg
+      145113    0bb25a4fb7853ea47e275b1d3818f554 Track33.ogg
+      69637     4e62b984d3a914f9a648d2c8f65224dc Track34.ogg
+      89036     0cc0020c2ba5b24af151db13e086975e Track35.ogg
+      123671    7e9378909d483bc94609627bdaead44a Track36.ogg
+      90683     ca00edef139f44e8eca17b056cd225bb Track37.ogg
+      97961     a5356817840a77ea30068b45f3ad5e30 Track38.ogg
+      102835    de488e8216aa37367e326cd2c3ca57ac Track39.ogg
+      84109     dd8f2dcab4e333f3f8b31be4c6b41d6e Track40.ogg
+      86939     ecd8fae2b73edca5da0e8a26f62704fd Track41.ogg
+      1667299   995abcf5a023572feb89245a68fefdf6 Track42.ogg
+      1517432   c67cfd54b13bc12d6cf836be822a1527 Track43.ogg
+
+  flac music:
+    group_members: |
+      9811421   e5773fe20c5095bf15852a5ec0ec8b21 Track02.flac
+      12177693  59f58e317bab78585ae6e6bc1006a7e0 Track03.flac
+      11746416  433f244f7de3d73199cbc3172eb26da8 Track04.flac
+      24493176  b44b888581736717a626502ceb724f08 Track05.flac
+      10927474  cb05c39935f830c2e09d2647cbc93188 Track06.flac
+      14111566  fb5a1e0776c0e99361a4534e732d3f7d Track07.flac
+      14161387  02e15249a73a4f3d90cbc29f50ebf437 Track08.flac
+      11199511  68c8edd944a6c0f416fac21e01cfcc08 Track09.flac
+      10958789  76a588ba52b627179e289fccc7d03e67 Track10.flac
+      9487707   9b9e78b25845d0b2a7cd27e07dc18330 Track11.flac
+      8808589   e25f7d1c50d2507d697df2805a1e2e6f Track12.flac
+      9245471   f449c0605974809b942fdefc32dea79b Track13.flac
+      12580505  47c878044f7e13ae1d3b223fb9b1bf65 Track14.flac
+      16467748  d459d12cb72850e3082b309d991902d2 Track15.flac
+      11237130  0ab698ad179dbe71aca999a92026e99e Track16.flac
+      12707464  7c6f29cbf59716930a2971e004b188b3 Track17.flac
+      13921123  23f2012b923232d123a8aa3c988972c2 Track18.flac
+      1783168   266d8ece1b878c2efd6fcf27c6cc88f9 Track19.flac
+      417317    e14a0515284f88a793d220d40fcb96bc Track20.flac
+      593555    064d218a472306990adadd5aa16757ee Track21.flac
+      4286169   81f3d61a1b6f41bff5e19ce432f894fe Track22.flac
+      822604    bfb599f4982c31dd5e23a05646240a90 Track23.flac
+      4227842   958b82d7365105d9bf763ff2e82ac89c Track24.flac
+      255901    318369d062864f03e140fde3c679d24a Track25.flac
+      4515579   4e0711dccfe3d806caffc8c2c9748a11 Track28.flac
+      527477    2a75a8973c19137d0f4c49c320c5b70f Track29.flac
+      363778    bbe3cca57ff2134c62d4d3cf8e9425ce Track30.flac
+      562133    8abdb309dbc642c5dbbcdc3ccf5c62e4 Track31.flac
+      461921    20e078cd6473a82c0257f92993f7d7fe Track32.flac
+      693166    ab2a6ce512a396d12b7fb4e09592098a Track33.flac
+      313879    bc5f46c0b9ce0912e332d86aa803ffaf Track34.flac
+      365639    cb9c2de499f142b63026022928e63423 Track35.flac
+      576055    772c925bdd891320854a883bba95e087 Track36.flac
+      386788    b35c0c4e9678d353c09c2693f9cc2bb2 Track37.flac
+      450926    5893a8905debce4686379574628f9f29 Track38.flac
+      423109    4b06978b41fdb1a2ae92a8f66b7314d6 Track39.flac
+      379089    8b62e2da50a2a0d5495a5a7faac3c41b Track40.flac
+      420596    cdacf6c65a6928b0335e4f1dc4e814cc Track41.flac
+      7150631   984c0ac5eebc848ebcd4913c4834a6e5 Track42.flac
+      6882109   bbb45983172d4bd1d711c92112afc9b9 Track43.flac
+
+sha1sums: |
+  f324b626e69a6e087364be5f69e5dd13dde814d2 h2demo.zip
+  a6d2f01e3fbc44edd9f25fa510c08b5f1f9926c0 homm2.gog
+  3ecbba0e2a2178bc7c446f2f361f42f2c288fbe4 setup_heroes_of_might_and_magic_2_gold_1.01_(2.1)_(33438).exe
+  0342a0d473c1f1233120f3548149d145568b7fa1 setup_homm2_gold_win_2.0.0.7.exe
+
+  e56e06214d80c1da49b9dc28df81e464dfe2d4ff data/HEROES2.AGG
+  1a8d746d968a5e28bde7815bd572e01dff223ff7 data/HEROES2.AGG?demo
+  bed741cb1f32c614b1b147d80f1a0c6f179f830a data/HEROES2X.AGG?win
+  f3b84d1e61b69c878cb780ec7facdc5fffc66f49 data/HEROES2X.AGG?dos
+  8dd7360d86373714ac4b1fa66800ea8b629fa1bf maps/ARRAX.MX2
+  83b1d2a369d6ccf775ad89edd900019fb1bd5f92 maps/Alteris.mp2
+  e6bf0594568819ad8b832a59c91aef0c53bc3c4e maps/Alteris2.mp2
+  57520ace0d2ce7de27e2b08a294af067eed5f90c maps/BELTWAY.MP2
+  79500438973d408d27b622e7dd074bb59fb02246 maps/BROKENA.MP2
+  5f39350b080439087e30971ef7f39b6223e17adf maps/Betrayal.mp2
+  172e5a67730de3556c38c2725d59d405b80ab754 maps/BlackFor.mp2
+  a69ac0e2675b019c01516853def8f4c4f00b4a2c maps/CAMP1_01.HXC
+  54eb10cb6c0a4b314a5cc661464a047bc28edfdb maps/CAMP1_02.HXC?win
+  a5b0daa2d0df6936da29e87ccebada32640a5b1f maps/CAMP1_02.HXC?dos
+  fd0086a9e712a037f378d7a280f0162542697abd maps/CAMP1_03.HXC?win
+  63d5012a61d959b9cbb7735856e8dfd4769acdfa maps/CAMP1_03.HXC?dos
+  513897c0b08cdae9b47b57b72f050db7a80be2a2 maps/CAMP1_04.HXC
+  874db7c1521861bc69bc4535bf9ea355646f92e5 maps/CAMP1_05.HXC
+  fbd8d188be5ff846cddba101fc01678200c02e59 maps/CAMP1_06.HXC
+  da097e603282107dacb41cec112ce6abc6618284 maps/CAMP1_07.HXC
+  e368e4ed3676a6dc033da3107b708441b751cd23 maps/CAMP1_08.HXC?win
+  f2ae2de8585391719b31b2d89d470c83ae9d135b maps/CAMP1_08.HXC?dos
+  123e2b4f9947d0d31046a59be2d73b86f0b30066 maps/CAMP2_01.HXC
+  7eb7d6f0d6ea4ba23cdc454cff8afd8590a26155 maps/CAMP2_02.HXC
+  1317a98dc2db1743beb87ffc17f2d178d660e61d maps/CAMP2_03.HXC?win
+  b16c19962cb0ae9165089e635aa273e6e62f2900 maps/CAMP2_03.HXC?dos
+  fceff5bb0157b8e5c4926645c311ff6a7ad3eeeb maps/CAMP2_04.HXC?win
+  158c0eb6fdbb5d59eb04e1ea03b17653832a364c maps/CAMP2_04.HXC?dos
+  86a66e466424d8f3929407ad1a39be00f63c1ebc maps/CAMP2_05.HXC
+  b29215e782c7123acd6a8d4b337aa7e1ceda7839 maps/CAMP2_06.HXC
+  5ec2e36acb59ae781c29bab186306193cbc8cded maps/CAMP2_07.HXC
+  0f1f854e5405cdc3e7e153ac004bc41c2cdf574d maps/CAMP2_08.HXC?win
+  e6a3d43537bc6f158122942665939bdc12b60c59 maps/CAMP2_08.HXC?dos
+  5aa0abb2963214e7108e0ca20ed07f4bcbfe921f maps/CAMP3_01.HXC
+  f2373af78faf6ab2512acc147c1797f5f1b6b228 maps/CAMP3_02.HXC
+  2d9ccaab7b51cfefba34328d953fadae6b4e9850 maps/CAMP3_03.HXC
+  2ded075d6e28c81a026b2805750351e0b93b3a7e maps/CAMP3_04.HXC?win
+  5c952152cd5622e6da20956df18f262d2a71642d maps/CAMP3_04.HXC?dos
+  efa3177f9b4a4a9b4b3bf8236694ae4160d8a8bb maps/CAMP4_01.HXC
+  f75db96dbb1dfedbccf65670b02c696a90173c92 maps/CAMP4_02.HXC
+  8c8cec6eb060104c5d1fcba0b215806980867f42 maps/CAMP4_03.HXC
+  d6d895e19b81de5f0dc562f5c2e2ed903424a945 maps/CAMP4_04.HXC
+  3b8bf91b376fb94a58dfe06cb6b43ba10f4f22c4 maps/CAMPE01.H2C
+  d5289e4c669fc4392a8c245c427cdee207053464 maps/CAMPE02.H2C
+  bb19726943a486c1102ca4f1fc384bfa98d90e98 maps/CAMPE03.H2C
+  1e0b793837c5f9d1f32f3fcee3a6c3d2f272279d maps/CAMPE04.H2C
+  17b1559b29fdc5bb0a4275cd4fec8d1286aa9db1 maps/CAMPE05.H2C
+  0302686c88557af73a3dad9e51a2d924db2d90bc maps/CAMPE05B.H2C
+  e1a51d2283bb4d4172466625f97e8a137bcb7b9f maps/CAMPE06.H2C
+  9a4e58dcdee181ce310f90c780d091e914b31539 maps/CAMPE07.H2C
+  bd8035e25111c9284c8fcad5ccb9ccda1179e1d0 maps/CAMPE08.H2C
+  f50e5e4a9ecf81a449b070417c37bcd79f8b23d1 maps/CAMPE09.H2C
+  c1b068bf2d98da80384cb4e1863b50319d3fcb47 maps/CAMPE10.H2C
+  2cf2f54c6174abb719ae65ddb87fe912eaa1ca40 maps/CAMPE11.H2C
+  e58e0abe845e9b72745fc3199273fd8b930561a6 maps/CAMPG01.H2C
+  a4e4dd9c90df656f8e1108802ce84a508aee24c8 maps/CAMPG02.H2C
+  19b7f1437205e25bdae4a7812423e4fbe7f677a3 maps/CAMPG03.H2C
+  cab13977e956ee739e0416fad4f7a3c3a762c923 maps/CAMPG04.H2C
+  83f8c63a584f6701c388e2718bf785c6cfb7ac2c maps/CAMPG05.H2C
+  339d161d8010871e6b227eba5980c10e87beaaf7 maps/CAMPG05B.H2C
+  f11dd8abe91dc25960710bbd58074f72fbfe5dbe maps/CAMPG06.H2C
+  369cb101145324221a6b1275ea8ea361d7b04367 maps/CAMPG07.H2C
+  c09c37cae65f7f77a86e2a0445a9bb7c2ebbd882 maps/CAMPG08.H2C
+  b4414bceac44627499b16756c604f51cc9578eed maps/CAMPG09.H2C
+  486fef0fba502ca2d708ecec92da8205fda0740b maps/CAMPG10.H2C
+  82326a077a891ef92137d3324a2c645dfb0e52f6 maps/CARMINE.MX2
+  ea4404f3ff7e6786fcbcee5928b3d2370ef48672 maps/ClouXeen.MX2
+  1995990f1b7f18406bf55b731f2c6a9d1ded9f49 maps/ColosCav.MX2
+  06b289b02b9fca842e45ca48194a82e752777723 maps/DEATHG.MP2
+  85d7d2309b22ccf8aa9adbba304f04b11cf9287d maps/DECISION.MX2
+  868042a998cdb99d217a1fab6756aa61f79fbfd4 maps/DOMINION.MX2
+  4fa9bf8d4837bdc1ffab7171b0dd5ae8eb2923d7 maps/DRAGON.MX2
+  fb878e3c0a9618e77cf6baf3bdc6d9ba646d0859 maps/DRAGONR.MP2
+  3ce399bc0bce678f8289ad6eeb68d39bb64cda77 maps/DRAGONW.MP2
+  ca1cb8d3d8cd344eb8defe6eacd7cd6cce4b7aea maps/DdDragon.mp2
+  76f38f0be4acaf17db412585f32146b2779ca551 maps/Dungeonb.mx2
+  cf5c106dada62e94055fe0820dd417a913a58f19 maps/ENROTH.MP2
+  ab59061e742ce7ee16a7d643b8dead4bf1f20c66 maps/FOOLGOLD.MX2
+  8b9f5e3658bb8acecefb633dcea0f6fa5ec6b95a maps/FORHONOR.MX2
+  32192d6f7d7e7b2011be7824ea057d26cbeb1b25 maps/FORSAKEN.MP2
+  b900f87467623ae7932175eb5ffcf8dd885e5a12 maps/FORTRESS.MX2?win
+  508dfd689f4b74a18ea9a46983d85bdeb530ad59 maps/FORTRESS.MX2?dos
+  1bbd8779338419fc28a23ff6b4b312671bdda553 maps/FULLHSE.MX2
+  cad07d5f54fcc144802c768f7caded73abe61034 maps/FamReun.MX2
+  deea248aebb93cf87353b2a8d77c887a691a319c maps/GOODVS.MP2
+  93074d2a1eee31e45ebf5d5948923ff157ad2245 maps/GREED.MX2
+  100897a26a794316652fa6e163598fbedfe4a382 maps/GROUNDZE.MX2
+  73d4ff6dde072ac3e6c72598c6df550414c51277 maps/GRWar2.MX2
+  07db1548039e7f9220ee733ee7974b22a6e4c8a7 maps/GUARDWAR.MX2
+  4d243f859d83698a935d88c15d55dd5115d844ca maps/GateHell.mp2
+  b0072e3be52eed1ba55dfd5e1545f6b82f8007d4 maps/GhostPlt.MX2
+  ee5f04dca7e0883a93e60c9bf49b27de9e36e59d maps/GoAskAli.mp2
+  fb664d4adcdbd7a4ce831e5de6ca54e8cb193b52 maps/GrimReap.MP2
+  c52ce0d4394cf36dea3e76b07a41b0ab9e27456e maps/HEROES.MP2
+  19b307604a5bd45d28d2a5ec0fa41872d999cae4 maps/HOTSPOT.MP2
+  69d6bf5ca48a6caca6e623649c5f4700cf52f385 maps/HUNICORN.MX2
+  1be57c23bfd235714da65170f41695ac14b8911a maps/ISLEMAZE.MX2
+  a577618c6c6cb062fc34d62f49c099f80e0f6a83 maps/KINGDTH.MX2
+  0fb8f76d974d595ba323b8bf383ebc46b72ee113 maps/LOSTCON.MP2
+  a44ba8c0e3be63f2a6464709775fc958719668ac maps/LOSTRELI.MP2
+  4e1bafeb910893f9c84457312e317d528481ac72 maps/LastHope.mx2
+  5f6be8a74bd10928b11dc079812f089c2a46720c maps/Leopoldv.mx2
+  c9b63cba9af54b4df19bc481d5ab81f06597eb33 maps/Ludicrou.mx2
+  b1365ca89fe0a302ad601603f599ab25fa0a4301 maps/MAGIC3.MX2
+  cbd03bce88af383cd0a0af7ff239921ab3adcf15 maps/MIGHTV.MP2
+  9c2d3e5558488f70f1e593c8729acafd79f22700 maps/MINERALW.MP2
+  393d0fac245a08754cbdd5914e17371c3a3eba44 maps/MOUNT.MP2
+  56f47e041f9e1c66665732ad50be9e72f12038b1 maps/MerryMen.mp2
+  9a58deb0823ce52cd80ec4868fcd76d719b4a61d maps/MireStra.MX2
+  e30840cae7f443bcfd16870b84daa4032e29d669 maps/NEWENEMY.MX2?win
+  544e79014e07079c429c9c7939af3965f96e92e8 maps/NEWENEMY.MX2?dos
+  320c4e97d3607d3ff5c2f02c862eac3d2aab6b91 maps/NVSS.MX2?win
+  dffd8511ce15ee8b0cdb1e06c4402d9ab954c615 maps/NVSS.MX2?dos
+  3a53a6e274ebe7b68c688d362ec901e6f5e26017 maps/OVERLORD.MP2
+  d8d9438e94a48f912d3dec82a787d8d17a9d146d maps/PANDAMON.MP2
+  fba26c403bb26c853b7bc1594ca9d7ae2b744ff3 maps/PEASANTS.MX2
+  870e7e4ab283591be05533c5d2866343f3480442 maps/PIRATE.MX2?win
+  2ecaf14d1a476ad2921d3183dbab814f5cea5b94 maps/PIRATE.MX2?dos
+  ab684f7715c290be9d0ae4f3b0e72168163c57e1 maps/PORTALS.MX2
+  a112e71315371162bb9bbb6ff8b85941cb16e667 maps/PYRAMID.MP2
+  3ed6fef894dcb46b9ad47527885cd4529d7bdb80 maps/PlainAek.MX2
+  4ce9701a8b2f1b22f457f046b1d8402940d0576f maps/Quadrup.mx2
+  98bbc8c5863904c2a75d231a0647d353006d0ed7 maps/REVOLU.MP2
+  a23389355d1c25fb823b3c3d729c750cc9cf6b92 maps/RIVER.MP2
+  75a7b08a0aeab8b644335d620b80d20d08d060a3 maps/RdHome.mp2
+  89d5a1ea815f4c9cce3b138db507f534b4260f47 maps/RiddleMe.mp2
+  f72c2d758fe2627f0c399f388dc364d59995bd99 maps/RocRound.MX2
+  b607316589a39acc8e5feef4eb754044f8528d81 maps/SANDTIME.MX2
+  b6f13e4eb3ce95453d78776330f90b2a333abbd8 maps/SCORCH.MP2
+  ae5ac5a7068aa7a25c141486a55bbb9a2fc298f7 maps/SEASONS.MX2
+  e10e9868fd23a9cd71f6bf65ff985ac6bdcde856 maps/SEVENL.MP2
+  6ea00724611055d47210234e6b0252822726b747 maps/SHIPW.MP2
+  92b2c5b4588a60d9f79749b477491bdf9e436791 maps/SHRKANIA.MX2?win
+  98981a1d6ecf39e8538777e6414c7e73c48aeca9 maps/SHRKANIA.MX2?dos
+  ca881742b9fdddc9bcc057da62863a179954ced7 maps/SKIRMISH.MX2
+  88088eed786c6bd02cb50df817162981c0f7d499 maps/SLUGFEST.MP2
+  34c5431924c8858e90341fdd64d54f8b962caf7a maps/SPELLC.MP2
+  aeaa2c167a60c2b96ac0b13d8db0eacc16a979ec maps/SURFTURF.MX2
+  b5c08e5537b4a6ca177369ba5051e12f403ecc4d maps/SlayerLeg.mp2
+  382add0dda02881dc0a3e388fb0fa2f338b2707f maps/SuddenSe.mp2
+  58a453f31d29b5299f051e655d5ade9d007f0e8e maps/TELEPORT.MP2
+  0b4d00d6cedd65158047624801323bff65a68c5a maps/TERRAF.MP2
+  a679bc3ebb440aec8464a4fa9a7a709fc10b4f5f maps/TERRAIN.MX2
+  2ff70c6e1dd1551e723b53fb439cae68b5da88ff maps/THEBACK.MX2
+  dc51c20088e3572a9e74a0833a607c3b6db87afb maps/THECLEAR.MP2
+  a242f36af18eae71d665fb175b9a5618ee78f2af maps/THEOTHER.MP2
+  2a378cc7e0852ab7a9e1e681c09f3d3fdf94d0b0 maps/Threedom.mx2
+  d050ce8efdf2887b8c9f35bd3f6c91667e3b3e61 maps/Thunk.mx2
+  33cec70cbcc37a3b3861f1ae1ab7aca76b59f534 maps/UNDEADA.MP2
+  cae115fdc0cb198750172e46d8e4ef2e580e6196 maps/UNHOLY.MP2
+  9de2731164de7ec79cea42390d18fa0506ed9b32 maps/VALLEY.MX2
+  b39c93c20846ab4b8be181c9900a40aa1bb09e20 maps/VIKINGS.MP2
+  150edb7d5726ec34974a1db6c325ebfd7c8cfa0a maps/WARIORK.MP2
+  985b9536d3c40e239ea0ff05c8971464c8d78469 maps/WASTL.MP2
+  9329ce0dd5be79dda02db1774ba4f29fa81ddf6b maps/WHOAM.MP2
+  b3f74a3340c7ee215e29d029218940f373d9458f maps/WINTERL.MP2
+  06c017a6516936db3bd9071a30b8860ccae6ddae maps/WITCHHNT.MX2
+  8a54040bd627ba27d84be4fce2d4d4a86e69a3d2 maps/WIZLAND1.MP2
+  e1cd357c98f133e95c83756b91f4254b604ea7fc maps/WIZLAND2.MX2
+  1a84bd4123a426ee168c148d16a9e76797e018fe maps/WIZLAND3.MX2
+
+  14052de5c10add40cb1cf1570620c028be9aaaa4 CHOOSE.SMK
+  1bc62a967f51072d554bb237f8c4fcd0c2704cd3 CHOOSEW.SMK
+  b6520baebe2170e6c25d67dd9b8e5add2c9b1177 DES9.SMK
+  6d0f49761e83ee5bd04050253c9d1df1b086c02c DES10.SMK
+  90cbd5ca9cf16551c1904cb473857ec4bb5db1f3 DES11.SMK
+  3490ef2dad8e4ebd2a35a006fe44794458e1683c DES12.SMK
+  74dc8db4493d29668044ff7938a6f3c11b8a1719 DES13.SMK
+  a0c4fd685b9b866c722af03e50b848f554b72d2e DES14.SMK
+  39bf9bae10f46ddd6316c44cc3b56e1280a8dbb0 DES15.SMK
+  596cdf88fe896af2298c880f1f73e69b333e2d38 EVIL01.SMK
+  3e04475069f234cb29ef93cf293f650477b1af30 EVIL01V.SMK
+  93eee6faa58361b03234709df1c1f60d87c79a1d EVIL02.SMK
+  39539735ad8b44ce12f6ad4a4a88985976d217f4 EVIL02W.SMK
+  6cc5c829c924055570790ef9db0d25ff716b3f57 EVIL03.SMK
+  060377b3e4e65168c42283cfa43c25e80350a876 EVIL03QW.SMK
+  f0ec261a6ddb6b48263e296ef2a9da9dfed3cd5d EVIL05.SMK
+  e6ff51fccbed70a0b5fd2d241c4786a19e69db06 EVIL05AV.SMK
+  c4b6b250f3d0c6d949c1bbccd0a576f9a0d8ab81 EVIL05BV.SMK
+  ebd0801951ef3343d504fde58362aa8fbef78e45 EVIL06.SMK
+  cb7608a171f5a898989859a5fe620cc484220881 EVIL06AW.SMK
+  f0032c9769f6cd1745d71359d3915b391d9f0089 EVIL06BW.SMK
+  2cb691239fdd5acf11b57d338dec96d11d63d6ea EVIL07.SMK
+  77883823762496667d6833e3fd0e881953058bd5 EVIL07W.SMK
+  dc61635fd0342d0719cadee1647e3b6c2f5f341f EVIL08.SMK
+  5573e944003fc10d3e19219deb6543e979237eaa EVIL09.SMK
+  08b89ee466e1a3e18c8eca01b1dee1961b093fc3 EVIL09W.SMK
+  0f031eb8373cdd6a06307fdf8c630e8703a1f423 EVIL10.SMK
+  09376d9b316aaf972ece21f843d9120752610ace EVIL11W.SMK
+  c6e33810f1c1695ad9ba40190b30ad9b96568087 GOOD01.SMK
+  b9827326d1e5262a7883fa4877d24d5e8509add1 GOOD01V.SMK
+  667f3daabb83aa8323e111a9740bae40a7e37c65 GOOD02.SMK
+  8af06f829b230b41434ed78d81796b970d26a04b GOOD02W.SMK
+  e1f74c4a57140ef69459de89b678c61cf0546932 GOOD03.SMK
+  16e48de41f1ab31bcf72d4f435814d884f709242 GOOD03QW.SMK
+  6d2f798370ea113482ca7e4b311a0d65b93152d0 GOOD04.SMK
+  526c0b70fda77cabb548de2f965714f48a6a9617 GOOD04W.SMK
+  f0ec261a6ddb6b48263e296ef2a9da9dfed3cd5d GOOD05.SMK
+  06ad1f637485676caba9d9e3191d1153f8c3d3a7 GOOD05V.SMK
+  4a209181f8db02cf609e2e69d788c71ca22a81e8 GOOD06.SMK
+  44ff3cd5bcfba3cf381547f1562fdb68e8b500b3 GOOD06AV.SMK
+  b7f62a8a576e14aaa76c4568ddedff811984a0c0 GOOD06BV.SMK
+  084c3cf361942a2c92b510ebcafa023297e1b11e GOOD07.SMK
+  c16c1f00893cf3690fd04af522924490455f17c3 GOOD07QW.SMK
+  4132a6227c94974f263b173a1e0bf6dc812eb8df GOOD09.SMK
+  7de50a64d78890f3b07be5ba8e84e5b7ed4483be GOOD09W.SMK
+  bfc653adc3d3e8a4f428ca8d4a9b1cdbcc23c9cd GOOD10.SMK
+  173da739cff04abf99fb73ad9e7e99166caecb87 GOOD10W.SMK
+  b4bf6a445b11f5d944c1179d7357342d329959da H2XINTRO.SMK?win
+  3b446b4516a1d13436955f77aea5dd86e98f7a09 H2XINTRO.SMK?dos1
+  3c3ee4ddc56fbddf53658ebcb8130b675b5bb131 H2XINTRO.SMK?dos2
+  c611b5058f800fdc2fcdf32fbdb33d911f6c8eb9 INTRO.SMK
+  c11f7a792b4055d7bb8dfd86a972c42310336a32 IVYDES.SMK
+  80f392e67ae024761c931e757dc2a0799c9e2e29 IVYPOL.SMK
+  41d68fbe8e76f7636aad81aed5651b58ed8bf0aa IVYVOY.SMK
+  34a66e5233b14eda64ea300e7bacd0a47daf12b4 IVYWIZ.SMK
+  18522156448224aade478dc1aca6bb50c3709c25 LIBRARY.SMK
+  2382a0502352d7d4396d8f507e5b20232921ab8f LIBRARYW.SMK
+  557d35c748a4a29efb30272645f590ba608d91fc LOSE.SMK
+  c0a844f6e9bae52d2411105ac93231716b7f4570 MIXDES9.SMK
+  8b467b417bd1722c020714395ff3dbc9550e7221 MIXDES10.SMK
+  6087cf6663e2221a92bfee8f4b39272cac707955 MIXDES11.SMK
+  7bde293fd010cb5c83655c9c19da9944d43fb360 MIXDES12.SMK
+  0379f7e2ad39ce3a62e4e69e9de62eb125981d42 MIXDES13.SMK
+  8bc78e64edf4d2477d194b43f5136daa2794e000 MIXDES14.SMK
+  bbf279a1386c611f45e90a3218aa70ab63209180 MIXDES15.SMK
+  9b5534485291c5217e139409986a2ba9e691b145 MIXPOL1.SMK
+  3b9ced689197ef459eb20a042b33619548b52894 MIXPOL2.SMK
+  11bf85b1c4afff2a8aa72f8f08b05e427b826f16 MIXPOL3.SMK
+  e1e0fe00082ebc0e985fbb9d7f1322b95a5aa5e2 MIXPOL4.SMK
+  1a6570f53c47e851bd8a9ba80c692c7567cdece7 MIXPOL5.SMK
+  c0bbcd7b79147b1bfd7d42e6fcbb2d880a5569d5 MIXPOL6.SMK
+  a9e6c22b2c95288999af0ff1b5ae9bfacac7c8e8 MIXPOL7.SMK
+  0259076a2074ce566e2c8349b7dc7b0054dfa8e6 MIXPOL8.SMK
+  d7dd56cca483a9f29aa4dc5ac1b4804354ea9ab2 MIXVOY21.SMK
+  46340041139828d9b4a634b32618b81f4bfff55e MIXVOY22.SMK
+  d767581d8f9f780cf4c67a9f7740a5ce1fa37e38 MIXVOY23.SMK
+  c35b650c35b06ab14ac46bd5ef277cab58e1cfe0 MIXVOY24.SMK
+  ca1940ce6e793c3328523646f1b77443c83d2520 MIXVOY25.SMK
+  29c94bf573dcbc4ff809fe9045dbca672109a6dc MIXWIZ16.SMK
+  80ca4f8225faa72048a127a69b269a38bd73898b MIXWIZ17.SMK
+  63f727ff9b3ce247cb3eb3bba97b6cb0386fa773 MIXWIZ18.SMK
+  701aa1edaa3d5882fc7758edeb8ebb2d22917a90 MIXWIZ19.SMK
+  08cfc6d535d16d436e7a59197ecc572b1e92026c MIXWIZ20.SMK
+  e29d64af5dcf69a4a39c098703899890e5888437 POL1.SMK
+  7a9e43a43c2b9124bb5f0e9b04bc3032beede761 POL2.SMK
+  b8bc8989e063e6231db40a3a09b2dff74e202f8b POL3.SMK
+  ed740544df7f380256066409881450cb85e1c2e1 POL4.SMK
+  085212022db3d975b0a76c240e88bdbd2cd827f5 POL5.SMK
+  ff6e849e77a6e8f18205599b5c30d77cd11fc2f5 POL6.SMK
+  a822c994927514a886387aa46c55ef0361c37128 POL7.SMK
+  5efe6c38e954a746a4920e00de37a363c61673d2 POL8.SMK
+  331f3a1f3c66f95b5361842e36ad3c6d82901ca8 PRISON.SMK
+  a66f6060a66fcc6777d6a8b4f234ad7481af8c7a SBETRAYV.SMK
+  e029b35667904090457797ea29504d84cbabdf91 VOY21.SMK
+  2c16a464e5b5860490481a2f84e05a43351741cc VOY22.SMK
+  7cdb5ebcc43841820b6d0e0d2a50b0db0aa5828c VOY23.SMK
+  0a9ca59589d6f10b62c2020d57c8916b3c34f846 VOY24.SMK
+  ea6097f4312d0b47d5d70c896492f4c6cf048cb0 VOY25.SMK
+  6751776599dfd822bdd742a347d4b2da2a862161 WIN.SMK
+  515b20cfec92a353353f137d32a015bbb0401966 WIZ16.SMK
+  8fe4a6dfdff8f53befab9a0b745b18b91c47cae2 WIZ17.SMK
+  838b2928c703fc605209acc41a3a00ad3b504059 WIZ18.SMK
+  56a6afcdb6757257576466d45a86066706dabdf8 WIZ19.SMK
+  29c0ef148541dca66641e6c879d38d459ad3ab34 WIZ20.SMK
+  9e7cc84a6f04e721fa8e02f6a7cc727d4d8f1588 license.txt
+  b7a3b12c275f3e307d7dd83a9b2ab088d0abccdf manual.pdf?gog
+  bc9f1216380cbc5322c8f975aa83386120cb4319 manual.pdf?alt
+
+  a8517737321988c85291b80e82f51c15e16d399e Track02.ogg
+  837a1c652c68178040068613ff279b905a77f9f2 Track03.ogg
+  a86d1a76e6959b58567d1309ea9c27622d30df15 Track04.ogg
+  f1ce2776da32e8dcc81426d8f15b822cc3769821 Track05.ogg
+  63bb4ddeaded576aa8705c89b8ce487d812255d5 Track06.ogg
+  591ab6b245c9d505e96b7e7b7beea98e7c74f281 Track07.ogg
+  819df319d8a9f780edf85f2e943f56a633ad0adb Track08.ogg
+  3ead98cab64e1ddd1ad2ab65087962f5fb4db979 Track09.ogg
+  f76ac95f111e17c9c0f6ba30456bd01fb94bd1a8 Track10.ogg
+  9e5539ec9683cc7949f2c8b80d20c9fbfe36f4bb Track11.ogg
+  3926763783a8ae3f55a69c4ec89883694572f764 Track12.ogg
+  39872ae3fb13975da2a9030fa78cc615cff3e88f Track13.ogg
+  d6f3f6e1c20d95b3d416efcc30b2110f6e8dc756 Track14.ogg
+  c8236ef43db68c6c1cced21b941509e84b0835f9 Track15.ogg
+  14ef435b0d3ba64999825a0c6331bbeeb4bd14a0 Track16.ogg
+  fbaac0fca12965ba3a9ba27b1e80ef7ea6433d66 Track17.ogg
+  92cd9ec6ea58e5d425367053a663eecde50fb439 Track18.ogg
+  e6aa8eb14c64a0f702b539ebeee8d38b13bcbb28 Track19.ogg
+  bf4d863b42466509c6e31bb0f261bfdd07d36f52 Track20.ogg
+  edf5d6bd333648575ad22d01621e34ca5c1eba3d Track21.ogg
+  ac10c66a02d01f9738acf44421a0b1350bc0679d Track22.ogg
+  a5705c5ab458fea612bb9830cf893b3d7313fe9d Track23.ogg
+  7a1eb3df7e3c9a8300e84b516fa3ce0ba8504501 Track24.ogg
+  5da0e5bb2c9d3bc125f14263b2bc6a035d24dd8b Track25.ogg
+  2f07d7e4443c69d86b9994fabc4aae3dc3c2c8dd Track28.ogg
+  0cb5e2493495b6bb0548be276bef5259827db2e4 Track29.ogg
+  08f42c1839acbd66cbc81857da22216a35b0360b Track30.ogg
+  e45d2de570f6af320c5bd02e55376c8904cb23d6 Track31.ogg
+  4d8f2c55c3dbf7a7d67eadb10c3fc2d479d208d7 Track32.ogg
+  b7d4064c4511738e4afe033542bb101312459858 Track33.ogg
+  da4459dae1a0c4424a8bd6558fba73dfa446def8 Track34.ogg
+  240a5e66fdbfcc20580e5490f81035ae00341078 Track35.ogg
+  bb45042902829cadcb62a8c5d7bb0f455a3fbd6a Track36.ogg
+  689a1c329c89b7cfd4c75a1420c4b9ba9e07a93d Track37.ogg
+  e6c9f77a73de3fa9c42900f2eacc279fbbf04dbe Track38.ogg
+  7f86d8ed1f2a325a14ede9ff9442542dde52bdde Track39.ogg
+  246521c25dba6435988aeca3f3af9e2e51ce403d Track40.ogg
+  10f0c580a77e9211c41b7acdea033466d2081d5f Track41.ogg
+  eb2137303557352438f6ffbcbd39a3e20c27adad Track42.ogg
+  07925621432452e3c3d7ba271f20f46e572d45c5 Track43.ogg
+
+sha256sums: |
+  12048c8b03875c81e69534a3813aaf6340975e77b762dc1b79a4ff5514240e3c h2demo.zip
+  3b3c5971dad9b48e40884bc348930f392886c3494249d265ba10bedaec07d1a2 homm2.gog
+  32c353f072028865515ec696fd5f2f09be50c12f83492b8d4b967acf34cc4e21 setup_heroes_of_might_and_magic_2_gold_1.01_(2.1)_(33438).exe
+  0b2ba0eb155d00e08bca20d805718f7e79b6bab57259bacbf64ebf31da4f5bd9 setup_homm2_gold_win_2.0.0.7.exe
+
+  7a11c86db8ec8fbf19d810c1f7ebf9d8520f63fbdc42d6f51f7538654004315d data/HEROES2.AGG
+  f469a8f67d5514a6fafdc1299ea619dbdf73d34c0d5fd4ddd8b386d2a7c032ba data/HEROES2.AGG?demo
+  1f3edad1bb88052da50b3fae5d00e8f7e73dd977f356463022aab132b54f4d41 data/HEROES2X.AGG?win
+  348d087b7ece11da4667fe3ee377765ce0bb5471ee85b106a4422884056723ad data/HEROES2X.AGG?dos
+  10851974d2ea966860d62c5d128848c9e922ee9a4988985d5ff1310b0108a406 maps/ARRAX.MX2
+  0ec482a4b31157c599f766bc740c986ddd08616d83ec519f0aeb9ea37efd575a maps/Alteris.mp2
+  7fd1f231260eaf8820b931a78f3022ad0a426a60dd33f92443d3ae2abf5a0390 maps/Alteris2.mp2
+  4a9ba601b4984db1be718404dd9fac12db299fcddeef78dbea8e03ba175a57b0 maps/BELTWAY.MP2
+  128314bbe0980078992ca31bd241214c01ec7f06f91740b92b9a02f53d8071e8 maps/BROKENA.MP2
+  bf0ce167a1fe4f80b1ae776e74c5ca3f579c10140950c065415e480282b52ad6 maps/Betrayal.mp2
+  f29c68f84ac5aa1198bd5751eb513b52346341aaa1bb0386cc612806411b517f maps/BlackFor.mp2
+  498c1dd3dde4901f6310ba3235d77b0426ccbb9521c90135221ce282415390b9 maps/CAMP1_01.HXC
+  154e993ba81960be04ec57199cc2d9427086a1eb013abc434b4762f5b5e9bc81 maps/CAMP1_02.HXC?win
+  c15c33661701d49d60ccbb4d2089f60c4f4f1377ac59c3909a1639b3aeed1aa1 maps/CAMP1_02.HXC?dos
+  f78089b0ad8a4ea519d1daac562783ceec80ac48ce24bdb8f05da524890a4813 maps/CAMP1_03.HXC?win
+  bcdedac5ffaf56c7d50ba6cd3cfa6ae683a832b351c6fa6e1725f8bebc356e31 maps/CAMP1_03.HXC?dos
+  e719dfd47a9d43cecba91d3044a37f2a94e80ec52c4d6841d7f853da04d9fa1a maps/CAMP1_04.HXC
+  7549f1497ac18eb3418e82626f12c3c8d9888034e43096142c03e4a0531de495 maps/CAMP1_05.HXC
+  b99f99fdfd5dc682d5128081916add1f6a64bd754f610a41c1a6e40f94898e29 maps/CAMP1_06.HXC
+  d4607ff564c9bb697fc8e2a5a7a5dc8ab053aa17c23360e21f865479906e9a6f maps/CAMP1_07.HXC
+  4c826ed02255e50a95ac04430ee0f14ccc3fa8a5fc0de6d5da5b7d63332acc92 maps/CAMP1_08.HXC?win
+  b1aee7abc9abce8e31fbc6a69969b05d160f03bc6a5fa9cee7574ca102c00cc7 maps/CAMP1_08.HXC?dos
+  215a7737326627906e952f5fbb17c6bc7f548cf0c0182b909bac5ed59216f4a9 maps/CAMP2_01.HXC
+  7472ef6180dc4f4a4e714d7079e77f5acf7ca0b9bf6e02dee811afeb110d1502 maps/CAMP2_02.HXC
+  abfad66cb95e5bb30d8f1792fe637223434cfeee569128f2b00113a8137ccdce maps/CAMP2_03.HXC?win
+  153fbcf69f4bb65a295bfd4a491afa2bfa5b10b2f439003a787d593c772a6954 maps/CAMP2_03.HXC?dos
+  9b05cac4abc2a8e1d119ebd1e34f3bd8c78daacb963427314db945203670c3c8 maps/CAMP2_04.HXC?win
+  94c2bbb83350325302233dcbece39ef3b1444744edcda6854162d2469efbfce5 maps/CAMP2_04.HXC?dos
+  96de0bd7fc858d754ece9a573bdc568b8797e431ad4c82ec7861bcee035ee6db maps/CAMP2_05.HXC
+  ff740a1e35819258a5d4f9a693c23d190f41256bf0c8c21df62203f928bae9ed maps/CAMP2_06.HXC
+  df5600a0ed1d8d6a5067162372c73ad0ed4f1e407e49abf8e6eb1899ba4c8fa6 maps/CAMP2_07.HXC
+  1f9502568b76bdfe56ff3e344526abfc509f2a6624ee04e62312831b0403e50e maps/CAMP2_08.HXC?win
+  354b4bb4213652ab344599d50ffb399f734094c4d7130e963dc6b158c1b42506 maps/CAMP2_08.HXC?dos
+  522fcddbccbd59036b380a5fbb25e7e53ab55ab3cd967e19e6d935400a1cac81 maps/CAMP3_01.HXC
+  3ed511e83c39cca316ff656a08db7cde967e8844ee3ed78422bfd1ba14e8c274 maps/CAMP3_02.HXC
+  f6baa2a52d193418afdb4ad067a36a6476386b2705359b9e8d6c5c2d5f6a659b maps/CAMP3_03.HXC
+  005bda5d9aa97693239f571d5c9106247001666ee25fd319007930b3bf6b5de9 maps/CAMP3_04.HXC?win
+  58e42f0126da8f21238cf78e8c6be45a06f22527487afabd6a688863c7ef2f1f maps/CAMP3_04.HXC?dos
+  32b6c3f8356f75c3079b0f7174f1dd05f27af1930f9669c8678c9a99b043f1ca maps/CAMP4_01.HXC
+  d2a0f791b19dfc2ae42376d709db9c21e9c65f7795bcb6e216aca79c6284bfcf maps/CAMP4_02.HXC
+  9c5be1e81b29a8c9895926341043db3468c55fd91fdb670ce7beaee501515e6d maps/CAMP4_03.HXC
+  0fe37afc9bc455821b1efd823bc0c0cf203fbf32a85870c024bcc27d2764a2bd maps/CAMP4_04.HXC
+  ba1d02f75d9a86a5bbb853c53c648e1c871e65815818d71fa150349fb9726a7c maps/CAMPE01.H2C
+  d0b6ad3e84d593c85b5a4c287d1603994254f4879559e0aef17ec212716eafb7 maps/CAMPE02.H2C
+  5216d7e485970df598bbdc09d401753ca414cdd3b11ddd3cd0b8962710688145 maps/CAMPE03.H2C
+  dc6abb1c7f8dd670fa5952d975702a746cf02236c5673cc9dbb5c592e4d1443b maps/CAMPE04.H2C
+  a6046eb0a373451dc5bdc2d0f3d913f09bf7d89fd0d011235f2b732170957a1e maps/CAMPE05.H2C
+  bd45065081699c8c9cde38122c0928e0566059498308b31d8a38b3fa6359a160 maps/CAMPE05B.H2C
+  74006ac87c4361c58bb77918c2aab05e2d864e539b253c8a8d7975be01155791 maps/CAMPE06.H2C
+  844e8de02a130dc3b8a599a2d974a4cea08e6f6b22cd41e5452a24e84fb5109d maps/CAMPE07.H2C
+  8c3c7aaf84c0dc8d06820ed257a304456dc4752b2e410c85a538e069a8cfd3c7 maps/CAMPE08.H2C
+  0c0319895a4803a49d99b887d1c33f2bec365ec7fefe0a4f8d745fc9a6f0edae maps/CAMPE09.H2C
+  5d6ae75485c6215ad097c72bd72622ae9192993c526618678bcde1cb06498b46 maps/CAMPE10.H2C
+  7fc839f6f3f6a1ceb9cb0c196de63293df68f35f1a07c2090533168ceb822271 maps/CAMPE11.H2C
+  e6f39d8e2d100a34bb34949a06e2ab84c6ca10ec4d8abe16458da6443ba605a2 maps/CAMPG01.H2C
+  b3a8158756e9f0f576295f63b8c15b44bda4b62b046214225531f674090915f8 maps/CAMPG02.H2C
+  20463b8c843fd39c44b5f5bf7506a0033b46702e4e08e049aa974883a4201a1f maps/CAMPG03.H2C
+  27f130ea4c22a1123437188cd7ac8bf77ed85d7a35bb6b9bb9e1fcb5c246a4ee maps/CAMPG04.H2C
+  dbbb6d7d37a024ec5ae97d7e36e8acacf21708fad62968af5cbcf208ff8e5d6b maps/CAMPG05.H2C
+  394228be33fe02200b992b8c79b4e31ad80b7651c71655a660b00c89aadf9635 maps/CAMPG05B.H2C
+  9d8f9c3dea3582e519be724d7d4dd38b18e6bd35bac658621c1050f80c3c7ee8 maps/CAMPG06.H2C
+  11e66ee883be59d50c054c2a7fb26feb4ecf8c081184ca93ee53cdf80c34d615 maps/CAMPG07.H2C
+  153fd501513dc3dd94705cf26e837ea71af4317d462a6b8d7f66dd6a269233c7 maps/CAMPG08.H2C
+  47ec521ef057ada2e279f17553143e9f0154369f7caf1c6b9bd9eaf9db937747 maps/CAMPG09.H2C
+  8a52d6f77e9b125e9f20d1b247707e75b43f1a6f8a4789f03ba2fe483ba08817 maps/CAMPG10.H2C
+  e94a4fff0fa6b2574889ae572920d8c08097da3a3cc4c3adfdfa7eb9d7d77ae5 maps/CARMINE.MX2
+  63634fde788e68f92e96c4986e433dcc1404e314a9373fde9fd929b37d4835f9 maps/ClouXeen.MX2
+  e844d1940d596f7ba0a685dd112db989ba4ea9f8a1fc95aa194e5bdfb8f91431 maps/ColosCav.MX2
+  338fc4e8c6cb12e62d22c1c2d6abec7be6edd0f5b2e2e359801ae425ad71175a maps/DEATHG.MP2
+  52368aea73bb8fc5750f8afdd3484484fa0d93bbc2c76568dd7c69ddc6ae496a maps/DECISION.MX2
+  6b1ccfa7dc26a8bff26d4b97857a5b8af31541cc071eac2b06ea3de5c5808e2e maps/DOMINION.MX2
+  b142012f18ce53ece567b925b1cf8c830230908d61811bea2207cf177f0e256c maps/DRAGON.MX2
+  63b6a287e28a308a32409d0046602616c8e3caefaeb60ddd43f64f6a87155019 maps/DRAGONR.MP2
+  9da64d0a6b3dd296167a60962e74440b1acf55b134216943c44b5a9db03bef4e maps/DRAGONW.MP2
+  a05301937607ce7e7b80c3e6ae618c8f39ce9eca483196f15eef6854b19638bc maps/DdDragon.mp2
+  a045d337102f12fbe42fe40711d1be9d2632d1f975332d8d027b00ce66b9ddeb maps/Dungeonb.mx2
+  81d1182d56af4e094f1f3d14c16f96995243c8dff132f450a29c371f7ca17baa maps/ENROTH.MP2
+  cbb8677221fe1c3f9d7925597df5bf592367af0e16f8a601bf609ff80ac4487c maps/FOOLGOLD.MX2
+  384a91678e063042668b4097121ff06adba681aab5c3ca2c4133050d2768d011 maps/FORHONOR.MX2
+  f843cf8249382a35adcc8da1bb953006b66a2e36fa86e9c561ea222b22bd5f46 maps/FORSAKEN.MP2
+  b09fc6e4e77e66f158d331887ca3dd180fa6d4398255863a856776395010e292 maps/FORTRESS.MX2?win
+  5224a24444e527feb93fc83808f899ddd2cf2e088a2fa569e467ee86a7cb8410 maps/FORTRESS.MX2?dos
+  4a69b1daeb3819502bd585a3c9ab3d339eb7f2009c07a0b4e43411808860b630 maps/FULLHSE.MX2
+  d3b35ba7292b27c4c9ed92567a863188840b495bba1e4e69b623ba4ca21d8744 maps/FamReun.MX2
+  a5bfb08878348d54c4673a693e0447fd053e865eb203b5316e08a57348ca32d0 maps/GOODVS.MP2
+  bb58eac91d1c7ff5c2c4ac6e2d53f3cd161ad3ff85eff26e9193da3c8283dc72 maps/GREED.MX2
+  12c0059d36003dbfead4cefba2b0cbecc8f8fe8443c6225133f84ad34fdc4983 maps/GROUNDZE.MX2
+  3126591ac3ccdd08813d44dc79b9fa161dadc4bd6f49d4ae34de42a11518e0b0 maps/GRWar2.MX2
+  815ba6df6c91024bbd5491f17323571c61bf9067bc0399c1c040ac0bf69d48c6 maps/GUARDWAR.MX2
+  6115310a3d74f489769207babe8c70d40f8ca42551d14ab51e31cb7bfc128ce2 maps/GateHell.mp2
+  accf564c55b4a2f0273c31424499d3b47592ae832b1d380c76789ca5825e43a0 maps/GhostPlt.MX2
+  98d6e1945e7c0beb776d163b326c075297e3671b9774b0db3f814b2ba07d9b86 maps/GoAskAli.mp2
+  1680f68e1eb5e6afacc115fbe5195cc08803a1cd73a60418bea65baa9bbe6b89 maps/GrimReap.MP2
+  ee4737b9b1317e8bde75c283fc6c3069189d191dbe2f4eb101fe9fedba6c10a8 maps/HEROES.MP2
+  4f604bb6921c096a84c3bbac0827e59b57e0a5e35bb47a58192a98aed2b3dcaa maps/HOTSPOT.MP2
+  e0bfb33d4f39b9e4d367e043699a1b9b7ca9a1661564bc798586eff384991690 maps/HUNICORN.MX2
+  4140d514b14036f8b61f7db49ce9c91ac40aa31389270036cef629d99f748111 maps/ISLEMAZE.MX2
+  8237a47480c13bb39967c573cb07e1aa73d223431fe42595a649fc97ae409a65 maps/KINGDTH.MX2
+  3754d081b3a4baee84a1f4d056c70577a05ec7b6970a8c8614e51bf3d39b73f9 maps/LOSTCON.MP2
+  5eb08c373195200983a6bf95165d251cca8061757a42dd28da504715cb07b2f9 maps/LOSTRELI.MP2
+  2344b36ac8fc84ba750a4d990beeaca9d5637c2ab55be217c6af2f7de269648a maps/LastHope.mx2
+  a6492a5c98994c44f1ff6b79a91d91b244c5989d21e8463030090c3b7a019f5b maps/Leopoldv.mx2
+  29d3657d745f82e99dcac72346a1025fe9ecc32c76eb59a6e77834adf7dbf5f2 maps/Ludicrou.mx2
+  611fdd67d35781f5edfbc12fdf9b57b2842752f5b7db4d298899d07234f24123 maps/MAGIC3.MX2
+  38a3c43b525507dcb95d2324999d1ceecbe2f8acfa7013f0fb6f02a90f87914a maps/MIGHTV.MP2
+  30dcf46b1f7cc2f2a304cc91f9afa5c1a820aae348de7a1929f50bc92fd12c12 maps/MINERALW.MP2
+  072efe58b4bf5ca2bd4aa050194ea6cc06a8fc238b042087915503aaa2c66421 maps/MOUNT.MP2
+  e938717dd9567a47de6084ca3836938c2e9d18c4fecb0601fb75b2cf311e182b maps/MerryMen.mp2
+  c33a631c3c1dc64b70db1018016febef7da821edd81f6d319e1cdbf629a740ed maps/MireStra.MX2
+  f1d1c3e7734cc69f3e07cc421fe644f78ee31c170e865c12e363595fcd39eac3 maps/NEWENEMY.MX2?win
+  9053e0eddbdcddaba561200419cb8ed6d605ef9fe62ad784ec08f293af3ac493 maps/NEWENEMY.MX2?dos
+  53b1e10c2a78bf2b10cd0539b4f45ed71800e8e167d2b1efb2726aefa5268807 maps/NVSS.MX2?win
+  e1cd7000968a87a20a874ee8162a8ef8808ee5857022c872fad83325d377a9a7 maps/NVSS.MX2?dos
+  59fa1b3a5b3e83926327fd5b1a900ffc6d14cc1f173011f72d0b878be633e619 maps/OVERLORD.MP2
+  18d199c21e51c30d1b5f6d43ac4a67472338d607cf1db827a77401cd6fa7668a maps/PANDAMON.MP2
+  9d0f7cfdc001ab83e04d849b555bb994b3b7234b0e04198ba6c2b43f326cbdaa maps/PEASANTS.MX2
+  953d978dcc1763de840752a0f0bef33695e0bfd993efde360ff5ed69041659aa maps/PIRATE.MX2?win
+  cfcb13f31f460cb28025e88766c850715affc5ddc7b9d9d7779495e2b6126f1c maps/PIRATE.MX2?dos
+  10622e3f568bf2181721eccd17f791a19b1dee4437865770621154298b5164c5 maps/PORTALS.MX2
+  3422e91258ad311bcdd78d47b2c0d53cc392359f387d22ee8b59cb48bce51132 maps/PYRAMID.MP2
+  0395126e0b933ccc439b6eee58064f67e8cce7d85f4d40b87b0164ceae55f897 maps/PlainAek.MX2
+  d30bb0e10fc00662c09a8214bbf43c05660e5b64959c356bbec63feb4cdaf493 maps/Quadrup.mx2
+  5b7aea43d2f261c2393321d4f0b76d4d25c8a7f0c30aa97da4ab0b1621405bbd maps/REVOLU.MP2
+  aa98911e65470575a18b3a807e8154a930f96a222f7c3737e22a6cc653f3ca2a maps/RIVER.MP2
+  c84abe45f667d6471b4cb78dc486966a88444c964a9cce84c3dcad812a7a5f7e maps/RdHome.mp2
+  9af58e9636eb6dd727033d0740d4bec4e31ee68ef9d40c97a7d4cb8a8a2b29ef maps/RiddleMe.mp2
+  732e22bd77494b42ff2ed122fa76c73c133b7c7faa3945f90a1160a42e256f86 maps/RocRound.MX2
+  32f5b053a8835217e833626aa37128251253fc26aae1b1454879b3ba5e6ae000 maps/SANDTIME.MX2
+  0523bcad36115a8efaf37bb089ce4d81f6bf47f5616795560a4887949fa19e51 maps/SCORCH.MP2
+  c5727617fcf70c6c803bcf187005a6b2a52bfb584c1e057406cc8fff81df5013 maps/SEASONS.MX2
+  ba2076cfeb00bd7575e387572f194c9b3b502c00e958002f446564420312215e maps/SEVENL.MP2
+  dbdcb018efc8c11a8005f64ed466353d5d3fe4bcffd843305c5927d06dc26aa5 maps/SHIPW.MP2
+  0424fcaa0d25eaac7d56e8f2ab53cf5e246db45ab2916bd74d05f2396c0f755c maps/SHRKANIA.MX2?win
+  4ce8a5c80d02ce4b44de4d33fe3b46a4f8ae122224727f27ac63b174658082bb maps/SHRKANIA.MX2?dos
+  2b19e6060dbc5473c834793643e1cc0572f022e1d9f4853b22318e96a3355ec4 maps/SKIRMISH.MX2
+  612b083038d859f43c7db7e461585799091effaebdda5a1b875a903969b775e3 maps/SLUGFEST.MP2
+  403b228012f4bf6c8aa56c7d1258006e87cbaca5aa5599570ccf35eca3e720c1 maps/SPELLC.MP2
+  7155939318089d6be047bd6a106499c8b350dc22c9112ad7905396052b3d29f5 maps/SURFTURF.MX2
+  d00102eae61881c80a59885a4df93eea6a9481546b30d028d1d4ef3a79af5310 maps/SlayerLeg.mp2
+  50761bd13a656a36b363672545413ddfb959482c4f8bcb016b345edbaa890260 maps/SuddenSe.mp2
+  7035ff8f674018d575ffcd8b12910573ad3a248365b6c5f32290dc9a6fd13116 maps/TELEPORT.MP2
+  8e073ece1844fabb5169b4bb4fa2212282a2c7f5ff07296f06fedf1e80d25ba5 maps/TERRAF.MP2
+  367b75de512fefa091108b28c865fb70cfa49d83a08753ae16a3c5a406fbaee6 maps/TERRAIN.MX2
+  00171b011847a206399743cacde2a12b85a2877340c03a9445b5e4316baeb134 maps/THEBACK.MX2
+  ce571aac06ef7264aa5a4e7e190bd5c3d6bc5e1316ad1e09d8258550fa5188d1 maps/THECLEAR.MP2
+  2699d53a977d7ffbbcd65c51b5490437f005fdeb85801728d1259143a35976d2 maps/THEOTHER.MP2
+  aab56db9a73699ab7e98ebfade6908877c364fdfd3a737e1a133de5c80962d52 maps/Threedom.mx2
+  bf29ca8146307d6836956b9171b125f7ca4b25f0688a20f83dfddd741162028b maps/Thunk.mx2
+  09ae299e36146609d822ee26504e82cde7247ee37ce3190cc78a08559e6d7da3 maps/UNDEADA.MP2
+  3de8ff864f75eb08da09ef7359473a653a4bc0eff8720405ffb5e75787208c51 maps/UNHOLY.MP2
+  fc86d6fbe9d3a101205158330635fc3498a84d35e54c35dce2c6ddb1b861d9af maps/VALLEY.MX2
+  c32d601154b9a990450124d948215453cc4ca2932408af51ef94a34856f2cbe1 maps/VIKINGS.MP2
+  d2be1e07c161ac90c1e2dafdd4e03bab456097c71d3b85ca6e773bfa29d57a3a maps/WARIORK.MP2
+  517efa3830d7a7fe3de55c04dccd600cece4f274775e1c1c3d13a99df67f8d4e maps/WASTL.MP2
+  4c8cac649b6c5a5003ce3a3558afe281dbbc9565e87c392879e694e8d86f906e maps/WHOAM.MP2
+  5c7ce415387d3c5c18be2607a1cd6581bd0a027a88180552bb0fa304f30a89bb maps/WINTERL.MP2
+  a7d39b4908239021ec0ab640cc637fda6319d76472bc6ac02d82afe9b12f14cd maps/WITCHHNT.MX2
+  fccc37b2d5b94fd3d3d0c02c8925ee0218cb8e5f2b1d6987547cb32ca21bcabb maps/WIZLAND1.MP2
+  8d9361fabb5de1347c7a36bf199f6603c77e192a4e950d2acfe0efa1fe9bfd73 maps/WIZLAND2.MX2
+  efb2138cd97b415faa86323376400df5b555f1b0c0b2ac1956efa2322495ea18 maps/WIZLAND3.MX2
+
+  f92008b6b60e01b8bd6259e460b67108587cf9db9bf49780353f35f1254f03b5 CHOOSE.SMK
+  f1d3c92a773bf5f78ef89cb6179ef29b2ddfd8c94e691f58768518f5451cbf58 CHOOSEW.SMK
+  f7b7071f7d3de10580ac99bb3261566c39010e9e0b320920d4852bc72bd88327 DES9.SMK
+  c770ad67c65b505abebc9055d770aaab3fa0aed232ec0b5f599ea79858fdb4bb DES10.SMK
+  b51c5eeeb737406ccdfb8287609bf6b8ce6d5b001f4cf9a65f6459e4133a8ac0 DES11.SMK
+  03aeccc03df12ca71774ce8b792d223db303b88943187a3906dab96c67907755 DES12.SMK
+  2af0acb35abfa2e63d0ecd8b1f51e637fc934d458f3cc57258fc6a71de1573ce DES13.SMK
+  e76754ade3e41adc05934b963d1ee6bcd15268ab1ff1034283bb17d0020d1257 DES14.SMK
+  f4c76583aa1415d689173a0deb4ebcc44cbeaef7a3603e3af7c799dd81ea8719 DES15.SMK
+  dcc8cd0f98e944e579ca2c739a553e5cbcbb8f22aafe2b111d4d8919c1e9df35 EVIL01.SMK
+  de1186115dbe335aa42405ab36f1ee38a48cdbbd54756e22f71c00e9520243db EVIL01V.SMK
+  35d75cc3f84b0549fa24aa58d3e243b827e63ce8143005d79de082536168221c EVIL02.SMK
+  5a834a6753a766a92497e812c905ca4ee9c95463120d223f10d905dac6e42f8e EVIL02W.SMK
+  a939bd4bbd2285bbd04ae8be4da0f3ae71961768a57bac75da83fda5432bbccb EVIL03.SMK
+  ea176df5318200a57085df3d783910ec854588a04bab27d3c780deaa036eb431 EVIL03QW.SMK
+  fc4eb078eb33f3cab028e79d7b4b954792fdf9cbbde4e0e9867ac1bef0a1124e EVIL05.SMK
+  1ee22f6a4ed5348d13df8b85a950c17dc8f34a827e547412f034d0a5a0b816d1 EVIL05AV.SMK
+  d05c6642cf2347114c0b4010fd5ea385a5d27f95f860aab9745c27484bc7cfb2 EVIL05BV.SMK
+  d7c5a193c58e10fee35c8efe90990a5d35122fced02cde56003b10348e118fef EVIL06.SMK
+  9994fb253f9e75a8eb31710458ca6ed00a8a02e3d3cc5fa0902defc9d5ac782d EVIL06AW.SMK
+  74ab212dc38759d9cc7a901cfb59017b64f095768226202b45112f80e96d6504 EVIL06BW.SMK
+  103e0eced31cef00ef0fff71c8e1cde17c2c1f253f89d2c70ec9c43a2987a939 EVIL07.SMK
+  f483354333ce306ff1c89df6cc3a175cb872978887821ad111be8d24d4b5582e EVIL07W.SMK
+  8a2574bfecabf0abd99a16d0ad480e4a4b572f1ad40949a19df162eec151f989 EVIL08.SMK
+  d52a01d3f252881e3899954b955939ff404571a98715e8a418e5a17ecb085fd2 EVIL09.SMK
+  1c1350c0d63974f852ade352f2b1abf7f76d5a94d50f5e4b71fc9f3192948cc1 EVIL09W.SMK
+  f8a017fa30d40daf2e24047c5db0160745edb65b3207e3f08cec6befb10969ed EVIL10.SMK
+  1c2bd3465f9303223e86c81fe9e2da1b04690c567f5ca853b6e0c36b931c7f68 EVIL11W.SMK
+  58791c9f535ab0c0c5b819f13d85ae3f1bb5ddef758ffd1f6517866b3b722337 GOOD01.SMK
+  29006c2188a802d3ba48f3a62598e405e855463cecbac012cd2dc3f6e96e7e5e GOOD01V.SMK
+  ef201ef093a27b26385504ce60d61265929a1331fb00dcaa864a868f1679ab4b GOOD02.SMK
+  388c8791793e655359a909cf01d747ed8a5f9a5d1b38986d6ef17b10ac52155e GOOD02W.SMK
+  d13c86161d404726b0a561047f3cf1478280d6f6b03d174dde53cd5c524cb97e GOOD03.SMK
+  a34735f9f79cce5ac49fdae34592eaf7a4178d4942a345e9a703248627d0bc42 GOOD03QW.SMK
+  d777dd3e04aef5f27f3322d314bf9af223d672523dcb4f4dfd2c4ea69b00255b GOOD04.SMK
+  7e89f128b585cb07a01f7ac1a8153020bc071fc7cd698cdd55a86a395d216985 GOOD04W.SMK
+  fc4eb078eb33f3cab028e79d7b4b954792fdf9cbbde4e0e9867ac1bef0a1124e GOOD05.SMK
+  fbb84517a369faf3841f9263317afd0e07720809afd3dd4517a9a8cd4e999cec GOOD05V.SMK
+  c6f4ecda184c44c64728524628eb52d376b5c87526ef29b66b08777bc3918fc7 GOOD06.SMK
+  03f2789e5bb341ac89f28de174f33e279d8196bd209815bbda2fe94c2a830292 GOOD06AV.SMK
+  f1c2cee97a3c0dcee03757da160fadf8f60880c0c815c2e57366ab6146ecea15 GOOD06BV.SMK
+  a735100284dcfe24a93eb065c5bf5fe94c771491dfd08678b21c561edb94ac98 GOOD07.SMK
+  0482796e731d3e4e03e438e34cfad8ec12bdef37ace99bd7dd6f9e9f8da6ff76 GOOD07QW.SMK
+  c5f75e8358b713ab818a703cdb02b915ddd2364f4e37a6042763021f4bec0297 GOOD09.SMK
+  49c9ded7af616b20202fecb0d303b94473546946bf989a86d900aa8e09ec7105 GOOD09W.SMK
+  7e58663ac5dd99af8234263c8f8359ee32eb5656392a73a807cfe6d07efd02c8 GOOD10.SMK
+  f1c99c8c1344e944deff58d54874e61ec618a18838459e3c9af00f7c896fcfcd GOOD10W.SMK
+  f1886d5c909e43f0328f2d2f21b3d89e4f95167fa570f05b3e7239ddc80d7be7 H2XINTRO.SMK?win
+  548bb946aaaf8333f9055aa25d35583df5ef9e35d28fff5694cc035c6550358d H2XINTRO.SMK?dos1
+  2c238e7721aea2984aa77c0c0325df40320a9cf6690764ba90e97411514699ee H2XINTRO.SMK?dos2
+  b49f276cd205ea28c41be817caa4a8496a89b313e153798a0c587f60b4069bb7 INTRO.SMK
+  53f92c6e71ac4ce3abf97e4d0b827dac3d0e3767e77c2c6ced11e18d743f753f IVYDES.SMK
+  47adb203329a6d6130714e57df85745958cca91d8c5278be6b4811f32e8afbe4 IVYPOL.SMK
+  45bb9e5b23f39f8e34de58d9e004a38a9b0b5a3ecfbe9fb87463fa32c5837254 IVYVOY.SMK
+  0d12630044b8d31a1af0cf99a49f6cfa2ff2d8b040eca99d109f0d811134c177 IVYWIZ.SMK
+  7e41010882f410c797b53f45381f2656bcb3d21197ad7603b78b0e1b953b3656 LIBRARY.SMK
+  9c052b82dbff919d8a6e4462cb2cec44c20ad3d43f562d9ef2f6b2f67c849885 LIBRARYW.SMK
+  26ecb1f11b9d9a9bcda82a5c7d1b39add0a1b99cb2ced2b3edac8bad8d67fa39 LOSE.SMK
+  bba0cdfd3c5e71a8a33595a6a36c871f6710581ab33616400d08834626cfb661 MIXDES9.SMK
+  8f9da10d1a965e8c903a14aae57da918297a5b15e95f831ed88af46925bf6c46 MIXDES10.SMK
+  7cc4a2ec9daba455bc797404a5372ecb4decc7bd3289873d7e040cb3332c9f7d MIXDES11.SMK
+  991f0297a126cc4692c8651db57eee8f27421e990f43d3136dd4ef3a36eadb1c MIXDES12.SMK
+  e456b19bc1c9807cd2d0c7d3d03eb7ea834d531282b034999eb8b206c94b2b5f MIXDES13.SMK
+  e176b79057c6f7e5de8020a53f1232cf6886268280a75d635362443539436548 MIXDES14.SMK
+  03d8e1ddd323dc38525f48c0e5aabd3fcd1b242649e6007225e66c0aa61946e8 MIXDES15.SMK
+  8b029c27d5d6484fbb0a5c93b593ecd2d3baaf5ef69a769696b5bcb0775b25ba MIXPOL1.SMK
+  5f09ea7b8ac07dc17f9b95a8c7421a616d406f58c637b8831dd811016a4a9031 MIXPOL2.SMK
+  5c193ecf5a216ae126f7fb38b18e746ef07a909385e62670178a9e251b472eee MIXPOL3.SMK
+  8f166bd1fea5659f5769fc1bc2a9d43cce89b554959ccf9190cc46fe9c061b68 MIXPOL4.SMK
+  857bdf23c1e04bae464de67c2c3224ca4acca730acd303d2ad1be0ff64d87243 MIXPOL5.SMK
+  248fee74b85faf5487e2ff011570c1e4eabf30ac7b826973c7892c75d29a04d3 MIXPOL6.SMK
+  7fd75f54793d57cb078f6eceff812f0d7e8641617b2ae70d20ac7b3cdc9a2026 MIXPOL7.SMK
+  75cc9bc3df72b606c245c03518e2757f263b7fd2b0bb900a9024c3b6e7064651 MIXPOL8.SMK
+  c4ba7f8c37c4cf8bcc169001295e370b7914237c231d0612c74b150ed9054604 MIXVOY21.SMK
+  9ba388585e40372470f134632ca47e42022dfcde6f7ed141aa3589e19a4dd8f8 MIXVOY22.SMK
+  b2a50f77b13a9a21a7075cdbb14cf98d40b74648d0f783d4c59800cea641b801 MIXVOY23.SMK
+  411fb18ec37492a797e9060c9f663bbd337423f2414fb7e2078dc09cb99b524c MIXVOY24.SMK
+  9c110308de38f1a1dbb0702198191377ec3dab7d2c3940ca10e8ee48c2abea49 MIXVOY25.SMK
+  bf3d2cdd16912a1771455311bb4996254c8bb821869be31a886fa23f55b43825 MIXWIZ16.SMK
+  616e41b5c701021a549e9bf3885bb066f794519b496f6adae0eedf8d2efb0e0e MIXWIZ17.SMK
+  630f85b58685d4ce14967ab20893279d39b90de3d7e6bd0143ae013945f4d0aa MIXWIZ18.SMK
+  42810ec5086ae4310cfc35ec75166c65725e693e73028a253497da9d0019fb1a MIXWIZ19.SMK
+  5f12ccc3a57d5f70583e8d6dc21af2966501669f8057c9099ac337b5e3d89a83 MIXWIZ20.SMK
+  a9efd4e6815b56f560b3d85720b90f2ab99f78fff70fcef76f016ddb3c8ab0e0 POL1.SMK
+  c24dad593ca8634cfc7cf5428f443421710568badd13830285eecfca6c498a20 POL2.SMK
+  8b0e3aefbd3f0145c6e7cb23eaa8d50ad3061cbd9338b59d098adc92b5e60ab5 POL3.SMK
+  386bd88ac37c5fbecc276558f94e35e4a82aea98ebcae8a4de124aa9c5929954 POL4.SMK
+  af705e97509c7092d49916fda0c6ca77efe9e13b908a1174c0f106de5ac891da POL5.SMK
+  a5e9bf3776fef3673d149f5e87f521bd844e71989e26835dcb44f91ba09eedd2 POL6.SMK
+  e823cf917027f272f31ce6117b0d912e0ff4cb3e783d682bb19120d2719dabbe POL7.SMK
+  ac9646def6107d1eefce17aa7dcebd6f279ad25019a0b634d13dd2e221676d8c POL8.SMK
+  820e20569235f5c8d4ba8ec4ed96492fad4bae7edaa4587707c3fceca654f93a PRISON.SMK
+  478eee19765495c5adc747529666cba9b9241342fd63ec4f293c1b05b49e13ac SBETRAYV.SMK
+  a49d79a3a05074ee0d7957eb4cc3ab113ba7df653f9c89509bc8f4116776549a VOY21.SMK
+  7afbb999620a2fcb63ce96ee213f5d9bf7f0ac5d6087cc202cc71088f7b16894 VOY22.SMK
+  84af3283f19ef7d654aec8ecee96b9ac686cf723486f478ed8302a125ed6ee21 VOY23.SMK
+  50eb26bd0071a41f6db75ac309803e7327e29f18162c10beed7ecaa142d3ef65 VOY24.SMK
+  ee8cb428bf64886a4b398a5d3f50e1f587ca3244b5e9562982c20ec33d03f454 VOY25.SMK
+  d1ca158d9a680e27b1e306e578b2cdd1a0ed547e91361b9f99e4093bcd92baf8 WIN.SMK
+  733b80f714037270310ab0705dda82a11acdf9d59b4bf819ca6f437d649f3c79 WIZ16.SMK
+  c083bb2e0f6142470d14187ffe36ec9fc5b857d3a057cea3d5792968d726388d WIZ17.SMK
+  79ea009be8154a50ff407d77c10a46126907bc89c048aa78da781724dcc1ad6f WIZ18.SMK
+  a9a2e17a37a12b1bf0256209654243b118e9abb1d46ca2b5bb012d96de615fd9 WIZ19.SMK
+  a24b4b8e3d191829a78aff6a02ee557b50b0a2a72187063a13948c4f9bd5ea48 WIZ20.SMK
+  11795a4ebec04d5ff3675e549b101f5caf38b5521197458f5151033fe5ae65ea license.txt
+  059a0fdf2298fa9b73fe7d7a70eaadea7d7e234b3c65c4123aa0525297fb9e35 manual.pdf?gog
+  3c87f106fb8c5d6cd3d010c3367d7f2cb6d44eea3418e8a0b646c974d0ef0caf manual.pdf?alt
+
+  5351ec17b46c543f72b63f248b590aac28def8732e78bfd4b5afe110a9360444 Track02.ogg
+  dc0f06cb4a289e431c4e4acfca994fb73c85f864481fd4ff98c5f437388199a9 Track03.ogg
+  471f23da1089e93801e4a43c780b1a9364f8310cd2f879a5826f1e3b1a9a3cb4 Track04.ogg
+  58012c702264e4cedc6bc5a9d8b9e4e3781136a4712aeb2bd62e1f89908e5afd Track05.ogg
+  2e757bccf391b09a087c28d1435d3948a7a33a4a4b4e260976506c1cd031c9a9 Track06.ogg
+  3254e4ace040f6270878b85713607b4d5337a823b59a36b29ce7936b087ec34b Track07.ogg
+  1e96dc2af6af30b228deafdca5b66044b4f8209134e00dcc8403b2b141b2bfcd Track08.ogg
+  5149874902445e3b08b5be4c2682fe5a60d3660c5d64b9f146f5d4f3cf248544 Track09.ogg
+  7aa66ebef52fa122902c2407afe0f60d6d532406f88809fba33692605b6fa6a8 Track10.ogg
+  7edf3fd37e834c60e828dd9853a8c2387593f4d1b695eb0c87e4746c0304a234 Track11.ogg
+  75eeeef80b695cd6ac93343a7a808cc3b1520f4143217190067f937ac6639d66 Track12.ogg
+  9d9b82f2c24370dc1b581047b83a2ab7ecefaba414192353084bdf2b91f48d47 Track13.ogg
+  021340055c50e73b02adf3b04b70a8d14bd421fdd03dd949d9a6427d675dddbc Track14.ogg
+  748d3340c69636dd87fa488114631a4dbf20b3d0ecfd543d1356a1d07b158329 Track15.ogg
+  42514b2274bc4532fe84b36595f4f6933e97e91e5bf3eeed8b5bfd0ea2b6b93b Track16.ogg
+  93f6ecf167fb692e15d1f027f19c81b02658133a6e55362494815653c0ebe36d Track17.ogg
+  64ca180c1c91a175dfb4d59bd70320e819cc69ed782378d456c5042c26267bed Track18.ogg
+  010ce43c0a3abb0fb3fc9fb6b8d154026898af189f7d8abf13353471022a9a2e Track19.ogg
+  e7a77a2df08deafec6e360ce314106745014c2481c4310a399c31bcf314eefa3 Track20.ogg
+  1a46a8864732e178992fd527729fd5743d2a6f75b81f050cf7870d261cd69e6e Track21.ogg
+  e3bd786ef388ac4cc9ecf7c3bd54a58ba2d9457596e7b560017e60d6e9827ffe Track22.ogg
+  741d30e267409f934e3254d20f00c270d4476de032b79e183796fa94337ecc3f Track23.ogg
+  e552266436c4dcb2c5fb5e7c1a6a2138e76b93a8ac426f56c1464e372144a54e Track24.ogg
+  92f9af7164770ceca0898af2b34114d35e9ee5855d0b5a5e3c3e48befaea17b3 Track25.ogg
+  6ff2fed7e172e4c7150de25bfa103376458227c583aee4541def595a46ddb953 Track28.ogg
+  b7c5f5d76063276a14af86e2ce5d0fc2d14030bea8b0a4fd9a1d0e1d7d243052 Track29.ogg
+  b8bfb6d9b8d05c4d91a1b6e58372ddf18a750f72a6ea25c6d91000a398caebd7 Track30.ogg
+  5c5da30cec61a04830f25baf5dc16618068b681b70ccd33fb97dd4ad56ff5c03 Track31.ogg
+  1841382cc90a13a7885efb32bd10782dd93683058491d2e5a5176f5cb7447ff4 Track32.ogg
+  0664beb4cd531e400c2013811cf1d71a71113474281a25bfb65eca5bb048d076 Track33.ogg
+  7b29c1aba91901ec4d26d1a850cf17fdc72cf2b4d7d009e666ff0a429119b3c4 Track34.ogg
+  8596efed7670569f59d514a81856bed0d0815fb314090dd2abda318cc9761d31 Track35.ogg
+  042fb922450abcf70fae99c5f1a073e11052e4819220101cc4d56536adc9064a Track36.ogg
+  dc4273cba4e1af7efefe8e68ea71995d63c89d5674196e4e288e9717a9428295 Track37.ogg
+  20dad9abf5ec21a7307decaf5c0ef51dd46176d44656db778cfab9b410e84327 Track38.ogg
+  1b35b01100d71bd6c402c342a7bdfce10c3dc4f6a87233dbb4bbc1e0fb93157b Track39.ogg
+  d7eb7fe6a577f4caa2111a050aea1b34c30e9bdb160516f41487eeacf8d0d4c2 Track40.ogg
+  5de4f9d0abd07f8a1ae0985ef7010c4fd1376ee1b17d3e7f5d6abb50d950c588 Track41.ogg
+  4649e2effb59cf704bcf670370d2847daacdebb2bdd7a5cf8f32cf4f2b39f8a0 Track42.ogg
+  a9add32c79b7f74bf8b43f1602d52c536357822ee2551c5411d2af12580faaa5 Track43.ogg
+
+flacsums: |
+  18c6c024eef20babb7713232eccaf594 Track02.flac
+  3faf930f5fcec606c5ad7aef1ae49c53 Track03.flac
+  5fc4d12f314014ae4fc429ecf4f0a4be Track04.flac
+  8545bfb8774d6f291ce5ebd42264a372 Track05.flac
+  9f278d636ad19c5ebef22669a0450f0b Track06.flac
+  8bdf30e2c489a40f8f1b1427be20d4b4 Track07.flac
+  79539bc94a16d2112960a951775e36ac Track08.flac
+  92d23c247240a4f24bc91cb0cb039b8d Track09.flac
+  9b3379be2d3fdc8cc7984da70ef9bf90 Track10.flac
+  bdf2d2a1e1781227abb6226cef026ddb Track11.flac
+  4c44ee042597693dfac82337caa79996 Track12.flac
+  5e8129820730bcebc73c9208d040adc7 Track13.flac
+  c3280f1e78dd0534b6a10aa3a21cd026 Track14.flac
+  0829328e75e1a0d6386cc43a6718b3ac Track15.flac
+  930cc8c51500c407d939a6fa89e13ec9 Track16.flac
+  e6eae36a61f0091669e6837d87d670c1 Track17.flac
+  312ccbc487c8745c3a9f08e8f921ebcd Track18.flac
+  52aa70993038163616ac76dbfc5a217d Track19.flac
+  476c5f7f1f28f06ce4f21eff2e8a9187 Track20.flac
+  6c4aa6ea5e8cc9df36b1be3442fa1f1e Track21.flac
+  9792d2b1ba873a85732a8b6d098c6fc2 Track22.flac
+  2bbf259f79d774bcc3121eecb2e9d7ea Track23.flac
+  b730c6b2d38ae3078bb763fcbccb326f Track24.flac
+  906ca6591d346918f1815b632bd51665 Track25.flac
+  1572f6d9a0d7930979fa2d5832654fd5 Track28.flac
+  a4da93e61d45fbd6a707567bb1da98c7 Track29.flac
+  a26623384a8ce46bc8380f53d4abd3e9 Track30.flac
+  80e08906367465ad694791141f37f38e Track31.flac
+  390b9a2a928aa3b9d9731c83c1a55d79 Track32.flac
+  7f56433e5683ca5f060d34c2e664ce08 Track33.flac
+  bbca144bdd71112c324a9a705fca1dcb Track34.flac
+  4ba7eb391cf9e51eeed6d338956a9f31 Track35.flac
+  8ecc9f79d26f6b3c80190a1e6e19bda2 Track36.flac
+  09bb502676b5ed4c87687ad7f7c2f5f6 Track37.flac
+  5aa6bdf582897c906449d088960694c5 Track38.flac
+  ed2d6c4795c22242a8120998a8f387e8 Track39.flac
+  fa9af743784a312825a56e0220101bc2 Track40.flac
+  cbaee1ee7dccfb01392b3b77f61a506e Track41.flac
+  dbbdbfa65e6c8630f8b8dd2a5bc0d741 Track42.flac
+  8c19aca72ed6ae3729624f4198813e11 Track43.flac
+
+...
