@@ -8,6 +8,9 @@ wiki: Ultima_IV:_Quest_of_the_Avatar
 
 longname: "Ultima IV - Quest of the Avatar"
 
+gog:
+  url: ultima_4
+
 packages:
   ultima4-en-data:
     install:

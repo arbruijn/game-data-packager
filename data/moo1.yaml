@@ -4,6 +4,10 @@ franchise: "Master Of Orion"
 copyright: "\u00a9 1993 Simtex"
 engine: 1oom
 
+steam:
+  id: 410970
+  path: common/Master of Orion 1
+
 packages:
   master-of-orion-data:
     version: "1.3"
