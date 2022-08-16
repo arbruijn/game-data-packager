@@ -2227,7 +2227,7 @@ class PackagingTask(object):
             logger.debug('possible Steam root directory at %s', prefix)
 
             for middle in ('steamapps', 'steam/steamapps', 'SteamApps',
-                    'steam/SteamApps'):
+                    'steam/SteamApps', 'debian-installation/steamapps'):
                 for suffix in suffixes:
                     path = os.path.join(prefix, middle, suffix)
                     if os.path.isdir(path):
