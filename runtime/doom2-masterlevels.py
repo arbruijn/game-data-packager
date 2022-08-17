@@ -61,7 +61,7 @@ by a windows Steam instance running through Wine.
 try:
     import gi
     gi.require_version('Gtk', '3.0')
-    from gi.repository import Gtk, Pango
+    from gi.repository import Gtk
 except (ImportError,ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
     if which('zenity'):
