@@ -27,7 +27,6 @@ All of these are already implemented, and should be kept.
   - some games' data sets have non-obvious tangles of dependencies
 
 * Each user is prompted before running a binary-only game like Unreal
-  (or eventually Quake 4, but for now Quake 4 is handled by src:quake),
   so they can choose to not run it
   - this is per-user so that users can choose to run all binary-only
     games as uid "jbloggs-games" or something, and protect their
@@ -99,5 +98,3 @@ TODO
   if the former does not already exist?
   - we would need to be prepared to fall back to `~/.loki/ut` being a real
     directory, though
-
-* Maybe supersede the ad-hoc launchers in src:quake?
