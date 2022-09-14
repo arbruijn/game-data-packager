@@ -85,6 +85,7 @@ supported_games = [
   'hacx',
   'hank',
   'heretic',
+  'heroes2',
   'heroes3',
   'hexen2',
   'hexen',
