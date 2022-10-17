@@ -55,6 +55,7 @@ Suggests:
  lhasa | jlha-utils | lzh-archiver,
  make,
  p7zip-full,
+ pkexec,
  python3-gi,
  python3-omg,
  python3-pil,
