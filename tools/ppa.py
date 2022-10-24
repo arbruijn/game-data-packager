@@ -9,6 +9,8 @@ import subprocess
 import sys
 import time
 
+import distro_info
+
 #BASE = '/home/tchet/git'
 #GDP = os.path.join(BASE, 'game-data-packager')
 
@@ -35,20 +37,8 @@ else:
    build_type = 'Git snapshot'
    build_number = time.strftime('git%Y%m%d+')
 
-with open('/usr/share/distro-info/ubuntu.csv', 'r') as data:
-    for line in data.readlines():
-       version, _, release, _, date, _ = line.split(',', 5)
-       if version == 'version':
-          continue
-       if len(sys.argv) > 1 and sys.argv[1] == release:
-          current = release
-          lts = release
-          break
-       if time.strptime(date, '%Y-%m-%d') > time.localtime():
-          continue
-       current = release
-       if 'LTS' in version:
-          lts = release
+lts = distro_info.UbuntuDistroInfo().lts()
+current = distro_info.UbuntuDistroInfo().stable()
 
 releases = sorted(set([lts, current]))
 print('RELEASES:', releases)
