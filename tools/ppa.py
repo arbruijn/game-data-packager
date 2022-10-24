@@ -6,7 +6,6 @@
 
 import os
 import subprocess
-import sys
 import time
 
 import distro_info
