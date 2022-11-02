@@ -80,6 +80,12 @@ edit_unreal_ini:
           - Paths=../Music/*.umx
           - Paths=$prefix/lib/ut99/Music/*.umx
           - Paths=$assets/ut99/Music/*.umx
+
+          - LangPaths=../SystemLocalized/<lang>/*.<lang>
+          - LangPaths=$assets/ut99/SystemLocalized/<lang>/*.<lang>
+          - LangPaths=../System/*.<lang>
+          - LangPaths=$assets/games/ut99/System/*.<lang>
+
       # We package everything needed for the Game of the Year edition
       - section: UTMenu.UTLadder
         replace_key:
