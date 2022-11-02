@@ -3,6 +3,7 @@
 #
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
+# Copyright © 2022 Sébastien Noel <sebastien@twolife.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import os
