@@ -105,6 +105,7 @@ find $RPM_BUILD_ROOT/usr/share/game-data-packager/game_data_packager -name '*.py
 python3 -m compileall $RPM_BUILD_ROOT/usr/share/game-data-packager/game_data_packager/version.py
 find $RPM_BUILD_ROOT/etc/game-data-packager -empty -exec sh -c "echo '# we need more mirrors' > {}" \;
 rm -rvf $RPM_BUILD_ROOT/etc/apparmor.d
+mv $RPM_BUILD_ROOT/usr/share/applications/doom2-masterlevels.desktop $RPM_BUILD_ROOT/usr/share/applications/org.debian.doom2-masterlevels.desktop
 
 %files
 %doc doc/adding_a_game.mdwn
@@ -120,7 +121,7 @@ rm -rvf $RPM_BUILD_ROOT/etc/apparmor.d
 %files -n runtime
 %{_mandir}/man6/doom2-masterlevels.*
 /usr/bin/doom2-masterlevels
-/usr/share/applications/doom2-masterlevels.desktop
+/usr/share/applications/org.debian.doom2-masterlevels.desktop
 /usr/share/pixmaps/doom2-masterlevels.png
 /usr/share/game-data-packager-runtime
 %license COPYING
