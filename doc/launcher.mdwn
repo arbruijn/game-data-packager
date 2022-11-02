@@ -99,4 +99,4 @@ TODO
   - we would need to be prepared to fall back to `~/.loki/ut` being a real
     directory, though
 
-* Migrate the GUI's to Gtk4
+* Migrate gdp-launcher.py to Gtk4

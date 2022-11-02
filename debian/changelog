@@ -5,8 +5,9 @@ game-data-packager (70) UNRELEASED; urgency=medium
   * New versions:
     - Commander Keen Series: Add GOG version [Adam Robinson]
   * Bug fixes:
-    - Doom2 MasterLevels: fix TryExec location
-      and some DeprecationWarning.s [Sébastien Noel]
+    - Doom2 MasterLevels: fix TryExec location [Sébastien Noel]
+  * Internal changes:
+    - Port Doom2 MasterLevels to Gtk4 [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Mon, 14 Mar 2022 11:37:11 +0000
 

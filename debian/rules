@@ -35,6 +35,7 @@ override_dh_auto_install:
 	dh_auto_install \
 		-- \
 		$(NULL)
+	mv debian/tmp/usr/share/applications/doom2-masterlevels.desktop debian/tmp/usr/share/applications/org.debian.doom2-masterlevels.desktop
 
 override_dh_auto_clean:
 	dh_auto_clean

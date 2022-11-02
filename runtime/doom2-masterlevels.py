@@ -32,8 +32,8 @@ if os.path.isfile('/etc/redhat-release'):
     depedencies = 'python3-gobject-base and gobject-introspection\n  (already pulled-in by this .rpm)'
     command = 'dnf install prboom-plus'
 else:
-    depedencies = 'python3-gi and gir1.2-gtk-3.0'
-    command = 'apt-get install doom-engine python3-gi gir1.2-gtk-3.0'
+    depedencies = 'python3-gi and gir1.2-gtk-4.0'
+    command = 'apt-get install doom-engine python3-gi gir1.2-gtk-4.0'
 
 requirements='''
 --------------------------------------------------------
@@ -60,7 +60,7 @@ by a windows Steam instance running through Wine.
 # ValueError: Namespace Gtk not available
 try:
     import gi
-    gi.require_version('Gtk', '3.0')
+    gi.require_version('Gtk', '4.0')
     from gi.repository import Gtk
 except (ImportError,ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
@@ -98,23 +98,75 @@ levels = {
 }
 description = dict()
 
-class Launcher:
-    def __init__(self):
+alternatives = []
+if os.path.islink('/etc/alternatives/doom'):
+    # on Debian
+    alternatives=[os.readlink('/etc/alternatives/doom')]
+
+    proc = subprocess.check_output(['update-alternatives', '--list', 'doom'],
+                                     universal_newlines=True)
+    for alternative in proc.splitlines():
+        if alternative not in alternatives:
+            alternatives.append(alternative)
+else:
+    # not on Debian
+    for alternative in ('prboom-plus', 'prboom', 'chocolate-doom'):
+        if which(alternative):
+            alternatives.append(alternative)
+
+class Launcher(Gtk.Application):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.connect('activate', self.on_activate)
+
         self.game = None
         self.warp = None
         self.difficulty = None
         self.engine = None
+        self.win = None
 
-        self.window = Gtk.Window()
-        self.window.set_default_size(1020, 650)
-        if os.path.isfile(CACODEMON):
-            self.window.set_icon_from_file(CACODEMON)
-        self.window.connect("delete_event", Gtk.main_quit)
+    def on_activate(self, app):
+        self.win = Gtk.ApplicationWindow(application=self)
+        self.win.set_title("Doom 2 Master Levels")
+        self.win.set_default_size(1020, 650)
+        self.win.present()
 
+        if len(alternatives) == 0:
+            message = 'No DOOM engine found!\n' + requirements
+            def warning_callback(self, data):
+                exit(message)
+            md = Gtk.MessageDialog(title = 'Warning', message_type=Gtk.MessageType.WARNING, buttons=Gtk.ButtonsType.CLOSE, text = message)
+            md.set_transient_for(self.win)
+            md.set_modal(self.win)
+            md.connect("response", warning_callback)
+            md.show()
+        for level in levels.keys():
+            level = os.path.splitext(level)[0]
+            fullpath = DIR + '/%s.wad' % level
+            if not os.path.isfile(fullpath):
+                print('\n')
+                message = fullpath + " is missing !\n" + requirements
+                def warning_callback(self, data):
+                    exit(message)
+                md = Gtk.MessageDialog(title = 'Warning', message_type=Gtk.MessageType.WARNING, buttons=Gtk.ButtonsType.CLOSE, text = message)
+                md.set_transient_for(self.win)
+                md.set_modal(self.win)
+                md.connect("response", warning_callback)
+                md.show()
+            txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
+            try:
+                 with open(txt, 'r', encoding='latin1') as f:
+                     description[level] = f.read()
+            except (PermissionError, FileNotFoundError):
+                description[level] = "failed to read " + txt
+
+        self.setup_ui()
+
+    def setup_ui(self):
         grid = Gtk.Grid()
         grid.set_row_spacing(5)
         grid.set_column_spacing(5)
-        self.window.add(grid)
+        self.win.set_child(grid)
 
         # level list
         games = Gtk.ListStore(str, int)
@@ -148,6 +200,7 @@ class Launcher:
 
         logo = Gtk.Image()
         logo.set_from_file(CACODEMON)
+        logo.set_pixel_size(72)
         grid.attach(logo, 2, 0, 1, 1)
 
         # description
@@ -163,7 +216,7 @@ class Launcher:
         textview.set_hexpand(True)
         textview.set_property('editable', False)
         textview.set_monospace(True)
-        scrolledwindow.add(textview)
+        scrolledwindow.set_child(textview)
 
         self.doomwiki = Gtk.LinkButton(uri="https://doomwiki.org/wiki/Master_Levels_for_Doom_II",
                                   label="https://doomwiki.org/wiki/Master_Levels_for_Doom_II")
@@ -174,14 +227,15 @@ class Launcher:
         grid.attach(difflabel, 1, 3, 1, 1)
 
         diffgrid = Gtk.Grid()
-        diffradio = Gtk.RadioButton(group=None, label="1)  I'm too young to die")
+        diffradio = Gtk.CheckButton(label="1)  I'm too young to die")
         diffgrid.attach(diffradio, 0, 0, 1, 1)
         diffradio.connect('toggled', self.select_difficulty)
         for diff in ["2)  Hey, Not too Rough",
                      "3)  Hurt me plenty",
                      "4)  Ultra Violence",
                      "5)  Nightmare!"]:
-            radiobutton = Gtk.RadioButton(group=diffradio, label=diff)
+            radiobutton = Gtk.CheckButton(label=diff)
+            radiobutton.set_group(diffradio)
             radiobutton.connect('toggled', self.select_difficulty)
             if diff[0] == '3':
                radiobutton.set_active(True)
@@ -192,38 +246,23 @@ class Launcher:
         label = Gtk.Label(label="Choose your engine")
         grid.attach(label, 2, 3, 1, 1)
         radiogrid = Gtk.Grid()
-        radiobuttonDefault = Gtk.RadioButton(group=None, label="n/a")
-        radiobuttonDefault.connect('toggled', self.select_engine)
-        radiogrid.attach(radiobuttonDefault, 0, 0, 1, 1)
-
-        alternatives = []
-        if os.path.islink('/etc/alternatives/doom'):
-            # on Debian
-            alternatives=[os.readlink('/etc/alternatives/doom')]
-
-            proc = subprocess.check_output(['update-alternatives', '--list', 'doom'],
-                                             universal_newlines=True)
-            for alternative in proc.splitlines():
-                if alternative not in alternatives:
-                    alternatives.append(alternative)
-        else:
-            # not on Debian
-            for alternative in ('prboom-plus', 'prboom', 'chocolate-doom'):
-                if which(alternative):
-                    alternatives.append(alternative)
+        radiobuttonDefault = Gtk.CheckButton(label="n/a")
+        radiobuttonDefault.set_visible(False)
 
         i = 0
         for alternative in alternatives:
             if alternative == '/usr/games/doomsday-compat':
                 alternative = '/usr/games/doomsday'
 
+            radiobutton = Gtk.CheckButton(label=alternative)
+            radiobutton.set_group(radiobuttonDefault)
+            radiobutton.connect('toggled', self.select_engine)
+            radiogrid.attach(radiobutton, 0, i, 1, 1)
+
             if i == 0:
-                radiobuttonDefault.set_label("%s (default)" % alternative)
-                self.select_engine(radiobuttonDefault)
-            else:
-                radiobutton = Gtk.RadioButton(group=radiobuttonDefault, label=alternative)
-                radiobutton.connect('toggled', self.select_engine)
-                radiogrid.attach(radiobutton, 0, i, 1, 1)
+                radiobutton.set_label("%s (default)" % alternative)
+                radiobutton.set_active(True)
+                self.select_engine(radiobutton)
 
             if os.path.basename(alternative) == 'chocolate-doom' and which('chocolate-doom-setup'):
                 self.button_conf = Gtk.Button(label="Configure")
@@ -250,9 +289,7 @@ class Launcher:
 
         button_quit = Gtk.Button(label="Exit")
         grid.attach(button_quit, 2, 6, 1, 1)
-        button_quit.connect("clicked", Gtk.main_quit)
-
-        self.window.show_all()
+        button_quit.connect("clicked", lambda _: self.win.close())
 
     def tooltip_query(self, treeview, x, y, mode, tooltip):
         path = treeview.get_path_at_pos(x, y - 30) # FIXME
@@ -304,32 +341,6 @@ class Launcher:
     def crispy_setup(self, event):
         subprocess.call(['crispy-setup'])
 
-    def main(self):
-        if not self.engine:
-            message = 'No DOOM engine found!\n' + requirements
-            md = Gtk.MessageDialog(self.window, 0, Gtk.MessageType.WARNING,
-                                       Gtk.ButtonsType.OK, message)
-            md.run()
-            exit(message)
-        for level in levels.keys():
-            level = os.path.splitext(level)[0]
-            fullpath = DIR + '/%s.wad' % level
-            if not os.path.isfile(fullpath):
-                print('\n')
-                message = fullpath + " is missing !\n" + requirements
-                md = Gtk.MessageDialog(self.window, 0, Gtk.MessageType.WARNING,
-                                       Gtk.ButtonsType.OK, message)
-                md.run()
-                exit(message)
-            txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
-            try:
-                 with open(txt, 'r', encoding='latin1') as f:
-                     description[level] = f.read()
-            except (PermissionError, FileNotFoundError):
-                description[level] = "failed to read " + txt
-
-        Gtk.main()
-
 if __name__ == "__main__":
-    launcher = Launcher()
-    launcher.main()
+    launcher = Launcher(application_id="org.debian.doom2-masterlevels")
+    launcher.run()
