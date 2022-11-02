@@ -243,8 +243,7 @@ class PackagingSystem(metaclass=ABCMeta):
         if package.description:
             for line in package.description.splitlines():
                 long_desc.append(line.rstrip())
-
-        long_desc.append('')
+            long_desc.append('')
 
         if game.genre:
             long_desc.append(' Genre: ' + game.genre)
