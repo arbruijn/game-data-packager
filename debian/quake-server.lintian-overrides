@@ -1,3 +1,5 @@
+# https://bugs.debian.org/1021502
+quake-server binary: debian-news-entry-has-unknown-version *
 # verbatim quote
 quake-server binary: spelling-error-in-copyright ment meant
 # it's "update-rc.d disable" not "update-rc.d defaults"

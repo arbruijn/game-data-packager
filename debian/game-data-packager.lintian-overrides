@@ -1,3 +1,5 @@
+# https://bugs.debian.org/1021502
+game-data-packager binary: debian-news-entry-has-unknown-version *
 # verbatim quote
 game-data-packager binary: spelling-error-in-copyright ment meant
 # functionally necessary, to build it into packages we produce

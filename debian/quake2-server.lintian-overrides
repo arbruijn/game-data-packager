@@ -1,2 +1,4 @@
+# https://bugs.debian.org/1021502
+quake2-server binary: debian-news-entry-has-unknown-version *
 # verbatim quote
 quake2-server binary: spelling-error-in-copyright ment meant
