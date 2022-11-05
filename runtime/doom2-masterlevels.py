@@ -343,5 +343,5 @@ class Launcher(Gtk.Application):
         subprocess.call(['crispy-setup'])
 
 if __name__ == "__main__":
-    launcher = Launcher(application_id="org.debian.doom2-masterlevels")
+    launcher = Launcher(application_id="net.debian.game_data_packager.doom2_masterlevels")
     launcher.run()

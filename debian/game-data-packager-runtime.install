@@ -1,7 +1,7 @@
 debian/tmp/etc/apparmor.d/usr.lib.unreal
 debian/tmp/etc/apparmor.d/usr.lib.ut99
 usr/games/doom2-masterlevels
-usr/share/applications/org.debian.doom2-masterlevels.desktop
+usr/share/applications/net.debian.game_data_packager.doom2_masterlevels.desktop
 usr/share/games/game-data-packager-runtime/confirm-binary-only.txt
 usr/share/games/game-data-packager-runtime/etqw.missing-data.txt
 usr/share/games/game-data-packager-runtime/etqw.missing-engine.txt

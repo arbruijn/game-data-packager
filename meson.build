@@ -149,7 +149,7 @@ custom_target(
 subdir('etc')
 
 foreach game : [
-  'doom2-masterlevels',
+  'gdp.doom2_masterlevels',
   'etqw',
   'quake2',
   'quake2-groundzero',
@@ -164,10 +164,16 @@ foreach game : [
   'quake-dissolution',
   'quake-dopa',
 ]
+  if game.startswith('gdp.')
+    appid = 'net.debian.game_data_packager.' + game.substring(4)
+  else
+    appid = game
+  endif
+
   custom_target(
-    game + '.desktop',
+    appid + '.desktop',
     input : 'runtime' / game + '.desktop.in',
-    output : game + '.desktop',
+    output : appid + '.desktop',
     command : [
       'env',
       'PYTHONPATH=' + meson.project_source_root(),
