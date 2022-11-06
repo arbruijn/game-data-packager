@@ -11,7 +11,7 @@ import sys
 
 scope = set()
 with open(
-    os.path.join(os.environ.getenv('GDP_BUILDDIR', 'out'), 'bash_completion'),
+    os.path.join(os.environ.get('GDP_BUILDDIR', 'out'), 'bash_completion'),
     'r',
 ) as bash:
     # keep each even line
@@ -47,7 +47,6 @@ def process(scope, distro):
             if package in scope:
                 #print("%30s %d" % (package, score))
                 result[package] = score
-        # theres is some random crap with 0 popcon in the Ubuntu file
         except ValueError:
             #print(distro,line)
             pass
@@ -55,14 +54,12 @@ def process(scope, distro):
     return result
 
 debian = process(scope, 'debian')
-ubuntu = process(scope, 'ubuntu')
 
 games = []
 for key in scope:
      games.append({
                    'name': key,
                    'debian': debian.get(key, 0),
-                   'ubuntu': ubuntu.get(key, 0),
                   })
 
 games = sorted(games, key=lambda k: (-k['debian'], k['name']))
@@ -72,4 +69,4 @@ print ('-------------------------------------------------------------------')
 for package in games:
     print('%49s %8d %8d' % (package['name'],
                             package['debian'],
-                            package['ubuntu']))
+                            0))
