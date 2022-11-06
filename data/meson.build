@@ -47,6 +47,7 @@ supported_games = [
   'drbrain1',
   'drbrain2',
   'dreamweb',
+  'duke1',
   'duke3d',
   'dune2',
   'ecoquest1',
