@@ -98,5 +98,3 @@ TODO
   if the former does not already exist?
   - we would need to be prepared to fall back to `~/.loki/ut` being a real
     directory, though
-
-* Migrate gdp-launcher.py to Gtk4

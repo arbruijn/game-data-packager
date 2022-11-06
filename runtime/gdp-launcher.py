@@ -13,7 +13,7 @@ import traceback
 
 import gi
 
-gi.require_version('Gtk', '3.0')
+gi.require_version('Gtk', '4.0')
 
 from gi.repository import (GLib, GObject)
 from gi.repository import Gtk
@@ -243,16 +243,15 @@ class FullLauncher(Launcher):
 
         self.window = Gtk.Window()
         self.window.set_default_size(600, 300)
-        self.window.connect('delete-event', Gtk.main_quit)
         self.window.set_title(self.name)
         self.window.set_icon_name(self.icon_name)
 
         self.grid = Gtk.Grid(row_spacing=6, column_spacing=6,
                 margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
-        self.window.add(self.grid)
+        self.window.set_child(self.grid)
 
-        image = Gtk.Image.new_from_icon_name(self.icon_name,
-                Gtk.IconSize.DIALOG)
+        image = Gtk.Image.new_from_icon_name(self.icon_name)
+        image.set_pixel_size(48)
         image.set_valign(Gtk.Align.START)
         self.grid.attach(image, 0, 0, 1, 1)
 
@@ -270,7 +269,7 @@ class FullLauncher(Launcher):
                 halign=Gtk.Align.END)
 
         cancel_button = Gtk.Button.new_with_label('Cancel')
-        cancel_button.connect('clicked', Gtk.main_quit)
+        cancel_button.connect('clicked', lambda _: self.window.close())
         subgrid.attach(cancel_button, 0, 0, 1, 1)
 
         self.check_box = Gtk.CheckButton.new_with_label("I'll be careful")
@@ -283,17 +282,18 @@ class FullLauncher(Launcher):
 
         self.grid.attach(subgrid, 0, 2, 2, 1)
 
-        self.window.show_all()
-
     def run_error(self, message):
         self.show_error(message)
-        Gtk.main()
+
+        context = GLib.MainContext.default()
+        while len(Gtk.Window.get_toplevels()) > 0:
+            context.iteration(True)
 
     def show_error(self, message):
         self.text_view.get_buffer().set_text(message)
         self.ok_button.set_sensitive(False)
-        self.window.show_all()
         self.check_box.hide()
+        self.window.present()
 
     def run_confirm_binary_only(self):
         self.text_view.get_buffer().set_text(
@@ -304,8 +304,11 @@ class FullLauncher(Launcher):
                 GObject.BindingFlags.SYNC_CREATE)
         self.ok_button.connect('clicked',
                 lambda _: self.__confirm_binary_only_cb())
-        self.window.show_all()
-        Gtk.main()
+        self.window.present()
+
+        context = GLib.MainContext.default()
+        while len(Gtk.Window.get_toplevels()) > 0:
+            context.iteration(True)
 
     def __confirm_binary_only_cb(self):
         try:
