@@ -51,6 +51,7 @@ foreach t : [
     ],
     protocol : 'tap',
     suite : 'lint',
+    timeout : 60,
   )
 endforeach
 
