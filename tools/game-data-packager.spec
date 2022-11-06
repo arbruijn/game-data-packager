@@ -23,7 +23,7 @@ Version:       46
 Release:       0%{?gver}
 Summary:       Installer for game data files
 License:       GPLv2 and GPLv2+
-Url:           https://wiki.debian.org/Games/GameDataPackager
+URL:           https://wiki.debian.org/Games/GameDataPackager
 %if 0%{?gitdate}
 # git archive --prefix=game-data-packager-44/ --format tar.gz master > ../rpmbuild/SOURCES/game-data-packager-`date +%Y%m%d`.tar.gz
 Source:        game-data-packager-%{gitdate}.tar.gz
@@ -31,6 +31,8 @@ Source:        game-data-packager-%{gitdate}.tar.gz
 Source:        http://http.debian.net/debian/pool/contrib/g/game-data-packager/game-data-packager_%{version}.tar.xz
 %endif
 BuildArch:     noarch
+BuildRequires: meson
+BuildRequires: desktop-file-utils
 BuildRequires: ImageMagick
 BuildRequires: inkscape
 BuildRequires: python3
@@ -92,36 +94,37 @@ The following games currently require this package:
 %autosetup
 
 %build
-%configure
-make %{?_smp_mflags}
+%meson
+%meson_build
 
 %check
 make check
 
 %install
-make DESTDIR=$RPM_BUILD_ROOT bindir=/usr/bin datadir=/usr/share install
-find $RPM_BUILD_ROOT/usr/share/game-data-packager/game_data_packager -name '*.py' -exec chmod 755 {} \;
+%meson_install
+find %{buildroot}%{_datadir}/game-data-packager/game_data_packager -name '*.py' -exec chmod 755 {} \;
 #E: python-bytecode-inconsistent-mtime
-python3 -m compileall $RPM_BUILD_ROOT/usr/share/game-data-packager/game_data_packager/version.py
-find $RPM_BUILD_ROOT/etc/game-data-packager -empty -exec sh -c "echo '# we need more mirrors' > {}" \;
-rm -rvf $RPM_BUILD_ROOT/etc/apparmor.d
+python3 -m compileall %{buildroot}%{_datadir}/game-data-packager/game_data_packager/version.py
+find %{buildroot}%{_sysconfdir}/game-data-packager -empty -exec sh -c "echo '# we need more mirrors' > {}" \;
+rm -rvf %{buildroot}%{_sysconfdir}/apparmor.d
 
 %files
 %doc doc/adding_a_game.mdwn
 %{_mandir}/man6/game-data-packager.*
 %{_mandir}/fr/man6/game-data-packager.*
-%config(noreplace) %attr(644, root, root) /etc/game-data-packager.conf
-%config(noreplace) %attr(644, root, root) /etc/game-data-packager/*
-/usr/bin/game-data-packager
-/usr/share/bash-completion/completions/game-data-packager
-/usr/share/game-data-packager
+%dir %{_sysconfdir}/game-data-packager/
+%config(noreplace) %{_sysconfdir}/game-data-packager.conf
+%config(noreplace) %{_sysconfdir}/game-data-packager/*
+%{_bindir}/game-data-packager
+%{_datadir}/bash-completion/completions/game-data-packager
+%{_datadir}/game-data-packager
 %license COPYING
 
 %files -n runtime
 %{_mandir}/man6/doom2-masterlevels.*
-/usr/bin/doom2-masterlevels
-/usr/share/applications/net.debian.game_data_packager.doom2_masterlevels.desktop
-/usr/share/pixmaps/doom2-masterlevels.png
+%{_bindir}/doom2-masterlevels
+%{_datadir}/applications/net.debian.game_data_packager.doom2_masterlevels.desktop
+%{_datadir}/pixmaps/doom2-masterlevels.png
 /usr/share/game-data-packager-runtime
 %license COPYING
 
