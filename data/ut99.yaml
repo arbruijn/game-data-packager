@@ -67,7 +67,7 @@ packages:
     install_to: usr/lib/ut99
     version: "469c"
     depends:
-      - game-data-packager-runtime (>= 69~)
+      - game-data-packager-runtime (>= 70~)
       - libbsd.so.0
       - libc.so.6
       - libmpg123.so.0
