@@ -8,8 +8,6 @@
 # SuSE version now at:
 # https://build.opensuse.org/package/view_file/games:tools/game-data-packager/game-data-packager.spec
 
-# This is a preliminary version for Mageia
-
 #define gitdate 20160112
 # git log --oneline -1
 %define gitversion 50f64b6
@@ -71,7 +69,7 @@ data which cannot be distributed (such as commercial game data).
 Summary: Launchers for games supported by game-data-packager
 Requires: python3-gobject-base
 Requires: gobject-introspection
-Requires: gtk
+Requires: gtk4
 Obsoletes: game-data-packager-doom2-masterlevels
 %description -n runtime
 Various games are divided into two logical parts: engine

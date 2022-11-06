@@ -30,7 +30,7 @@ else:
     DIR = '/usr/share/games/doom'
 
 if os.path.isfile('/etc/redhat-release'):
-    depedencies = 'python3-gobject-base and gobject-introspection\n  (already pulled-in by this .rpm)'
+    depedencies = 'gtk4, python3-gobject-base and gobject-introspection\n  (already pulled-in by this .rpm)'
     command = 'dnf install prboom-plus'
 else:
     depedencies = 'python3-gi and gir1.2-gtk-4.0'
