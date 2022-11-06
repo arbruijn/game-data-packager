@@ -62,7 +62,7 @@ packages:
       - "duplicate-font-file also in (fonts-open-sans) [usr/share/games/ut99/System/Fonts/OpenSans-Regular.ttf]"
       - "duplicate-font-file also in (fonts-croscore) [usr/share/games/ut99/System/Fonts/Tinos-Regular.ttf]"
 
-  ut99?i386:
+  ut99:
     architecture: i386
     install_to: usr/lib/ut99
     version: "469c"
@@ -90,35 +90,6 @@ packages:
     lintian_overrides:
       - "hardening-no-pie [usr/lib/ut99/System/*]"
       - "specific-address-in-shared-library [usr/lib/ut99/System/*]"
-
-  ut99?amd64:
-    architecture: amd64
-    install_to: usr/lib/ut99
-    version: "469c"
-    depends:
-      - game-data-packager-runtime (>= 69~)
-      - libbsd.so.0
-      - libc.so.6
-      - libmpg123.so.0
-      - libopenal.so.1
-      - libSDL2-2.0.so.0
-      - libSDL2_ttf-2.0.so.0
-      - libvorbisfile.so.3
-      - libxmp.so.4
-      - ut99-data
-    install:
-      - required amd64 binaries in 469c
-    symlinks:
-      $install_to/System/: $install_to/System64/
-      $install_to/System64/libmpg123.so: $prefix/lib/x86_64-linux-gnu/libmpg123.so.0
-      # FIXME: ideally $gbpdatadir/gdp-launcher or something, but that
-      # would require gdp to be aware of where it was going to be installed
-      $bindir/ut99:
-        $assets/game-data-packager-runtime/gdp-launcher
-      $prefix/share/applications/ut99.desktop:
-        $assets/game-data-packager-runtime/ut99.desktop
-    lintian_overrides:
-      - "hardening-no-pie [usr/lib/ut99/System64/*]"
 
 files:
   ut:
