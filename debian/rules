@@ -59,9 +59,6 @@ override_dh_install:
 	dh_apparmor -pquake4 --profile-name=usr.lib.quake4.quake4.x86
 	dh_apparmor -pquake4-server --profile-name=usr.lib.quake4.q4ded.x86
 
-override_dh_missing:
-	dh_missing --fail-missing
-
 override_dh_installdocs:
 	dh_installdocs -XTODO
 
