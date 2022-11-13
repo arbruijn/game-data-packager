@@ -2120,8 +2120,9 @@ class PackagingTask(object):
             if not self.check_complete(package, log=True):
                 raise SystemExit(1)
 
+            package.name = package.name.split("?")[0]
             per_package_dir = os.path.join(self.get_workdir(),
-                    '%s.d' % package.name)
+                    '%s_%s.d' % (package.name, package.architecture))
             destdir = os.path.join(per_package_dir, 'DESTDIR')
             self.fill_dest_dir(package, destdir)
 
