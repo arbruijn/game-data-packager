@@ -1,15 +1,34 @@
 game-data-packager (70) UNRELEASED; urgency=medium
 
   * New games:
+    - Duke Nukem 1 [adetiste]
     - Heroes of Might and Magic II [Anatoliy Gunya]
   * New versions:
-    - Commander Keen Series: Add GOG version [Adam Robinson]
+    - Commander Keen series: GOG version [Adam Robinson]
+    - Master of Orion: Steam URL [Adam Robinson]
+    - Phantasmagoria 2: French version [Sébastien Noel]
+    - Ultima IV: GOG URL [Adam Robinson]
   * Bug fixes:
-    - Doom2 MasterLevels: fix TryExec location [Sébastien Noel]
+    - Doom 2 Master Levels: Fix TryExec location [Sébastien Noel]
+    - Spear of Destiny: Use smcv's mirror [adetiste]
+    - all Steam games: Find more Steam locations [adetiste]
+    - build: Increase timeout for pyflakes [adetiste]
   * Internal changes:
-    - Port Doom2 MasterLevels to Gtk4 [Sébastien Noel]
+    - Migrate GUI launchers from GTK 3 to GTK 4 [Sébastien Noel]
+    - Remove support for popcon.ubuntu.com which is no longer operational
+      [adetiste]
+  * Debian packaging:
+    - Suggest pkexec, to install the generated package [adetiste]
+    - Don't use dh_missing --fail-missing, it is now the default [adetiste]
+    - Silence some Lintian false-positives [adetiste, smcv]
+    - Clean up obsolete alternative dependencies [adetiste]
+    - Remove an obsolete maintscript entry [adetiste]
+    - Build-Depend on dbus-daemon instead of dbus [smcv]
+    - Standards-Version: 4.6.1 (no changes required) [smcv]
+  * RPM packaging:
+    - Merge changes from RPMFusion [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 14 Mar 2022 11:37:11 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 13 Nov 2022 21:21:41 +0000
 
 game-data-packager (69) unstable; urgency=medium
 
