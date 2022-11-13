@@ -402,6 +402,14 @@ class Launcher:
                         logger.info('Symlinking %s -> %s', f, target)
                         os.symlink(f, target)
 
+            for dirpath, dirnames, filenames in os.walk(base_subdir):
+                for filename in filenames:
+                    f = os.path.join(dirpath, filename)
+
+                    if not os.path.exists(f):
+                        logger.info('Removing dangling symlink %s', f)
+                        os.remove(f)
+
         if self.working_directory is not None:
             os.chdir(self.working_directory)
 
