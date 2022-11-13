@@ -25,6 +25,11 @@ from gdp_launcher_base import (
 
 logger = logging.getLogger('game-data-packager.launcher')
 
+if os.environ.get('GDP_DEBUG'):
+    logger.setLevel(logging.DEBUG)
+else:
+    logger.setLevel(logging.INFO)
+
 class IniEditor:
     def __init__(self, edits):
         self.lines = []
