@@ -3333,7 +3333,7 @@ groups:
   archives:
     group_members: |
       83852     1cae557cddd242a8e7e06cd9f30f9c6d DE.umod
-      70169197  800857a97f8f0f7adda927eafd74adfb OldUnreal-UTPatch469c.tar.gz
+      92130017  525aa8b457e3fb443b957358112d5dc3 OldUnreal-UTPatch469c.tar.gz
       70169197  800857a97f8f0f7adda927eafd74adfb OldUnreal-UTPatch469b-Linux.tar.bz2
       37428662  387607551d41d2dfbce57564bb4b7cfa UTBonusPack.umod
       14487626  e79b05b8a302593b53721e2a4295c6c0 UTBonusPack.zip
