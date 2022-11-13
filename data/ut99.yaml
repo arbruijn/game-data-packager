@@ -209,6 +209,28 @@ files:
       - required i386 binaries in 469c
       - required assets in 469c
 
+  # TODO: You would think this contains all of 'required assets in 469c',
+  # but it does not
+  #
+  # OldUnreal-UTPatch469c-Linux-amd64.tar.bz2:
+  #   download: https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469c/OldUnreal-UTPatch469c-Linux-amd64.tar.bz2
+  #   unpack:
+  #     format: tar.bz2
+  #   provides:
+  #     - required amd64 binaries in 469c
+  #     - required assets in 469c
+
+  # TODO: You would think this contains all of 'required assets in 469c',
+  # but it does not
+  #
+  # OldUnreal-UTPatch469c-Linux-x86.tar.bz2:
+  #   download: https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469c/OldUnreal-UTPatch469c-Linux-x86.tar.bz2
+  #   unpack:
+  #     format: tar.bz2
+  #   provides:
+  #     - required i386 binaries in 469c
+  #     - required assets in 469c
+
   OpenGL.ini.tar.gz?436Linux:
     unpack:
       format: tar.gz
@@ -3334,6 +3356,8 @@ groups:
     group_members: |
       83852     1cae557cddd242a8e7e06cd9f30f9c6d DE.umod
       92130017  525aa8b457e3fb443b957358112d5dc3 OldUnreal-UTPatch469c.tar.gz
+      #72370607  6cd032e70460b1393d9514ffe81dcb1a OldUnreal-UTPatch469c-Linux-amd64.tar.bz2
+      #72310032  7606779ea14faafe0dab98e0ac4b6a5f OldUnreal-UTPatch469c-Linux-x86.tar.bz2
       70169197  800857a97f8f0f7adda927eafd74adfb OldUnreal-UTPatch469b-Linux.tar.bz2
       37428662  387607551d41d2dfbce57564bb4b7cfa UTBonusPack.umod
       14487626  e79b05b8a302593b53721e2a4295c6c0 UTBonusPack.zip
@@ -3503,6 +3527,8 @@ sha1sums: |
   08335bd97e3c767ec00b34a79e090be909bdba6b Music/utmenu23.umx
   #45d1e86ea0059e357636021d4fc5fd8db5b22f45 NetGamesUSA.com.tar.gz?436Linux
   #b3ac969aad5e44e2d54a5107883973b4d359794d OldUnreal-UTPatch469b-Linux-x86.tar.bz2 
+  #8b0de89040c9e31890992996265987598e8ba348 OldUnreal-UTPatch469c-Linux-amd64.tar.bz2
+  #393bdf2574ea31411819d3522f250bf5970415b8 OldUnreal-UTPatch469c-Linux-x86.tar.bz2
   a86388cd99ff573e1fdbe2e3a58a00c3cf87241c OldUnreal-UTPatch469c.tar.gz
   55d394f95a2f1911a24c1c5b965616e52309bb7b OpenGL.ini.tar.gz?436Linux
   fd38880aef6f844362cea25a57a396f823decf67 README?436Linux
@@ -5901,6 +5927,8 @@ sha256sums: |
   81f5db4632c714d2e9c2de221b1993aa488bcdd6859988f1fe56d683dfb9182a Music/utmenu23.umx
   #8cc092abd7193e5d1de28d79f8ecdfc2516619820f25a129c7fb9a60ed7fdd3b NetGamesUSA.com.tar.gz?436Linux
   #99b0832dfa5e8122b79c05b0d3cd22a277e36b865a1079941ee62c986cd92c1f OldUnreal-UTPatch469b-Linux-x86.tar.bz2
+  #4c99bde06d26b724f14471d374d4d6105dbdc98c56ec2a40af3fa541956eeed9 OldUnreal-UTPatch469c-Linux-amd64.tar.bz2
+  #30978800c100e8c5a20fbc66a04b9e12f843424b3a811b04e6fb8e1b6b5d6543 OldUnreal-UTPatch469c-Linux-x86.tar.bz2
   44821a9b9cb8de12199ff1339e17bc16dc07b20985968f2546c1831f91e3f98c OldUnreal-UTPatch469c.tar.gz
   4f8a7ef9b756beaada7c7ae18d3c6195b90468ed3a243cac741104901755effe OpenGL.ini.tar.gz?436Linux
   47212d1a101760abc59cd8ab26a576117787e0f6c38262f62312e8d9bd0d803b README?436Linux
