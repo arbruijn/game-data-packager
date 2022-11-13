@@ -211,13 +211,13 @@ class FullLauncher(Launcher):
                     newline=details.get('newline', '\n')) as writer:
                 editor.save(writer)
 
-        super(FullLauncher, self).exec_game()
+        super().exec_game()
 
     def write_confirm_binary_only_stamp(self):
         open(self.warning_stamp, 'a').close()
 
     def __init__(self):
-        super(FullLauncher, self).__init__()
+        super().__init__()
 
         # Migrate old directories to new, e.g. ~/.loki/ut -> ~/.utpg
         for old in self.old_dot_directories:
@@ -320,4 +320,3 @@ class FullLauncher(Launcher):
 if __name__ == '__main__':
     logging.basicConfig()
     FullLauncher().main()
-
