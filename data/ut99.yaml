@@ -197,6 +197,10 @@ files:
       - superseded assets in 469b
 
   OldUnreal-UTPatch469c.tar.gz:
+    look_for:
+      - OldUnreal-UTPatch469c.tar.gz
+      - UnrealTournamentPatches-469c.tar.gz
+      - v469c.tar.gz
     download: https://github.com/OldUnreal/UnrealTournamentPatches/archive/refs/tags/v469c.tar.gz
     unpack:
       format: tar.gz
