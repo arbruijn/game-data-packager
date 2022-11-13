@@ -3,4 +3,4 @@ quake-server binary: debian-news-entry-has-unknown-version *
 # verbatim quote
 quake-server binary: spelling-error-in-copyright ment meant
 # it's "update-rc.d disable" not "update-rc.d defaults"
-quake-server binary: preinst-calls-updaterc.d quake-server disable [preinst:16]
+quake-server binary: preinst-calls-updaterc.d quake-server disable *
