@@ -30,6 +30,8 @@ packages:
     version: "469c"
     depends:
       - unreal-ut99-shared-data
+    breaks:
+      - deb: ut99 (<< 469c)
     doc:
       - documentation in GOTY
       - other documentation
@@ -76,7 +78,7 @@ packages:
       - libSDL2_ttf-2.0.so.0
       - libvorbisfile.so.3
       - libxmp.so.4
-      - ut99-data
+      - ut99-data (>= 469c)
     install:
       - required i386 binaries in 469c
     symlinks:
