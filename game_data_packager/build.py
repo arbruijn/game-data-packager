@@ -1342,6 +1342,10 @@ class PackagingTask(object):
         pass
 
     def fill_dest_dir(self, package, destdir):
+        install_to = self.packaging.substitute(
+            package.install_to,
+            package.name,
+        )
         pkgdocdir = self.packaging.substitute('$pkgdocdir', package.name)
         dest_pkgdocdir = os.path.join(destdir, pkgdocdir.strip('/'))
         mkdir_p(dest_pkgdocdir)
@@ -1378,14 +1382,20 @@ class PackagingTask(object):
             with TemporaryUmask(0o22):
                 logger.debug('Found %s at %s', wanted.name, copy_from)
 
-                install_to = self.packaging.substitute(package.install_to,
-                        package.name)
+                if wanted.install_to is None:
+                    file_install_to = install_to
+                else:
+                    file_install_to = self.packaging.substitute(
+                        wanted.install_to,
+                        package.name,
+                        install_to=install_to,
+                    )
 
-                if wanted.install_to is not None:
-                    install_to = self.packaging.substitute(wanted.install_to,
-                            package.name, install_to=install_to)
-
-                copy_to = os.path.join(destdir, install_to.strip('/'), install_as)
+                copy_to = os.path.join(
+                    destdir,
+                    file_install_to.strip('/'),
+                    install_as,
+                )
                 assert copy_to.startswith(destdir + '/'), (copy_to, destdir)
                 copy_to_dir = os.path.dirname(copy_to)
                 logger.debug('Copying to %s', copy_to)
@@ -1401,11 +1411,8 @@ class PackagingTask(object):
                 else:
                     os.chmod(copy_to, 0o644)
 
-                fullname = os.path.join(install_to, install_as).strip('/')
+                fullname = os.path.join(file_install_to, install_as).strip('/')
                 self.package_md5sums.setdefault(package.name, {})[fullname] = md5
-
-        install_to = self.packaging.substitute(package.install_to,
-                package.name)
 
         for symlink, real_file in package.symlinks.items():
             symlink = self.packaging.substitute(symlink, package.name,
