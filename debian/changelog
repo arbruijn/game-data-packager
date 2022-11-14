@@ -8,6 +8,8 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Master of Orion: Steam URL [Adam Robinson]
     - Phantasmagoria 2: French version [Sébastien Noel]
     - Ultima IV: GOG URL [Adam Robinson]
+    - Unreal Tournament (1999): update to version 469c
+      [Sébastien Noel, smcv]
   * Bug fixes:
     - Doom 2 Master Levels: Fix TryExec location [Sébastien Noel]
     - Spear of Destiny: Use smcv's mirror [adetiste]
@@ -15,6 +17,8 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - build: Increase timeout for pyflakes [adetiste]
   * Internal changes:
     - Migrate GUI launchers from GTK 3 to GTK 4 [Sébastien Noel]
+    - Better support for games with proprietary binaries available for
+      more than one architecture [smcv]
     - Remove support for popcon.ubuntu.com which is no longer operational
       [adetiste]
   * Debian packaging:
