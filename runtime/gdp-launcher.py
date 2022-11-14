@@ -164,6 +164,40 @@ class FullLauncher(Launcher):
             with suppress(FileExistsError):
                 os.symlink('System', dest)
 
+            if self.expand_tokens['UT99System'] == 'System64':
+                libdirs = [
+                    '/usr/lib/x86_64-linux-gnu',
+                    '/usr/lib64',
+                    '/usr/lib',
+                ]
+            else:
+                libdirs = [
+                    '/usr/lib/i386-linux-gnu',
+                    '/usr/lib32',
+                    '/usr/lib',
+                ]
+
+            os.makedirs(
+                os.path.join(self.dot_directory, 'System'),
+                exist_ok=True,
+            )
+
+            for d in libdirs:
+                f = os.path.join(d, 'libmpg123.so.0')
+
+                if os.path.exists(f):
+                    dest = os.path.join(
+                        self.dot_directory,
+                        'System',
+                        'libmpg123.so',
+                    )
+
+                    with suppress(FileNotFoundError):
+                        os.remove(dest)
+
+                    os.symlink(f, dest)
+                    break
+
         # Edit before copying, so that we can detect whether this is
         # the first run or not
         for ini, details in self.data.get('edit_unreal_ini', {}).items():

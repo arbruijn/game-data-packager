@@ -82,7 +82,6 @@ packages:
     install:
       - required i386 binaries in 469c
     symlinks:
-      $install_to/System/libmpg123.so: $prefix/lib/i386-linux-gnu/libmpg123.so.0
       # FIXME: ideally $gbpdatadir/gdp-launcher or something, but that
       # would require gdp to be aware of where it was going to be installed
       $bindir/ut99:
