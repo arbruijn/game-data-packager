@@ -251,10 +251,17 @@ class DebPackaging(PackagingSystem):
 
         if package.architecture == 'all':
             control['Architecture'] = 'all'
-            control['Multi-Arch'] = 'foreign'
+            if package.multi_arch is None:
+                control['Multi-Arch'] = 'foreign'
         else:
             control['Architecture'] = self.get_architecture(
                     package.architecture)
+
+        if (
+            package.multi_arch is not None
+            and package.multi_arch != 'no'
+        ):
+            control['Multi-Arch'] = package.multi_arch
 
         dep = dict()
 

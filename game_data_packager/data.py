@@ -525,6 +525,7 @@ class Package(object):
         self.demo_for = set()
         self._better_versions = set()
         self.expansion_for = None
+        self.multi_arch = None
         # use this for games with demo_for/better_version/provides
         self.mutually_exclusive = False
         # expansion for a package outside of this yaml file;
@@ -667,6 +668,7 @@ class Package(object):
                 'lintian_overrides',
                 'long_description',
                 'longname',
+                'multi_arch',
                 'mutually_exclusive',
                 'origin',
                 'rip_cd',
@@ -1029,6 +1031,7 @@ class Package(object):
                 'expansion_for',
                 'expansion_for_ext',
                 'longname',
+                'multi_arch',
                 'short_description',
                 'url_misc',
                 'wiki',
