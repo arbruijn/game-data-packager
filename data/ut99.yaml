@@ -12,7 +12,7 @@ genre: First-person shooter
 wikibase: http://liandri.beyondunreal.com/
 wiki: Unreal_Tournament
 compress_deb: [-Zgzip, -z4]
-binary_executables: i386
+binary_executables: amd64 i386
 gog:
   url: unreal_tournament_goty
 
@@ -65,9 +65,26 @@ packages:
       - "duplicate-font-file also in (fonts-croscore) [usr/share/games/ut99/System/Fonts/Tinos-Regular.ttf]"
 
   ut99:
-    architecture: i386
+    empty: true
+    version: "469c"
+    depends:
+      - game-data-packager-runtime (>= 70~)
+      - ut99-bin (>= 469c)
+      - ut99-data (>= 469c)
+    symlinks:
+      # FIXME: ideally $gbpdatadir/gdp-launcher or something, but that
+      # would require gdp to be aware of where it was going to be installed
+      $bindir/ut99:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/ut99.desktop:
+        $assets/game-data-packager-runtime/ut99.desktop
+
+  ut99-bin:
+    architecture: amd64 i386
+    multi_arch: same
     install_to: usr/lib/ut99
     version: "469c"
+    replaces: 'ut99 (<< 469c)'
     depends:
       - game-data-packager-runtime (>= 70~)
       - libbsd.so.0
@@ -80,17 +97,11 @@ packages:
       - libxmp.so.4
       - ut99-data (>= 469c)
     install:
+      - required amd64 binaries in 469c
       - required i386 binaries in 469c
-    symlinks:
-      # FIXME: ideally $gbpdatadir/gdp-launcher or something, but that
-      # would require gdp to be aware of where it was going to be installed
-      $bindir/ut99:
-        $assets/game-data-packager-runtime/gdp-launcher
-      $prefix/share/applications/ut99.desktop:
-        $assets/game-data-packager-runtime/ut99.desktop
     lintian_overrides:
-      - "hardening-no-pie [usr/lib/ut99/System/*]"
-      - "specific-address-in-shared-library [usr/lib/ut99/System/*]"
+      - "hardening-no-pie [usr/lib/ut99/System*]"
+      - "specific-address-in-shared-library [usr/lib/ut99/System*]"
 
 files:
   ut:
