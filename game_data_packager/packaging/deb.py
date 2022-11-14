@@ -57,8 +57,8 @@ class DebPackaging(PackagingSystem):
             'libjpeg.so.62': 'libjpeg62-turbo | libjpeg62',
     }
 
-    def __init__(self):
-        super(DebPackaging, self).__init__()
+    def __init__(self, architecture=None):
+        super(DebPackaging, self).__init__(architecture=architecture)
         self.__installed = None
         self.__available = None
         self._contexts = ('deb', 'generic')
@@ -431,5 +431,5 @@ class DebPackaging(PackagingSystem):
         rm_rf(destdir)
         return outfile
 
-def get_packaging_system(distro=None):
-    return DebPackaging()
+def get_packaging_system(distro=None, architecture=None):
+    return DebPackaging(architecture=architecture)

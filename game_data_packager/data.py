@@ -175,6 +175,7 @@ class WantedFile(HashedFile):
     def __init__(self, name):
         super(WantedFile, self).__init__(name)
         self.alternatives = []
+        self.architecture = 'all'
         self.doc = False
         self._distinctive_name = None
         self.distinctive_size = False
@@ -333,8 +334,14 @@ class WantedFile(HashedFile):
             if getattr(self, k):
                 ret[k] = True
 
-        if self.install_as != self.filename:
-            ret['install_as'] = self.install_as
+        for k, default in (
+            ('architecture', 'all'),
+            ('install_as', self.filename),
+        ):
+            v = getattr(self, k)
+
+            if v != default:
+                ret[k] = v
 
         for k in (
                 'distinctive_name',
@@ -433,8 +440,14 @@ yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
 
 class FileGroup:
     RECURSIVELY_APPLIED = (
-        'doc', 'executable', 'ignorable', 'install_to', 'license',
-        'unsuitable', 'distinctive_name',
+        'architecture',
+        'distinctive_name',
+        'doc',
+        'executable',
+        'ignorable',
+        'install_to',
+        'license',
+        'unsuitable',
     )
 
     def __init__(self, name):

@@ -29,9 +29,15 @@ class RpmPackaging(PackagingSystem):
                   'i386': 'i686',
                   'amd64': 'x86_64',
                   }
+    ARCH_ENCODE = {
+        'noarch': 'all',
+        'i586': 'i386',
+        'i686': 'i386',
+        'x86_64': 'amd64',
+    }
 
-    def __init__(self, distro=None):
-        super(RpmPackaging, self).__init__()
+    def __init__(self, distro=None, architecture=None):
+        super(RpmPackaging, self).__init__(architecture=architecture)
         self.distro = distro
         if distro is None or distro == 'generic':
             self._contexts = ('rpm', 'generic')

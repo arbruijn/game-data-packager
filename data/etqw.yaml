@@ -232,7 +232,9 @@ groups:
   patch 1.4 to 1.5 - korean: |
     18370     64087e994c9443d32571052d525a9fde base/zpak_korean003.pk4
 
-  patch 1.4 to 1.5 - binaries: |
+  patch 1.4 to 1.5 - binaries:
+   architecture: i386
+   group_members: |
     6864248   b6d438f3e3a291750c3920bcfd4cc3b6 etqw-rthread.x86
     1711273   03a75abb587426609f3e4fe1b45da16e libSDL-1.2.id.so.0
     6874536   458c0fa77a6dcfb41bba6cb4e3ee00ef etqw.x86
@@ -261,7 +263,9 @@ groups:
     4353      b089b58d837a2d963af73b9c47514c0e copyrights.txt
     13813     83e4cafd265368b351e068afdcb39a46 EULA.txt
 
-  patch 1.5 Punkbuster binaries: |
+  patch 1.5 Punkbuster binaries:
+   architecture: i386
+   group_members: |
     29264     e94327dd4327905e06b8adfb5f707dde pb/pbag.so
     29264     e94327dd4327905e06b8adfb5f707dde pb/pbags.so
     1246820   8329ce42a59856769cbd8726c5a55c8b pb/pbcl.so

@@ -976,8 +976,22 @@ class GameData(object):
             packages_might_install[package.name] = might_install
 
             no_packaging = NoPackaging()
+            supported_archs = package.architecture.split()
 
             for wanted in (package.install_files | package.optional_files):
+                if (
+                    wanted.architecture != 'all'
+                    and package.architecture != 'any'
+                    and wanted.architecture not in supported_archs
+                ):
+                    raise AssertionError(
+                        'Cannot include Architecture: {} file "{}" in '
+                        'Architecture: {} package "{}"'.format(
+                            wanted.architecture, wanted.name,
+                            ','.join(supported_archs), package.name,
+                        )
+                    )
+
                 install_as = wanted.install_as
                 install_to = no_packaging.substitute(package.install_to,
                         package.name)

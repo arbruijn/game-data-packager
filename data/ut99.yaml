@@ -863,6 +863,7 @@ groups:
       _         _                                System/UnrealEd.int?gold
 
   outdated binaries in 436 Linux installer data:
+    architecture: i386
     group_members: |
       # These files are old, we don't have a patch that supersedes them
       # but they are of no use on modern system
@@ -903,6 +904,7 @@ groups:
       91336     42a96a4549783cb8e33215bdc2e3baa7 System/ut-bin?436Linux-goty
 
   outdated binaries in 451:
+    architecture: i386
     group_members: |
       # These files are old, we don't have a patch that supersedes them
       # but they are of no use on modern system
@@ -911,6 +913,7 @@ groups:
       136232    d0949c26760d398c8d3169f89116b81f System/SDLGLDrv.so?451
 
   superseded binaries in 451:
+    architecture: i386
     group_members: |
       1406844   522154c5c551de4cda673f9b75cae109 System/Core.so?451
       2137508   941569b679a5a40cb9e0226dc1b21700 System/Editor.so?451
@@ -926,6 +929,7 @@ groups:
       127816    c6760ea0a523eca834fbbc008ae89671 System/ut-bin?451
 
   superseded binaries in 469b:
+    architecture: i386
     group_members: |
       1696952   f940de560dbe9c14eb4ba6fd47de6a90 System/ALAudio.so?469b
       178664    574020de7c35cceffc6993b5977cc195 System/Cluster.so?469b
@@ -946,6 +950,7 @@ groups:
       748000    0b4701eae6085104e2414b9a5ca1c7cc System/XOpenGLDrv.so?469b
 
   required i386 binaries in 469c:
+    architecture: i386
     group_members: |
       1529920   aa0483ceb6a05975fe0685205754080e System/ALAudio.so?469c
       182752    66a9006d34b4ee1e10309af521897c50 System/Cluster.so?469c
@@ -967,6 +972,7 @@ groups:
       14399     3c35c896ac1f03061ebc6d5ccd33b30e System/Packages.md5?469c
 
   required amd64 binaries in 469c:
+    architecture: amd64
     group_members: |
       1510648   3cb2ef19f00e0a0a833e2ae8dc113cb5 System64/ALAudio.so?469c
       188432    e17b20667345700216a8446b24855327 System64/Cluster.so?469c

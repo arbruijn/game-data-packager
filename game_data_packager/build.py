@@ -196,6 +196,10 @@ class PackagingTask(object):
         self.downloader = None
         self.game.load_file_data()
 
+        # Map from package that is not Architecture: all to dpkg architecture
+        # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
+        self.package_architectures = {}
+
     def __del__(self):
         self.__exit__(None, None, None)
 
@@ -533,9 +537,40 @@ class PackagingTask(object):
                 return FillResult.DEACTIVATED
 
         logger.debug('trying to fill any gaps for %s', package.name)
+        package_arch = self.package_architectures.get(package.name, 'all')
 
-        # this is redundant, it's only done to get the debug messages first
+        if package.architecture == 'all':
+            package_arch = 'all'
+        elif package.architecture == 'any':
+            package_arch = self.packaging.get_architecture()
+            self.package_architectures[package.name] = package_arch
+        else:
+            archs = package.architecture.split()
+            package_arch = self.packaging.get_architecture(
+                package.architecture,
+            )
+            if package_arch in archs:
+                self.package_architectures[package.name] = package_arch
+            else:
+                logger.warning('cannot produce "%s" on architecture %s',
+                    package.name,
+                    package_arch,
+                )
+                return FillResult.DEACTIVATED
+
         for wanted in package.install_files:
+            if (
+                wanted.architecture != 'all'
+                and wanted.architecture != package_arch
+            ):
+                logger.debug(
+                    '%s (arch:%s) not relevant for package %s (arch:%s)',
+                    wanted.name, wanted.architecture,
+                    package.name, package_arch,
+                )
+                self.file_status[wanted.name] = FillResult.DEACTIVATED
+                continue
+
             if wanted.name not in self.found:
                 for alt in wanted.alternatives:
                     if alt in self.found:
@@ -623,6 +658,9 @@ class PackagingTask(object):
         multi_provider = list()
         unimportant = list()
         for wanted in (package.install_files | package.optional_files):
+            if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
+                continue
+
             if wanted.doc:
                 unimportant.append(wanted)
             elif len(self.game.providers.get(wanted.name,[])) == 1:
@@ -631,6 +669,9 @@ class PackagingTask(object):
                 multi_provider.append(wanted)
 
         for wanted in unique_provider + multi_provider + unimportant:
+            if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
+                continue
+
             if wanted.name not in self.found:
                 # updates file_status as a side-effect
                 self.fill_gap(package, wanted,
@@ -645,6 +686,9 @@ class PackagingTask(object):
                 result &= self.file_status[wanted.name]
 
         for wanted in package.install_files:
+            if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
+                continue
+
             if wanted.name not in self.found:
                 for alt in wanted.alternatives:
                     if alt in self.found:
@@ -1194,6 +1238,9 @@ class PackagingTask(object):
         # Got everything?
         complete = True
         for wanted in package.install_files:
+            if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
+                continue
+
             if wanted.name in self.found:
                 continue
 
@@ -1354,8 +1401,15 @@ class PackagingTask(object):
 
         self.__check_component(package)
         self.fill_docs(package, destdir, pkgdocdir)
+        package_arch = self.package_architectures.get(package.name, 'all')
 
         for wanted in (package.install_files | package.optional_files):
+            if (
+                wanted.architecture != 'all'
+                and wanted.architecture != package_arch
+            ):
+                continue
+
             install_as = wanted.install_as
 
             if wanted.name in self.found:
@@ -1914,21 +1968,6 @@ class PackagingTask(object):
                 else:
                     raise NoPackagesPossible()
 
-        # copy the set so we can alter the original while iterating
-        for package in set(possible):
-            if package.architecture == 'all':
-                continue
-            elif package.architecture == 'any':
-                # we'll need this later, cache it
-                self.packaging.get_architecture()
-            else:
-                archs = package.architecture.split()
-                arch = self.packaging.get_architecture(package.architecture)
-                if arch not in archs:
-                    logger.warning('cannot produce "%s" on architecture %s',
-                            package.name, arch)
-                    possible.discard(package)
-
         for package in set(possible):
             build_depends = self.packaging.merge_relations(package, 'build_depends')
             for tool in build_depends:
@@ -2128,8 +2167,13 @@ class PackagingTask(object):
                 raise SystemExit(1)
 
             package.name = package.name.split("?")[0]
-            per_package_dir = os.path.join(self.get_workdir(),
-                    '%s_%s.d' % (package.name, package.architecture))
+            per_package_dir = os.path.join(
+                self.get_workdir(),
+                '%s_%s.d' % (
+                    package.name,
+                    self.package_architectures.get(package.name, 'all'),
+                )
+            )
             destdir = os.path.join(per_package_dir, 'DESTDIR')
             self.fill_dest_dir(package, destdir)
 

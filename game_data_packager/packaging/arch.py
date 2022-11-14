@@ -35,9 +35,14 @@ class ArchPackaging(PackagingSystem):
                   'amd64': 'x86_64',
                   'i386': 'i686',
                   }
+    ARCH_ENCODE = {
+        'any': 'all',
+        'x86_64': 'amd64',
+        'i686': 'i386',
+    }
 
-    def __init__(self):
-        super(ArchPackaging, self).__init__()
+    def __init__(self, architecture=None):
+        super(ArchPackaging, self).__init__(architecture=architecture)
         self._contexts = ('arch', 'generic')
 
     def read_architecture(self):
@@ -194,5 +199,5 @@ class ArchPackaging(PackagingSystem):
         rm_rf(destdir)
         return outfile
 
-def get_packaging_system(distro=None):
-    return ArchPackaging()
+def get_packaging_system(distro=None, architecture=None):
+    return ArchPackaging(architecture=architecture)

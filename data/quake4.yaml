@@ -230,14 +230,18 @@ groups:
     50732     639a05fb3b1f36429435448cb669392c pb/htm/wa001307.htm
     431852    dd46e28ea9ac24ba28e26cf5aa43c85a pb/htm/wc001095.htm
 
-  patch 1.4.2 Punkbuster binaries: |
+  patch 1.4.2 Punkbuster binaries:
+   architecture: i386
+   group_members: |
     29136     5d6d0943e63ba9a7b1aafd07cb7d6b88 pb/pbag.so
     29136     5d6d0943e63ba9a7b1aafd07cb7d6b88 pb/pbags.so
     980068    2ed53a04d10922df08eb277d819a5e2c pb/pbcl.so
     980068    2ed53a04d10922df08eb277d819a5e2c pb/pbcls.so
     2153668   4bd9fd356cf6f05bece053dfa017f3b7 pb/pbsv.so
 
-  patch 1.4.2 binaries: |
+  patch 1.4.2 binaries:
+   architecture: i386
+   group_members: |
     #224402    957ca54cedbaf3b92e3d76bc6250d1ea libgcc_s.so.1
     #4387755   6eea38656d78c371fbf01cc0f78da6eb libstdc++.so.6
     3368297   74b39bd25753c3056f69dd811d211ef9 libSDL-1.2.id.so.0

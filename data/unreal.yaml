@@ -2009,6 +2009,7 @@ groups:
       2160      bde4643ed4b9792624b822f3a7368ce8 System/eldora.rut
 
   Unreal 227i common executables:
+    architecture: i386
     executable: true
     group_members: |
       153944    26ed69ea0137afa3a84547a4350dcc36 System/UCCLinux.bin
@@ -2016,6 +2017,7 @@ groups:
       145752    78b1bd3e89245f8263c06a113bd09148 System/UnrealXLinux.bin
 
   Unreal 227i common binaries:
+    architecture: i386
     group_members: |
       128580    278bbc5598a60e56953c782c681c986d System/ALAudio.so
       #32768     008d93e0844a0c71277eabc1f6e2a67f System/ALut.dll
@@ -2096,12 +2098,11 @@ groups:
       25194     33a6036a400c662f53633616bbe9bdea System/Unreal.ini?227i_classic
 
   Unreal 227i classic binaries:
+    architecture: i386
     group_members: |
       #141824    4816450a7c8bfd03224d144ef9d5738e System/ALAudio.dll?227i_classic
       #901120    f2abe1893df07e740e0dacb87fd442de System/Core.dll?227i_classic
       1021400   3604a21eca5595a4cbc0b4c7c900989a System/Core.so?227i_classic
-      25194     33a6036a400c662f53633616bbe9bdea System/Default.ini?227i_classic
-      50398     286e150513bde1d58b5b89b98e89868d System/DefaultLinux.ini?227i_classic
       #231424    8759b4d10398d0ee79deabc3f9d923f4 System/Emitter.dll?227i_classic
       #1658880   e63d251d4fb754f463127c8df7beab05 System/Engine.dll?227i_classic
       2702372   0254ecdbf9eff9ba61e5c3ff5dfaadd9 System/Engine.so?227i_classic
@@ -2153,12 +2154,11 @@ groups:
       13464     dda051c79baaef2a1fc007f89bcae1b3 System/UPak.rut
 
   Unreal 227i Gold binaries:
+    architecture: i386
     group_members: |
       #141824    efd17bf991d9eeea9b8598d285d9af7c System/ALAudio.dll?227i_gold
       #901120    2d202838d849d768b984eaf5aacb0ebc System/Core.dll?227i_gold
       1021400   8ae869c0347fa3188ac847bf415cf89b System/Core.so?227i_gold
-      25257     27e43d4a7d8b5eaea95b1261cf855925 System/Default.ini?227i_gold
-      50570     f11428ddfe9dc0fd31316415e9336e53 System/DefaultLinux.ini?227i_gold
       #231424    56ca3b188c25d2ac472d8a2b1a4f669b System/Emitter.dll?227i_gold
       #1658880   779c79f385d354bc1bdd8f478b797f69 System/Engine.dll?227i_gold
       2702372   954ce9c546bb89e1a2bb9d1368a18336 System/Engine.so?227i_gold

@@ -45,14 +45,24 @@ class PackagingSystem(metaclass=ABCMeta):
     # - anything else is in the obvious package name
     RENAME_PACKAGES = {}
 
-    # we keep Debian codification as reference, as it
+    # Map from Debian architecture name to packaging system's architecture
+    # name.
+    # We use Debian architectures as our internal representation, as it
     # - has the most architectures supported
     # - differentiates 'any' from 'all'
     # - is the most tested
+    # Architectures not found in this map are assumed to match 1:1.
     ARCH_DECODE = dict()
 
-    def __init__(self):
-        self._architecture = None
+    # Map from packaging system's architecture name to Debian
+    # architecture name.
+    # Architectures not found in this map are assumed to match 1:1.
+    ARCH_ENCODE = dict()
+
+    def __init__(self, architecture=None):
+        # Always a dpkg architecture
+        self._architecture = self.ARCH_ENCODE.get(architecture, architecture)
+        # Always a set of dpkg architectures
         self._foreign_architectures = set()
         # contexts to use when evaluating format- or distro-specific
         # dependencies, in order by preference
@@ -71,6 +81,11 @@ class PackagingSystem(metaclass=ABCMeta):
                              }.get(arch, arch)
 
     def get_architecture(self, archs=''):
+        '''
+        Return the dpkg architecture most suitable for archs, which is
+        a whitespace-separated string containing dpkg architectures.
+        '''
+
         if self._architecture is None:
             self.read_architecture()
 
@@ -296,6 +311,9 @@ class PackagingSystem(metaclass=ABCMeta):
         return (short_desc, long_desc)
 
     def get_effective_architecture(self, package):
+        '''
+        Return an architecture in this packaging system's representation.
+        '''
         arch = package.architecture
         if arch != 'all':
             arch = self.get_architecture(arch)
@@ -323,8 +341,8 @@ class NoPackaging(PackagingSystem):
     A stub PackagingSystem used while checking consistency.
     """
 
-    def __init__(self):
-        super(NoPackaging, self).__init__()
+    def __init__(self, architecture=None):
+        super(NoPackaging, self).__init__(architecture=architecture)
         self._contexts = ('generic',)
 
     def current_version(self, package):
@@ -349,9 +367,12 @@ class NoPackaging(PackagingSystem):
 
         return pr.package
 
-def get_packaging_system(format, distro=None):
+def get_packaging_system(format, distro=None, architecture=None):
     mod = 'game_data_packager.packaging.{}'.format(format)
-    return importlib.import_module(mod).get_packaging_system(distro)
+    return importlib.import_module(mod).get_packaging_system(
+        distro,
+        architecture=architecture,
+    )
 
 def get_native_packaging_system():
     # lazy import when actually needed

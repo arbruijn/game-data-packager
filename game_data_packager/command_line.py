@@ -109,6 +109,13 @@ def run_command_line():
             choices='arch deb rpm'.split())
     game_parser.add_argument('--target-distro',
             help='Produce packages suitable for this distro')
+    game_parser.add_argument(
+        '--target-architecture',
+        help=(
+            'Produce packages suitable for this architecture (named '
+            'according to either the --target-distro or dpkg conventions)'
+        ),
+    )
 
     game_parser.add_argument('--install-method', metavar='METHOD',
             dest='install_method',
@@ -269,6 +276,7 @@ def run_command_line():
             packages=[],
             save_downloads=None,
             shortname=None,
+            target_architecture=None,
             target_format=FORMAT,
             target_distro=DISTRO,
     )
@@ -343,8 +351,13 @@ def run_command_line():
         else:
             raise AssertionError('could not find %s' % parsed.shortname)
 
-    with game.construct_task(packaging=get_packaging_system(
-        parsed.target_format, parsed.target_distro)) as task:
+    with game.construct_task(
+        packaging=get_packaging_system(
+            parsed.target_format,
+            parsed.target_distro,
+            parsed.target_architecture,
+        ),
+    ) as task:
         if sys.stderr.isatty():
             task.progress_factory = TerminalProgress
 
