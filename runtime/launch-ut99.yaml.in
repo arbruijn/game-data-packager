@@ -35,20 +35,6 @@ edit_unreal_ini:
           - "Paths=..\\Textures\\?.utx"
           - "Paths=..\\Sounds\\?.uax"
           - "Paths=..\\Music\\?.umx"
-      # Security hardening: remove the UDP "beacon" (announcement to LAN),
-      # server query (fetching details from server) and "uplink"
-      # (announcement to a master server). Probably only UdpServerQuery
-      # was actually vulnerable, and hopefully the 469b unofficial patch
-      # is no longer vulnerable, but it seems best to be cautious.
-      - section: Engine.GameEngine
-        comment_out_reason: >
-          commented out to prevent exploitation of security vulnerability
-          CVE-2004-0608 <http://aluigi.altervista.org/adv/unsecure-adv.txt>
-        comment_out_matched:
-          - ServerActors=IpDrv.UdpBeacon
-          - ServerActors=IpServer.UdpServerQuery
-          - ServerActors=IpServer.UdpServerUplink
-          - ServerActors=IpServer.UdpServerUplink *
       # Enable Bonus Packs for use and auto-download by default
       - section: Engine.GameEngine
         append_unique:
