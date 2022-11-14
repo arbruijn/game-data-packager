@@ -136,15 +136,29 @@ class Launcher:
         self.required_files = force_list(self.data['required_files'])
         logger.debug('Checked files: %r', sorted(self.required_files))
 
-        self.dot_directory = expand(self.data.get('dot_directory',
+        self.expand_tokens = {}
+
+        if self.id == 'ut99':
+            if (
+                os.uname().machine == 'x86_64'
+                and os.path.exists('/usr/lib/ut99/System64/ut-bin')
+            ):
+                self.expand_tokens['UT99System'] = 'System64'
+            else:
+                self.expand_tokens['UT99System'] = 'System'
+
+        self.dot_directory = self.expand(self.data.get('dot_directory',
                     '${XDG_DATA_HOME}/' + self.id))
         logger.debug('Dot directory: %s', self.dot_directory)
 
         self.old_dot_directories = []
 
         for old in self.data.get('old_dot_directories', []):
-            self.old_dot_directories.append(expand(old))
-            logger.debug('Migrating from old dot directory: %s', expand(old))
+            self.old_dot_directories.append(self.expand(old))
+            logger.debug(
+                'Migrating from old dot directory: %s',
+                self.expand(old),
+            )
 
         if 'engine' in self.data:
             self.engines = [self.data['engine']]
@@ -165,7 +179,7 @@ class Launcher:
 
         self.engine = None
 
-        self.base_directories = list(map(expand,
+        self.base_directories = list(map(self.expand,
                         self.data.get('base_directories',
                             ['/usr/lib/' + self.id])))
         logger.debug('Base directories: %r', self.base_directories)
@@ -173,8 +187,9 @@ class Launcher:
         self.library_path = self.data.get('library_path', [])
         logger.debug('Library path: %r', self.library_path)
 
-        self.working_directory = expand(self.data.get('working_directory',
-                    None))
+        self.working_directory = self.expand(
+            self.data.get('working_directory', None),
+        )
         logger.debug('Working directory: %s', self.working_directory)
 
         self.argv = self.data.get('argv', [])
@@ -205,7 +220,7 @@ class Launcher:
             self.required_files)
 
         if (self.args.demo or not self.have_all_data) and 'demo' in self.data:
-            demo_directories = list(map(expand,
+            demo_directories = list(map(self.expand,
                             self.data['demo'].get('base_directories',
                                 self.data['base_directories'])))
             if self.check_required_files(demo_directories,
@@ -221,8 +236,12 @@ class Launcher:
         else:
             # assume expansions only work with non-demo data
             for expansion, data in self.data.get('expansions', {}).items():
-                base_directories = list(map(expand, data.get('base_directories',
-                    []))) + self.base_directories
+                base_directories = list(
+                    map(
+                        self.expand,
+                        data.get('base_directories', [])
+                    )
+                ) + self.base_directories
 
                 if self.check_required_files(base_directories,
                         force_list(data.get('extra_required_files', []))):
@@ -254,10 +273,16 @@ class Launcher:
     def set_id(self):
         pass
 
+    def expand(self, path, **kwargs):
+        expand_tokens = {}
+        expand_tokens.update(self.expand_tokens)
+        expand_tokens.update(kwargs)
+        return expand(path, **expand_tokens)
+
     def check_required_files(self, base_directories, required_files,
             warn=True):
         for f in required_files:
-            f = expand(f)
+            f = self.expand(f)
             logger.debug('looking for %s', f)
             for p in base_directories:
                 logger.debug('looking for %s in %s', f, p)
@@ -277,7 +302,7 @@ class Launcher:
     def main(self):
         if self.engines:
             for e in self.engines:
-                e = expand(e)
+                e = self.expand(e)
                 if shutil.which(e) is not None:
                     self.engine = e
                     break
@@ -286,7 +311,7 @@ class Launcher:
                         self.load_text('missing-engine.txt',
                             '\n'.join(
                                 ['Game engine missing, tried:'] +
-                            [expand(e) for e in self.engines])))
+                            [self.expand(e) for e in self.engines])))
                 sys.exit(72)    # EX_OSFILE
 
         if self.dot_directory is not None:
@@ -327,6 +352,7 @@ class Launcher:
         # Copy before linking, so that the copies will suppress symlink
         # creation
         for pattern in self.data.get('copy_into_dot_directory', ()):
+            pattern = self.expand(pattern)
             assert self.dot_directory is not None
             # copy from all base directories, highest priority first
             for base in self.base_directories:
@@ -348,6 +374,7 @@ class Launcher:
                     shutil.copyfile(f, target)
 
         for subdir in self.symlink_into_dot_directory:
+            subdir = self.expand(subdir)
             assert self.dot_directory is not None
             dot_subdir = os.path.join(self.dot_directory, subdir)
             logger.debug('symlinking ${each base directory}/%s/** as %s/**',
@@ -420,7 +447,7 @@ class Launcher:
         else:
             base_directory = None
 
-        self.argv = [expand(a, base_directory=base_directory)
+        self.argv = [self.expand(a, base_directory=base_directory)
                 for a in self.argv]
 
         if self.engine is not None:

@@ -10,6 +10,7 @@ import fnmatch
 import logging
 import os
 import traceback
+from contextlib import suppress
 
 import gi
 
@@ -157,6 +158,12 @@ class FullLauncher(Launcher):
             self.id = override_id
 
     def exec_game(self, _unused=None):
+        if self.id == 'ut99':
+            dest = os.path.join(self.dot_directory, 'System64')
+
+            with suppress(FileExistsError):
+                os.symlink('System', dest)
+
         # Edit before copying, so that we can detect whether this is
         # the first run or not
         for ini, details in self.data.get('edit_unreal_ini', {}).items():

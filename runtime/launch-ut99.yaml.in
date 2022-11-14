@@ -1,7 +1,7 @@
 ---
 binary_only: true
 required_files:
-  - System/Core.so
+  - "$${UT99System}/Core.so"
   - System/Core.u
   - System/UnrealTournament.ini
   - Maps/Entry.unr
@@ -12,13 +12,15 @@ base_directories:
 dot_directory: ~/.utpg
 old_dot_directories:
   - ~/.loki/ut
-working_directory: $prefix/lib/ut99/System
-library_path: [$prefix/lib/ut99/System]
-argv: [$prefix/lib/ut99/System/ut-bin, "-log"]
+working_directory: "$prefix/lib/ut99/$${UT99System}"
+library_path: ["$prefix/lib/ut99/$${UT99System}"]
+argv: ["$prefix/lib/ut99/$${UT99System}/ut-bin", "-log"]
 symlink_into_dot_directory:
+  - "$${UT99System}"
   - System
 copy_into_dot_directory:
-  - System/*.ini
+  - "$${UT99System}/*.ini"
+  - "System/*.ini"
 edit_unreal_ini:
   System/UnrealTournament.ini:
     once:
