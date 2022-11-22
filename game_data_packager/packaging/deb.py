@@ -55,6 +55,7 @@ class DebPackaging(PackagingSystem):
             'libSDL-1.2.so.0': 'libsdl1.2debian',
             'libgcc_s.so.1': 'libgcc1',
             'libjpeg.so.62': 'libjpeg62-turbo | libjpeg62',
+            'libz.so.1': 'zlib1g',
     }
 
     def __init__(self, architecture=None):
