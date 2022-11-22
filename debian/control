@@ -495,8 +495,18 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
+ libasound2,
+ libgcc-s1 | libgcc1,
+ libgl1,
+ libsdl1.2debian,
+ libstdc++6,
+ libx11-6,
+ libxext6,
  quake4-bin | game-data-packager (>= 43),
+ zlib1g,
  ${misc:Depends},
+Recommends:
+ libasound2-plugins,
 Breaks:
  apparmor (<< 2.13.2~),
 Description: science-fiction-themed first person shooter
