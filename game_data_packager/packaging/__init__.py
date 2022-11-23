@@ -46,6 +46,8 @@ class PerPackageState(object):
         self.per_package_dir = per_package_dir
         self.destdir = os.path.join(per_package_dir, 'DESTDIR')
 
+        self.lintian_overrides = set(package.lintian_overrides)
+
 
 class PackagingSystem(metaclass=ABCMeta):
     ASSETS = '$datadir'
@@ -203,9 +205,6 @@ class PackagingSystem(metaclass=ABCMeta):
 
     def _get_pkglicensedir(self, package):
         return '/'.join((self.LICENSEDIR, package))
-
-    def override_lintian(self, destdir, package, tag, args=None):
-        pass
 
     def format_relations(self, relations):
         """Yield a native dependency representation for this packaging system

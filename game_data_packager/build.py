@@ -1295,10 +1295,11 @@ class PackagingTask(object):
                     self.packaging.substitute('$pkglicensedir', package.name),
                     license_file))
                 if os.path.splitext(license_file)[0].lower() == 'license':
-                    self.packaging.override_lintian(destdir, package.name,
-                            'extra-license-file',
-                            'usr/share/doc/%s/%s' % (package.name,
-                                license_file))
+                    per_package_state.lintian_overrides.add(
+                        'extra-license-file usr/share/doc/{}/{}'.format(
+                            package.name, license_file,
+                        )
+                    )
 
             if per_package_state.component == 'local':
                 o.write('It contains proprietary game data '

@@ -102,8 +102,11 @@ class EcwolfTask(PackagingTask):
                   'w', encoding='utf-8') as output:
              desktop.write(output, space_around_delimiters=False)
 
-        self.packaging.override_lintian(destdir, package.name,
-                'desktop-command-not-in-package',
-                'usr/share/applications/%s.desktop ecwolf' % package.name)
+        per_package_state.lintian_overrides.add(
+            'desktop-command-not-in-package usr/share/applications/'
+            '{}.desktop {}'.format(
+                package.name, 'ecwolf',
+            )
+        )
 
 GAME_DATA_SUBCLASS = EcwolfGameData

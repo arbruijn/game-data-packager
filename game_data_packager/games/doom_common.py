@@ -226,10 +226,12 @@ class DoomTask(PackagingTask):
                       'w', encoding='utf-8') as output:
                  desktop.write(output, space_around_delimiters=False)
 
-            self.packaging.override_lintian(destdir, package.name,
-                    'desktop-command-not-in-package',
-                    'usr/share/applications/%s.desktop %s' %
-                     (desktop_file, program))
+            per_package_state.lintian_overrides.add(
+                'desktop-command-not-in-package usr/share/applications/'
+                '{}.desktop {}'.format(
+                    desktop_file, program,
+                )
+            )
 
         if self.packaging.derives_from('deb'):
             for main_wad in package.main_wads:

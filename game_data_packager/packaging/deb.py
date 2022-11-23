@@ -196,16 +196,6 @@ class DebPackaging(PackagingSystem):
 
         return p
 
-    def override_lintian(self, destdir, package, tag, args=None):
-        assert type(package) is str
-        lintiandir = os.path.join(destdir, 'usr/share/lintian/overrides')
-        mkdir_p(lintiandir)
-        with open(os.path.join(lintiandir, package), 'a', encoding='utf-8') as l:
-            rest = [tag]
-            if args is not None:
-                rest.append(args)
-            l.write('%s: %s\n' % (package, ' '.join(rest)))
-
     def format_relation(self, pr):
         assert not pr.contextual
 
@@ -353,6 +343,9 @@ class DebPackaging(PackagingSystem):
 
         return control
 
+    def override_lintian(self, destdir, override):
+        assert type(package) is str
+
     def __fill_dest_dir_deb(
         self,
         game: 'GameData',
@@ -367,11 +360,22 @@ class DebPackaging(PackagingSystem):
             component = package.component
 
         if component == 'local':
-             self.override_lintian(destdir, package.name,
-                     'unknown-section', 'local/%s' % package.section)
+            per_package_state.lintian_overrides.add(
+                'unknown-section local/{}'.format(
+                    package.section,
+                )
+            )
 
-        for o in package.lintian_overrides:
-            self.override_lintian(destdir, package.name, o)
+        for o in sorted(per_package_state.lintian_overrides):
+            lintiandir = os.path.join(destdir, 'usr/share/lintian/overrides')
+            mkdir_p(lintiandir)
+
+            with open(
+                os.path.join(lintiandir, package.name),
+                'a',
+                encoding='utf-8'
+            ) as l:
+                l.write('%s: %s\n' % (package.name, o))
 
         # same output as in dh_md5sums
         if md5sums is None:
