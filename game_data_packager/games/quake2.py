@@ -10,7 +10,7 @@ import os
 import subprocess
 import tarfile
 
-from ..build import (PackagingTask)
+from ..build import (FillResult, PackagingTask)
 from ..game import (GameData)
 
 logger = logging.getLogger(__name__)
@@ -20,6 +20,32 @@ class Quake2GameData(GameData):
         return Quake2Task(self, **kwargs)
 
 class Quake2Task(PackagingTask):
+    def fill_gaps(
+        self,
+        package,
+        download=False,
+        log=True,
+        recheck=False,
+        requested=False,
+    ):
+        if package.name in (
+            'quake2-reckoning-data',
+            'quake2-groundzero-data',
+        ) and (
+            self.packaging.get_architecture()
+            != self.builder_packaging.get_architecture()
+        ):
+            logger.warning('Cross-compiling %s not supported', package.name)
+            return FillResult.IMPOSSIBLE
+
+        return super().fill_gaps(
+            package,
+            download=download,
+            log=log,
+            recheck=recheck,
+            requested=requested,
+        )
+
     def fill_extra_files(self, per_package_state):
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
