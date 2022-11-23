@@ -13,7 +13,7 @@ import subprocess
 from ..build import (PackagingTask)
 from ..data import (Package)
 from ..game import (GameData)
-from ..paths import DATADIR
+from ..paths import (DATADIR, ICONS)
 from ..util import (copy_with_substitutions, mkdir_p)
 
 logger = logging.getLogger(__name__)
@@ -127,15 +127,21 @@ class DoomTask(PackagingTask):
             if len(package.main_wads) > 1:
                 desktop_file += '-' + wad_base
 
-            for basename in (quirks.get('icon', wad_base), package.name,
-                    self.game.shortname, 'doom-common'):
-                from_ = os.path.join(DATADIR, basename + '.png')
+            for basename in (
+                    quirks.get('icon', wad_base),
+                    package.name,
+                    self.game.shortname,
+                    'doom-common',
+            ):
+                from_ = os.path.join(ICONS, basename + '.png')
                 if os.path.exists(from_):
                     install_data(from_,
                         os.path.join(pixdir, '%s.png' % desktop_file))
                     break
             else:
-                raise AssertionError('doom-common.png should have existed')
+                raise AssertionError(
+                    'doom-common.png should have existed in {}'.format(ICONS)
+                )
 
             for ext in ('.svgz', '.svg'):
                 from_ = os.path.splitext(from_)[0] + ext

@@ -22,6 +22,7 @@ if os.environ.get('GDP_UNINSTALLED'):
         DATADIR = os.path.join(_srcdir, 'out')
 
     ETCDIR = os.path.join(_srcdir, 'etc')
+    ICONS = os.path.join(DATADIR, 'icons')
 else:
     CONFIG = '/etc/game-data-packager.conf'
 
@@ -33,3 +34,4 @@ else:
         DATADIR = '/usr/share/game-data-packager'
 
     ETCDIR = '/etc/game-data-packager'
+    ICONS = DATADIR
