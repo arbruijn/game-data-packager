@@ -58,9 +58,11 @@ class LGeneralTask(PackagingTask):
         assert self.game.packages['lgeneral-data-nonfree'] in ready
         return ready
 
-    def fill_extra_files(self, package, destdir):
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
         assert package.name == 'lgeneral-data-nonfree'
-        super(LGeneralTask, self).fill_extra_files(package, destdir)
 
         installdir = os.path.join(destdir, 'usr/share/games/lgeneral')
         unpackdir = os.path.join(self.get_workdir(), 'tmp', 'pg-data.tar.gz.d')

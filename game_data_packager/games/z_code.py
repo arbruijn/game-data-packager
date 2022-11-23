@@ -49,8 +49,10 @@ class ZCodePackage(Package):
         assert self.z_file
 
 class ZCodeTask(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(ZCodeTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         install_to = self.packaging.substitute(package.install_to,
                 package.name)

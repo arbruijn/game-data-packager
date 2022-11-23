@@ -14,8 +14,10 @@ from ..util import (TemporaryUmask, mkdir_p)
 logger = logging.getLogger(__name__)
 
 class UnrealTask(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(UnrealTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         if package.name == 'unreal-data':
             with TemporaryUmask(0o022):

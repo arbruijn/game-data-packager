@@ -57,8 +57,10 @@ class DosboxPackage(Package):
         assert self.main_exe
 
 class DosboxTask(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(DosboxTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         pgm = package.name[:len(package.name)-5]
         bindir = self.packaging.substitute(self.packaging.BINDIR, package.name)

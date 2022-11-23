@@ -52,8 +52,10 @@ class EcwolfPackage(Package):
             self.quirks = ''
 
 class EcwolfTask(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(EcwolfTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         pixdir = os.path.join(destdir, 'usr/share/pixmaps')
         mkdir_p(pixdir)

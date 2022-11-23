@@ -20,8 +20,10 @@ class Quake2GameData(GameData):
         return Quake2Task(self, **kwargs)
 
 class Quake2Task(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(Quake2Task, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         if package.name not in ('quake2-reckoning-data',
                                 'quake2-groundzero-data'):

@@ -13,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import typing
 import zipfile
 
 import yaml
@@ -23,10 +24,10 @@ except ImportError:
     from distutils.version import LooseVersion as Version
     BACKPORT_SUFFIX = ''
 
-from .data import (HashedFile)
+from .data import (HashedFile, Package)
 from .download import (Downloader, NotDownloadable, OutOfSpace)
 from .gog import GOG
-from .packaging import (get_native_packaging_system)
+from .packaging import (PerPackageState, get_native_packaging_system)
 from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
 from .unpack.innoextract import (InnoSetup)
@@ -168,17 +169,6 @@ class PackagingTask(object):
 
         # Block device from which to rip audio
         self.cd_device = None
-
-        # Remember the md5 of installed files that will end up in
-        # DEBIAN/md5sums
-        # e.g. { 'quake3-data': {
-        #           'usr/share/games/quake3-data/baseq3/pak0.pk3': '1197ca...' }
-        self.package_md5sums = {}
-
-        # Components for packages, possibly modified: if the license
-        # for a freely redistributable game is missing, we demote it from
-        # main or non-free to local (i.e. non-distributable).
-        self.package_components = {}
 
         # Found CD tracks
         # e.g. { 'quake-music': { 'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg' } }
@@ -1266,7 +1256,14 @@ class PackagingTask(object):
 
         return complete
 
-    def fill_docs(self, package, destdir, pkgdocdir):
+    def __fill_docs(
+        self,
+        per_package_state: PerPackageState,
+        pkgdocdir: str,
+    ) -> None:
+        package = per_package_state.package
+        destdir = per_package_state.destdir
+
         copy_to = os.path.join(destdir, pkgdocdir.strip('/'), 'copyright')
         for n in (package.name, self.game.shortname):
             copy_from = os.path.join(DATADIR, n + '.copyright')
@@ -1303,10 +1300,10 @@ class PackagingTask(object):
                             'usr/share/doc/%s/%s' % (package.name,
                                 license_file))
 
-            if self.package_components[package.name] == 'local':
+            if per_package_state.component == 'local':
                 o.write('It contains proprietary game data '
                         'and must not be redistributed.\n\n')
-            elif self.package_components[package.name] == 'non-free':
+            elif per_package_state.component == 'non-free':
                 o.write('It contains proprietary game data '
                         'that may be redistributed\n'
                         'only under conditions specified in\n')
@@ -1374,7 +1371,7 @@ class PackagingTask(object):
             o.write(package.copyright or self.game.copyright)
             o.write(', with all rights reserved.\n')
 
-            if licenses and self.package_components[package.name] == 'local':
+            if licenses and per_package_state.component == 'local':
                 o.write('\nThe full license appears in ')
                 o.write(',\n'.join(licenses))
                 o.write('\n')
@@ -1385,10 +1382,13 @@ class PackagingTask(object):
                 o.write(line)
 
 
-    def fill_extra_files(self, package, destdir):
+    def fill_extra_files(self, per_package_state: PerPackageState) -> None:
         pass
 
-    def fill_dest_dir(self, package, destdir):
+    def __fill_dest_dir(self, per_package_state: PerPackageState) -> None:
+        package = per_package_state.package
+        destdir = per_package_state.destdir
+
         install_to = self.packaging.substitute(
             package.install_to,
             package.name,
@@ -1399,8 +1399,8 @@ class PackagingTask(object):
         shutil.copyfile(os.path.join(DATADIR, 'changelog.gz'),
                 os.path.join(dest_pkgdocdir, 'changelog.gz'))
 
-        self.__check_component(package)
-        self.fill_docs(package, destdir, pkgdocdir)
+        self.__check_component(per_package_state)
+        self.__fill_docs(per_package_state, pkgdocdir)
         package_arch = self.package_architectures.get(package.name, 'all')
 
         for wanted in (package.install_files | package.optional_files):
@@ -1466,7 +1466,7 @@ class PackagingTask(object):
                     os.chmod(copy_to, 0o644)
 
                 fullname = os.path.join(file_install_to, install_as).strip('/')
-                self.package_md5sums.setdefault(package.name, {})[fullname] = md5
+                per_package_state.md5sums[fullname] = md5
 
         for symlink, real_file in package.symlinks.items():
             symlink = self.packaging.substitute(symlink, package.name,
@@ -1512,7 +1512,7 @@ class PackagingTask(object):
                 check_call(['cp', '--reflink=auto',
                     '--preserve=timestamps', copy_from, copy_to])
 
-        self.fill_extra_files(package, destdir)
+        self.fill_extra_files(per_package_state)
 
     def look_for_engines(self, packages, force=False):
         engines = set()
@@ -2166,7 +2166,12 @@ class PackagingTask(object):
             if not self.check_complete(package, log=True):
                 raise SystemExit(1)
 
+            # TODO: Ideally we would keep package.name as-is, and only
+            # put this modified name in the per_package_state: but we can't
+            # do that until we have checked that all references to .name
+            # after this point are using the right one
             package.name = package.name.split("?")[0]
+
             per_package_dir = os.path.join(
                 self.get_workdir(),
                 '%s_%s.d' % (
@@ -2174,9 +2179,8 @@ class PackagingTask(object):
                     self.package_architectures.get(package.name, 'all'),
                 )
             )
-            destdir = os.path.join(per_package_dir, 'DESTDIR')
-            self.fill_dest_dir(package, destdir)
-
+            per_package_state = PerPackageState(package, per_package_dir)
+            self.__fill_dest_dir(per_package_state)
 
             # only compress if the caller says we should, the YAML
             # says it's worthwhile, and this isn't a ripped CD
@@ -2185,10 +2189,10 @@ class PackagingTask(object):
             if compression:
                 compression = self.game.compression
 
-            pkg = self.packaging.build_package(per_package_dir, self.game,
-                    package, destination, compress=compression,
-                    md5sums=self.package_md5sums.get(package.name),
-                    component=self.package_components[package.name])
+            pkg = self.packaging.build_package(
+                per_package_state, self.game,
+                destination, compress=compression,
+            )
             assert pkg is not None
             packages.add(pkg)
 
@@ -2312,18 +2316,17 @@ class PackagingTask(object):
                             self.game.shortname, path)
                     yield path
 
-    def __check_component(self, package):
+    def __check_component(self, per_package_state: PerPackageState) -> None:
         # redistributable packages are redistributable as long as their
         # optional license file is present
-        self.package_components[package.name] = package.component
-        if package.component == 'local':
+        if per_package_state.component == 'local':
             return
-        for f in package.optional_files:
+        for f in per_package_state.package.optional_files:
              if not f.license:
                  continue
 
              if self.file_status[f.name] is not FillResult.COMPLETE:
-                 self.package_components[package.name] = 'local'
+                 per_package_state.component = 'local'
                  return
         return
 

@@ -9,11 +9,39 @@ from abc import (ABCMeta, abstractmethod)
 import importlib
 import os
 import string
+import typing
+
+
+from ..data import (Package)
+
 
 class RecursiveExpansionMap(dict):
     def __getitem__(self, k):
         v = super(RecursiveExpansionMap, self).__getitem__(k)
         return string.Template(v).substitute(self)
+
+
+class PerPackageState(object):
+    def __init__(
+        self,
+        package: Package,
+        per_package_dir: str,
+    ) -> None:
+        self.package = package
+
+        # Installed files that will end up in DEBIAN/md5sums for
+        # .deb packaging, e.g.
+        # { 'usr/share/games/quake3-data/baseq3/pak0.pk3': '1197ca...' }
+        self.md5sums: typing.Dict[str, str] = {}
+
+        # Component for package, possibly modified: if the license
+        # for a freely redistributable game is missing, we demote it from
+        # main or non-free to local (i.e. non-distributable).
+        self.component: str = package.component
+
+        self.per_package_dir = per_package_dir
+        self.destdir = os.path.join(per_package_dir, 'DESTDIR')
+
 
 class PackagingSystem(metaclass=ABCMeta):
     ASSETS = '$datadir'

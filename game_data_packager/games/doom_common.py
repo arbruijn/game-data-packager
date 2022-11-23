@@ -107,8 +107,10 @@ class DoomPackage(Package):
                 main_wad['args'] % 'deadbeef'
 
 class DoomTask(PackagingTask):
-    def fill_extra_files(self, package, destdir):
-        super(DoomTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         for main_wad, quirks in package.main_wads.items():
             engine = self.packaging.substitute(package.engine or self.game.engine,

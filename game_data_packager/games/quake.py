@@ -20,8 +20,10 @@ class QuakeTask(PackagingTask):
     not to be a shell script.
     """
 
-    def fill_extra_files(self, package, destdir):
-        super(QuakeTask, self).fill_extra_files(package, destdir)
+    def fill_extra_files(self, per_package_state):
+        super().fill_extra_files(per_package_state)
+        package = per_package_state.package
+        destdir = per_package_state.destdir
 
         for path in package.install:
             if path.startswith('hipnotic'):
