@@ -9,6 +9,7 @@ import logging
 import os
 import stat
 import subprocess
+import typing
 
 
 try:
@@ -19,7 +20,7 @@ except ImportError:
     from distutils.version import LooseVersion as Version
     Deb822 = None
 
-from . import (PackagingSystem)
+from . import (PackagingSystem, PerPackageState)
 from ..data import (HashedFile)
 from ..util import (
         check_output,
@@ -27,6 +28,11 @@ from ..util import (
         normalize_permissions,
         rm_rf,
         run_as_root)
+
+
+if typing.TYPE_CHECKING:
+    from ..game import (GameData)
+
 
 logger = logging.getLogger(__name__)
 
@@ -347,8 +353,16 @@ class DebPackaging(PackagingSystem):
 
         return control
 
-    def __fill_dest_dir_deb(self, game, package, destdir, md5sums=None,
-            component=None):
+    def __fill_dest_dir_deb(
+        self,
+        game: 'GameData',
+        per_package_state: PerPackageState,
+    ) -> None:
+        component = per_package_state.component
+        destdir = per_package_state.destdir
+        md5sums = per_package_state.md5sums
+        package = per_package_state.package
+
         if component is None:
             component = package.component
 
@@ -391,12 +405,17 @@ class DebPackaging(PackagingSystem):
                 fd=open(control, 'wb'), encoding='utf-8')
         os.chmod(control, 0o644)
 
-    def build_package(self, per_package_dir, game, package, destination,
-            compress=True, md5sums=None, component=None):
-        destdir = os.path.join(per_package_dir, 'DESTDIR')
+    def build_package(
+        self,
+        per_package_state,
+        game,
+        destination,
+        compress=True,
+    ):
+        destdir = per_package_state.destdir
+        package = per_package_state.package
         arch = self.get_effective_architecture(package)
-        self.__fill_dest_dir_deb(game, package, destdir, md5sums,
-                component)
+        self.__fill_dest_dir_deb(game, per_package_state)
         normalize_permissions(destdir)
 
         # it had better have a /usr and a DEBIAN directory or
@@ -431,7 +450,7 @@ class DebPackaging(PackagingSystem):
             check_output(
                     dpkg_deb_args +
                     ['-b', 'DESTDIR', outfile],
-                    cwd=per_package_dir)
+                    cwd=per_package_state.per_package_dir)
         except subprocess.CalledProcessError as cpe:
             print(cpe.output)
             raise

@@ -154,9 +154,15 @@ class ArchPackaging(PackagingSystem):
                  '--options=!all,use-set,type,uid,gid,mode,time,size,md5,sha256,link']
                  + sorted(files), env={'LANG':'C'}, cwd=destdir)
 
-    def build_package(self, per_package_dir, game, package, destination,
-            compress=True, md5sums=None, component=None):
-        destdir = os.path.join(per_package_dir, 'DESTDIR')
+    def build_package(
+        self,
+        per_package_state,
+        game,
+        destination,
+        compress=True,
+    ):
+        package = per_package_state.package
+        destdir = per_package_state.destdir
         arch = self.get_effective_architecture(package)
 
         self.__fill_dest_dir_arch(game, package, destdir, compress, arch)

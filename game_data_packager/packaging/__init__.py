@@ -15,6 +15,10 @@ import typing
 from ..data import (Package)
 
 
+if typing.TYPE_CHECKING:
+    from ..game import (GameData)
+
+
 class RecursiveExpansionMap(dict):
     def __getitem__(self, k):
         v = super(RecursiveExpansionMap, self).__getitem__(k)
@@ -348,19 +352,20 @@ class PackagingSystem(metaclass=ABCMeta):
         return self.ARCH_DECODE.get(arch, arch)
 
     @abstractmethod
-    def build_package(self, per_package_dir, game, package,
-            destination, compress=True, md5sums=None, component=None):
+    def build_package(
+        self,
+        per_package_state: PerPackageState,
+        game: 'GameData',
+        destination,
+        compress=True,
+    ) -> str:
         """Build the .deb or equivalent in destination, and return its
         filename.
 
-        per_package_dir may be used as scratch space. It already contains
-        a subdirectory named DESTDIR which has been populated with the files
-        to be packaged (so it contains DESTDIR/usr, etc.)
-
-        game and package are a GameData and a Package respectively.
-
-        md5sums is either None, or a map like
-        { 'usr/share/games/quake3-data/baseq3/pak0.pk3': '1197ca...' }
+        per_package_state.per_package_dir may be used as scratch space.
+        It already contains a subdirectory named DESTDIR which has been
+        populated with the files to be packaged
+        (so it contains DESTDIR/usr, etc.)
         """
         raise NotImplementedError
 
@@ -382,8 +387,13 @@ class NoPackaging(PackagingSystem):
     def install_packages(self, packages, method=None, gain_root='su'):
         pass
 
-    def build_package(self, per_package_dir, game, package,
-            destination, compress=True, md5sums=None, component=None):
+    def build_package(
+        self,
+        per_package_state,
+        game,
+        destination,
+        compress=True,
+    ):
         pass
 
     def format_relation(self, pr):

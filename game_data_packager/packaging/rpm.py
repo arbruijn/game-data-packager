@@ -230,9 +230,16 @@ class RpmPackaging(PackagingSystem):
 
         return specfile
 
-    def build_package(self, per_package_dir, game, package, destination,
-            compress=True, md5sums=None, component=None):
-        destdir = os.path.join(per_package_dir, 'DESTDIR')
+    def build_package(
+        self,
+        per_package_state,
+        game,
+        destination,
+        compress=True,
+    ):
+        destdir = per_package_state.destdir
+        package = per_package_state.package
+        per_package_dir = per_package_state.per_package_dir
         arch = self.get_effective_architecture(package)
 
         if arch == 'noarch':
