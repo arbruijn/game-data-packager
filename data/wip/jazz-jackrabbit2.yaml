@@ -1,0 +1,10 @@
+---
+longname: Jazz Jackrabbit 2
+franchise: Jazz Jackrabbit
+genre: Platformer
+copyright: \u00a9 1998 Epic MegaGames
+engine:
+  generic: jazz2-native
+
+packages:
+  jazz-jackrabbit2-data:

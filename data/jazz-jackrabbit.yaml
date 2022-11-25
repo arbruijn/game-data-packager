@@ -1,5 +1,7 @@
 ---
 longname: Jazz Jackrabbit
+franchise: Jazz Jackrabbit
+genre: Platformer
 copyright: \u00a9 1994 Epic MegaGames
 engine:
   generic: openjazz
