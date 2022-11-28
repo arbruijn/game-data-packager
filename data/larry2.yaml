@@ -1,7 +1,7 @@
 ---
 longname: "Leisure Suit Larry Goes Looking for Love (in Several Wrong Places)"
 franchise: Leisure Suit Larry
-copyright: \u00a9 1988 Sierra On-Line
+copyright: "\u00a9 1988 Sierra On-Line"
 plugin: scummvm_common
 wiki: Leisure_Suit_Larry_2
 gameid: lsl2
@@ -22,7 +22,7 @@ packages:
 
   larry-doc:
     longname: "Leisure Suit Larry Hits and Misses booklet"
-    copyright: \u00a9 1987-1994 Sierra On-Line
+    copyright: "\u00a9 1987-1994 Sierra On-Line"
     section: doc
     depends:
       deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data

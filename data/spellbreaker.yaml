@@ -1,6 +1,6 @@
 ---
 plugin: z_code
-copyright: \u00a9 1985 Infocom
+copyright: "\u00a9 1985 Infocom"
 
 packages:
   spellbreaker-data:

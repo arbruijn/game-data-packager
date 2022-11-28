@@ -1,6 +1,6 @@
 ---
 longname: Blake Stone Episodes 1&2
-copyright: \u00a9 1993 JAM Productions
+copyright: "\u00a9 1993 JAM Productions"
 engine: bstone
 genre: First-person shooter
 
@@ -107,7 +107,7 @@ packages:
   planetstrike-data:
     longname: "Blake Stone: Planet Strike"
     engine: bstone | ecwolf
-    copyright: \u00a9 1994 JAM Productions
+    copyright: "\u00a9 1994 JAM Productions"
     install_to: $assets/blakestone
     gog:
       url: blake_stone_planet_strike

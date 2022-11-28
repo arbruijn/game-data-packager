@@ -18,7 +18,7 @@ packages:
     engine: zoom-player
             # (>= 1.1.5~dfsg-2)
     longname: "Zork Zero: The Revenge of Megaboz"
-    copyright: \u00a9 1988 Infocom
+    copyright: "\u00a9 1988 Infocom"
     gog:
       url: the_zork_anthology
       game: zork_zero_the_revenge_of_megaboz
@@ -32,7 +32,7 @@ packages:
 
   zork1-data:
     longname: "Zork I: The Great Underground Empire"
-    copyright: \u00a9 1980 Infocom
+    copyright: "\u00a9 1980 Infocom"
     gog:
       url: the_zork_anthology
       game: zork_the_great_underground_empire
@@ -45,7 +45,7 @@ packages:
 
   zork2-data:
     longname: "Zork II: The Wizard of Frobozz"
-    copyright: \u00a9 1981 Infocom
+    copyright: "\u00a9 1981 Infocom"
     gog:
       url: the_zork_anthology
       game: zork_ii_the_wizard_of_frobozz
@@ -58,7 +58,7 @@ packages:
 
   zork3-data:
     longname: "Zork III: The Dungeon Master"
-    copyright: \u00a9 1982 Infocom
+    copyright: "\u00a9 1982 Infocom"
     gog:
       url: the_zork_anthology
       game: zork_iii_the_dungeon_master
@@ -71,7 +71,7 @@ packages:
 
   beyondzork-data:
     longname: "Beyond Zork: The Coconut of Quendor"
-    copyright: \u00a9 1987 Infocom
+    copyright: "\u00a9 1987 Infocom"
     gog:
       url: the_zork_anthology
       game: beyond_zork_the_coconut_of_quendor
@@ -83,7 +83,7 @@ packages:
 
   planetfall-data:
     longname: Planetfall
-    copyright: \u00a9 1983 Infocom
+    copyright: "\u00a9 1983 Infocom"
     gog:
       url: the_zork_anthology
       game: planetfall
@@ -94,7 +94,7 @@ packages:
 
   zork-tuu-data:
     longname: "Zork: The Undiscovered Underground"
-    copyright: \u00a9 1997 Activision Inc.
+    copyright: "\u00a9 1997 Activision Inc."
     install_to: $assets/zork
     install:
     - ztuu.z5

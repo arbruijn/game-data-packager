@@ -5,7 +5,7 @@
 # Copyright 2021 Stephen Kitt
 # SPDX-License-Identifier: GPL-2.0-only
 longname: Rise of the Triad
-copyright: \u00a9 1995 Apogee Software
+copyright: "\u00a9 1995 Apogee Software"
 engine:
   fedora: rott-registered
   generic: rott
@@ -28,7 +28,7 @@ packages:
   rott-data:
     longname: "Rise of the Triad: The HUNT begins"
     # December 21, 1994
-    copyright: \u00a9 1994 Apogee Software
+    copyright: "\u00a9 1994 Apogee Software"
     # this shareware data are considered a as full game because
     # it includes the HUNT Begin levels not present in the commercial game
     description: |

@@ -1,6 +1,6 @@
 ---
 longname: Gemini Rue
-copyright: \u00a9 2011 Wadjet Eye Games / Joshua Nuernberger
+copyright: "\u00a9 2011 Wadjet Eye Games / Joshua Nuernberger"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: geminirue

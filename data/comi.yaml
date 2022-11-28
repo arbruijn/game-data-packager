@@ -1,7 +1,7 @@
 ---
 longname: The Curse of Monkey Island
 franchise: Monkey Island
-copyright: \u00a9 1997 Lucasfilm Games
+copyright: "\u00a9 1997 Lucasfilm Games"
 # gzip -1 saves significant size; gzip -6 only saves an extra 10M and
 # takes 1.5x time; xz is really slow
 compression: [-Zgzip, -z1]

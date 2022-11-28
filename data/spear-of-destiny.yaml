@@ -6,7 +6,7 @@
 aliases: [spear]
 longname: "Spear of Destiny (Wolfenstein 3D prequel)"
 franchise: Wolfenstein
-copyright: \u00a9 1992 id Software
+copyright: "\u00a9 1992 id Software"
 engine: wolf4sdl
 genre: First-person shooter
 wikibase: http://wolfenstein.wikia.com/wiki/

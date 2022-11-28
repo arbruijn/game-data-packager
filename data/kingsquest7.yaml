@@ -1,7 +1,7 @@
 ---
 longname: King's Quest 7 - The Princeless Bride
 franchise: "King's Quest"
-copyright: \u00a9 1994 Sierra Entertainment
+copyright: "\u00a9 1994 Sierra Entertainment"
 plugin: scummvm_common
 engine: scummvm (>= 2.0.0)
 wiki: King%27s_Quest_VII

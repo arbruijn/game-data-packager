@@ -1,7 +1,7 @@
 ---
 longname: "Space Quest IV: Roger Wilco and the Time Rippers"
 franchise: Space Quest
-copyright: \u00a9 1991 Sierra
+copyright: "\u00a9 1991 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest_IV
 gameid: sq4
@@ -17,7 +17,7 @@ packages:
     - dos version
 
   spacequest4-win-data:
-    copyright: \u00a9 1992 Sierra
+    copyright: "\u00a9 1992 Sierra"
     version: '1.0'
     provides: spacequest4-data
     gog:

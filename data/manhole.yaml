@@ -1,6 +1,6 @@
 ---
 longname: "The Manhole"
-copyright: \u00a9 1988 Cyan Worlds
+copyright: "\u00a9 1988 Cyan Worlds"
 plugin: scummvm_common
 wiki: The_Manhole
 genre: Kids
@@ -16,7 +16,7 @@ packages:
 
   manhole-vga-data:
     longname: "The Manhole (enhanced)"
-    copyright: \u00a9 1992 Cyan Worlds
+    copyright: "\u00a9 1992 Cyan Worlds"
     gameid: manhole-cd
     install:
     - manhole.dat?cd

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 longname: Quake III Arena
 franchise: Quake
-copyright: \u00a9 1999 id Software
+copyright: "\u00a9 1999 id Software"
 engine:
   deb: quake3 | quake3-server
   generic: ioquake3
@@ -136,7 +136,7 @@ packages:
       To run a dedicated server, install the quake3-server package
       and run the server with the option "+set fs_game missionpack".
     wiki: Quake_3_Team_Arena
-    copyright: \u00a9 2000 id Software
+    copyright: "\u00a9 2000 id Software"
     steam:
       id: 2350
       path: "common/Quake 3 Arena/missionpack"
@@ -204,7 +204,7 @@ packages:
 
   quake3-threewave-ctf-data:
     longname: Threewave CTF for Quake III Arena
-    copyright: \u00a9 2001-2004 Threewave
+    copyright: "\u00a9 2001-2004 Threewave"
     install_to: $assets/quake3
     activated_by:
       - Threewave 1.6 key content

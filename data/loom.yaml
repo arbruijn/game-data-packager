@@ -1,5 +1,5 @@
 ---
-copyright: \u00a9 1990 Lucasfilm Games
+copyright: "\u00a9 1990 Lucasfilm Games"
 plugin: scummvm_common
 wiki: Loom
 gog:
@@ -10,7 +10,7 @@ missing_langs: [ja]
 packages:
   loom-en-data:
     provides: loom-data
-    copyright: \u00a9 1992 Lucasfilm Games
+    copyright: "\u00a9 1992 Lucasfilm Games"
     steam:
       id: 32340
       path: common/LOOM

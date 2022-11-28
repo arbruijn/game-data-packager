@@ -1,6 +1,6 @@
 ---
 longname: "Planescape Torment"
-copyright: \u00a9 1999 Interplay Productions
+copyright: "\u00a9 1999 Interplay Productions"
 genre: Role Playing
 engine: gemrb-planescape-torment
 compression: [-Zgzip, -z1]

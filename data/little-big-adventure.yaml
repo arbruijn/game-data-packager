@@ -1,7 +1,7 @@
 ---
 longname: Little Big Adventure
 franchise: Little Big Adventure
-copyright: \u00a9 1994 Electronic Arts / Adeline Software International
+copyright: "\u00a9 1994 Electronic Arts / Adeline Software International"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: twine:lba

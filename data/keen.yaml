@@ -13,7 +13,7 @@ packages:
     gog:
       url: commander_keen_complete_pack
     longname: "Commander Keen: Marooned on Mars"
-    copyright: \u00a9 1990 Id Software, Inc.
+    copyright: "\u00a9 1990 Id Software, Inc."
     install:
     - keen 1 assets
 
@@ -21,7 +21,7 @@ packages:
     gog:
       url: commander_keen_complete_pack
     longname: "Commander Keen: The Earth Explodes"
-    copyright: \u00a9 1991 Id Software, Inc.
+    copyright: "\u00a9 1991 Id Software, Inc."
     install:
     - keen 2 assets
 
@@ -29,7 +29,7 @@ packages:
     gog:
       url: commander_keen_complete_pack
     longname: "Commander Keen: Keen Must Die!"
-    copyright: \u00a9 1991 Id Software, Inc.
+    copyright: "\u00a9 1991 Id Software, Inc."
     install:
     - keen 3 assets
     # GOG has different versions of these files so they are split out
@@ -40,7 +40,7 @@ packages:
   ## Lost episode ##
   keen-dreams-data:
     longname: "Commander Keen: Keen Dreams"
-    copyright: \u00a9 1991 Id Software, Inc.
+    copyright: "\u00a9 1991 Id Software, Inc."
     engine: ReflectionHLE
     install:
     - keen dreams assets
@@ -50,7 +50,7 @@ packages:
     gog:
       url: commander_keen_complete_pack
     longname: "Commander Keen: Secret of the Oracle"
-    copyright: \u00a9 1992 Id Software, Inc.
+    copyright: "\u00a9 1992 Id Software, Inc."
     install:
     - audio.ck4
     - egagraph.ck4
@@ -60,7 +60,7 @@ packages:
     gog:
       url: commander_keen_complete_pack
     longname: "Commander Keen: The Armageddon Machine"
-    copyright: \u00a9 1992 Id Software, Inc.
+    copyright: "\u00a9 1992 Id Software, Inc."
     install:
     - audio.ck5
     - egagraph.ck5
@@ -68,7 +68,7 @@ packages:
 
   keen6-data:
     longname: "Commander Keen: Aliens Ate My Babysitter"
-    copyright: \u00a9 1991 FormGen, Inc.
+    copyright: "\u00a9 1991 FormGen, Inc."
     install:
     - audio.ck6
     - cgagraph.ck6

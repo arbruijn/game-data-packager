@@ -6,7 +6,7 @@
 
 longname: Wolfenstein 3D
 franchise: Wolfenstein
-copyright: \u00a9 1992 Apogee
+copyright: "\u00a9 1992 Apogee"
 engine: wolf4sdl
 genre: First-person shooter
 wikibase: http://wolfenstein.wikia.com/wiki/

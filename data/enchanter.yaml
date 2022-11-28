@@ -1,6 +1,6 @@
 ---
 plugin: z_code
-copyright: \u00a9 1983, 1984, 1986 Infocom
+copyright: "\u00a9 1983, 1984, 1986 Infocom"
 
 packages:
   enchanter-data:

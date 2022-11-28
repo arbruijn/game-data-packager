@@ -1,7 +1,7 @@
 ---
 franchise: "Baldur's Gate"
 longname: "Baldur's Gate 2"
-copyright: \u00a9 2000 Bioware
+copyright: "\u00a9 2000 Bioware"
 genre: Role Playing
 engine: gemrb-baldurs-gate-2
 compression: [-Zgzip, -z1]

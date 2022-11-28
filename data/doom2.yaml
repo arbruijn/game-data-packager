@@ -10,7 +10,7 @@
 # http://doomwiki.org/wiki/DOOM2.WAD
 longname: "Doom 2: Hell on Earth"
 franchise: Doom
-copyright: \u00a9 1994 id Software
+copyright: "\u00a9 1994 id Software"
 try_repack_from:
 - /usr/share/games/doom3bfg
 

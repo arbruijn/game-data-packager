@@ -8,7 +8,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 longname: Quake
 franchise: Quake
-copyright: \u00a9 1996 id Software
+copyright: "\u00a9 1996 id Software"
 engine: quake | quake-server
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
@@ -76,7 +76,7 @@ packages:
     expansion_for: quake-registered
     longname: "Quake Mission Pack 1: Scourge of Armagon"
     wiki: "Quake_Mission_Pack_1:_Scourge_of_Armagon"
-    copyright: \u00a9 1997 Hipnotic Interactive
+    copyright: "\u00a9 1997 Hipnotic Interactive"
     steam:
       id: 9040
       path: "common/Quake/hipnotic"
@@ -94,7 +94,7 @@ packages:
     expansion_for: quake-registered
     longname: "Quake Mission Pack 2: Dissolution of Eternity"
     wiki: "Quake_Mission_Pack_2:_Dissolution_of_Eternity"
-    copyright: \u00a9 1997 Hipnotic Interactive
+    copyright: "\u00a9 1997 Hipnotic Interactive"
     steam:
       id: 9030
       path: "common/Quake/rogue"
@@ -115,7 +115,7 @@ packages:
     expansion_for: quake-registered
     longname: "Quake Episode 5: Dimensions of the Past"
     wiki: "Episode_5:_Dimensions_of_the_Past"
-    copyright: \u00a9 2016 MachineGames
+    copyright: "\u00a9 2016 MachineGames"
     install_to: $assets/quake/dopa
     install:
     - pak0.pak?dopa
@@ -136,7 +136,7 @@ packages:
     expansion_for: quake-registered
     longname: "Abyss of Pandemonium - The Final Mission"
     wiki: Abyss_of_Pandemonium
-    copyright: \u00a9 1997-2008 Impel Development Team / AoPFM v2.0 Resurrection Team
+    copyright: "\u00a9 1997-2008 Impel Development Team / AoPFM v2.0 Resurrection Team"
     install_to: $assets/quake
     install:
       - AoPFM content
@@ -149,7 +149,7 @@ packages:
       $install_to/tryexec: $bindir/quake
 
   quake-music:
-    copyright: \u00a9 1996 id Software
+    copyright: "\u00a9 1996 id Software"
     aliases: [music]
     expansion_for: quake-registered
     install_to: $assets/quake
@@ -179,7 +179,7 @@ packages:
         - filename_format: "id1/music/track%02d.ogg?johnnylaw"
 
   quake-armagon-music:
-    copyright: \u00a9 1997 Hipnotic Interactive
+    copyright: "\u00a9 1997 Hipnotic Interactive"
     aliases: [mp1-music]
     expansion_for: quake-armagon
     install_to: $assets/quake
@@ -213,7 +213,7 @@ packages:
         - filename_format: "hipnotic/music/track%02d.ogg?johnnylaw"
 
   quake-dissolution-music:
-    copyright: \u00a9 1997 Hipnotic Interactive
+    copyright: "\u00a9 1997 Hipnotic Interactive"
     aliases: [mp2-music]
     expansion_for: quake-dissolution
     install_to: $assets/quake

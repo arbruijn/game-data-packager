@@ -1,27 +1,27 @@
 ---
 longname: "Marathon Trilogy"
-copyright: \u00a9 1994-1996 Bungie Software
+copyright: "\u00a9 1994-1996 Bungie Software"
 engine: alephone
 genre: First-person shooter
 
 packages:
   marathon1-data:
     longname: "Marathon"
-    copyright: \u00a9 1994 Bungie Software
+    copyright: "\u00a9 1994 Bungie Software"
     version: "20150620"
     install:
     - episode 1
 
   marathon2-data:
     longname: "Marathon 2: Durandal"
-    copyright: \u00a9 1995 Bungie Software
+    copyright: "\u00a9 1995 Bungie Software"
     version: "20150620"
     install:
     - episode 2
 
   marathon3-data:
     longname: "Marathon Infinity"
-    copyright: \u00a9 1996 Bungie Software
+    copyright: "\u00a9 1996 Bungie Software"
     version: "20150620"
     install:
     - episode 3

@@ -1,7 +1,7 @@
 ---
 longname: "Arthur: the Quest for Excalibur"
 plugin: z_code
-copyright: \u00a9 1985 Infocom
+copyright: "\u00a9 1985 Infocom"
 engine: zoom-player
 
 packages:

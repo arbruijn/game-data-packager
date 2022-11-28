@@ -1,7 +1,7 @@
 ---
 franchise: "Icewind Dale"
 longname: "Icewind Dale - Complete"
-copyright: \u00a9 2000 Interplay Entertainment Corp.
+copyright: "\u00a9 2000 Interplay Entertainment Corp."
 genre: Role Playing
 engine: gemrb-icewind-dale
 compression: [-Zgzip, -z1]

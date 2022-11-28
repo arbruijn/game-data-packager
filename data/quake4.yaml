@@ -1,7 +1,7 @@
 ---
 longname: Quake 4
 franchise: Quake
-copyright: \u00a9 2005-2007 id Software, Inc.
+copyright: "\u00a9 2005-2007 id Software, Inc."
 engine: quake4 | quake4-server
 steam:
   id: 2210

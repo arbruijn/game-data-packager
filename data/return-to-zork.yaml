@@ -1,7 +1,7 @@
 ---
 longname: Return To Zork
 franchise: Zork
-copyright: \u00a9 1993 Infocom
+copyright: "\u00a9 1993 Infocom"
 plugin: scummvm_common
 wiki: Return_to_Zork
 gameid: rtz

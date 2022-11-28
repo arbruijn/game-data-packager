@@ -1,7 +1,7 @@
 ---
 longname: "Deadline: An Interlogic Mystery"
 plugin: z_code
-copyright: \u00a9 1982 Infocom
+copyright: "\u00a9 1982 Infocom"
 
 packages:
   deadline-data:

@@ -5,7 +5,7 @@
 # http://www.chocolate-doom.org/wiki/index.php/Chex_Quest
 
 longname: Chex Quest (including Chex Quest 2)
-copyright: \u00a9 1996 Digital Café
+copyright: "\u00a9 1996 Digital Café"
 plugin: doom_common
 wiki: Chex_Quest
 
@@ -22,7 +22,7 @@ packages:
 
   chexquest2-data:
     longname: "Chex Quest 2: Flemoids Take Chextropolis"
-    copyright: \u00a9 1997 Digital Café
+    copyright: "\u00a9 1997 Digital Café"
     expansion_for: chexquest-data
     main_wads:
       chex2.wad:

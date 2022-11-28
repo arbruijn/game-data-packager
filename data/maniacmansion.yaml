@@ -1,7 +1,7 @@
 ---
 franchise: Maniac Mansion
 longname: Maniac Mansion
-copyright: \u00a9 1988 Lucasfilm Games
+copyright: "\u00a9 1988 Lucasfilm Games"
 # for upgrade from versions where it was not multilingual
 try_repack_from:
   - /usr/share/games/maniacmansion

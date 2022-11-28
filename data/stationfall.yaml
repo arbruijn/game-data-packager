@@ -1,6 +1,6 @@
 ---
 plugin: z_code
-copyright: \u00a9 1987 Infocom
+copyright: "\u00a9 1987 Infocom"
 
 packages:
   stationfall-data:
