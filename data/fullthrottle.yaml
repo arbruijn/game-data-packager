@@ -7,7 +7,7 @@ compression: [-Zgzip, -z1]
 plugin: scummvm_common
 wiki: Full_Throttle
 gameid: ft
-missing_langs: [de,es,fr,it,pt_BR]
+missing_langs: [de,es,it,pt_BR]
 # for upgrade from versions where it was not multilingual
 try_repack_from:
   - /usr/share/games/fullthrottle
