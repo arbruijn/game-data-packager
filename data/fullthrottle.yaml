@@ -8,6 +8,9 @@ plugin: scummvm_common
 wiki: Full_Throttle
 gameid: ft
 missing_langs: [de,es,fr,it,pt_BR]
+# for upgrade from versions where it was not multilingual
+try_repack_from:
+  - /usr/share/games/fullthrottle
 
 help_text: |
   A demo can be found at these locations:
@@ -16,12 +19,14 @@ help_text: |
   http://www.moddb.com/games/full-throttle/downloads/full-throttle-demo-dos
 
 packages:
-  full-throttle-data:
+  full-throttle-en-data:
+    provides:
+    - full-throttle-data
     install:
-    - full game assets
+    - assets english
 
   full-throttle-demo-data:
-    demo_for: full-throttle-data
+    demo_for: full-throttle-en-data
     install:
     - demo assets
     doc:
@@ -136,7 +141,7 @@ groups:
     1193632   2bc08a0735fc8728888fc381ad06c204 video/vision.san?demo
     115248    61ccb8db67ee6869a287e66cbb18bec6 video/whammo.nut
 
-  full game assets: |
+  assets english: |
     6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
     660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
     7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
