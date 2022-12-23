@@ -3,7 +3,7 @@
 ### Step 0: working with the git tree
 
     $ git clone https://salsa.debian.org/games-team/game-data-packager.git
-    $ meson out \
+    $ meson setup out \
         --prefix=/usr \
         --sysconfdir=/etc \
         --libdir=lib \
