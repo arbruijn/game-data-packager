@@ -72,7 +72,7 @@ packages:
     version: "1.5"
     expansion_for: etqw-data
     lang: ko
-    install_to: usr/share/game/etqw
+    install_to: usr/share/games/etqw
     install:
     - patch up to 1.4 - korean
     - patch 1.4 to 1.5 - korean
