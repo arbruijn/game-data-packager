@@ -75,6 +75,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i est
+    doc:
       - Unreal Spanish manual.pdf
       - UNREAL Spanish Readme.pdf
       - Help/ReadMe.est
@@ -87,6 +88,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i frt
+    doc:
       - Unreal French manual.pdf
       - UNREAL French Readme.pdf
       - Help/ReadMe.frt
@@ -99,6 +101,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i itt
+    doc:
       - Unreal Italian manual.pdf
       - UNREAL Italian Readme.pdf
       - Help/ReadMe.itt
