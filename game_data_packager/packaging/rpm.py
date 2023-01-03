@@ -307,8 +307,8 @@ class DnfPackaging(RpmPackaging):
                   'xdelta3': 'xdelta',
                   }
 
-    def __init__(self, distro='fedora'):
-        super(DnfPackaging, self).__init__(distro)
+    def __init__(self, distro='fedora', architecture=None):
+        super(DnfPackaging, self).__init__(distro, architecture)
         self.available = None
 
     def read_architecture(self):
@@ -361,8 +361,8 @@ class ZypperPackaging(RpmPackaging):
                   'unrar-nonfree': 'unrar',
                   }
 
-    def __init__(self, distro='suse'):
-        super(ZypperPackaging, self).__init__(distro)
+    def __init__(self, distro='suse', architecture=None):
+        super(ZypperPackaging, self).__init__(distro, architecture)
 
     def is_available(self, package):
         try:
@@ -404,8 +404,8 @@ class UrpmiPackaging(RpmPackaging):
                   'unrar-nonfree': 'unrar',
                   }
 
-    def __init__(self, distro='mageia'):
-        super(UrpmiPackaging, self).__init__(distro)
+    def __init__(self, distro='mageia', architecture=None):
+        super(UrpmiPackaging, self).__init__(distro, architecture)
 
     def is_available(self, package):
         try:
@@ -424,18 +424,18 @@ class UrpmiPackaging(RpmPackaging):
         except subprocess.CalledProcessError:
             return None
 
-def get_packaging_system(distro=None):
+def get_packaging_system(distro=None, architecture=None):
     if distro is None:
         distro = _get_distro()
 
     if distro == 'mageia':
-        return UrpmiPackaging(distro)
+        return UrpmiPackaging(distro, architecture)
     elif distro == 'fedora':
-        return DnfPackaging(distro)
+        return DnfPackaging(distro, architecture)
     elif distro == 'suse':
-        return ZypperPackaging(distro)
+        return ZypperPackaging(distro, architecture)
 
-    return RpmPackaging(distro)
+    return RpmPackaging(distro, architecture)
 
 def _get_distro():
     if os.path.isfile('/etc/mageia-release'):
