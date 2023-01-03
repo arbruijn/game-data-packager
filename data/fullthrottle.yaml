@@ -23,12 +23,14 @@ packages:
     provides:
     - full-throttle-data
     install:
+    - full game assets
     - assets english
 
   full-throttle-fr-data:
     provides:
     - full-throttle-data
     install:
+    - full game assets
     - assets french
 
   full-throttle-demo-data:
@@ -59,6 +61,57 @@ groups:
     98955174  3610f6c2496e16a1c19039e754a9e88f fulthrot.zip
     99178788  db732a69c478532457b5dda54fde89cd ftdemo.zip
     6064      8529ed10cf3bf919f655944f97169ccf ftreadme.txt
+
+  full game assets: |
+    6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
+    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
+    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
+    7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
+    512282    aebdafcf61537d8b0da2e70096cd578c data/chasthru.san
+    1184422   95fa0be68d86512ea389bdb5449a0f89 data/fishfear.san
+    74568     3331982e2f05adc63dca0bf5d0885668 data/fishgog2.san
+    68672     bef9364876561b61d7f0d3752a8fa7a4 data/fishgogg.san
+    768       7502c1a97193ce33a96fe9545c597f5b data/goglpalt.rip
+    408008    f905fc011e273e9a5416531b9843d674 data/hitdust2.san
+    176670    42f5f10815d2dca0d74a70ff57fbad8c data/hitdust3.san
+    201492    853de32f79c683974ea2f2f0f39373db data/hitdust4.san
+    12502     7bd09a878260e3d262e154f3325e3d82 data/icons.nut
+    4492      ac1e682c1b93dac376c3cd7688374874 data/icons2.nut
+    194746    f032a75827621752f992ae3c4bb1f010 data/liftbord.san
+    269924    99f3845e0793796da0af34990091065d data/liftchay.san
+    258958    e4e9e29a60231a5a1a747944de679c57 data/liftgog.san
+    424560    833dcfef63fad8f9bb628d72096fecf6 data/liftmace.san
+    237490    abd150b7c56afd049c7f825c3011b965 data/liftsaw.san
+    6004      6b25620d7b47c9994dda6373b7eafca1 data/minedriv.flu
+    18449124  63096892379662e902d54ac0b76a0e76 data/minedriv.san
+    329030    44ea71e0b0cb243ccc15216482feef23 data/mineexit.san
+    6004      5427237d8976dcac74c10bfcba647828 data/minefite.flu
+    18781790  3f79094eaa8720b92ace699e1e634c90 data/minefite.san
+    9285      65133107fa60186f0dcee7c7af578a7a data/mineroad.trs
+    768       1d424290b70eab1ad9be3a321915ffb8 data/roadrash.rip
+    768       5562a6a716634358dfcf447e8bb45316 data/roadrsh2.rip
+    768       535a61603c16e33f8ae9874f81c09126 data/roadrsh3.rip
+    3998826   e4a0f60c0d2b20b3b50570ba86d754c3 data/rottfite.san
+    468686    e3ffc13e146a8442ce4d703be8594456 data/rottflip.san
+    904       bcdec16876fdaad127073d56b247c00a data/specfnt.nut
+    973014    4f3b12e67bcef706e89143cabf681969 data/tomine.san
+    2924      d0130b87411de475f3d355f004eaa13e data/toranch.flu
+    5753586   ad7deb2bc8fa3e3e7490a6c135ca9bda data/toranch.san
+    1724      5f356db2433f51b0c8af5f4d5314ede3 data/tovista1.flu
+    2393828   3e41fb9d58ac10bffee09ab7153fc795 data/tovista1.san
+    1964      75d32a2a17b9617c8c46d90cfed75e2e data/tovista2.flu
+    3180352   a8c1e3c0b7b2a5c9341241073bc79d75 data/tovista2.san
+    520446    7d05136226ca3f9f4fe1d28815c58b5c data/vistthru.san
+    570388    66d27ed17d125a7e896ef0c039ee854b data/wr2_ben.san
+    627976    75dedb8f252e1cb1006478948f4b5106 data/wr2_benc.san
+    644674    045e76aba8e2c5472f4adf58da33ed31 data/wr2_benr.san
+    645828    7aebda05bac07eda32250a7b752f3960 data/wr2_benv.san
+    1357650   d435e92a8da4532348d40bca3f4197da data/wr2_cave.san
+    478234    62ed2a835d857262dc306d6e85512cd3 data/wr2_cvko.san
+    496876    0f0b12ea99e0846c4ec839b2668de955 data/wr2_rott.san
+    450018    bc7776f8fe16bc1f37b1a1af3769e9e1 data/wr2_vltc.san
+    460836    4f89ddbc3849aa88c8a8890bce8540fb data/wr2_vltp.san
+    443204    3a269d34943845dd8d26a633dc60cc36 data/wr2_vlts.san
 
   demo assets: |
     160544    f67ef4b2fc8f543f86419ac66eb10596 data/benbike.nut
@@ -148,62 +201,14 @@ groups:
     115248    61ccb8db67ee6869a287e66cbb18bec6 video/whammo.nut
 
   assets english: |
-    6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
-    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
-    7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
     1076518   436a4ea97eb452cadd66c3992448e984 data/chasout.san
-    512282    aebdafcf61537d8b0da2e70096cd578c data/chasthru.san
-    1184422   95fa0be68d86512ea389bdb5449a0f89 data/fishfear.san
-    74568     3331982e2f05adc63dca0bf5d0885668 data/fishgog2.san
-    68672     bef9364876561b61d7f0d3752a8fa7a4 data/fishgogg.san
     724788    d01a9188423149afd170c730ef619d41 data/getnitro.san
-    768       7502c1a97193ce33a96fe9545c597f5b data/goglpalt.rip
     743166    b90b74baa1eb1ad8c3807e1840b75b6f data/hitdust1.san
-    408008    f905fc011e273e9a5416531b9843d674 data/hitdust2.san
-    176670    42f5f10815d2dca0d74a70ff57fbad8c data/hitdust3.san
-    201492    853de32f79c683974ea2f2f0f39373db data/hitdust4.san
-    12502     7bd09a878260e3d262e154f3325e3d82 data/icons.nut
-    4492      ac1e682c1b93dac376c3cd7688374874 data/icons2.nut
-    194746    f032a75827621752f992ae3c4bb1f010 data/liftbord.san
-    269924    99f3845e0793796da0af34990091065d data/liftchay.san
-    258958    e4e9e29a60231a5a1a747944de679c57 data/liftgog.san
-    424560    833dcfef63fad8f9bb628d72096fecf6 data/liftmace.san
-    237490    abd150b7c56afd049c7f825c3011b965 data/liftsaw.san
     869026    363258740c41597281961090e071ae45 data/limocrsh.san
-    6004      6b25620d7b47c9994dda6373b7eafca1 data/minedriv.flu
-    18449124  63096892379662e902d54ac0b76a0e76 data/minedriv.san
-    329030    44ea71e0b0cb243ccc15216482feef23 data/mineexit.san
-    6004      5427237d8976dcac74c10bfcba647828 data/minefite.flu
-    18781790  3f79094eaa8720b92ace699e1e634c90 data/minefite.san
-    9285      65133107fa60186f0dcee7c7af578a7a data/mineroad.trs
-    768       1d424290b70eab1ad9be3a321915ffb8 data/roadrash.rip
-    768       5562a6a716634358dfcf447e8bb45316 data/roadrsh2.rip
-    768       535a61603c16e33f8ae9874f81c09126 data/roadrsh3.rip
-    3998826   e4a0f60c0d2b20b3b50570ba86d754c3 data/rottfite.san
-    468686    e3ffc13e146a8442ce4d703be8594456 data/rottflip.san
     5870718   1cf6c2a750170d702082dfd4508f5b88 data/rottopen.san
     29644     f0fabddbb4f7589c1adcc2ca413a6f94 data/scummfnt.nut
-    904       bcdec16876fdaad127073d56b247c00a data/specfnt.nut
     24754     5fd67d117ba5b387157c1f12e27d2877 data/techfnt.nut
     39998     f3d903052008b7dcc422ca8fc4d4570f data/titlfnt.nut
-    973014    4f3b12e67bcef706e89143cabf681969 data/tomine.san
-    2924      d0130b87411de475f3d355f004eaa13e data/toranch.flu
-    5753586   ad7deb2bc8fa3e3e7490a6c135ca9bda data/toranch.san
-    1724      5f356db2433f51b0c8af5f4d5314ede3 data/tovista1.flu
-    2393828   3e41fb9d58ac10bffee09ab7153fc795 data/tovista1.san
-    1964      75d32a2a17b9617c8c46d90cfed75e2e data/tovista2.flu
-    3180352   a8c1e3c0b7b2a5c9341241073bc79d75 data/tovista2.san
-    520446    7d05136226ca3f9f4fe1d28815c58b5c data/vistthru.san
-    570388    66d27ed17d125a7e896ef0c039ee854b data/wr2_ben.san
-    627976    75dedb8f252e1cb1006478948f4b5106 data/wr2_benc.san
-    644674    045e76aba8e2c5472f4adf58da33ed31 data/wr2_benr.san
-    645828    7aebda05bac07eda32250a7b752f3960 data/wr2_benv.san
-    1357650   d435e92a8da4532348d40bca3f4197da data/wr2_cave.san
-    478234    62ed2a835d857262dc306d6e85512cd3 data/wr2_cvko.san
-    496876    0f0b12ea99e0846c4ec839b2668de955 data/wr2_rott.san
-    450018    bc7776f8fe16bc1f37b1a1af3769e9e1 data/wr2_vltc.san
-    460836    4f89ddbc3849aa88c8a8890bce8540fb data/wr2_vltp.san
-    443204    3a269d34943845dd8d26a633dc60cc36 data/wr2_vlts.san
     19697     09820417db26687bb7fe0c83cc4c553b ft.la0
     156031866 606a02788c9ae57e6a85b8db39f9b1b5 ft.la1
     106151300 312b1518c68ec5f6df8c918bbd70436b monster.sou
@@ -317,65 +322,18 @@ groups:
     36804     ac6181a9b7a489503be0752245faf09e bigfont.nut?fr
     6112      86792da527f3293f69c0dea87f4142a1 brush.nut?fr
     160544    f67ef4b2fc8f543f86419ac66eb10596 data/benbike.nut
-    6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
-    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
-    7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
     451416    1696637a01874e8570509b58f1924340 data/chaseben.san?fr
     1079952   ed13a81335e165283aac85e9fa121f2f data/chasout.san?fr
-    512282    aebdafcf61537d8b0da2e70096cd578c data/chasthru.san
-    1184422   95fa0be68d86512ea389bdb5449a0f89 data/fishfear.san
-    74568     3331982e2f05adc63dca0bf5d0885668 data/fishgog2.san
-    68672     bef9364876561b61d7f0d3752a8fa7a4 data/fishgogg.san
     710628    56e38ca0ef39bed1e3c4dc74806d1092 data/getnitro.san?fr
-    768       7502c1a97193ce33a96fe9545c597f5b data/goglpalt.rip
     757308    bb0af46419be37357ed4d07bcd778b98 data/hitdust1.san?fr
-    408008    f905fc011e273e9a5416531b9843d674 data/hitdust2.san
-    176670    42f5f10815d2dca0d74a70ff57fbad8c data/hitdust3.san
-    201492    853de32f79c683974ea2f2f0f39373db data/hitdust4.san
-    12502     7bd09a878260e3d262e154f3325e3d82 data/icons.nut
-    4492      ac1e682c1b93dac376c3cd7688374874 data/icons2.nut
-    194746    f032a75827621752f992ae3c4bb1f010 data/liftbord.san
-    269924    99f3845e0793796da0af34990091065d data/liftchay.san
-    258958    e4e9e29a60231a5a1a747944de679c57 data/liftgog.san
-    424560    833dcfef63fad8f9bb628d72096fecf6 data/liftmace.san
-    237490    abd150b7c56afd049c7f825c3011b965 data/liftsaw.san
     876280    650505eb6e303927e8586b6168b880a7 data/limocrsh.san?fr
-    6004      6b25620d7b47c9994dda6373b7eafca1 data/minedriv.flu
-    18449124  63096892379662e902d54ac0b76a0e76 data/minedriv.san
-    329030    44ea71e0b0cb243ccc15216482feef23 data/mineexit.san
-    6004      5427237d8976dcac74c10bfcba647828 data/minefite.flu
-    18781790  3f79094eaa8720b92ace699e1e634c90 data/minefite.san
     9960      85890e2950be4c4e07c222cba9fa5944 data/mineroad.trs?fr
     824       aeef4ad26e6dfcf383585aacfce83dd5 data/roadrash.nut?fr
-    768       1d424290b70eab1ad9be3a321915ffb8 data/roadrash.rip
     824       34e773764019f5238b6c03666df9303b data/roadrsh2.nut
-    768       5562a6a716634358dfcf447e8bb45316 data/roadrsh2.rip
-    768       535a61603c16e33f8ae9874f81c09126 data/roadrsh3.rip
-    3998826   e4a0f60c0d2b20b3b50570ba86d754c3 data/rottfite.san
-    468686    e3ffc13e146a8442ce4d703be8594456 data/rottflip.san
     5826744   8caf2d9f37782a344004dded703230f7 data/rottopen.san?fr
     34742     95d1c3e20610ed257b5eac8c29f6cf8a data/scummfnt.nut?fr
-    904       bcdec16876fdaad127073d56b247c00a data/specfnt.nut
     26236     cbb16470203665ed4273c06f8d1bd1af data/techfnt.nut?fr
     43292     d3fb3803e1c5bfb33c206c977ae25d4b data/titlfnt.nut?fr
-    973014    4f3b12e67bcef706e89143cabf681969 data/tomine.san
-    2924      d0130b87411de475f3d355f004eaa13e data/toranch.flu
-    5753586   ad7deb2bc8fa3e3e7490a6c135ca9bda data/toranch.san
-    1724      5f356db2433f51b0c8af5f4d5314ede3 data/tovista1.flu
-    2393828   3e41fb9d58ac10bffee09ab7153fc795 data/tovista1.san
-    1964      75d32a2a17b9617c8c46d90cfed75e2e data/tovista2.flu
-    3180352   a8c1e3c0b7b2a5c9341241073bc79d75 data/tovista2.san
-    520446    7d05136226ca3f9f4fe1d28815c58b5c data/vistthru.san
-    570388    66d27ed17d125a7e896ef0c039ee854b data/wr2_ben.san
-    627976    75dedb8f252e1cb1006478948f4b5106 data/wr2_benc.san
-    644674    045e76aba8e2c5472f4adf58da33ed31 data/wr2_benr.san
-    645828    7aebda05bac07eda32250a7b752f3960 data/wr2_benv.san
-    1357650   d435e92a8da4532348d40bca3f4197da data/wr2_cave.san
-    478234    62ed2a835d857262dc306d6e85512cd3 data/wr2_cvko.san
-    496876    0f0b12ea99e0846c4ec839b2668de955 data/wr2_rott.san
-    450018    bc7776f8fe16bc1f37b1a1af3769e9e1 data/wr2_vltc.san
-    460836    4f89ddbc3849aa88c8a8890bce8540fb data/wr2_vltp.san
-    443204    3a269d34943845dd8d26a633dc60cc36 data/wr2_vlts.san
     19752     4bedb49943df95a9c900a5a82ccbe9de ft.la0?fr
     155443669 665e0b8bae95f1007dd66e3c91e57fa1 ft.la1?fr
     8018      afd7bb4f6b54eec6e1fa358d17e4a1ed fullgold.flc?fr
