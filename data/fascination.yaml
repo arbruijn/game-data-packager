@@ -1,0 +1,70 @@
+---
+copyright: "\xA9 1991 Coktel Vision"
+plugin: scummvm_common
+wiki: Fascination
+
+packages:
+  fascination-en-data:
+    provides:
+    - fascination-data
+    install:
+    - assets
+    - assets english
+
+  fascination-fr-data:
+    lang: fr
+    provides:
+    - fascination-data
+    install:
+    - assets
+    - assets french
+
+groups:
+  assets: |
+    993114    af6e08c5124119b8bb1155082cd484d5 tira.imd
+    797290    0c0449e0d37dc3dced90094e469cd935 tirb.imd
+
+  assets english: |
+    2804      cd2a0cf1e106a6b0af897960237941e0 all.ask
+    1061955   937fd1e8c7494bf51b2b0e59a89dce91 disk0.stk
+    456593    f13534aeac1fd5993a6a7cc2858e4ff7 disk1.stk
+    556449    932fc224602d7862ee0db2d2ea92a261 disk2.stk
+    585735    a4df9c7cc178ce2c21df917d0726d5b7 disk3.stk
+
+  assets french: |
+    2713      662a1aa3df15a0b8552e293e0da18bb5 all.ask?fr
+    1064387   f6a7eedc28ec32cbd0ed1e8328b1965f disk0.stk?fr
+    452072    803a7f4eda368a263cce1650b1baaf07 disk1.stk?fr
+    551218    8a5c67127af5e5a3e765fe58c7605488 disk2.stk?fr
+    588064    a7244e645be4089c5bb7233c5f10b71e disk3.stk?fr
+
+
+sha1sums: |
+  6cee0c398c591c670d40e9d9d0461b00df70c4e4 tira.imd
+  06da69aed32a4cadf8e40dbad578e987f100ed06 tirb.imd
+  e3d6ea0a5d8df2ec1eeca39a122618a2cf804f85 all.ask
+  2b0edda1c41215e03766803a83ec0b9833431fb8 disk0.stk
+  52da525889158b419637060ee90bfe9c09c8bf2b disk1.stk
+  f1838ebe58346e34402ecd7f69d7531dab35f5ce disk2.stk
+  8d7b489fbe48afde739979312dc6e94ef4fa43a6 disk3.stk
+  0523eacede7cb02f0af2c6bb63116ec6d75b5260 all.ask?fr
+  61bf5eba4ce7b9ba493ec06c54dd08341a34b622 disk0.stk?fr
+  03b81dcc246b97f91554675c03866c2b6eb3d88e disk1.stk?fr
+  3d5d85c88dbb46ec52a3a9cb03dbf5e0aa352e94 disk2.stk?fr
+  265ccc32b1f276a25aa931382c38a35209225e14 disk3.stk?fr
+
+sha256sums: |
+  6d6c214cdc186c207e7e619291b5706a12adf151eb60f3939f2a92669b60593f tira.imd
+  b66d4d2b4f51babbbeb0ad6451433e5f550bc035895e5a1466162f152fe29650 tirb.imd
+  bcb9a7faecec03a1bf75e881bdf8ba86954dec9b605f445ff9ef6fa8f4d81a20 all.ask
+  49dbee1d413e94b40da14e2af8f52095d43aaedc97b0b36320e29328c1dbd2a8 disk0.stk
+  535ac03773dd1aafadfd2619dc79986ecd6b3185ab699913d32c9d987c332dbe disk1.stk
+  09cbe1b8d28deb4829ee47d56cb68a2395c35fb87c2fae70664b9b6ba1826bd9 disk2.stk
+  e1d1a0cf2d3ff70034fb966fb52301ed23843c5f2539d231635bc556277a5517 disk3.stk
+  c1471bea737733ff06a597e1b9e0c021de082aec621efd4ccfe1c631813196c0 all.ask?fr
+  4dd5726c18a0d7f7943aef37daaf3f8c066ec20d2a6b2d5e7ce964353b2a89dc disk0.stk?fr
+  50d97ac6ee9523634ba7cc6d815cd37f6d75e0094adaaf00944126444c2b4845 disk1.stk?fr
+  982a29c04be52b24c8131f6ebd61087a10d647f4374b8054be656531823c5fd2 disk2.stk?fr
+  cf97b78e78ecf258a3c46d0f77b78539c4fedddd655afb74d0adbff88898c774 disk3.stk?fr
+
+...

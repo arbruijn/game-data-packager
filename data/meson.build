@@ -61,6 +61,7 @@ supported_games = [
   'eye-of-the-beholder1',
   'eye-of-the-beholder2',
   'fairytales',
+  'fascination',
   'feeble-files',
   'final-doom',
   'fotaq',
