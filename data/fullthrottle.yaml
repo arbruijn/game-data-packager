@@ -65,7 +65,6 @@ groups:
   full game assets: |
     6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
     660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
-    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
     7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
     512282    aebdafcf61537d8b0da2e70096cd578c data/chasthru.san
     1184422   95fa0be68d86512ea389bdb5449a0f89 data/fishfear.san
@@ -112,6 +111,48 @@ groups:
     450018    bc7776f8fe16bc1f37b1a1af3769e9e1 data/wr2_vltc.san
     460836    4f89ddbc3849aa88c8a8890bce8540fb data/wr2_vltp.san
     443204    3a269d34943845dd8d26a633dc60cc36 data/wr2_vlts.san
+    478940    65aeba57c9875998c8c997a73b39ae7a video/barkdog.san
+    4273876   17cc2ea7a7f36e04ba6fbaf2e2f4112d video/bc.san
+    2283868   36403542d583574551d6c39131752aea video/benburn.san
+    3389118   ab0c027494aa31d040697251cedcb111 video/benescpe.san
+    584866    f20611cba212413368995c52f87975e9 video/bigblow.san
+    2518336   9f2ca105f85859adb2725027f6a98036 video/burst.san
+    792686    a67ecc008d031661916efdf55d8eec86 video/burstdog.san
+    146762    533cbb939903fca3095be57e8a6c1da5 video/cabstrug.san
+    1760780   7a85f0d89016e16ae5d8b2e52a776a12 video/ces_nite.san
+    325136    f71380d56ab44f5952ffd98534939831 video/fanstop.san
+    210464    a69a688a8b5a669b3903ba8fd802e2ae video/fire.san
+    83742     82b3ba02984d7f145b1fdb275a5d7d38 video/flinch.san
+    1072450   cef96eca77f34bd8c7ce653757ee3f9e video/fulplane.san
+    2764640   e33fbd9d2ba27283d728609d7c13ca8e video/gr_los.san
+    2173358   28145020c61aa13269927c2cc262dd8a video/gr_win.san
+    114586    7d3edc1fadda0d7bf773df4a6ed66258 video/into_fan.san
+    119202    635f9f77b2293e88e42b9b9f2e269fa9 video/intro4.san
+    4320290   c35e2c79ca2cde7670cac26c0b2f1014 video/jg.san
+    4324612   1972fb357e901386eec73e507ef978cf video/jumpgorg.san
+    95862     2fbaf87b89714568d6da16dba9ceba45 video/kick_off.san
+    525504    b8808b86e5146d9aff8eaf9cc0661e5b video/killgull.san
+    907382    e0f738b929403ab48e67c2ef014a77e8 video/ks_x.san
+    195520    daa4c69c41cdad7ebad23aae28cb4818 video/moreach.san
+    89508     86adee02ca9b9c3f975d5246c911b2ee video/mo_fume.san
+    149892    6f009f970b620d3c3e002008d4ca4bd8 video/nb_blow.san
+    2876354   a549c2c11cd9f87961c18ae5d01a6a1c video/nitefade.san
+    799826    f2608ec97457abbdf723d06ccb6543ed video/niteride.san
+    70752     9c1fa0cc8fafc2371162e00e14448e7f video/ntreact.san
+    74568     3085c2a538cce6f83d76521f7b3ee9f2 video/offgogg.san
+    53042     e331b6d1fe83cf3b6deda1bd607ac9f1 video/rev.san
+    67980     69a37aa9ec46f6748935f108d22bbef0 video/rideaway.san
+    3061054   ad1443230b480c17b11cd79eaa9c93dd video/rideout.san
+    321780    12e8cec5ac4fbdd53dfd9ba3015342a4 video/ripshift.san
+    996658    3c9e856264dae9b3ff165c6eb2697d07 video/shortopn.san
+    54038     1f0bc27638d71635dc367a889a9c3170 video/showsmrk.san
+    1129920   8bb32d6467c43573b6f8ca71bf08984f video/showup1.san
+    65822     455f9c40698badbaff04b0fe2571ea7c video/squint.san
+    3101852   50afac7cd6488be8d90dfdad9634797a video/tc.san
+    2279844   9d4d66d7b30c1301b3c97c7f5f9a2079 video/teetburn.san
+    234726    a740fcf8b27c221075b41c1beb6b6091 video/tinyplne.san
+    1202448   7bda991b1fa2fd630ee53006ca711971 video/trkcrsh.san
+    968938    ca3bd4f430429d82c073b924ec1a9f95 video/vision.san
 
   demo assets: |
     160544    f67ef4b2fc8f543f86419ac66eb10596 data/benbike.nut
@@ -216,43 +257,22 @@ groups:
     342       b0745759530570124fd777997c07f366 video/2009_10.trs
     582372    1cddce743caf6f5ad8189905a28e11e3 video/accident.san
     197       6cfb1596d6958030ea936dbb7cfb716d video/accident.trs
-    478940    65aeba57c9875998c8c997a73b39ae7a video/barkdog.san
-    4273876   17cc2ea7a7f36e04ba6fbaf2e2f4112d video/bc.san
-    2283868   36403542d583574551d6c39131752aea video/benburn.san
-    3389118   ab0c027494aa31d040697251cedcb111 video/benescpe.san
     1700582   e8ea115b604d859008e7f9749a7205b4 video/benhang.san
     729       0799fa87e33bce4ad57b0ff486c36ecd video/benhang.trs
-    584866    f20611cba212413368995c52f87975e9 video/bigblow.san
     7756700   6b5766f0359f07f0d84a6ccb22618fb9 video/boluskil.san
     810       98405639b9f25ebb8d7b69bfd87cb8bc video/boluskil.trs
-    2518336   9f2ca105f85859adb2725027f6a98036 video/burst.san
-    792686    a67ecc008d031661916efdf55d8eec86 video/burstdog.san
-    146762    533cbb939903fca3095be57e8a6c1da5 video/cabstrug.san
-    1760780   7a85f0d89016e16ae5d8b2e52a776a12 video/ces_nite.san
     19553990  9cfc2f270e6aa315d98e30bb3ddb99d9 video/credits.san
     3409      b447a25225e571ef394176d8d570afc4 video/credits.trs
     5426098   8b1aacf9a77a466984882fbad2cd4591 video/dazed.san
     1520      eca3f4474d8b653937f76264edd62c78 video/dazed.trs
     1197542   198798970341917ebe11a1a76c0c797d video/escpplne.san
     124       a1561841a523c0fa970cb672a8097011 video/escpplne.trs
-    325136    f71380d56ab44f5952ffd98534939831 video/fanstop.san
-    210464    a69a688a8b5a669b3903ba8fd802e2ae video/fire.san
     1602904   99bd9ee6684c1f2034ad2b3f6cd34cb0 video/fi_14_15.san
     729       0799fa87e33bce4ad57b0ff486c36ecd video/fi_14_15.trs
-    83742     82b3ba02984d7f145b1fdb275a5d7d38 video/flinch.san
-    1072450   cef96eca77f34bd8c7ce653757ee3f9e video/fulplane.san
     291682    27bf4d4af2cdde753c69c8ad44d40788 video/gotcha.san
     189       375227dc6250af5cf89f255798932458 video/gotcha.trs
-    2764640   e33fbd9d2ba27283d728609d7c13ca8e video/gr_los.san
-    2173358   28145020c61aa13269927c2cc262dd8a video/gr_win.san
-    114586    7d3edc1fadda0d7bf773df4a6ed66258 video/into_fan.san
-    119202    635f9f77b2293e88e42b9b9f2e269fa9 video/intro4.san
     13286740  e41ec054734109edb2523d543c82f4db video/introd_8.san
     2318      64b9d317e08e569ebcebdd4a3d3a67ca video/introd_8.trs
-    4320290   c35e2c79ca2cde7670cac26c0b2f1014 video/jg.san
-    4324612   1972fb357e901386eec73e507ef978cf video/jumpgorg.san
-    95862     2fbaf87b89714568d6da16dba9ceba45 video/kick_off.san
-    525504    b8808b86e5146d9aff8eaf9cc0661e5b video/killgull.san
     1720434   61c51e999b80d774c8c2b9c6db0a46c7 video/kr.san
     3206884   3f64f7d36c2fd956d54bc82a3972164b video/ks_1.san
     636       f3f2e5eb49e02ab6b36106e6fee79f51 video/ks_1.trs
@@ -264,30 +284,18 @@ groups:
     279       da368023b59b3fcf4ba30f1d5444c8af video/ks_iv.trs
     9394014   c3bffe6a52cc710cc1e986b8a3899e73 video/ks_v.san
     2437      24cba89ad36e15c5276478e1f70fe58b video/ks_v.trs
-    907382    e0f738b929403ab48e67c2ef014a77e8 video/ks_x.san
     979820    a009c99eaa836bc7139b7bc6da63d7cb video/moeject.san
     199       552b59c6aad90dab746bee13f5ea5ce1 video/moeject.trs
-    195520    daa4c69c41cdad7ebad23aae28cb4818 video/moreach.san
-    89508     86adee02ca9b9c3f975d5246c911b2ee video/mo_fume.san
     3562268   e33fdc89550e8d26956b68726119216f video/mwc.san
     196       6026c3a359ab6b5302d288d7daf6dcdb video/mwc.trs
     509122    b67f17fb3ae187d9e862e3530bc8dcc6 video/names_mo.san
     186       e6428245c60240a3e6f83bb7cd5c4585 video/names_mo.trs
-    149892    6f009f970b620d3c3e002008d4ca4bd8 video/nb_blow.san
-    2876354   a549c2c11cd9f87961c18ae5d01a6a1c video/nitefade.san
-    799826    f2608ec97457abbdf723d06ccb6543ed video/niteride.san
-    70752     9c1fa0cc8fafc2371162e00e14448e7f video/ntreact.san
-    74568     3085c2a538cce6f83d76521f7b3ee9f2 video/offgogg.san
     20639282  5d1442d3135586ad95957475520f1d53 video/om.san
     1294      8901debf6e78134d960bc9f2d055e2cc video/om.trs
     3924328   d1386736dcdec7262d90c41e55347c5e video/realride.san
     235       2c7327dbff288060506ba077432b74f0 video/realride.trs
-    53042     e331b6d1fe83cf3b6deda1bd607ac9f1 video/rev.san
-    67980     69a37aa9ec46f6748935f108d22bbef0 video/rideaway.san
-    3061054   ad1443230b480c17b11cd79eaa9c93dd video/rideout.san
     269632    c8d49bd2627e6dd357e765f11e9e70c1 video/ripbrow.san
     480       29086c7f9beaf5efba800019db315250 video/ripbrow.trs
-    321780    12e8cec5ac4fbdd53dfd9ba3015342a4 video/ripshift.san
     767440    c530f0bdea04e12e669ba46be9858559 video/rip_kill.san
     64        1ac2ff5bb668dbc7e171d39344004299 video/rip_kill.trs
     1366958   2aa3e94b2c7e2063c8de7c5559f0abb7 video/scrapbot.san
@@ -296,23 +304,13 @@ groups:
     480       29086c7f9beaf5efba800019db315250 video/seen_rip.trs
     681878    9691187d27f922d84f8817a3b5ac1ec7 video/shefalls.san
     729       0799fa87e33bce4ad57b0ff486c36ecd video/shefalls.trs
-    996658    3c9e856264dae9b3ff165c6eb2697d07 video/shortopn.san
-    54038     1f0bc27638d71635dc367a889a9c3170 video/showsmrk.san
-    1129920   8bb32d6467c43573b6f8ca71bf08984f video/showup1.san
     729       0799fa87e33bce4ad57b0ff486c36ecd video/showup1.trs
     543854    2e658c4c5450fdb1c5772d8ee360411c video/snapfoto.san
     189       375227dc6250af5cf89f255798932458 video/snapfoto.trs
     1857478   a4dc5e1faf54d37510d4fbb253a79623 video/snsetrde.san
     729       0799fa87e33bce4ad57b0ff486c36ecd video/snsetrde.trs
-    65822     455f9c40698badbaff04b0fe2571ea7c video/squint.san
-    3101852   50afac7cd6488be8d90dfdad9634797a video/tc.san
-    2279844   9d4d66d7b30c1301b3c97c7f5f9a2079 video/teetburn.san
-    234726    a740fcf8b27c221075b41c1beb6b6091 video/tinyplne.san
-    186312    c121ec5775bfa1f00f03b6f307cd52c1 video/tinytruk.san
     1769204   13e3e72ea59ea2268858639ff3bf7319 video/tokcrgo.san
     607       f57a616244ee7a55cf9d373a1c56ec88 video/tokcrgo.trs
-    1202448   7bda991b1fa2fd630ee53006ca711971 video/trkcrsh.san
-    968938    ca3bd4f430429d82c073b924ec1a9f95 video/vision.san
     128612    47d1851ddfa81e2db85fa63b08db998c video/wereinit.san
     480       29086c7f9beaf5efba800019db315250 video/wereinit.trs
     744156    cd12da9e81b029d84e2d31269c199fa0 video/whip_pan.san
@@ -347,24 +345,15 @@ groups:
     380       7a895f346169abd11b604123f2103546 video/2009_10.trs?fr
     562620    a8bed7a7a737ed7c7473a42d3d178d9f video/accident.san?fr
     222       1021b64c95b06cea73958386d65b937b video/accident.trs?fr
-    478940    65aeba57c9875998c8c997a73b39ae7a video/barkdog.san
-    4273876   17cc2ea7a7f36e04ba6fbaf2e2f4112d video/bc.san
-    2283868   36403542d583574551d6c39131752aea video/benburn.san
-    3389118   ab0c027494aa31d040697251cedcb111 video/benescpe.san
     1746156   769b3446772267a814214386e4bce179 video/benhang.san?fr
     201       7a3b5eca942a3b9df79c6208dcd1d7d6 video/benhang.trs?fr
-    584866    f20611cba212413368995c52f87975e9 video/bigblow.san
     2707494   e9f065edfc254eb43ede7c079e9172c6 video/bikeswar.san
     36904     83e7ef5f1d9b6d23519a3854d305badb video/blink.san?fr
     38266     e181d4322a14bf436ab037b539951c84 video/blink2.san?fr
     41946     28e811e82ca3a73785e7ce3995b28c40 video/blink3.san?fr
     7691206   9b56686bdb6e1b5506bde4d343dba041 video/boluskil.san?fr
     843       b78ffecaff32d8236b050c82864b5780 video/boluskil.trs?fr
-    2518336   9f2ca105f85859adb2725027f6a98036 video/burst.san
-    792686    a67ecc008d031661916efdf55d8eec86 video/burstdog.san
-    146762    533cbb939903fca3095be57e8a6c1da5 video/cabstrug.san
     4426602   ff13492ab95ed97beaf0a700de7026b2 video/catchup.san?fr
-    1760780   7a85f0d89016e16ae5d8b2e52a776a12 video/ces_nite.san
     19867974  aaa70f7ae8dde182127363d2da45c16d video/credits.san?fr
     3590      dfe136045cf75fcf7fe8584b8cdc41ab video/credits.trs?fr
     436476    1321c26e236f9d59445451867895851f video/crushdog.san?fr
@@ -374,26 +363,14 @@ groups:
     219280    893936c500ad8bde186148a71c731ab2 video/driveby.san?fr
     1176442   72ef0bada5f0586fbe0ed361a573a6bd video/escpplne.san?fr
     141       fcca4672e8f44eac37d4bcc3d54ace87 video/escpplne.trs?fr
-    325136    f71380d56ab44f5952ffd98534939831 video/fanstop.san
     422706    344e0337ba21f49022022dc277d107e7 video/fi_14.san?fr
     1608728   a8776452831ec0d541adfe1b62efb046 video/fi_14_15.san?fr
     840       ac37a09e2a6ed222397d0632cbe544a6 video/fi_14_15.trs?fr
-    210464    a69a688a8b5a669b3903ba8fd802e2ae video/fire.san
-    83742     82b3ba02984d7f145b1fdb275a5d7d38 video/flinch.san
-    1072450   cef96eca77f34bd8c7ce653757ee3f9e video/fulplane.san
     297558    d15e1b7f99e464e8c550eadd0d598f9b video/gotcha.san?fr
     119       a83ee071bd0009f7afa555d6773fa118 video/gotcha.trs?fr
-    2764640   e33fbd9d2ba27283d728609d7c13ca8e video/gr_los.san
-    2173358   28145020c61aa13269927c2cc262dd8a video/gr_win.san
     34454     7f3065b1dd74f37fc8971106f4813fcb video/hi_sign.san?fr
-    114586    7d3edc1fadda0d7bf773df4a6ed66258 video/into_fan.san
-    119202    635f9f77b2293e88e42b9b9f2e269fa9 video/intro4.san
     13170900  65939cad004ee0520df4e1e35a67a547 video/introd_8.san?fr
     2614      df10d116553cdd8656baf2f5f7867473 video/introd_8.trs?fr
-    4320290   c35e2c79ca2cde7670cac26c0b2f1014 video/jg.san
-    4324612   1972fb357e901386eec73e507ef978cf video/jumpgorg.san
-    95862     2fbaf87b89714568d6da16dba9ceba45 video/kick_off.san
-    525504    b8808b86e5146d9aff8eaf9cc0661e5b video/killgull.san
     1673504   a5433332948fcfed568313c50b985d46 video/kr.san?fr
     3191574   12538bcee96082d5e20091a76e3e0bb6 video/ks_1.san?fr
     661       c0636872fc0f7d6784048a0ae000125c video/ks_1.trs?fr
@@ -405,60 +382,38 @@ groups:
     268       fe82c69e22ae88c86fd09e927d7947c9 video/ks_iv.trs?fr
     9254762   142b11657e1f6ada84166531bf785fb1 video/ks_v.san?fr
     2510      428be309ef117d9f10dd659f51f7761e video/ks_v.trs?fr
-    907382    e0f738b929403ab48e67c2ef014a77e8 video/ks_x.san
     472730    874ac3d112f7c3f87c7b977de6fb576f video/limoby.san?fr
     443248    0a47d15b3c3e7f2227cecb060597f6eb video/limoroar.san?fr
-    89508     86adee02ca9b9c3f975d5246c911b2ee video/mo_fume.san
     925276    5c5ab3646850d3e3a01ad85a90561f74 video/moeject.san?fr
     254       792da0ebfe9bbd7e25d7ec7f1e1182b2 video/moeject.trs?fr
-    195520    daa4c69c41cdad7ebad23aae28cb4818 video/moreach.san
     3544618   34c78f1b4ada53d353bdbafbfcd8a7b5 video/mwc.san?fr
     215       4c1bee8386fd1e6f41023ff068ee175b video/mwc.trs?fr
     494438    f57c93d05d875aac24596438f36549d9 video/names_mo.san?fr
     193       39cf1099ecd77bd62ee55b09df0c1015 video/names_mo.trs?fr
-    149892    6f009f970b620d3c3e002008d4ca4bd8 video/nb_blow.san
-    2876354   a549c2c11cd9f87961c18ae5d01a6a1c video/nitefade.san
-    799826    f2608ec97457abbdf723d06ccb6543ed video/niteride.san
-    70752     9c1fa0cc8fafc2371162e00e14448e7f video/ntreact.san
-    74568     3085c2a538cce6f83d76521f7b3ee9f2 video/offgogg.san
     20413410  d345cfaea226ca6ce25c895b498a1f20 video/om.san?fr
     1368      96bc1718c83fa14aa15bdbde87e894df video/om.trs?fr
     537706    f436a7716fcbf3b735c21d477fbab85f video/plncrsh.san?fr
     1105120   682a288c6f69bb0e11a8dcd553accbd3 video/reachher.san?fr
     3914358   1b06d732a94987eef7c5f829b55387d1 video/realride.san?fr
     261       36c082c9c498a9c67780449cc390254e video/realride.trs?fr
-    53042     e331b6d1fe83cf3b6deda1bd607ac9f1 video/rev.san
-    67980     69a37aa9ec46f6748935f108d22bbef0 video/rideaway.san
-    3061054   ad1443230b480c17b11cd79eaa9c93dd video/rideout.san
     767440    4a2cc2fa932f2cf842050a934c8c0ba5 video/rip_kill.san?fr
     82        c3e67a9e1459954e2733b0bf533c6330 video/rip_kill.trs?fr
     274868    ab99a6be89296c20e2533a2bf2004594 video/ripbrow.san?fr
     87        48b3c7340b4acfee56e6cfeb1d6e5553 video/ripbrow.trs?fr
-    321780    12e8cec5ac4fbdd53dfd9ba3015342a4 video/ripshift.san
     1355164   ad73c5145bc21362b3dd39b76539d6eb video/scrapbot.san?fr
     99        7457ec2d904e33dc3b2fbbaa590b454b video/scrapbot.trs?fr
     196210    cedfa478ce51045537ebe8d8ace777ef video/seen_rip.san?fr
     529       0fafd2db919490cf0aff39fc94685b4c video/seen_rip.trs?fr
     706078    db850a62a22e26ec949d37fef6890c59 video/shefalls.san?fr
     82        9d9e2f42a06b9f1b0ef0ed5995e6987a video/shefalls.trs?fr
-    996658    3c9e856264dae9b3ff165c6eb2697d07 video/shortopn.san
-    54038     1f0bc27638d71635dc367a889a9c3170 video/showsmrk.san
-    1129920   8bb32d6467c43573b6f8ca71bf08984f video/showup1.san
     840       ac37a09e2a6ed222397d0632cbe544a6 video/showup1.trs?fr
     512264    03a306b5cc4c73a4a82208fbbaaae8df video/snapfoto.san?fr
     121       c1001ec088623e9249978b2611ac5bca video/snapfoto.trs?fr
     1588404   0edb054cbf8316658a7058407f62de16 video/snsetrde.san?fr
     389       b22e624cfd49ac8a338ff4a8ad74bb05 video/snsetrde.trs?fr
-    65822     455f9c40698badbaff04b0fe2571ea7c video/squint.san
-    3101852   50afac7cd6488be8d90dfdad9634797a video/tc.san
-    2279844   9d4d66d7b30c1301b3c97c7f5f9a2079 video/teetburn.san
-    234726    a740fcf8b27c221075b41c1beb6b6091 video/tinyplne.san
     126268    bb52380b68aee4ef02dc0715d8bdd0d4 video/tinytruc.san
-    186312    c121ec5775bfa1f00f03b6f307cd52c1 video/tinytruk.san
     1701052   754e63c53667294ffc19e2f96508e4f0 video/tokcrgo.san?fr
     646       31f0eaf72dfc1802f0c6834e3a7ad9a7 video/tokcrgo.trs?fr
-    1202448   7bda991b1fa2fd630ee53006ca711971 video/trkcrsh.san
-    968938    ca3bd4f430429d82c073b924ec1a9f95 video/vision.san
     131366    bfead1821f6f045cdb6cdb3e4c71b0d2 video/wereinit.san?fr
     529       0fafd2db919490cf0aff39fc94685b4c video/wereinit.trs?fr
     730738    012dbcec4219ae9320ae9f2c931c9dce video/whip_pan.san?fr
