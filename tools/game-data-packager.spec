@@ -18,7 +18,7 @@
 
 Name:          game-data-packager
 Version:       46
-Release:       0%{?gver}
+Release:       0%{?gver}%{?dist}
 Summary:       Installer for game data files
 License:       GPLv2 and GPLv2+
 URL:           https://wiki.debian.org/Games/GameDataPackager
@@ -34,10 +34,11 @@ BuildRequires: desktop-file-utils
 BuildRequires: ImageMagick
 BuildRequires: inkscape
 BuildRequires: python3
-BuildRequires: python3-yaml
+BuildRequires: python3-pyyaml
 BuildRequires: python3-pyflakes
+BuildRequires: xmlstarlet
 BuildRequires: zip
-Requires: python3-yaml
+Requires: python3-pyyaml
 # download
 Recommends: lgogdownloader
 Suggests: steam
