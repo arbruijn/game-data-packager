@@ -7,7 +7,10 @@ compression: [-Zgzip, -z1]
 plugin: scummvm_common
 wiki: Full_Throttle
 gameid: ft
-missing_langs: [de,es,fr,it,pt_BR]
+missing_langs: [de,es,it,pt_BR]
+# for upgrade from versions where it was not multilingual
+try_repack_from:
+  - /usr/share/games/fullthrottle
 
 help_text: |
   A demo can be found at these locations:
@@ -16,12 +19,20 @@ help_text: |
   http://www.moddb.com/games/full-throttle/downloads/full-throttle-demo-dos
 
 packages:
-  full-throttle-data:
+  full-throttle-en-data:
+    provides:
+    - full-throttle-data
     install:
-    - full game assets
+    - assets english
+
+  full-throttle-fr-data:
+    provides:
+    - full-throttle-data
+    install:
+    - assets french
 
   full-throttle-demo-data:
-    demo_for: full-throttle-data
+    demo_for: full-throttle-en-data
     install:
     - demo assets
     doc:
@@ -136,7 +147,7 @@ groups:
     1193632   2bc08a0735fc8728888fc381ad06c204 video/vision.san?demo
     115248    61ccb8db67ee6869a287e66cbb18bec6 video/whammo.nut
 
-  full game assets: |
+  assets english: |
     6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
     660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
     7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
@@ -301,6 +312,199 @@ groups:
     480       29086c7f9beaf5efba800019db315250 video/wereinit.trs
     744156    cd12da9e81b029d84e2d31269c199fa0 video/whip_pan.san
     194       d4d876136219def2c5085b368ca91b63 video/whip_pan.trs
+
+  assets french: |
+    36804     ac6181a9b7a489503be0752245faf09e bigfont.nut?fr
+    6112      86792da527f3293f69c0dea87f4142a1 brush.nut?fr
+    160544    f67ef4b2fc8f543f86419ac66eb10596 data/benbike.nut
+    6922      99a1d536be91419835766b8da0f0e2fa data/bencut.nut
+    660794    f7ac2642fc381e82b24e144d49dda9a8 data/benflip.san
+    7176      f090e5e110f1876ef37800f905bc5eaf data/bensgogg.nut
+    451416    1696637a01874e8570509b58f1924340 data/chaseben.san?fr
+    1079952   ed13a81335e165283aac85e9fa121f2f data/chasout.san?fr
+    512282    aebdafcf61537d8b0da2e70096cd578c data/chasthru.san
+    1184422   95fa0be68d86512ea389bdb5449a0f89 data/fishfear.san
+    74568     3331982e2f05adc63dca0bf5d0885668 data/fishgog2.san
+    68672     bef9364876561b61d7f0d3752a8fa7a4 data/fishgogg.san
+    710628    56e38ca0ef39bed1e3c4dc74806d1092 data/getnitro.san?fr
+    768       7502c1a97193ce33a96fe9545c597f5b data/goglpalt.rip
+    757308    bb0af46419be37357ed4d07bcd778b98 data/hitdust1.san?fr
+    408008    f905fc011e273e9a5416531b9843d674 data/hitdust2.san
+    176670    42f5f10815d2dca0d74a70ff57fbad8c data/hitdust3.san
+    201492    853de32f79c683974ea2f2f0f39373db data/hitdust4.san
+    12502     7bd09a878260e3d262e154f3325e3d82 data/icons.nut
+    4492      ac1e682c1b93dac376c3cd7688374874 data/icons2.nut
+    194746    f032a75827621752f992ae3c4bb1f010 data/liftbord.san
+    269924    99f3845e0793796da0af34990091065d data/liftchay.san
+    258958    e4e9e29a60231a5a1a747944de679c57 data/liftgog.san
+    424560    833dcfef63fad8f9bb628d72096fecf6 data/liftmace.san
+    237490    abd150b7c56afd049c7f825c3011b965 data/liftsaw.san
+    876280    650505eb6e303927e8586b6168b880a7 data/limocrsh.san?fr
+    6004      6b25620d7b47c9994dda6373b7eafca1 data/minedriv.flu
+    18449124  63096892379662e902d54ac0b76a0e76 data/minedriv.san
+    329030    44ea71e0b0cb243ccc15216482feef23 data/mineexit.san
+    6004      5427237d8976dcac74c10bfcba647828 data/minefite.flu
+    18781790  3f79094eaa8720b92ace699e1e634c90 data/minefite.san
+    9960      85890e2950be4c4e07c222cba9fa5944 data/mineroad.trs?fr
+    824       aeef4ad26e6dfcf383585aacfce83dd5 data/roadrash.nut?fr
+    768       1d424290b70eab1ad9be3a321915ffb8 data/roadrash.rip
+    824       34e773764019f5238b6c03666df9303b data/roadrsh2.nut
+    768       5562a6a716634358dfcf447e8bb45316 data/roadrsh2.rip
+    768       535a61603c16e33f8ae9874f81c09126 data/roadrsh3.rip
+    3998826   e4a0f60c0d2b20b3b50570ba86d754c3 data/rottfite.san
+    468686    e3ffc13e146a8442ce4d703be8594456 data/rottflip.san
+    5826744   8caf2d9f37782a344004dded703230f7 data/rottopen.san?fr
+    34742     95d1c3e20610ed257b5eac8c29f6cf8a data/scummfnt.nut?fr
+    904       bcdec16876fdaad127073d56b247c00a data/specfnt.nut
+    26236     cbb16470203665ed4273c06f8d1bd1af data/techfnt.nut?fr
+    43292     d3fb3803e1c5bfb33c206c977ae25d4b data/titlfnt.nut?fr
+    973014    4f3b12e67bcef706e89143cabf681969 data/tomine.san
+    2924      d0130b87411de475f3d355f004eaa13e data/toranch.flu
+    5753586   ad7deb2bc8fa3e3e7490a6c135ca9bda data/toranch.san
+    1724      5f356db2433f51b0c8af5f4d5314ede3 data/tovista1.flu
+    2393828   3e41fb9d58ac10bffee09ab7153fc795 data/tovista1.san
+    1964      75d32a2a17b9617c8c46d90cfed75e2e data/tovista2.flu
+    3180352   a8c1e3c0b7b2a5c9341241073bc79d75 data/tovista2.san
+    520446    7d05136226ca3f9f4fe1d28815c58b5c data/vistthru.san
+    570388    66d27ed17d125a7e896ef0c039ee854b data/wr2_ben.san
+    627976    75dedb8f252e1cb1006478948f4b5106 data/wr2_benc.san
+    644674    045e76aba8e2c5472f4adf58da33ed31 data/wr2_benr.san
+    645828    7aebda05bac07eda32250a7b752f3960 data/wr2_benv.san
+    1357650   d435e92a8da4532348d40bca3f4197da data/wr2_cave.san
+    478234    62ed2a835d857262dc306d6e85512cd3 data/wr2_cvko.san
+    496876    0f0b12ea99e0846c4ec839b2668de955 data/wr2_rott.san
+    450018    bc7776f8fe16bc1f37b1a1af3769e9e1 data/wr2_vltc.san
+    460836    4f89ddbc3849aa88c8a8890bce8540fb data/wr2_vltp.san
+    443204    3a269d34943845dd8d26a633dc60cc36 data/wr2_vlts.san
+    19752     4bedb49943df95a9c900a5a82ccbe9de ft.la0?fr
+    155443669 665e0b8bae95f1007dd66e3c91e57fa1 ft.la1?fr
+    8018      afd7bb4f6b54eec6e1fa358d17e4a1ed fullgold.flc?fr
+    48479     698351ba0df17a9af6c871b2107b51d0 lec.trs?fr
+    83925237  9e69390bf816fc5fb324087d8f4c5d93 monster.sou?fr
+    23564     e1fd8e56393274134539bf7e9dbdb411 smlfont.nut?fr
+    124903    ad8e14fb6cfb61459c12a8b8dbbe6789 throttle.ub?fr
+    275986    98976b7c09567e535beeec017a7cf2a7 title.flc?fr
+    39998     f3d903052008b7dcc422ca8fc4d4570f titlfnt.nut?fr
+    1120682   78deb803106432979c2b5ff610c5f4fe video/2009_10.san?fr
+    380       7a895f346169abd11b604123f2103546 video/2009_10.trs?fr
+    562620    a8bed7a7a737ed7c7473a42d3d178d9f video/accident.san?fr
+    222       1021b64c95b06cea73958386d65b937b video/accident.trs?fr
+    478940    65aeba57c9875998c8c997a73b39ae7a video/barkdog.san
+    4273876   17cc2ea7a7f36e04ba6fbaf2e2f4112d video/bc.san
+    2283868   36403542d583574551d6c39131752aea video/benburn.san
+    3389118   ab0c027494aa31d040697251cedcb111 video/benescpe.san
+    1746156   769b3446772267a814214386e4bce179 video/benhang.san?fr
+    201       7a3b5eca942a3b9df79c6208dcd1d7d6 video/benhang.trs?fr
+    584866    f20611cba212413368995c52f87975e9 video/bigblow.san
+    2707494   e9f065edfc254eb43ede7c079e9172c6 video/bikeswar.san
+    36904     83e7ef5f1d9b6d23519a3854d305badb video/blink.san?fr
+    38266     e181d4322a14bf436ab037b539951c84 video/blink2.san?fr
+    41946     28e811e82ca3a73785e7ce3995b28c40 video/blink3.san?fr
+    7691206   9b56686bdb6e1b5506bde4d343dba041 video/boluskil.san?fr
+    843       b78ffecaff32d8236b050c82864b5780 video/boluskil.trs?fr
+    2518336   9f2ca105f85859adb2725027f6a98036 video/burst.san
+    792686    a67ecc008d031661916efdf55d8eec86 video/burstdog.san
+    146762    533cbb939903fca3095be57e8a6c1da5 video/cabstrug.san
+    4426602   ff13492ab95ed97beaf0a700de7026b2 video/catchup.san?fr
+    1760780   7a85f0d89016e16ae5d8b2e52a776a12 video/ces_nite.san
+    19867974  aaa70f7ae8dde182127363d2da45c16d video/credits.san?fr
+    3590      dfe136045cf75fcf7fe8584b8cdc41ab video/credits.trs?fr
+    436476    1321c26e236f9d59445451867895851f video/crushdog.san?fr
+    583454    afd1247347eed9e7e59a10bdd430feff video/cvramp.san
+    5360250   2709de7fd9941c31c0606e43561da3c4 video/dazed.san?fr
+    1663      a71ad3160e855046c3a81544e3a857ad video/dazed.trs?fr
+    219280    893936c500ad8bde186148a71c731ab2 video/driveby.san?fr
+    1176442   72ef0bada5f0586fbe0ed361a573a6bd video/escpplne.san?fr
+    141       fcca4672e8f44eac37d4bcc3d54ace87 video/escpplne.trs?fr
+    325136    f71380d56ab44f5952ffd98534939831 video/fanstop.san
+    422706    344e0337ba21f49022022dc277d107e7 video/fi_14.san?fr
+    1608728   a8776452831ec0d541adfe1b62efb046 video/fi_14_15.san?fr
+    840       ac37a09e2a6ed222397d0632cbe544a6 video/fi_14_15.trs?fr
+    210464    a69a688a8b5a669b3903ba8fd802e2ae video/fire.san
+    83742     82b3ba02984d7f145b1fdb275a5d7d38 video/flinch.san
+    1072450   cef96eca77f34bd8c7ce653757ee3f9e video/fulplane.san
+    297558    d15e1b7f99e464e8c550eadd0d598f9b video/gotcha.san?fr
+    119       a83ee071bd0009f7afa555d6773fa118 video/gotcha.trs?fr
+    2764640   e33fbd9d2ba27283d728609d7c13ca8e video/gr_los.san
+    2173358   28145020c61aa13269927c2cc262dd8a video/gr_win.san
+    34454     7f3065b1dd74f37fc8971106f4813fcb video/hi_sign.san?fr
+    114586    7d3edc1fadda0d7bf773df4a6ed66258 video/into_fan.san
+    119202    635f9f77b2293e88e42b9b9f2e269fa9 video/intro4.san
+    13170900  65939cad004ee0520df4e1e35a67a547 video/introd_8.san?fr
+    2614      df10d116553cdd8656baf2f5f7867473 video/introd_8.trs?fr
+    4320290   c35e2c79ca2cde7670cac26c0b2f1014 video/jg.san
+    4324612   1972fb357e901386eec73e507ef978cf video/jumpgorg.san
+    95862     2fbaf87b89714568d6da16dba9ceba45 video/kick_off.san
+    525504    b8808b86e5146d9aff8eaf9cc0661e5b video/killgull.san
+    1673504   a5433332948fcfed568313c50b985d46 video/kr.san?fr
+    3191574   12538bcee96082d5e20091a76e3e0bb6 video/ks_1.san?fr
+    661       c0636872fc0f7d6784048a0ae000125c video/ks_1.trs?fr
+    257988    d9e47ecdabd9a0f3dc2e80152ba63b09 video/ks_11.san?fr
+    80        f7a6438764b3a96bd332d6a9e74ccdb6 video/ks_11.trs?fr
+    6436870   fd84739841dbbda282cdf2a8366f5064 video/ks_111.san?fr
+    2006      4df39ce53a8584c1392e0ed49f2f1578 video/ks_111.trs?fr
+    592036    755547d55bb752e9bccce9f7302f02d7 video/ks_iv.san?fr
+    268       fe82c69e22ae88c86fd09e927d7947c9 video/ks_iv.trs?fr
+    9254762   142b11657e1f6ada84166531bf785fb1 video/ks_v.san?fr
+    2510      428be309ef117d9f10dd659f51f7761e video/ks_v.trs?fr
+    907382    e0f738b929403ab48e67c2ef014a77e8 video/ks_x.san
+    472730    874ac3d112f7c3f87c7b977de6fb576f video/limoby.san?fr
+    443248    0a47d15b3c3e7f2227cecb060597f6eb video/limoroar.san?fr
+    89508     86adee02ca9b9c3f975d5246c911b2ee video/mo_fume.san
+    925276    5c5ab3646850d3e3a01ad85a90561f74 video/moeject.san?fr
+    254       792da0ebfe9bbd7e25d7ec7f1e1182b2 video/moeject.trs?fr
+    195520    daa4c69c41cdad7ebad23aae28cb4818 video/moreach.san
+    3544618   34c78f1b4ada53d353bdbafbfcd8a7b5 video/mwc.san?fr
+    215       4c1bee8386fd1e6f41023ff068ee175b video/mwc.trs?fr
+    494438    f57c93d05d875aac24596438f36549d9 video/names_mo.san?fr
+    193       39cf1099ecd77bd62ee55b09df0c1015 video/names_mo.trs?fr
+    149892    6f009f970b620d3c3e002008d4ca4bd8 video/nb_blow.san
+    2876354   a549c2c11cd9f87961c18ae5d01a6a1c video/nitefade.san
+    799826    f2608ec97457abbdf723d06ccb6543ed video/niteride.san
+    70752     9c1fa0cc8fafc2371162e00e14448e7f video/ntreact.san
+    74568     3085c2a538cce6f83d76521f7b3ee9f2 video/offgogg.san
+    20413410  d345cfaea226ca6ce25c895b498a1f20 video/om.san?fr
+    1368      96bc1718c83fa14aa15bdbde87e894df video/om.trs?fr
+    537706    f436a7716fcbf3b735c21d477fbab85f video/plncrsh.san?fr
+    1105120   682a288c6f69bb0e11a8dcd553accbd3 video/reachher.san?fr
+    3914358   1b06d732a94987eef7c5f829b55387d1 video/realride.san?fr
+    261       36c082c9c498a9c67780449cc390254e video/realride.trs?fr
+    53042     e331b6d1fe83cf3b6deda1bd607ac9f1 video/rev.san
+    67980     69a37aa9ec46f6748935f108d22bbef0 video/rideaway.san
+    3061054   ad1443230b480c17b11cd79eaa9c93dd video/rideout.san
+    767440    4a2cc2fa932f2cf842050a934c8c0ba5 video/rip_kill.san?fr
+    82        c3e67a9e1459954e2733b0bf533c6330 video/rip_kill.trs?fr
+    274868    ab99a6be89296c20e2533a2bf2004594 video/ripbrow.san?fr
+    87        48b3c7340b4acfee56e6cfeb1d6e5553 video/ripbrow.trs?fr
+    321780    12e8cec5ac4fbdd53dfd9ba3015342a4 video/ripshift.san
+    1355164   ad73c5145bc21362b3dd39b76539d6eb video/scrapbot.san?fr
+    99        7457ec2d904e33dc3b2fbbaa590b454b video/scrapbot.trs?fr
+    196210    cedfa478ce51045537ebe8d8ace777ef video/seen_rip.san?fr
+    529       0fafd2db919490cf0aff39fc94685b4c video/seen_rip.trs?fr
+    706078    db850a62a22e26ec949d37fef6890c59 video/shefalls.san?fr
+    82        9d9e2f42a06b9f1b0ef0ed5995e6987a video/shefalls.trs?fr
+    996658    3c9e856264dae9b3ff165c6eb2697d07 video/shortopn.san
+    54038     1f0bc27638d71635dc367a889a9c3170 video/showsmrk.san
+    1129920   8bb32d6467c43573b6f8ca71bf08984f video/showup1.san
+    840       ac37a09e2a6ed222397d0632cbe544a6 video/showup1.trs?fr
+    512264    03a306b5cc4c73a4a82208fbbaaae8df video/snapfoto.san?fr
+    121       c1001ec088623e9249978b2611ac5bca video/snapfoto.trs?fr
+    1588404   0edb054cbf8316658a7058407f62de16 video/snsetrde.san?fr
+    389       b22e624cfd49ac8a338ff4a8ad74bb05 video/snsetrde.trs?fr
+    65822     455f9c40698badbaff04b0fe2571ea7c video/squint.san
+    3101852   50afac7cd6488be8d90dfdad9634797a video/tc.san
+    2279844   9d4d66d7b30c1301b3c97c7f5f9a2079 video/teetburn.san
+    234726    a740fcf8b27c221075b41c1beb6b6091 video/tinyplne.san
+    126268    bb52380b68aee4ef02dc0715d8bdd0d4 video/tinytruc.san
+    186312    c121ec5775bfa1f00f03b6f307cd52c1 video/tinytruk.san
+    1701052   754e63c53667294ffc19e2f96508e4f0 video/tokcrgo.san?fr
+    646       31f0eaf72dfc1802f0c6834e3a7ad9a7 video/tokcrgo.trs?fr
+    1202448   7bda991b1fa2fd630ee53006ca711971 video/trkcrsh.san
+    968938    ca3bd4f430429d82c073b924ec1a9f95 video/vision.san
+    131366    bfead1821f6f045cdb6cdb3e4c71b0d2 video/wereinit.san?fr
+    529       0fafd2db919490cf0aff39fc94685b4c video/wereinit.trs?fr
+    730738    012dbcec4219ae9320ae9f2c931c9dce video/whip_pan.san?fr
+    224       2ef580ac3938abf95654f35dc1c61bb3 video/whip_pan.trs?fr
 
 sha1sums: |
   0583e3644961d767d7d9405b44ac476e09d98fdb  data/bencut.nut
@@ -556,6 +760,103 @@ sha1sums: |
   f281d75c8e979bf7254f733121f9b92fc23ab69e  video/vision.nut
   05e6f237fc3193788cbd62e680ce6fa5a8538a73  video/vision.san?demo
   52d7dbc4d33779381039dd64465229be1070c2f1  video/whammo.nut
+
+  b1ea64a91565092351d2e7308aa6bb7187e199b3 bigfont.nut?fr
+  dc16562a5be8e7acec2f631d6010bd8777c35d93 brush.nut?fr
+  39975725f2d305235c5f83f547d6c95951c7338a data/chaseben.san?fr
+  5550d6a62f5b83d54f2159c91d6f1fac35564bba data/getnitro.san?fr
+  f3e459d1bfe5d882ad114cf949d2a726c28b3046 data/hitdust1.san?fr
+  a60c64bc8053ed69a0ae8a4bd53c03fbe1213bbe data/limocrsh.san?fr
+  da0428ec95b360f7f915f4757ca667d8f54bbdd5 data/mineroad.trs?fr
+  335e57dc8ee4be9a40e6fb265d2bb9569aa2b0f0 data/roadrash.nut?fr
+  327bd4a27e803f1a93715d6663b1f130036f1a91 data/rottopen.san?fr
+  8e27f27f34bc928b94edd58ad696e8ffc5729b37 data/scummfnt.nut?fr
+  2a2c9c6af8acb2be45d58754851f60f5f4c1b388 data/techfnt.nut?fr
+  8ca1fd63bde8a20d4002d093d42aa3d655144749 data/titlfnt.nut?fr
+  df9a62318e065d3d551b8dde4b4081fa8878046a ft.la0?fr
+  624ddc33d6eb7974906fd690eefb46e4b4ad4e4c ft.la1?fr
+  76d98f23148f2065b177f45dd82048e92ad61f60 fullgold.flc?fr
+  6b40578a07fe9ac1309a61951ad7e680621638aa lec.trs?fr
+  bca6f97ee494c8754335c27cee425408296af500 monster.sou?fr
+  c8ef33b8adbd8da3436bfff85afad5390269f95c smlfont.nut?fr
+  a08a1e4e4c2230e233870ed56fa4eaa8819ed668 throttle.ub?fr
+  5281eb3c3c0153dcb0968996606dbee528f22fab title.flc?fr
+  af4d0ee93a66b7fced4d196dc7c6086441ce6c45 titlfnt.nut?fr
+  513f65d7892464239d66d3594000e32f24c68e87 video/2009_10.san?fr
+  4948fcffef024dbd44817e5f1b2ea1c8ca4be0af video/2009_10.trs?fr
+  8a996455f174017a43f6456ffdf13dc8284c92aa video/accident.san?fr
+  aaf46fc9c425d60a532108eff3b7bbb020bf653b video/accident.trs?fr
+  e96923b2af713962d9f912770c01464f4508c771 video/benhang.san?fr
+  7f414c2aed2208ee772ef6dfdcf5d9bf173d709f video/benhang.trs?fr
+  a3d920914ca7eb5b5d114f4ba72b77b75e462694 video/blink.san?fr
+  95004ca6856e612e96fed41027489673a85c5d2e video/blink2.san?fr
+  f71fb21b5179c391863787b1896ffb58b2a02243 video/blink3.san?fr
+  306da80aa373529819e68fe8239c5e4cd3d4e7cb video/boluskil.san?fr
+  87e076f000ef46c7880df05723d721bbee01dc8d video/boluskil.trs?fr
+  9359174864e64b7f7ed4f80e6f62a36f22a8b501 video/catchup.san?fr
+  7c3a22e2899bf159c9cdbdac0577325f8d11dce1 video/credits.san?fr
+  b7f7dfa3df57ec342757626f5d8bf39b6544c3ba video/credits.trs?fr
+  01e9dee26384b9d3171f127f604bc7d8136f1365 video/crushdog.san?fr
+  48d675c79d0c7f1f77a4953f309e3a2bf3d9deb3 video/dazed.san?fr
+  54c604d8404c9dc53b8c798137e8fd2ecc57a139 video/dazed.trs?fr
+  47053f687fc968c596464af0b69afd101b6b138e video/driveby.san?fr
+  76f88d92dca8b963d4c776273015845e0ebce13a video/escpplne.san?fr
+  2785763c79d0fb7ee9c4e0b233cbadbdd603c63b video/escpplne.trs?fr
+  60c64c57113db237b35cf011bb9300ef88a9e015 video/fi_14.san?fr
+  54cad86acc0a5d05fdf6666d733f1d1851c47605 video/fi_14_15.san?fr
+  8dfbb6d2f0765c07c6407f75a8ad251801989747 video/fi_14_15.trs?fr
+  c9cbd5c47d5d93762a7eaf2185d8d2a35fb9a07f video/gotcha.san?fr
+  dce518e90bc55cfde9865ef9e2c0af33c1073acf video/gotcha.trs?fr
+  1fed8caa77a710e00c98d799838927d5064d2119 video/hi_sign.san?fr
+  f5f72062ecfaf4d7f28deced8245ae558b58f576 video/introd_8.san?fr
+  d8e5016e95a62179bfa59fd249fce29ccbd9aaa7 video/introd_8.trs?fr
+  ee7223bc3c8e2f7850cedd8274d152a021a295b7 video/kr.san?fr
+  ea610008e94f805f3b78dae436a5b308fe668549 video/ks_1.san?fr
+  f1160063f3832e4159ac32fef5f76bf72782b43f video/ks_1.trs?fr
+  6362479ab9e72588167a597943ee1bf093ccf4ca video/ks_11.san?fr
+  bf125f2687c5f520b95914b501651adbd3c0faed video/ks_11.trs?fr
+  9fddcd9abe794d5af8c38dad90f6f1710fbf8890 video/ks_111.san?fr
+  dfd68af67f5fdb744d0ca45a92278153a219c73d video/ks_111.trs?fr
+  30d1c80a7227cc0d9cc0b42741f6f1d1cf112dab video/ks_iv.san?fr
+  c11db8395183435da8463e40d2de136fdf66b808 video/ks_iv.trs?fr
+  11748ed659e2128e0709bfada027b5b34f2f082e video/ks_v.san?fr
+  1a408039ed78d2bda96fcfb3c8908b02acf85130 video/ks_v.trs?fr
+  13fde01899e0f1858a0cfe54c7a23d6dcfea764c video/limoby.san?fr
+  aee7b74203011e0b66cf2673f5c3862dc979ae7b video/limoroar.san?fr
+  0c1b3c24c6ca85ae33b875b3f087e2c297abf8d5 video/moeject.san?fr
+  815435690dd0e41ea7db852f081f50c31aa6c36e video/moeject.trs?fr
+  a2a1f5a1d3ccd00a37031402221880ed485d35db video/mwc.san?fr
+  008ab8f82b9846329c56f298bf4aa1e95117f970 video/mwc.trs?fr
+  6d679bde40329438e1c1a6ac10fa8ebcf689f6cf video/names_mo.san?fr
+  4fc8806391de4878b4fd31b4d212b986854c80d4 video/names_mo.trs?fr
+  009127e43d94da02abcde0e6a688ad0a803aad15 video/om.san?fr
+  46d986b499f88ff1384f73dc637e8ab5727078c7 video/om.trs?fr
+  d87e1e45fc8bc88af9ccbb2c0dd272f132885117 video/plncrsh.san?fr
+  c8605f2f33f096eacc6afe4b21f392f59dde9703 video/reachher.san?fr
+  0ea7c78b2d38961843ba650387710d5ac518b9a3 video/realride.san?fr
+  227f91565a3857088bf21bf68d8b5783701ca401 video/realride.trs?fr
+  01f7972b9d5ba5c715471e447325593a564275c2 video/rip_kill.san?fr
+  a696ad70ebaac19680b902a25b8bf585c434dadd video/rip_kill.trs?fr
+  32de42e753d6e44ecf38c2ae19de407df3b70d4a video/ripbrow.san?fr
+  f3c407611370c6a1e546d93e68a52ef76d2da852 video/ripbrow.trs?fr
+  fec9381cea121bc53d992e754eb5606e7a764c4c video/scrapbot.san?fr
+  c84272778d953d60e4ad7f5504582ee3dc4b07f2 video/scrapbot.trs?fr
+  9341d3784d540f9b4f15a3f99d69cd78ad7513b7 video/seen_rip.san?fr
+  6e076faca8786102de4327efb077416785d572d2 video/seen_rip.trs?fr
+  d10462afb6ab5d21755f679408eeeb612f2ac242 video/shefalls.san?fr
+  6f34e6a253dde42ae2bc5354c7c86192c77cfbc5 video/shefalls.trs?fr
+  8dfbb6d2f0765c07c6407f75a8ad251801989747 video/showup1.trs?fr
+  5d6eb66859dc22d76eabde436f16c0c574b1de7b video/snapfoto.san?fr
+  fca395f0d4271bf76770f4b389421a59e55ae9c6 video/snapfoto.trs?fr
+  fb5b3ba61381b0def911055e7c4b348c1de4d822 video/snsetrde.san?fr
+  8128f392ebdbd4b7ea107c319d256bad12db9665 video/snsetrde.trs?fr
+  d0e736dfdeef4b9559ef0559cce57ad27281b456 video/tokcrgo.san?fr
+  199a3089882a65b593226e50e0db4b558dd797a8 video/tokcrgo.trs?fr
+  d47119e7a56f0806a61fd733b229ba620f99b344 video/wereinit.san?fr
+  6e076faca8786102de4327efb077416785d572d2 video/wereinit.trs?fr
+  2b650370c559f527f85cc2d05df4e71e0e7bf4fe video/whip_pan.san?fr
+  f474f824832a424c37298f277174eede4cfc8def video/whip_pan.trs?fr
+
 sha256sums: |
   d6d359c8aa33a3338d858e2ba35e69d29e33cb91a0a2726fcf7a8ced5c59bebd  data/bencut.nut
   5d28b151ec147598056b322bb293a02330995f41499fe0e923b9cea4d1dd08ba  data/benflip.san
@@ -810,5 +1111,100 @@ sha256sums: |
   855f93ce82d9dffc3581314e86b6d1d0860841ec4ebc583258b25d8b4d97b815  video/vision.nut
   168742e1a5a0aea7d92f328be8e9736feb4b93ffb12ccc8fb90e1b4afe4b60a7  video/vision.san?demo
   aedcba92f2f9d7317e482e3547b771b9bc594b2ef6c2b4a3783a8b1683b47e44  video/whammo.nut
-...
 
+  439ae0f8d6300b1e6a8a0d01aa71dd4e243cf118d1575c67c07c7154088d3e80 bigfont.nut?fr
+  c6c7ec74762a5942ce598b1cb9834b27653d9058daf18d8ce64b8d08d0e4c7f6 brush.nut?fr
+  cc011b4ea2e7b22b6a73562a741654828f103e4fe80c836f0026fd8b49f7bc37 data/chaseben.san?fr
+  8dd32e4eecb0c28537ddf9b6ea3743b8ff4b2d166c6af9a81edea002f0f8f443 data/getnitro.san?fr
+  fd47f690c2f6fb0d4acd8edcbb34d1687eecfcd6783806b66ef2d09ba3a1129e data/hitdust1.san?fr
+  8d7860a1d93e1d0ce6eab5a3cd7f22de27c3a9a53dbb7b6cff8052d62d0e5384 data/limocrsh.san?fr
+  9ac4d6d89f02ce5f3317d61ef429c0e0f2b87fb90f850eab875641d99d9de7e8 data/mineroad.trs?fr
+  176b20cac9409b6784aa8e93982c017f2de767153c60196c1bf26ecae8b91d41 data/roadrash.nut?fr
+  8130822bc95c154bc3d5edabd8a8ffb09190dfbb2363e3b9713bd458589f7a53 data/rottopen.san?fr
+  e2ff4becea9d3519d7646db1e037cc67dda31a3a20994ce3e8e1fb9e43fe519d data/scummfnt.nut?fr
+  d0908d204955cad195708e58e6b7cb0ca94149133bf4b9a0605d0112262cd4f4 data/techfnt.nut?fr
+  dd14a291085d176ca8ed112761d710c37ac63149b3b55b0279feebd90bbf6b46 data/titlfnt.nut?fr
+  7e19fd5f278ac8688a78b28b4f7546f81eefbc67e0055d5fa6c3ebfe0ec6b87c ft.la0?fr
+  f998f0ca14bd39d6462a6b31cc04347d641afc6d5cd6ece4a051e15bbdb9a669 ft.la1?fr
+  c6feecf76bee3be9df6333c896824ff080e574660daf8fd48a7bdfc637b79f71 fullgold.flc?fr
+  a1a85ad23837291f94d6612e1bf41bc39e8c2561059dacee32b5411db96ae605 lec.trs?fr
+  3db47d9738e794e063212254fe9911ba4e63639a513ac049319928023f2ea9b6 monster.sou?fr
+  8c6e79b750bb29ec7c28525d41f89ef22b93530cd27539c86c605ab0f22968be smlfont.nut?fr
+  9517721a15a2bfcb4d7f62de3a5e650349c4ac39dca941ada6dd1ccf45897891 throttle.ub?fr
+  5816db85efb1029e481a04a1183825af35007b7f14bfe1899868bc103214f032 title.flc?fr
+  1f7d210e554948b7b85ab0b4e05c69713d71e767ec96492966c130b9b480d20b titlfnt.nut?fr
+  8103171382552787854692f18c027cfde1f5fa8c55822148d63ce553693e034a video/2009_10.san?fr
+  39135e23334ebab6d80af6725c94c31d8f170b5544eacdad85da874a343dcfc3 video/2009_10.trs?fr
+  e8a97bba88eb6b834d764ee458b3af3e93f7958dc18b574d5e5d44033ea4c208 video/accident.san?fr
+  2732f7cdb2ea90fd840d17ff41fb87c03c5bb992b3824fc0af15e02f93d2fa20 video/accident.trs?fr
+  3399b4b8b6a7fa0b0a393aae8fe0319d314ff4dd2d1067d76a66415ba60c4921 video/benhang.san?fr
+  d0be718fce0d7bdf8cfc4c549b290699e6a5d9dfe59057123a1c18e5215cb4e1 video/benhang.trs?fr
+  9724c5a62fb89cf312c5ffb0bcc260de658e8a6ab5426d13ac4cb9be80669009 video/blink.san?fr
+  3fa0dfcde165f7fac282b36b6a8731f102363c4bf799bceb033bd2617613ece6 video/blink2.san?fr
+  4f1a2413ddf44330289548aadb94daa3575264294e3ed198410e50c348d5e7d5 video/blink3.san?fr
+  fe02e13e022fa6185bcc5c8e6070bbbd6a59bca42d8ae286e251351854db6b6c video/boluskil.san?fr
+  cd993145d28688b0b64540a1c9c89350c3ba780f71a13b0be157622bcd0c8de0 video/boluskil.trs?fr
+  1f456c2d8840f073308154f40e634b26f01017476588c96a410b2f2957397d51 video/catchup.san?fr
+  f54a64ebbc3bc396984065354d235b25b7637affd6ab7765329c438a867a1a67 video/credits.san?fr
+  df70f88a4696ee303443a79e41dae30edf899ca9754afffc700fbc7b856885b3 video/credits.trs?fr
+  3247033e67dfb4e8dcd6ebb8c01454ee954ffb3ecf9353a8ab998f1a7df24604 video/crushdog.san?fr
+  e9f5cd66416d568c2c7e5c5b063caf428d73b55bdb9fb99e2103e987ec11164f video/dazed.san?fr
+  b2729e6eb6dddf06caad498672495d387994a88f91a804667e5f47ad54af4583 video/dazed.trs?fr
+  7e0dc4cf4a36ee97d5b11ff1ab3468e17f77e54689451130338d5846f71a41d3 video/driveby.san?fr
+  67efb42693802f980ed658482d5d069afe4b4b86e3f7433aa158ec9b5582651a video/escpplne.san?fr
+  0f4603d73463deeb5e43fd6f2593b21add97b32ae333e1debd87b682e2d25ca4 video/escpplne.trs?fr
+  0678f017c2285d96312fc06432b64842d4998b43d00ef467706242fee0083e6c video/fi_14.san?fr
+  06be1e2648b45b02922fc12b57b70e7ad74236c7b09f1ff2e0f72afa80c2994c video/fi_14_15.san?fr
+  d4b77fc92d959ad2aaf0c7367b86bed598bd0afb18a0ceb8b3ce6f69bcb66ea6 video/fi_14_15.trs?fr
+  30773449f085efb343363c613a9cd257803e7846b6ecf764883b6fc2c0322c27 video/gotcha.san?fr
+  5f10d7050eec712fc607c4023361bec55f01d78ecd0e5ee7ff9020a09eccf6e8 video/gotcha.trs?fr
+  e66320250c36ff942cbbf50d35e108837833d1ff89b880329aaf3655cc7d1946 video/hi_sign.san?fr
+  ec675a53ad44aefff5be6682c8085920014e34b11df441ce23952ff62957887d video/introd_8.san?fr
+  5c5604cd44065b847deb0f7d383af50daef17adf5d0449109886930b59f6f9cc video/introd_8.trs?fr
+  668289c363e8af2782dffd145720979b38219ded2c5533b043aa145e73e21812 video/kr.san?fr
+  d37bfab33a7d36249cbf2ff375a0b10bd05f80b254d91eb8a2155aa47a5a9dc4 video/ks_1.san?fr
+  4b8609647ae2687981b890e606502fea849f5f4aafd67ee9286c68814fa9c913 video/ks_1.trs?fr
+  ecef518fbde5e2f12c480fe298ae41bb4d03283a007aa61168c94e5ba67d98ab video/ks_11.san?fr
+  1a132bac17e29f860f08195ab1f08fc57795e2150bcecc5a97314508f58ed03b video/ks_11.trs?fr
+  e0ce18cff5b945a19d85d0fb79943593c8ebb53e7af1c0dd73ece8266ece5b2e video/ks_111.san?fr
+  e6a147f0dbf418c7f21b974afdb72a9ee1304ae59d3f369bb6df8b98aecc79b1 video/ks_111.trs?fr
+  fddc2001179e45211cd242260b90c91f7e3ceaf31ac0961c90fcf47be70f3e85 video/ks_iv.san?fr
+  3286220831d0aaf515fb530bb74ca6fb78f283bd8e2b54d0a66dc4af797ef304 video/ks_iv.trs?fr
+  ed965240e5a65ddbeef589a3479bd25a596f78c615c9d3ca5fe2ec9995f7f0c6 video/ks_v.san?fr
+  9cb7983ac97134ed774b61044266c321892e368ce03646d69e2e06c88dd62a53 video/ks_v.trs?fr
+  f3f8b534123fa95074def3773385f14c119ad91a2324d402b22f20ad5070c9d3 video/limoby.san?fr
+  4434b50892c194ff513f8a566437ea0d00c70b9a01f7ab99dc6aba9cd730199d video/limoroar.san?fr
+  ff4f57e5772a61bf062c49c9b0ee4163dbf109ed8e4e270a6e4a9a342a321961 video/moeject.san?fr
+  c8c2b666e3ae0f99eb5f65cbbffdb40fd98faa0a075fa49485bb625d3002b790 video/moeject.trs?fr
+  32abf2b72fa56507c287d3f694e6e5066817967839c6cfa4e404a7096ee9b4a7 video/mwc.san?fr
+  08a3adbb38d7fd42d29163289ce7e5c1289f6b54b93999543adfaf9b04afc64d video/mwc.trs?fr
+  6b81b06a89f17e8e00156d04e3e90c327a24f2de035eb19ded481ca3bb86d1a0 video/names_mo.san?fr
+  b03c1f7ab152e9eb0527055e59af8e45d88581f717914f68fc6ee73b2a6b8986 video/names_mo.trs?fr
+  dc5247790991d62edfb93ffb0d17a43462b0241e7f075cdd6c1dac490f8f3d0d video/om.san?fr
+  bf098cb837789f048d1e1f58e66080685b3475be3a727e20c5ca20098dcb6bd1 video/om.trs?fr
+  febfc288db45b9f03929cac9a799c8d8656d6773af22d9659c1c582891cf7204 video/plncrsh.san?fr
+  84c2705ff4d4006aa100e2e9ea04f83464f0c4af2deda2f33b103c9667b7cf61 video/reachher.san?fr
+  19a0fd9558790aad3ee1ec758a2c4c96cd6266656e5a06576b1f7b2e5d72f252 video/realride.san?fr
+  6363921064df0ea562ed8c1d2a748a6f07cc50de4c2fb5b11d080513fac1eb16 video/realride.trs?fr
+  2b6c91c239a54b73425b529ed3aa0cbe215780bbd7b922cfdd2e631f853ebf0a video/rip_kill.san?fr
+  59f11f1cee14c7ba06c61fdc0eaf2725c7d398d5fc340cc34bb6303d2bd7dcbd video/rip_kill.trs?fr
+  69b703317f14759f51ca1c597770812874ce8c040023b4aff38d6d4623fb5c09 video/ripbrow.san?fr
+  10f941087790bfe68a20b39350f1963ab641527b820f2aeb2bbae3c8aacf2565 video/ripbrow.trs?fr
+  fed8da3404899c75a3f1b6874b79ad44a6ac0fec3b14a2763697511bc6bc4007 video/scrapbot.san?fr
+  225d9247bae7e44e637ff3b57c25e52ab3c0fdaf98fc5a9df2bc30a25acad8a7 video/scrapbot.trs?fr
+  fb31f7e19bf2ce345eb5c3e589629f570f81e9eefc8c5fd6ea8dfa8f55337b85 video/seen_rip.san?fr
+  b47f2a25cd0e5fa563a00e56c7fc1592450acea07d160342bcc9c2a4e1f8cc7b video/seen_rip.trs?fr
+  e7c1edefa234e05e97b11f67ac64a79e17ac9c65429acba8f3a2f11b6b4435c8 video/shefalls.san?fr
+  a0f5d3b9cebf983caee2840b51f858f1743ab470dafb439dc0f94b8dc1e8a576 video/shefalls.trs?fr
+  d4b77fc92d959ad2aaf0c7367b86bed598bd0afb18a0ceb8b3ce6f69bcb66ea6 video/showup1.trs?fr
+  39649435626c37cc153b0a2d0bff8bb548fc8c1b353461cb92d29899f26353c2 video/snapfoto.san?fr
+  5ee28c7e2b6024de5104145dfa58bfc919c2fc0360b08bf01b4d3605edd3950f video/snapfoto.trs?fr
+  35987cc3316216dab1c59aff3ffd09039415bcc2c1abfb8b48ecf73fc76b8807 video/snsetrde.san?fr
+  13b1f9d0f3f59d7e1310d4f41248228f25b0e95e4212fcb9a66c185d71af1cfb video/snsetrde.trs?fr
+  fb3e53d60f139e9d941d6ddfb75aabdbb35caf53de75c43ac65ccce932c941c1 video/tokcrgo.san?fr
+  4cd9d0d3c0a8511a551e0a3e1c2d057a9cead79a7db65d98283ca09d82f988f7 video/tokcrgo.trs?fr
+  4197448c80132b353a1dab9e8828350213f77c324c4f21a80d0de34fe686e00e video/wereinit.san?fr
+  b47f2a25cd0e5fa563a00e56c7fc1592450acea07d160342bcc9c2a4e1f8cc7b video/wereinit.trs?fr
+  4c01ac9e45ce7de165ff133757fcb7280980b02d1542b734b21cd72fbe81dd9a video/whip_pan.san?fr
+  1c6fcaadbad2ea6714003af7a3c96e792fc8ecbb45c2dff2aa656b76b2241b08 video/whip_pan.trs?fr
+...
