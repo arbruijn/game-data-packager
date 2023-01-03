@@ -27,6 +27,7 @@ packages:
     - assets english
 
   full-throttle-fr-data:
+    lang: fr
     provides:
     - full-throttle-data
     install:
