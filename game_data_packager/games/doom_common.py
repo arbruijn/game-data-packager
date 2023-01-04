@@ -233,15 +233,15 @@ class DoomTask(PackagingTask):
                 )
             )
 
-        if self.packaging.derives_from('deb'):
+        preinst_in = os.path.join(DATADIR, 'doom-common.preinst.in')
+        if self.packaging.derives_from('deb') and os.path.isfile(preinst_in):
             for main_wad in package.main_wads:
                 if main_wad in ('doom.wad', 'doom2.wad', 'plutonia.wad',
                         'tnt.wad'):
                     debdir = os.path.join(destdir, 'DEBIAN')
                     mkdir_p(debdir)
                     copy_with_substitutions(
-                        open(os.path.join(DATADIR, 'doom-common.preinst.in'),
-                            encoding='utf-8'),
+                        open(preinst_in, encoding='utf-8'),
                         open(os.path.join(debdir, 'preinst'), 'w',
                             encoding='utf-8'),
                         IWAD=main_wad)
