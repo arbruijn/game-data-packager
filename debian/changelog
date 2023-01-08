@@ -2,9 +2,11 @@ game-data-packager (70) UNRELEASED; urgency=medium
 
   * New games:
     - Duke Nukem 1 [adetiste]
+    - Fascination [adetiste]
     - Heroes of Might and Magic II [Anatoliy Gunya]
   * New versions:
     - Commander Keen series: GOG version [Adam Robinson]
+    - Full Throttle: French version [Olivier Schwander]
     - Master of Orion: Steam URL [Adam Robinson]
     - Phantasmagoria 2: French version [Sébastien Noel]
     - Ultima IV: GOG URL [Adam Robinson]
@@ -14,6 +16,8 @@ game-data-packager (70) UNRELEASED; urgency=medium
       in new installations (it was fixed in v469) [smcv]
   * Bug fixes:
     - Doom 2 Master Levels: Fix TryExec location [Sébastien Noel]
+    - Enemy Territory: Quake Wars: Fix installation path for Korean
+      language [Anatoliy Gunya]
     - Quake 4: Add missing i386 library dependencies [smcv]
     - Spear of Destiny: Use smcv's mirror [adetiste]
     - all Steam games: Find more Steam locations [adetiste]
@@ -21,7 +25,10 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Fix \u00a9 appearing unescaped in copyright files [smcv]
     - build: Increase timeout for pyflakes [adetiste]
   * Internal changes:
+    - Documentation: Recommend using 'meson setup' subcommand [James Addison]
     - Doom series: Fix ability to find icons when run uninstalled [smcv]
+    - Full Throttle: Change installation path for English version to allow
+      for other languages [Olivier Schwander]
     - Migrate GUI launchers from GTK 3 to GTK 4 [Sébastien Noel]
     - Better support for games with proprietary binaries available for
       more than one architecture [smcv]
@@ -32,9 +39,10 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Don't use dh_missing --fail-missing, it is now the default [adetiste]
     - Silence some Lintian false-positives [adetiste, smcv]
     - Clean up obsolete alternative dependencies [adetiste]
-    - Remove an obsolete maintscript entry [adetiste]
+    - Remove obsolete maintscript entries [adetiste, smcv]
     - Build-Depend on dbus-daemon instead of dbus [smcv]
-    - Standards-Version: 4.6.1 (no changes required) [smcv]
+    - Standards-Version: 4.6.2 (no changes required) [smcv]
+    - Remove version constraints unnecessary since Debian 10 [smcv]
   * RPM packaging:
     - Merge changes from RPMFusion [adetiste]
 
