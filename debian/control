@@ -33,7 +33,6 @@ Package: game-data-packager
 Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
- dpkg (>= 1.19.0) | fakeroot,
  python3-debian,
  python3-yaml,
  ${misc:Depends},
@@ -45,11 +44,11 @@ Suggests:
  binutils,
  cabextract,
  cdparanoia,
- dynamite (>= 0.1.1-2),
+ dynamite,
  gcc,
  gdebi | gdebi-kde,
  gir1.2-gdkpixbuf-2.0,
- innoextract (>= 1.5),
+ innoextract,
  lgc-pg,
  lgogdownloader,
  lhasa | jlha-utils | lzh-archiver,
@@ -71,7 +70,6 @@ Suggests:
  xdelta3,
 Breaks:
  game-data-packager-runtime (<< ${source:Version}),
- lgogdownloader (<< 2.26-1~),
 Architecture: all
 Multi-Arch: foreign
 Description: Installer for game data files
@@ -239,7 +237,7 @@ Architecture: i386
 Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
- etqw-bin | game-data-packager (>= 44),
+ etqw-bin | game-data-packager,
  game-data-packager-runtime (>= ${source:Version}),
  ${misc:Depends},
 Suggests:
@@ -265,9 +263,9 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  adduser,
- etqw-bin | game-data-packager (>= 44),
- etqw-data | game-data-packager (>= 44),
- lsb-base (>= 3.0-6),
+ etqw-bin | game-data-packager,
+ etqw-data | game-data-packager,
+ lsb-base,
  ${misc:Depends},
  ${python3:Depends},
 Recommends:
@@ -304,11 +302,6 @@ Depends:
  python3-gi,
  ${misc:Depends},
  ${python3:Depends},
-Breaks:
- apparmor (<< 2.13.2~),
- game-data-packager (<< 46~),
-Replaces:
- game-data-packager (<< 46~),
 Architecture: all
 Multi-Arch: foreign
 Description: Launcher for proprietary games
@@ -373,7 +366,7 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  adduser,
- lsb-base (>= 3.0-6),
+ lsb-base,
  quake-registered | quake-shareware | game-data-packager,
  quakespasm | quake-engine-server,
  ${misc:Depends},
@@ -392,7 +385,7 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
- quake2-full-data | quake2-demo-data | game-data-packager (>= 34),
+ quake2-full-data | quake2-demo-data | game-data-packager,
  yamagi-quake2 | quake2-engine,
  ${misc:Depends},
 Suggests:
@@ -400,7 +393,7 @@ Suggests:
  quake2-music,
  quake2-reckoning,
 Recommends:
- game-data-packager (>= 39),
+ game-data-packager,
 Description: classic science-fiction-themed first person shooter
  Quake II is a classic first-person shooter game by id Software,
  released in 1997. This package contains a launcher script and menu
@@ -422,8 +415,8 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  adduser,
- lsb-base (>= 3.0-6),
- quake2-full-data | quake2-demo-data | game-data-packager (>= 34),
+ lsb-base,
+ quake2-full-data | quake2-demo-data | game-data-packager,
  yamagi-quake2-core | quake2-engine-server,
  ${misc:Depends},
  ${python3:Depends},
@@ -446,7 +439,7 @@ Pre-Depends:
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
  ioquake3,
- quake3-data | quake3-demo-data (>= 40) | game-data-packager (>= 23),
+ quake3-data | quake3-demo-data (>= 40) | game-data-packager,
  ${misc:Depends},
 Suggests:
  quake3-team-arena-data,
@@ -473,12 +466,12 @@ Pre-Depends:
 Depends:
  adduser,
  ioquake3-server,
- lsb-base (>= 3.0-6),
- quake3-data | game-data-packager (>= 23),
+ lsb-base,
+ quake3-data | game-data-packager,
  ${misc:Depends},
  ${python3:Depends},
 Recommends:
- game-data-packager (>= 39),
+ game-data-packager,
 Suggests:
  quake3-team-arena-data,
 Description: Quake III Arena dedicated server launcher scripts
@@ -502,13 +495,11 @@ Depends:
  libstdc++6,
  libx11-6,
  libxext6,
- quake4-bin | game-data-packager (>= 43),
+ quake4-bin | game-data-packager,
  zlib1g,
  ${misc:Depends},
 Recommends:
  libasound2-plugins,
-Breaks:
- apparmor (<< 2.13.2~),
 Description: science-fiction-themed first person shooter
  Quake 4 is a first-person shooter game by Raven Software and id Software,
  released in 2005. This package contains a launcher script and menu
@@ -531,9 +522,9 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  adduser,
- lsb-base (>= 3.0-6),
- quake4-bin | game-data-packager (>= 43),
- quake4-data | quake4-censored-de-data | game-data-packager (>= 43),
+ lsb-base,
+ quake4-bin | game-data-packager,
+ quake4-data | quake4-censored-de-data | game-data-packager,
  ${misc:Depends},
  ${python3:Depends},
 Recommends:

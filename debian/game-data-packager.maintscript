@@ -1,2 +1,0 @@
-mv_conffile /etc/game-data-packager/rott-mirrors /etc/game-data-packager/3drealms-mirrors 60~
-rm_conffile /etc/game-data-packager/alioth-mirrors 60~
