@@ -43,6 +43,11 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Build-Depend on dbus-daemon instead of dbus [smcv]
     - Standards-Version: 4.6.2 (no changes required) [smcv]
     - Remove version constraints unnecessary since Debian 10 [smcv]
+    - *-server: Drop unnecessary lsb-base dependency.
+      In Debian 12 this is provided by the Essential sysvinit-utils package.
+      In older releases, it was unnecessary when booting with systemd, and
+      pulled in as a dependency by sysvinit-based init systems that used our
+      LSB init script. [smcv]
   * RPM packaging:
     - Merge changes from RPMFusion [adetiste]
 
