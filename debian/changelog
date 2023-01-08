@@ -9,6 +9,9 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Full Throttle: French version [Olivier Schwander]
     - Master of Orion: Steam URL [Adam Robinson]
     - Phantasmagoria 2: French version [Sébastien Noel]
+    - Quake 2: Update quake2-reckoning-data (xatrix) to 2.11 and
+      quake2-groundzero-data (rogue) to 2.10, corresponding to
+      Yamagi Quake II version 8.20 [smcv]
     - Ultima IV: GOG URL [Adam Robinson]
     - Unreal Tournament (1999): update to version 469c
       [Sébastien Noel, smcv]
