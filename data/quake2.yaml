@@ -166,10 +166,10 @@ packages:
     install_to: $assets/quake2
     version: "2.09"
     install:
-    - quake2-xatrix-2.09.tar.xz
-    - quake2-xatrix-2.09/CHANGELOG
-    - quake2-xatrix-2.09/LICENSE
-    - quake2-xatrix-2.09/README
+    - quake2-xatrix-2.11.tar.xz
+    - quake2-xatrix-2.11/CHANGELOG
+    - quake2-xatrix-2.11/LICENSE
+    - quake2-xatrix-2.11/README
     - xatrix data
     optional:
       - xatrix videos
@@ -235,10 +235,10 @@ packages:
     install_to: $assets/quake2
     version: "2.08"
     install:
-    - quake2-rogue-2.08.tar.xz
-    - quake2-rogue-2.08/CHANGELOG
-    - quake2-rogue-2.08/LICENSE
-    - quake2-rogue-2.08/README
+    - quake2-rogue-2.10.tar.xz
+    - quake2-rogue-2.10/CHANGELOG
+    - quake2-rogue-2.10/LICENSE
+    - quake2-rogue-2.10/README
     - rogue data
     optional:
       - rogue videos
@@ -422,7 +422,7 @@ files:
     - ctf.txt
     - readme.txt
 
-  quake2-xatrix-2.09/CHANGELOG:
+  quake2-xatrix-2.11/CHANGELOG:
     distinctive_name: false
     # Contrary to normal Debian policy, we don't compress this. It would
     # make the checksum non-deterministic, and Quake II is large enough
@@ -432,21 +432,21 @@ files:
     - CHANGELOG
     - game_code_changelog.txt
 
-  quake2-xatrix-2.09/LICENSE:
+  quake2-xatrix-2.11/LICENSE:
     distinctive_name: false
     install_as: game_code_license.txt
     look_for:
     - LICENSE
     - game_code_license.txt
 
-  quake2-xatrix-2.09/README:
+  quake2-xatrix-2.11/README:
     distinctive_name: false
     install_as: game_code_readme.txt
     look_for:
     - README
     - game_code_readme.txt
 
-  quake2-rogue-2.08/CHANGELOG:
+  quake2-rogue-2.10/CHANGELOG:
     distinctive_name: false
     # Contrary to normal Debian policy, we don't compress this, as above.
     install_as: game_code_changelog.txt
@@ -454,7 +454,7 @@ files:
     - CHANGELOG
     - game_code_changelog.txt
 
-  quake2-rogue-2.08/LICENSE:
+  quake2-rogue-2.10/LICENSE:
     distinctive_name: false
     install_as: game_code_license.txt
     license: true
@@ -462,7 +462,7 @@ files:
     - LICENSE
     - game_code_license.txt
 
-  quake2-rogue-2.08/README:
+  quake2-rogue-2.10/README:
     distinctive_name: false
     install_as: game_code_readme.txt
     look_for:
@@ -561,31 +561,36 @@ files:
     - release.txt
     - data_release.txt
 
-  quake2-xatrix-2.09.tar.xz:
-    download: http://deponie.yamagi.org/quake2/quake2-xatrix-2.09.tar.xz
+  quake2-xatrix-2.11.tar.xz:
+    download: https://deponie.yamagi.org/quake2/quake2-xatrix-2.11.tar.xz
     unpack:
       format: tar.xz
     provides:
-    - quake2-xatrix-2.09/CHANGELOG
-    - quake2-xatrix-2.09/LICENSE
-    - quake2-xatrix-2.09/README
+    - quake2-xatrix-2.11/CHANGELOG
+    - quake2-xatrix-2.11/LICENSE
+    - quake2-xatrix-2.11/README
     - xatrix map fixes
 
-  quake2-rogue-2.08.tar.xz:
-    download: http://deponie.yamagi.org/quake2/quake2-rogue-2.08.tar.xz
+  quake2-rogue-2.10.tar.xz:
+    download: https://deponie.yamagi.org/quake2/quake2-rogue-2.10.tar.xz
     unpack:
       format: tar.xz
     provides:
-    - quake2-rogue-2.08/CHANGELOG
-    - quake2-rogue-2.08/LICENSE
-    - quake2-rogue-2.08/README
+    - quake2-rogue-2.10/CHANGELOG
+    - quake2-rogue-2.10/LICENSE
+    - quake2-rogue-2.10/README
     - rogue map fixes
 
   mapfixes/rammo1.ent:
     install_as: rogue/maps/rammo1.ent
   mapfixes/rhangar2.ent:
     install_as: rogue/maps/rhangar2.ent
-  mapfixes/rware2.ent:
+  mapfixes/rmine1.ent:
+    install_as: rogue/maps/rmine1.ent
+  mapfixes/rsewer2.ent:
+    install_as: rogue/maps/rsewer2.ent
+  mapfixes/rware2.ent?2.10:
+    distinctive_name: false
     install_as: rogue/maps/rware2.ent
 
   mapfixes/industry.ent:
@@ -1039,7 +1044,9 @@ groups:
   rogue map fixes: |
     94927   a40c880a33c8dff9d49438fd7b8f94f8  mapfixes/rammo1.ent
     113501  63d2134688092dc8505a4956735e60cf  mapfixes/rhangar2.ent
-    126687  350cb807e5f221241c1f535fdb510fa6  mapfixes/rware2.ent
+    106971  9544e69ba8816550862182e8f41f4a07  mapfixes/rmine1.ent
+    105807  bddf2225f4d9b71e7dd209ef8c65dd4b  mapfixes/rsewer2.ent
+    126968  b4a5922f33fe0c7a90b50b9c41a5fe0f  mapfixes/rware2.ent?2.10
 
   xatrix docs:
     doc: true
@@ -1326,6 +1333,9 @@ groups:
       10121     40adc537d74bffd613fbbe364eb17b7d quake2_manual/multiplayer.html?3.20
       4327      a2a13d58e49c100c0488121918710e75 3.20_changes.txt
 
+  obsolete: |
+    126687  350cb807e5f221241c1f535fdb510fa6  mapfixes/rware2.ent?2.08
+
   gog.com music:
     distinctive_name: False
     # 02 3:31 Sonic Mayhem - Operation Overlord
@@ -1435,8 +1445,8 @@ groups:
       6729398   05edde6e333be23affe784ec7b12fa09 track21.ogg?bloodshed
 
   misc: |
-    282140    2cc214016a54817570fe51fbb708055b quake2-rogue-2.08.tar.xz
-    214096    91b2cc2b55a32ee7278d58249c24b07d quake2-xatrix-2.09.tar.xz
+    306052    aa5054e19e54a7e59875cd07f733cd08 quake2-rogue-2.10.tar.xz
+    215284    219b8bde1fb818c03520d2b67be3a9a5 quake2-xatrix-2.11.tar.xz
     7325053   0c393439252e16942a4b1093c8fa6c4d dm_64.tar.gz
     337884    03ab8b183d8f6be62fce6fda5d71f93f match1.tar.gz
     789684    43a31cf52b7281ea263d1020a9aedca6 baseq2/pak3.pak
@@ -1451,16 +1461,16 @@ groups:
   misc licenses:
     license: true
     group_members: |
-      18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.08/LICENSE
-      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.09/LICENSE
+      18874     8ae2f31ea8b86131f13bfc9fab7095c7 quake2-rogue-2.10/LICENSE
+      18875     fc18eae0b6e132ba97715116a31e0264 quake2-xatrix-2.11/LICENSE
 
   misc docs:
     doc: true
     group_members: |
-      3177      44beb42ae423b189d76a8382483e804a quake2-rogue-2.08/CHANGELOG
-      1831      e9f42c452f3366ca53a8cdd8d39bbcb4 quake2-rogue-2.08/README
-      3098      2d407f099ce13ec46dc26ad52dee8ea8 quake2-xatrix-2.09/CHANGELOG
-      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.09/README
+      4185      edd8accafa7222f23b96c336705d5d84 quake2-rogue-2.10/CHANGELOG
+      1831      e9f42c452f3366ca53a8cdd8d39bbcb4 quake2-rogue-2.10/README
+      4086      2e36487384fa4fe378313cdff43ca5ee quake2-xatrix-2.11/CHANGELOG
+      2046      aee6f5769c2eac07f4f917d56a8fca87 quake2-xatrix-2.11/README
       787       917611eec2f2f699b1b0ca149ac66244 readme-dm64.txt
 
       # Alternate files also shipped by Steam: the diff is small and only in
@@ -1899,19 +1909,21 @@ sha1sums: |
   088ca1c8acde23a5b32624ff82efc0c81c0f228c track21.ogg?bloodshed
 
 sha256sums: |
-  524b7f3b9399376cd22c8dd53403bef3e98e754b16154f2bd91d170b55b55920  quake2-rogue-2.08.tar.xz
-  d5583ce79e8016ce3b66e72d08eddd280547d6e05174993934ae8f668b61254e  quake2-rogue-2.08/CHANGELOG
-  fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.08/LICENSE
-  0398412c218ec1c959cfd1803658f2a59a65ce659e22abda1870a281c86810da  quake2-rogue-2.08/README
+  e097fb7b238044d2ba71e3a8881445a7049cb05750953affa681d6347f6e778a  quake2-rogue-2.10.tar.xz
+  5fe0711e93bbd070273b2a5fc7bc3e40fad43b5bf9cd9265985a32c6c61b33f0  quake2-rogue-2.10/CHANGELOG
+  fc5cb67a6031bb842748ecf60c0b05873684e6174458f0b73149512a410a2edd  quake2-rogue-2.10/LICENSE
+  0398412c218ec1c959cfd1803658f2a59a65ce659e22abda1870a281c86810da  quake2-rogue-2.10/README
 
-  85e4ab8d1408efa806047f5aef059f880bed63bffb159abd58bbe1315bdf6d1e  quake2-xatrix-2.09.tar.xz
-  de79dbcd982d55b4669a36003f761a4f87d1c55d37d8f57c2d7d16c2dfea47ee  quake2-xatrix-2.09/CHANGELOG
-  08b18fa33e26976e9e60e2ae87d35d19aeea263d80e5c30c07d3a55c3ae37797  quake2-xatrix-2.09/LICENSE
-  23c0b241b23a63a09b39176162177597f92b130ee37d87115c4393003c58f032  quake2-xatrix-2.09/README
+  656a7093c1fd8c9adba6f1e37f8e573487485adb555b841804ad692e49427183  quake2-xatrix-2.11.tar.xz
+  b3aee7acf2d4f32f7eac6af8b8f60a4d3f4bd50cb0f4615fbdf35348168284ec  quake2-xatrix-2.11/CHANGELOG
+  08b18fa33e26976e9e60e2ae87d35d19aeea263d80e5c30c07d3a55c3ae37797  quake2-xatrix-2.11/LICENSE
+  23c0b241b23a63a09b39176162177597f92b130ee37d87115c4393003c58f032  quake2-xatrix-2.11/README
 
   27716f00337e3dee1c9e4e35945de25c1e1ba5fdd6c7ada56616d87c8a186d9a  mapfixes/rammo1.ent
   55c0e8343d758a5f4d186c9397dd6ba68ddec6370f444f675bd558e309b8115d  mapfixes/rhangar2.ent
-  49052e42f0a243a27e72ef77774ad4c7def390a7fbbb46eb523f999e6c20114f  mapfixes/rware2.ent
+  a0decfc3a60bee0387c15830c17decf3109a67e0ed0aa944d975bd2f6c2cd3e2  mapfixes/rmine1.ent
+  feb2e53e839d228d2a55d3ceb5cd851bbe367719106c5fc82fb38ef71a40ad50  mapfixes/rsewer2.ent
+  cf90af17467d571a4c1868fb704d3126f654ce340154078fe1d86962fc035fd9  mapfixes/rware2.ent?2.10
 
   fd785eeba5732f3dafe8121f6b0aed2b678322a772392ae1d6fe0b8e87f30817  mapfixes/industry.ent
   812ba76fc08c6db3458b3e3f7ea2b12234b00b28263a7d4a4e7f3502231374d1  mapfixes/w_treat.ent
