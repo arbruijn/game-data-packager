@@ -10,6 +10,7 @@ gameid: ft
 missing_langs: [de,es,it,pt_BR]
 # for upgrade from versions where it was not multilingual
 try_repack_from:
+  - /usr/share/games/full-throttle
   - /usr/share/games/fullthrottle
 
 help_text: |
