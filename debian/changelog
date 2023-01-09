@@ -23,6 +23,8 @@ game-data-packager (70) UNRELEASED; urgency=medium
       language [Anatoliy Gunya]
     - Quake 4: Add missing i386 library dependencies [smcv]
     - Spear of Destiny: Use smcv's mirror [adetiste]
+    - Unreal: Fix German, French, Italian and Spanish localization packages
+      [Anatoliy Gunya]
     - all Steam games: Find more Steam locations [adetiste]
     - Output Lintian overrides in a canonicalized order [smcv]
     - Fix \u00a9 appearing unescaped in copyright files [smcv]
