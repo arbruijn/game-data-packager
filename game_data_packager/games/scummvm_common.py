@@ -129,9 +129,9 @@ class ScummvmTask(PackagingTask):
             entry['Exec'] = 'scummvm -p %s %s' % (
                     os.path.join('/', install_to), gameid)
             per_package_state.lintian_overrides.add(
-                'desktop-command-not-in-package usr/share/applications/'
-                '{}.desktop {}'.format(
-                    package.name, 'scummvm',
+                'desktop-command-not-in-package {} '
+                '[usr/share/applications/{}.desktop]'.format(
+                    'scummvm', package.name,
                 )
             )
         else:

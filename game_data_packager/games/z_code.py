@@ -110,9 +110,9 @@ class ZCodeTask(PackagingTask):
                  desktop.write(output, space_around_delimiters=False)
 
             per_package_state.lintian_overrides.add(
-                'desktop-command-not-in-package usr/share/applications/'
-                '{}.desktop {}'.format(
-                    package.name, engine,
+                'desktop-command-not-in-package {} '
+                '[usr/share/applications/{}.desktop]'.format(
+                    engine, package.name,
                 )
             )
 

@@ -103,9 +103,9 @@ class EcwolfTask(PackagingTask):
              desktop.write(output, space_around_delimiters=False)
 
         per_package_state.lintian_overrides.add(
-            'desktop-command-not-in-package usr/share/applications/'
-            '{}.desktop {}'.format(
-                package.name, 'ecwolf',
+            'desktop-command-not-in-package {} '
+            '[usr/share/applications/{}.desktop]'.format(
+                'ecwolf', package.name,
             )
         )
 

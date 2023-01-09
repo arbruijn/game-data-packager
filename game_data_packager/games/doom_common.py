@@ -227,9 +227,9 @@ class DoomTask(PackagingTask):
                  desktop.write(output, space_around_delimiters=False)
 
             per_package_state.lintian_overrides.add(
-                'desktop-command-not-in-package usr/share/applications/'
-                '{}.desktop {}'.format(
-                    desktop_file, program,
+                'desktop-command-not-in-package {} '
+                '[usr/share/applications/{}.desktop]'.format(
+                    program, desktop_file,
                 )
             )
 
