@@ -343,9 +343,6 @@ class DebPackaging(PackagingSystem):
 
         return control
 
-    def override_lintian(self, destdir, override):
-        assert type(package) is str
-
     def __fill_dest_dir_deb(
         self,
         game: 'GameData',
