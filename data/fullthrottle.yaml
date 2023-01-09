@@ -87,7 +87,6 @@ groups:
     329030    44ea71e0b0cb243ccc15216482feef23 data/mineexit.san
     6004      5427237d8976dcac74c10bfcba647828 data/minefite.flu
     18781790  3f79094eaa8720b92ace699e1e634c90 data/minefite.san
-    9285      65133107fa60186f0dcee7c7af578a7a data/mineroad.trs
     768       1d424290b70eab1ad9be3a321915ffb8 data/roadrash.rip
     768       5562a6a716634358dfcf447e8bb45316 data/roadrsh2.rip
     768       535a61603c16e33f8ae9874f81c09126 data/roadrsh3.rip
@@ -247,6 +246,7 @@ groups:
     724788    d01a9188423149afd170c730ef619d41 data/getnitro.san
     743166    b90b74baa1eb1ad8c3807e1840b75b6f data/hitdust1.san
     869026    363258740c41597281961090e071ae45 data/limocrsh.san
+    9285      65133107fa60186f0dcee7c7af578a7a data/mineroad.trs
     5870718   1cf6c2a750170d702082dfd4508f5b88 data/rottopen.san
     29644     f0fabddbb4f7589c1adcc2ca413a6f94 data/scummfnt.nut
     24754     5fd67d117ba5b387157c1f12e27d2877 data/techfnt.nut
