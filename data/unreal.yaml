@@ -75,6 +75,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i est
+    doc:
       - Unreal Spanish manual.pdf
       - UNREAL Spanish Readme.pdf
       - Help/ReadMe.est
@@ -87,6 +88,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i frt
+    doc:
       - Unreal French manual.pdf
       - UNREAL French Readme.pdf
       - Help/ReadMe.frt
@@ -99,6 +101,7 @@ packages:
     install_to: $assets/unreal
     install:
       - Unreal 227i itt
+    doc:
       - Unreal Italian manual.pdf
       - UNREAL Italian Readme.pdf
       - Help/ReadMe.itt
@@ -4167,10 +4170,10 @@ sha1sums: |
   #6d5d960cbc2eb21d07a4f06f39c71d4c6bad377e System/UWindow.u?225f
   0a2a4dda2d7c76f6c866d1542ccdc4d79c58f66e System/UWindow.u?227i
   #44e9277f1f59991fc0c69655f08a37ad836524c7 System/UWindow.u?gold
-  116ac8bedfa3aa0cb3cd5b49065c03d7196e6156 System/Unreal.det
+  70fe8331f9096f2246032394ccb6310cb45a504c System/Unreal.det
   92bea870ce393e385a461b8b16024fae4b37a5ce System/Unreal.det?226b
   #70fe8331f9096f2246032394ccb6310cb45a504c System/Unreal.det?cd
-  18a67c0af6851d108fec6395e15081ee8247db58 System/Unreal.est
+  649299fe0c4fb4b5dcce14b40b9833dab20534c4 System/Unreal.est
   d66f0d44eb975af5b116a5d1418576e306c7023e System/Unreal.est?226b
   #649299fe0c4fb4b5dcce14b40b9833dab20534c4 System/Unreal.est?cd
   #10b8c3c2fcb60fc7b67233de0d853e1d66b7375c System/Unreal.exe?...
