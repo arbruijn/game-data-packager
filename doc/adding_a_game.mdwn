@@ -10,9 +10,15 @@
         --bindir=games \
         -Dgamedatadir=share/games
     $ meson compile -C out
+    $ meson test -C out
+
+(This assumes a Debian-style directory layout, remove the --bindir and
+-Dgamedatadir options for non-Debian-derived OSs like Fedora)
 
 Then the `out/run-gdp-uninstalled` command can be used instead of the
-system-installed `game-data-packager` command.
+system-installed `game-data-packager` command, for example:
+
+    $ out/run-gdp-uninstalled -d ~/tmp/gdp -n zork
 
 Further calls to `meson compile -C _build` will only process modified
 new game description data in `data/`.
