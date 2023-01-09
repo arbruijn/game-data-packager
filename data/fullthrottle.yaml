@@ -21,6 +21,8 @@ help_text: |
 
 packages:
   full-throttle-en-data:
+    replaces:
+    - full-throttle-data
     provides:
     - full-throttle-data
     install:
