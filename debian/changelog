@@ -25,6 +25,8 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Spear of Destiny: Use smcv's mirror [adetiste]
     - Unreal: Fix German, French, Italian and Spanish localization packages
       [Anatoliy Gunya]
+    - all id Software games: Drop ftp mirrors that no longer work
+      (Closes: #968361) [Anatoliy Gunya]
     - all Steam games: Find more Steam locations [adetiste]
     - Output Lintian overrides in a canonicalized order [smcv]
     - Fix \u00a9 appearing unescaped in copyright files [smcv]
