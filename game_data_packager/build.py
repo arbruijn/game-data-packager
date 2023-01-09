@@ -13,7 +13,6 @@ import shutil
 import stat
 import subprocess
 import tempfile
-import typing
 import zipfile
 
 import yaml
@@ -24,7 +23,7 @@ except ImportError:
     from distutils.version import LooseVersion as Version
     BACKPORT_SUFFIX = ''
 
-from .data import (HashedFile, Package)
+from .data import (HashedFile)
 from .download import (Downloader, NotDownloadable, OutOfSpace)
 from .gog import GOG
 from .packaging import (PerPackageState, get_native_packaging_system)
