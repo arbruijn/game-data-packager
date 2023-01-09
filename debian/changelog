@@ -1,5 +1,6 @@
-game-data-packager (70) UNRELEASED; urgency=medium
+game-data-packager (70) unstable; urgency=medium
 
+  [ Simon McVittie ]
   * New games:
     - Duke Nukem 1 [adetiste]
     - Fascination [adetiste]
@@ -21,6 +22,7 @@ game-data-packager (70) UNRELEASED; urgency=medium
     - Doom 2 Master Levels: Fix TryExec location [Sébastien Noel]
     - Enemy Territory: Quake Wars: Fix installation path for Korean
       language [Anatoliy Gunya]
+    - Heroes of Might and Magic 3: Mark core.zip as optional [adetiste]
     - Quake 4: Add missing i386 library dependencies [smcv]
     - Spear of Destiny: Use smcv's mirror [adetiste]
     - Unreal: Fix German, French, Italian and Spanish localization packages
@@ -58,7 +60,7 @@ game-data-packager (70) UNRELEASED; urgency=medium
   * RPM packaging:
     - Merge changes from RPMFusion [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 28 Nov 2022 11:50:21 +0000
+ -- Simon McVittie <smcv@debian.org>  Mon, 09 Jan 2023 20:43:11 +0000
 
 game-data-packager (69) unstable; urgency=medium
 
