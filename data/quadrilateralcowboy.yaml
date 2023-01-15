@@ -1,0 +1,24 @@
+---
+longname: 'Quadrilateral Cowboy'
+copyright: "\u00a9 2016 Blendo Games"
+engine: quadrilateralcowboy
+genre: First-person cyberpunk adventure game
+compression: false
+
+packages:
+  quadrilateralcowboy-data:
+    steam:
+      id: 240440
+      path: "common/quadrilateralcowboy"
+    install:
+      - base data
+
+groups:
+  base data:
+    group_members: |
+      225483897 d526de945fbe9da923a6f09b7123a36d pak000.pk4
+
+sha1sums: |
+  839cdfdbd5410998927b30d4f1de0d17bcca14a5  base/pak000.pk4
+sha256sums: |
+  0e2027a52557753476f6c802d70f3c32b2b56b79779c1555ef73b61e63b1d705 pak000.pk4
