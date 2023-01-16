@@ -164,7 +164,7 @@ packages:
     expansion_for: quake2-full-data
     architecture: any
     install_to: $assets/quake2
-    version: "2.09"
+    version: "2.11"
     install:
     - quake2-xatrix-2.11.tar.xz
     - quake2-xatrix-2.11/CHANGELOG
@@ -233,7 +233,7 @@ packages:
     expansion_for: quake2-full-data
     architecture: any
     install_to: $assets/quake2
-    version: "2.08"
+    version: "2.10"
     install:
     - quake2-rogue-2.10.tar.xz
     - quake2-rogue-2.10/CHANGELOG
