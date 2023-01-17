@@ -3,25 +3,45 @@ longname: Blade Runner
 copyright: "\u00a9 1997 Westwood Studios"
 plugin: scummvm_common
 wiki: Blade_Runner
-missing_langs: [de,es,fr,it,ru]
+missing_langs: [de,es,it,ru]
+# for upgrade from versions where it was not multilingual
+try_repack_from:
+  - /usr/share/games/bladerunner
 
 packages:
-  bladerunner-data:
+  bladerunner-en-data:
+    replaces:
+    - bladerunner-data
+    provides:
+    - bladerunner-data
     gog:
       url: blade_runner
     install:
     - VQA2.MIX
-    - assets
+    - assets common
+    - assets english
+    doc:
     - documentation
-    - licenses
+    license:
+    - EULA
+
+  bladerunner-fr-data:
+    lang: fr
+    provides:
+    - bladerunner-data
+    install:
+    - VQA2.MIX
+    - assets common
+    - assets french
 
 files:
   blade_runner_1_0_svm_src_34722.sh:
     provides:
     - VQA2.MIX?en_cd
-    - assets
+    - assets common
+    - assets english
     - documentation
-    - licenses
+    - EULA
     unpack:
       format: zip
 
@@ -42,30 +62,44 @@ groups:
       #?        c18c733e9bcb991d4b541bd551df8ce6 CDFRAMES3.DAT
       #?        039b7cba7eddce1cfc0b2dcbdf1676e5 CDFRAMES4.DAT
 
-  assets:
+  assets common:
+    group_members: |
+      57804524  802e63673d0f0e04d36fa0d01276cc3b COREANIM.DAT
+      325068488 c7a688a033a1f14b492531f66b259250 HDFRAMES.DAT
+      24745685  e22de5012d23b17c3eac780e863ccff2 MODE.MIX
+      30650342  675fe076861c345ac40761eccdc0ac8e MUSIC.MIX
+      18953528  5b9bea8905765fc218669191bed62b3f SFX.MIX
+      91084510  789ba387bb56fb965787137efc05cc39 VQA1.MIX
+      167370640 4f35283cdd5e697902620ae56d47e3a4 VQA3.MIX
+  assets english:
     group_members: |
       5474131   8309be105294903cbb62bba4ea28ef01 1.TLK
       38962965  62b1da7c5cc74659d3deec6f62463e33 2.TLK
       35129729  e994a2ec5759298fcc4e417318f7b4df 3.TLK
       79404698  16a02bf5bcc2951d408ca3b06aec26a7 A.TLK
-      57804524  802e63673d0f0e04d36fa0d01276cc3b COREANIM.DAT
-      325068488 c7a688a033a1f14b492531f66b259250 HDFRAMES.DAT
-      24745685  e22de5012d23b17c3eac780e863ccff2 MODE.MIX
-      30650342  675fe076861c345ac40761eccdc0ac8e MUSIC.MIX
       198190152 39c35603fa605657e6df3d72ea591e4d OUTTAKE1.MIX
       50298478  ecc2eab04049463757598781623c865e OUTTAKE2.MIX
       90558282  1fa8c7cf45905b1e89df5af17e3a3c2f OUTTAKE3.MIX
       123671966 68a01ad7158feab904daaaacf8643f9c OUTTAKE4.MIX
-      18953528  5b9bea8905765fc218669191bed62b3f SFX.MIX
       2025085   58fc3e14ea47e310c016d5a712bbbf5a SPCHSFX.TLK
       2312374   a700461e03b1e28e2b4d7f495997bace STARTUP.MIX
-      91084510  789ba387bb56fb965787137efc05cc39 VQA1.MIX
-      167370640 4f35283cdd5e697902620ae56d47e3a4 VQA3.MIX
+  assets french:
+    group_members: |
+      5484471   8f9ede9fad6512eb9736854acbe9b3ea 1.TLK?fr
+      38829810  9198c507fdf1af41364e1714d688199c 2.TLK?fr
+      35067864  dbb980cb5cd9511e91a06ae53c1a6a61 3.TLK?fr
+      80131313  269db00b678905a5d14b63af90225399 A.TLK?fr
+      198813804 866d42e046e7ca71ce218c537125e493 OUTTAKE1.MIX?fr
+      50298478  fc180e8187bbdcc3da67f8eff2eece99 OUTTAKE2.MIX?fr
+      90558282  987b05782f7ceb976a79112af35c717a OUTTAKE3.MIX?fr
+      123671966 fb41da77ab925913df2739ad9914e1d1 OUTTAKE4.MIX?fr
+      1776971   86f45a828ac6c1ac1de535832c2f74b0 SPCHSFX.TLK?fr
+      2314526   dd93bfc4ea9ced48ace6691822653f37 STARTUP.MIX?fr
   documentation:
     doc: true
     group_members: |
       7390206   ef3c72220f50e985e4d6cf67bfc8fc14 Manual.pdf
-  licenses:
+  EULA:
     group_members: |
       110763    7f0f21d743463987c059ae61ad453236 End User License Agreement.txt
     license: true
@@ -74,21 +108,31 @@ sha1sums: |
   8e876affcf8dfde2c92fd4638a71d1705ba15d69 blade_runner_1_0_svm_src_34722.sh
   c6c228bf27cbdc5c75accbc4afe40cde80393933 End User License Agreement.txt
   d7c200202f566a5a158adfe93f859301887d6e97 1.TLK
+  5a046aa7caa8989336d97758bb38dc33f6fca266 1.TLK?fr
   4c12199d8611e52ad554c2ab14b162434ac65f1b 2.TLK
+  7aa0b07ec803d409b0f303dbabaa40a6d474e210 2.TLK?fr
   1ae510440deb4327d67d681d0ff76aff0f0107a1 3.TLK
+  8586e2bf05e8dc4252439472b6edca7cb6f13c7f 3.TLK?fr
   65c25ef7359535cf2acb7d1321e5145aab14ce1f A.TLK
+  0278bb55eb735b4feb53001febc137c52cfb4952 A.TLK?fr
   da49fed803f7180a755daecb5cf7daebd7065151 COREANIM.DAT
   7ba599bb680ed9d4b403cab1c779994fa6fdacf7 HDFRAMES.DAT
   65e6fff0504f9a16ad9330d3f2cae5d06c31b804 MODE.MIX
   b2d1d903a111fd48d07531afa615ab14aa78c87e MUSIC.MIX
   733895fa1907784db510bc42bb022818e38cb9a3 Manual.pdf
   f1f18a5e1c8b8e48fd69a7ba52f8683b2b5448c6 OUTTAKE1.MIX
+  f6b63e20c368b930c29ac37e6ae7fdd495e68dcd OUTTAKE1.MIX?fr
   e710f08d4cc28893badb0652d03483cde9ad3a34 OUTTAKE2.MIX
+  2419b5de539f10f25e959403b982e7982cdae1bd OUTTAKE2.MIX?fr
   c2a2753d7d760816cdb2d471eb8dd41bd95f97d7 OUTTAKE3.MIX
+  24bad1486a6a0015957df7aa43f690fd5e9b09a6 OUTTAKE3.MIX?fr
   144fdf66e443f8c95e687e271d63250804853100 OUTTAKE4.MIX
+  2a03ec123e181f559bd2d25b0f55b15d730ab4e6 OUTTAKE4.MIX?fr
   443666b9465190b3f3b9a2e0bf91dec686e609ca SFX.MIX
   a252a00812f98ce62e0882420c28b81c24db22c3 SPCHSFX.TLK
+  79a1efd6e0bf6c52aa8c0f846b05bf3ba1fa556d SPCHSFX.TLK?fr
   5fd175c0d9e9bc4cf30641d8d6f32e6681abddc5 STARTUP.MIX
+  f8b95da37bc4513bed9ab078b5fdd7e222ba6906 STARTUP.MIX?fr
   0a504c40b33f9c0ef01f5dd0ff4baf0fba09cba3 VQA1.MIX
   bbd314a7f553d4a602c506ba037122efc89aef77 VQA2.MIX?en_cd
   9031673e3790df4bb217ef498d6c480043af0bc5 VQA3.MIX
@@ -96,21 +140,31 @@ sha256sums: |
   d11e0c9a8a8054c7a73e812d227b6d6770f7b853be607fde504988dd6e41b139 blade_runner_1_0_svm_src_34722.sh
   795ac65dbfb7fcd01c01c68a38531330838a45463f442adbc76a8de9f44d87d3 End User License Agreement.txt
   8471b45ac9baf666322d99b97ca6e6d5f9cafe4b78029944508b081cdca2132f 1.TLK
+  022d128277dd29b1eed444413321310f819aa014de9ff1d374412867dd25f2d1 1.TLK?fr
   169b089c66d62803a10044a966433493a429bfb72a837e2a132de81cc2209616 2.TLK
+  a065d008b679b58835d6cea382322c3545b56159f3e353aa2c2e66ab12d35141 2.TLK?fr
   094e8a6b6855f04492bbc9efc46fb8f4ca2538a244a056781d89dc256cc29ae5 3.TLK
+  9f6c3fe20e7ce33545aa384a963b3f7085acce1a2663effe8b69176f80bd98bc 3.TLK?fr
   4c5995be12f78ee9d0677e4be4804d3e194bc90f485b436dec305d62a0b41edd A.TLK
+  23e7abba858d0459b195464d9d630c5bc0ae0db9c47cb4e2e5fd860751b28dfd A.TLK?fr
   48b85dc32a757ca941509e433bb799a9440267fb1aba9d6f7d7d2add33b2001d COREANIM.DAT
   7eb8d08a9cafd78174be695f65e55ec1a1bd71a8740dac1cb07dca615418e8c1 HDFRAMES.DAT
   e46787a321ae7a878ef7adcc14c925cfdd027301ae7077473326a8c4f4d62bc9 MODE.MIX
   ca8bbd6266b5b5972a55e1a59c8f4fe9bd85c498a48dfb5549bfbd38c05c4050 MUSIC.MIX
   c28e9f66afd52e6bd4e5da4173609ae5384424d0ab1920f729bd23202cdc8c15 Manual.pdf
   4974a306609192bcccf8d01ac8089e4bb8f63574577398112e6ffa1b9944d3c9 OUTTAKE1.MIX
+  20073ea747ffe51b6bdcf77995183c91c70798c6c777cf2cb691f85739cf1299 OUTTAKE1.MIX?fr
   bd0fa85481d5e1e41cba6b7c9e1ab5cc281cd3c8917d05435fcf9eaa05b14dc0 OUTTAKE2.MIX
+  94d1c6cb81fc2313cf594a6839077f0b866cc7a8e426c553c1dec5361280b1fe OUTTAKE2.MIX?fr
   e645b12f2cc1e2eb4cb20668e6d8a548b84c50ce061d26eb89c38dffb42b1c8c OUTTAKE3.MIX
+  e4054277c0628e281179020b203ea2d62b736538af7b37168d8381a80b024bba OUTTAKE3.MIX?fr
   c2840470c4200fb5667c2f40bbdb96db1ccdb7f8ab9dde32c4929b3986f76034 OUTTAKE4.MIX
+  0cafca3725450d5ad194cc1f69980a45d1f2f9dd140efc588fb84cceae0be786 OUTTAKE4.MIX?fr
   01bb7f3f4db87dff975fc56cb18c81f3a5e608985b46e0bee9753828bdda45ec SFX.MIX
   a45d1c4ee1fd19d4e3544b94171bd00befeed104b8219ab4d5d44fc532ccc09d SPCHSFX.TLK
+  00ba9543afffb6803380e213d6750be7f3b7910944be04c0640c64df65f5ae77 SPCHSFX.TLK?fr
   38be361a8e8af9ef0dd8e20c4a53f78890eee6632d9dad62666088b4bd1c6e6d STARTUP.MIX
+  f62fd48fd77abdec09962c3b6ef1fe732ee646baf8d993dfb7956bc2df0fbfd9 STARTUP.MIX?fr
   52ae9f4a44b4bd634d31142cdc1899302c16b8370a364c1b8ea40c9ed3892195 VQA1.MIX
   236064c3b4d0b720b153abb39d95384d4100ed1485f180a890b306b437c05716 VQA2.MIX?en_cd
   1361ca2aa5cdc4d73f63fb61af8786863b492fd0991f57d3259ed2f5391605c6 VQA3.MIX
