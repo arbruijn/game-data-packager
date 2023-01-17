@@ -26,6 +26,8 @@ packages:
     install_to: usr/share/gemrb/baldurs-gate-2-en
     install:
     - game assets
+    optional:
+    - baldur.ini?1c768
     license:
     - End User License Agreement.txt
     - Readme.txt
@@ -40,6 +42,7 @@ files:
     provides:
       - game assets
       - documentation
+      - baldur.ini?1c768
     unpack:
       format: zip
 
@@ -83,7 +86,6 @@ groups:
   5615      332a9664b302aecc5c106840a6978ee3 Keymap.ini
   40152     5d13182cf80659bce3fa2c1ebae560de Language.txt
   2998      c9e4d516f1666790a825fd3c2b75fdae baldur.ico
-  1368      1c768a13f09c80d63dd9299d8815e613 baldur.ini
   1620      11a51b4854cf08eed1e8fc2faf76470f bgate2.mpi
   2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/CLERIC.BIO
   2768      a18dbedde77a3bfcbe6b17c6660d4edc characters/CLERIC.CHR
@@ -1878,6 +1880,10 @@ groups:
   1868      ea425cfe0847a4d66a5c09956d3d7062 sounds/Male005x.wav
   7493      0c1016d66bdc2064ca93f91cbe9eb88e sounds/Male005y.wav
   9231      2fc1fbdca06977f72e0040620abfd0f0 sounds/Male005z.wav
+
+ misc: |
+  1368      1c768a13f09c80d63dd9299d8815e613 baldur.ini?1c768
+  802       cc10b7ccddf77369a9f91063ddd54e61 baldur.ini?cc10b
 
  archives:
     group_members: |
