@@ -51,14 +51,14 @@ packages:
     - assets fr
     doc:
     - map.pdf
-    - MANUAL.PDF?fr
-    - MANUAL_addon.PDF?fr
+    - manual.pdf?fr
+    - manual_addon.pdf?fr
     - readme_patch.txt
     optional:
     - Baldur.ini
     license:
-    - Readme.txt?fr
-    - Readme_totsc.txt?fr
+    - readme.txt?fr
+    - readme_totsc.txt?fr
 
 files:
   gog_baldur_s_gate_the_original_saga_2.0.0.9.sh:
@@ -1078,21 +1078,21 @@ groups:
  multilingual documentation:
     doc: true
     group_members: |
-      1760738   4ab07d80d11ecdf8d44b36cde3b45d33 MANUAL.PDF?fr
-      3193649   7b5a79a696155b4ef9e23bd0c61e94aa MANUAL_addon.PDF?fr
-      53915     ec4a465b8cf4426b8c66128e1f27ba62 Readme.txt?fr
-      18826     c9dde5f20b01fd9e770e272538880c19 Readme_totsc.txt?fr
-      101888    1cfed68618188a8542dd50a2b22c9ab9 german/Manual.doc
-      35361     a9a9d138496ed13ad54815d8131fe155 german/Readme.txt
-      24725     39a08d9e2064454ffa10c1c0519c06f0 german/Readme_totsc.txt
-      10367375  4125a9162e7e542999a6d9fd27dc8564 polish/MANUAL.PDF
-      1485558   7c19e0219077ff44e7e6badedb8263a9 polish/MANUAL_addon.PDF
-      39488     fc708bbc8d584d6c21463616b5af9e68 polish/Readme.txt
-      11845     2d3055bb3cb422a5c660178be8c98eaf polish/Readme_totsc.txt
-      6545      65502ea21ed0997b0594095811e138d8 russian/README_TOTSC.TXT
-      57076     bdcc219a6b56aa2e0dd566407fe0e303 russian/Readme.txt
-      57066     d96382ac06ea51bd4aa5dcb6240f6328 russian/Readme_patch.txt
-      10580569  08ad97674801aeecdb8485854b40200f russian/manual.pdf
+      1760738   4ab07d80d11ecdf8d44b36cde3b45d33 manual.pdf?fr
+      3193649   7b5a79a696155b4ef9e23bd0c61e94aa manual_addon.pdf?fr
+      53915     ec4a465b8cf4426b8c66128e1f27ba62 readme.txt?fr
+      18826     c9dde5f20b01fd9e770e272538880c19 readme_totsc.txt?fr
+      101888    1cfed68618188a8542dd50a2b22c9ab9 manual.doc?de
+      35361     a9a9d138496ed13ad54815d8131fe155 readme.txt?de
+      24725     39a08d9e2064454ffa10c1c0519c06f0 readme_totsc.txt?de
+      10367375  4125a9162e7e542999a6d9fd27dc8564 manual.pdf?pl
+      1485558   7c19e0219077ff44e7e6badedb8263a9 manual_addon.pdf?pl
+      39488     fc708bbc8d584d6c21463616b5af9e68 readme.txt?pl
+      11845     2d3055bb3cb422a5c660178be8c98eaf readme_totsc.txt?pl
+      6545      65502ea21ed0997b0594095811e138d8 readme_totsc.txt?ru
+      57076     bdcc219a6b56aa2e0dd566407fe0e303 readme.txt?ru
+      57066     d96382ac06ea51bd4aa5dcb6240f6328 readme_patch.txt?ru
+      10580569  08ad97674801aeecdb8485854b40200f manual.pdf?ru
 
  misc: |
     842       e5526c907bb56ec72f8e6cf4eb30fc2e Baldur.ini?e5526
@@ -1907,22 +1907,22 @@ sha1sums: |
   380ea6541cc930351e23f568964ba94903e1ff35  Sounds/femme3k.wav
   94e2361b344a4a764cc0e956a5bf14be02e79370  Sounds/femme3l.wav
   8348f53fa12a0739ac072830da7c538b4e16e399  Sounds/femme3m.wav
-  ad11a8fa92d8a29ca62c8b22aa8533fdb7ee90fe MANUAL.PDF?fr
-  6a37d472c3c67cea59b41667dfcadb4b0e5a687b MANUAL_addon.PDF?fr
-  6bc94063b055e2bf28c1fee9599e1d87de81bc90 Readme.txt?fr
-  9a16c45fb7aed00bc038958b8f7d4433d240436e Readme_totsc.txt?fr
-  53c7d599abfdb943f32beabc158cfcff6254bd46 german/Manual.doc
-  c48dee89839630ad2cd0f0691b5fbb08dcc0a93c german/Readme.txt
-  408922fb7c230f5447f0550b1fde07127191bf53 german/Readme_totsc.txt
-  f0e12877315b3a0d80b9fbc19a427480a7e82fa7 installer_readme.txt
-  c0ce238c54c818d201e87c88e32d1a66f2400f6c polish/MANUAL.PDF
-  b8abeb1db4e2491d788cb898201fa6f0fbe54498 polish/MANUAL_addon.PDF
-  65cacfa81c88d5b8577a42ddbc18af9d14b7d7c6 polish/Readme.txt
-  e5dc1df1fccbb6b83927840226b3d4c098e20c2d polish/Readme_totsc.txt
-  99372ee1ccb9004dd018c64dd4dd930118ddfbbc russian/README_TOTSC.TXT
-  3229fdf124c411049334fb491206814fe2f81608 russian/Readme.txt
-  e534135c0c59cbf19acdf466eba116f303252046 russian/Readme_patch.txt
-  9c410d33ec58c224e20a8204ff9da3705a52e77e russian/manual.pdf
+  ad11a8fa92d8a29ca62c8b22aa8533fdb7ee90fe  manual.pdf?fr
+  6a37d472c3c67cea59b41667dfcadb4b0e5a687b  manual_addon.pdf?fr
+  6bc94063b055e2bf28c1fee9599e1d87de81bc90  readme.txt?fr
+  9a16c45fb7aed00bc038958b8f7d4433d240436e  readme_totsc.txt?fr
+  53c7d599abfdb943f32beabc158cfcff6254bd46  manual.doc?de
+  c48dee89839630ad2cd0f0691b5fbb08dcc0a93c  readme.txt?de
+  408922fb7c230f5447f0550b1fde07127191bf53  readme_totsc.txt?de
+  f0e12877315b3a0d80b9fbc19a427480a7e82fa7  installer_readme.txt
+  c0ce238c54c818d201e87c88e32d1a66f2400f6c  manual.pdf?pl
+  b8abeb1db4e2491d788cb898201fa6f0fbe54498  manual_addon.pdf?pl
+  65cacfa81c88d5b8577a42ddbc18af9d14b7d7c6  readme.txt?pl
+  e5dc1df1fccbb6b83927840226b3d4c098e20c2d  readme_totsc.txt?pl
+  9c410d33ec58c224e20a8204ff9da3705a52e77e  manual.pdf?ru
+  e534135c0c59cbf19acdf466eba116f303252046  readme_patch.txt?ru
+  99372ee1ccb9004dd018c64dd4dd930118ddfbbc  readme_totsc.txt?ru
+  3229fdf124c411049334fb491206814fe2f81608  readme.txt?ru
 
 sha256sums: |
   64f5b2274bd0ffc2fdfa307444ac3a8b6e21774341d947c8bc75a2bc9f25a5dd baldur_s_gate_the_original_saga_gog_3_23532.sh
