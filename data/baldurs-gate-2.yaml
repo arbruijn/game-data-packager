@@ -5,7 +5,7 @@ copyright: "\u00a9 2000 Bioware"
 genre: Role Playing
 engine: gemrb-baldurs-gate-2
 compression: [-Zgzip, -z1]
-missing_langs: [fr,de,pl,ru]
+missing_langs: [de,pl,ru]
 gog:
   path:
     'Baldurs Gate 2 Complete'
@@ -25,84 +25,107 @@ packages:
     provides: baldurs-gate-2-data
     install_to: usr/share/gemrb/baldurs-gate-2-en
     install:
-    - game assets
+    - game assets common
+    - game assets en
     optional:
-    - baldur.ini?1c768
+    - baldur.ini
     license:
-    - End User License Agreement.txt
-    - Readme.txt
     - license.txt
-    - german/license.txt
+    - End User License Agreement.txt?en
     doc:
-    - documentation
+    - documentation en
+    - extra documentation
+
+  baldurs-gate-2-fr-data:
+    longname: Baldur's Gate 2 (French)
+    provides: baldurs-gate-2-data
+    install_to: usr/share/gemrb/baldurs-gate-2-fr
+    install:
+    - game assets common
+    - game assets fr
+    optional:
+    - baldur.ini
+    license:
+    - license.txt
+    - End User License Agreement.txt?fr
+    doc:
+    - documentation fr
     - extra documentation
 
 files:
   baldur_s_gate_2_complete_gog_3_23651.sh:
     provides:
-      - game assets
-      - documentation
+      - game assets common
+      - game assets en
+      - documentation en
+      - extra documentation
+      - license.txt
+      - End User License Agreement.txt?en
       - baldur.ini?1c768
     unpack:
       format: zip
 
+  baldur_s_gate_2_complete_french_gog_3_23651.sh:
+    provides:
+      - game assets common
+      - game assets fr
+      - documentation fr
+      - extra documentation
+      - license.txt
+      - End User License Agreement.txt?fr
+      - baldur.ini?fc7ed
+    unpack:
+      format: zip
+
+  baldur.ini:
+    alternatives:
+      - baldur.ini?1c768
+      - baldur.ini?cc10b
+      - baldur.ini?fc7ed
+      - baldur.ini?00cb8
+
 groups:
- documentation: |
+ legal doc: |
+  3850      d7892c9c00723a5e6275f68403dc66c9 license.txt
+  84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt?en
+  84671     a26dd49e5b09877bc36d90c5ee9d25be End User License Agreement.txt?fr
+ extra documentation: |
+  90112     3e1c7cfeded9aadd809fbb9e88263382 Scripting Quick Reference.doc
+ documentation en: |
   21625     839e4ea94aa92a658d6e7898704d1eeb Power_Users.txt
   5560      723723a325ab8396868e1240d4195c79 ReadMe_addon_patch.txt
   5593      35a997acc6561b7f7c538f06b3d10d23 ReadMe_patch.txt
   54210     bc5493da05c38dee9c69e1f57f5bd89d Readme.txt
-  179       c2ec6e1b11a466d97947ffd4beb43280 installer_readme.txt
   1637277   8e21973f5faa31391cf5f0d93a6de9ee manual.pdf
   84214     f1f2d79651bc8d832e5180e759fa42ac readme_addon.txt
-  3850      d7892c9c00723a5e6275f68403dc66c9 license.txt
-
- extra documentation:
-    group_members: |
-      84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
-      6703      773d2ee0a51793b294c568903f13b99f french/BG2-ToBPatchReadMe.txt
-      10043280  9ec7de42b765798bad5b5f98778ef2e9 french/Manual.pdf
-      20005     23a24035bcf6d6938f508ae409fb8371 french/Power Users.txt
-      823738    555baaf3904c6c792b2206ff9b392096 french/manual_addon.pdf
-      85462     baa2aeea3f7ea37f1e79840593c33483 french/readme.txt
+ documentation fr: |
+  6703      773d2ee0a51793b294c568903f13b99f BG2-ToBPatchReadMe.txt?fr
+  20005     23a24035bcf6d6938f508ae409fb8371 Power Users.txt?fr
+  85462     baa2aeea3f7ea37f1e79840593c33483 Readme.txt?fr
+  10043280  9ec7de42b765798bad5b5f98778ef2e9 manual.pdf?fr
+  823738    555baaf3904c6c792b2206ff9b392096 manual_addon.pdf?fr
+ documentation de: |
       6015      310892038e634a8879d88894ab1af060 german/BG2-ToBPatchReadMe.txt
       4712      ccb0329f6c948a48ba1648c3eb61c02e german/license.txt
       9603270   3d7f39565945a2350b972a47c17a5f5a german/manual.pdf
       92834     e599d80c47ad06a7c974b60d49d1af62 german/readme.txt
+ documentation pl: |
       5560      723723a325ab8396868e1240d4195c79 polish/Patch.txt
       20183     40329b59d34b84518f683c17a3b06243 polish/Power Users.txt
       54634     9f2fe158de523e11715a58fa24202df1 polish/Readme.txt
       1405977   5e78c0a77883d5fbaf38ae2f3cfb41f7 polish/manual.pdf
       607278    627f0e8744067ee9d8823e03c92abed8 polish/manual_addon.pdf
+ documentation ru: |
       4296748   d8e97c2ba85b8dcf11fddc5266027aa5 russian/manual.pdf
       1654051   7da4534b775b095bd5e4a4ef95eebaa0 russian/manual_addon.pdf
       29785     c7a897273a4bdb4daf47c12e13d60f3c russian/readme.txt
       2570609   a4ba3418ca5791d2b639f2dd2a0927fd russian/refcard.pdf
-      90112     3e1c7cfeded9aadd809fbb9e88263382 Scripting Quick Reference.doc
 
- game assets: |
-  1452      b7bda11d13abe2e62476da84bb370780 Autorun.ini
-  590551    4d91fa62e36685c7d7bb9ce62cad1441 CHITIN.KEY
+ game assets common: |
   5615      332a9664b302aecc5c106840a6978ee3 Keymap.ini
-  40152     5d13182cf80659bce3fa2c1ebae560de Language.txt
   2998      c9e4d516f1666790a825fd3c2b75fdae baldur.ico
   1620      11a51b4854cf08eed1e8fc2faf76470f bgate2.mpi
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/CLERIC.BIO
-  2768      a18dbedde77a3bfcbe6b17c6660d4edc characters/CLERIC.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/FIGHTER.BIO
-  1812      072603e303a0abeed1ae4f37e0dbf556 characters/FIGHTER.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/MAGE.BIO
   2036      76229541a13061cfffc7fda774e8241c characters/MAGE.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/THIEF.BIO
-  2420      6d1e8ae3439f383847c7ebb396596a63 characters/THIEF.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBCLER.BIO
-  4796      0e3c9df13b55e0392857cc0dea79b832 characters/TOBCLER.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBFIGHT.BIO
-  2496      98f41c84f442c978e7f65f984b84ac58 characters/TOBFIGHT.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBMAGE.BIO
-  3432      f5a3cf59a43448f5d35aff96e3437929 characters/TOBMAGE.CHR
-  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBTHIEF.BIO
-  3644      60ef0a87269f250dee963ebebe0fb3aa characters/TOBTHIEF.CHR
   7686110   6c789c0124e481833c1f0336e8c0c451 data/25AmbSnd.bif
   655700    3e93687c91d903049eec6ab794158f55 data/25ArMisc.bif
   745628    0a2950cc4fc4919d51dbf9bd9bc22096 data/25Areas.bif
@@ -118,7 +141,6 @@ groups:
   25720292  c1793a52de2c83f111aeac9d2cd7f104 data/25IWAnim.bif
   222370    3facd39cfcf36785c85d7b177a82cdd9 data/25Items.bif
   5124079   4dd0ab03de4a9448d9c31ea95154cb0c data/25MiscAn.bif
-  93009187  d0e188179a75f78bfe95db888e032141 data/25NpcSo.bif
   342516    92ae73b57b91490a6f43c145a6faa13d data/25Portrt.bif
   6820      8c460b2500350d8b150fc0e2cce4e918 data/25Projct.bif
   3935784   ea188c61b2d79d5038d3932fd845a604 data/25Scripts.bif
@@ -128,17 +150,14 @@ groups:
   51164     83b91188cd2963da460f9f845444bc6e data/25Store.bif
   42814843  a76abc1507d6e079411de455b5aa38a6 data/AMBSound.bif
   1739005   dee37160bae825c499fdb03f8b46bac8 data/ARMisc.bif
-  2438836   b1f9158d162f96dabd97aea0ff85fd58 data/Areas.bif
   3913279   3299b22d9c055df424876c3199c7413b data/CD3CreA2.bif
   19882759  7a03e1ab695414deff5ba138a9f0c21b data/CD3CreAn.bif
   7371056   850d442206ff8f8b94cc47655dd3f298 data/CD4CreA2.bif
   6661604   ae6916f8b837d38fb9d0f0df33635cba data/CD4CreA3.bif
   23135666  d3ef033d7e3345b9c76246871021b1f9 data/CD4CreAn.bif
   94931128  fa3b6c1133eee014c4b28930184ab112 data/CHAAnim.bif
-  73325139  02e8b52d6491f67952fa07df45b34547 data/CHASound.bif
   35328021  2622f92070bb4f5feb985694d9628139 data/CREAnim.bif
   63927017  6624d946673f9936b8fa5d2f4c1fff31 data/CREAnim1.bif
-  15195848  460bb472f8c5218d4380f1e9a6a7b517 data/CRESound.bif
   60941181  c8367046e0344d38278f4d2dc71be0e1 data/CRIWAnim.bif
   4197084   44c9281a6473ba2d7d4c7b7aa430d990 data/Creature.bif
   9736934   e3c7c535c0ac1ba4fa2163066ebe82c4 data/Data/AREA000A.bif
@@ -246,7 +265,6 @@ groups:
   6951071   505411b03c0c668902fc994c9dc156e5 data/Data/AREA6400.bif
   19882759  7a03e1ab695414deff5ba138a9f0c21b data/Data/CD3CreAn.bif
   6661604   ae6916f8b837d38fb9d0f0df33635cba data/Data/CD4CreA3.bif
-  21687376  4c04e66477e096fcc89807ae05bd990b data/Data/CDCreAni.bif
   5847739   da296b3db0b7e1504a9bee83be37ab47 data/Default.bif
   4557664   76df00db938fe59b475666e1b46ee2f9 data/Dialog.bif
   150408    079da17e240217a234957eb4ea0252ca data/Effects.bif
@@ -260,29 +278,17 @@ groups:
   1406803   503102109e63ad118dcc80b4ad46124d data/Hd0GMosc.bif
   659688    93a37d47dba938f48e43136320e208e3 data/Items.bif
   14782812  113a530479716abcaf2c7e020c570ece data/MISCAnim.bif
-  51080     c85dfc779ea99d6979d3fcd3b0e87803 data/MISSound.bif
   18987040  69557af418891e045177a9fd1850fd5e data/MovHD0.bif
-  96891690  7c2abafd5fab3f380038c5a6ebe67720 data/Movies/25Movies.bif
   6967442   5f47cc27782ece633c6e153bbdb37227 data/Movies/MovCD3.bif
-  93269184  d1586f04dc60c77c04eccf69d4fcb92c data/Movies/MovEnd.bif
-  54513286  5d7fdd9dd9a52e402a7b57a520cdad6a data/Movies/MovIntro.bif
   8188068   538f2e806213091a418521104e2d15e8 data/Movies/Movies.bif
   12165563  8d3ad3b35a11fd63f415d8035e2be80c data/NPCAnim.bif
-  6349047   c7593585feb7c238ba8c9b96baace888 data/NPCHd0So.bif
-  11489025  30236ecc39833f1b30baa77b68f1e509 data/NPCSoCD2.bif
-  9565466   10cc427e4df4ae7d7a62f69a3af3252b data/NPCSoCD3.bif
-  10595448  ee2e81a3844da1c6430c4b4fc63e5041 data/NPCSoCD4.bif
-  44589319  46e9b43231c7f1b00196afd43164a37f data/NPCSound.bif
-  26137603  1e87497c8cc8ed41e30bdedcb24f5fea data/OBJAnim.bif
   8333725   a78ce9186e22949dfbc96f7fa77b3f2d data/PaperDol.bif
   13746432  748a928deba2e957b1f4c8a5276b5369 data/Portrait.bif
   101668    000b393f9762f7af6bf735b0d1cf611a data/Project.bif
   34405842  5f5e9b0dfccaded1ca1096e767ea16f8 data/SFXSound.bif
   14133027  6e50b9b40c5dffb7192af439fd0f0ac6 data/SPELAnim.bif
-  6510477   dc11d69addff7e9235e6b19425abc038 data/Scripts.bif
   1166390   c975e66b8235c3ff590e11a2c624c6fe data/Spells.bif
   156344    c2246372adaf4b70daaa13f5cd598faa data/Stores.bif
-  8692747   f6b5a22ff124ad65faaf51e39cc553dd dialog.tlk
   316       cd23c67b1cf705bedbe5d9ba601d67cb music/BC1.mus
   30700     1f29aceb341696752cc4b0a1c4121ded music/BC1/BC1A1.acm
   30950     9f2918deff2fbad0988119a35df22d90 music/BC1/BC1B1.acm
@@ -738,20 +744,6 @@ groups:
   50        8f20734025b678b9d0fa6173838ff52a music/harp_v2.mus
   50        b6f6311a07cd6db7860206edf54797ed music/harp_v6.mus
   16760     85482f8ceb0fdcce97f4060459d96cb0 override/25StWeap.2DA
-  17956     beaee893355f7e610722855596121075 override/25elm01.wav
-  26638     77a7e8819faa8131e6c588c29336e7a0 override/25elm02.wav
-  6307      6e2ab3abdee4f7fb434f1832a0c5c49e override/25elm03.wav
-  8845      cc39857710f8c3e2d98b145765d28370 override/25elm04.wav
-  10360     871bd23de6c24f07888fb1c97490c80c override/25elm05.wav
-  39504     9ea9d0fd1f866e047ff0debb664c0040 override/25elm06.wav
-  89015     632c44f24d04aa5b303785c3b24fc8b2 override/25elm07.wav
-  102652    c5c93afd049eec7d133ea3bd5a67d47b override/25elm08.wav
-  100422    85b580bd80e9e966634aa92d2803b287 override/25elm09.wav
-  108819    e8ca9452560aaf851103a8b6d3b0e351 override/25elm10.wav
-  93615     8463b7941e35272afb4d349c2b80b707 override/25elm11.wav
-  106176    cf5ca8492f57758007b9b5a3ea1f44b2 override/25elm12.wav
-  115969    884fc074da7946e657896f6b9efaeac6 override/25elm13.wav
-  119820    e07676c656b90fa32dc92f272eb5d9b0 override/25elm14.wav
   6560      4d05f7df5ac656813db8f360bf92e9ee override/25spell.STO
   4449      ef1fffad8460734988c43d7ac00d3a4f override/AATAQAH.dlg
   457       8cca6fd9d3fce2ef315d0a8eaa180b2b override/ABYDEM01.dlg
@@ -877,7 +869,6 @@ groups:
   272       28cb48ca4c733cb636fcb0a3ac7d9ce6 override/Death.EFF
   3234      dcc023510a4f9d99c440f4330ad6891e override/DualClas.2DA
   2790      27cf9f95e5706d1203fa96e5adf62b61 override/EDWINP.dlg
-  26950     424f46fdcd619a68969b07783c886d32 override/ELFFF01.WAV
   285704    5c2715a1109d8476fc898cdf01a9642f override/GU2MPB.MOS
   4102      17f5bc29419b798f26325afd01fc07bd override/GUIChap.CHU
   202       c22b01ffc6036c74c14313ee555d51ae override/Gender.ids
@@ -895,11 +886,6 @@ groups:
   4870      98dfbcf0df7a0e76688e213c5b227d80 override/HAERDAP.dlg
   9437      f3e7a2726bf3065c64ca577311b1d649 override/HELMBYR.dlg
   8407      e6c9662eaf8d641182a9dcf0cf565ba6 override/HPRELATE.dlg
-  27446     c3c512882008cf4bb939c08c57959463 override/IKEEE_01.WAV
-  28783     d811e1170d00dc1e3a15d0ce6bb15f87 override/IKEEE_02.WAV
-  26665     6bb7bb1d027021fad6888182a97e37a9 override/IKEEE_03.WAV
-  6313      345bd42f85e4cb4381d8fcb7418f4215 override/IKEEE_05.WAV
-  13818     a96167302fccd6b97e69e0ddaad7dadb override/IKEEE_06.WAV
   8234      f4709c23647235b47df2293349cd2f68 override/INSPECT.dlg
   6076      582ebc31c43b5ecc1ab3802f668ca4c4 override/INSTANT.IDS
   564       821c292635c1828677dea01b0610f9f1 override/INTERDIA.2DA
@@ -912,10 +898,6 @@ groups:
   17914     4dbc5e62e668e0d8c53e45ccce7fea00 override/Keldorn.bcs
   546       e99b5f53f0e3755b475aa1e761b52f0e override/LEAT08.itm
   453       5ad8c3bf6abede17a3eb0c3141713b55 override/LEAVE_OVERRIDE.TXT
-  7518      340e0d3862d5a6a53c713dbd7178e05d override/LEREL07.WAV
-  8204      8835288ea55b1bd7701c69c994b01562 override/LEREL08.WAV
-  19229     34f80553f3aea73d2b2664f6981b549f override/LEREL09.WAV
-  14242     05d140a4e6ebf86e34e4027461808570 override/LEREL11.WAV
   2742      4e9ca9d1780a6dd8e8814c7a8f54aa68 override/LUCT0.2da
   2728      8555569237b6814bf14a0dadabbbda68 override/LUFT0.2da
   2742      b42a5ca3517eae14592938b511f9912e override/LUMT0.2da
@@ -934,7 +916,6 @@ groups:
   1483      94ba46223943c15557ae9ea397498b61 override/MxSplPrs.2DA
   1774      a97dd966cf2d59b0dccb7dba659f4ae7 override/MxSplWiz.2DA
   5167      49d04c940ef277b05c3e54171584db31 override/NALIAP.dlg
-  1368281   dc45c781fd208a6c6c129dae9edfbc09 override/Narr05.wav
   2491      2a4ad9e8136178e1def46b86564ecb15 override/Nishru01.bcs
   1735      ff6837d4b0cdfaa13ee1eb846f870ef0 override/OBJECT.IDS
   3514      9cfdce1f090f9bb90fa2b4140b200786 override/PDIALOG.2DA
@@ -1126,7 +1107,6 @@ groups:
   168       4363d3cc256ae672b92e8269facb5eb9 override/bag02i.STO
   164       c955ab80859a39344ce09cbea7dfb550 override/bag03h.STO
   164       c955ab80859a39344ce09cbea7dfb550 override/bag03i.STO
-  78197     7bbbf141e1a642e8bdb0157039a5f95e override/baldur.bcs
   16197     350da31597b8c9367171d74067ba3e68 override/baldur25.bcs
   1156      46fea4009c393782f67be86afd376066 override/banshe01.CRE
   3724      db4586021eea4440b0040599bf0f7e26 override/bazdra03.cre
@@ -1601,6 +1581,68 @@ groups:
   1924      97d34e81dee65570586d09a7c6c8432c scripts/thief2.bs
   268       4948e63518484a2637c1f08c1aa7da8b scripts/thief3.bs
   652       7d21d0c26f7696ca1f85f28ff5a3d733 scripts/thief4.bs
+ game assets en : |
+  1452      b7bda11d13abe2e62476da84bb370780 Autorun.ini
+  590551    4d91fa62e36685c7d7bb9ce62cad1441 CHITIN.KEY
+  40152     5d13182cf80659bce3fa2c1ebae560de Language.txt
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/CLERIC.BIO
+  2768      a18dbedde77a3bfcbe6b17c6660d4edc characters/CLERIC.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/FIGHTER.BIO
+  1812      072603e303a0abeed1ae4f37e0dbf556 characters/FIGHTER.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/MAGE.BIO
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/THIEF.BIO
+  2420      6d1e8ae3439f383847c7ebb396596a63 characters/THIEF.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBCLER.BIO
+  4796      0e3c9df13b55e0392857cc0dea79b832 characters/TOBCLER.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBFIGHT.BIO
+  2496      98f41c84f442c978e7f65f984b84ac58 characters/TOBFIGHT.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBMAGE.BIO
+  3432      f5a3cf59a43448f5d35aff96e3437929 characters/TOBMAGE.CHR
+  2238      5e9c644b5f864fdad0d9abf80bf5e756 characters/TOBTHIEF.BIO
+  3644      60ef0a87269f250dee963ebebe0fb3aa characters/TOBTHIEF.CHR
+  93009187  d0e188179a75f78bfe95db888e032141 data/25NpcSo.bif
+  2438836   b1f9158d162f96dabd97aea0ff85fd58 data/Areas.bif
+  73325139  02e8b52d6491f67952fa07df45b34547 data/CHASound.bif
+  15195848  460bb472f8c5218d4380f1e9a6a7b517 data/CRESound.bif
+  51080     c85dfc779ea99d6979d3fcd3b0e87803 data/MISSound.bif
+  96891690  7c2abafd5fab3f380038c5a6ebe67720 data/Movies/25Movies.bif
+  93269184  d1586f04dc60c77c04eccf69d4fcb92c data/Movies/MovEnd.bif
+  54513286  5d7fdd9dd9a52e402a7b57a520cdad6a data/Movies/MovIntro.bif
+  6349047   c7593585feb7c238ba8c9b96baace888 data/NPCHd0So.bif
+  11489025  30236ecc39833f1b30baa77b68f1e509 data/NPCSoCD2.bif
+  9565466   10cc427e4df4ae7d7a62f69a3af3252b data/NPCSoCD3.bif
+  10595448  ee2e81a3844da1c6430c4b4fc63e5041 data/NPCSoCD4.bif
+  44589319  46e9b43231c7f1b00196afd43164a37f data/NPCSound.bif
+  26137603  1e87497c8cc8ed41e30bdedcb24f5fea data/OBJAnim.bif
+  6510477   dc11d69addff7e9235e6b19425abc038 data/Scripts.bif
+  21687376  4c04e66477e096fcc89807ae05bd990b data/Data/CDCreAni.bif
+  8692747   f6b5a22ff124ad65faaf51e39cc553dd dialog.tlk
+  17956     beaee893355f7e610722855596121075 override/25elm01.wav
+  26638     77a7e8819faa8131e6c588c29336e7a0 override/25elm02.wav
+  6307      6e2ab3abdee4f7fb434f1832a0c5c49e override/25elm03.wav
+  8845      cc39857710f8c3e2d98b145765d28370 override/25elm04.wav
+  10360     871bd23de6c24f07888fb1c97490c80c override/25elm05.wav
+  39504     9ea9d0fd1f866e047ff0debb664c0040 override/25elm06.wav
+  89015     632c44f24d04aa5b303785c3b24fc8b2 override/25elm07.wav
+  102652    c5c93afd049eec7d133ea3bd5a67d47b override/25elm08.wav
+  100422    85b580bd80e9e966634aa92d2803b287 override/25elm09.wav
+  108819    e8ca9452560aaf851103a8b6d3b0e351 override/25elm10.wav
+  93615     8463b7941e35272afb4d349c2b80b707 override/25elm11.wav
+  106176    cf5ca8492f57758007b9b5a3ea1f44b2 override/25elm12.wav
+  115969    884fc074da7946e657896f6b9efaeac6 override/25elm13.wav
+  119820    e07676c656b90fa32dc92f272eb5d9b0 override/25elm14.wav
+  26950     424f46fdcd619a68969b07783c886d32 override/ELFFF01.WAV
+  27446     c3c512882008cf4bb939c08c57959463 override/IKEEE_01.WAV
+  28783     d811e1170d00dc1e3a15d0ce6bb15f87 override/IKEEE_02.WAV
+  26665     6bb7bb1d027021fad6888182a97e37a9 override/IKEEE_03.WAV
+  6313      345bd42f85e4cb4381d8fcb7418f4215 override/IKEEE_05.WAV
+  13818     a96167302fccd6b97e69e0ddaad7dadb override/IKEEE_06.WAV
+  7518      340e0d3862d5a6a53c713dbd7178e05d override/LEREL07.WAV
+  8204      8835288ea55b1bd7701c69c994b01562 override/LEREL08.WAV
+  19229     34f80553f3aea73d2b2664f6981b549f override/LEREL09.WAV
+  14242     05d140a4e6ebf86e34e4027461808570 override/LEREL11.WAV
+  1368281   dc45c781fd208a6c6c129dae9edfbc09 override/Narr05.wav
+  78197     7bbbf141e1a642e8bdb0157039a5f95e override/baldur.bcs
   8173      b3e844155a0b30fa42544f4af692673e sounds/Female10.wav
   5502      57c0ae1f5775c26c0b2a4cff8df53c25 sounds/Female11.wav
   10912     e9d7a7fa8053b9e81884d663d02cea3e sounds/Female12.wav
@@ -1880,19 +1922,418 @@ groups:
   1868      ea425cfe0847a4d66a5c09956d3d7062 sounds/Male005x.wav
   7493      0c1016d66bdc2064ca93f91cbe9eb88e sounds/Male005y.wav
   9231      2fc1fbdca06977f72e0040620abfd0f0 sounds/Male005z.wav
+ game assets fr : |
+  1228      2193123030b6efb4476abf608e3e2f7d Autorun.ini?fr
+  590565    e566fb76fa12c33a9646952ce03b3da1 CHITIN.KEY?fr
+  41958     09b82377090cd7458d3862c8ddf05a73 Language.txt?fr
+  3827      cb3e393de4b47926b960437bcc0624b8 characters/+CLERIC.BIO
+  4796      0e3c9df13b55e0392857cc0dea79b832 characters/+CLERIC.CHR
+  3827      cb3e393de4b47926b960437bcc0624b8 characters/+GUERR.BIO
+  2496      98f41c84f442c978e7f65f984b84ac58 characters/+GUERR.CHR
+  3827      cb3e393de4b47926b960437bcc0624b8 characters/+MAGE.BIO
+  3432      f5a3cf59a43448f5d35aff96e3437929 characters/+MAGE.CHR
+  3827      cb3e393de4b47926b960437bcc0624b8 characters/+VOLEUR.BIO
+  3644      60ef0a87269f250dee963ebebe0fb3aa characters/+VOLEUR.CHR
+  3834      2f1cf38454d7e7de284bc99554b24a18 characters/Clerc.bio
+  2768      a18dbedde77a3bfcbe6b17c6660d4edc characters/Clerc.chr
+  3834      2f1cf38454d7e7de284bc99554b24a18 characters/Guerrier.bio
+  1812      072603e303a0abeed1ae4f37e0dbf556 characters/Guerrier.chr
+  3829      09e1f19629b531099f485cce188157a7 characters/Mage.bio
+  3829      09e1f19629b531099f485cce188157a7 characters/Voleur.bio
+  2420      6d1e8ae3439f383847c7ebb396596a63 characters/Voleur.chr
+  64165165  0dc2929e4427311a3d43512470eba3c6 data/25NpcSo.bif?fr
+  2463304   effae3198613791f1a134864e6428bcf data/Areas.bif?fr
+  69240091  2560fa8ee686deb22028668fb86e1562 data/CHASound.bif?fr
+  17290098  76caf45c545f3bd340aff31a7d68ae7d data/CRESound.bif?fr
+  681701    5fbe6f6e379c8fcc9cc40eff6a756e8d data/DeSound.bif?fr
+  40446     4a2c92658a62201e29fdacf9aca1b2ae data/MISSound.bif?fr
+  96804016  46f2e11245221e23acd8018f3fa7eeae data/Movies/25Movies.bif?fr
+  93269184  515c8c0045fca481a66537997b56f1e8 data/Movies/MovEnd.bif?fr
+  54479816  4f3a8956c868ce849a4cdc1950e6c551 data/Movies/MovIntro.bif?fr
+  6621725   e0612b6ccd9484d993343d813ceaa527 data/NPCHd0So.bif?fr
+  11184698  590d8fea5a1e5bb33af84101b7afdad7 data/NPCSoCD2.bif?fr
+  9996920   bd7556e6bdbbeaa352d4d5c2c102ac26 data/NPCSoCD3.bif?fr
+  9959617   241d094589533d32d6870726d96eb10b data/NPCSoCD4.bif?fr
+  41394544  5049c153f12b4edb7c9867bfb3843307 data/NPCSound.bif?fr
+  26139137  3c1201221f57bb80aac21dd5d1417685 data/OBJAnim.bif?fr
+  6510702   a90238d43b618cf7f8bf2b673b31ae9f data/Scripts.bif?fr
+  21687376  4c04e66477e096fcc89807ae05bd990b data/CDCreAni.bif
+  9386280   5693469cec52d330e72b05e594a19b1f dialog.tlk?fr
+  9470550   8d3707f4da0bcb409ff0ba94e5a79c4c dialogF.tlk?fr
+  9065      09c183c3f3ccfb7fd36fa24f54ac1750 override/25elm01.wav?fr
+  14617     a257f772e3cda5bcdf0a4e8c5e8e34b5 override/25elm02.wav?fr
+  5154      6178b7af25f51470b0d60ac0ca5b624f override/25elm03.wav?fr
+  8581      6f5703687b86fef07be2fd9fa434d6f1 override/25elm04.wav?fr
+  10287     1cd3d3d38c83f2a19bb05329b80f938b override/25elm05.wav?fr
+  26370     d6b68c7d173c891bc0c2b50305ed1db3 override/25elm06.wav?fr
+  76825     4969b324a9cf378041e90ee029971f96 override/25elm07.wav?fr
+  70565     ce7a0e42ba83ba12f880dd8c72589101 override/25elm08.wav?fr
+  71853     7da6c9c08ddcac93327295908fcfee73 override/25elm09.wav?fr
+  68045     67381bfa2dc474c80ea7000b61df1388 override/25elm10.wav?fr
+  80838     6a9f39398e93b44b5b68b130924dee6d override/25elm11.wav?fr
+  71435     0fd52d4f1d7b05c66b03ea11ade58021 override/25elm12.wav?fr
+  77824     59dcd5574be2f8719a8ac65863c045b1 override/25elm13.wav?fr
+  72208     4da1bab91fdf64b24a9f2270622fabae override/25elm14.wav?fr
+  89165     1f16002d93db01aa4d79b144ea0d8725 override/AM5000o1.wav?fr
+  55139     93523ade22347acf04522bafdb4fd3ae override/AM5000o2.wav?fr
+  72103     09cea89c5b124a11cce760551797bd71 override/AM5000o3.wav?fr
+  44342     e68911133619eac469ff270df98a3c0a override/AM5000o4.wav?fr
+  46629     95fdce64b3c4b11cdaac585eabce83b2 override/AM5000o5.wav?fr
+  53857     0b0dcfefa8da6cf68bd61b65a959d939 override/AM5000o6.wav?fr
+  52747     81eb87c6358b95ae9f312eea5336ea2c override/AM5000o7.wav?fr
+  71060     370de33dbe6a6a1998d78047a37aed81 override/AM5000o8.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000o9.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p1.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p2.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p3.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p4.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p5.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p6.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p7.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p8.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5000p9.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500s1.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500s2.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500s3.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500s4.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t1.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t2.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t3.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t4.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t5.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t6.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t7.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t8.wav?fr
+  5074      f012a9c30e39cd8bbdd52549081bc576 override/AM5500t9.wav?fr
+  23303     66b104a26e47b704c23d885cb83f684a override/ELFFF01.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/IKEEE_01.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/IKEEE_02.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/IKEEE_03.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/IKEEE_05.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/IKEEE_06.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/LEREL07.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/LEREL08.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/LEREL09.WAV?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/LEREL11.WAV?fr
+  13239     15028b0773e44e5e5b789117bd5ed863 override/MELIS01.wav?fr
+  8450      8408788b22526cb2366a5a606e80e6fe override/Melis02.wav?fr
+  44        35392f5ee2140d4ecdb0d361a654fc39 override/Narr05.wav?fr
+  9826      dfc97649dfc036bbcf056d573396ac6b override/ar0406.bcs?fr
+  9279      f4cc1194411e08a6e41ca53af6db8203 sounds/Femme10.wav
+  13122     9ccb758a8c58113e44be4bf053c6a578 sounds/Femme11.wav
+  3778      78f057fd65bb56bc9c52f53d6093e431 sounds/Femme12.wav
+  17983     802e760243a8f99d4fe08288f1f8ac07 sounds/Femme13.wav
+  9192      7a980a0b666394e27ad611e4e868ea4f sounds/Femme14.wav
+  9636      42e3cc6d13f25d0a456ce37716d42ded sounds/Femme15.wav
+  9898      2640043de2fc2ad7028810c512bb8ded sounds/Femme16.wav
+  8297      fa2f8c87dd69bf14fed9b9cb6dd8dc41 sounds/Femme17.wav
+  12315     d09457fb9bc31fd0277f6e7b6c44c1d0 sounds/Femme18.wav
+  7466      e6e269f1b3f4ae23c2a75cb39f6fd837 sounds/Femme19.wav
+  3104      ca41b8349309bf64b86faca8a7974d26 sounds/Femme1_.wav
+  19392     312aa02bb01a37581b0706242ef1738b sounds/Femme1a.wav
+  10509     5065f79a283a14b5e7b18fc063fd602f sounds/Femme1b.wav
+  14319     a28b3cfe0db73ec65f8c7941b97883b8 sounds/Femme1c.wav
+  12649     4a607dbb853e330f05a9a915e01b0517 sounds/Femme1d.wav
+  14556     881799ffb7b9b1800bb2234e2d2dc0eb sounds/Femme1e.wav
+  3512      8824fbb7c876fd26184b44608c28a13d sounds/Femme1f.wav
+  3027      6f4c289ed1efda637c51004be1fd250b sounds/Femme1g.wav
+  2902      2a4901175f27138eb04ec0b6cebc3364 sounds/Femme1h.wav
+  3797      a5ef85aade090d91bbdb43970df0bb50 sounds/Femme1i.wav
+  2592      c4b5e16935807d868cea3aec7f907505 sounds/Femme1j.wav
+  1896      30dd3efa13af05c4fb5c8554bb2f3710 sounds/Femme1k.wav
+  4275      5051710c158765260d3764b8023cc17a sounds/Femme1l.wav
+  7975      876cc181ceb9ccdb593bb2f154a6776b sounds/Femme1m.wav
+  3535      4861896fac5a6d546c6b3c8cdc1ff7a8 sounds/Femme1s.wav
+  8403      095649318534380614993fe627826468 sounds/Femme1t.wav
+  5434      eb5a7e08a92729ce17fc11615381388f sounds/Femme1u.wav
+  5733      63897c563c79270127b5dfe6d293295d sounds/Femme1v.wav
+  3858      686539247df63ff44d49d09c81af9dbb sounds/Femme1x.wav
+  5604      8a7de9b388abcdb265ab559e05c3f44b sounds/Femme1y.wav
+  7552      4c417be652aa3f6408084cc57daddcb4 sounds/Femme1z.wav
+  14028     4262a1da67a8af44085895c18bf5ccc3 sounds/Femme20.wav
+  18554     acaaec659a5b661b48e4a7424c447709 sounds/Femme21.wav
+  11525     0ce4a2ef3022ba12b8fedb744909b67c sounds/Femme22.wav
+  30696     639c8d0f2404b9a26b30ce6c7b036492 sounds/Femme23.wav
+  8785      1999672077ee4477c82b5edb074d6bbe sounds/Femme24.wav
+  10066     daecdd9d0705a07d180c6a02f32a6ccd sounds/Femme25.wav
+  17721     eeb59bd999c2976a0b80728c04bf4ac3 sounds/Femme26.wav
+  13476     654bde5eb04009840fd7e10d7378471c sounds/Femme27.wav
+  16368     111e77fd9037c14e31a4875377fba5c2 sounds/Femme28.wav
+  14487     031e283d0c41eb031321126ddf083075 sounds/Femme29.wav
+  6130      b9e258f1448c96fcbec50d42b06fd2e2 sounds/Femme2_.wav
+  38706     70e7b126d4febd0ccb60ca159728c11a sounds/Femme2a.wav
+  14003     c1397878a5cd4e219b2557f1584401f5 sounds/Femme2b.wav
+  16334     c919f45ed4882a97b04db2e0c0ef467b sounds/Femme2c.wav
+  28970     ba2e587cb3bca70713228c4e7f4d6228 sounds/Femme2d.wav
+  13189     4032c6e82b023957d4d0843ef8562672 sounds/Femme2e.wav
+  3935      f6b2a20176b66d2c964cb763a3759de6 sounds/Femme2f.wav
+  5166      a8612d3335e42f805a181f3108353eaa sounds/Femme2g.wav
+  4313      21b5d6a90d90a0220b8b6147d80b2c20 sounds/Femme2h.wav
+  10282     3a2a4348ec759d30ced2e8dfafb73c90 sounds/Femme2i.wav
+  5442      f97cd91e1fae26ca296f6c115d518059 sounds/Femme2j.wav
+  10840     8d0e4d6f7e4eadfc61d8b8f6c18472e9 sounds/Femme2k.wav
+  5109      0ca6f5783ebde4e212fa38c3e02e1ad3 sounds/Femme2l.wav
+  11621     d53b77cad5fbf63fb1b174eab72f0d91 sounds/Femme2m.wav
+  8123      4835767fa371ed3e2cbc375252ce9d7e sounds/Femme2s.wav
+  6983      f7ce616e59ddac7f3d04c888c098ca39 sounds/Femme2t.wav
+  9840      ec5e2252dadd4b14722951cca00371f4 sounds/Femme2u.wav
+  15769     92e5bed5a1cfb400270958ced59afcbd sounds/Femme2v.wav
+  9152      459428eb879ab82e47a2ed6215e03cef sounds/Femme2x.wav
+  7055      dca6b2081ca26aa15f8d550f639ecad7 sounds/Femme2y.wav
+  18158     69f4fcc7666a02bc23350a93b71c6905 sounds/Femme2z.wav
+  4164      3523b6900d59c3cd7e5c8f3ec12df775 sounds/Femme30.wav
+  9733      8c9562519a7c0c204d20437fd9e06561 sounds/Femme31.wav
+  15732     abd8ecee95060c169ccdb4c714d347bd sounds/Femme32.wav
+  19888     2c89579f3be67be821efbd0f7ac3f819 sounds/Femme33.wav
+  11746     cca4acab5e66f5de296a736e0b7c3d55 sounds/Femme34.wav
+  12823     06f71cc60221421b15aa3fb02c64dcdb sounds/Femme35.wav
+  13087     658de6cd0ef8fc79bd570195b46005ad sounds/Femme36.wav
+  14546     fb472974231b50b199c0f0e276b29a60 sounds/Femme37.wav
+  13911     5495b34eaf0d9521f63837e08a52794b sounds/Femme38.wav
+  6395      cb99fe280155701b8d35c5ff2dfc98c7 sounds/Femme39.wav
+  4245      650520aa73cf4a53f1371a502ff22ce1 sounds/Femme3_.wav
+  9070      798a75b43292c4e6e0ab2708d27bec2d sounds/Femme3a.wav
+  26321     e7b25013ae1ce12661f93af6f87828e2 sounds/Femme3b.wav
+  9623      a7774c6a6cb501e80aa08ce5dbc3e566 sounds/Femme3c.wav
+  12737     c6a2420212c1e597378214c25a83a4f3 sounds/Femme3d.wav
+  25385     d94d7bbc2ae372e3c5d8229f43139836 sounds/Femme3e.wav
+  3857      766c4b17c1d460526e18a249c4ac68ba sounds/Femme3f.wav
+  9125      a955bea4ee1c91e79163d68a81e105da sounds/Femme3g.wav
+  13466     7ece765838dd60272a7cba7aece485f6 sounds/Femme3h.wav
+  6453      935052739121cf592dacf1acf165d9d9 sounds/Femme3i.wav
+  5825      03c8332cbe407088d614d0275a1ef394 sounds/Femme3j.wav
+  6435      dba3fb34ba3d7f2b617b1a3ee030c453 sounds/Femme3k.wav
+  4404      5fdb5d403572a3289d8ed0eb3633487b sounds/Femme3l.wav
+  8775      e5ba3bea5ff1ed957612837a151c5ca5 sounds/Femme3m.wav
+  4221      5c8a5c53c1eed62b16a6adf2ea8a9dae sounds/Femme3s.wav
+  5147      18570a5ac15593b0eda61abb60df05ea sounds/Femme3t.wav
+  4673      5ed4b8e675e8b536aaaf2d8fd0397441 sounds/Femme3u.wav
+  4001      2b0279883044875190b1e1be4b9d6807 sounds/Femme3v.wav
+  6515      b204eb6d16c7a670649d076bae8a662f sounds/Femme3x.wav
+  8661      462efc859395dec4869ea8c3d75980e5 sounds/Femme3y.wav
+  11919     6258b10d4442198ddb8f1fbb9ab80cd7 sounds/Femme3z.wav
+  10326     418664715a391b4111d5bb837fe2a6f4 sounds/Femme40.wav
+  15817     c0ac3e49a374449aa125fdb702890191 sounds/Femme41.wav
+  13077     b90f5d229769db970eec78b642d21822 sounds/Femme42.wav
+  23441     20dc26b6c8bc5b3dabdc53f6ab01ad5e sounds/Femme43.wav
+  16459     a930bb82c0aa1a0220201df459d280fa sounds/Femme44.wav
+  16312     c4e7e20949e95bbb76ae5e07a66d417e sounds/Femme45.wav
+  13825     2abde6a6554e1e213dc7d226206e9f99 sounds/Femme46.wav
+  25110     3250ebd1bd687260b02169684e5d834b sounds/Femme47.wav
+  18195     40fb42ea05018068b4f04646a01df047 sounds/Femme48.wav
+  13253     6741f20c7b39a21096f3be14c0715426 sounds/Femme49.wav
+  6949      14dc5547997ecd366daf5e9cc2eb301f sounds/Femme4_.wav
+  10838     d6f0c67bf11ebe00b8fba4465fedbe15 sounds/Femme4a.wav
+  19009     4999769ec56d9a952873b89e4f5238aa sounds/Femme4b.wav
+  31600     25a33a1b9071336cf663e7be42595d01 sounds/Femme4c.wav
+  19400     56428647b69688b014490573056004b4 sounds/Femme4d.wav
+  13534     de1c6c4862d106654b23a21ef2a5c52d sounds/Femme4e.wav
+  2562      4da36399297e8d0cbae552235875d8e5 sounds/Femme4f.wav
+  5056      e6710c9d114114beeb2ca4ded57afeeb sounds/Femme4g.wav
+  3910      04bf9a8fd7eb9b9dd1f90fe2b85f4ff7 sounds/Femme4h.wav
+  5905      54840a6583e696ad5579eb64b1f6b913 sounds/Femme4i.wav
+  5058      67e3730e340a16ba0cdc936619c499e7 sounds/Femme4j.wav
+  7995      fc7767c45a974f132e8315ef0760e0f3 sounds/Femme4k.wav
+  4308      aad0898b2981e262d8124b41d69bedac sounds/Femme4l.wav
+  14754     59c303bbb6f48adbb1d6d4c4c5360db2 sounds/Femme4m.wav
+  9331      ba3c5e2c0b8b6555e5db92be8d3f3f68 sounds/Femme4s.wav
+  8102      68ba60dd29a33ee3ff5c959ccb942998 sounds/Femme4t.wav
+  10105     4afa7f681d312d3d72db8319a25f0a7a sounds/Femme4u.wav
+  6099      ee643cfde01bb02b238c41e20494a003 sounds/Femme4v.wav
+  6444      05ff1e38258bae878311c2b17bfd3971 sounds/Femme4x.wav
+  9611      0d97c4c7cd1a1789a3cfae539e3e0814 sounds/Femme4y.wav
+  4335      bef469952a1d76c29a007ad08b66d7da sounds/Femme4z.wav
+  4988      f4183e65d0bcd011a5b5bdbf5babb5b0 sounds/Homme10.wav
+  11609     fd3463aec57277ef81179b098a04a2d0 sounds/Homme11.wav
+  27146     e6bf47031af89303cda4bc70dbdc406c sounds/Homme12.wav
+  28691     1dfe22ae4ed694619152ab88b56fd648 sounds/Homme13.wav
+  13416     0bb77ea9d81856544f22124b2c285013 sounds/Homme14.wav
+  15723     a2e7b189538d119a5be047ab3498527d sounds/Homme15.wav
+  26890     48f9b6189bcdaebb3a836f3c4dbfdf42 sounds/Homme16.wav
+  18887     1493f583121fe0916cf458ee789e1585 sounds/Homme17.wav
+  16846     b912c6fe643447d1d0196d333b81a90b sounds/Homme18.wav
+  8024      902536ca79e63809bcc33b577a0f28f8 sounds/Homme19.wav
+  13914     200d42ea2def2b70ef4de80a77033519 sounds/Homme1_.wav
+  11833     ca64a2d4721acc11a464a7318faaea58 sounds/Homme1a.wav
+  17302     86894ec68449028f21f137639ff6628f sounds/Homme1b.wav
+  24695     5264fcadc3995bd1e7688f8bf1572d87 sounds/Homme1c.wav
+  11654     94c888a5d823ab995fd62061ef3fb181 sounds/Homme1d.wav
+  22139     b2f194dd88eb4af95c9765da750ba3fb sounds/Homme1e.wav
+  3259      8a909b02870142e1423adf83fe25228e sounds/Homme1f.wav
+  3370      af6b674bcc17873ef78b9702eb8f57d6 sounds/Homme1g.wav
+  3560      62572aed5046c155771ae4a9f8087283 sounds/Homme1h.wav
+  9102      abb8c5465278fb5fe02627bca51e1e52 sounds/Homme1i.wav
+  6667      538f9f859f024e9d6c1141ff6b6b88af sounds/Homme1j.wav
+  9838      6f42e29da1cd0d2c3264c286e118c44c sounds/Homme1k.wav
+  6716      4ad712a2c2a62478e2d778d321033485 sounds/Homme1l.wav
+  13296     79ceea5e0fb6c6fdad2c54e2d0f23fdf sounds/Homme1m.wav
+  9221      847a306a2ec5aaf29f49ad4523278a97 sounds/Homme1s.wav
+  5871      18b585f25aa5f63b835c6a71eca193a8 sounds/Homme1t.wav
+  12011     bfa196d3db703746c01bf152a196bf13 sounds/Homme1u.wav
+  5871      9f731408a2289bc39a1fc985c3fe7eaf sounds/Homme1v.wav
+  6082      04dd72b71d6f46cce687abab3add6a19 sounds/Homme1x.wav
+  7261      c080eb697a0bf2c1ef7a19e4d5c6c3b0 sounds/Homme1y.wav
+  12190     24f04af008dc95fc1857d251ce643466 sounds/Homme1z.wav
+  6450      b216ce8dbba569d9453a275b18cc63b7 sounds/Homme20.wav
+  15325     a4128f7a6816317080c73587bafcf50b sounds/Homme21.wav
+  14943     a2e3d343c38b17ccc46e4af44123782c sounds/Homme22.wav
+  16574     9c5b67994212e91f031328711f6ab1a0 sounds/Homme23.wav
+  12855     b51746179e26274bafc2203ef08595f1 sounds/Homme24.wav
+  14139     b56540fb1c5a010f1bad198afec41b89 sounds/Homme25.wav
+  19912     f84385beba0630e5af203881ee41d7d4 sounds/Homme26.wav
+  12806     457d34ec3307f9040b19bc311c567e68 sounds/Homme27.wav
+  11220     fa64b81a9a876d001ecd1ac4a9c6cf75 sounds/Homme28.wav
+  15031     f4ec044d3f9f6af8eb5b62c5e593726a sounds/Homme29.wav
+  6340      77df6a1d0a235c9feba1de5ff8b97f61 sounds/Homme2_.wav
+  20797     8fdc41f4ae5732e6adc4a0ce84b8e008 sounds/Homme2a.wav
+  28980     93873595305b8fd3fac036c2c334785a sounds/Homme2b.wav
+  23081     5a00096817ed132445df216a7ad0cf24 sounds/Homme2c.wav
+  16206     153c4cda03f9ea8ec6735c0a665ab5de sounds/Homme2d.wav
+  67171     a98d4bbad5e104cb3e346f7e2c7a4450 sounds/Homme2e.wav
+  5763      427b08371bd76c2e34cd03bf143e31b2 sounds/Homme2f.wav
+  10590     a7f166d5145aa1660cbb342cb5f4de94 sounds/Homme2g.wav
+  6492      91ddf82e417a8d276103e4c455a64803 sounds/Homme2h.wav
+  13384     215cb2539a26d72e5633b053cf1746e1 sounds/Homme2i.wav
+  6451      30950ba5ec250859c85bd817c9d272c9 sounds/Homme2j.wav
+  9072      9ece5992a3af3c62f86fb64c30000c0a sounds/Homme2k.wav
+  8649      0cfae35f80cd601a4c7ab75adfa785e4 sounds/Homme2l.wav
+  40533     713ed38b694521dc9f5fc6896a4ebb9d sounds/Homme2m.wav
+  7818      3765e173741cd875c0188be2766913ce sounds/Homme2s.wav
+  8620      32117e75825d7d622259b2fbdb00800e sounds/Homme2t.wav
+  8235      7d5393975244354ff2f0873f0b9ee898 sounds/Homme2u.wav
+  7624      9f667665b1add4145c606a603e1ef40a sounds/Homme2v.wav
+  7161      dbe7ee6b9e6b8099402b2829e84941ac sounds/Homme2x.wav
+  6086      1dddd7dfba600fd41734cdc0139022ca sounds/Homme2y.wav
+  12104     26716e445d1b036df3a5ec32e8a6062a sounds/Homme2z.wav
+  8723      24fda794da075073e7fbf7be9020bc7f sounds/Homme30.wav
+  10523     8615be7eaa265f3ddd969ec9d16f0f8b sounds/Homme31.wav
+  14310     f23d3a9cc51ae7bdc33b988a513b62d5 sounds/Homme32.wav
+  18156     90813009d5bcf55ba7bd40729da13354 sounds/Homme33.wav
+  16905     c8cf3c2b1f61d6f941bc1df74b46f160 sounds/Homme34.wav
+  15200     ef55a1141b7d608e3426c8be97b03219 sounds/Homme35.wav
+  12255     0efa9bd1ab73598a7f291f8f57a1b4b6 sounds/Homme36.wav
+  23449     8de8e21dc6acaa46905f9c057d6778cd sounds/Homme37.wav
+  8962      fa4b17ff1efffca19a2f700d8b060b11 sounds/Homme38.wav
+  11862     10d7e760e9a43fee3cf283524f0b662b sounds/Homme39.wav
+  11916     9c676fc29aec13d500f5a280be65e730 sounds/Homme3_.wav
+  11387     e37a8ccfb0e6a52350050ad027308e64 sounds/Homme3a.wav
+  17584     a711e8ad23617cbc00ace1ad56798fe0 sounds/Homme3b.wav
+  28703     d69e699dd2e2b8e1baf39b6023f7e58f sounds/Homme3c.wav
+  24302     c1799f71ac652be18f8ef59083e2e161 sounds/Homme3d.wav
+  25334     14d0091eb309f814795915a581f33311 sounds/Homme3e.wav
+  3367      503922fdbd947f329d923979c50df1db sounds/Homme3f.wav
+  2866      07686d3c1c3c86fb54e75cc8a0cdd9ab sounds/Homme3g.wav
+  7351      83b2e1c9ab35dc56c82c2f6eeb4bcfbd sounds/Homme3h.wav
+  5192      faf8440d2b6f8c6bd7981a2c45540910 sounds/Homme3i.wav
+  8487      bf0bf68ed0c5b9daf8b6190fd8d214ac sounds/Homme3j.wav
+  6510      9db74696b091a72b88facbcd8f62b443 sounds/Homme3k.wav
+  2681      5158865172283a358801703d756631d6 sounds/Homme3l.wav
+  15235     e5ba88413f6a89419aa03320febb42ed sounds/Homme3m.wav
+  7043      966b5f0d9209e319dc9b50a51ad240c3 sounds/Homme3s.wav
+  3926      972b8df7c9d58ed7104549e5cec9ef10 sounds/Homme3t.wav
+  7366      36da300592d7e358309b5afcb911b5ef sounds/Homme3u.wav
+  5314      f023d523c76ecc3be806ff68218357d4 sounds/Homme3v.wav
+  10347     10803e083ecae74c887036e9d9b48261 sounds/Homme3x.wav
+  9393      caf73e8ce452152b41d4dc3a65558c15 sounds/Homme3y.wav
+  8941      b10ee3054e252ded20041d46916cda60 sounds/Homme3z.wav
+  4605      783be65bc44ced708b044b2e94c61809 sounds/Homme40.wav
+  11494     c1717933ae62979a94bd4b539d827a22 sounds/Homme41.wav
+  12147     f1a19652689a4b533916ab6bd6ee0ce6 sounds/Homme42.wav
+  30775     c446bd8a772c5756bab709588fd9ebae sounds/Homme43.wav
+  12648     0e51e0d4884cb4f5675cb27fc14f6886 sounds/Homme44.wav
+  16753     e76935050a78f22e525ae3b5755719cf sounds/Homme45.wav
+  12317     1161d473ae404b6476593356d3d76302 sounds/Homme46.wav
+  19919     ee2b9a2d9ff2abc07de82d5250640d76 sounds/Homme47.wav
+  9482      22bb5c9552816422ed9f99edac5a2986 sounds/Homme48.wav
+  21716     f0053f8184565b8af3e6f0dc5d2a5c01 sounds/Homme49.wav
+  5050      3587ef2be495b41088310453f17ccad3 sounds/Homme4_.wav
+  13556     62db8e6c7e9cd13fad0770ce89733c2c sounds/Homme4a.wav
+  18228     15ba87e8b44b0506be5c29d1ab6b96a7 sounds/Homme4b.wav
+  14149     76056da3adbb36faff6dfcbddda0e642 sounds/Homme4c.wav
+  11064     63250555c73c0a6ca3cd8a7c684c83e5 sounds/Homme4d.wav
+  17175     3202e805f54433de5bb18a261acec902 sounds/Homme4e.wav
+  3687      e337c62b022c3f9d8bede292094f04ea sounds/Homme4f.wav
+  6312      945c012bb0b2949b11142d0235102e24 sounds/Homme4g.wav
+  8248      bebab6668f4d1c5bf2a491bc27968c79 sounds/Homme4h.wav
+  6034      ed6f653ba0932a2aac8ba3d4e3800dc6 sounds/Homme4i.wav
+  4464      a88bb868ee54be5516da6d52ddd7feb6 sounds/Homme4j.wav
+  6420      6e06bbd6f7cf75edb6377a2d9e044d87 sounds/Homme4k.wav
+  6510      0263d9a16df9ca5e36c343d19f419a7e sounds/Homme4l.wav
+  11958     268ec426d000049a2c572505e03f9727 sounds/Homme4m.wav
+  2758      3790020fab465c0b15e6080bb2d47253 sounds/Homme4s.wav
+  3624      397eb6f93e2210a13f6b3f5e94e2a953 sounds/Homme4t.wav
+  3307      2e811940775c17dc415dd9a7155235e5 sounds/Homme4u.wav
+  5232      42ea1ee572ff35e9b64010db6967df4f sounds/Homme4v.wav
+  2370      9be306d567241082d58f7160bef3a80d sounds/Homme4x.wav
+  12142     5d93a7ab15d2f9e1b478774d4e0ccef1 sounds/Homme4y.wav
+  9143      b0c40a20055c5e413065b22fac6b270a sounds/Homme4z.wav
+  4846      be5c12535206ead6dcd8bc49b650d927 sounds/Homme50.wav
+  12478     8d96e5befe861237d8c0e0392bc51b45 sounds/Homme51.wav
+  11794     2010cde8e66c143ebf7dcbb02f9925dd sounds/Homme52.wav
+  28028     601820501412a2bdf9a726763b0f36d5 sounds/Homme53.wav
+  11277     9b8c8d59cf3777b52b5238fbf5fb3462 sounds/Homme54.wav
+  15449     b3ac7e61762f1badb68756f0aced6640 sounds/Homme55.wav
+  12604     6e836fcc3cae73109385310fcd812e78 sounds/Homme56.wav
+  11327     9347163da595710b2eb5164ab4dc4f05 sounds/Homme57.wav
+  8273      b54653a1127f2f58d19f1ff450587761 sounds/Homme58.wav
+  18640     9c33013241bd8aa23bbe9593bbf288b7 sounds/Homme59.wav
+  5256      c7cb8ff1511d5c4b4f74305bdeaa09bc sounds/Homme5_.wav
+  13706     d512447ac320b36a89198eb2741af2f0 sounds/Homme5a.wav
+  17692     c31443f68ad42aff74ba5a6f290847c8 sounds/Homme5b.wav
+  8365      f512527a407ba17f74b0ad922386dcde sounds/Homme5c.wav
+  10332     31fcce78f8b1e32316b0c8d26f880db2 sounds/Homme5d.wav
+  20190     ad0c21ea85375edc44a52ea6be2d95e9 sounds/Homme5e.wav
+  3701      477eb3c07e9b9ee9b93cb9777e428cf1 sounds/Homme5f.wav
+  7193      93b7b4b650b48f166828d973173a9d32 sounds/Homme5g.wav
+  7869      c07bf98d2d0f09597efe0950d8ee507e sounds/Homme5h.wav
+  7768      de5e40d3b2fbb8d958751dbd4239ebc5 sounds/Homme5i.wav
+  10289     f68b29dbe001985e049ae0f5db2b40da sounds/Homme5j.wav
+  7367      8cd882b7ca892271ec45af2af42776bb sounds/Homme5k.wav
+  3970      5ed254061e8c882a16e3ab67462c468c sounds/Homme5l.wav
+  10628     ca814d0b4e50d9186bcf15ce6cdbb4cb sounds/Homme5m.wav
+  3544      e1b79b7ccfd5002f960f507da3acee6a sounds/Homme5s.wav
+  4180      44fd77ec58b41a38b4ba8e8070f602bf sounds/Homme5t.wav
+  3148      abd53bed1410cbdbf89149ddbaf7b643 sounds/Homme5u.wav
+  5689      141c7a7cb3d3efe7dda6287ddd271f19 sounds/Homme5v.wav
+  3091      96254c70a51846af2a912c534507c06f sounds/Homme5x.wav
+  12748     5d18db7c1324713a1b16eef7b59ca825 sounds/Homme5y.wav
+  8527      a428526061e9ac70a852a8914151ddc0 sounds/Homme5z.wav
 
  misc: |
   1368      1c768a13f09c80d63dd9299d8815e613 baldur.ini?1c768
   802       cc10b7ccddf77369a9f91063ddd54e61 baldur.ini?cc10b
+  1333      fc7ed629bd23bbe55f0ac24225c117b6 baldur.ini?fc7ed
+  231       00cb8e09d596e1edce04f24e15307501 baldur.ini?00cb8
+  179       c2ec6e1b11a466d97947ffd4beb43280 installer_readme.txt
+  211       12ee4ee0cd20519860cdc0616916787b installer_readme.txt?fr
 
  archives:
     group_members: |
       2804694994 030a61ce961ac88cd9506f1fd42135d6 baldur_s_gate_2_complete_gog_3_23651.sh
+      2787730617 c72eb1b9bae7109de6a7005b3dc44e2c baldur_s_gate_2_complete_french_gog_3_23651.sh
 
 sha1sums: |
   ffb6e27d9e207fcda903f2aebc558247e4f02ae7  CHITIN.KEY
+  2d7ddf4fdfda6063f7afae5794d50a28b86deff7  CHITIN.KEY?fr
   d189e61312ab2e78f080613c6c8f8b5d734ee1c7  Keymap.ini
   a88f3c92d3731aed6c818cab0c13b36ef9057a06  Language.txt
+  496a972edbaecb0cebdf3af57b3f5d9d59e234bf  Language.txt?fr
+  04787646814219bfcf5639f77aac18289ba43285  characters/+CLERIC.BIO
+  57499554baa0f8e373935a7e00f4ad0d54b264ab  characters/+CLERIC.CHR
+  04787646814219bfcf5639f77aac18289ba43285  characters/+GUERR.BIO
+  a41c156b8276718383465d090df945b26cb6abd6  characters/+GUERR.CHR
+  04787646814219bfcf5639f77aac18289ba43285  characters/+MAGE.BIO
+  ffdc467fd72d0f33fd7bdd8fb9ee01ac8a13d206  characters/+MAGE.CHR
+  04787646814219bfcf5639f77aac18289ba43285  characters/+VOLEUR.BIO
+  251548a58bf11ae9df1217e3b940c1ce0510f26e  characters/+VOLEUR.CHR
+  1393ff7b8eb750232df14b802383b6106f6b7a4b  characters/Clerc.bio
+  5bb0b068fc953e4166f3be8103be5227abf4ba04  characters/Clerc.chr
+  1393ff7b8eb750232df14b802383b6106f6b7a4b  characters/Guerrier.bio
+  bfdff437dcfe1eb02d592b5c71615bab4df1625c  characters/Guerrier.chr
+  9d48069a6c871ab3f323ceddb83d38f9a4908d3a  characters/Mage.bio
+  6cf1e853803b816681b4ed0760dd8875641ec9c2  characters/MAGE.CHR
+  9d48069a6c871ab3f323ceddb83d38f9a4908d3a  characters/Voleur.bio
+  13c36c8d142e162b9001cea69669841a6744619b  characters/Voleur.chr
   442fdcc8f8e66696fe12ac4c4e33969d3c33ea59  data/25AmbSnd.bif
   4582a328b7f03627c4662ebfd40d666a4da0f468  data/25ArMisc.bif
   12e80d59017e5a00a405e3ed7673e11868037d92  data/25Areas.bif
@@ -1909,6 +2350,7 @@ sha1sums: |
   d81443d301f659d8c0dce68cad4092c120356934  data/25Items.bif
   526f5313ef1b779a7a0c0df2ddf899cbf1f737c0  data/25MiscAn.bif
   7f372141ff2f40707fbf5adfab6f4cf692b8aeb8  data/25NpcSo.bif
+  75c69769e29fe969d961c2ef2f8bf3e6819b3fdd  data/25NpcSo.bif?fr
   3d1bc16f15696697e5a71918e0bec56652b710fc  data/25Portrt.bif
   2ef3f9c25045415b4fc35bb797475b16fa338a89  data/25Projct.bif
   0b865d0cc6f9f45fb465b8c8f83da3a300dada42  data/25Scripts.bif
@@ -1919,16 +2361,20 @@ sha1sums: |
   6798cb8900c874aff6b0378261877a7b4b189893  data/AMBSound.bif
   eb32dca8cc4d671bad2a5734f74a09a9edead86b  data/ARMisc.bif
   ce88b534e409d82325cce081e96246f5dbcb4b03  data/Areas.bif
+  6238aa43ae633189271dbaa640436140d5fa26fa  data/Areas.bif?fr
   0b07838308abd0df6707b13a541130165d55c879  data/CD3CreA2.bif
   88f5afd77d7884cb20c728c66f7d14f686e9c202  data/CD3CreAn.bif
   fb90f4f3b026e0ceb790b6ac6f502ebca8375115  data/CD4CreA2.bif
   71194cf20c035939a3db790706e2be4606eef983  data/CD4CreA3.bif
   55adcb544c0fde8b70b0aaad4f7bf84fddca5074  data/CD4CreAn.bif
+  d9e704f9912b444de693b2564af79fc52bff4978  data/CDCreAni.bif
   31df84f5bcad7951fb234044b5c0db85b6519937  data/CHAAnim.bif
   b3fbb68e794e85ceaf5420115d7d99a341d92a72  data/CHASound.bif
+  90b2ca6a692b8598e1c2df453a1d5806ad2a98cf  data/CHASound.bif?fr
   2cf3624b40571594e6f69a93b724404353d8df2a  data/CREAnim.bif
   7c8cd3774ff9905c8e2db0d3a01c2fa5ed177789  data/CREAnim1.bif
   69875e6a23e4d78463b8447cd113bb57f7e7ddb3  data/CRESound.bif
+  c829556b33096b1d2fa7f2f0cee350370fcfa6ea  data/CRESound.bif?fr
   ec00db6f8a601b354e77f3ace188d15334fe86f5  data/CRIWAnim.bif
   b63a9b174eb9b8c8f9267b2ccd684ec6be4db880  data/Creature.bif
   36df99b7282b323eec56dde9d3565b418524bace  data/Data/AREA000A.bif
@@ -2037,6 +2483,7 @@ sha1sums: |
   88f5afd77d7884cb20c728c66f7d14f686e9c202  data/Data/CD3CreAn.bif
   71194cf20c035939a3db790706e2be4606eef983  data/Data/CD4CreA3.bif
   d9e704f9912b444de693b2564af79fc52bff4978  data/Data/CDCreAni.bif
+  1829aec3d8721bcb86bed9d4a3fc4320d0a41c75  data/DeSound.bif?fr
   133fde9c39de366f939062030390814b7f836eef  data/Default.bif
   b759bdd8dd1b221c2cd61067259e0def2aaef2e9  data/Dialog.bif
   f037666ea9b6b7879698c9d8de34283e4321bf2b  data/Effects.bif
@@ -2051,28 +2498,41 @@ sha1sums: |
   ea5e0ba729dc1a69f1c03938d6ddde2798ae71e6  data/Items.bif
   e7092de9aa92bd070140515262a1a881c975477a  data/MISCAnim.bif
   3cb728980cfcc47dc7c44ee26310f554011c9b6c  data/MISSound.bif
+  766419c78e0f4d8690c0506e75c8a4540cac76bc  data/MISSound.bif?fr
   e64f34b692ae93ab8110dc50882874c2d8efbd4d  data/MovHD0.bif
   be360a86b340e9c69dd23eb9023a2e3e72affd39  data/Movies/25Movies.bif
+  5bc9cdffa07fcd8b47a4681b2af4abfc634e9648  data/Movies/25Movies.bif?fr
   d6748ac9431afe228344c64e414d4b9d081e17e8  data/Movies/MovCD3.bif
   cef1665f85d0b9b533f11f329fd83459449cffd0  data/Movies/MovEnd.bif
+  fa3b1cc8f01c6213a940207295a90a3e24aa6d10  data/Movies/MovEnd.bif?fr
   9fb746ea384b126c4fe4b09599bb7dffb96dfea0  data/Movies/MovIntro.bif
+  239bb96ebebfded4de849915dc27249b99d1da6d  data/Movies/MovIntro.bif?fr
   e2b68bf768bf13f2bc52bf549237ef57cf38ee26  data/Movies/Movies.bif
   55f9d2a3947fea0cb7e1c0e27dd969e07044752b  data/NPCAnim.bif
   d7deb9d79b49b4ae6f3b15132349d249ba6c1f36  data/NPCHd0So.bif
+  5c6fb3d8b6136e64dd252d71a7afae90ee8ce540  data/NPCHd0So.bif?fr
   ad8ffdf9c8aa3471e87f037152f9e32f6423665b  data/NPCSoCD2.bif
+  86b9ff9ff6f0fc2620a112e659dbb2957e570a72  data/NPCSoCD2.bif?fr
   959e2125d94ce5132fa44a86ad44e9da14fc8752  data/NPCSoCD3.bif
+  c08bd42e5061110a1b3e7d8ec0ceef258610c6a3  data/NPCSoCD3.bif?fr
   2e96f69e8a6fe931ebbc25c05917e74e67902c84  data/NPCSoCD4.bif
+  f57b5e154b8bc47dc0953ced2e53a0230cf71610  data/NPCSoCD4.bif?fr
   0fe7f45cd26c9ee4bceed98fd68003fac368567a  data/NPCSound.bif
+  6f9dfa19b654ba5a650508e983ae7313abf927a9  data/NPCSound.bif?fr
   9d1cd05b75b54ad8862d2f09129e7312525d5120  data/OBJAnim.bif
+  eb60cb327bebcb65142161932060dd6e218ead30  data/OBJAnim.bif?fr
   17481294bac39c4f89b200e41111dfc1b9f37662  data/PaperDol.bif
   279c1431598c98da69bb03eba6230ea3f559c866  data/Portrait.bif
   3597dbace77ad5a82cc5a31de3e62a6898939dfd  data/Project.bif
   b8d52bd10104a0cda1676445fce552099c5364eb  data/SFXSound.bif
   54740e7f5a976b3293a39044aa521e3706ecf179  data/SPELAnim.bif
   c30aded513402ee2c081cdfb2fe2103a48f242d0  data/Scripts.bif
+  ded40055e842517996fd7801c34d8b5d5ec81110  data/Scripts.bif?fr
   244866a6f026f26a03c0b2df7e2d3dd9e3b0ccf1  data/Spells.bif
   331cdfda4ea0beef3fc73f27544323b75d6b358f  data/Stores.bif
   c5803f3bb45248ab453e72792afef8210c53d4d5  dialog.tlk
+  f6faa63abf4fd912bb74f99f3555d840ee713830  dialog.tlk?fr
+  cf48cab34266ba5c4f40b30a14b27ff7a862ba84  dialogF.tlk?fr
   27145f8eda58626cb08423b302aff261eb714766  music/BC1/BC1A1.acm
   98c1bae0367b6d54fe9d8110b8a089c5a90ab063  music/BC1/BC1B1.acm
   0aaa0cc71ba8fe039049340f77393ebb01fd5a61  music/BC1/BC1C1.acm
@@ -2449,19 +2909,33 @@ sha1sums: |
   bb8414f9b4b7c0458f6557427d0a92181fd0de3c  music/Vb/VB_I3.acm
   05c91ac7a0d3d27f0c17c0d7a32ba4aed5e6ca96  override/25StWeap.2DA
   078a9c9d984905cb44038939e3921b8e88574d8d  override/25elm01.wav
+  f7465900b90f421a00d015ddbd01cddc4303d355  override/25elm01.wav?fr
   96fa56bd02f0379cb56a21517a1b10ab5df9babf  override/25elm02.wav
+  d906bbc790eff69501e112fc6f81040366a50279  override/25elm02.wav?fr
   df9ab8b92c570469a51dfbb16fa08ad14283116d  override/25elm03.wav
+  75cabb47762c66d86b643cd357b1c4893c6cd804  override/25elm03.wav?fr
   6caab929eec28520575b44cfacf57ecd86ec8c4b  override/25elm04.wav
+  b7862da9c65d2d84b8dbfcb47591df345cdcf285  override/25elm04.wav?fr
   5ef50dc579f42330732c743ae428c6c699bed09d  override/25elm05.wav
+  e5d2aef455f7e5ec834829a1d6b4a6265ec489c9  override/25elm05.wav?fr
   40fd5e1737acddd633d06dc20050ee7defa0a20b  override/25elm06.wav
+  bb980c20d3f66473a363df8fd88e0eb9a6bb52df  override/25elm06.wav?fr
   98de9e55402e6083fc26aac755a86e0ca001d695  override/25elm07.wav
+  fbe9b6225cf34be09e3e45a3d458e573593f3071  override/25elm07.wav?fr
   2c6291660dfe1beac19d95e3d59b2708da942b19  override/25elm08.wav
+  229719654d59588cc3e9fcdfd6599b529c9f5a9a  override/25elm08.wav?fr
   b617739e62fa65a0d66983e1b6f02bd91f236c5c  override/25elm09.wav
+  3aa9d942686a21a17f1ed3acf8da81fdd5a8a91a  override/25elm09.wav?fr
   75c194bfcd6337adebfac56ec396bfd7f801c2dd  override/25elm10.wav
+  f0a1f72487f3b71326e5dc6fda9270bf18d913cf  override/25elm10.wav?fr
   a851c1713e9815a122170995ad8ff493e4590628  override/25elm11.wav
+  b458bcfa708e158975e6c4cacef620fba41637d5  override/25elm11.wav?fr
   ab62ead74dcd1870072965b55c8ae5d00a761dbf  override/25elm12.wav
+  8ac2dbdbd6615151e6f9f6d3b0fd35b81b598c8b  override/25elm12.wav?fr
   b4b3a296cd6ac2427400172c4da860cb42eb0f0f  override/25elm13.wav
+  e23cb0d1befc7773757632033581803e3bf1e790  override/25elm13.wav?fr
   0356197f27ad28f4d7e96abc1b7c54182887107f  override/25elm14.wav
+  6a6aeec7d3e697fbb850a7b586c7850a3631d633  override/25elm14.wav?fr
   edd2ee43008e21810a643ede2f8a61e23e54d1f2  override/25spell.STO
   fd5dc8fab2392154901e557cedaba00c4260008a  override/ACTION.IDS
   97508b4f1ee2af3a252351a1bc89d4c6da101722  override/ACTSLEEP.IDS
@@ -2529,6 +3003,37 @@ sha1sums: |
   fd3118cf958b1eaf8698462b21bb3f9882bea9b6  override/Am0701d3.wav
   5b5eaa8c9ef4675b441ab60be1b904703ee45000  override/Am0701d4.wav
   d451d9267f0c1127f2085bab720ffd0377814557  override/Am0701d5.wav
+  d0418bd57ddf71db8cb34a511e975155f427676c  override/AM5000o1.wav?fr
+  d3f8fe14a75d6320391c227640113072a8ad7c3a  override/AM5000o2.wav?fr
+  1ea6da89c31df27f1e364ae2f7d0122f491306fa  override/AM5000o3.wav?fr
+  acbc9beafa990d797bd6a6048232246dd09d6e4d  override/AM5000o4.wav?fr
+  a34b0c894911828e4912b59da07b9cd791c17d88  override/AM5000o5.wav?fr
+  cb10e7682d3e27e204cd6a53f246627a7a3b0e5e  override/AM5000o6.wav?fr
+  23c1378f50ebe2603acb3e31d9135d5fc804a663  override/AM5000o7.wav?fr
+  2f98d6219ca91ec9e7032f288b5133debfde488e  override/AM5000o8.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000o9.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p1.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p2.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p3.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p4.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p5.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p6.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p7.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p8.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5000p9.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500s1.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500s2.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500s3.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500s4.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t1.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t2.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t3.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t4.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t5.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t6.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t7.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t8.wav?fr
+  b6676120e881601397d8557d198ce9ce1477d156  override/AM5500t9.wav?fr
   bb5d1c3afa4642279b75b2f05760ececafb0f69a  override/Animate.ids
   d8f8d70578ed0be8d342f9f840306141fa8de7db  override/Anomen.bcs
   9d45e776ce309bcd80d94d2f771b54e32a707c43  override/BAERIE.dlg
@@ -2540,6 +3045,7 @@ sha1sums: |
   ee06a396bc380afdd942264242a366b0dc1d873f  override/CLABMO01.bak
   e84490836460af3d4aa8ed1a16a5b7a56c609212  override/Clabpa03.2DA
   2b3a59ee9cf524ae2691b21a428fb85dca6e9df0  override/ELFFF01.WAV
+  82c7914512e1a9386f6ad503a597500fc2379d66  override/ELFFF01.WAV?fr
   27d2ff080d2cc0773ea96519db75b3415974adf1  override/GU2MPB.MOS
   6c4e30cad9b9272fe7defc59947e0c7da5caa988  override/GorDemo.dlg
   a6004b820924f93e7122d3b282233177ae2e6766  override/GuiMP.chu
@@ -2549,10 +3055,15 @@ sha1sums: |
   554e9d08f4dd3d8bffad35aba6a1ba14f6847b69  override/HELMBYR.dlg
   f0a208517b54aae73cc91dfd0292066c2c1d1a2c  override/HPRELATE.dlg
   3ff3fad39c58ee7be9eba283936d65a9e9a05738  override/IKEEE_01.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/IKEEE_01.WAV?fr
   4d16b02faba699704747ddbbe8d06dbf195cd806  override/IKEEE_02.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/IKEEE_02.WAV?fr
   19726624ba704093812020dd77cccc35a1bedb01  override/IKEEE_03.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/IKEEE_03.WAV?fr
   f82d9e20350aa043a87734af5fb91cae19762ef8  override/IKEEE_05.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/IKEEE_05.WAV?fr
   c5fb629745d500b1379562e83a587fd0e1fe1d5d  override/IKEEE_06.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/IKEEE_06.WAV?fr
   4f2f65ca1878c3f28167e8977002425a66c55226  override/INSPECT.dlg
   58e4146621cc4ec37dacdc91cdc32ae46d6d5689  override/INSTANT.IDS
   ab56d806f6bde994baa0d56d2b7a0fe8c216a8ab  override/JANP.dlg
@@ -2560,13 +3071,20 @@ sha1sums: |
   eedc40106d26ec63f030f8a1a6ad441e1b1b8a23  override/KELDORP.dlg
   57b726817a5eb7809ce11afad9ab1b813185dd53  override/Keldorn.bcs
   26049cb87f26ac9746db4856e5d7bc2b45a3891c  override/LEREL07.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/LEREL07.WAV?fr
   8c650a94ed729ff7e0663bf3569403ac10bc4275  override/LEREL08.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/LEREL08.WAV?fr
   60adddea6f504191e83551e2f7bba5951810b154  override/LEREL09.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/LEREL09.WAV?fr
   2fd001bbc0c427a6677c4966dd32576a4f684f11  override/LEREL11.WAV
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/LEREL11.WAV?fr
   a13ffc25d4eafdceac7088fb8ee0f14def590e24  override/MAEVAR.dlg
   9e69287ae847c4bef60859e0441c58bcd2dd54ea  override/MapIcons.BAM
+  f56772d37769123a58a0dec44801ffe83e5e0e1c  override/MELIS01.wav?fr
+  58e40e9bf0223284e226d0a76552cb3b849652fe  override/Melis02.wav?fr
   5c8fb0fc5b6154ee0088d7ba1fdb82465e68f347  override/NALIAP.dlg
   b7bca20bc7ed54afc0742af4c23bfa1a86976903  override/Narr05.wav
+  1a851ae92e5db4932f7f2dda2228ce9c2cde7b50  override/Narr05.wav?fr
   ab45a98a6b2316a00daae31306e367686d79e3c2  override/PPDESH.dlg
   63fa442cedba7830e7a0138c63787a77b8568e23  override/PPSTAT01.dlg
   301f2da95b5078299d47f60fcc89632ce641dd64  override/QUAYLE.dlg
@@ -2604,6 +3122,7 @@ sha1sums: |
   b0e3dbb87fd934e2f83fe44d92c24d261081e7a6  override/ar0201.ARE
   77aa2511e180d44048e43a03924327673a0f7b10  override/ar0201.WED
   18cebfe380f463660a5fc6616105ba2cc3240b06  override/ar0205sr.bmp
+  d1a549548738a9273cc948e11982b76cd9ff3bdf  override/ar0406.bcs?fr
   62d60a0f68be1412229f0cd388520c4e345a8dcb  override/ar0800.ARE
   73a2dedd970498147f28dc32b3a37088e1e838fa  override/ar0801.ARE
   7eda6e57fae3a99b733a3d8a1ce5d27288488b25  override/ar0900.WED
@@ -3011,16 +3530,302 @@ sha1sums: |
   e24ba68c6cc8cb08579448fd96d151c346947d69  sounds/Male005v.wav
   3cbfc0d9189a5a1cb4c1f236ebf395c0c2263dc0  sounds/Male005y.wav
   88301c845765cdb9e9767a2be37e5cfd9b7718b8  sounds/Male005z.wav
+  9b68e3a3309ad4bb4b78727bd60cfc9828c973af  sounds/Femme10.wav
+  429d03c6190f894f8234e85fdec697fdb262ef43  sounds/Femme11.wav
+  c3cdd696650ec3448501fc6e9e31ab08a114c4ac  sounds/Femme12.wav
+  c052c7aa2f72f363eabcca125e2c78d39e32d43c  sounds/Femme13.wav
+  89542dcd9cc9bc40c92d0e404b0805d69f68e3a2  sounds/Femme14.wav
+  21ec61324a4d3b70759c219b98b7d21a111c836f  sounds/Femme15.wav
+  4433ef3cd7410dca073135c7040c53bc5e041a42  sounds/Femme16.wav
+  07c7b8ac084b26d18a7c63961c3c644fbad41924  sounds/Femme17.wav
+  002be9cf99014e83842d42bbd03bba3497232a43  sounds/Femme18.wav
+  396d6397c468429a8c93cf857c1ff1bc4def3db3  sounds/Femme19.wav
+  571b72a0e87983ab6623ec115c03ea8bab768995  sounds/Femme1_.wav
+  577d8fa82275c957eff9f79b7e26d4fc88284827  sounds/Femme1a.wav
+  cba95c30468c4ba717159092f660c099a90ea57c  sounds/Femme1b.wav
+  5c7aecf8df93f02573d414b3b6bc10811811e26d  sounds/Femme1c.wav
+  e46d22cc9fe5c8122072ad47f471edcd3c320454  sounds/Femme1d.wav
+  d56ca4e8a0e1c812b56e394894d0a33e18b741aa  sounds/Femme1e.wav
+  27fa96651ea9ec11d5002a0bbb5ff947f6b87d52  sounds/Femme1f.wav
+  88370cf447b54b7d9dd16c0f6c8e6edaead0e91f  sounds/Femme1g.wav
+  40c6c93f265d37cb53168d7ccdaef1201db48a1f  sounds/Femme1h.wav
+  cd48aeb2d8b4e9b1233e8e68d2dec994cecca561  sounds/Femme1i.wav
+  f7611d67a948792e5a55f3cf887eec49989ebb97  sounds/Femme1j.wav
+  f48fb9f8ae239555ef1c0aec70a16d999a6e45e6  sounds/Femme1k.wav
+  509a24b2de501db3e70ee44bd70337040ae7fe9d  sounds/Femme1l.wav
+  d174a26c4f38308b9c5450fbfec71fe25e7e09d6  sounds/Femme1m.wav
+  c9bc8fb992f54e9a10e20ee180613021ee6365dc  sounds/Femme1s.wav
+  4c54f54637a93a5811fb129e3a5024a5e97520bc  sounds/Femme1t.wav
+  f17902a208612e8cbf5ed6a939397587cf167842  sounds/Femme1u.wav
+  d4e9c5e965c28f1d954ca8d29f42b918bdd90abd  sounds/Femme1v.wav
+  a19e9f3315438cdac23bec4fc0310d3ff7793b57  sounds/Femme1x.wav
+  30ba22dd4cd3b19980e183397d350b778c2412c4  sounds/Femme1y.wav
+  199bc9e3ff9a91a83248cab9be9f465b1afe0b65  sounds/Femme1z.wav
+  43d821e44ab8f70bc34fc891150d4a9af5a9b97c  sounds/Femme20.wav
+  5cea1476a032b74096b9e54f87e44cfde70b13e9  sounds/Femme21.wav
+  183eedfbd28ea510e29c2fd574dd97941f2cbbce  sounds/Femme22.wav
+  7bfb898fb746481ede18249124ba4517fc7b9c50  sounds/Femme23.wav
+  adaf9ca20411c57f0aa484e06a312f7b669e19c3  sounds/Femme24.wav
+  2ca9cf6b7114d17844ad7c06822dd21b29659b79  sounds/Femme25.wav
+  d5edff4ead1ce672838c2df951d1a953546822f5  sounds/Femme26.wav
+  165de4a1a3f25b0aa28929b361ed557c35ecd3f5  sounds/Femme27.wav
+  85af722c2ae5c61701dd038ff0866ffd2e8705f4  sounds/Femme28.wav
+  9e4b73a00411638d18db40e61837ac1a59f39849  sounds/Femme29.wav
+  01b7c418343560c9bfb6912da6a74f682d71a9ff  sounds/Femme2_.wav
+  b6a2bbaffccf245348a372408d84753cc918ffcd  sounds/Femme2a.wav
+  5c57b6158b5981e2ef8ab423892a22dc9ab59e81  sounds/Femme2b.wav
+  ba60a610844a06218c62f91127c3ecb59f8106a7  sounds/Femme2c.wav
+  f5cd8513ea0d76df1c4240883b91b36222312da5  sounds/Femme2d.wav
+  88e40d4bbfdc8d8137d46aaf5b6574cf7770b470  sounds/Femme2e.wav
+  43030df39f907f74d780edcb0bbcccd541ee2a82  sounds/Femme2f.wav
+  adfda0a97f8a3452dd7397b7da5f979d74005ecf  sounds/Femme2g.wav
+  7dd465dfdea37d6a2fd7b340db8d70ad8bda1647  sounds/Femme2h.wav
+  12affb973330762293d293c44ca93781bba22438  sounds/Femme2i.wav
+  c448e8c9e108b8ce76392cc59feee8cd00475de6  sounds/Femme2j.wav
+  6d662390b3b6ec932664ece331334a2fe86057ea  sounds/Femme2k.wav
+  384c697bf75df6b5a1aa75781b58e24f3a94a66b  sounds/Femme2l.wav
+  f142faa84be926f5cf4669b91bec7bd07892e339  sounds/Femme2m.wav
+  2f8d469c9352ec2442f9d664ac8bf8edb8dd43e5  sounds/Femme2s.wav
+  7f79b566c2061e54e54f21a8b571d4691bcd0fea  sounds/Femme2t.wav
+  de6d416d630330d4ffa49aaab41eb9e66af4f8e0  sounds/Femme2u.wav
+  fd8b2389eaef648fd74a6a216a9c9357590603ea  sounds/Femme2v.wav
+  878b39c13b3678cdc6cb9e6f7766cb8a11714ce7  sounds/Femme2x.wav
+  3f4645dbf08c04ef335b8321bb33b5e493f58a90  sounds/Femme2y.wav
+  401f0186208451c03def3810b34bb9e7185fddc4  sounds/Femme2z.wav
+  8fcd374815b0ab1429d7b4db7fbde942b67dcee8  sounds/Femme30.wav
+  61d00953d7bc8a88667c88050204012c55edfe93  sounds/Femme31.wav
+  e9127d37bd767f69f8d56764a521e4471b461df1  sounds/Femme32.wav
+  1863d669ef966c902bbfbd87ee6ea42d76b80a2e  sounds/Femme33.wav
+  bddefc0f10659e33b2c7a4c6b0cc55a67a1ea5ef  sounds/Femme34.wav
+  a26f91ce895a7a8b7fb63c88188bf0e7ffd59340  sounds/Femme35.wav
+  3c2016eb46ab67d552d9e2e296344788b8faea21  sounds/Femme36.wav
+  d7c6c760a7c39644af7ea3503ad466321471da34  sounds/Femme37.wav
+  39dacfa585ec97f024445ea03dcd1eed380f93e5  sounds/Femme38.wav
+  258878aebe1c408a38e5e7b6d1a07a4a2fa5df64  sounds/Femme39.wav
+  2ccbfb0dd9e05b042bae93772f6a689bfe193142  sounds/Femme3_.wav
+  1c06b528835ec64fad5cd2a8fcc93a60b4c9705c  sounds/Femme3a.wav
+  68407ecf31602062ff518c51107ad1a2bafaee6e  sounds/Femme3b.wav
+  f178c3f68381770462b3668e76e2822337ea0e99  sounds/Femme3c.wav
+  d830b8b091a7313b0e1a696b50dfeacd8a30f6aa  sounds/Femme3d.wav
+  9037ac8605318a181033d49c6df4d6fa05e66ee1  sounds/Femme3e.wav
+  208f0ef1af34700aa7765ab9ba7623f084ba8c48  sounds/Femme3f.wav
+  6afd280231477aad5994030fd5425e3bf1b66a1e  sounds/Femme3g.wav
+  5d57498adcc2e7545b9054f3e6408880fde7155a  sounds/Femme3h.wav
+  bcc0bac05a8db5cfe15d63a47b727b4cb9b130a6  sounds/Femme3i.wav
+  c66aeab1c16eb1df6aee206fab0cd29d6ad6300e  sounds/Femme3j.wav
+  2b69114106c9986a12a94b0e1ddd9014235e7ccc  sounds/Femme3k.wav
+  6e7fd660471514d2d43d84813974fb16f46f333c  sounds/Femme3l.wav
+  237e066cea6d8b2a5ec62ccf58d817a09ae57d60  sounds/Femme3m.wav
+  1dc4acda3d4f5d04e24fbec0c3774ef1efc8ef18  sounds/Femme3s.wav
+  139048f250c34477da5468db7f0994f07c6c72ad  sounds/Femme3t.wav
+  35dec4bc6d38c9917d1c016d7fa214560ff29cf0  sounds/Femme3u.wav
+  87f017775deee059fcbebd1d52594c04ca348815  sounds/Femme3v.wav
+  35fffb2ebe33bc64d94c6fcd43f431e8e65370c4  sounds/Femme3x.wav
+  2b9735978df4c15c71d2dc8e033d922501d15909  sounds/Femme3y.wav
+  d3754a27ccae33bc17acec3a72193e89d007fdfe  sounds/Femme3z.wav
+  907a1b3ca3113a291f9679e84ee282b69d864375  sounds/Femme40.wav
+  bfca3c1f57d07239a1a8d0adaaec808f4fb4fc7f  sounds/Femme41.wav
+  feadcda3a23d34a94dc12b58f5010135089e6430  sounds/Femme42.wav
+  f1947cfdf9ef74db433826848c0a746b8b502425  sounds/Femme43.wav
+  bdd89a4cd7f36048e5b257b925df73c26c5179e4  sounds/Femme44.wav
+  2abb99306d40978b242fd02c0843b69a951d664e  sounds/Femme45.wav
+  421ccd0f3e6def0c306a0f40a86a111daa7e5e20  sounds/Femme46.wav
+  6de84b68e06e4df14b952cc33ee949f46f1f760c  sounds/Femme47.wav
+  571f5a0065c2dfabb6fefb04f39a539a35e7b3b9  sounds/Femme48.wav
+  837e18c39268de701c924d29b93af16b64f3811a  sounds/Femme49.wav
+  fa09093a2212905831065212ec4f561407da45e3  sounds/Femme4_.wav
+  b0446ebf494e683dd6d74d98d0c9fffba3b99c12  sounds/Femme4a.wav
+  45f151350545dd0a5057f78018e300c6645fc6e4  sounds/Femme4b.wav
+  c26a28acc619b448ffa694dd6ebf7e7deee4a4af  sounds/Femme4c.wav
+  ef87c5833b06ae97a96720e42bcec0e94471cda4  sounds/Femme4d.wav
+  57f1b9f202aeba2375157e7064f5f6868626eef6  sounds/Femme4e.wav
+  3f67655f4fe1a38f35d26a94689905d93608f346  sounds/Femme4f.wav
+  b8ebaaa58fefd26de3edfcae8abe289398bea34f  sounds/Femme4g.wav
+  c4236783fff6911b7b4609d43de687ae27425540  sounds/Femme4h.wav
+  68c7f19f03eb70fdad535faafb6549d42fd564f0  sounds/Femme4i.wav
+  2e1d7dc331f632ea5df5e38c44e700704da16b2c  sounds/Femme4j.wav
+  a45d823555b3e88ee2e5c0cc2260f43fcf8cb94a  sounds/Femme4k.wav
+  c4d533df97c8312f4840083b11707b81846e2949  sounds/Femme4l.wav
+  6f8577528dea7e8a3981383aedd6ba9175b6751d  sounds/Femme4m.wav
+  4e386ea7e5caf6e5165d5545378d0d9b6443e9cf  sounds/Femme4s.wav
+  b53c502228f323393b4e95b21a473609b79a9670  sounds/Femme4t.wav
+  653300ebcbe06cd019c897efc04a0c0ad72f0463  sounds/Femme4u.wav
+  c1e785b2055ff6263667edf1d5faec735b285649  sounds/Femme4v.wav
+  7dfb40d54fec8b82c789f8466dbbe5cbbc60be1e  sounds/Femme4x.wav
+  c964cc4352c0e7552aab0a793f880009211c7e24  sounds/Femme4y.wav
+  f27c4d30d622453b4a01733b287a87687386fe76  sounds/Femme4z.wav
+  4e0528c78471fa8a696deb9e1fe93c1d76711e31  sounds/Homme10.wav
+  5894a4c47c9392315d05522d3cd4600215f5ba5b  sounds/Homme11.wav
+  a3dc7894afe94551f2097f751ce5468ae6bbadc4  sounds/Homme12.wav
+  3e287f9220e587b991a889b2e088804d80e8ccf5  sounds/Homme13.wav
+  4ba22a0a3dbc4c14df04cde35c911d18c5cd8f47  sounds/Homme14.wav
+  8d017a8f5a6edf00438361629a73f332a9b8d769  sounds/Homme15.wav
+  e286dd39f8663f1180884bc420466814da95e79d  sounds/Homme16.wav
+  75516d0375d4ccf17afb31bfcd76d07b62e525b6  sounds/Homme17.wav
+  587098531dfa12f897d6e50be86ea9d29f1fb430  sounds/Homme18.wav
+  7ed53e1ad55c894dc941a473011a5d0ddb9a74b2  sounds/Homme19.wav
+  55b7b8e68bec5221cfc223ed885e24fb12c6227e  sounds/Homme1_.wav
+  5b0be1c71f4f461d629fe0f536989a3d390df1ba  sounds/Homme1a.wav
+  deea3d760d2a8d70d9e84d4f69b8f92015045519  sounds/Homme1b.wav
+  920234aa2f3e2fb458eee13ce6b4005d0c13ae96  sounds/Homme1c.wav
+  53e376757b158fb870ede3a1bf53dfdfef38542e  sounds/Homme1d.wav
+  153c50fcee9372b7242855b38cb8b9a70998519c  sounds/Homme1e.wav
+  589208671646d36fc313c5a9d16c3975d7980570  sounds/Homme1f.wav
+  6677ca4f3bb55a35428a2accab6ce84e6484bee7  sounds/Homme1g.wav
+  ae8901684132ce778fc1a78871c1389bac8f83aa  sounds/Homme1h.wav
+  52eccd0999618c572eae0666816e9dbd919aa8cc  sounds/Homme1i.wav
+  5e237c98583cd3b5b1826f8038b40ad1c2a42f1e  sounds/Homme1j.wav
+  1b66051f26e3267fee8a6ce18fee3c4c37068ce4  sounds/Homme1k.wav
+  d7b9eeb5ea4561bc51308c62c2784432961827de  sounds/Homme1l.wav
+  1c8f07fac90272204b29481e8c7afdbcbb7f247e  sounds/Homme1m.wav
+  0ca081fbadf73b59cfd8fde6d3991a01f4e543f7  sounds/Homme1s.wav
+  08374c3d30be5c3b81fb3f0e6be16f513189dc18  sounds/Homme1t.wav
+  7ccbd401be73b42c1541f82b3182a1f1334540a4  sounds/Homme1u.wav
+  dae37d79a4ff5f60907de5dba5cefa9b87977ea3  sounds/Homme1v.wav
+  b1cc973948ab226b4b80ea4db16437f5b4d89a6a  sounds/Homme1x.wav
+  aaf4f6711d70d5f55430ecf2332155b3605617a2  sounds/Homme1y.wav
+  1f50007edeeeed948faa7b90eae1ca1a0f80c3d2  sounds/Homme1z.wav
+  dfbe66f83b3ec646006d93db055ce644d5d0ba5f  sounds/Homme20.wav
+  db5cbec97c7979a69983ac47ffd880f8d04ab44a  sounds/Homme21.wav
+  2f56f3212d12951d89191ff973fbd61054b65bde  sounds/Homme22.wav
+  0ae361bd7566cbdb17fb0fda066a1efa9c78bbfb  sounds/Homme23.wav
+  6d85ae24dd8d1024a16a94e721a028c9023740a5  sounds/Homme24.wav
+  db070fa7441492c5db1566849bf034d2d938bdaa  sounds/Homme25.wav
+  35e0f0ad6ec055aebe2a205b76c328d079410c58  sounds/Homme26.wav
+  8fe2f2fc8bf43480a7e5e0f700efe35761bb121d  sounds/Homme27.wav
+  e994696519d2b9d35d063e2ff16539e356f80689  sounds/Homme28.wav
+  e0d568c6d05620be122f17fae8d8459a7cbbdc74  sounds/Homme29.wav
+  a7ff5a7df78b3125e4fb0796dccdceef7775bbf5  sounds/Homme2_.wav
+  060556dff904691c89fbfc930a044ea99b03f634  sounds/Homme2a.wav
+  6c56b44d3f5776eba16bdf7bed0489cd1b169a93  sounds/Homme2b.wav
+  7c596f9eac1f7a830813d5a176c0f749cf6f2a8a  sounds/Homme2c.wav
+  9078d64d5e2dae4e859329c2ea3c8d2cb4b0c7a6  sounds/Homme2d.wav
+  35a11832971201d208aed162b8990a1b444951f9  sounds/Homme2e.wav
+  7f5d32132735eb0a023bfe7b51d7a53171565882  sounds/Homme2f.wav
+  336cfdcfb23049057be1194c9970cd38a9c93fc0  sounds/Homme2g.wav
+  6e55b8aab4580e8288575bb3deaa81384a9867a6  sounds/Homme2h.wav
+  9fba27cfaa7f207032d7fc0446fa270383222583  sounds/Homme2i.wav
+  b35f016a13566997fadc541f3e8a54f21a11fdf8  sounds/Homme2j.wav
+  5c3eecae3d6434bfd89a41fad70185dfeb35f1ca  sounds/Homme2k.wav
+  523b396c8e19666ca4e8101333948cb4a172e47a  sounds/Homme2l.wav
+  8322ca7cfe68cb047230d2809a3b99fc9e712419  sounds/Homme2m.wav
+  fc9e4561afb116edf0bb623606d778a0dd75d90d  sounds/Homme2s.wav
+  c917424bd50c1f3b0514d217aba97b49a156bcee  sounds/Homme2t.wav
+  859f6e3d5188d2612f05f6904a78231d78d118d1  sounds/Homme2u.wav
+  96f141011b0e18fc76a595b0f72c3db7271adf19  sounds/Homme2v.wav
+  3edc28a888570643247b6316b18a9d76a5bd20f0  sounds/Homme2x.wav
+  66d120dffd31f0018aa0ea69b69f7854141ef2a5  sounds/Homme2y.wav
+  a3f9f7464d4dbd2842a05c4775077d6f97e6bd41  sounds/Homme2z.wav
+  d2df924d0c99f3db5eedaf8f8a182d14db4d7610  sounds/Homme30.wav
+  ac84c9ca083fc8e49bb1f918c2bde78cb5a2c62e  sounds/Homme31.wav
+  ea7d2007a5ed3757b226f4a1f75802f65ab5ad14  sounds/Homme32.wav
+  e8e68fde17f4f41414955ad998df8cbfc17eacc9  sounds/Homme33.wav
+  a65704f37b572878de4b3d9cedc1d13bf61fecdc  sounds/Homme34.wav
+  003a2546863c7d72187903732c478a880d69bcda  sounds/Homme35.wav
+  9ef20c3c6caff466549d9a35f292b208bd869c14  sounds/Homme36.wav
+  59cb241fc7681ad6b576a588ac3911aa1bb5488a  sounds/Homme37.wav
+  77fc3712c6e9c41e105ea20c1e266a8b6d61df29  sounds/Homme38.wav
+  1041f4ca01ae6dd0d2e7373bc0d91cdc1a80495c  sounds/Homme39.wav
+  1848ab6bf7d15a47a9a9fec1fe552749b5cb4439  sounds/Homme3_.wav
+  b73a9638e866646dc25608a0e503c23dc2938c8e  sounds/Homme3a.wav
+  0deb0170381b79ba12d1bcbf7f187864494e5428  sounds/Homme3b.wav
+  266d9584653dab5062f10d63b9742b391b30b211  sounds/Homme3c.wav
+  207241ada4a4741bca98d7df6160f78d3b918be5  sounds/Homme3d.wav
+  5d66017844fb2b5bebe1fc54cf91febebdc6037b  sounds/Homme3e.wav
+  3b66813db3238e879fe9c9051aaa27f1f673d6c6  sounds/Homme3f.wav
+  fd62bc9f3d20e59de31ceb1ba6051c032c7f07aa  sounds/Homme3g.wav
+  976b9f7b281a8eb6ead811a5fcc166027bb08d82  sounds/Homme3h.wav
+  0fc42d3a88c3d32aa0ff56605b011f85de40e18b  sounds/Homme3i.wav
+  f0c840fd56574265a90bb5737cd5d6daa500c1f3  sounds/Homme3j.wav
+  ad19c24375faf2bbe30e28b504f08626e181554a  sounds/Homme3k.wav
+  6e4454e040133beeb8dd01bd88f4de400413aa17  sounds/Homme3l.wav
+  7d962136150144250dc59b7b3bdbe66685792835  sounds/Homme3m.wav
+  4c60c0ea2250025c469d5628195da95e739bcfdf  sounds/Homme3s.wav
+  5c2f86ddf4044b4a70f065b6074c6d10752d80a9  sounds/Homme3t.wav
+  190346ea631a26b0b854ecbdad617b14f770e2d4  sounds/Homme3u.wav
+  9fafe5d2b7fd6128ee81f5bcbe78612a6e3c152c  sounds/Homme3v.wav
+  23c18f9bc9381955d0d965ce4e69dfc31f010571  sounds/Homme3x.wav
+  475cc28df8b69244cb659d98c31d291a64042483  sounds/Homme3y.wav
+  e970a6f1e9e53bff678f78ec32dde60bc3fb9bb8  sounds/Homme3z.wav
+  0502973d7ae8f2584c12d078551395221609cb60  sounds/Homme40.wav
+  f9625adefbd5dc7579d8cd0d70aa50727de2e26a  sounds/Homme41.wav
+  9aa1121b2884c78e8ad383adb7b72f4f117f9e70  sounds/Homme42.wav
+  a135b4c61495219355dff3776cfcc58e36b2d4d3  sounds/Homme43.wav
+  1d93253ebb3b8fdc119c2974942933eeb55e2c1e  sounds/Homme44.wav
+  22f224649d70e666bc4a19a86a3d0461b65794a6  sounds/Homme45.wav
+  5d737a92db6df8255035259705e9ee35a5c411de  sounds/Homme46.wav
+  74ccacb6e76986fcd169844046f7f5243536ddbb  sounds/Homme47.wav
+  2125b4a5464146d66283f69fdee3203f2a6eb1c7  sounds/Homme48.wav
+  238df130ee8beac22a9ef71ccb0a714e32fc283f  sounds/Homme49.wav
+  17e290b342bdba238170fa564b79325b270283fe  sounds/Homme4_.wav
+  7fad65d9dec6d0d9bfdf38d180c585759628dff8  sounds/Homme4a.wav
+  9f67ea2d87f1e573bebc444c175eed8fd54dfd01  sounds/Homme4b.wav
+  07f944d07ae869d244aa83a5eaad253cc0755fdc  sounds/Homme4c.wav
+  f6673a9dd6b3cf264e0d28c8b65dbc0a217384a3  sounds/Homme4d.wav
+  6b72edec9fa39bb43a46b72b88d0b02ef2b27fee  sounds/Homme4e.wav
+  2781d7ff8bc8c7718f934e5c36dca88e597ebf31  sounds/Homme4f.wav
+  f2aa2d857d464c028622e6e954a0807c44749a36  sounds/Homme4g.wav
+  c0cdeff764fcd59051b5de92b26e0afd07d5e70c  sounds/Homme4h.wav
+  cdaa1be64e11313b68ed0015eb79a3265954fc80  sounds/Homme4i.wav
+  020a0083200911e0b0a885274d05419d5e1e8e24  sounds/Homme4j.wav
+  9ef88f6abc099f739ef5a22649015cfc7e1d1f2c  sounds/Homme4k.wav
+  1e4b41be9e7fde2e1071966eb9e70e359d8aaead  sounds/Homme4l.wav
+  a777b2101d48070e7f51219e15beb897598ed203  sounds/Homme4m.wav
+  d88607e817f8f772085430b7cf1a26b1a5b32a18  sounds/Homme4s.wav
+  8de80350948169c861254ce15190bcdc1453779b  sounds/Homme4t.wav
+  0955eb2ad339924a0356cfa181e322e5a8d43a24  sounds/Homme4u.wav
+  5013e7582afeae292eae341aede019bc88e18bbb  sounds/Homme4v.wav
+  19324ca623f50ab98ce754934d19626f4fe1de84  sounds/Homme4x.wav
+  e108a50733793191beb81d07b7e556dc1d077a20  sounds/Homme4y.wav
+  387fd3fbfd090745c15251b0444759eeafb2b393  sounds/Homme4z.wav
+  e051ccb9d11dab614883eedf8f26aa4153f33f08  sounds/Homme50.wav
+  e26a4e05209a5dc40837e49971c5df3688227002  sounds/Homme51.wav
+  f9e8c25605a4e57a1080b292abb170e00d3ae476  sounds/Homme52.wav
+  4729a2ba81d798cc26f7f61e33d9995343e653c1  sounds/Homme53.wav
+  5da39a303adef8b634606afcf8a92721bfa36090  sounds/Homme54.wav
+  9772f4ba791a0792f1bdc4be0009d81e6988d7d4  sounds/Homme55.wav
+  00d943e88fe2af12fda181d06b9986b7349e7871  sounds/Homme56.wav
+  df9da3b5e79c0a03d8c336dd34db085469dd1dad  sounds/Homme57.wav
+  413f2bad68ca0697fe0f85b1ea3a8eddb9e3fc9a  sounds/Homme58.wav
+  517cd8d04f409a3b4951b682b5a7284d2800f775  sounds/Homme59.wav
+  ea6b09f70ec2954e36cc8605d6828106a415362b  sounds/Homme5_.wav
+  810163c80435c1c8d921b6fb5670bd5c66dc61bc  sounds/Homme5a.wav
+  6a45e7d2ad3494b70b673fdf48c5a15d46611106  sounds/Homme5b.wav
+  bd6be3e8389164ae3f40f8feda533a7dbf85e54f  sounds/Homme5c.wav
+  cd92eff72183a6de178f8200d18eb2f0bac039fb  sounds/Homme5d.wav
+  b422ada5aaf9448653ba66692d67813d28e7ba6c  sounds/Homme5e.wav
+  5dabc665a25c7bda6349367ed869ec487b838dae  sounds/Homme5f.wav
+  33ad59733190b97c3714f09720841803ce07f3cf  sounds/Homme5g.wav
+  888c44b9a73f2a25f3613822b1bdc51ab154004f  sounds/Homme5h.wav
+  7808ae4532d6fcb5f380ab12b29079ad5d60413a  sounds/Homme5i.wav
+  39ffe3df3c55b7f13bf80bb91159a05b58f06459  sounds/Homme5j.wav
+  77cc20cb70e4b4ae08838d1de6046a1d985a86ec  sounds/Homme5k.wav
+  8bd28749d117cdd4f83d799dcc50cb38b86c22d8  sounds/Homme5l.wav
+  97037e94795913f9017dae493c64605b482e41cf  sounds/Homme5m.wav
+  64bc1b050e9b1c11b1c71c2c6685711d87b6c0ef  sounds/Homme5s.wav
+  15606388d8d6fd1b82aab99bc24811f2866cd4ab  sounds/Homme5t.wav
+  a708c9e16a1e31b1e868236d01940fff62dbf103  sounds/Homme5u.wav
+  fb20c121dbaaaa53548f0c0f7aece2e134579be9  sounds/Homme5v.wav
+  a5b22d523417106c430f6c28f2ecc5e7ed5848f0  sounds/Homme5x.wav
+  e707dc9de9b07271ae619fff4e78db8cbb69160f  sounds/Homme5y.wav
+  23ddd64428ca95618d19838bb664f7222a8b72c3  sounds/Homme5z.wav
+  38b16a2a5b37e339b617285ed08d27bef808ee75  BG2-ToBPatchReadMe.txt?fr
   63803533ab02b7fc07c1a16b6de7d20f79c24886  Power_Users.txt
+  1d44b709516afc5f0b25338eb2c0d50b2d4c8a92  Power Users.txt?fr
   fb6d0e27724a9bc6239e40bc91e8942706771288  ReadMe_addon_patch.txt
   620e9b36dc70b61a9af7fbedfdd49df90f698a9c  ReadMe_patch.txt
   0fbbf3685184cd01b55a93a71711a39263c6f992  Readme.txt
+  9a912caebc6d7924ee2d99955c8cd5800a567f3a  Readme.txt?fr
   2109469763e94ea421648c62ccdd325d8223e440  manual.pdf
+  e0d2a6165f13ad4980db86e462d93d73ab9f7aca  manual.pdf?fr
+  d2be89c5c840c763a019456e6e3fd293a1e7ccf4  manual_addon.pdf?fr
   8fb7f3ac15254e7168b082df769fc4bc0cfce76e  readme_addon.txt
   b851c4da86da18e747344a7438e63cc9ae137a5a  baldur_s_gate_2_complete_gog_3_23651.sh
+  bffcec3631431dbe5b7c918c633a88c6878d854b  baldur_s_gate_2_complete_french_gog_3_23651.sh
 
 sha256sums: |
   6aaf903c2a531e89402c4373b7b8d22bb33a844892f0e4352f38136a4208ef66 baldur_s_gate_2_complete_gog_3_23651.sh
+  93e1711ef1fc9c5fe92c0357c42374ca57e7675b01a38949984017242b943422 baldur_s_gate_2_complete_french_gog_3_23651.sh
 
 ...
 # vim:set sw=2 sts=2 et:
