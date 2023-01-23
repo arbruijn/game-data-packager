@@ -4,7 +4,7 @@ copyright: "\u00a9 1999 Interplay Productions"
 genre: Role Playing
 engine: gemrb-planescape-torment
 compression: [-Zgzip, -z1]
-missing_langs: [de,fr,pl]
+missing_langs: [de,pl]
 help_text: |
   Data for Planescape Torment can be downloaded from gog.com automatically.
   You can skip the download by providing setup_planescape_torment_1.01_(a)_(10597).exe.
@@ -23,12 +23,10 @@ packages:
     provides: planescape-torment-data
     install_to: usr/share/gemrb/planescape-torment-en
     install:
-    - assets
+    - assets common
+    - assets en
     doc:
     - documentation
-    - french/Lisezmoi.txt
-    - french/liesz11.txt
-    - french/manual.pdf
     - german/Readme.txt
     - german/readme11.txt
     - installer_readme.txt
@@ -45,14 +43,47 @@ packages:
     - torment.ini
     license:
     - End User License Agreement.txt
-    - readme.txt
+
+  planescape-torment-fr-data:
+    gog:
+      url: planescape_torment
+      game: planescape_torment
+    longname: Planescape Torment (French)
+    provides: planescape-torment-data
+    install_to: usr/share/gemrb/planescape-torment-fr
+    install:
+    - assets common
+    - assets fr
+    doc:
+    - documentation fr
+    optional:
+    - autonote.ini
+    - beast.ini
+    - keymap.ini
+    - layout.ini
+    - override/ar0700.ini
+    - override/ar0901.ini
+    - quests.ini
+    - torment.ini
+
 
 files:
   setup_planescape_torment_1.01_(a)_(10597).exe:
     provides:
       - optional
-      - assets
+      - assets common
+      - assets en
       - documentation
+      - torment.ini?windows
+    unpack:
+      format: innoextract
+
+  setup_planescape_torment_french_1.01_(a)_(10597).exe:
+    provides:
+      - optional
+      - assets common
+      - assets fr
+      - documentation fr
       - torment.ini?windows
     unpack:
       format: innoextract
@@ -60,7 +91,8 @@ files:
   setup_planescape_torment_2.0.0.8.exe:
     provides:
       - optional
-      - assets
+      - assets common
+      - assets en
       - documentation
       - torment.ini?windows
     unpack:
@@ -71,20 +103,34 @@ files:
       format: zip
     provides:
       - optional
-      - assets
+      - assets common
+      - assets en
       - documentation
       - End User License Agreement.txt
       - torment.ini?wine
+
+  planescape_torment_french_gog_3_23483.sh:
+    unpack:
+      format: zip
+    provides:
+      - optional
+      - assets common
+      - assets fr
+      - documentation fr
+      - torment.ini?winefr
 
   torment.ini:
     alternatives:
       - torment.ini?windows
       - torment.ini?wine
+      - torment.ini?winefr
 
 groups:
  archives: |
   1437595571 3eb98c2c34d628b7da6e4e914ac8e622 planescape_torment_gog_3_23483.sh
+  1426037405 3374385ab6c5ca8aa489ee8de6161637 planescape_torment_french_gog_3_23483.sh
   1205491792 9a6eeea29834a6d2cb57d03eb7dea6c4 setup_planescape_torment_1.01_(a)_(10597).exe
+  1192751416 e18f606d86f7575aa4066c45583859c2 setup_planescape_torment_french_1.01_(a)_(10597).exe
   1082120640 a6e2879e10d49f29a5d70e2eee4093e2 setup_planescape_torment_2.0.0.8.exe
 
  optional: |
@@ -99,17 +145,15 @@ groups:
  not in all versions: |
   1258      cd862c6c101328c8ea88486ee13e6c5a torment.ini?windows
   1211      1176406e1e505885e6970af50fb9d385 torment.ini?wine
+  1232      ac3544638d0c975a747579dc597b91ab torment.ini?winefr
   84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
-  9496      9930c31d52e38622f19a01bdd5aeb41f french/Lisezmoi.txt
-  4123      1179558c217b6c00af841eadb8126933 french/liesz11.txt
-  2035508   1e7ec934d06dbfb97a6bff3065ab42f3 french/manual.pdf
   10826     faec9dedbfada974a2b1300abe481a6a german/Readme.txt
   4466      f017305dc586ec2954c2d0dd7d77eb0d german/readme11.txt
   169       d94d99d9d064d81140c5e615bc226fad installer_readme.txt
   4171173   adb11d61b32118f5a5e08b4935a5e781 polish/Manual.pdf
   17273     83c48be1d096a49d9889bc3b050ce347 polish/Readme.txt
 
- assets: |
+ assets common: |
   103613    111714f8aeb1bf4e6b2c89add3642b8b 2dafiles.bif
   2551026   23f247f08ae29a50d3a04463913d1b96 ar13en.bif
   2417320   04ca4c5fefc813d38e0e8e2ba7108235 ar13fd.bif
@@ -149,9 +193,6 @@ groups:
   3830415   85ce9a12eba34f5401ec8fafa0b940f7 ca_vha.bif
   4938142   0b91633fc3006223a577c6f546502217 ca_wiz.bif
   1293476   02d091888db4935504b294ffacc87b50 ca_zmm.bif
-  16490278  db8d3ac5f21489363e0ceb8019cbd923 cachemos.bif
-  178649    e52ae240dc607491caafaf37e1f34753 chitin.key
-  1440518   91bc2d7503146ca1359e9b86e6242ed0 crefiles.bif
   57977     4daca7d95c5686251eeb14b5f86b7693 cs_0000.bif
   293448    aa928b58a180f264480d84e62d7e40a0 cs_0100.bif
   117500    aa540d160e9549a3391d199d63847ce0 cs_0101.bif
@@ -183,7 +224,6 @@ groups:
   11866     7bfa666235daddc906018329f6c56a80 cs_0401.bif
   78728     0d6ef64338c36afec562076b36e97a59 cs_0402.bif
   67697     a2551f30f2d77e1adda61c10a96f0b1d cs_0403.bif
-  7597      3c61b41b7bba6e3c2ff01413c6017b0e cs_0404.bif
   20764     7a54775924a9d44e1bc0d9c38602658a cs_0405.bif
   196303    aba9c22bc4ca33abc325ad1ea63d45e1 cs_0500.bif
   1616      ada586886488320c319e6ec74d200048 cs_0501.bif
@@ -460,19 +500,12 @@ groups:
   5902118   418eadc12921c6c082e232c89eb81f24 data/ca_wrm.bif
   1537395   7b922be556fb56ad85b4dd16e38423b5 data/ca_wur.bif
   1024485   795a220cc21a725b6f57920af355d3a6 data/ca_zmf.bif
-  1293476   02d091888db4935504b294ffacc87b50 data/ca_zmm.bif
-  63750188  7ee1525718648daadad4f753abd39e72 data/genmova.bif
   16673242  6e31f128df9a28ef0fa2f239f87188bf data/genmovb.bif
   32756088  9b552a093711acb2578f958c2e6afef3 data/jrnlpic.bif
-  79991492  99be7c8544016302c820088091c52fef data/movies2.bif
-  131208652 92674eff34f374398d56cca62a499316 data/movies4.bif
-  8041168   37aaf53e840b5a465c49052bd5812271 dialog.tlk
-  8041168   37aaf53e840b5a465c49052bd5812271 dialogf.tlk
   3274108   91a4395ab7621e9131aaddccd6d41343 dlgfiles.bif
   1349447   84c7eddbf95e8fbaa6be4a1e821a1fd0 effects.bif
   52992     26d4d4cad1d42994e3e28bd603bc9706 idsfiles.bif
   377076    b81d2e40626fb3b15c0a7a89c61aafb6 inifiles.bif
-  22568037  8e4113135b1b7f04abc57e81a448d08e interface.bif
   256522    17fb471ebd78d180b0b40280a2bbcb04 interfacedbg.bif
   946875    ff60d2395bcfac3b92e99f927491cd57 irongolm.bif
   1908997   f36ac6f3687bfbc3d62b1b1dd6684c7b items.bif
@@ -822,20 +855,50 @@ groups:
   790628    b4653f06c65db51b833fc5bf233447f5 palette.bif
   1242602   c1c904654c30f20cd89465d4372879e0 pillar.bif
   2230      9b1d1b03e7c8c94aedd25a85b5a86de9 roundbmp.bif
-  93967727  3ad55770e4511862f6349137bd6df235 sound.bif
   112396125 71683d10dd82ce90448cec449c52ec11 spells.bif
   58784     af48bb1d0e80f2f99cab210642db04bf startup.bif
   67112     77dd5d902a9455fe6346d3b12551c3e5 store.bif
   671918    d02cfaff2543668cc62dab7e747adc21 traps.bif
   123200    684204db285389397f67ac50633f0acf var.var
+ assets en: |
+  16490278  db8d3ac5f21489363e0ceb8019cbd923 cachemos.bif
+  178649    e52ae240dc607491caafaf37e1f34753 chitin.key
+  1440518   91bc2d7503146ca1359e9b86e6242ed0 crefiles.bif
+  7597      3c61b41b7bba6e3c2ff01413c6017b0e cs_0404.bif
+  1293476   02d091888db4935504b294ffacc87b50 data/ca_zmm.bif
+  63750188  7ee1525718648daadad4f753abd39e72 data/genmova.bif
+  79991492  99be7c8544016302c820088091c52fef data/movies2.bif
+  131208652 92674eff34f374398d56cca62a499316 data/movies4.bif
+  8041168   37aaf53e840b5a465c49052bd5812271 dialog.tlk
+  8041168   37aaf53e840b5a465c49052bd5812271 dialogf.tlk
+  22568037  8e4113135b1b7f04abc57e81a448d08e interface.bif
+  93967727  3ad55770e4511862f6349137bd6df235 sound.bif
   57916644  321a7b39aa134bfd93e8382c6794426c voice.bif
+ assets fr: |
+  16490278  3af4ab4392d161b5fc157b54ae0c3dc8 cachemos.bif?fr
+  178649    6af4296dfe757bff61a59c845987daa5 chitin.key?fr
+  1440518   e59171c0b24cce89b8ddcbf24b5b4ec1 crefiles.bif?fr
+  7600      718d517f0fd55ef7746de69417280def cs_0404.bif?fr
+  63750188  001a52dd42f3d7ac29ec1ba7b00cdfcc data/genmova.bif?fr
+  79991492  f73649088f6d1614f0bd9a9c144d3477 data/movies2.bif?fr
+  131248482 9bc431640e9a6d36734eebbc71d8b9f0 data/movies4.bif?fr
+  8520719   0040c4c8ecb309e824e9cfb33fa286f8 dialog.tlk?fr
+  8520719   0040c4c8ecb309e824e9cfb33fa286f8 dialogf.tlk?fr
+  22568707  de77c16c27e8885da8d2c21da0675cde interface.bif?fr
+  86522652  e0a732fb53a108ec526ed40e305617b2 sound.bif?fr
+  54507183  7507ab3f8a3bdd4c8cca49c8a86a96bf voice.bif?fr
  documentation: |
   2561523   7e61f1f55751c86989eb2525e5d45d64 manual.pdf
   25087     d9a20c3894b2596dce36231f25ba8943 readme.txt
   3933      b2cb7adceca45f34c09ce2f61442b644 readme11.txt
+ documentation fr: |
+  2035508   1e7ec934d06dbfb97a6bff3065ab42f3 manual.pdf?fr
+  9496      9930c31d52e38622f19a01bdd5aeb41f Lisezmoi.txt
+  4123      1179558c217b6c00af841eadb8126933 liesz11.txt
 
 sha1sums: |
   e4fd9ad1cf18b2c56a2edfdb39a44a8015afe8b5  torment.ini?wine
+  2297df4f141201e209a5e8e94d7fea6a2a7d592f  torment.ini?winefr
   2e19ea3230ce525b9c8fa4ad85a2037edf813201  2dafiles.bif
   4b6bd4e7826fe0649190acdfee02b039328ea574  ar13en.bif
   5b906e4bf554c7d85a5d7e9377175739a698ca43  ar13fd.bif
@@ -878,8 +941,11 @@ sha1sums: |
   d3c5b728d18627324a48a7768a3db209b79b2c9e  ca_wiz.bif
   85c748450dd149340465ac46529c67b0cfdc41c0  ca_zmm.bif
   0708220c273ea2b760cbe5b136c197a11306f640  cachemos.bif
+  111264529c68f21e27b6fc1713b2cecaadaf4b0a  cachemos.bif?fr
   4a8478d095a8354760ee8cbde5db66882670b947  chitin.key
+  1495a8427b09fd58dbcd04556eeb31fe40d4fb00  chitin.key?fr
   47efd3be4658148f48e0b2bab4819014c0c10298  crefiles.bif
+  1516aa6da3858dcc03e83ea448cbb76b2e6a19ae  crefiles.bif?fr
   fa912bc741552754c6e82105e2839ad22e04397f  cs_0000.bif
   8dcd5bd3daf17b8ec40a1fccd842f69c726b7410  cs_0100.bif
   78731b508ce81c1fdda4cc9ed7e7d09e9bfac743  cs_0101.bif
@@ -904,6 +970,7 @@ sha1sums: |
   35b3b380388f3d9a05893c0eac61f864100ec94a  cs_0402.bif
   bb7b8aa202c72dc7295f3d22a2a5aac468fe3249  cs_0403.bif
   ece30cd8c1190849dd75a29676cdbb500f16bdbb  cs_0404.bif
+  c44fe7c71cb75f3656efb5a7ccb2ef2bb0d2e8ad  cs_0404.bif?fr
   1b721f1eaffdd984c80876897d0a714a505adca4  cs_0405.bif
   6034923541ef64c57ce6a98be26f1d636fed0753  cs_0500.bif
   c3833af5b769fffa0683132bce4b928557b9ee71  cs_0502.bif
@@ -1151,17 +1218,22 @@ sha1sums: |
   e12f582f7303b5ebb2acf6eb66f625db8d193dbd  data/ca_zmf.bif
   85c748450dd149340465ac46529c67b0cfdc41c0  data/ca_zmm.bif
   ec972f093c1c004e16d0a80bbb0ecbf68eee4c6d  data/genmova.bif
+  f9c1809831b068c6e6a826b94db070ecb789221d  data/genmova.bif?fr
   0b171a9e0d5f396bb4b1fb0665f15cc851500919  data/genmovb.bif
   2fd495b26f1e3933d762424ff78aae8ee0b04ee0  data/jrnlpic.bif
   f74e3ea4b800345a704219688552341ec28477b2  data/movies2.bif
+  8ba64f9cb884631b76da8c46a1b3a25f248fc333  data/movies2.bif?fr
   8e0dff7017698bc9ec9e55aeb28fea02513b79f6  data/movies4.bif
+  75fe50d5854f91394ad6382a663174579e564364  data/movies4.bif?fr
   e0a2aff527c9da5313924649fc375dac6f37deb3  dialog.tlk
+  fa0dacc45a493c4eb92eb6faedc69598cc48a070  dialog.tlk?fr
   e0a2aff527c9da5313924649fc375dac6f37deb3  dialogf.tlk
   cdb417e219a37eddca0a8d6b3d92ddf151b6dfbb  dlgfiles.bif
   689ec2639ed81abb6238a465c0f316ce4501cea1  effects.bif
   409e8c7d51b55c3be687b42f3c61d614504b1d89  idsfiles.bif
   3a88ea8fc9b68e1a074815f8a14f1e53597c122f  inifiles.bif
   d1ebfde39ad8d482420a17709e9de50ef442c277  interface.bif
+  aa1716f50d79b563c72f3ba0ca1c3f43c78a7d82  interface.bif?fr
   48bd07a922b25723382bb548d1dc90c5c9886512  interfacedbg.bif
   3d5de68ec0972d9e1bb86f4ed098b8010f48e5b9  irongolm.bif
   d431d9cc725a1e60eff60fa98e6e46faccb6d4b4  items.bif
@@ -1377,28 +1449,33 @@ sha1sums: |
   7d6af080e78a7a999e529d43c855c5a01fb89d71  pillar.bif
   80c9b66e119af955ed973ddf406a1c8f80d22826  quests.ini
   f57b790d1f66a95fb1bd60a31a2354c64d48f233  sound.bif
+  a3b1310e8f784334034a0c21e9e18fe4a655bb0e  sound.bif?fr
   3c8e119454592880a561c7975a66b53e876b5587  spells.bif
   12e8b04b9e199d03712146de54359711823774e7  startup.bif
   997664071300f3de57ad35ac4fa46ddbe58002be  store.bif
   4bdd1f4b2cdbce390ff6c2ff89ee6810a50bc3fc  traps.bif
   29eb911e93d726f24b1de301dc2e729430c146d1  var.var
   41b5920a07f67e3bdc97c6a835b235301e6efa5f  voice.bif
+  abc6ba2fab9c1ede673a6dbd8a35beeb98f7b281  voice.bif?fr
   c7c090fcdc2933acf3c9f0f013a3867c18996217  manual.pdf
+  223eb36526169db65bd5238a0fc82a8ccfae9c4a  manual.pdf?fr
   b69be18c9f09d69ff3a762d02324f1be71d62542  readme.txt
+  9c120ec85955efabbadd0c6053c66263f1d4f5b5  Lisezmoi.txt
+  ac59340826cd6fcc329b38023e503d5ab70049b3  liesz11.txt
   fdb5ab52a31de68dd9e151e0a6b8ae3ff11d4398  setup_planescape_torment_1.01_(a)_(10597).exe
+  338a66002c0dac349fe7754614b0a3760829eb0f  setup_planescape_torment_french_1.01_(a)_(10597).exe
   1d12744f5a19636dcefc2e190f3e376c176e4a5b  setup_planescape_torment_2.0.0.8.exe
-  9c120ec85955efabbadd0c6053c66263f1d4f5b5 french/Lisezmoi.txt
-  ac59340826cd6fcc329b38023e503d5ab70049b3 french/liesz11.txt
-  223eb36526169db65bd5238a0fc82a8ccfae9c4a french/manual.pdf
   2e1000b9b2b59933efab2f5a87ac06ae6fff0cd7 german/Readme.txt
   540a8b6f0cbf8e6f529acc07912cfb5f30a7bf5b german/readme11.txt
   ab7b3fdb15fea50fca24c2cc2479b5f310d8e764 installer_readme.txt
   28b123b3a5d3931beb3a8eec5655b115e2695857 polish/Manual.pdf
   1666caf83e8bf44faae25727b57002d2788ba756 polish/Readme.txt
   47dac585d4159241198d627b8ac8b1902f33d6f2 planescape_torment_gog_3_23483.sh
+  ac437a911520583dbbff1a11327ccbecf474e5ba planescape_torment_french_gog_3_23483.sh
 
 sha256sums: |
   99883a8221b0408992216bfd463a664a089990e737fe545bd08cf1c37c614032 planescape_torment_gog_3_23483.sh
+  46bb7e2b93035d014579afa4fa9aabd67436facce964ec6e1cbd22d47508951b planescape_torment_french_gog_3_23483.sh
   77a639ae1b7a67053f3418215596449121faa04a8f29521c8393ed389bc8700d 2dafiles.bif
   0f950216240efbb7244bf1cc9783dca5f166a67680306dbeb71de32295a6aec5 ar13en.bif
   62fee62824b34b19ec0ddebe2d44f5b81a995f0c37dfe42f5646bebcaab21aa3 ar13fd.bif
@@ -1439,7 +1516,9 @@ sha256sums: |
   d01cb3f7745580ad5302a92afd809cc149c6c436bb7068ac8d2217ddb1229062 ca_wiz.bif
   c0730112bc0786550eff488d45602e03342be6d140a3c34cff28a4c052161d6a ca_zmm.bif
   a005edb9bc8a193c186ac331404bba1b65940c0765a9f9a6cd81a1aa90153637 chitin.key
+  d014657e9971ca623b97993683102eb3f3c6569534cc7605a8779dc6e3eca6aa chitin.key?fr
   2797257bbb41dbd29ced8406b360c45b4ab491af3566c5b6f8ccf7665bc39c48 crefiles.bif
+  676549692517d620d32b507572549c5b9f0524a053cd8eec717e86a374dd18f8 crefiles.bif?fr
   5ec4df98c341fdbd310aa19fed968a78f0dd499b74eb19f8643aa764ce411210 cs_0000.bif
   008546a5f7cb983b7e269f96171df0806ab56814ee835bb7f04f9c6a7015be70 cs_0100.bif
   4884b371f8ba338fba444c6fe6aa287edfdc5eb275f29993b137eabab0aa9851 cs_0101.bif
@@ -1472,6 +1551,7 @@ sha256sums: |
   33111a0fcc4920eb3878447d905fb644f71e309aa4570783f500096b2fee30e7 cs_0402.bif
   d49d035143d626fcf018f646dc0f502c7548a79a7fdc66e18e3372c6aeb1cebd cs_0403.bif
   20db980b121f03564e9eff6e4b2e93cf458c0499dd83b7765d700906a7f6e10f cs_0404.bif
+  a4219ae5bc062f62d1fd5aab8c7d8c3dcf3f534ed56e40d5d14bd25ad9ad71d5 cs_0404.bif?fr
   5149a3529f5a5c440438fcd67d422f8691a8843a776b0b100fd0f7c7f7cf87bd cs_0405.bif
   277c009efa55f5da06562769721d1efbf3227354b1d0ee9a416f5790b184147f cs_0500.bif
   89b790c1a1ae250922942d829568b5c2351a69c9ffed782d2aba06f512d5825a cs_0501.bif
@@ -1568,8 +1648,10 @@ sha256sums: |
   020f94e310fe57ff128d925f9040087f47329ff8a4b80c4c8f759ff6260415f0 cursors.bif
   51e28e1b0495316c279cf5000cddfc51231dad748f10b79086a8e7f5adec9033 dlgfiles.bif
   bd737c7585efddd71ce1f9e1a22ac2dd0071a78595fc5eddbab2429ec22ecdb5 dialog.tlk
+  d3bbf90b9178ef474e4f7bf26ee1e90ad13a148719f08a6fa58b07760d0d3793 dialog.tlk?fr
   632dbe276d2dc149f86ec1147920ba3b4af95f83445903dee17e1049b4c8ba20 inifiles.bif
   c176e5411fbd82ffd3f99559239f51fd536dcc312b944ec06806d4210568c7e4 interface.bif
+  92c5976a7d5466d432d4018136f35686f06ebd119ba33459cfb9c9b3af04c91a interface.bif?fr
   560a58afd0605cfc2396974414a5f1cb379f28f71b599d5d0ac33a423cf6c3ad interfacedbg.bif
   185c2f812fffb0d74bd36f981f95a31df675127e217d8a5784312bdffdc3a2f1 keymap.ini
   070f713cd6d4acdc6798e7851a80bd52b6ab13208f1bf337a7465b4b235aa30f mrtghost.bif
@@ -1751,11 +1833,13 @@ sha256sums: |
   3766ad397cd54deef3d7dfcb8799b75678b782608ca4ce446f05aa831bd64b92 startup.bif
   a43225076633a6c50cee8b6be5e7ac098b84d430f18c0328eeb940e94c6e9c21 store.bif
   22a10a43859d73f70e5f28cf60470b0a581c11d88e37f06e0ea519d9ea32f4b2 torment.ini?wine
+  8a2098cbb1eea363f68eb986ebf3ccd461755f638838625a81d6dd5e364299ae torment.ini?winefr
   8001c1a3072b43643a9588f29684ee1a4be5d3b5cf22cdd3734a4824f9553b5a traps.bif
   cf8d4f6fd999ef75227a578e8c031610c29899b0f43e7b26e7e534d632a067a8 var.var
   89409fc43162880e0cf6d720473218d322b6e03c12e5a495361bac8ff6dff7fd autonote.ini
   1fafa2fdd9f7c571c9c265c53e3f14e8947fee3b98d70ea12dc67b75abea2ec6 beast.ini
   370887b581c9bec1d1ab675226b91c6589eb81e49eb14b60c690efc6307155da cachemos.bif
+  905dffa79048ef23c4f96f1c1a3cef9fca2536c371a0defbef52050545758049 cachemos.bif?fr
   690daa7e0ac132cf7ecdd2c9ca0c7d7633c3329589d0a89a6ebc3da067e8bafe data/ar0100.bif
   a6386f875e3319d4e5a8a475e13e222caf0e205cad3db7f5fdef6a9af67348e3 data/ar0101.bif
   263fc7fde9b8ea7ba8a04d96cd740901ab0137b8b5d9e081b89e70c46ea9e8b6 data/ar0102.bif
@@ -1940,11 +2024,15 @@ sha256sums: |
   8c0780d56a1b79eb1e4e14569b1945849266d391c1be451e5f3829db53d10216 data/ca_zmf.bif
   c0730112bc0786550eff488d45602e03342be6d140a3c34cff28a4c052161d6a data/ca_zmm.bif
   7192535779012351ef6d2eed6f9aef1112882131207e2ea8cd8e5ab1f70d6fd8 data/genmova.bif
+  cc2ea1fba87c69b1dcd1462725d73c6a6b6ab8b0a6439416cb0066f2cfd74178 data/genmova.bif?fr
   973e2228e98392746be2d9210ec197cdae4212242f57fc34d9f64c682c2f76a1 data/genmovb.bif
   5a40e980645456bf24db89dfc0f6d32834505ed22f9058e65397e6348bc34953 data/jrnlpic.bif
   438d9a1b66ec6a86db044d832cd99105f4629a60c5703525fc2a170c19c74d5d data/movies2.bif
+  2a89f31e8532112c0a93ce72030d74b325302820b9469ee29f2e38b762b999ac data/movies2.bif?fr
   aaadbe7e5782761a0f7feafdadb87f6c98f17ff91e49a862a060597efa5c664d data/movies4.bif
+  43e267fd8758581ce5a75108cee0a3b2c66aa486481a61d5bf9328a7dfd8af1f data/movies4.bif?fr
   bd737c7585efddd71ce1f9e1a22ac2dd0071a78595fc5eddbab2429ec22ecdb5 dialogf.tlk
+  d3bbf90b9178ef474e4f7bf26ee1e90ad13a148719f08a6fa58b07760d0d3793 dialogf.tlk?fr
   b349b647aeae70a160bdb7bf54e7e25f8cbf78b6c7b72234338fefe74c68b9ea effects.bif
   d1fbaa13568edc4000476212465ecb1163eafa528cb7a81557d2e28e35052365 idsfiles.bif
   9d52a226252c343112321786ca35380b5cd23734bc5cea3fe3248e1b75412ddb irongolm.bif
@@ -2125,7 +2213,9 @@ sha256sums: |
   39daf2a118394cfdd55b3c3fc8250ecb157a03081419d52fa5ba72d89d391ffa quests.ini
   c2d394fc0d600fb463c3f169238f1edeb7663ec228fc86b0f6d49f270dfde3ea roundbmp.bif
   c2b1ef3de56639bcc5a3e828e948eef8e5034f754940d2aca75b18d05a3467c9 sound.bif
+  4a242bdea795c12ba0ef743dd487f8cc728a6262a95bd502dfb3b4c218858cfd sound.bif?fr
   376b32efab8b14036971c3ef21838f78f2a3446e1e095412952972b6a3e74c35 voice.bif
+  50914e0e4d3d8b2f1dc03dba7b6105f08c2d501d4bd6d35e6f50cb3a61f2a14c voice.bif?fr
 
 ...
 # vim:set sw=2 sts=2 et:
