@@ -5,7 +5,7 @@ copyright: "\u00a9 1998 Bioware"
 genre: Role Playing
 engine: gemrb-baldurs-gate
 compression: [-Zgzip, -z1]
-missing_langs: [fr,de,pl,ru]
+missing_langs: [de,pl,ru]
 gog:
   path:
     'Baldurs Gate The Original Saga'
@@ -22,29 +22,51 @@ packages:
     gog:
       url: baldurs_gate_the_original_saga
       game: baldurs_gate_the_original_saga
-    longname: Baldur's Gate -  The Original Saga (English)
+    longname: Baldur's Gate - The Original Saga (English)
     provides: baldurs-gate-1-data
     install_to: usr/share/gemrb/baldurs-gate-1-en
     install:
-    - assets
+    - assets common
+    - assets en
     doc:
     - map.pdf
     - manual.pdf
     - manual_addon.pdf
-    - multilingual documentation
     - readme_patch.txt
     optional:
-    - Baldur.ini?e5526
+    - Baldur.ini
     license:
     - readme.txt
     - readme_totsc.txt
+
+  baldurs-gate-1-fr-data:
+    gog:
+      url: baldurs_gate_the_original_saga
+      game: baldurs_gate_the_original_saga
+    longname: Baldur's Gate - The Original Saga (French)
+    provides: baldurs-gate-1-data
+    install_to: usr/share/gemrb/baldurs-gate-1-fr
+    install:
+    - assets common
+    - assets fr
+    doc:
+    - map.pdf
+    - MANUAL.PDF?fr
+    - MANUAL_addon.PDF?fr
+    - readme_patch.txt
+    optional:
+    - Baldur.ini
+    license:
+    - Readme.txt?fr
+    - Readme_totsc.txt?fr
 
 files:
   gog_baldur_s_gate_the_original_saga_2.0.0.9.sh:
     unpack:
       format: zip
     provides:
-    - assets
+    - assets common
+    - assets en
     - documentation
     - Baldur.ini?e5526
 
@@ -52,24 +74,45 @@ files:
     unpack:
       format: zip
     provides:
-      - assets
+      - assets common
+      - assets en
       - documentation
-      - license
+      - End User License Agreement.txt
       - multilingual documentation
       - Baldur.ini?e5526
+
+  baldur_s_gate_the_original_saga_french_gog_3_23532.sh:
+    unpack:
+      format: zip
+    provides:
+      - assets common
+      - assets fr
+      - documentation
+      - End User License Agreement.txt?fr
+      - multilingual documentation
+      - Baldur.ini?6c827
 
   setup_baldurs_gate_2.0.0.20.exe:
     unpack:
       format: innoextract
     provides:
-      - assets
+      - assets common
+      - assets en
+
+  Baldur.ini:
+    alternatives:
+      - Baldur.ini?e5526
+      - Baldur.ini?e6c77
+      - Baldur.ini?bc524
+      - Baldur.ini?6c827
 
 groups:
  archives: |
   2093289167 db423fb2d41ea1f844cec141e6396a9b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
   2137740939 f1750a05b52a5c8bb4810f0dbdb92091 baldur_s_gate_the_original_saga_gog_3_23532.sh
+  2163123951 09073e75602383c2c90d7c82436a8d91 baldur_s_gate_the_original_saga_french_gog_3_23532.sh
   1907188720 99b455501a9aa211b713ab32b395b18d setup_baldurs_gate_2.0.0.20.exe
- assets: |
+ assets common: |
   1324      aac81dc6e797e52c86090027b266f355 Characters/cleric.chr
   1180      31fcd439edd0bb9b2492ad97a713568e Characters/fighter.chr
   1216      756cfa6335b7ac1130e85aaec40e7e69 Characters/mage.chr
@@ -86,7 +129,6 @@ groups:
   1854      58f50fbba327f73d9eb9fbc44b113fa1 MPSave/888888888-Mission-Pack-Save/Portrt3.bmp
   1854      f496af7b884f79605424f7345aba2ce9 MPSave/888888888-Mission-Pack-Save/Portrt4.bmp
   1854      3ac3704114229baf102304edc2709902 MPSave/888888888-Mission-Pack-Save/Portrt5.bmp
-  49784     101a7efb3ce405fc69edabc6ae153744 MPSave/888888888-Mission-Pack-Save/Worldmap.wmp
   855       1641684316a5fdd4bc579803708e0476 Music/BC1.mus
   879       676e4f7998daa72ed05f3c5b750d0a63 Music/BC2.mus
   750       6b5aec7690e40aae318eb692dae3af8c Music/BD1.mus
@@ -644,89 +686,9 @@ groups:
   1854      58f50fbba327f73d9eb9fbc44b113fa1 Save/888888888-Mission-Pack-Save/Portrt3.bmp
   1854      f496af7b884f79605424f7345aba2ce9 Save/888888888-Mission-Pack-Save/Portrt4.bmp
   1854      3ac3704114229baf102304edc2709902 Save/888888888-Mission-Pack-Save/Portrt5.bmp
-  49784     101a7efb3ce405fc69edabc6ae153744 Save/888888888-Mission-Pack-Save/Worldmap.wmp
-  61648     2c3440d1fb9a22ffd00bb3be82a00e9e Sounds/Female1a.wav
-  95760     b2a8997211f30dad995b3fe69f609ea3 Sounds/Female1b.wav
-  159390    0bb4fd77833f7fe66e8c80bb03ea5d8b Sounds/Female1c.wav
-  127084    6718a9f181e2dba3bfee6ef50034c41c Sounds/Female1d.wav
-  112520    efcb4d28cdcfea063d32e94814677679 Sounds/Female1e.wav
-  17432     9cec8380317fbe975a63630d20a8e12b Sounds/Female1f.wav
-  19052     dca4c16c9903e4ca87f79cb637e9faab Sounds/Female1g.wav
-  28468     125933a10b9a0cdb1e0c8ffb975ffced Sounds/Female1h.wav
-  66200     a1c3dc27f7e955d44659bef427d2a8c2 Sounds/Female1i.wav
-  32036     ca8993fa68e453f9e18bde6ac67d2b53 Sounds/Female1j.wav
-  26164     b34a85e8521828e8a40e3ce5c7a4d776 Sounds/Female1k.wav
-  14914     d2279398857fcb39bd0fb3e2a0d8e16b Sounds/Female1l.wav
-  57116     56dde0b47c870f680b923ca021e370fa Sounds/Female1m.wav
-  77186     36f8e926b554a9dc522096ee1fa0003d Sounds/Female2a.wav
-  63534     e8786bf837c38ba7d06735cb065d12b3 Sounds/Female2b.wav
-  158416    1b6764de714c30ee232ebf1571f680c5 Sounds/Female2c.wav
-  86610     3d7f23a934fc1362ddedb40a8193bb69 Sounds/Female2d.wav
-  82098     9ac4945b8849ded184e47a5c0be92235 Sounds/Female2e.wav
-  19476     ede4b5737049fd23e98078eda32e3356 Sounds/Female2f.wav
-  26828     5999e17c7ba776fc3407261012efa4ed Sounds/Female2g.wav
-  39752     34570f0ea8d13066ffc24e95086f05bc Sounds/Female2h.wav
-  33520     6540df72f7d53d762efca1e1498385fb Sounds/Female2i.wav
-  66042     d83362628297edbcc5f82c9566470c80 Sounds/Female2j.wav
-  48388     7e7d8fcaecdd3ab4540bc7109029310d Sounds/Female2k.wav
-  28086     d47310d2a939077073289d1a9cd274f5 Sounds/Female2l.wav
-  68836     bf1e107be2d39c6d8ea7ea0f6c0a5347 Sounds/Female2m.wav
-  78806     dbf31eebceaafd10a820a9936b648ec5 Sounds/Male1a.wav
-  52360     e7fccd10d8c71c8a8e5a96ad0543e84d Sounds/Male1b.wav
-  84814     b153d380749940aa7690717b12682669 Sounds/Male1c.wav
-  90478     f690a65122c6eaa721a77a9111d8d910 Sounds/Male1d.wav
-  158442    33c8045073f47e8bf3936bbffb8c0fdf Sounds/Male1e.wav
-  18446     d611b6469d325d1379a00577381119e4 Sounds/Male1f.wav
-  39100     c64c6efc590d05f1469541ff8c516af3 Sounds/Male1g.wav
-  26208     7d9ac597d22a204fcf6ca70c9fbde0a8 Sounds/Male1h.wav
-  79744     7034448f612b41115d92be332ce703d2 Sounds/Male1i.wav
-  31500     138f33c1dc22114a2fb4c8fa60a6cea2 Sounds/Male1j.wav
-  71596     3694d8dcf3095ba1de85dda9d05abf4e Sounds/Male1k.wav
-  19534     006c2787e39531bb7634f7509a2c1b32 Sounds/Male1l.wav
-  102124    e44663aafb887e685edaef71fa0c8e2e Sounds/Male1m.wav
-  93740     ebcbb54b9b36799f02ae8c0fe6f931ca Sounds/Male2a.wav
-  65906     1e27db781bdc1fb23dea5b4c65ef851b Sounds/Male2b.wav
-  189228    72847fff8b0a6165dfecf8f669488e88 Sounds/Male2c.wav
-  87902     e30d80c317c3c2da2cb8eb66a902888e Sounds/Male2d.wav
-  140790    ea0b475686eabb2da4fd17a2186124ad Sounds/Male2e.wav
-  54778     6e5358358dd33586bfd55ef65a73a349 Sounds/Male2f.wav
-  32674     fa6c417c76940a2d69fe6ec41b98a152 Sounds/Male2g.wav
-  32070     8496b07e1ed0714de43aae79e4b32bdc Sounds/Male2h.wav
-  51404     6c21d6a3153f0b20c8f50832697a51f4 Sounds/Male2i.wav
-  28910     c352082e5e5588c0fc0d32bf27eb37d9 Sounds/Male2j.wav
-  51970     838f0812e4fa22ddf2b55744785bf874 Sounds/Male2k.wav
-  17728     62d733a3c02735764142947dbd0ec67a Sounds/Male2l.wav
-  62446     caeae12422f2dce14959fb86ed0d860a Sounds/Male2m.wav
-  140096    bae139b6102b96408c03143703558692 Sounds/Male3a.wav
-  114244    5fd0aca85820200513c3a4eb3518b2a3 Sounds/Male3b.wav
-  81396     0669176d1ca12082a7e154993d14b233 Sounds/Male3c.wav
-  135020    20201afd0ec6399d5f39a07fc69f8790 Sounds/Male3d.wav
-  222208    8867528d0b48e865bb3d9e83dcd42700 Sounds/Male3e.wav
-  20402     3e807368ddbca131dd8245ee1c4d30f6 Sounds/Male3f.wav
-  65106     70a0af80ebc0e618cf424adf671ec3e4 Sounds/Male3g.wav
-  42958     9d22b07d8f6e0ff98f4acdee9209524c Sounds/Male3h.wav
-  68260     e97d5dc0db66920428729a6d05ceed8d Sounds/Male3i.wav
-  67840     28b9ba2a8a25118de2b72f4d7d9c659a Sounds/Male3j.wav
-  54722     573cac805c57b586a4ab10bd86ad67eb Sounds/Male3k.wav
-  20548     0241c6452c5008c6534ef2c867ef5d8c Sounds/Male3l.wav
-  89856     422e991d60be17624e0e9a674f16fc47 Sounds/Male3m.wav
-  107428    f7044fbbcced2619c6c7bcf005b98863 Sounds/female3a.wav
-  107128    e73773bd314a34ea463a16560a7ed154 Sounds/female3b.wav
-  218872    b8145804ae257cd2adeac4d87de6e0e2 Sounds/female3c.wav
-  138972    3e12d28bb1b732e0c41b857fbc774e52 Sounds/female3d.wav
-  171114    dba5b26bb12e9340cf88990e2ad3c8e3 Sounds/female3e.wav
-  49596     508f997683f11937fab67e317b3bc72c Sounds/female3f.wav
-  58282     d12f5818ad5f34f789f87ac719751f11 Sounds/female3g.wav
-  27974     5d689a392fb5b7c9470812b6189a9165 Sounds/female3h.wav
-  57458     9dae9a9088bb89a33dac7353feaf128d Sounds/female3i.wav
-  45194     85caeb8fcea8f9004586ed6d2e8ecd54 Sounds/female3j.wav
-  41532     43c81566afe0f9649905de3b7ab52e91 Sounds/female3k.wav
-  24826     042602e808b75ff058f87d9204525b08 Sounds/female3l.wav
-  51836     96ac61930d445f9b2a2f82ec045769e0 Sounds/female3m.wav
   1048      e520c6f549e82516fe5a064604d1b79e Sounds/sndlist.txt
   8062554   581a0d68d88c4b67a755be0b4cbc1886 data/AREA000A.BIF
   7784364   ee5e909260203e851badd906fddefe0a data/AREA000B.BIF
-  7947826   f334ff06aa446c5a884d82b16e30cc46 data/AREA000C.BIF
   21438060  90bde06a038ff8bb736ed5ddf37b46f5 data/AREA000D.BIF
   19253690  8d515aecb6474f001cb30bf08fd7cc64 data/AREA000E.BIF
   11038220  b788d0a9af2a0c8c438ead96067f77a8 data/AREA000F.BIF
@@ -856,9 +818,7 @@ groups:
   2380682   bdb47f9d8783c67cc3d1a06f02ea8e54 data/ARMisc.bif
   2325252   56c2e067712ba518685e2ec590b9cbcd data/Areas.bif
   65903156  3194a02bfd61167f076ddf9bc1a60559 data/CHAANIM.bif
-  37021390  4357009c28cf629290a039beb24b9ccf data/CHASound.bif
   27908813  87a52ca4faa50a3d49e38b83adc3d6f6 data/CREAnim.bif
-  8250469   6dfcc6f30981ef7e0322282466d92671 data/CRESound.BIF
   2027726   50c8850989600cb7073ba49bc56b6152 data/Creature.bif
   451093    efffc7798dea45bb9990c7e7df4a9b5a data/Default.bif
   933941    0db8e64e5eded6cebbc3a3625db92104 data/Dialog.bif
@@ -869,19 +829,12 @@ groups:
   1529003   e66ba0ecab90536e44803a615e789a81 data/Items.bif
   9143146   ffd61cdb98d93e81ed77ed27bf0cd814 data/MPCREANM.bif
   738174    e0aa13f46df508be83547c18611bd52e data/MPGUI.bif
-  6730534   4b253124b0ce0baa06af9b6cdc9d5a0e data/MPSounds.bif
-  51002156  58de1dd608dce874acb0cde23ea88d4f data/NPCSound.bif
   11539863  568b76e9602c3c446a80a9f3147df710 data/OBJANIM.bif
   9424468   96e48d1c31a570331586e48ebfd91e05 data/RndEncnt.BIF
   48628181  4891ba74bed1df3ec0238ad28bceff27 data/SFXSound.bif
   165862    884bc8de569482c1966bcb2be7f9a69f data/Spells.bif
   920621    3a19b71dc530ee86af6efdb12fb2cb1c data/scripts.bif
-  3407262   6887663facebd8f594a52fe915e55803 dialog.tlk
   63        c80daeef346e3e457f5af0e7f7b61d55 luaAuto.cfg
-  77656592  1be4323ec6db65c6e4c273ddd9cb6386 movies/MOVIECD1.BIF
-  14995202  c04758a6af171bf9a35d8e3d4dcd807c movies/MOVIECD2.BIF
-  12103426  ba4224f50f890e10561d22f602d6a991 movies/MOVIECD3.BIF
-  89154212  a066c263e13bf20b84d71c2ca7120fde movies/MOVIECD4.BIF
   28885936  f19415703d3ccad01325b9338380ac7c movies/MOVIECD5.BIF
   9410264   ec0af6cd77dc1fb7ac272229b9964268 movies/MOVIES.BIF
   18858824  99d33949b95e622c6601a7e440d3d16f movies/MovieCD6.bif
@@ -903,6 +856,218 @@ groups:
   2076      233c3baf3c21548280b8adf07bd06ebc scripts/thief2.bs
   1157      792abc6b09a798dadcd8da0627450668 scripts/thief3.bs
   1485      197ba2f567c93d14b4a3107432f94a38 scripts/thief4.bs
+
+ assets en: |
+  49784     101a7efb3ce405fc69edabc6ae153744 MPSave/888888888-Mission-Pack-Save/Worldmap.wmp
+  49784     101a7efb3ce405fc69edabc6ae153744 Save/888888888-Mission-Pack-Save/Worldmap.wmp
+  61648     2c3440d1fb9a22ffd00bb3be82a00e9e Sounds/Female1a.wav
+  95760     b2a8997211f30dad995b3fe69f609ea3 Sounds/Female1b.wav
+  159390    0bb4fd77833f7fe66e8c80bb03ea5d8b Sounds/Female1c.wav
+  127084    6718a9f181e2dba3bfee6ef50034c41c Sounds/Female1d.wav
+  112520    efcb4d28cdcfea063d32e94814677679 Sounds/Female1e.wav
+  17432     9cec8380317fbe975a63630d20a8e12b Sounds/Female1f.wav
+  19052     dca4c16c9903e4ca87f79cb637e9faab Sounds/Female1g.wav
+  28468     125933a10b9a0cdb1e0c8ffb975ffced Sounds/Female1h.wav
+  66200     a1c3dc27f7e955d44659bef427d2a8c2 Sounds/Female1i.wav
+  32036     ca8993fa68e453f9e18bde6ac67d2b53 Sounds/Female1j.wav
+  26164     b34a85e8521828e8a40e3ce5c7a4d776 Sounds/Female1k.wav
+  14914     d2279398857fcb39bd0fb3e2a0d8e16b Sounds/Female1l.wav
+  57116     56dde0b47c870f680b923ca021e370fa Sounds/Female1m.wav
+  77186     36f8e926b554a9dc522096ee1fa0003d Sounds/Female2a.wav
+  63534     e8786bf837c38ba7d06735cb065d12b3 Sounds/Female2b.wav
+  158416    1b6764de714c30ee232ebf1571f680c5 Sounds/Female2c.wav
+  86610     3d7f23a934fc1362ddedb40a8193bb69 Sounds/Female2d.wav
+  82098     9ac4945b8849ded184e47a5c0be92235 Sounds/Female2e.wav
+  19476     ede4b5737049fd23e98078eda32e3356 Sounds/Female2f.wav
+  26828     5999e17c7ba776fc3407261012efa4ed Sounds/Female2g.wav
+  39752     34570f0ea8d13066ffc24e95086f05bc Sounds/Female2h.wav
+  33520     6540df72f7d53d762efca1e1498385fb Sounds/Female2i.wav
+  66042     d83362628297edbcc5f82c9566470c80 Sounds/Female2j.wav
+  48388     7e7d8fcaecdd3ab4540bc7109029310d Sounds/Female2k.wav
+  28086     d47310d2a939077073289d1a9cd274f5 Sounds/Female2l.wav
+  68836     bf1e107be2d39c6d8ea7ea0f6c0a5347 Sounds/Female2m.wav
+  78806     dbf31eebceaafd10a820a9936b648ec5 Sounds/Male1a.wav
+  52360     e7fccd10d8c71c8a8e5a96ad0543e84d Sounds/Male1b.wav
+  84814     b153d380749940aa7690717b12682669 Sounds/Male1c.wav
+  90478     f690a65122c6eaa721a77a9111d8d910 Sounds/Male1d.wav
+  158442    33c8045073f47e8bf3936bbffb8c0fdf Sounds/Male1e.wav
+  18446     d611b6469d325d1379a00577381119e4 Sounds/Male1f.wav
+  39100     c64c6efc590d05f1469541ff8c516af3 Sounds/Male1g.wav
+  26208     7d9ac597d22a204fcf6ca70c9fbde0a8 Sounds/Male1h.wav
+  79744     7034448f612b41115d92be332ce703d2 Sounds/Male1i.wav
+  31500     138f33c1dc22114a2fb4c8fa60a6cea2 Sounds/Male1j.wav
+  71596     3694d8dcf3095ba1de85dda9d05abf4e Sounds/Male1k.wav
+  19534     006c2787e39531bb7634f7509a2c1b32 Sounds/Male1l.wav
+  102124    e44663aafb887e685edaef71fa0c8e2e Sounds/Male1m.wav
+  93740     ebcbb54b9b36799f02ae8c0fe6f931ca Sounds/Male2a.wav
+  65906     1e27db781bdc1fb23dea5b4c65ef851b Sounds/Male2b.wav
+  189228    72847fff8b0a6165dfecf8f669488e88 Sounds/Male2c.wav
+  87902     e30d80c317c3c2da2cb8eb66a902888e Sounds/Male2d.wav
+  140790    ea0b475686eabb2da4fd17a2186124ad Sounds/Male2e.wav
+  54778     6e5358358dd33586bfd55ef65a73a349 Sounds/Male2f.wav
+  32674     fa6c417c76940a2d69fe6ec41b98a152 Sounds/Male2g.wav
+  32070     8496b07e1ed0714de43aae79e4b32bdc Sounds/Male2h.wav
+  51404     6c21d6a3153f0b20c8f50832697a51f4 Sounds/Male2i.wav
+  28910     c352082e5e5588c0fc0d32bf27eb37d9 Sounds/Male2j.wav
+  51970     838f0812e4fa22ddf2b55744785bf874 Sounds/Male2k.wav
+  17728     62d733a3c02735764142947dbd0ec67a Sounds/Male2l.wav
+  62446     caeae12422f2dce14959fb86ed0d860a Sounds/Male2m.wav
+  140096    bae139b6102b96408c03143703558692 Sounds/Male3a.wav
+  114244    5fd0aca85820200513c3a4eb3518b2a3 Sounds/Male3b.wav
+  81396     0669176d1ca12082a7e154993d14b233 Sounds/Male3c.wav
+  135020    20201afd0ec6399d5f39a07fc69f8790 Sounds/Male3d.wav
+  222208    8867528d0b48e865bb3d9e83dcd42700 Sounds/Male3e.wav
+  20402     3e807368ddbca131dd8245ee1c4d30f6 Sounds/Male3f.wav
+  65106     70a0af80ebc0e618cf424adf671ec3e4 Sounds/Male3g.wav
+  42958     9d22b07d8f6e0ff98f4acdee9209524c Sounds/Male3h.wav
+  68260     e97d5dc0db66920428729a6d05ceed8d Sounds/Male3i.wav
+  67840     28b9ba2a8a25118de2b72f4d7d9c659a Sounds/Male3j.wav
+  54722     573cac805c57b586a4ab10bd86ad67eb Sounds/Male3k.wav
+  20548     0241c6452c5008c6534ef2c867ef5d8c Sounds/Male3l.wav
+  89856     422e991d60be17624e0e9a674f16fc47 Sounds/Male3m.wav
+  107428    f7044fbbcced2619c6c7bcf005b98863 Sounds/female3a.wav
+  107128    e73773bd314a34ea463a16560a7ed154 Sounds/female3b.wav
+  218872    b8145804ae257cd2adeac4d87de6e0e2 Sounds/female3c.wav
+  138972    3e12d28bb1b732e0c41b857fbc774e52 Sounds/female3d.wav
+  171114    dba5b26bb12e9340cf88990e2ad3c8e3 Sounds/female3e.wav
+  49596     508f997683f11937fab67e317b3bc72c Sounds/female3f.wav
+  58282     d12f5818ad5f34f789f87ac719751f11 Sounds/female3g.wav
+  27974     5d689a392fb5b7c9470812b6189a9165 Sounds/female3h.wav
+  57458     9dae9a9088bb89a33dac7353feaf128d Sounds/female3i.wav
+  45194     85caeb8fcea8f9004586ed6d2e8ecd54 Sounds/female3j.wav
+  41532     43c81566afe0f9649905de3b7ab52e91 Sounds/female3k.wav
+  24826     042602e808b75ff058f87d9204525b08 Sounds/female3l.wav
+  51836     96ac61930d445f9b2a2f82ec045769e0 Sounds/female3m.wav
+  7947826   f334ff06aa446c5a884d82b16e30cc46 data/AREA000C.BIF
+  37021390  4357009c28cf629290a039beb24b9ccf data/CHASound.bif
+  8250469   6dfcc6f30981ef7e0322282466d92671 data/CRESound.BIF
+  6730534   4b253124b0ce0baa06af9b6cdc9d5a0e data/MPSounds.bif
+  51002156  58de1dd608dce874acb0cde23ea88d4f data/NPCSound.bif
+  3407262   6887663facebd8f594a52fe915e55803 dialog.tlk
+  77656592  1be4323ec6db65c6e4c273ddd9cb6386 movies/MOVIECD1.BIF
+  14995202  c04758a6af171bf9a35d8e3d4dcd807c movies/MOVIECD2.BIF
+  12103426  ba4224f50f890e10561d22f602d6a991 movies/MOVIECD3.BIF
+  89154212  a066c263e13bf20b84d71c2ca7120fde movies/MOVIECD4.BIF
+
+ assets fr: |
+  53552     fc9e736f3eefe3d7e69be75cf6a54da6 MPSave/888888888-Mission-Pack-Save/worldmap.wmp?fr
+  24049     78b29394d39ddcebe7b05bfbb1645812 Override/ERROR01.wav
+  16560     11ebf6dc77221ac83c2f27643b9c5857 Override/ERROR02.wav
+  21227     e03b70c4ca567051c743873d26a82674 Override/ERROR03.wav
+  23258     76957d32fa88c508bc8f71f23066dba6 Override/ERROR04.wav
+  18894     41202179f78c29244f39adf9690ccd52 Override/ERROR05.wav
+  15289     5889ff288f4bcf8910375f797ee66ba8 Override/ERROR06.wav
+  13602     850bd2d99efd1814dd2405f2b77ee618 Override/ERROR07.wav
+  21026     3b496bd4c1f80b56fbf520809492541a Override/ERROR08.wav
+  39368     8b8a4ec836a383f7fdd059aa48431444 Override/ERROR09.wav
+  29096     788a1eb88b5a2a8a6b79dd066792e7d1 Override/ERROR10.wav
+  20493     426e05aec159edd759f13ac1e074ba24 Override/ERROR11.wav
+  34809     6e7e9e467ea22584cd980943ac95143f Override/ERROR12.wav
+  26636     44a91daa09c05d13a96369d5dec71f00 Override/ERROR13.wav
+  17774     50c1c8b48ae2f84a39ac61617f16bcb9 Override/ERROR14.wav
+  45177     d829dbeaed0fd02c4e77722064d9da5b Override/ERROR15.wav
+  50429     830f12a1110d30c9d7f52e272c1d98d7 Override/ERROR16.wav
+  40375     7c6428fef04e17d09ad9d887c9ba0b64 Override/ERROR17.wav
+  25902     1a6023f764f5d9562f895eeec9f74c97 Override/ERROR18.wav
+  171645    384bbbe9a26676408977bcb0ecd7f043 Override/INTRO01.wav
+  171645    384bbbe9a26676408977bcb0ecd7f043 Override/INTRO01F.wav
+  265802    b32cb1791cb7ac5f9c6aa1cc6f1ec515 Override/INTRO02.wav
+  265802    b32cb1791cb7ac5f9c6aa1cc6f1ec515 Override/INTRO02F.wav
+  303740    3e603d54a4a05cd4c6daa0ab44d6ea41 Override/INTRO03.wav
+  269968    062e0b84c8c75d8db9d7dc817c05664c Override/INTROADD.WAV
+  1670990   109a49d5c6a62ce6e51437d0fbf292c4 Override/TSCNA01.WAV
+  715878    6a63b97decccb5c706e2ff77a5e86f26 Override/TSCNA02.WAV
+  53552     fc9e736f3eefe3d7e69be75cf6a54da6 Save/888888888-Mission-Pack-Save/worldmap.wmp?fr
+  53564     3b4f617bd10616fccee644c00ea3cf28 Sounds/Homme1a.wav
+  42718     72d855c5865c54b2ccbb0b614de32a65 Sounds/Homme1b.wav
+  100804    6474826d2df0e4adc11ea1ceaf440dd2 Sounds/Homme1c.wav
+  71936     b87061b5a8d5fead754388734175640f Sounds/Homme1d.wav
+  169894    7ef32cecffddd3870c58a252ecf6628c Sounds/Homme1e.wav
+  31686     f5191e40ee0cfa77189c939e7abb8bba Sounds/Homme1f.wav
+  47138     e465826d164192599c2e45bf15c473ba Sounds/Homme1g.wav
+  28316     199c47cd9e3c2c951bab2dcfde746592 Sounds/Homme1h.wav
+  60066     9adc4487b0d159281a668011dee2ca71 Sounds/Homme1i.wav
+  38840     02963a3341c2dfdac3ca014f376848a3 Sounds/Homme1j.wav
+  67396     a1f01429b52929befcf123826d36d9a9 Sounds/Homme1k.wav
+  32704     0abbc43fdc27c246f155396188f1d623 Sounds/Homme1l.wav
+  128548    382af05fa3a3f4cf769ac6e082fc0df4 Sounds/Homme1m.wav
+  73794     826d37479a25e254e6c5463d109bedc6 Sounds/Homme2a.wav
+  113518    e24c5de57b2eb8308660aef545249f19 Sounds/Homme2b.wav
+  108582    2f2bbe3565f2185572f10e62ecbc2c22 Sounds/Homme2c.wav
+  109080    ab3a2915d44d6c047d47a7f919b666ec Sounds/Homme2d.wav
+  155612    280df2954a321e6f763b7ec74dbebb64 Sounds/Homme2e.wav
+  69648     6ee20b511742e285b7df2b45a95d10e8 Sounds/Homme2f.wav
+  49544     843d835b9283b670756c9f8395d98979 Sounds/Homme2g.wav
+  50626     bd01f64a80343d986b3ca67a57db989b Sounds/Homme2h.wav
+  57688     61410243e49ccb70ecb02b3138cff10a Sounds/Homme2i.wav
+  31726     eacdd6fd2b0b257b65eed0e6720f2335 Sounds/Homme2j.wav
+  61884     d040e4868bec7077c4882604661c06ea Sounds/Homme2k.wav
+  37190     d34ac37d21f6dc399f20330edb46f504 Sounds/Homme2l.wav
+  159496    cc4fdb1ece1c6f1d29e56bb7a7ef30f8 Sounds/Homme2m.wav
+  83304     0039036159b73d802e56898f7bf6f86e Sounds/Homme3a.wav
+  108804    710729c0d65b2847b7762a17c704b6f3 Sounds/Homme3b.wav
+  108810    386bb00d4f9f3a2c9e01c108215b8b99 Sounds/Homme3c.wav
+  195600    cb1802dadab37ed36d7d74d85d45014c Sounds/Homme3d.wav
+  192008    2a1c6b95da1bba40532cd0ff004d0f23 Sounds/Homme3e.wav
+  31102     5faf73f7f85dc36e4e37f0c3d36cb2d5 Sounds/Homme3f.wav
+  85426     48ad328bcf44d4588ca5bf441ebf803a Sounds/Homme3g.wav
+  54536     4cc3a787b3230fdfe52530f1975c4ddb Sounds/Homme3h.wav
+  48130     8d184c602a6539827813d2cff5a26633 Sounds/Homme3i.wav
+  33036     720182d95bb9575f33d32dc8cafe3712 Sounds/Homme3j.wav
+  59706     3fe7dd415951dcd40fc5827405d0df7c Sounds/Homme3k.wav
+  76914     59b419a26bf0742c382c6f4e6b825a22 Sounds/Homme3l.wav
+  276796    4d0c5e45e5355dbf8e9edb877b0d07fd Sounds/Homme3m.wav
+  87894     40983491099aaeb28d717a2916ac763b Sounds/femme1a.wav
+  162322    b4c32a254a86a263a59c780cb2366bbf Sounds/femme1b.wav
+  214608    471bbf46ed70ddb013b5823bc53820be Sounds/femme1c.wav
+  152090    25fbd94a1b6b60c2470a8740d2782fe7 Sounds/femme1d.wav
+  156680    2536fd4120be542019a8f47e685541d7 Sounds/femme1e.wav
+  23706     383ba4195a59afecb914dcddaa428f52 Sounds/femme1f.wav
+  25778     70b08c4e78d93e767a69975e7c90def4 Sounds/femme1g.wav
+  26472     27d883e5d8cdd3e4d17874dc65d5c262 Sounds/femme1h.wav
+  83500     92de0d53d785fa72e756cb9e0db26892 Sounds/femme1i.wav
+  46986     78b84bd4deaccdf60d7c22a2a351c8d4 Sounds/femme1j.wav
+  37750     eeff35e8442a9cd24adcda2192d1375c Sounds/femme1k.wav
+  90112     28e70e54b2934decd1f5a3fecc9f0c45 Sounds/femme1l.wav
+  148984    96ca67c600062b1a7a1f6303e5477b0a Sounds/femme1m.wav
+  82030     51f6d50ec9bcb560357ab6de63f11a42 Sounds/femme2a.wav
+  126926    cc50ea377d6209a841016208617b28b8 Sounds/femme2b.wav
+  220530    194c420847fab74cbe2ac0a399885b62 Sounds/femme2c.wav
+  130268    3a6410bdefe135a5fcb61f948c9e3705 Sounds/femme2d.wav
+  168230    1798cbbc72067eefeae19878c4b4953d Sounds/femme2e.wav
+  35262     965987bb238623d638bcc73db5b0e1a0 Sounds/femme2f.wav
+  24440     2e0aef7831ba3b0dbc7a7b3be4bf3cc9 Sounds/femme2g.wav
+  45522     74e839c319433790c334c4be83dc8bfd Sounds/femme2h.wav
+  35928     8cd8fde8270756e75c92358ccdf3c167 Sounds/femme2i.wav
+  114024    df81607bd323bd619681c5e82cfafa32 Sounds/femme2j.wav
+  56632     dd03ecda2c576ef568db94839a04b266 Sounds/femme2k.wav
+  75498     5e7e2e2561d0d39fd09d5af1f6d693ac Sounds/femme2l.wav
+  137200    4db5ef2f52019dc84ecc12e6c99bdc4d Sounds/femme2m.wav
+  107014    673902ed01f398081afc8695d43a9d0a Sounds/femme3a.wav
+  111556    513df90f29cb13e58460ef792b70f1a0 Sounds/femme3b.wav
+  197194    7713b867b9a71bcb9ef185e8f1fd1374 Sounds/femme3c.wav
+  147618    be79a9c43ef6879d84ac0d58fb9a0f30 Sounds/femme3d.wav
+  128796    f223b525ffc8d00919374d554775b169 Sounds/femme3e.wav
+  76084     8df7c96031622854aa293fa3414d92a1 Sounds/femme3f.wav
+  71076     62e894a63c4350db042745b28ec01a46 Sounds/femme3g.wav
+  29556     958337d4f2b9b5b16b06ff50cb942c58 Sounds/femme3h.wav
+  86694     c66bd5ad642324d8f86cae07d8efc485 Sounds/femme3i.wav
+  79354     19a56f5e8f2236c14590366a16a721ea Sounds/femme3j.wav
+  79950     732478ac2685c830cf631500b7eca03e Sounds/femme3k.wav
+  107306    633070506dbb78d5c59abd66bbaee451 Sounds/femme3l.wav
+  269092    04bdb6dc488ac906ca3ca555f14dd029 Sounds/femme3m.wav
+  7947826   eb1c8f2288bab76bae94dc3f3733e28c data/AREA000C.BIF?fr
+  42081263  26ac8fa0ac777f639cba85fad8b6b103 data/CHASound.bif?fr
+  10413603  7d68dd879edf97069d24946727a101a3 data/CRESound.bif?fr
+  8748882   1e750f9f3d1d9328e2732d28c0056856 data/MPSounds.bif?fr
+  59956167  43d3a45017c1d76d8dc81dab7a29cf61 data/NPCSound.bif?fr
+  3699080   c986fc006529e7aa266dd56a7d12f782 dialog.tlk?fr
+  3698329   3446fdfca6596778e0915a253c5a2911 dialogF.tlk
+  76659212  a813853635747f903688e9f4ec5df1fd movies/MOVIECD1.BIF?fr
+  14995202  f937373fc7e2da8616b603005b29c6e0 movies/MOVIECD2.BIF?fr
+  12091474  70adb4908f4c4ad60da92f8bd87216a5 movies/MOVIECD3.BIF?fr
+  89670878  8939c75d05dd8e4f51a4fdf9c1ff12e1 movies/MOVIECD4.BIF?fr
+
  documentation: |
   4053991   fa57017cb535147d5afafd56d9b178fc manual.pdf
   1201601   92802987a523e7bd6e0fae9688135681 manual_addon.pdf
@@ -913,14 +1078,13 @@ groups:
  multilingual documentation:
     doc: true
     group_members: |
-      1760738   4ab07d80d11ecdf8d44b36cde3b45d33 french/MANUAL.PDF
-      3193649   7b5a79a696155b4ef9e23bd0c61e94aa french/MANUAL_addon.PDF
-      53915     ec4a465b8cf4426b8c66128e1f27ba62 french/Readme.txt
-      18826     c9dde5f20b01fd9e770e272538880c19 french/Readme_totsc.txt
+      1760738   4ab07d80d11ecdf8d44b36cde3b45d33 MANUAL.PDF?fr
+      3193649   7b5a79a696155b4ef9e23bd0c61e94aa MANUAL_addon.PDF?fr
+      53915     ec4a465b8cf4426b8c66128e1f27ba62 Readme.txt?fr
+      18826     c9dde5f20b01fd9e770e272538880c19 Readme_totsc.txt?fr
       101888    1cfed68618188a8542dd50a2b22c9ab9 german/Manual.doc
       35361     a9a9d138496ed13ad54815d8131fe155 german/Readme.txt
       24725     39a08d9e2064454ffa10c1c0519c06f0 german/Readme_totsc.txt
-      194       d2877454468d6d05c3f1f986d104a487 installer_readme.txt
       10367375  4125a9162e7e542999a6d9fd27dc8564 polish/MANUAL.PDF
       1485558   7c19e0219077ff44e7e6badedb8263a9 polish/MANUAL_addon.PDF
       39488     fc708bbc8d584d6c21463616b5af9e68 polish/Readme.txt
@@ -929,17 +1093,20 @@ groups:
       57076     bdcc219a6b56aa2e0dd566407fe0e303 russian/Readme.txt
       57066     d96382ac06ea51bd4aa5dcb6240f6328 russian/Readme_patch.txt
       10580569  08ad97674801aeecdb8485854b40200f russian/manual.pdf
- license: |
-  84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
-  389       dc9b6ecd19a14a54a628edaaf23733bf LICENSE
 
  misc: |
     842       e5526c907bb56ec72f8e6cf4eb30fc2e Baldur.ini?e5526
     708       e6c77799b857169c250846a509242324 Baldur.ini?e6c77
     677       bc524069b8922b031c97702fe46db879 Baldur.ini?bc524
+    905       6c827fba3765b279ca26a83f620d33c5 Baldur.ini?6c827
+    84678     5ca22d16e3665c4c2f7cf9d4a8e16d06 End User License Agreement.txt
+    84671     a26dd49e5b09877bc36d90c5ee9d25be End User License Agreement.txt?fr
+    194       d2877454468d6d05c3f1f986d104a487 installer_readme.txt
+    226       49e6b1c12317d09c70c395f853638f1d installer_readme.txt?fr
 
 sha1sums: |
   3f77d56c2ccf18236d230b2d69df93edce8c02a4  baldur_s_gate_the_original_saga_gog_3_23532.sh
+  cee0117ea2cbe7d0360ebee4b6c93862274f9ade  baldur_s_gate_the_original_saga_french_gog_3_23532.sh
   ba6b0f1cb1eec8e8fcba96d71f6eba066de3254b  gog_baldur_s_gate_the_original_saga_2.0.0.9.sh
   5858713e4659997734483e64b79727489bcee992  setup_baldurs_gate_2.0.0.20.exe
   dc9b2590ae6a7576a4e12d9b8ab5ade231517e09  Chitin.key
@@ -947,6 +1114,7 @@ sha1sums: |
   db775e677a4646dbdcaa55422b4da294a3fb30ef  MPSave/888888888-Mission-Pack-Save/Baldur.gam
   03c2e60dc538fcfcefb972569b7f212eb99723a2  MPSave/888888888-Mission-Pack-Save/Baldur.sav
   feca683c96d319e57f0785d1945a47ad5b65fb90  MPSave/888888888-Mission-Pack-Save/Worldmap.wmp
+  b336a22042cf92806684e20862ec4f2f78e74d93  MPSave/888888888-Mission-Pack-Save/worldmap.wmp?fr
   4eae207689c9fa7a6df886576a122ed9e439bec2  Music/Bc1/Bc1a1.ACM
   9c9d9b1054d484c6f96a93a9189124e162aaccb5  Music/Bc1/Bc1a2.ACM
   ef01611edb896adb2499629bc5a13e102c575f57  Music/Bc1/Bc1a3.ACM
@@ -1377,6 +1545,7 @@ sha1sums: |
   db775e677a4646dbdcaa55422b4da294a3fb30ef  Save/888888888-Mission-Pack-Save/Baldur.gam
   03c2e60dc538fcfcefb972569b7f212eb99723a2  Save/888888888-Mission-Pack-Save/Baldur.sav
   feca683c96d319e57f0785d1945a47ad5b65fb90  Save/888888888-Mission-Pack-Save/Worldmap.wmp
+  b336a22042cf92806684e20862ec4f2f78e74d93  Save/888888888-Mission-Pack-Save/worldmap.wmp?fr
   2ac20a93ea4f718dd7257c66c2a13d0a4be75a3b  Sounds/Female1a.wav
   84a7e9544cb25d49226a64560c8b0ff1a69f40de  Sounds/Female1b.wav
   11cc8d378a381d3e32c531c8d1a7e0ffcacc41c6  Sounds/Female1c.wav
@@ -1458,6 +1627,7 @@ sha1sums: |
   eef351d259bec5501a9abec89d803adbea564dc0  data/AREA000A.BIF
   fce5105cc2d183454e1615c4c6c828c75208173a  data/AREA000B.BIF
   e7bab3db4e542a32a601a164c666956441d10ef0  data/AREA000C.BIF
+  0f29067b9f42c7e0573cfec0bb29d5f91680b7c8  data/AREA000C.BIF?fr
   570c71605bfe51a80a14b10d7e5d0d742043e678  data/AREA000D.BIF
   1d7966b24f459d3acf0ceca1e33862cf82a9509b  data/AREA000E.BIF
   faf722442bf61a5a5ed34ce2a100cc98f9232562  data/AREA000F.BIF
@@ -1588,8 +1758,10 @@ sha1sums: |
   658f4a53edf022ecbfa9d945467776e2ce8c83ae  data/Areas.bif
   6dea4539081d4499da0e8034097264cfa3eada98  data/CHAANIM.bif
   8f897173e2f58a8a4986337209c01146d937ba05  data/CHASound.bif
+  ea7dd36bd1cfc85596fb3371740b207a57286777  data/CHASound.bif?fr
   4cad0a5d18da01f1b9afa8258dfa45f28da65556  data/CREAnim.bif
   abe49c1ee5f444ee2967d80e4ccbf59204a8ae36  data/CRESound.BIF
+  da7412eb73d9cebb3f976ba6c5e7722c93466310  data/CRESound.bif?fr
   c95b4ad8d2bf505aebc974f076c62c83ac860fba  data/Creature.bif
   27d73c2b5b95cc188d1a4003f15286fb8dcd3569  data/Default.bif
   d2febf9cf9dad98f77fd25424db1b5f989e59ff5  data/Dialog.bif
@@ -1601,17 +1773,25 @@ sha1sums: |
   74b29a886f581610d23a5cb99e84c5bd587eed82  data/MPCREANM.bif
   9e7077eca01ff674109d95205cf8de805252ae3f  data/MPGUI.bif
   555592ac70016dce7dc2834e9f2fe45b8b4427a0  data/MPSounds.bif
+  e36d38401c0fabdaba4d63e31c8cb1d3cdadde68  data/MPSounds.bif?fr
   4960647171d9931f86a3376ccaf7cbf813c33553  data/NPCSound.bif
+  79c7b784cdffd86bb9e5692639c4931831cdf3e1  data/NPCSound.bif?fr
   d061f58bd2b2a7845b15d57ec3b3e0404d8b41b6  data/OBJANIM.bif
   2833f781c8f1a6af7e73dd224723cd1f05998873  data/RndEncnt.BIF
   af01189d2eaf7ab1a66efef6e07a2f8183ff5ec2  data/SFXSound.bif
   6cde750f035e201bb5a95632a6c650d75caa17db  data/Spells.bif
   0b6badeb145371c7a15a0353d1dfdbdc65b835ee  data/scripts.bif
   681d6cb45cd38defd3a91934034bb55be502d92e  dialog.tlk
+  29863bca9441e305f4b0d8e57589bd631a10e886  dialog.tlk?fr
+  02bc33e89edac4d8e0aa0885678310beffdeb758  dialogF.tlk
   36082be29898dbfafa26f06f09f8daf6ea314a88  movies/MOVIECD1.BIF
+  c75aa58a84d579f074e24543cba408cc949db651  movies/MOVIECD1.BIF?fr
   b41581bb43d3ec5df0a614a85d18cce1fcc0c1de  movies/MOVIECD2.BIF
+  5383eaa2e4c825f74b039f022035a1ed5e9e9a63  movies/MOVIECD2.BIF?fr
   fe1e386ba3c90c4a5dde010ebffe265ae91183af  movies/MOVIECD3.BIF
+  6405f6eebbf5092108b1079aa0f6323df1b287b7  movies/MOVIECD3.BIF?fr
   3f05e8895749c2ad3a1e939e93c245d4eba57dc4  movies/MOVIECD4.BIF
+  8c3ce7c3a33c66d779b18e4be3e3f7c064f6a706  movies/MOVIECD4.BIF?fr
   af8ea33a303c7deace1f90436399dc91341beb08  movies/MOVIECD5.BIF
   77ba0b81a7d830ee4d32e5b12a8f174f563ffb5a  movies/MOVIES.BIF
   82f7468f992771014fec4b24a99ef8b44243274b  movies/MovieCD6.bif
@@ -1623,10 +1803,114 @@ sha1sums: |
   2d0c3d821b426caba088f8e143f692e145921916  readme_totsc.txt
   748712fb9565db4091022ac96778ba827c72b640  readme_patch.txt
   9bbbd95ea69603f499205f191935bc0581523067  End User License Agreement.txt
-  ad11a8fa92d8a29ca62c8b22aa8533fdb7ee90fe french/MANUAL.PDF
-  6a37d472c3c67cea59b41667dfcadb4b0e5a687b french/MANUAL_addon.PDF
-  6bc94063b055e2bf28c1fee9599e1d87de81bc90 french/Readme.txt
-  9a16c45fb7aed00bc038958b8f7d4433d240436e french/Readme_totsc.txt
+  84343266d387f66eaf12885a2386bffb16a4a1bf  Override/ERROR01.wav
+  915a7a05c9a139e8a6f3b414225ebe99136b96bf  Override/ERROR02.wav
+  a23bd11ebba0499380afa2e2b18534d3acdf5858  Override/ERROR03.wav
+  9177c320ff69a96c382a58331cf74832b589b891  Override/ERROR04.wav
+  6f463f3c88a50a24fbe0f2c91db32a2d538f6803  Override/ERROR05.wav
+  1d161ac31145e4a8e05030c1850ba21e587b4848  Override/ERROR06.wav
+  3ec1c4c536d506942463cea8b7742e4a88222a5e  Override/ERROR07.wav
+  277e8a53547cb1561d688ecab2b2e06191c1d2ba  Override/ERROR08.wav
+  a05ef80d788bc4b604e6206703f28f4de48ac9ef  Override/ERROR09.wav
+  0a6d330dfefcd072723b747f35380ba1e11e4613  Override/ERROR10.wav
+  7c90dd0055e196a4fbba9a632592086aa2147b24  Override/ERROR11.wav
+  98979e9ad9749a93645c237ad7a27b488c6d5a44  Override/ERROR12.wav
+  27d515dc7dc710ad0999bbcfe6698001298c11b6  Override/ERROR13.wav
+  d0a0e3b45e35c1a2fbe1fe6a4ea6ac5bed2bce27  Override/ERROR14.wav
+  5ff767ca1814aa29af8cdf027895874de201d624  Override/ERROR15.wav
+  b1ff4a4627dc1e8ea6d6e3e7b16ae48966407ea8  Override/ERROR16.wav
+  a5a7f772f30abb7db3aa29921ff9bb067372f3cb  Override/ERROR17.wav
+  409dc01ad6e0b4c0628e5236379d4dfb16dfbf97  Override/ERROR18.wav
+  e255b1219f31d2ba6b2c41c961c2b1191ad6e6fb  Override/INTRO01.wav
+  e255b1219f31d2ba6b2c41c961c2b1191ad6e6fb  Override/INTRO01F.wav
+  7ccdd1a5ae4dab3727446fb846a3b75c7633de0b  Override/INTRO02.wav
+  7ccdd1a5ae4dab3727446fb846a3b75c7633de0b  Override/INTRO02F.wav
+  be2160dde28a6bd21125a0376b8ee53288dd1dfb  Override/INTRO03.wav
+  00f5a203d14fad97e1324305dedcb4e8542c1900  Override/INTROADD.WAV
+  513d853c9b89c6e0da07e9f81d31e66eae7ca158  Override/TSCNA01.WAV
+  25d2f1dfc9f10c986e16429c7e17ce26e9d80868  Override/TSCNA02.WAV
+  7ecd2bf87e58ed7543c5ed847168b243635b692b  Sounds/Homme1a.wav
+  b4f09a9997c4ef46098836f0ae0e9226deeee8d6  Sounds/Homme1b.wav
+  2fe3a993399c72d95293c729a87116bd1f11bcb1  Sounds/Homme1c.wav
+  9c27d9e23b3c0eca8ee7309ed5c8f0d43250c700  Sounds/Homme1d.wav
+  6748e073a16e7f8bf28627e44c504a9f88a6a756  Sounds/Homme1e.wav
+  fcd8de7bf9c7282c049d6aee3501565a9bb49cf3  Sounds/Homme1f.wav
+  1912b73cea65e944da91f7d506e652c5e7305b5e  Sounds/Homme1g.wav
+  d9d307c7b6d19f2734c380c53d0b66e4ef2c7a34  Sounds/Homme1h.wav
+  ea4792753b91c377a185de78f442c5ac24bab4f7  Sounds/Homme1i.wav
+  760b36002ec453261549375485593816ad5481d6  Sounds/Homme1j.wav
+  791691a22cb836f69167bebefc8fc2269c440b6c  Sounds/Homme1k.wav
+  f09da1ebb05474d1b937ee112f6ef7e8d4fd56f7  Sounds/Homme1l.wav
+  bfcb189f19f82a59d8b2814c6e6a9a36e8b8a59b  Sounds/Homme1m.wav
+  1338357862d206e4fab23d5cfc2f949c558f8f91  Sounds/Homme2a.wav
+  af002778c73bf3448bff79a78a0b1275060164df  Sounds/Homme2b.wav
+  57b4df8ddb49321eaac26b048bf73258cd349b6f  Sounds/Homme2c.wav
+  ffa0a60974ebd5aacaf928543720e3586765e282  Sounds/Homme2d.wav
+  b0d84ef2f479d7ae31aad3fc75e0610827d8d06f  Sounds/Homme2e.wav
+  9860b870fc4ec01803cbec8f25e3849e80d689f7  Sounds/Homme2f.wav
+  92f7f7ef5397472819c29e6e93dfcf40ce3f02a0  Sounds/Homme2g.wav
+  08e8674a1e573184d3f55a8fcef6624ca19bb22f  Sounds/Homme2h.wav
+  734a9785ed04ae7fe71e68115512c68d1d714707  Sounds/Homme2i.wav
+  7668fb8eed93c3d32db73b4a8b7707bd8be4780a  Sounds/Homme2j.wav
+  ed93e083cc43bd27bad5f80818cb42fa7c63736c  Sounds/Homme2k.wav
+  22383421cb60551844037c4347b4f5ae78a8fbb0  Sounds/Homme2l.wav
+  33704ee878be695b25f60663df99e7b75aff3ae9  Sounds/Homme2m.wav
+  2c3e01efab69c5b2f642aa2894ea618c2f6644a3  Sounds/Homme3a.wav
+  46ca3a454358cc5151fa81e27d6b0245f705650d  Sounds/Homme3b.wav
+  5fd73d5fe50cbc85946e0404f49728557351713e  Sounds/Homme3c.wav
+  32cbfa4aed01afb4a3589976b99f2e12bd8660e5  Sounds/Homme3d.wav
+  d3035f27c1cd3bf13efaafd4499da5f5fd90a2cc  Sounds/Homme3e.wav
+  ec169b2416fb1bb4b3374fdb50fd4709648faec9  Sounds/Homme3f.wav
+  0c7de7b57a916166d4625f2610c6365aafd82fc4  Sounds/Homme3g.wav
+  16fdc4d5cd26b889f210e132beea8910165336d8  Sounds/Homme3h.wav
+  8f517723d1f29b8c704ceca80497664e58001d6a  Sounds/Homme3i.wav
+  5809223b655fc9114d19136abc3117d5243b935c  Sounds/Homme3j.wav
+  348db289afd21ecf7e83b38e6a61aa63b280f0ab  Sounds/Homme3k.wav
+  35bbf516dbe40650fa31a2cef833426faf5226f4  Sounds/Homme3l.wav
+  1b126dcbb415d3d2de1f7eccb7e6d79d8f477ca5  Sounds/Homme3m.wav
+  f7b38adf104f58648dc251b4c7c93700ed93a5d0  Sounds/femme1a.wav
+  d1a4bd22a3cea8586720184d3a74984f038295d0  Sounds/femme1b.wav
+  f9ca4f8482b2d25650ecbe0ffbd9e23c981b0af1  Sounds/femme1c.wav
+  0b00f749ff01003da2499da1e7e13cd8ee5e1e45  Sounds/femme1d.wav
+  685604d3f18a95845df4356746e4aaff12c75d20  Sounds/femme1e.wav
+  9c46e950df0c48b0a0a2964e66f403617f5c4880  Sounds/femme1f.wav
+  2b333199fbfe37366dd23bd6514bdba6b579875a  Sounds/femme1g.wav
+  8947ebcfdd79544021159ddcf4832ae5a81f0a60  Sounds/femme1h.wav
+  f2fc0c339788aff5111915f0dda72ffb22c8b03e  Sounds/femme1i.wav
+  e4cf98ac82d823ca584acffdea4082b4b3437617  Sounds/femme1j.wav
+  8818584b94a97232ad7d21e502b3a27f550ba40e  Sounds/femme1k.wav
+  05868738747f0636675defefd90919152e8a3734  Sounds/femme1l.wav
+  dd314bda0265fe4a6db538df051d397ad9c69ef8  Sounds/femme1m.wav
+  3cdfe9f42327dd2da29ef52d4933a097c18eb61d  Sounds/femme2a.wav
+  2177d5bf47cd42b3238b98f87552b485b6394d84  Sounds/femme2b.wav
+  c560e439fe67e99bf2ac30d2c1460cebd91150cd  Sounds/femme2c.wav
+  a8bd45448564eadea16fba3eaadad6fa26bf7afb  Sounds/femme2d.wav
+  6414903c77ef14e51792dc43a0bb2e491aed2fec  Sounds/femme2e.wav
+  a8a8062f38af190657a2895d81bf84fb09920971  Sounds/femme2f.wav
+  532913a1625f1a173142e7b5ab7bddcf46211c95  Sounds/femme2g.wav
+  4d2f6d37a5452e5eb67b0f37e5d232477987cc86  Sounds/femme2h.wav
+  5a64dd342034108acec894da630b1db2f7b72476  Sounds/femme2i.wav
+  f325f3c47670ab9becd9a4b10e38e3c6bf2635b2  Sounds/femme2j.wav
+  85557b9e534a52a5d26f8a788b72ea433e6a0d45  Sounds/femme2k.wav
+  7b68db7e6b44fb8606eda64f88f52fb97c84f264  Sounds/femme2l.wav
+  8fbe4fe64812f32be6e42359e4e901a573d40c4b  Sounds/femme2m.wav
+  af6fd7cd88f389259e0b9661ab22fda41ba8c79a  Sounds/femme3a.wav
+  ef8cd21c43831d27a0af920c24498cae401e58c6  Sounds/femme3b.wav
+  0abbadab5c6f7ba29edfbc6a82ca6ca198b171dd  Sounds/femme3c.wav
+  ced0e99532804e32d760eeaafa29403c2ec7a68f  Sounds/femme3d.wav
+  abd0d5d73799dc8eeeb0f7b70f5681108813bba0  Sounds/femme3e.wav
+  04d491d8a9f3fd837f70dfef11fd902d90b870e1  Sounds/femme3f.wav
+  b717aa1ffdfd20737021826de2ee50f8c6ffe2d1  Sounds/femme3g.wav
+  7853f663ff65da4ab62d3adf3e909d85c3fdf678  Sounds/femme3h.wav
+  9435814a6b4e9933d02e48640b7b8e47559aec29  Sounds/femme3i.wav
+  ea0547931153d59b37e0ae81d38bfbb6767444de  Sounds/femme3j.wav
+  380ea6541cc930351e23f568964ba94903e1ff35  Sounds/femme3k.wav
+  94e2361b344a4a764cc0e956a5bf14be02e79370  Sounds/femme3l.wav
+  8348f53fa12a0739ac072830da7c538b4e16e399  Sounds/femme3m.wav
+  ad11a8fa92d8a29ca62c8b22aa8533fdb7ee90fe MANUAL.PDF?fr
+  6a37d472c3c67cea59b41667dfcadb4b0e5a687b MANUAL_addon.PDF?fr
+  6bc94063b055e2bf28c1fee9599e1d87de81bc90 Readme.txt?fr
+  9a16c45fb7aed00bc038958b8f7d4433d240436e Readme_totsc.txt?fr
   53c7d599abfdb943f32beabc158cfcff6254bd46 german/Manual.doc
   c48dee89839630ad2cd0f0691b5fbb08dcc0a93c german/Readme.txt
   408922fb7c230f5447f0550b1fde07127191bf53 german/Readme_totsc.txt
@@ -1642,6 +1926,7 @@ sha1sums: |
 
 sha256sums: |
   64f5b2274bd0ffc2fdfa307444ac3a8b6e21774341d947c8bc75a2bc9f25a5dd baldur_s_gate_the_original_saga_gog_3_23532.sh
+  c1bd07101fdb9e4091abf13a0ab017068701596dceee5ca3a59ade7e942c5dbc baldur_s_gate_the_original_saga_french_gog_3_23532.sh
   58802999ea28d3c905a6b859c0be34113bf8c41638d855b7eeb2205349d4d387 setup_baldurs_gate_2.0.0.20.exe
 ...
 # vim:set sw=2 sts=2 et:
