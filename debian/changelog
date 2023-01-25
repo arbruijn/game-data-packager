@@ -9,12 +9,15 @@ game-data-packager (71) UNRELEASED; urgency=medium
     - Planescape Torment: French language [Sébastien Noel]
   * Bug fixes:
     - Baldur's Gate 2: Make baldur.ini optional [Sébastien Noel]
+    - Broken Sword 1, Broken Sword 2, Longest Journey, Myst:
+      Fix upgrade path when repacking an old installed package from
+      before we had multilingual support [smcv]
     - Quake 2: Fix expansion version numbering [Sébastien Noel]
   * Internal changes:
     - Baldur's Gate 1: Lower-case filenames of non-English documentation
       [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 25 Jan 2023 11:09:59 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 25 Jan 2023 12:32:21 +0000
 
 game-data-packager (70) unstable; urgency=medium
 
