@@ -1,6 +1,23 @@
+game-data-packager (71) UNRELEASED; urgency=medium
+
+  * New games:
+    - Quadrilateral Cowboy [James Addison]
+  * New versions:
+    - Baldur's Gate 1: French language [Sébastien Noel]
+    - Baldur's Gate 2: French language [Sébastien Noel]
+    - Blade Runner: French language [Sébastien Noel]
+    - Planescape Torment: French language [Sébastien Noel]
+  * Bug fixes:
+    - Baldur's Gate 2: Make baldur.ini optional [Sébastien Noel]
+    - Quake 2: Fix expansion version numbering [Sébastien Noel]
+  * Internal changes:
+    - Baldur's Gate 1: Lower-case filenames of non-English documentation
+      [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 25 Jan 2023 11:09:59 +0000
+
 game-data-packager (70) unstable; urgency=medium
 
-  [ Simon McVittie ]
   * New games:
     - Duke Nukem 1 [adetiste]
     - Fascination [adetiste]
