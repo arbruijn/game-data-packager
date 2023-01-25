@@ -1,4 +1,4 @@
-game-data-packager (71) UNRELEASED; urgency=medium
+game-data-packager (71) unstable; urgency=medium
 
   * New games:
     - Quadrilateral Cowboy [James Addison]
@@ -17,7 +17,7 @@ game-data-packager (71) UNRELEASED; urgency=medium
     - Baldur's Gate 1: Lower-case filenames of non-English documentation
       [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 25 Jan 2023 12:32:21 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 25 Jan 2023 12:34:37 +0000
 
 game-data-packager (70) unstable; urgency=medium
 
