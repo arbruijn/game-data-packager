@@ -6,10 +6,15 @@ gameid: sword2
 wiki: Broken_Sword_2
 disks: 2
 franchise: Broken Sword
+try_repack_from:
+  - /usr/share/games/brokensword2
+  - /usr/share/games/brokensword2-demo
 
 packages:
   brokensword2-demo-en-data:
     demo_for: brokensword2-en-data
+    provides: brokensword2-demo-data
+    replaces: brokensword2-demo-data
     gameid: sword2demo
     install:
     - demo
@@ -18,6 +23,7 @@ packages:
 
   brokensword2-en-data:
     provides: brokensword2-data
+    replaces: brokensword2-data
     steam:
       id: 33600
       path: common/Broken Sword 2/Original

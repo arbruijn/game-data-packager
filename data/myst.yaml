@@ -5,10 +5,13 @@ copyright: "\u00a9 1993 Brøderbund"
 plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Myst
+try_repack_from:
+  - /usr/share/games/myst-masterpiece
 
 packages:
   myst-masterpiece-en-data:
     provides: myst-masterpiece-data
+    replaces: myst-masterpiece-data
     longname: Myst Masterpiece Edition
     copyright: "\u00a9 2000 Brøderbund"
     gameid: myst

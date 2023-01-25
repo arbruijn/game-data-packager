@@ -7,10 +7,13 @@ gameid: stark:tlj
 wiki: The_Longest_Journey
 gog:
   url: the_longest_journey
+try_repack_from:
+  - /usr/share/games/longest-journey
 
 packages:
   longest-journey-en-data:
     provides: longest-journey-data
+    replaces: longest-journey-data
     doc:
       - fonts/fonts.txt
       - manual.pdf

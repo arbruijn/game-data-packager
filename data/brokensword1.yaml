@@ -6,6 +6,8 @@ gameid: sword1
 wiki: Broken_Sword_1
 disks: 2
 franchise: Broken Sword
+try_repack_from:
+  - /usr/share/games/brokensword1
 
 # http://wiki.scummvm.org/index.php/Datafiles#Broken_Sword:_The_Shadow_of_the_Templars
 
@@ -21,6 +23,7 @@ packages:
     url_misc: http://www.mastertronic.com/product/broken-sword-trilogy-download
     langs: [en,cz,de,es,fr,it]
     provides: brokensword1-data
+    replaces: brokensword1-data
     depends:
     - brokensword1-music
     symlinks:
