@@ -251,7 +251,12 @@ Finally, it might be worth considering the following
      the DFSG.  gdp could generate the icon file at run-time in some
      cases.
 
-### Step 3: advanced
+### Step 3: include the game in the build
+
+Add the name of your game to the `data/meson.build` file.  game-data-packager
+will attempt to read game data packaging information from `data/<name>.yaml`.
+
+### Step 4: advanced
 
 You can write a Python plugin in `game_data_packager/games/SHORTNAME.py`
 if you need to implement different command-line parsing or behaviour.
