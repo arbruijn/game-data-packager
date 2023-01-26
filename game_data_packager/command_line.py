@@ -19,7 +19,7 @@ from .game import (load_games)
 from .packaging import (get_packaging_system)
 from .paths import (DATADIR)
 from .util import (human_size)
-from .version import (FORMAT, DISTRO)
+from .version import (FORMAT, DISTRO, GAME_PACKAGE_VERSION)
 
 logger = logging.getLogger(__name__)
 
@@ -77,6 +77,14 @@ def run_command_line():
             description='Package game files.',
             add_help=False,
             argument_default=argparse.SUPPRESS)
+
+    class VersionAction(argparse.Action):
+        def __call__(self, parser, namespace, values, option_string=None):
+            print(GAME_PACKAGE_VERSION)
+            exit(0)
+
+    base_parser.add_argument('--version', action=VersionAction, nargs=0,
+            help='diplay version and exit')
 
     group = base_parser.add_mutually_exclusive_group()
     group.add_argument('--verbose', action='store_true',
