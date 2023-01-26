@@ -11,14 +11,24 @@ packages:
       id: 240440
       path: "common/quadrilateralcowboy"
     install:
-      - base data
+      - pak000.pk4
 
-groups:
-  base data:
-    group_members: |
-      225483897 d526de945fbe9da923a6f09b7123a36d pak000.pk4
+files:
+  pak000.pk4:
+    alternatives:
+      - pak000.pk4?humbleindiebundle
+      - pak000.pk4?steam
 
-sha1sums: |
-  839cdfdbd5410998927b30d4f1de0d17bcca14a5  base/pak000.pk4
-sha256sums: |
-  0e2027a52557753476f6c802d70f3c32b2b56b79779c1555ef73b61e63b1d705 pak000.pk4
+  pak000.pk4?humbleindiebundle:
+    size: 225483897
+    md5: d526de945fbe9da923a6f09b7123a36d
+    sha1: 839cdfdbd5410998927b30d4f1de0d17bcca14a5
+    sha256: 0e2027a52557753476f6c802d70f3c32b2b56b79779c1555ef73b61e63b1d705
+    sha512: ec928f3606e0c91228d6995f365b001021348ae75147b0fa066fade4eb927e1e3c0421bed8392c1f5f14183adf04fafe314fc7cd5690ea1c9bf4dcd2ab30681d
+
+  pak000.pk4?steam:
+    size: 225483244
+    md5: 53a70756c87ff2c1345805d27ca79dfc
+    sha1: 75ac507487b3939e20122caa3d989c530631501a
+    sha256: 2de0b59ae03297eb41f0e0acc79b79a01160b1a926d5699012169102e34b7627
+    sha512: 853794b2486992d00a55688627a9a0668a18f2b6c681003faaa81c525d260f9d588d1a2d16f4b232bd8552336f4068c5ab9d6ab2726ed8658b499350644762d4
