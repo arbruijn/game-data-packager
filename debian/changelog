@@ -1,7 +1,14 @@
-game-data-packager (71) unstable; urgency=medium
+game-data-packager (72) UNRELEASED; urgency=medium
 
   * New games:
-    - Quadrilateral Cowboy [James Addison]
+    - Quadrilateral Cowboy, list both 'Humble Indie Bundle' and
+      'Steam' distribution variants [James Addison]
+      (The v71 changelog entry about this was erroneous.)
+
+ -- Alexandre Detiste <alexandre.detiste@gmail.com>  Thu, 26 Jan 2023 22:31:40 +0100
+
+game-data-packager (71) unstable; urgency=medium
+
   * New versions:
     - Baldur's Gate 1: French language [Sébastien Noel]
     - Baldur's Gate 2: French language [Sébastien Noel]
