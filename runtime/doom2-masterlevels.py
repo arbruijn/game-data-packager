@@ -67,6 +67,8 @@ except (ImportError,ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
     if which('zenity'):
        subprocess.call(['zenity', '--error', '--title=Doom 2 Master Levels', '--text', message])
+    elif which('yad'):
+       subprocess.call(['yad', '--error', '--title=Doom 2 Master Levels', '--text', message])
     elif which('kdialog'):
         subprocess.call(['kdialog', '--error', message, '--title=Doom 2 Master Levels'])
     elif which('xmessage'):
