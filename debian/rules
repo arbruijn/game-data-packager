@@ -8,7 +8,7 @@ include /usr/share/dpkg/pkg-info.mk
 
 %:
 	mkdir -p $(HOME)
-	dh $@ --with python3,bash-completion --buildsystem=meson
+	dh $@ --with python3,bash-completion,cruft --buildsystem=meson
 
 # Redirect Inkscape log files, etc. to a temporary directory
 export HOME = $(CURDIR)/debian/temp-home

@@ -2,8 +2,6 @@
 
 set -e
 
-#DEBHELPER#
-
 if [ "$1" = "purge" ] ; then
     # Lock account on purge
     if [ -f /etc/shadow ]; then
@@ -11,6 +9,10 @@ if [ "$1" = "purge" ] ; then
     else
         usermod -L Debian-quake3
     fi
-    rm -r /var/games/quake3-server
+fi
+
+#DEBHELPER#
+
+if [ "$1" = "purge" ] ; then
     rmdir --ignore-fail-on-non-empty /var/games
 fi

@@ -13,6 +13,7 @@ Build-Depends:
  dbus-daemon,
  debhelper-compat (= 13),
  dh-apparmor,
+ dh-cruft,
  dh-python,
  imagemagick,
  inkscape (>= 1.0~),
