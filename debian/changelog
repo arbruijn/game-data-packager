@@ -1,11 +1,18 @@
 game-data-packager (72) UNRELEASED; urgency=medium
 
   * New games:
-    - Quadrilateral Cowboy, list both 'Humble Indie Bundle' and
+    - Quadrilateral Cowboy, with 'Humble Indie Bundle' and
       'Steam' distribution variants [James Addison]
-      (The v71 changelog entry about this was erroneous.)
+      (This was intended to be included in v71, but did not work as
+      intended in that version.)
+  * New features:
+    - Add '--version' command line switch [adetiste]
+  * Internal changes:
+    - tests: Assert that all games in data/*.yaml were included in the
+      build [smcv]
+    - tests: Silence some warnings with recent Meson versions [smcv]
 
- -- Alexandre Detiste <alexandre.detiste@gmail.com>  Thu, 26 Jan 2023 22:31:40 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 28 Jan 2023 12:35:45 +0000
 
 game-data-packager (71) unstable; urgency=medium
 
