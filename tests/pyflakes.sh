@@ -2,6 +2,8 @@
 # Copyright © 2022 Simon McVittie
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+echo "TAP version 13"
+
 if command -v pyflakes3 >/dev/null; then
     pyflakes=pyflakes3
 elif command -v pyflakes3k >/dev/null; then

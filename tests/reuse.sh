@@ -2,6 +2,8 @@
 # Copyright © 2022 Simon McVittie
 # SPDX-License-Identifier: FSFAP
 
+echo "TAP version 13"
+
 if ! command -v reuse >/dev/null; then
     echo "1..0 # SKIP reuse not found"
     exit 0

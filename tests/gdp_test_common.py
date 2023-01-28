@@ -19,6 +19,7 @@ def main():
         unittest.main(testRunner=runner)
     else:
         # You thought pycotap was a minimal TAP implementation?
+        print('TAP version 13')
         print('1..1')
         program = unittest.main(exit=False, verbosity=2)
         if program.result.wasSuccessful():
