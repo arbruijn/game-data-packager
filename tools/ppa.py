@@ -16,6 +16,14 @@ import distro_info
 GDP = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BASE = os.path.dirname(GDP)
 
+# Support for DebHelper and DH-Cruft
+DH_VERSIONS = {
+    'xenial': (9, False),
+    'jammy': (13, False),
+    'kinetic': (13, False),
+    'lunar': (13, True),
+}
+
 subprocess.check_call(['rm', '-rvf', 'ref.zip'],
                        cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
@@ -49,17 +57,25 @@ with open('debian/control', 'r') as compat:
             break
 
 for release in sorted(releases):
+    supported_dh = DH_VERSIONS.get(release, [current_debhelper, False])
+    supported_debhelper = supported_dh[0]
+    supported_dh_cruft = supported_dh[1]
+    backported = set()
 
-    supported_debhelper = {
-            'xenial': 9,
-            }.get(release, current_debhelper)
-    BACKPORT = supported_debhelper < current_debhelper
-
-    if BACKPORT:
+    if supported_debhelper < current_debhelper:
+        backported.add('control')
         build_dep = 'debhelper-compat ( = %d)' %  supported_debhelper
         subprocess.check_call(['sed', '-i',
                                's/\ *debhelper-compat.*/ ' + build_dep + ',/',
                                'debian/control'],
+                              cwd = GDP)
+
+    if not supported_dh_cruft:
+        backported.add('control')
+        backported.add('rules')
+        subprocess.check_call(['sed', '-i', '/dh-cruft/d', 'debian/control'],
+                              cwd = GDP)
+        subprocess.check_call(['sed', '-i', 's/,cruft//', 'debian/rules'],
                               cwd = GDP)
 
     snapshot = str(cl.version) + '~' + build_number + release
@@ -76,10 +92,10 @@ for release in sorted(releases):
 
     subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                           cwd = GDP)
-    if BACKPORT:
-        subprocess.check_call(['git', 'checkout', 'debian/control'],
-                               cwd = GDP)
 
+    for item in backported:
+        subprocess.check_call(['git', 'checkout', 'debian/' + item],
+                               cwd = GDP)
     for file in ('.tar.xz',
                  '.dsc',
                  '_source.build',
