@@ -84,7 +84,7 @@ def run_command_line():
             exit(0)
 
     base_parser.add_argument('--version', action=VersionAction, nargs=0,
-            help='diplay version and exit')
+            help='display version and exit')
 
     group = base_parser.add_mutually_exclusive_group()
     group.add_argument('--verbose', action='store_true',
