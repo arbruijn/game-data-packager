@@ -109,9 +109,7 @@ files:
     - patch 1.4 to 1.5 - data
 
   ETQW-client-1.5-full.x86.run:
-    download:
-      gentoo-distfiles-mirrors:
-        path: .
+    download: https://cdn.splashdamage.com/downloads/games/etqw/ETQW-client-1.5-full.x86.run
     unpack:
       format: zip
     provides:
@@ -128,9 +126,9 @@ files:
     - patch 1.5 Punkbuster licenses
 
   ETQW-client-1.4-1.5-update.x86.run:
+    download: https://cdn.splashdamage.com/downloads/games/etqw/ETQW-client-1.4-1.5-update.x86.run
     unpack:
       format: zip
-    download: ftp://62.8.228.162/pub/games/etqw/ETQW-client-1.4-1.5-update.x86.run
     provides:
     - patch 1.4 to 1.5 - data
     - patch 1.4 to 1.5 - korean
@@ -368,4 +366,9 @@ sha1sums: |
   #8b825b8d91820ca105e44e611b8e978e0d4dc071  libjpeg.so.62
   #3eddb41550b9688a616af161700a7b263ba22ddc  libstdc++.so.6
   #a286553bebb40e4a90903828b339026c1b7f073f  sdl.1.2.12.patch
+
+sha256sums: |
+  60c394c4517b030f727d57e8cda4006b58b32c276544a1342dc7601eecd967f4  ETQW-client-1.4-1.5-update.x86.run
+  827395c5ad7bff36a8456f7f210ab43b8cc2b0d18e9f366d15ff4f11eacfc4c5  ETQW-client-1.5-full.x86.run
+
 ...
