@@ -7,12 +7,19 @@ game-data-packager (72) UNRELEASED; urgency=medium
       intended in that version.)
   * New features:
     - Add '--version' command line switch [adetiste]
+  * Bug fixes:
+    - etqw: Download from Splash Damage's CDN instead of Gentoo mirrors
+      (Closes: #1030172) [smcv]
+    - rtcw: Drop download URLs for files that are no longer mirrored [smcv]
+    - Clean up various other mirror lists [smcv]
+  * Debian packaging:
+    - Use dh_cruft to clean up leftover files [adetiste]
   * Internal changes:
     - tests: Assert that all games in data/*.yaml were included in the
       build [smcv]
     - tests: Silence some warnings with recent Meson versions [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sat, 28 Jan 2023 12:35:45 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 31 Jan 2023 23:56:34 +0000
 
 game-data-packager (71) unstable; urgency=medium
 
