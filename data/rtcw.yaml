@@ -232,28 +232,6 @@ files:
     unpack:
       format: zip
 
-  # as found on the "Edición especial"
-  main/sp_pak3.pk3?de:
-    download:
-      spear-of-destiny-mirrors:
-        path: .
-        name: sp_pak3.pk3.GM
-  main/sp_pak3.pk3?es:
-    download:
-      spear-of-destiny-mirrors:
-        path: .
-        name: sp_pak3.pk3.SP
-  main/sp_pak3.pk3?fr:
-    download:
-      spear-of-destiny-mirrors:
-        path: .
-        name: sp_pak3.pk3.FR
-  main/sp_pak3.pk3?it:
-    download:
-      spear-of-destiny-mirrors:
-        path: .
-        name: sp_pak3.pk3.IT
-
   wolf-linux-1.4-full.x86.run:
     download:
       rtcw-mirrors:
