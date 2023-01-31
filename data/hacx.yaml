@@ -26,8 +26,6 @@ packages:
 files:
   hacx12.zip:
     download:
-      hacx-mirrors:
-        path: .
       idgames-mirrors:
         path: themes/hacx
     unpack:

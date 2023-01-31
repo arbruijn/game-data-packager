@@ -10,7 +10,6 @@ install_data(
   '3drealms-mirrors',
   'apogee-mirrors',
   'gentoo-distfiles-mirrors',
-  'hacx-mirrors',
   'idgames-mirrors',
   'idstuff-mirrors',
   'lgeneral-mirrors',
