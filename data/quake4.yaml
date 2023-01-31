@@ -149,10 +149,6 @@ files:
     download:
       idstuff-mirrors:
         path: quake4/linux
-      gentoo-distfiles-mirrors:
-        path: .
-      freebsd-ports-distfiles-mirrors:
-        path: .
     unpack:
       format: tar.gz
       skip: 8750

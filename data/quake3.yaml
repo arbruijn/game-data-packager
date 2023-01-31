@@ -297,14 +297,8 @@ files:
     size: 30923961
     distinctive_size: true
     download:
-      quake3-mirrors:
-        path: .
       idstuff-mirrors:
         path: quake3/linux
-      gentoo-distfiles-mirrors:
-        path: .
-      freebsd-ports-distfiles-mirrors:
-        path: .
     provides:
       - patch pk3s
     md5: c71fdddccb20e8fc393d846e9c61d685
@@ -320,14 +314,8 @@ files:
       skip: 5468
     distinctive_size: true
     download:
-      quake3-mirrors:
-        path: .
       idstuff-mirrors:
         path: quake3/linux
-      gentoo-distfiles-mirrors:
-        path: .
-      freebsd-ports-distfiles-mirrors:
-        path: .
     provides:
     - common documentation
 

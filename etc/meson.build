@@ -16,7 +16,6 @@ install_data(
   'idstuff-mirrors',
   'lgeneral-mirrors',
   'oldunreal-mirrors',
-  'quake3-mirrors',
   'rtcw-mirrors',
   'spear-of-destiny-mirrors',
   'theme-hospital-mirrors',
