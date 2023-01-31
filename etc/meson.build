@@ -9,7 +9,6 @@ install_data(
 install_data(
   '3drealms-mirrors',
   'apogee-mirrors',
-  'freebsd-ports-distfiles-mirrors',
   'gentoo-distfiles-mirrors',
   'hacx-mirrors',
   'idgames-mirrors',
