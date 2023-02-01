@@ -151,21 +151,14 @@ class DebPackaging(PackagingSystem):
         current_ver = current_ver.split('|')[1].strip()
         return current_ver
 
-    def install_packages(self, debs, method=None, gain_root='su'):
+    def install_packages(self, debs, method='apt', gain_root='su'):
         if method and method not in (
                 'apt', 'dpkg',
                 'gdebi', 'gdebi-gtk', 'gdebi-kde',
                 ):
-            logger.warning(('Unknown installation method %r, using apt or ' +
-                'dpkg instead') % method)
+            logger.warning(('Unknown installation method %r, using apt ' +
+                'instead') % method)
             method = None
-
-        if not method:
-            apt_ver = self.current_version('apt')
-            if Version(apt_ver.strip()) >= Version('1.1~0'):
-                method = 'apt'
-            else:
-                method = 'dpkg'
 
         if method == 'apt':
             run_as_root(['apt-get', 'install', '--install-recommends'] +
