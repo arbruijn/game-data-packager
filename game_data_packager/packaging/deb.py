@@ -158,7 +158,7 @@ class DebPackaging(PackagingSystem):
                 ):
             logger.warning(('Unknown installation method %r, using apt ' +
                 'instead') % method)
-            method = None
+            method = 'apt'
 
         if method == 'apt':
             run_as_root(['apt-get', 'install', '--install-recommends'] +
