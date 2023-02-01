@@ -75,6 +75,13 @@ except (ImportError,ValueError):
         subprocess.call(['xmessage', '-center', message])
     exit(message)
 
+
+setup_tools = {
+    'chocolate-doom': 'chocolate-doom-setup',
+    'crispy-doom': 'crispy-setup',
+    'woof': 'woof-setup',
+}
+
 # wad : (warp, longname,  'https://doomwiki.org/wiki/' + url)
 levels = {
     'attack.wad':   ( 1, 'Attack'                                 , 'MAP01:_Attack_(Master_Levels)'),
@@ -113,7 +120,8 @@ if os.path.islink('/etc/alternatives/doom'):
             alternatives.append(alternative)
 else:
     # not on Debian
-    for alternative in ('prboom-plus', 'prboom', 'chocolate-doom'):
+    for alternative in ('prboom-plus', 'prboom', 'chocolate-doom',
+                        'crispy-doom', 'woof', 'dsda-doom'):
         if which(alternative):
             alternatives.append(alternative)
 
@@ -267,6 +275,7 @@ class Launcher(Gtk.Application):
                 radiobutton.set_active(True)
                 self.select_engine(radiobutton)
 
+            # TODO: factorize these 3 stanzas & the 3 methods
             if os.path.basename(alternative) == 'chocolate-doom' and which('chocolate-doom-setup'):
                 self.button_conf = Gtk.Button(label="Configure")
                 radiogrid.attach(self.button_conf,1, i, 1, 1)
@@ -276,6 +285,11 @@ class Launcher(Gtk.Application):
                 self.button_conf = Gtk.Button(label="Configure")
                 radiogrid.attach(self.button_conf,1, i, 1, 1)
                 self.button_conf.connect("clicked", self.crispy_setup)
+
+            if os.path.basename(alternative) == 'woof' and which('woof-setup'):
+                self.button_conf = Gtk.Button(label="Configure")
+                radiogrid.attach(self.button_conf,1, i, 1, 1)
+                self.button_conf.connect("clicked", self.woof_setup)
 
             i += 1
 
@@ -343,6 +357,9 @@ class Launcher(Gtk.Application):
 
     def crispy_setup(self, event):
         subprocess.call(['crispy-setup'])
+
+    def woof_setup(self, event):
+        subprocess.call(['woof-setup'])
 
 if __name__ == "__main__":
     launcher = Launcher(application_id="net.debian.game_data_packager.doom2_masterlevels")

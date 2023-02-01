@@ -83,15 +83,21 @@ class DebPackaging(PackagingSystem):
             return (self.is_installed('chocolate-doom')
                  or self.is_installed('crispy-doom')
                  or self.is_installed('prboom-plus')
+                 or self.is_installed('dsda-doom')
                  or self.is_installed('doomsday'))
         if package == 'boom-engine':
             return (self.is_installed('prboom-plus')
+                 or self.is_installed('dsda-doom')
                  or self.is_installed('doomsday'))
         if package == 'heretic-engine':
-            return (self.is_installed('chocolate-heretic')
+            return (self.is_installed('chocolate-doom')
+                 or self.is_installed('crispy-doom')
+                 or self.is_installed('dsda-doom')
                  or self.is_installed('doomsday'))
         if package == 'hexen-engine':
             return (self.is_installed('chocolate-hexen')
+                 or self.is_installed('crispy-doom')
+                 or self.is_installed('dsda-doom')
                  or self.is_installed('doomsday'))
 
         if os.path.isdir(os.path.join('/usr/share/doc', package)):
