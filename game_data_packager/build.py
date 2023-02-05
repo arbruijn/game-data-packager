@@ -1195,6 +1195,20 @@ class PackagingTask(object):
                     with Umod(found_name) as unpacker:
                         self.consider_stream(found_name, unpacker, provider)
 
+                elif fmt == "xorriso":
+                    logger.debug('Extracting %r from %s',
+                            to_unpack, found_name)
+                    tmpdir = os.path.join(self.get_workdir(), 'tmp',
+                            provider_name + '.d')
+                    mkdir_p(tmpdir)
+                    check_call(['xorriso', '-osirrox', 'on', '-indev'] +
+                                [os.path.abspath(found_name), '-extract'] +
+                                list(to_unpack) + [tmpdir], cwd=tmpdir)
+                    # we have to make the files in the tempdir writable
+                    # otherwise the cleanup fails
+                    check_call(['chmod', '-R', '+w', tmpdir], cwd=tmpdir)
+                    self.consider_file_or_dir(tmpdir, provider=provider)                    
+
                 if wanted.name in self.found:
                     assert (self.file_status[wanted.name] ==
                             FillResult.COMPLETE)
