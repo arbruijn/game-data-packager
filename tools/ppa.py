@@ -72,10 +72,7 @@ for release in sorted(releases):
 
     if not supported_dh_cruft:
         backported.add('control')
-        backported.add('rules')
-        subprocess.check_call(['sed', '-i', '/dh-cruft/d', 'debian/control'],
-                              cwd = GDP)
-        subprocess.check_call(['sed', '-i', 's/,cruft//', 'debian/rules'],
+        subprocess.check_call(['sed', '-i', '/dh-sequence-cruft/d', 'debian/control'],
                               cwd = GDP)
 
     snapshot = str(cl.version) + '~' + build_number + release

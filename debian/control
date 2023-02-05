@@ -13,8 +13,8 @@ Build-Depends:
  dbus-daemon,
  debhelper-compat (= 13),
  dh-apparmor,
- dh-cruft,
- dh-python,
+ dh-sequence-cruft,
+ dh-sequence-python3,
  imagemagick,
  inkscape (>= 1.0~),
  meson (>= 0.56.0),
@@ -69,6 +69,7 @@ Suggests:
  vorbis-tools,
  xdelta,
  xdelta3,
+ xorriso,
 Breaks:
  game-data-packager-runtime (<< ${source:Version}),
 Architecture: all
