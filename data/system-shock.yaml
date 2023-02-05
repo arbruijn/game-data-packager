@@ -4,6 +4,13 @@ copyright: "\u00a9 1994 Looking Glass Technologies"
 genre: Action-adventure
 engine: shockolate
 
+# Note that there is no store page for System Shock: Classic on Steam
+# It is included as part of the purchase of System Shock: Enhanced Edition
+# https://store.steampowered.com/app/410710/System_Shock_Enhanced_Edition/
+steam:
+  id: 410700
+  path: common/SS1
+
 packages:
   system-shock-data:
     install:
@@ -11,6 +18,29 @@ packages:
       - CD-ROM assets
     doc:
       - manuals
+      - steam docs
+
+files:
+  systemshock.bin:
+    unpack:
+      #The ISO on Steam would not extract with unar or 7z
+      format: xorriso
+      unpack: ['/']
+    provides:
+    - CD-ROM assets
+
+  #The ISO on Steam had extra spaces in the name for these two files
+  sound/genmidi/ini-mt.xmi:
+    look_for:
+      - sound/genmidi/ini-mt.xmi
+      - 'ini-mt.xmi  '
+    install_as: sound/genmidi/ini-mt.xmi
+  sound/genmidi/ini-sc.xmi:
+    look_for:
+      - sound/genmidi/ini-sc.xmi
+      - 'ini-sc.xmi  '
+    install_as: sound/genmidi/ini-sc.xmi
+
 
 groups:
   CD-ROM assets: |
@@ -124,6 +154,9 @@ groups:
       405       d3f13895835100a4000c7a1ee249dc34 sound/thm7.bin
       690       53470e0b89d8f8022b33c35933751b6a sound/thm7.dat
 
+  steam:
+    319481856 ac833ea4e564a8aef8ba147450e1504b systemshock.bin
+
   manuals:
     doc: true
     group_members: |
@@ -133,6 +166,13 @@ groups:
       428813    e0c5aca005876ae580bf8f75d156ef68 english/ref.pdf
       1845875   4bbcf79938f9d52825fa6db0fefdc385 francais/manuel.pdf
       421351    ba196ec4356373bd58c49d9cce79e393 francais/ref.pdf
+
+  steam docs:
+    doc: true
+    group_members: |
+      36370970  792783d4ec26f2a06eb02c6a75dc7a14 System Shock I.C.E. Breaker.pdf
+      7529531   c573552bf1bebcc08cc5edb24e62367b System Shock Maps.pdf
+      202300778 7947362f53baae0ea84d0364cfe1280f System Shock - Strategies and Secrets.pdf
 
 sha1sums: |
   1418d1f179f9038f3d9011c3628b7620ba5a24a1 data/archive.dat
@@ -246,6 +286,10 @@ sha1sums: |
   a5deda45344fc79417f5eff258ce1da2661104cd sound/thm6.dat
   fe42c7a40cec7f52d29ecfe561ed04ab4a302aa7 sound/thm7.bin
   51a7107ffad9d29262b302e9dd0a6f44aa8d79de sound/thm7.dat
+  d424b6f86394e49e40a06d8e183936b5f1c8dad3 systemshock.bin
+  f26e55a403ba3ef67e50aa93c5255f92e19b480c System Shock I.C.E. Breaker.pdf
+  d0936e984dbcf725056f1e6037add0ce3668fd08 System Shock Maps.pdf
+  524a42a8edfcf236909a9c7146c473836fc65dad System Shock - Strategies and Secrets.pdf
 
 sha256sums: |
   2ae59a596acdf9ef04978e38a0b2b59bbed31ea6acdf5d765774e94fea172922 data/archive.dat
@@ -359,5 +403,9 @@ sha256sums: |
   ccf5d740fce972afcc7c11d2e7f57c1d080679ed1a498a9ec860cf1187f6d263 sound/thm6.dat
   c6324af09f8a7ea4e975027e71e3c2284ba5f39cd5b3c954c2d4539d0363fc4f sound/thm7.bin
   b89076f825384720fe8964bd1ef86713d073582f1927882a3cf7b27a36531ec4 sound/thm7.dat
+  72f9be8054b75682e63709f012fa41d0b98972513ec657196f6b38b5b33cb080 systemshock.bin
+  0ddc229f5c845af87a3678503e4c646e77ed27ce4c8373a76c7805277894b9a1 System Shock I.C.E. Breaker.pdf
+  c15dabe5187b69fa3a8d245b92a76c313ac3093b03fa45ac929167db466d03d4 System Shock Maps.pdf
+  f2819d68ecb9c3cab566118624732f81820d9f5c812609c03c5370b18c9cf00c System Shock - Strategies and Secrets.pdf
 
 ...
