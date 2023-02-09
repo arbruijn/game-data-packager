@@ -16,12 +16,6 @@ import tempfile
 import zipfile
 
 import yaml
-try:
-    from debian.debian_support import Version
-    BACKPORT_SUFFIX = '~'
-except ImportError:
-    from distutils.version import LooseVersion as Version
-    BACKPORT_SUFFIX = ''
 
 from .data import (HashedFile)
 from .download import (Downloader, NotDownloadable, OutOfSpace)
@@ -1567,7 +1561,7 @@ class PackagingTask(object):
     def look_for_engine(self, engine):
         if '(' in engine:
             engine, ver = engine.split(maxsplit=1)
-            ver = ver.strip('(>=) ') + BACKPORT_SUFFIX
+            ver = ver.strip('(>=) ')
         else:
             ver = None
 
@@ -1581,13 +1575,11 @@ class PackagingTask(object):
             else:
                 return FillResult.DOWNLOAD_NEEDED
 
-        # check version
-        if is_installed:
-            current_ver = self.packaging.current_version(engine)
-        else:
-            current_ver = self.packaging.available_version(engine)
-
-        if current_ver and Version(current_ver) >= Version(ver):
+        if self.packaging.available_version_at_least(
+            engine,
+            ver,
+            is_installed=is_installed,
+        ):
             return FillResult.COMPLETE
         else:
             return FillResult.UPGRADE_NEEDED

@@ -17,8 +17,8 @@ try:
     from debian.debian_support import Version
 except ImportError:
     # make check
-    from distutils.version import LooseVersion as Version
     Deb822 = None
+    Version = None
 
 from . import (PackagingSystem, PerPackageState)
 from ..data import (HashedFile)
@@ -412,6 +412,10 @@ class DebPackaging(PackagingSystem):
         destination,
         compress=True,
     ):
+        if Version is None:
+            raise FileNotFoundError('Cannot generate .deb packages without '
+                    'python3-debian')
+
         destdir = per_package_state.destdir
         package = per_package_state.package
         arch = self.get_effective_architecture(package)
@@ -457,6 +461,34 @@ class DebPackaging(PackagingSystem):
 
         rm_rf(destdir)
         return outfile
+
+    def available_version_at_least(
+        self,
+        package: str,
+        desired: str,
+        *,
+        is_installed: typing.Optional[bool] = None,
+    ) -> bool:
+        if Version is None:
+            # Stub: assume yes it is
+            return True
+
+        if is_installed is None:
+            is_installed = self.is_installed(package)
+
+        if is_installed:
+            current_ver = self.current_version(package)
+        else:
+            current_ver = self.available_version(package)
+
+        # We automatically add a '~' suffix so that ">= 1.0-1" in the YAML
+        # really means ">= 1.0-1~" on Debian, while not breaking packaging
+        # systems that don't support the RPM/dpkg meaning of '~'
+        if current_ver and Version(current_ver) >= Version(desired + '~'):
+            return True
+
+        return False
+
 
 def get_packaging_system(distro=None, architecture=None):
     return DebPackaging(architecture=architecture)

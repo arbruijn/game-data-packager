@@ -368,6 +368,19 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         raise NotImplementedError
 
+    def available_version_at_least(
+        self,
+        package: str,
+        desired: str,
+    ) -> bool:
+        """Return true if the current or available version of the given
+        package is at least a backport of the desired version.
+        """
+        # Stub implementation: we don't know how this packaging system
+        # compares versions, so assume yes it is.
+        return True
+
+
 class NoPackaging(PackagingSystem):
     """
     A stub PackagingSystem used while checking consistency.
