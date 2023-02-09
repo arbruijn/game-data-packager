@@ -9,7 +9,6 @@ import logging
 import os
 import subprocess
 import time
-from distutils.version import LooseVersion as Version
 
 from . import (PackagingSystem)
 from ..util import (
@@ -250,7 +249,7 @@ class RpmPackaging(PackagingSystem):
         # increase local 'release' number on repacking
         if not self.is_installed(package.name):
             release = '0'
-        elif Version(package.version) > Version(self.current_version(package.name)):
+        elif package.version != self.current_version(package.name):
             release = '0'
         else:
             try:
