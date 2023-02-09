@@ -5,9 +5,14 @@ game-data-packager (72) UNRELEASED; urgency=medium
       'Steam' distribution variants [James Addison]
       (This was intended to be included in v71, but did not work as
       intended in that version.)
+  * New versions:
+    - System Shock: Add support for packaging from the version bundled
+      with System Shock: Enhanced Edition on Steam. This requires the
+      xorriso package. [adetiste]
   * New features:
     - Add '--version' command line switch [adetiste]
   * Bug fixes:
+    - doom: Add support for new DSDA and WOOF Doom engines
     - etqw: Download from Splash Damage's CDN instead of Gentoo mirrors
       (Closes: #1030172) [smcv]
     - rtcw: Drop download URLs for files that are no longer mirrored [smcv]
@@ -15,6 +20,7 @@ game-data-packager (72) UNRELEASED; urgency=medium
   * Debian packaging:
     - Use dh_cruft to clean up leftover files [adetiste]
   * Internal changes:
+    - Drop backwards-compatibility with apt < 1.1 [adetiste]
     - tests: Assert that all games in data/*.yaml were included in the
       build [smcv]
     - tests: Silence some warnings with recent Meson versions [smcv]
