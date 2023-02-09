@@ -1,4 +1,4 @@
-game-data-packager (72) UNRELEASED; urgency=medium
+game-data-packager (72) unstable; urgency=medium
 
   * New games:
     - Quadrilateral Cowboy, with 'Humble Indie Bundle' and
@@ -21,11 +21,13 @@ game-data-packager (72) UNRELEASED; urgency=medium
     - Use dh_cruft to clean up leftover files [adetiste]
   * Internal changes:
     - Drop backwards-compatibility with apt < 1.1 [adetiste]
+    - Stop depending on distutils, which is deprecated since Python 3.10
+      and will be removed from Python 3.12 [smcv]
     - tests: Assert that all games in data/*.yaml were included in the
       build [smcv]
     - tests: Silence some warnings with recent Meson versions [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 31 Jan 2023 23:56:34 +0000
+ -- Simon McVittie <smcv@debian.org>  Thu, 09 Feb 2023 21:36:36 +0000
 
 game-data-packager (71) unstable; urgency=medium
 
