@@ -9,7 +9,8 @@
 import json
 import os
 import subprocess
-from distutils.version import LooseVersion
+
+from debian.debian_support import Version
 
 from game_data_packager.game import load_games
 from game_data_packager.gog import GOG
@@ -43,7 +44,7 @@ for name, game in load_games(
             if '.' not in version:
                 # ancient GOG packages
                 continue
-            if LooseVersion(version) > LooseVersion(yaml_files.get(supported, '0')):
+            if Version(version) > Version(yaml_files.get(supported, '0')):
                 yaml_files[supported] = version
     if has_tags != has_archive and not is_removed:
         owned = game.gog_download_name(package) in owned_games
