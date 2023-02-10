@@ -17,7 +17,7 @@
 %endif
 
 Name:          game-data-packager
-Version:       46
+Version:       72
 Release:       0%{?gver}%{?dist}
 Summary:       Installer for game data files
 License:       GPLv2 and GPLv2+
@@ -57,6 +57,10 @@ Suggests: unar
 Suggests: unrar
 Suggests: unshield
 Suggests: unzip
+Suggests: xorriso
+# cross-build for RaspBian
+Suggests: dpkg
+Suggests: python3-debian
 
 %global __python %{__python3}
 
