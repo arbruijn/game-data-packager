@@ -8,11 +8,11 @@ game-data-packager (72) unstable; urgency=medium
   * New versions:
     - System Shock: Add support for packaging from the version bundled
       with System Shock: Enhanced Edition on Steam. This requires the
-      xorriso package. [adetiste]
+      xorriso package. [Adam Robinson]
   * New features:
     - Add '--version' command line switch [adetiste]
   * Bug fixes:
-    - doom: Add support for new DSDA and WOOF Doom engines
+    - doom: Add support for new DSDA and WOOF Doom engines [adetiste]
     - etqw: Download from Splash Damage's CDN instead of Gentoo mirrors
       (Closes: #1030172) [smcv]
     - rtcw: Drop download URLs for files that are no longer mirrored [smcv]
