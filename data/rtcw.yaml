@@ -42,7 +42,6 @@ packages:
     version: 1.42b
     install_to: $assets/rtcw
     install:
-    - main/autoexec.cfg
     - main/mp_pak0.pk3
     - main/mp_pak1.pk3
     - main/mp_pak2.pk3
@@ -78,7 +77,6 @@ packages:
         $install_to/main/sp_pakG.pk3
     install_to: $assets/rtcw
     install:
-    - main/autoexec.cfg
     - main/mp_pak0.pk3
     - main/mp_pak1.pk3
     - main/mp_pak2.pk3
@@ -110,7 +108,6 @@ packages:
     version: 1.42b
     install_to: $assets/rtcw
     install:
-    - main/autoexec.cfg
     - main/mp_pak0.pk3
     - main/mp_pak1.pk3
     - main/mp_pak2.pk3
