@@ -1,3 +1,14 @@
+game-data-packager (73) UNRELEASED; urgency=medium
+
+  * Bug fixes:
+    - If no specific installation method is set, run apt to implement
+      the --install option (Closes: #1031621) [adetiste]
+    - Correct some attribution in the v72 changelog [adetiste]
+  * RPM packaging:
+    - Merge changes from RPMFusion [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Sun, 19 Feb 2023 17:20:40 +0000
+
 game-data-packager (72) unstable; urgency=medium
 
   * New games:
