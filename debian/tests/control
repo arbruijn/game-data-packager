@@ -13,3 +13,7 @@ Restrictions: allow-stderr, needs-internet
 Tests: integration
 Depends: @builddeps@, game-data-packager, python3-gi, zip
 Restrictions: allow-stderr, build-needed
+
+Tests: destructive
+Depends: @builddeps@, game-data-packager, pkexec | policykit-1, python3-gi, sudo, zip
+Restrictions: allow-stderr, build-needed, isolation-container, needs-sudo

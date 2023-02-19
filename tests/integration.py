@@ -7,22 +7,24 @@
 import os
 import subprocess
 import sys
+import typing
 import unittest
 from tempfile import (TemporaryDirectory)
 
-if 'GDP_UNINSTALLED' not in os.environ:
+if 'GDP_UNINSTALLED' in os.environ:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
     sys.path.insert(0, '/usr/share/game-data-packager')
     sys.path.insert(0, '/usr/share/games/game-data-packager')
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
+from game_data_packager.util import (run_as_root)
 from game_data_packager.version import (FORMAT, GAME_PACKAGE_VERSION)
 
 class IntegrationTestCase(unittest.TestCase):
     def setUp(self):
         pass
 
-    def test_scummvm(self):
+    def test_scummvm(self, install=False, method='', gain_root=''):
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             os.mkdir(os.path.join(tmp, 'in'))
             os.mkdir(os.path.join(tmp, 'out'))
@@ -80,8 +82,23 @@ class IntegrationTestCase(unittest.TestCase):
             else:
                 argv = ['game-data-packager']
 
+            if install:
+                assert os.environ.get('GDP_TEST_DESTRUCTIVE', '')
+                run_as_root(['dpkg', '--purge'] + package_names, gain_root)
+
+                argv.append('--force-install')
+
+                if gain_root:
+                    argv.extend(['--gain-root-command', gain_root])
+
+                if method:
+                    argv.extend(['--install-method', method])
+            else:
+                argv.extend([
+                    '-d', os.path.join(tmp, 'out'),
+                ])
+
             argv = argv + [
-                '-d', os.path.join(tmp, 'out'),
                 '--no-compress',
                 'scummvm',
                 '--no-download',
@@ -92,7 +109,7 @@ class IntegrationTestCase(unittest.TestCase):
             # stdout=2 is effectively 2>&1
             subprocess.check_call(argv, env=env, stdout=2)
 
-            if FORMAT == 'deb':
+            if FORMAT == 'deb' and not install:
                 import debian.deb822
 
                 doc_deb = os.path.join(
@@ -243,12 +260,76 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertIn(
                     './usr/share/games/gdptest6-svga/1M.0\n', contents)
 
+            elif FORMAT == 'deb' and install:
+                completed = subprocess.run(
+                    [
+                        'dpkg-query', '--show',
+                        '--showformat', '${Package}\\t${Version}\\n',
+                    ] + package_names,
+                    check=False,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    universal_newlines=True,
+                )
+
+                for line in completed.stderr.splitlines(keepends=True):
+                    sys.stderr.write('# ' + line)
+
+                if completed.returncode != 0:
+                    raise AssertionError(completed.stderr)
+
+                output = completed.stdout
+                assert output is not None
+                installed: typing.Dict[str, str] = {}
+
+                for line in output.splitlines():
+                    name, version = line.split('\t')
+                    self.assertNotIn(name, installed)
+                    installed[name] = version
+
+                self.assertIn('gdptest6-data', installed)
+                self.assertEqual(installed['gdptest6-data'], data_version)
+                self.assertIn('gdptest-doc', installed)
+                self.assertEqual(installed['gdptest-doc'], doc_version)
+                self.assertIn('gdptest6-svga-data', installed)
+                self.assertEqual(installed['gdptest6-svga-data'], data_version)
+
+                assert os.environ.get('GDP_TEST_DESTRUCTIVE', '')
+                run_as_root(['dpkg', '--purge'] + package_names, gain_root)
+
             if 'GDP_TEST_ALL_FORMATS' in os.environ:
                 for f in 'arch deb rpm'.split():
                     subprocess.check_call(
                         argv + ['--target-format', f],
                         env=env,
                     )
+
+    def test_install_defaults(self):
+        if FORMAT != 'deb':
+            self.skipTest('not a .deb based OS')
+
+        if not os.environ.get('GDP_TEST_DESTRUCTIVE', ''):
+            self.skipTest('GDP_TEST_DESTRUCTIVE not set')
+
+        self.test_scummvm(install=True)
+
+    def test_install_sudo(self):
+        if FORMAT != 'deb':
+            self.skipTest('not a .deb based OS')
+
+        if not os.environ.get('GDP_TEST_DESTRUCTIVE', ''):
+            self.skipTest('GDP_TEST_DESTRUCTIVE not set')
+
+        self.test_scummvm(install=True, gain_root='sudo', method='apt')
+
+    def test_install_pkexec(self):
+        if FORMAT != 'deb':
+            self.skipTest('not a .deb based OS')
+
+        if not os.environ.get('GDP_TEST_DESTRUCTIVE', ''):
+            self.skipTest('GDP_TEST_DESTRUCTIVE not set')
+
+        self.test_scummvm(install=True, gain_root='pkexec', method='dpkg')
 
     def tearDown(self):
         pass
