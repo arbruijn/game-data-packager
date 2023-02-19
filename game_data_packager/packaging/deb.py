@@ -158,7 +158,9 @@ class DebPackaging(PackagingSystem):
         return current_ver
 
     def install_packages(self, debs, method='apt', gain_root='su'):
-        if method and method not in (
+        if not method:
+            method = 'apt'
+        elif method and method not in (
                 'apt', 'dpkg',
                 'gdebi', 'gdebi-gtk', 'gdebi-kde',
                 ):
