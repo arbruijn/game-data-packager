@@ -173,7 +173,7 @@ def run_command_line():
             help='save downloaded files to DIR, and look for files there')
 
     group = game_parser.add_mutually_exclusive_group()
-    group.add_argument('--search', action='store_true', default=True,
+    group.add_argument('--search', action='store_true',
         help='look for installed files in Steam and other likely places ' +
             '(default)')
     group.add_argument('--no-search', action='store_false',
@@ -287,6 +287,7 @@ def run_command_line():
             gain_root_command='',
             packages=[],
             save_downloads=None,
+            search=True,
             shortname=None,
             target_architecture=None,
             target_format=FORMAT,
