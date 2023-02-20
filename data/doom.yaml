@@ -101,6 +101,7 @@ packages:
     activated_by:
     - sigil.wad
     - sigil_v1_21.zip
+    - sigil_v1_21.zip?repacked
     license:
     - sigil.txt
 
@@ -137,6 +138,7 @@ packages:
     activated_by:
     - sigil_compat.wad
     - sigil_v1_21.zip
+    - sigil_v1_21.zip?repacked
     license:
     - sigil.txt
 
@@ -217,7 +219,15 @@ files:
     - e1m8b.txt
 
   sigil_v1_21.zip:
-    download: https://www.romerogames.ie/s/SIGIL_v1_21.zip
+    unpack:
+      format: zip
+    provides:
+    - sigil_v1_21.wad?1.21
+    - sigil_compat_v1_21.wad?1.21
+    - sigil_v1_21.txt?1.21
+
+  sigil_v1_21.zip?repacked:
+    download: https://romero.com/s/SIGIL_v1_21.zip
     unpack:
       format: zip
     provides:
@@ -265,6 +275,7 @@ groups:
       93472     863d59e8c3ef3b1e47740a08e429d9ea e1m4b.zip
       220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
       3250888   a8a21362cc0e4edb3b3a0648723d47fd sigil_v1_21.zip
+      3251831   7c65b3de2c3f705bec55843be005fa31 sigil_v1_21.zip?repacked
 
   iwads:
     group_members: |
@@ -345,5 +356,10 @@ sha1sums: |
   efdc3b2255a50b1b058ac609044cbd5e36029bc4 sigil_shreds.wad
   42a5034d76a4effb4a26194dbb90d6ee859e8374 sigil_shreds_compat.wad
   2eadbf82dc03e4aab9403ef7137a2c1007547328 sigil_v1_21.zip
+  0bc3df9ffde079892f3ff41d677b0ba3cd06e233 sigil_v1_21.zip?repacked
+
+sha256sums: |
+  ac7a507845c9c703e07950a6ec1f076a931f99c3112721d0956bcea780a34fda sigil_v1_21.zip?repacked
+
 ...
 # vim:set sw=2 sts=2 et:
