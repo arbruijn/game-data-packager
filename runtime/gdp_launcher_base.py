@@ -470,6 +470,13 @@ class Launcher:
         elif self.args.debugger:
             self.argv[:0] = shlex.split(self.args.debugger)
 
+        if self.args.debugger == 'gdb':
+            self.run_error(
+                'gdb requires arguments: please use --debugger="gdb --args" '
+                'instead'
+            )
+            sys.exit(2)
+
         logger.debug('Executing: %r', self.argv + self.args.arguments)
         self.flush()
 
