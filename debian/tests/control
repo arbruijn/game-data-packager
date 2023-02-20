@@ -12,4 +12,4 @@ Restrictions: allow-stderr, needs-internet
 
 Tests: integration
 Depends: @builddeps@, game-data-packager, python3-gi, zip
-Restrictions: allow-stderr, needs-build
+Restrictions: allow-stderr, build-needed
