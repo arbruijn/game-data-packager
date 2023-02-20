@@ -507,7 +507,7 @@ class PackagingTask(object):
                 else:
                     for alt in wanted.alternatives:
                         if alt in self.found:
-                            logger.debug('... yes (%s)', alt.name)
+                            logger.debug('... yes (%s)', alt)
                             deactivated = False
                             break
 
