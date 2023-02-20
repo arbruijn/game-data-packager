@@ -1795,9 +1795,12 @@ class PackagingTask(object):
                 print('generated "%s"' % os.path.abspath(pkg))
 
         if install:
-            self.packaging.install_packages(pkgs, method=args.install_method,
-                    gain_root=args.gain_root_command)
-
+            self.packaging.install_packages(
+                pkgs,
+                method=args.install_method,
+                gain_root=args.gain_root_command,
+                force=args.force_install,
+            )
 
         engines_alt = set()
 

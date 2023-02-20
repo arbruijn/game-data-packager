@@ -92,7 +92,13 @@ class ArchPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def install_packages(self, packages, method=None, gain_root='su'):
+    def install_packages(
+        self,
+        packages,
+        method=None,
+        gain_root='su',
+        force=False,
+    ):
         run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
     def format_relation(self, pr):

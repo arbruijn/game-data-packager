@@ -68,7 +68,13 @@ class RpmPackaging(PackagingSystem):
         # assume no apt-like system in this base class
         return self.current_version(package)
 
-    def install_packages(self, rpms, method=None, gain_root='su'):
+    def install_packages(
+        self,
+        rpms,
+        method=None,
+        gain_root='su',
+        force=False,
+    ):
         """Install one or more packages (a list of filenames)."""
 
         if not method:

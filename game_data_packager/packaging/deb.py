@@ -157,7 +157,13 @@ class DebPackaging(PackagingSystem):
         current_ver = current_ver.split('|')[1].strip()
         return current_ver
 
-    def install_packages(self, debs, method='apt', gain_root='su'):
+    def install_packages(
+        self,
+        debs,
+        method='apt',
+        gain_root='su',
+        force=False,
+    ):
         if not method:
             method = 'apt'
         elif method and method not in (
@@ -169,8 +175,12 @@ class DebPackaging(PackagingSystem):
             method = 'apt'
 
         if method == 'apt':
-            run_as_root(['apt-get', 'install', '--install-recommends'] +
-                    list(debs), gain_root)
+            argv = ['apt-get', 'install', '--install-recommends']
+
+            if force:
+                argv.append('--assume-yes')
+
+            run_as_root(argv + list(debs), gain_root)
         elif method == 'dpkg':
             run_as_root(['dpkg', '-i'] + list(debs), gain_root)
         elif method == 'gdebi':

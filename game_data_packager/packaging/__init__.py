@@ -167,7 +167,13 @@ class PackagingSystem(metaclass=ABCMeta):
         raise NotImplementedError
 
     @abstractmethod
-    def install_packages(self, packages, method=None, gain_root='su'):
+    def install_packages(
+        self,
+        packages: typing.List[str],
+        method: typing.Optional[str] = None,
+        gain_root: str = 'su',
+        force: bool = False,
+    ) -> None:
         """Install one or more packages (a list of filenames)."""
         raise NotImplementedError
 
@@ -396,7 +402,13 @@ class NoPackaging(PackagingSystem):
     def available_version(self, package):
         return None
 
-    def install_packages(self, packages, method=None, gain_root='su'):
+    def install_packages(
+        self,
+        packages,
+        method=None,
+        gain_root='su',
+        force=False,
+    ):
         pass
 
     def build_package(

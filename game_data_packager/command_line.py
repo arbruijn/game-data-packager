@@ -147,9 +147,12 @@ def run_command_line():
     group = game_parser.add_mutually_exclusive_group()
     group.add_argument('-i', '--install', action='store_true',
             help='install the generated package')
+    group.add_argument('--force-install', action='store_true',
+            help='install the generated package without prompting')
     group.add_argument('-n', '--no-install', action='store_false',
             dest='install',
             help='do not install the generated package (requires -d, default)')
+
     game_parser.add_argument('-d', '--destination', metavar='OUTDIR',
             help='write the generated .%s(s) to OUTDIR' % FORMAT)
 
@@ -277,6 +280,7 @@ def run_command_line():
             destination=None,
             download=True,
             everything=False,
+            force_install=False,
             verbose=False,
             install=False,
             install_method='',
@@ -307,6 +311,7 @@ def run_command_line():
         parsed.gain_root_command = config['gain_root_command']
 
     parser.parse_args(namespace=parsed)
+    parsed.install = parsed.install or parsed.force_install
     logger.debug('parsed command-line arguments into: %r', parsed)
 
     if (parsed.destination is None and not parsed.install and
