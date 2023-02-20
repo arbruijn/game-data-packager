@@ -217,6 +217,11 @@ packages:
     - main/rotate.cfg
 
 files:
+  main/autoexec.cfg:
+    alternatives:
+      - main/autoexec.cfg?12
+      - main/autoexec.cfg?empty
+
   iortcw-1.42b-linux-x86.zip:
     download: https://docs.google.com/uc?export=download&id=0ByCRmO4G6HOoRWNjaS04VTlMbWc
     provides:
@@ -266,7 +271,7 @@ files:
     unpack:
       format: innoextract
     provides:
-    - main/autoexec.cfg
+    - main/autoexec.cfg?12
     - main/mp_pak0.pk3
     - main/mp_pak1.pk3
     - main/mp_pak2.pk3
@@ -282,7 +287,7 @@ files:
     unpack:
       format: innoextract
     provides:
-    - main/autoexec.cfg
+    - main/autoexec.cfg?12
     - main/mp_pak0.pk3
     - main/mp_pak1.pk3
     - main/mp_pak2.pk3
@@ -315,7 +320,8 @@ groups:
   20024689  bb24fb011b0f4b84335c66a869d1ab1c main/mp_pakmaps5.pk3
   10080181  397e0b48673a1a8e0ec25eb0f3ccae9d main/mp_pakmaps6.pk3
  default group: |
-  12        d0c13dcf44a7baa7741af50e09844371 main/autoexec.cfg
+  0         d41d8cd98f00b204e9800998ecf8427e main/autoexec.cfg?empty
+  12        d0c13dcf44a7baa7741af50e09844371 main/autoexec.cfg?12
   63211149  62641cffd9a8ad0f62cc1cca867d51f8 main/mp_pak0.pk3
   4449596   22b972974f499a237c96a2200b0d019e main/mp_pak1.pk3
   1118      30f29ffa81748a957e0441af8c14cb56 main/mp_pak2.pk3
@@ -354,7 +360,7 @@ groups:
   15483     76055f8014127627fd97b93f5ecd91a5 license.txt?en
 
 sha1sums: |
-  e0422b4730daf306b428d419883d9147c6e2a946  main/autoexec.cfg
+  e0422b4730daf306b428d419883d9147c6e2a946  main/autoexec.cfg?12
   cadb71b3f28479a9a38d6380fe9479eb0c4192ff  main/mp_bin.pk3
   6438fc8bb0987917513b2b210471db33fb80ff0d  main/mp_pak0.pk3
   b55ea48bee2653ca89743380083d9a330908575e  main/mp_pak1.pk3
@@ -399,7 +405,7 @@ sha1sums: |
   7dcb33dea7eb63b8669f950cb48804d437adc4ed  license.txt?en
 
 sha256sums: |
-  ca3ca09d79a755262cb8c9766d457a2c72ab0258e8f8cec469fddd686ea488ef  main/autoexec.cfg
+  ca3ca09d79a755262cb8c9766d457a2c72ab0258e8f8cec469fddd686ea488ef  main/autoexec.cfg?12
   bb6ee2302de55cd35a3145b790e43958fa92a98d3494b9fa96b457d030b0c05d  main/mp_bin.pk3
   c0e090e7b4245313bea64b5fb20b24d69786e593716cfe6bf85ee9b4f3c794b3  main/mp_pak0.pk3
   248ff7c6a4c12f3fc08e0bb73a0602ffdb2e31c4a4c50929d76fa5f814cbf974  main/mp_pak1.pk3
