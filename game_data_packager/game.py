@@ -630,16 +630,6 @@ class GameData(object):
                 metavar='DIRECTORY|FILE',
                 help='Files to use in constructing the .deb')
 
-        # There is only a --demo option if at least one package is a demo
-        parser.set_defaults(demo=False)
-        for package in self.packages.values():
-            if package.demo_for:
-                parser.add_argument('--demo', action='store_true',
-                        default=False,
-                        help='Build demo package even if files for full '
-                            + 'version are available')
-                break
-
         self.argument_parser = parser
         return parser
 

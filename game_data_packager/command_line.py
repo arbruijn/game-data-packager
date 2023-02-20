@@ -143,6 +143,14 @@ def run_command_line():
             help='allow installation of executable code that was not built ' +
                 'from public source code')
 
+    game_parser.add_argument(
+        '--demo', action='store_true',
+        help=(
+            'Build demo/shareware packages even if files for a full version '
+            'are available'
+        ),
+    )
+
     # Misc options
     group = game_parser.add_mutually_exclusive_group()
     group.add_argument('-i', '--install', action='store_true',
@@ -277,6 +285,7 @@ def run_command_line():
     parsed = argparse.Namespace(
             binary_executables=False,
             compress=None,
+            demo=False,
             destination=None,
             download=True,
             everything=False,
