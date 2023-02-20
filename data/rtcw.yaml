@@ -277,7 +277,6 @@ files:
     - main/sp_pak2.pk3
     - main/sp_pak3.pk3
     - main/sp_pak4.pk3
-    - main/autoexec.cfg
 
   setup_return_to_castle_wolfenstein_german_2.0.0.2.exe:
     unpack:
@@ -295,7 +294,6 @@ files:
     - main/sp_pak3.pk3
     - main/sp_pak4.pk3
     - main/sp_pakG.pk3
-    - main/autoexec.cfg
 
 unknown_sizes:
   - main/sp_pak1.pk3?it
