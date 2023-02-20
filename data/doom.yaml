@@ -241,6 +241,11 @@ files:
     - sigil.txt?1.1
     - sigil_v1_21.txt?1.21
 
+  sigil_v1_21.txt?1.21:
+    look_for:
+      - sigil_v1_21.txt
+      - sigil.txt
+
   sigil.wad:
     alternatives:
     - sigil.wad?1.0
@@ -248,12 +253,32 @@ files:
     - sigil_v1_2.wad?1.2
     - sigil_v1_21.wad?1.21
 
+  sigil_v1_2.wad?1.2:
+    look_for:
+      - sigil_v1_2.wad
+      - sigil.wad
+
+  sigil_v1_21.wad?1.21:
+    look_for:
+      - sigil_v1_21.wad
+      - sigil.wad
+
   sigil_compat.wad:
     alternatives:
     - sigil_compat.wad?1.0
     - sigil_compat.wad?1.1
     - sigil_compat_v1_2.wad?1.2
     - sigil_compat_v1_21.wad?1.21
+
+  sigil_compat_v1_2.wad?1.2:
+    look_for:
+      - sigil_compat_v1_2.wad
+      - sigil_compat.wad
+
+  sigil_compat_v1_21.wad?1.21:
+    look_for:
+      - sigil_compat_v1_21.wad
+      - sigil_compat.wad
 
 groups:
   documentation:
