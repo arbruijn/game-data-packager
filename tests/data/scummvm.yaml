@@ -9,7 +9,7 @@ copyright: '\u00a9 1970 nobody'
 wiki: Nope
 
 packages:
-  larry6-data:
+  gdptest6-data:
     version: '1.000.000'
     gameid: lsl6-cd
     install:
@@ -18,7 +18,7 @@ packages:
     doc:
     - manual.pdf
 
-  larry6-svga-data:
+  gdptest6-svga-data:
     gameid: lsl6hires
     engine: scummvm (>= 2.0.0)
     version: '1.000.000'
@@ -28,10 +28,10 @@ packages:
     doc:
     - manual.pdf
 
-  larry-doc:
+  gdptest-doc:
     section: doc
     depends:
-      deb: larry1-data | larry2-data | larry3-data | larry5-data | larry6-data | larry6-svga-data
+      deb: gdptest1-data | gdptest2-data | gdptest3-data | gdptest5-data | gdptest6-data | gdptest6-svga-data
     install:
       - booklet.pdf
 

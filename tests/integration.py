@@ -59,6 +59,14 @@ class IntegrationTestCase(unittest.TestCase):
                     'out/tests/vfs.zip',
                 ])
 
+            package_names = [
+                'gdptest-doc',
+                'gdptest6-data',
+                'gdptest6-svga-data',
+            ]
+            data_version = '1.000.000+' + GAME_PACKAGE_VERSION
+            doc_version = GAME_PACKAGE_VERSION
+
             env = os.environ.copy()
             env['GDP_PKGDATADIR'] = os.path.join(builddir, 'tests')
 
@@ -88,16 +96,14 @@ class IntegrationTestCase(unittest.TestCase):
                 import debian.deb822
 
                 doc_deb = os.path.join(
-                    tmp, 'out', 'larry-doc_%s_all.deb' % GAME_PACKAGE_VERSION)
+                    tmp, 'out', 'gdptest-doc_%s_all.deb' % doc_version)
                 vga_deb = os.path.join(
                     tmp, 'out',
-                    'larry6-data_1.000.000+%s_all.deb' % GAME_PACKAGE_VERSION)
+                    'gdptest6-data_%s_all.deb' % data_version)
                 svga_deb = os.path.join(
                     tmp, 'out',
-                    (
-                        'larry6-svga-data_1.000.000+%s_all.deb'
-                        % GAME_PACKAGE_VERSION
-                    ))
+                    'gdptest6-svga-data_%s_all.deb' % data_version,
+                )
 
                 self.assertTrue(os.path.isfile(doc_deb))
                 self.assertTrue(os.path.isfile(vga_deb))
@@ -108,16 +114,17 @@ class IntegrationTestCase(unittest.TestCase):
                 )
                 meta = debian.deb822.Deb822(blob)
 
-                self.assertEqual(meta.get('Package'), 'larry-doc')
-                self.assertEqual(meta.get('Version'), GAME_PACKAGE_VERSION)
+                self.assertEqual(meta.get('Package'), 'gdptest-doc')
+                self.assertEqual(meta.get('Version'), doc_version)
                 self.assertEqual(meta.get('Priority'), 'optional')
                 self.assertEqual(meta.get('Section'), 'local/doc')
                 self.assertEqual(meta.get('Architecture'), 'all')
                 self.assertEqual(meta.get('Multi-Arch'), 'foreign')
                 self.assertEqual(
                     meta.get('Depends'),
-                    'larry1-data | larry2-data | larry3-data | larry5-data | '
-                    'larry6-data | larry6-svga-data')
+                    ('gdptest1-data | gdptest2-data | gdptest3-data | '
+                     'gdptest5-data | gdptest6-data | gdptest6-svga-data'),
+                )
                 self.assertEqual(meta.get('Recommends'), None)
                 self.assertIn(
                     'Genre: Adventure',
@@ -135,9 +142,8 @@ class IntegrationTestCase(unittest.TestCase):
                 )
                 meta = debian.deb822.Deb822(blob)
 
-                self.assertEqual(meta.get('Package'), 'larry6-data')
-                self.assertEqual(
-                    meta.get('Version'), '1.000.000+' + GAME_PACKAGE_VERSION)
+                self.assertEqual(meta.get('Package'), 'gdptest6-data')
+                self.assertEqual(meta.get('Version'), data_version)
                 self.assertEqual(meta.get('Priority'), 'optional')
                 self.assertEqual(meta.get('Section'), 'local/games')
                 self.assertEqual(meta.get('Architecture'), 'all')
@@ -160,9 +166,8 @@ class IntegrationTestCase(unittest.TestCase):
                 )
                 meta = debian.deb822.Deb822(blob)
 
-                self.assertEqual(meta.get('Package'), 'larry6-svga-data')
-                self.assertEqual(
-                    meta.get('Version'), '1.000.000+' + GAME_PACKAGE_VERSION)
+                self.assertEqual(meta.get('Package'), 'gdptest6-svga-data')
+                self.assertEqual(meta.get('Version'), data_version)
                 self.assertEqual(meta.get('Priority'), 'optional')
                 self.assertEqual(meta.get('Section'), 'local/games')
                 self.assertEqual(meta.get('Architecture'), 'all')
@@ -186,13 +191,13 @@ class IntegrationTestCase(unittest.TestCase):
                     universal_newlines=True,
                 )
                 self.assertIn(
-                    './usr/share/doc/larry-doc/\n', contents)
+                    './usr/share/doc/gdptest-doc/\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry-doc/booklet.pdf\n', contents)
+                    './usr/share/doc/gdptest-doc/booklet.pdf\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry-doc/changelog.gz\n', contents)
+                    './usr/share/doc/gdptest-doc/changelog.gz\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry-doc/copyright\n', contents)
+                    './usr/share/doc/gdptest-doc/copyright\n', contents)
                 self.assertNotIn(
                     './usr/share/applications/\n', contents)
 
@@ -201,40 +206,42 @@ class IntegrationTestCase(unittest.TestCase):
                     universal_newlines=True,
                 )
                 self.assertIn(
-                    './usr/share/applications/larry6-data.desktop\n', contents)
+                    './usr/share/applications/gdptest6-data.desktop\n',
+                    contents,
+                )
                 self.assertIn(
-                    './usr/share/doc/larry6-data/changelog.gz\n', contents)
+                    './usr/share/doc/gdptest6-data/changelog.gz\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry6-data/copyright\n', contents)
+                    './usr/share/doc/gdptest6-data/copyright\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry6-data/manual.pdf\n', contents)
+                    './usr/share/doc/gdptest6-data/manual.pdf\n', contents)
                 self.assertIn(
-                    './usr/share/games/larry6/1K.0\n', contents)
+                    './usr/share/games/gdptest6/1K.0\n', contents)
                 self.assertIn(
-                    './usr/share/games/larry6/4K.0\n', contents)
+                    './usr/share/games/gdptest6/4K.0\n', contents)
                 self.assertNotIn(
-                    './usr/share/games/larry6/1M.0\n', contents)
+                    './usr/share/games/gdptest6/1M.0\n', contents)
 
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', svga_deb],
                     universal_newlines=True,
                 )
                 self.assertIn(
-                    './usr/share/applications/larry6-svga-data.desktop\n',
+                    './usr/share/applications/gdptest6-svga-data.desktop\n',
                     contents)
                 self.assertIn(
-                    './usr/share/doc/larry6-svga-data/changelog.gz\n',
+                    './usr/share/doc/gdptest6-svga-data/changelog.gz\n',
                     contents)
                 self.assertIn(
-                    './usr/share/doc/larry6-svga-data/copyright\n', contents)
+                    './usr/share/doc/gdptest6-svga-data/copyright\n', contents)
                 self.assertIn(
-                    './usr/share/doc/larry6-svga-data/manual.pdf\n', contents)
+                    './usr/share/doc/gdptest6-svga-data/manual.pdf\n', contents)
                 self.assertIn(
-                    './usr/share/games/larry6-svga/1K.0\n', contents)
+                    './usr/share/games/gdptest6-svga/1K.0\n', contents)
                 self.assertNotIn(
-                    './usr/share/games/larry6-svga/4K.0\n', contents)
+                    './usr/share/games/gdptest6-svga/4K.0\n', contents)
                 self.assertIn(
-                    './usr/share/games/larry6-svga/1M.0\n', contents)
+                    './usr/share/games/gdptest6-svga/1M.0\n', contents)
 
             if 'GDP_TEST_ALL_FORMATS' in os.environ:
                 for f in 'arch deb rpm'.split():
