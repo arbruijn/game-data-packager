@@ -345,6 +345,7 @@ class Launcher:
         # don't do anything, we have no GUI
         self.run_error('Not running binary-only game without '
                 '--allow-binary-only')
+        sys.exit(1)
 
     def exec_game(self, _unused=None):
         self.exit_status = 69   # EX_UNAVAILABLE
