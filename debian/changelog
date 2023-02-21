@@ -1,4 +1,4 @@
-game-data-packager (73) UNRELEASED; urgency=medium
+game-data-packager (73) unstable; urgency=medium
 
   * New features:
     - Add a --force-install option similar to apt-get --assume-yes.
@@ -35,7 +35,7 @@ game-data-packager (73) UNRELEASED; urgency=medium
   * RPM packaging:
     - Merge changes from RPMFusion [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Mon, 20 Feb 2023 11:18:57 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 21 Feb 2023 10:54:57 +0000
 
 game-data-packager (72) unstable; urgency=medium
 
