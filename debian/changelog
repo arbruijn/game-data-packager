@@ -4,15 +4,22 @@ game-data-packager (73) UNRELEASED; urgency=medium
     - Add a --force-install option similar to apt-get --assume-yes.
       This is mainly for regression testing, but could potentially be
       useful for non-interactive use. [smcv]
+    - Move --demo to be a top-level option so it can be used with any
+      game. For games with no demo or shareware version, it is now allowed
+      but has no effect. [smcv]
   * Bug fixes:
     - Doom 1: Update downloadable archive for Sigil [smcv]
     - Doom 1: Avoid false-positive warnings about unexpected versions
       of files for Sigil [smcv]
+    - Return to Castle Wolfenstein: allow autoexec.cfg to be empty
+      (as it is in the Mac CD version) or missing.
+      [Adam Robinson, smcv]
     - Fix a crash when an optional package is activated by a file with
       alternatives, for which the Sigil expansion for Doom 1 is probably
       the only example (Closes: #1031651) [smcv]
     - If no specific installation method is set, run apt to implement
       the --install option (Closes: #1031621) [adetiste]
+    - CLI: Make --no-search work as intended [smcv]
     - Correct some attribution in the v72 changelog [adetiste]
     - launcher: Exit if unable to prompt whether to run binary-only
       game [smcv]
