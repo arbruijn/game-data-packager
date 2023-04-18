@@ -43,7 +43,7 @@ class RpmPackaging(PackagingSystem):
         else:
             self._contexts = (distro, 'rpm', 'generic')
 
-    def is_installed(self, package):
+    def is_installed(self, package:str) -> bool:
         try:
             return 0 == subprocess.call(['rpm', '-q', package],
                                         stdout=subprocess.DEVNULL,
@@ -60,7 +60,7 @@ class RpmPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         # assume no apt-like system in this base class
         return self.is_installed(package)
 
@@ -321,7 +321,7 @@ class DnfPackaging(RpmPackaging):
         if self._architecture == 'amd64':
             self._foreign_architectures = set(['i386'])
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         if self.available is None:
             try:
                 proc = subprocess.Popen(['dnf', 'list'],
@@ -369,7 +369,7 @@ class ZypperPackaging(RpmPackaging):
     def __init__(self, distro='suse', architecture=None):
         super(ZypperPackaging, self).__init__(distro, architecture)
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         try:
             proc = subprocess.Popen(['zypper', 'info', package],
                     universal_newlines=True,
@@ -412,7 +412,7 @@ class UrpmiPackaging(RpmPackaging):
     def __init__(self, distro='mageia', architecture=None):
         super(UrpmiPackaging, self).__init__(distro, architecture)
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         try:
             return 0 == subprocess.call(['urpmq', package],
                                         stdout=subprocess.DEVNULL,

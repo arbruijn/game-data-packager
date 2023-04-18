@@ -242,7 +242,8 @@ class PackagingTask(object):
             return False
 
         if hashes is None:
-            hashes = HashedFile.from_file(path, open(path, 'rb'), size=size,
+            with open(path, 'rb') as fd:
+                hashes = HashedFile.from_file(path, fd, size=size,
                     progress=self.progress_factory(info='checking %s' % path))
 
         for wanted in remaining:
@@ -2398,5 +2399,6 @@ class PackagingTask(object):
         if hashes is not None:
             return hashes
 
-        return HashedFile.from_file(path, open(path, 'rb'), size=size,
+        with open(path, 'rb') as fd:
+            return HashedFile.from_file(path, fd, size=size,
                 progress=self.progress_factory(info='identifying %s' % path))

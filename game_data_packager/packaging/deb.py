@@ -77,7 +77,7 @@ class DebPackaging(PackagingSystem):
                 '--print-foreign-architectures']
                     ).strip().decode('ascii').split())
 
-    def is_installed(self, package):
+    def is_installed(self, package:str) -> bool:
         # FIXME: this shouldn't be hard-coded
         if package == 'doom-engine':
             return (self.is_installed('chocolate-doom')
@@ -108,6 +108,7 @@ class DebPackaging(PackagingSystem):
                 proc = subprocess.Popen(['dpkg-query', '--show',
                             '--showformat', '${Package}\\n'],
                         universal_newlines=True,
+                        close_fds=True,
                         stdout=subprocess.PIPE)
             except FileNotFoundError:
                 return False
@@ -116,14 +117,17 @@ class DebPackaging(PackagingSystem):
             for line in proc.stdout:
                 cache.add(line.rstrip())
             self.__installed = cache
+            proc.stdout.close()
+            proc.wait()
 
         return package in self.__installed
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         if self.__available is None:
             try:
                 proc = subprocess.Popen(['apt-cache', 'pkgnames'],
                         universal_newlines=True,
+                        close_fds=True,
                         stdout=subprocess.PIPE)
             except FileNotFoundError:
                 return False
@@ -132,6 +136,8 @@ class DebPackaging(PackagingSystem):
             for line in proc.stdout:
                 cache.add(line.rstrip())
             self.__available = cache
+            proc.stdout.close()
+            proc.wait()
 
         return package in self.__available
 
@@ -413,8 +419,9 @@ class DebPackaging(PackagingSystem):
         os.chmod(md5sums_path, 0o644)
 
         control = os.path.join(destdir, 'DEBIAN/control')
-        self.__generate_control(game, package, destdir, component).dump(
-                fd=open(control, 'wb'), encoding='utf-8')
+        with open(control, 'wb') as fd:
+            self.__generate_control(game, package, destdir, component).dump(
+                    fd=fd, encoding='utf-8')
         os.chmod(control, 0o644)
 
     def build_package(
