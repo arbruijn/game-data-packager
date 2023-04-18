@@ -17,14 +17,16 @@ if __name__ == '__main__':
     for line in cin:
         if line.lower().startswith('include-license:'):
             license = line.split(':', 1)[1].strip()
-            for line in open(license, encoding='utf-8'):
-                if line.strip():
-                    copy.write('  ' + line)
-                else:
-                    copy.write(' .\n')
+            with open(license, encoding='utf-8') as lic:
+                for line in lic:
+                    if line.strip():
+                        copy.write('  ' + line)
+                    else:
+                        copy.write(' .\n')
         elif line.lower().startswith('include-license-wrap:'):
             license = line.split(':', 1)[1].strip()
-            for line in open(license, encoding='utf-8'):
+            with open(license, encoding='utf-8') as lic:
+              for line in lic:
                 if line.strip():
                     for l in textwrap.wrap(
                         line,
@@ -38,3 +40,5 @@ if __name__ == '__main__':
                     copy.write(' .\n')
         else:
             copy.write(line)
+    cin.close()
+    copy.close()
