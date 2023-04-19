@@ -79,7 +79,7 @@ All of these are already implemented, and it would be nice to keep them.
 
 * GUI is done with a modern toolkit that supports Wayland, etc.,
   and has nice Python bindings
-  - implementation detail: it's currently Gtk 3
+  - implementation detail: it's currently Gtk 4
 
 * freedesktop.org basedir compliant
   - uses `XDG_DATA_HOME`, etc., for games that do not already have a
