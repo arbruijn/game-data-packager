@@ -1,0 +1,364 @@
+---
+longname: Serious Sam - The Second Encounter
+franchise: Serious Sam
+copyright: "\u00a9 2002 Croteam"
+genre: First-person shooter
+engine: serious-engine
+gog:
+  url: serious_sam_the_second_encounter
+
+packages:
+  serious-sam-tse-data:
+    longname: Serious Sam - The Second Encounter
+    install:
+    - ssam-tse-data
+    license:
+    - ssam-tse-license
+
+files:
+  setup_serious_sam_the_second_encounter_1.07_(21759).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - ssam-tse-data
+    - ssam-tse-license
+
+groups:
+    archives: |
+      477157280 673ed13ceb18586dea6bfabb36bc285e setup_serious_sam_the_second_encounter_1.07_(21759).exe
+    ssam-tse-license: |
+      17197     952b98286c38499ffb9ff09659d94b6f license.txt
+    ssam-tse-data: |
+      23553     cdaa918f2c1c8aa51a35b2b37679cc19 1_04_patch.gro
+      8749      7bb624222b71be2444358f82b1a15067 1_07_tools.gro
+      271463074 7b13961c7f1ca9a6209cbea8f7861a7a SE1_00.gro
+      13411480  614c261b958319d9d071fa90571ef8e1 SE1_00_Extra.gro
+      1906215   5c2830bb54215142bcb5846c8bd2ad8b SE1_00_ExtraTools.gro
+      19218322  98e12a19e133d1d39f916457a61f5735 SE1_00_Levels.gro
+      17995     1977cadb37b64ca398a4f370287f0371 SE1_00_Logo.gro
+      55129210  005d03006c6828d24a58da66fcb65e89 SE1_00_Music.gro
+      5380      a37016c3b2cf8a34026455bff1e8db0e Controls/00-Default.ctl
+      5087      9c426dfdde254b00fd2112bb5615f99b Controls/01-Keyboard.ctl
+      5442      ae2142f6db67d243ef3b2ea7ecd5ad75 Controls/02-PantherXL.ctl
+      5192      9c54eb1dddc2dcbe5442976d8e2d0175 Controls/03-Wingman Extreme.ctl
+      5146      70cdb848888e5bfd4dabe45da037b338 Controls/04-Wingman GamePad.ctl
+      5153      c83dbc6cbe2c49ca66394aa5f7140d42 Controls/05-2nd Mouse.ctl
+      5125      26924b29c2a11d9f1e4098ac8961cf8c Controls/10-DEN.ctl
+      3437      19e5482dbb1b76b4b927e9f372fb1f85 Controls/System/Common.ctl
+      93802     a3b5606785825e781ca3ea156f42a8d7 Data/Default.ifr
+      198       dfa91fb4905cc96fd9f26f6a3f7cf4fe Data/IFeel.txt
+      88350     27bb45732cde7567ca285f8c7bcf5195 Data/Logitech.ifr
+      3675      ad4f1ef837ee00f7ae9a46ccab3b73e9 Data/SED_TipOfTheDay.txt
+      5         17bd7f42d49712841125dd9d34fd4b94 Data/Var/Sam_Version.var
+      63        79e1e1163ce23f35cea1ae4e44f81db3 Locales/eng/Controls/00-Default.des
+      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Locales/eng/Controls/01-Keyboard.des
+      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Locales/eng/Controls/02-PantherXL.des
+      56        ab83560dbe226d01a57e440107b2e56d Locales/eng/Controls/03-Wingman Extreme.des
+      71        59bcb172f8be18304db0c42cf06a3e85 Locales/eng/Controls/04-Wingman GamePad.des
+      57        b63e8345a30391eb0282f9b9276e4248 Locales/eng/Controls/05-2nd Mouse.des
+      48        effe2a074181a6bc1e95159fb30a2e0d Locales/eng/Controls/10-DEN.des
+      43        a4ea0bcbd51618403b63591c1bfa2d8f Locales/eng/Data/Var/ModName.var
+      33        ed5b8f3d5587e788cd88431b44a1fd23 Locales/eng/Mods/SecondEncounter.des
+      65        168c049c29890d74b964a3a84a73941b Locales/eng/Scripts/Addons/Default.des
+      51        962448a28128b1d0d49d3bbbaa36c318 Locales/eng/Scripts/Addons/Extreme.des
+      72        99e86e8cb3f3be42dccaa97159920060 Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
+      51        72b9a955a382829c85e8ec2344fb1638 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
+      62        9270088b1b89957cd92023e894657e5d Locales/eng/Scripts/Addons/SafeMode.des
+      70        3b799500b4ce8cb6cc70cbc529a948ca Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
+      76        90d73c64406c98a8300db9d5e62b9a96 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
+      83        2ad44febbc80086ffeb3f5cd36b341f5 Locales/eng/Scripts/NetSettings/56-normal.des
+      94        16e8f7577fb3e23f5617f02f19995493 Locales/eng/Scripts/NetSettings/56k-quality.des
+      63        7e3ca066aef1680a34c3eb949798eb6a Locales/eng/Scripts/NetSettings/DSLCable.des
+      30        71e9606e83bde7ed4cde30f00a3113e5 Locales/eng/Scripts/NetSettings/ISDN.des
+      40        da28d271ea4c2daeeff86ea4598cd0a0 Locales/eng/Scripts/NetSettings/LAN.des
+      62        fc8bb0b8af5216fa20a584871bc49b63 Locales/eng/Scripts/NetSettings/OldModem.des
+      2         c90a918b859bd1e56cf99af6246b128e ModEXT.txt
+      196704    dacdf385b2aa06ab77ee5f48a51fb2d9 Mods/SecondEncounterTbn.tex
+      842       05ff13369df1d7585dcaa623ae865cfc Scripts/Addons/Default.ini
+      1339      0d718f2610abb1ed24eee902fca5cd69 Scripts/Addons/Extreme.ini
+      302       f7885f7f760a74dae8be128af277c7c2 Scripts/Addons/SFX-AutoAdjust.ini
+      171       7a5081807ce198773cdef39f534de11f Scripts/Addons/SSam_Voodoo2.ini
+      1558      5b2ceb1f6b173bc63b5e44e97d3c1d25 Scripts/Addons/SafeMode.ini
+      422       cae7d1dd79b9d42396bead216fe42157 Scripts/Commands/kick.ini
+      16        265a5690a61b64e25ecc057b170432f9 Scripts/Commands/list.ini
+      450       34bb0a6b46cdfd2b53507a08034d3386 Scripts/Commands/rkick.ini
+      25        3337017eaea9f351aae701175cb62ac1 Scripts/Commands/rlist.ini
+      20614     a83ccb5bf442316db8dd0b33c25dec2a Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+      756       48402caf6a4f108b95a6896de8617966 Scripts/CustomOptions/NET-PredictionOptions.cfg
+      652       902a8d263378ea25be89e032730cec72 Scripts/GLSettings/3Dfx-V1.ini
+      409       b015c74586b5ba2d748a14b1554d57b4 Scripts/GLSettings/3Dfx-V2.ini
+      441       53485d39e997aa5abafd5256bb58f2ba Scripts/GLSettings/3Dfx-V3.ini
+      439       c05bb248e4e6cdbf35815bd0210806b4 Scripts/GLSettings/3Dfx-V5.ini
+      564       0dc8f40b517d0dc8b31463fc1a2c3db7 Scripts/GLSettings/ATI-FGL.ini
+      338       97e17fbeeb1c478ed0e3c990e8edac02 Scripts/GLSettings/ATI-Maxx.ini
+      296       63e51f28111c1f71267e353bfbe23a13 Scripts/GLSettings/ATI-R128.ini
+      1024      dc36e122de8ce9c69d7bebe1e2053abb Scripts/GLSettings/ATI-RPRO.ini
+      478       1769ded48c16ce7b3f14b2c100243bf3 Scripts/GLSettings/ATI-Radeon.ini
+      1299      92a5452fa6ea4fc3ed36a7772277bc24 Scripts/GLSettings/Default.ini
+      5342      de71410bd85c873866640707da5a06fa Scripts/GLSettings/GLSettings.lst
+      556       0bc2e56c849a20eee7291b27c3c81a08 Scripts/GLSettings/I-i740.ini
+      292       fbd9a42dae71909a07ddc4ea97c4d2d4 Scripts/GLSettings/I-i752.ini
+      2737      6980b86169ba547bea977f4b7ba1a3a1 Scripts/GLSettings/Initial.ini
+      598       a3797e2ea0cacd2e2a74a9a78b27b6de Scripts/GLSettings/MGA-G200.ini
+      383       1e6ef8a521daa2219cbf168479b88172 Scripts/GLSettings/MGA-G400.ini
+      534       08a9775761d1e45016c959da44cfa344 Scripts/GLSettings/NV-GF.ini
+      583       69988b02289891184eb199bfb7bf2251 Scripts/GLSettings/NV-GF3.ini
+      408       d31e9d333d660db23344c1aa9ae8863f Scripts/GLSettings/NV-TNT.ini
+      516       d9c14f17e3aa0ebd05a11af1c718345a Scripts/GLSettings/PVR-Kyro.ini
+      2136      a8cff5c2cf597e98ae5951a5a68b2509 Scripts/GLSettings/RAM.ini
+      386       bbee6e38e77fa93b5121df5822d41fbc Scripts/GLSettings/S3-S2K.ini
+      444       6b45dcacbd0ef00108fb3819b5d0a315 Scripts/GLSettings/S3-S4.ini
+      224       fb6e5696d4980a0d13e390aa745fea54 Scripts/Game_startup.ini
+      89        f5493c6d369ff2abbe4159736e9d6dcc Scripts/NetSettings/56-normal.ini
+      90        1ccab9a536e0ca3e8a8313154dd77357 Scripts/NetSettings/56k-quality.ini
+      90        6c2b21dde4628447eb5616cdb229c561 Scripts/NetSettings/DSLCable.ini
+      90        10e996c7d6ecf67d0cd71d8775c451fe Scripts/NetSettings/ISDN.ini
+      159       efa53ba5f52ec52bae731445ad785308 Scripts/NetSettings/LAN.ini
+      89        e405e95c184e51ef6719f1fd5feff156 Scripts/NetSettings/OldModem.ini
+      39        10bbe5c90575838b92a572e7de0466d4 Scripts/menu/ApplyShadowmaps.ini
+      40        061969f02339bfcb46addb4aa8acb6a5 Scripts/menu/ApplyTextures.ini
+      19        cdbe350c31b5ae22f357e2b07a16b99f Scripts/menu/ApplyVideo.ini
+      5956      c63c0473691b0c090dce548864a3b7fc Scripts/menu/GameOptions.cfg
+      2322      c40aebcafe3641eda217da853a46bc57 Scripts/menu/RenderingOptions.cfg
+      458       61cb8277dd65ddcc2e9db03ce767fc38 Scripts/menu/SPOptions.cfg
+      106937    1c012cd74f24399db925534a138c96af VirtualTrees/BasicVirtualTree.vrt
+      49248     536facb631e4b7f51e9a7b65a35a7b3a Worlds/TemplatesSE/MiscBabylon.tbn
+      37098     5170ed117420be4486b3740427a2a50f Worlds/TemplatesSE/MiscBabylon.wld
+      49248     534e7ae81f8acf0bea5f0acd2c2b71b8 Worlds/TemplatesSE/MiscGothic.tbn
+      36946     3359092770d594293bc9bd5aca43ba63 Worlds/TemplatesSE/MiscGothic.wld
+      49248     5c9af06759d7526e73f77d2db4b3fc40 Worlds/TemplatesSE/MiscSouthAmerica.tbn
+      48514     f895e9531b4acf31de98a39398899aed Worlds/TemplatesSE/MiscSouthAmerica.wld
+      49248     58f1c896be3d797dbdacf10d79621a2a Worlds/TemplatesSE/Statues.tbn
+      28113     d126868c979481ef429a7ea55320e0f1 Worlds/TemplatesSE/Statues.wld
+      49248     e8470457a29663dbbb413b6feb0564ec Worlds/TemplatesSE/StatuesBabylon.tbn
+      43973     86225016bac17d7cc62e285ac9020a5e Worlds/TemplatesSE/StatuesBabylon.wld
+      49248     87961cc6525cc95ec1e59c681bb3a023 Worlds/TemplatesSE/StatuesGothic.tbn
+      38589     456ede26706937b1da845ad0d9bc1c3f Worlds/TemplatesSE/StatuesGothic.wld
+      49248     4ff28d9e7297ae68cd293479db66d2b2 Worlds/TemplatesSE/StatuesSouthAmerica.tbn
+      35736     0c38c0c2994359d778be1bf9421af648 Worlds/TemplatesSE/StatuesSouthAmerica.wld
+      104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
+
+sha1sums: |
+  a19972e95b011ced0c358a193279d9ed23b1ae7b setup_serious_sam_the_second_encounter_1.07_(21759).exe
+  3e80e6726ac6f85a01a075e01803c3f423357619 1_04_patch.gro
+  e0879a328a1ab85722cd74e937bfdf8e766b3194 1_07_tools.gro
+  98f63a5c4492e9eee0846b9a186d15aa796820b6 SE1_00.gro
+  fcae14738676191bc32a6c6f58c83f4fabf6e5e9 SE1_00_Extra.gro
+  8f5865b1ccad5f703fe77706e8ed41111a40037c SE1_00_ExtraTools.gro
+  4f5fdef5290b75957b36414d78d7a72018817ded SE1_00_Levels.gro
+  2d1969f5957c45795cafb72a781bd5d57859fd0a SE1_00_Logo.gro
+  89af47751a3257555ea6e5197873c1cde312ad7d SE1_00_Music.gro
+  428c6044b04b47c9c4e10d9fb1fc8a4b8b631dc6 Controls/00-Default.ctl
+  9223cc36da35747c26a415b3d2ebf000f986ad67 Controls/01-Keyboard.ctl
+  e758237eceefb4723b7471e9542c07daa4e9cb2e Controls/02-PantherXL.ctl
+  5be939adb04fd244554f8933eaaabbbb7f9ac0c6 Controls/03-Wingman Extreme.ctl
+  1c7900f32aa8f8d5bbd5843eb46c022837cac5a0 Controls/04-Wingman GamePad.ctl
+  689934dc2e99bddf508de3a32c1e598f82c6513b Controls/05-2nd Mouse.ctl
+  6b3534a32fa2516ecf25227893f073f961a91498 Controls/10-DEN.ctl
+  f60b250b6ea3a3e6e8edea9e088abfb8eefec415 Controls/System/Common.ctl
+  ee4ab1097144e2bdad7d9fd12762dcee3bbefa2b Data/Default.ifr
+  17944117c09b94f14c16240eb65cc10c62522556 Data/IFeel.txt
+  5c433257369c13fa0e81b69610ced9fd1340181e Data/Logitech.ifr
+  214c8799a7911707045afe663c3a69ad57ca6671 Data/SED_TipOfTheDay.txt
+  5b4736de8bdb50576f4e2c4c732cc0b27f6ae679 Data/Var/Sam_Version.var
+  5fd10ba5e6893e51275187848b1a4c444c5e4506 Locales/eng/Controls/00-Default.des
+  a8d728659f24ec057cc246fdd990d7f84d1d0479 Locales/eng/Controls/01-Keyboard.des
+  24792a557e3885e643f4e50f3d5c32b6838adbc2 Locales/eng/Controls/02-PantherXL.des
+  b40e76249d449e1292885684c167e146e0d55f48 Locales/eng/Controls/03-Wingman Extreme.des
+  a000c284d97cd5a5d443b77e5747bb17398eb745 Locales/eng/Controls/04-Wingman GamePad.des
+  7af87fbf2113efd05f9f72922baa2fd340f5d623 Locales/eng/Controls/05-2nd Mouse.des
+  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Locales/eng/Controls/10-DEN.des
+  2e944420463e1c84f13d63c104569e7c3e1ceca2 Locales/eng/Data/Var/ModName.var
+  cfaa2dd23db2a6a5a190928bbfe49320f53b6a43 Locales/eng/Mods/SecondEncounter.des
+  683c2739d396aa1a68e9cc75fe6a94635a673120 Locales/eng/Scripts/Addons/Default.des
+  a93c8e7335a454b475eaee7f8968a32adbf55d4b Locales/eng/Scripts/Addons/Extreme.des
+  97eec444a9a0e15401fc8a90a9ee79fef437a5ec Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
+  3805adf7a442539596f8699f30ff1a11fb2ff4a8 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
+  59461d78af813b4f36b6287032f683ccbc4c59ec Locales/eng/Scripts/Addons/SafeMode.des
+  e4f07aa092da69254ef8aca56e52f8606f6fcf1f Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
+  301b01e6f5b88a242ec7cc99b9d345d47d54e6f2 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
+  c2f21f3c81fc8d3373a4ad4a6a057f1d9137c96e Locales/eng/Scripts/NetSettings/56-normal.des
+  d080a84b8fddc176e0c7f59eec5fb97f6aae87e0 Locales/eng/Scripts/NetSettings/56k-quality.des
+  890f4132292d56d0917b6a7f3ddae092ae67e1e7 Locales/eng/Scripts/NetSettings/DSLCable.des
+  2a6e1fbae75e736682e0dadf06ced408268a6e46 Locales/eng/Scripts/NetSettings/ISDN.des
+  836a1ab104dc56448a40b2b512dd9c1c81b4c9f4 Locales/eng/Scripts/NetSettings/LAN.des
+  a4ca6eb029f880d6d2dbda4fa62678098ceefa0a Locales/eng/Scripts/NetSettings/OldModem.des
+  3704f1f9dae9461db6c9186a2f36ed9eef17161a ModEXT.txt
+  3e69fafe39e1cee0d963afac18e02e3e33ee1235 Mods/SecondEncounterTbn.tex
+  e66ce4af46ac838f768c473f674eb144eb5b91c0 Scripts/Addons/Default.ini
+  d06c6337b46b2f381862478713e2e67593f567cf Scripts/Addons/Extreme.ini
+  5dd4a7fe08162906a8078e1dc36b9dc68444fe40 Scripts/Addons/SFX-AutoAdjust.ini
+  8a020ebd04ca6d4904ee45a1cb17a732ce0bdd24 Scripts/Addons/SSam_Voodoo2.ini
+  335779304fdc8bf61dd169b25b71188c5b833e20 Scripts/Addons/SafeMode.ini
+  63e350264118215a5428c981b0fcf126827eab8d Scripts/Commands/kick.ini
+  a8cccfd111e1657b52d8676e1b3508cab79da649 Scripts/Commands/list.ini
+  89e15a0afd1d4ef28cf0b3b57c10bc0a41bce46b Scripts/Commands/rkick.ini
+  cd64c2ba282e9593047c216a82ff106fba877d5e Scripts/Commands/rlist.ini
+  18d3655906cfa485cabdf3c5a494d8c5d7bb274c Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  d668329cd5d02a73ab39fb1fa81068ce86ea79a0 Scripts/CustomOptions/NET-PredictionOptions.cfg
+  95f6e231a50f3419cb78433fd609ad60c28cef49 Scripts/GLSettings/3Dfx-V1.ini
+  25100af304a4a8e067a9b7dcde30c4337c4d463f Scripts/GLSettings/3Dfx-V2.ini
+  ea3e107ac6b11bfedb35d01c0ebe20372631420e Scripts/GLSettings/3Dfx-V3.ini
+  a3b600f6082c5d4d6d9406cfd2d8985dca31730f Scripts/GLSettings/3Dfx-V5.ini
+  7206d98ff7c1408a79fa043dd8d967cc6c14f651 Scripts/GLSettings/ATI-FGL.ini
+  f00d93b8ea50d4e2f1bfc7ce1dcca30fe035f2ae Scripts/GLSettings/ATI-Maxx.ini
+  31ec806a85f3fafec398bd789d778a665449765c Scripts/GLSettings/ATI-R128.ini
+  7c001333d91a503416fab232f501815a558e7b63 Scripts/GLSettings/ATI-RPRO.ini
+  90bd9ddbc1c6280c8fc37c18b5a953d83db0f5fe Scripts/GLSettings/ATI-Radeon.ini
+  8b460c61689bafd05bb283a403b2e0c3ec3880d1 Scripts/GLSettings/Default.ini
+  7dd32b5291bdebc2e05d3f7be48b0f910bec5b01 Scripts/GLSettings/GLSettings.lst
+  35c0d6b5f676a69a6c21d991e3c72ca92f142da2 Scripts/GLSettings/I-i740.ini
+  89bfdd5545ed5982ee26317c67a1b4aeb6b2c0b3 Scripts/GLSettings/I-i752.ini
+  899a163b70fdd6f1f582383232dbb834967d4d3c Scripts/GLSettings/Initial.ini
+  2a32c17533b2629394ffddb921a515bacec9f606 Scripts/GLSettings/MGA-G200.ini
+  2622be5275cb8ca7f07ad06b89ce932d44ce856f Scripts/GLSettings/MGA-G400.ini
+  0a28c85fa0d67673c91324910c0dd6e69943572e Scripts/GLSettings/NV-GF.ini
+  7f73841a8745b00d0548b6e40952051b7e9f414d Scripts/GLSettings/NV-GF3.ini
+  7021a7bfbbbcf3a01a8c5154aa8f5e7805ddae29 Scripts/GLSettings/NV-TNT.ini
+  b040d3e56f167adf6b38fb8ebd0e34421c496f06 Scripts/GLSettings/PVR-Kyro.ini
+  3cc44cdcd44d991307a208eacf8b19252068792c Scripts/GLSettings/RAM.ini
+  dec5ad3e7037cb9155d10e557be1b011ada7ce5e Scripts/GLSettings/S3-S2K.ini
+  4f814101898ae4015bd780fe19de38f68bed3ff8 Scripts/GLSettings/S3-S4.ini
+  4a404efb95af3c93ef1d1b61b036a8422bf72081 Scripts/Game_startup.ini
+  f4f442183c7084b90a37428dc33aef2b8e0a2aab Scripts/NetSettings/56-normal.ini
+  ca1e343973bbeb76a410579e689ab775fad875a0 Scripts/NetSettings/56k-quality.ini
+  714edeb9f1420ba8278361ecef35e5aa4e85f3f1 Scripts/NetSettings/DSLCable.ini
+  70d62c8ae28f04d36396c628339c1940408893df Scripts/NetSettings/ISDN.ini
+  880ddc462f911c89c5b1c02dd91272d289af9771 Scripts/NetSettings/LAN.ini
+  1ef0d30fdbe26bd5356597d7fc01085411594eab Scripts/NetSettings/OldModem.ini
+  7f972a854ef9187b6c1d862acad795af6a4441ea Scripts/menu/ApplyShadowmaps.ini
+  1a0dad21150115fa95fa12a04c28d637d0fcf44f Scripts/menu/ApplyTextures.ini
+  772bf2be12cd46a531517004cb2b17f31d2e4c88 Scripts/menu/ApplyVideo.ini
+  8e6ef2c838e5c9b01badc33e48b22f0672b25f52 Scripts/menu/GameOptions.cfg
+  e82109fa4d211b1330aad640ea7c203054049988 Scripts/menu/RenderingOptions.cfg
+  c3a06e0bd02fbcd6bbce22763f1e6867ae7f115a Scripts/menu/SPOptions.cfg
+  3db23f7e358a9a9c0f98efb9bd43fd0998723595 VirtualTrees/BasicVirtualTree.vrt
+  0c3830726bf73fcea8d3bc02dccab480ab2c4f7d Worlds/TemplatesSE/MiscBabylon.tbn
+  03eb360e1beb4781d91fc1ea9efda91d22d849ff Worlds/TemplatesSE/MiscBabylon.wld
+  b274d986cfb8f11b2189a0d88f94e384d2d3c621 Worlds/TemplatesSE/MiscGothic.tbn
+  335460cd49e0aafb465d98d8c9501b18d2735e7d Worlds/TemplatesSE/MiscGothic.wld
+  e8410575e3043c2d86e55d33977f52d892fa3577 Worlds/TemplatesSE/MiscSouthAmerica.tbn
+  5cff3d97a0e830e0048b6036ca777abe60f9652d Worlds/TemplatesSE/MiscSouthAmerica.wld
+  6a032d3dd2f7e937b21d92e155ef0323dad75de3 Worlds/TemplatesSE/Statues.tbn
+  cecd6c33f7a85fd120cb486d47c7806106e55a13 Worlds/TemplatesSE/Statues.wld
+  726997293774484727191993964079a1710f4782 Worlds/TemplatesSE/StatuesBabylon.tbn
+  56208d92e91a2c11af1059b3808bc59ad6fb01a3 Worlds/TemplatesSE/StatuesBabylon.wld
+  3c1955037a400fef9dbdb024ec0aac0ccacad0c2 Worlds/TemplatesSE/StatuesGothic.tbn
+  d208047c6e92f2ded6817257934f3d866ed4a09f Worlds/TemplatesSE/StatuesGothic.wld
+  b60db02584a161cc70879c29b9eb04af12ee9b4f Worlds/TemplatesSE/StatuesSouthAmerica.tbn
+  2ac430caf7c50119e6ab949e7920ff22d5a57a38 Worlds/TemplatesSE/StatuesSouthAmerica.wld
+  2990533f68419668b4b84f866031eace2f6ec4ad license.txt
+  3526710fd9ee85cae47e77624f7176170575b400 goggame-1207658877.ico
+
+sha256sums: |
+  44ec77e866aece7c1a07a809138ea8ee594eda2e8c249e5a9f8eab6be079b867 setup_serious_sam_the_second_encounter_1.07_(21759).exe
+  dcc071443c4b9b09a85f973d410b918e53b71f61a3e2e2320a9b1b9405c570aa 1_04_patch.gro
+  10cb425d46476e770ed890a975857880973837fd49d6741dc9da6419029c1c06 1_07_tools.gro
+  066fc63647381dafd338965b6411806633249801cdae8e81385baf4f7fd3affc SE1_00.gro
+  330d39360bf1e8c583810f41c283181c01ac3914c6c7cb29a9e5b16f81d6f5b1 SE1_00_Extra.gro
+  a2b737a2217031444244e6ea84248f1ab0fc0f6818e5da97235e7ca638e1731a SE1_00_ExtraTools.gro
+  56039cbaaf9b7d4a5f6cc5afdf46df778eb4b49c1fe20ec0eec79c9126d533f9 SE1_00_Levels.gro
+  feaffb582ce9ad48e3c9c9bb25596ac394304ce82bfc7d2498ba342b495c3b2d SE1_00_Logo.gro
+  b25d57684badd584c87a6952ba74591ff82ef2b7edc6262b8dba15a3c4f564b1 SE1_00_Music.gro
+  e7c4923618f0e866b4f29799c7e5988e6bf8c62c20b13b629efd819f8a137442 Controls/00-Default.ctl
+  83875adb977a8c080fc28a2e1e6f710f47d3c5d213d6bf166423bc8deab125dc Controls/01-Keyboard.ctl
+  635d89ab25c2110b1c7a0224783e07d492e97b1eb3446ecfcdec6ed2ff330f9f Controls/02-PantherXL.ctl
+  759a04eaf5520ebcff0ab5810dc2c3855aba33d795cd26877d97a55eba8b2b30 Controls/03-Wingman Extreme.ctl
+  3807e950c0e5422941f4dad00668b5eb8d316b8eaef06b93778d273d6a47bfc0 Controls/04-Wingman GamePad.ctl
+  8a90e16135e21a736146e44ca65cb2c4cff8f81b6e5e2cb26c0ba4c678a698cf Controls/05-2nd Mouse.ctl
+  4dbb32707c956cb97b2297c987a7b082aa2160cf69afbd57fa2c55d6a0e8a704 Controls/10-DEN.ctl
+  e99388267fcb4a234985fb31a24ed545787a549e32f7f6ef1d56a716b1274b26 Controls/System/Common.ctl
+  71a1ab736d47750be1c90c6a61f31c8848632fc7fdde7d520300809f6ca2d136 Data/Default.ifr
+  12290723349a606488d636ada8a9d8bacda3f44b710bb90d0b97b139137ee4e9 Data/IFeel.txt
+  af9c8936ca57cdeccde2c2b4d000e31515ca4fc8c4ed5d9ca2f37bf00d5ae8fa Data/Logitech.ifr
+  267d89424917df45f03a72320b8959dd1d7d74d20c7efb562e257f0354797af9 Data/SED_TipOfTheDay.txt
+  8f963e1bed79628f5b75d1966bc451f1746d02892ee4259cda402b8075b5837e Data/Var/Sam_Version.var
+  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Locales/eng/Controls/00-Default.des
+  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Locales/eng/Controls/01-Keyboard.des
+  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Locales/eng/Controls/02-PantherXL.des
+  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Locales/eng/Controls/03-Wingman Extreme.des
+  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Locales/eng/Controls/04-Wingman GamePad.des
+  da9166a1728262d18b976838aef90d0d3e2320e035d16ed8ee2f44336906c8b9 Locales/eng/Controls/05-2nd Mouse.des
+  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Locales/eng/Controls/10-DEN.des
+  d3e0c749c6c242c89ecbe948b201039f65ad8e7cd0b07aea98e83a0f123f8e22 Locales/eng/Data/Var/ModName.var
+  7e35eb6b069a015268ec2de5ad276561ad5aab5456758d8811b4088bf0cd7912 Locales/eng/Mods/SecondEncounter.des
+  3b4017c495c771e487544db43f34621fb0c45774e83f3654b1f52f9c9c6a4f99 Locales/eng/Scripts/Addons/Default.des
+  0613bff3c45d25488c2a8cc66fcdf80514de582b1f8807d5d1518891538d9494 Locales/eng/Scripts/Addons/Extreme.des
+  204f30887d01baf9d7259877e441ab6f0aaeeb84321657d9da2ed3bdde3ac6c8 Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
+  ac1033d752b920273a5ea50fd4639413ad9af83d7ae7b57cc79e90746915b7e9 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
+  f484cbc8c6f77ef60ba192ed6a8557a8173039b86d848b23df78e834307f0317 Locales/eng/Scripts/Addons/SafeMode.des
+  aaedfdd90b6f50a47b7041f01399697b16b8e17dd81e55048ed22046efdc0b4c Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
+  03e8dc101e1d4dce84f850475c83f268740e5c405a3a4036b407d305df30e4e5 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
+  e2139075719d6f7e63fec0c87e8ffc9a6b73fd0456f1345bad93cee398dbc150 Locales/eng/Scripts/NetSettings/56-normal.des
+  6fbcef1ef43b5483d5027b6f0d66c7130e59839847a0f78f3bec5af06806f5eb Locales/eng/Scripts/NetSettings/56k-quality.des
+  65c0ec944d42dae2e8e8b94fe383607f85bad24b8775364d9a6dd489e4893dd6 Locales/eng/Scripts/NetSettings/DSLCable.des
+  0b86af5027bdcc6a4a1706321b0fa3e2115caa3b8112e3bd64ae5917ad6be8b5 Locales/eng/Scripts/NetSettings/ISDN.des
+  fae3c5c310cf5f7fede2445616dc4632daac02639958baecdbd8c50880fdb52a Locales/eng/Scripts/NetSettings/LAN.des
+  89dcca2da0e51cf17a0287376c6fb7052340a5ca5a8a78da6d2bb6789705b18c Locales/eng/Scripts/NetSettings/OldModem.des
+  204ac66a8856d0cc4eca88d8a2560079f64a9aaaa840308817934574949e04ee ModEXT.txt
+  3b0d83317e707bc25523b98f7b8ba6bf1622ec6f4e51bec2fe27d7c3db2e75d6 Mods/SecondEncounterTbn.tex
+  5a2598e4dd8d96c069a46f1e90da03625f5eab6a8e942715d8dcb320922e5759 Scripts/Addons/Default.ini
+  7604c9f24793f4b343e6f1b82b8232dc6925e055b01dcdeab539f7d051c91dcc Scripts/Addons/Extreme.ini
+  9e72a0b32ddcd8a77ac4c85d6ad1eb4e33f97e17e6e02239b93bf752f50c2bc3 Scripts/Addons/SFX-AutoAdjust.ini
+  5e6d26dd3e4d286ce1b661451e835588f701ecf1b56c58ed8ef76b99aba74adb Scripts/Addons/SSam_Voodoo2.ini
+  c3454701ff45e08984cc988398f9640cdb5c0c1be719c305140de13ac9f140bf Scripts/Addons/SafeMode.ini
+  ef37715e14f849f96de8e7a61ea517ab55b4271b4b51d39586921625e4279f33 Scripts/Commands/kick.ini
+  2e529b5073ec25a38af94be9778e1f8c64f07166c130a8b6475a91ec70f2d102 Scripts/Commands/list.ini
+  b9974937afc29b393818e1611c07d1ef88f6031d599bf09bd7ef235df7fe16ce Scripts/Commands/rkick.ini
+  ec5c021663e87da24395ccb5bf279ef901cd7fd99b5abd803e84523c30031f2b Scripts/Commands/rlist.ini
+  429c78475c4196ccc2da89533db7beb424a639366a079789f315a13f491bdeea Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  3a2aa38183637dc9557fde6bad57f883082afe46fa4a2115086011b2967a7149 Scripts/CustomOptions/NET-PredictionOptions.cfg
+  b69a3edf915cf46253db5fd73580d6a52cc9081dd09696cfb82c47cb2d926e59 Scripts/GLSettings/3Dfx-V1.ini
+  a469ca963d508ce86a18ba5407ed4bd333db5215cdd2728cdad0be21594b374b Scripts/GLSettings/3Dfx-V2.ini
+  6b31661f573f1d25c98bae7d326f0133cdfcde3698383a97a6a9f1bb181ccdef Scripts/GLSettings/3Dfx-V3.ini
+  763fa749474029cf418191ba3ba052ad396da82aadffaecd8fb55eebde76eb8a Scripts/GLSettings/3Dfx-V5.ini
+  2104ebfc3120f4ed488c4dfb6a62c97c661ee57021fc16e9e2f3da89ab533ea3 Scripts/GLSettings/ATI-FGL.ini
+  60a3507a429ccc544e357328a31249bf214eb3800da47c7329b07aca5292af76 Scripts/GLSettings/ATI-Maxx.ini
+  598db9bf4109e914f2029f8f8d7805c03695c21aceac825e38efadfb478a8d86 Scripts/GLSettings/ATI-R128.ini
+  768dfd163e1ac6ed01469e803e33844b5c5baeba95a6e45b5108918c82166377 Scripts/GLSettings/ATI-RPRO.ini
+  cf79eebf5e414c1747852859eabcad649ff2366df3cb16db032fcf959316ce68 Scripts/GLSettings/ATI-Radeon.ini
+  d4252a632e5f983c22d83ebfbc02f96148b4ec010dea9faa26d66c94033aebd3 Scripts/GLSettings/Default.ini
+  1b83d58e44fa8aa22bc392155bdd8eb40bb304d968c87a777efdb482fc286d23 Scripts/GLSettings/GLSettings.lst
+  434f53aed411da4ce1a0b08ca67362541de5884cea6c5afbbe1e7cda0751739d Scripts/GLSettings/I-i740.ini
+  305b563a71d575e0d03282e3f57c73d42a8779e11176f15cf5e0ced4a6509c3c Scripts/GLSettings/I-i752.ini
+  d8619e2c8baa823e9524cd73b931646ec041899a589ceb49f7c2769d6c032e3a Scripts/GLSettings/Initial.ini
+  2cd39171a61da4abfb158d85ec397adc403acd5b69251147f4b5a56e7fe5e710 Scripts/GLSettings/MGA-G200.ini
+  4646a20747deb98dfad03fa6cc07d87bce558f205c94de8580ecdc2661dfa638 Scripts/GLSettings/MGA-G400.ini
+  eb0b10e47a944e0f87c5feca240eb990d51fd41ee967dcadcccddb54749e8f77 Scripts/GLSettings/NV-GF.ini
+  25ae6bfad6298f6cbd5df6399429f5f16bb559780d07cb77c69924511cbf131c Scripts/GLSettings/NV-GF3.ini
+  1de39a7752689267ffe0411c016f20e21babd3e8255e4df83432e920791d952f Scripts/GLSettings/NV-TNT.ini
+  f57d244b731749814f764c7f9c0b18517c5f36caaf5e6094087e5054483843b3 Scripts/GLSettings/PVR-Kyro.ini
+  b82bd1a916e6296661a69a323139e6972e8b05d3307935a3f48cb5ec5db0836f Scripts/GLSettings/RAM.ini
+  03961e2b97d19dabe91f0d09eee15e3c48b0ddf277157a2b0a8499f4b4c7c859 Scripts/GLSettings/S3-S2K.ini
+  951615169e886027ad4259188390aeed381d9ce6e1a68e79ad372afcb3e6d755 Scripts/GLSettings/S3-S4.ini
+  602d15e0e6f310822d146f69b5c40770bc9217555542b0eeb89cb5cacf2613dd Scripts/Game_startup.ini
+  e7cc088715de18dc952d6735401cba95323fed285b7d4dcdaa2b6d23de6a1992 Scripts/NetSettings/56-normal.ini
+  ccce97c18828e0031fa31b26a6acf5b70c1a38bab07f22962c1b7d555b204f2d Scripts/NetSettings/56k-quality.ini
+  cdb7aa44402b30a3fb3d46f88a82a2eceffc19c4014134ba4c43b414a5264999 Scripts/NetSettings/DSLCable.ini
+  65732d7c5e65a5dddd31ad3b367ee1c28079450780154d196aaae2cef51c659c Scripts/NetSettings/ISDN.ini
+  16851426808ef56e747bcbc3034ec52f3dd9aa9bb332a5015910fafddc55371c Scripts/NetSettings/LAN.ini
+  3ca9d1857fb4590f4a0d1f9b6bdd17e8f8b1b286c3e8a80e2d2182052df7d3b8 Scripts/NetSettings/OldModem.ini
+  d2b0f8361a58e8986fcfceec9dbb6cb0115205743808051b578aa1b0ccffa5e7 Scripts/menu/ApplyShadowmaps.ini
+  d6e098ee70dc433daadcd3cc6a63f981c3320919620c3602f824bdea6f9d7b3a Scripts/menu/ApplyTextures.ini
+  0cedfb74a67358506c8873d259f448218153694dc01b56e4e048fa9c1a76e9f7 Scripts/menu/ApplyVideo.ini
+  0d21f325209f581a014bd102777acddb4c9ed03482f8f949ff91c79573819835 Scripts/menu/GameOptions.cfg
+  24d13ceb1eadebff1c15d19b73337ced9a9e0e006ac166a988eb8b47d11ea77f Scripts/menu/RenderingOptions.cfg
+  ca31e8df600add80b4f07c0df60af739af1583fdacc294c6c666bc0de2b93f93 Scripts/menu/SPOptions.cfg
+  2380006d0fccf116878007923464a37bddf2d9ddb171e058e2ad67fb5681fca4 VirtualTrees/BasicVirtualTree.vrt
+  48813a8d5a4d5e5614edf8977d753290c46cf1e50d865d09724ab798b399c98a Worlds/TemplatesSE/MiscBabylon.tbn
+  dd44995f11a9cf933c39242e3a19ea14305ccd4e9c051fe35e6c17369918aefe Worlds/TemplatesSE/MiscBabylon.wld
+  2d9bac0d8f37fb2528e87633442732e95403833df6043c57da404b0c2e1f1531 Worlds/TemplatesSE/MiscGothic.tbn
+  08ea7b719c1c7bc6455299ffd29989f61af58067d48a5305b0a9a6928aefd665 Worlds/TemplatesSE/MiscGothic.wld
+  f8dd12908c8c906d7aabebe9a2e9af1223559c4e479a33bb891effccd13b01cf Worlds/TemplatesSE/MiscSouthAmerica.tbn
+  2fa7691c569b20aaa4d60ec9a028e9c5d85a965ae33fa0e2f522004c57a4e325 Worlds/TemplatesSE/MiscSouthAmerica.wld
+  60bfbbba59791b9204c51d7efee05897f7b0f68a3628606fce4e45ad4095aa06 Worlds/TemplatesSE/Statues.tbn
+  96a1782d806284f566993a85574a5d8e08d54d56cd40da13d4dcb8cb4e36a9f5 Worlds/TemplatesSE/Statues.wld
+  fcaaecf23e49ada31c4e1102af76e93cb039c907fe74d7a724fc8efbcb8d2026 Worlds/TemplatesSE/StatuesBabylon.tbn
+  e4e7691a7a1777db7f0b766581045cc4a486e3fe35fe3ad11239917cc38066cf Worlds/TemplatesSE/StatuesBabylon.wld
+  0855bb2e2cc535de7a1ca8d39227731474e0014da7059ad75a375b8e4bd9b77a Worlds/TemplatesSE/StatuesGothic.tbn
+  080faa019577879b6ce55990b7b1db1fc3e455ed7d8c1f6eb304da9456ee2bb1 Worlds/TemplatesSE/StatuesGothic.wld
+  b90dd9099c4a7458f1fee71a6a9db7daa744cf472255cf78622771d986c9f678 Worlds/TemplatesSE/StatuesSouthAmerica.tbn
+  83dbcf6bc27e566d74c81aef5e97418916b7c9ed16bbbad6b283d7c97e7b5518 Worlds/TemplatesSE/StatuesSouthAmerica.wld
+  a0b7d8c0caf85b350db05cd3f9095e5c69693afeeefc8be82562abf3366e404c license.txt
+  25de01d9a404fd4b1f211ebd28baa6c108d3b5ae436edc9d4a35831a1c72c9a0 goggame-1207658877.ico
+...

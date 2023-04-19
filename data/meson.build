@@ -194,6 +194,8 @@ supported_games = [
   'rtcw',
   'sam-and-max',
   'seastalker',
+  'serious-sam-tfe',
+  'serious-sam-tse',
   'sfinx',
   'shardlight',
   'sherlock-holmes1',

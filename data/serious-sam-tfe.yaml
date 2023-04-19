@@ -1,0 +1,426 @@
+---
+longname: Serious Sam - The First Encounter
+franchise: Serious Sam
+copyright: "\u00a9 2001 Croteam"
+genre: First-person shooter
+engine: serious-engine
+gog:
+  url: serious_sam_the_first_encounter
+
+packages:
+  serious-sam-tfe-data:
+    longname: Serious Sam - The First Encounter
+    install:
+    - ssam-tfe-data
+    license:
+    - ssam-tfe-license
+
+files:
+  setup_serious_sam_the_first_encounter_1.05_(21759).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - ssam-tfe-data
+    - ssam-tfe-license
+
+groups:
+    archives: |
+      325692152 0ca4db228b9655791c4aeb5466fadda5 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+    ssam-tfe-license: |
+      17197     952b98286c38499ffb9ff09659d94b6f license.txt
+    ssam-tfe-data: |
+      1199329   89e0ca1917bbae95489c16855d2fba26 1_00_ExtraTools.gro
+      71825740  1d8f5a7888fb67aa62c8c579a6d289f5 1_00_music.gro
+      201152043 45cc6d3440938afd278994f68f76d375 1_00c.gro
+      17995     1977cadb37b64ca398a4f370287f0371 1_00c_Logo.gro
+      10859     492557929e2806ee8e14dd40d7ab1c04 1_00c_scripts.gro
+      23553     cdaa918f2c1c8aa51a35b2b37679cc19 1_04_patch.gro
+      4945      15eb434aaf4994993f385af029efe01a Controls/00-Default.ctl
+      4651      671bb5694b728cdd70ad8b4a3c7445a8 Controls/01-Keyboard.ctl
+      4748      712198deabef0ac6b1879d8a8a747ec2 Controls/02-PantherXL.ctl
+      4747      34b2b0b267caa826f019cae43c981777 Controls/03-Wingman Extreme.ctl
+      4701      e89989d4463c95a9e06742eda8bbcee0 Controls/04-Wingman GamePad.ctl
+      4889      010414bc390015637182e39d9514887d Controls/05-2nd Mouse.ctl
+      57        b63e8345a30391eb0282f9b9276e4248 Controls/05-2nd Mouse.des
+      4870      bfb959aa0b5b576558900fbe855c0e13 Controls/10-DEN.ctl
+      3437      19e5482dbb1b76b4b927e9f372fb1f85 Controls/System/Common.ctl
+      93802     a3b5606785825e781ca3ea156f42a8d7 Data/Default.ifr
+      198       dfa91fb4905cc96fd9f26f6a3f7cf4fe Data/IFeel.txt
+      88350     27bb45732cde7567ca285f8c7bcf5195 Data/Logitech.ifr
+      70        06b53ecf22639b673f306d4785cfe0ea Data/NoCRC.lst
+      3675      ad4f1ef837ee00f7ae9a46ccab3b73e9 Data/SED_TipOfTheDay.txt
+      11        c77df14751e46800db3a1b3465d70492 Data/Var/DefaultPlayer.var
+      5         1019c16534aae066eff1970a8a3e5cc9 Data/Var/Sam_Version.var
+      1         c4ca4238a0b923820dcc509a6f75849b Levels/01_Hatshepsut.vis
+      2925991   05d5dd20d52e050da07902f492bbe8ea Levels/01_Hatshepsut.wld
+      49248     9f5827d6c16b820e80e9c3452acd415a Levels/01_HatshepsutTbn.tex
+      3891256   9adfae530b27b6e482aea87287540122 Levels/02_SandCanyon.wld
+      49248     ad633b47f6738a3e0aa645f2a4547824 Levels/02_SandCanyonTbn.tex
+      5499042   c9dee1d8d7aa050857a7edec5144a848 Levels/03_TombOfRamses.wld
+      49248     3545fe70e1701d8964593c99ac861a84 Levels/03_TombOfRamsesTbn.tex
+      6029100   18e0b38659eb5a64ba27f04a93563404 Levels/04_ValleyOfTheKings.wld
+      49248     8d7838e64df55ae3944427684fd41526 Levels/04_ValleyOfTheKingsTbn.tex
+      2560107   0eeafe4b1407d75d13262390661b53b1 Levels/05_MoonMountains.wld
+      49248     af093943cc5fffb772dae64e42284ce2 Levels/05_MoonMountainsTbn.tex
+      2597482   267a68d8e39f67fbd612d40a22c48959 Levels/06_Oasis.wld
+      49248     cb3e5e6ba6954cd4d2c85042d09b54aa Levels/06_OasisTbn.tex
+      1714447   d2cd75d57bc6219f39c87d38adb6f561 Levels/07_Dunes.wld
+      49248     c206bf2d945d83b7d6efa659494688b9 Levels/07_DunesTbn.tex
+      1424078   d35b23ee60b2405f128db5092aecfc6a Levels/08_Suburbs.wld
+      49248     61bbd5bcbb5b8bf3f3c2236b9568bc2f Levels/08_SuburbsTbn.tex
+      1581065   51b0c9b923d3f12109654ab2389eb60e Levels/09_Sewers.wld
+      49248     b005b1a4beef85061e43777caceadaaa Levels/09_SewersTbn.tex
+      3292130   c5c2d73dced0b69de8ac765ec312de8b Levels/10_Metropolis.wld
+      49248     f5989898e566fd1935836a80a980ef5e Levels/10_MetropolisTbn.tex
+      1989452   c338d17210a223682efa8c9ab39976a7 Levels/11_AlleyOfSphinxes.wld
+      49248     23b3b797c2ef01a847490ef8d9b1c394 Levels/11_AlleyOfSphinxesTbn.tex
+      8735410   327f6386587ccdfb794ea94f92473c00 Levels/12_Karnak.wld
+      49248     d28dbbf19689e68054eef9a02d3fabf7 Levels/12_KarnakTbn.tex
+      5524193   68926a985d1ad8815826d06073baeca9 Levels/13_Luxor.wld
+      49248     f6d4e10eb89171de779fd4748e88e2f0 Levels/13_LuxorTbn.tex
+      3787700   7361167a650c769f509862caa3c88469 Levels/14_SacredYards.wld
+      49248     259226f26fefbcc9d81770927fb24717 Levels/14_SacredYardsTbn.tex
+      2957293   1697d2f4470fc3e1ceb2f4d0ab6c8516 Levels/15_TheGreatPyramid.wld
+      49248     251614310068f5bae31d7585fe7c0370 Levels/15_TheGreatPyramidTbn.tex
+      747359    76f76eca32cd61f8f651b263328efefc Levels/Deathmatch/DesertTemple.wld
+      49248     a09ffa88f9aa9aedd9dcb6f1c74329bc Levels/Deathmatch/DesertTempleTbn.tex
+      4122270   74c054134c6203687eaa87313ffc2ccd Levels/Intro.wld
+      8339038   0222ef21e1599f2377f255f35577f997 Levels/KarnakDemo.wld
+      49248     7bd190ee12a8268c8a0ce2f680cf19db Levels/KarnakDemoTbn.tex
+      2627091   bd7a0f6f9f7dfc9386039b68d6d8dc9a Levels/TechTest.wld
+      49248     8a791a98792f64fb768d73c32cfb49fe Levels/TechTestTbn.tex
+      63        79e1e1163ce23f35cea1ae4e44f81db3 Locales/eng/Controls/00-Default.des
+      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Locales/eng/Controls/01-Keyboard.des
+      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Locales/eng/Controls/02-PantherXL.des
+      56        ab83560dbe226d01a57e440107b2e56d Locales/eng/Controls/03-Wingman Extreme.des
+      71        59bcb172f8be18304db0c42cf06a3e85 Locales/eng/Controls/04-Wingman GamePad.des
+      48        effe2a074181a6bc1e95159fb30a2e0d Locales/eng/Controls/10-DEN.des
+      32        78142d846e13407b1996191fb76eedd3 Mods/SeriousSam.des
+      3         138583fae96cd10e9cecebd2d220b7da Mods/SeriousSam/BaseBrowseInclude.lst
+      3         138583fae96cd10e9cecebd2d220b7da Mods/SeriousSam/BaseWriteInclude.lst
+      49248     9f5827d6c16b820e80e9c3452acd415a Mods/SeriousSamTbn.tex
+      422       cae7d1dd79b9d42396bead216fe42157 Scripts/Commands/kick.ini
+      16        265a5690a61b64e25ecc057b170432f9 Scripts/Commands/list.ini
+      450       34bb0a6b46cdfd2b53507a08034d3386 Scripts/Commands/rkick.ini
+      25        3337017eaea9f351aae701175cb62ac1 Scripts/Commands/rlist.ini
+      19444     9aa2ecd7ce2853f7d3dfe76fb182285c Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+      92        9c67b325602e6368a9b2da516202f7f6 Scripts/Dedicated/DefaultCoop/1_end.ini
+      882       d874c2b748914331fe32cebacbe6a3ab Scripts/Dedicated/DefaultCoop/init.ini
+      69        bb0300903989f02f0001eac760010d5a Scripts/Dedicated/DefaultFragmatch/1_begin.ini
+      100       df1dc7a4b15b2db788a0ba7d121ed1d8 Scripts/Dedicated/DefaultFragmatch/1_end.ini
+      999       76bc738e66ff485ca26f6dd93d0026d4 Scripts/Dedicated/DefaultFragmatch/init.ini
+      69        bb0300903989f02f0001eac760010d5a Scripts/Dedicated/DefaultScorematch/1_begin.ini
+      100       df1dc7a4b15b2db788a0ba7d121ed1d8 Scripts/Dedicated/DefaultScorematch/1_end.ini
+      1001      e4fba5225a5b4a08c1d732887e17701f Scripts/Dedicated/DefaultScorematch/init.ini
+      215       5745c8514a028ff9ee8309a39160d862 Scripts/Dedicated/DemoCoop/1_begin.ini
+      113       3f7c88e08fd06a72282ba325a19f1a6c Scripts/Dedicated/DemoCoop/1_end.ini
+      213       cadbe6dde50fce9b49223d8ff1ab4518 Scripts/Dedicated/DemoCoop/2_begin.ini
+      113       3f7c88e08fd06a72282ba325a19f1a6c Scripts/Dedicated/DemoCoop/2_end.ini
+      216       d33eb863f0cbede5030ace0448e3d000 Scripts/Dedicated/DemoCoop/3_begin.ini
+      113       3f7c88e08fd06a72282ba325a19f1a6c Scripts/Dedicated/DemoCoop/3_end.ini
+      821       4e36d20593f678c83893c6bcb4fe0099 Scripts/Dedicated/DemoCoop/init.ini
+      1497      8c25ad6b01f447d4750116991bca3c28 Scripts/Dedicated_startup.ini
+      652       902a8d263378ea25be89e032730cec72 Scripts/GLSettings/3Dfx-V1.ini
+      409       b015c74586b5ba2d748a14b1554d57b4 Scripts/GLSettings/3Dfx-V2.ini
+      441       53485d39e997aa5abafd5256bb58f2ba Scripts/GLSettings/3Dfx-V3.ini
+      439       c05bb248e4e6cdbf35815bd0210806b4 Scripts/GLSettings/3Dfx-V5.ini
+      597       0a5be1f532a334207b842681bddd6771 Scripts/GLSettings/ATI-FGL.ini
+      338       97e17fbeeb1c478ed0e3c990e8edac02 Scripts/GLSettings/ATI-Maxx.ini
+      296       63e51f28111c1f71267e353bfbe23a13 Scripts/GLSettings/ATI-R128.ini
+      1024      dc36e122de8ce9c69d7bebe1e2053abb Scripts/GLSettings/ATI-RPRO.ini
+      511       efe7fc0eb45a5511710f056a9ad9ace6 Scripts/GLSettings/ATI-Radeon.ini
+      1299      92a5452fa6ea4fc3ed36a7772277bc24 Scripts/GLSettings/Default.ini
+      3590      bdad6d0c5b487e1ee0d28bf7f8881867 Scripts/GLSettings/GLSettings.lst
+      556       0bc2e56c849a20eee7291b27c3c81a08 Scripts/GLSettings/I-i740.ini
+      292       fbd9a42dae71909a07ddc4ea97c4d2d4 Scripts/GLSettings/I-i752.ini
+      2742      74e1fc79a4c995dc094d75d6596416fe Scripts/GLSettings/Initial.ini
+      598       a3797e2ea0cacd2e2a74a9a78b27b6de Scripts/GLSettings/MGA-G200.ini
+      383       1e6ef8a521daa2219cbf168479b88172 Scripts/GLSettings/MGA-G400.ini
+      567       65d78b12afe56adcea657e5a0c45f1aa Scripts/GLSettings/NV-GF.ini
+      408       d31e9d333d660db23344c1aa9ae8863f Scripts/GLSettings/NV-TNT.ini
+      516       d9c14f17e3aa0ebd05a11af1c718345a Scripts/GLSettings/PVR-Kyro.ini
+      2136      d0e7265e13363ac8d6ede3bde3e0fcb9 Scripts/GLSettings/RAM.ini
+      386       bbee6e38e77fa93b5121df5822d41fbc Scripts/GLSettings/S3-S2K.ini
+      444       6b45dcacbd0ef00108fb3819b5d0a315 Scripts/GLSettings/S3-S4.ini
+      88        a39a1a0bc9c1dff81ce1bf80d7105da2 Scripts/Game_startup.ini
+      5650      3e301656500cc42fd0e96183445f9dc3 Scripts/Menu/GameOptions.cfg
+      83        2ad44febbc80086ffeb3f5cd36b341f5 Scripts/NetSettings/56-normal.des
+      89        f5493c6d369ff2abbe4159736e9d6dcc Scripts/NetSettings/56-normal.ini
+      94        16e8f7577fb3e23f5617f02f19995493 Scripts/NetSettings/56k-quality.des
+      90        1ccab9a536e0ca3e8a8313154dd77357 Scripts/NetSettings/56k-quality.ini
+      63        7e3ca066aef1680a34c3eb949798eb6a Scripts/NetSettings/DSLCable.des
+      90        6c2b21dde4628447eb5616cdb229c561 Scripts/NetSettings/DSLCable.ini
+      30        71e9606e83bde7ed4cde30f00a3113e5 Scripts/NetSettings/ISDN.des
+      90        10e996c7d6ecf67d0cd71d8775c451fe Scripts/NetSettings/ISDN.ini
+      40        da28d271ea4c2daeeff86ea4598cd0a0 Scripts/NetSettings/LAN.des
+      117       bfe76c4104485e693bc3920bb5da8682 Scripts/NetSettings/LAN.ini
+      62        fc8bb0b8af5216fa20a584871bc49b63 Scripts/NetSettings/OldModem.des
+      89        e405e95c184e51ef6719f1fd5feff156 Scripts/NetSettings/OldModem.ini
+      111283    2c748afda84ec1c2fd860b20699efac6 VirtualTrees/BasicVirtualTree.vrt
+      97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
+
+sha1sums: |
+  d2ec8b613d1f8bedd39162bc2e92f180bcf5ff92 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+  f2949b9020f41f9fce8f2da83d1ea0cb55e0f27a 1_00_ExtraTools.gro
+  9d17d5b0e63e084ad77ce8c9e94cd2b3c4308bfd 1_00_music.gro
+  c6be2d243d562a7559de06db7f66a268fea066d2 1_00c.gro
+  2d1969f5957c45795cafb72a781bd5d57859fd0a 1_00c_Logo.gro
+  e0ce1d79e0b88d9355e5d5e4bdee4603613686d1 1_00c_scripts.gro
+  3e80e6726ac6f85a01a075e01803c3f423357619 1_04_patch.gro
+  4a6f00e354b83697ca47e2a5713f70312ea07b48 Controls/00-Default.ctl
+  b0e804999f56554fb0967ac238984eb67f0d233f Controls/01-Keyboard.ctl
+  6f68cc1e3bb5bfcc31bf05207ac317c9b13ae3bd Controls/02-PantherXL.ctl
+  4c27ed60566dc7440572a0656505ade926e83bf7 Controls/03-Wingman Extreme.ctl
+  c6de99324d6853911bcf7005c71f465c7d321e45 Controls/04-Wingman GamePad.ctl
+  93a0ec4b4220920b72aba0a70e3a4d87a2a14290 Controls/05-2nd Mouse.ctl
+  7af87fbf2113efd05f9f72922baa2fd340f5d623 Controls/05-2nd Mouse.des
+  dcf2ad4d698c49ef073c1aad195953839c56c31d Controls/10-DEN.ctl
+  f60b250b6ea3a3e6e8edea9e088abfb8eefec415 Controls/System/Common.ctl
+  ee4ab1097144e2bdad7d9fd12762dcee3bbefa2b Data/Default.ifr
+  17944117c09b94f14c16240eb65cc10c62522556 Data/IFeel.txt
+  5c433257369c13fa0e81b69610ced9fd1340181e Data/Logitech.ifr
+  ff447b686e4058c3aa2f58dced5e8c620b484467 Data/NoCRC.lst
+  214c8799a7911707045afe663c3a69ad57ca6671 Data/SED_TipOfTheDay.txt
+  d17991fb557d8a609a95e25b110cf2a031b49153 Data/Var/DefaultPlayer.var
+  463c2f45d652aa2ecce275ae2c4f4335dd446226 Data/Var/Sam_Version.var
+  356a192b7913b04c54574d18c28d46e6395428ab Levels/01_Hatshepsut.vis
+  9b6609a7ee948a0e80ae7784c887bd3a6556efb2 Levels/01_Hatshepsut.wld
+  ba4320121596ca75dd00213ba0a362c3a635a7c7 Levels/01_HatshepsutTbn.tex
+  2049bd4bfac1f66ef794aa2c09872a96f1d300b5 Levels/02_SandCanyon.wld
+  aa8269fcb1b5aecdf964b1cf881b42ed4a11b62f Levels/02_SandCanyonTbn.tex
+  17189b3c972bb478aacf052e55cb3d1553615dc1 Levels/03_TombOfRamses.wld
+  8b7f17ce8f9928c72403742acd9ce2b2deb376a8 Levels/03_TombOfRamsesTbn.tex
+  2242f6e788b75c8e854ce4cfc65616836ce70938 Levels/04_ValleyOfTheKings.wld
+  628d26dce9f3e39db9b29beb42f245f353b3c319 Levels/04_ValleyOfTheKingsTbn.tex
+  11d7c9c8eb33e453f1eafbcd7374816342af30bb Levels/05_MoonMountains.wld
+  ed19715841fae2bdc19e31bc75468e16ec6a14df Levels/05_MoonMountainsTbn.tex
+  38e5e5d8911004988a044036e519b2c6e575b1a0 Levels/06_Oasis.wld
+  5052ffacddcfe3e76d1e761ed479d41a319f6dcb Levels/06_OasisTbn.tex
+  bc99d76417e1f96a56aced097e925025b0f325b3 Levels/07_Dunes.wld
+  230e9cf2dfe239e44cc7e149ceda7854ab135aee Levels/07_DunesTbn.tex
+  2d182d38df1b4e2cfe56f4b1df283267898ae374 Levels/08_Suburbs.wld
+  5356755d39c37b00b4058be7b2ab46d0bb31cd4d Levels/08_SuburbsTbn.tex
+  4208748ec4cf0a4972d7ffaca64da0ed1397b9a2 Levels/09_Sewers.wld
+  df846d8eddc7400ac5246d0fa6aa1e8bc64564d1 Levels/09_SewersTbn.tex
+  b516b08a338f2c01112b097e4f79de02b79ccb49 Levels/10_Metropolis.wld
+  a8bb4282b2ddc260faaea5051a0b8bb277512e72 Levels/10_MetropolisTbn.tex
+  f58c31476e37ee211f775c15e97678284711674b Levels/11_AlleyOfSphinxes.wld
+  13eee571d05fcc12b7df3cea18af69ec43690f7b Levels/11_AlleyOfSphinxesTbn.tex
+  31a609365323fcd36596cf6ccdcb406499ae101a Levels/12_Karnak.wld
+  e52289295cd70191bab8d84ef7ea8afc5eef2e10 Levels/12_KarnakTbn.tex
+  ab7eeebf3358d0ce352e367fc47f374693b3e748 Levels/13_Luxor.wld
+  c7eb1dcccbae9d1084c8b8c4282b7ebb5cbae50e Levels/13_LuxorTbn.tex
+  20b4ecfef9f8476314f95fb23dcf8e57dbc21621 Levels/14_SacredYards.wld
+  b1d0edd18c5d04bee22cbea6454b67788df7528a Levels/14_SacredYardsTbn.tex
+  ba434bbc0e28065b3a3d443b9b678c76e42ae30a Levels/15_TheGreatPyramid.wld
+  b798835d108503c674e4eb32c95d0efb29205873 Levels/15_TheGreatPyramidTbn.tex
+  218da5a969f2e213d99a892e429532ca2ce52019 Levels/Deathmatch/DesertTemple.wld
+  4bd858a8036c3313e178fdf3c74cb728e20ed559 Levels/Deathmatch/DesertTempleTbn.tex
+  5acf1255fb06f2157befae2148b1a9895766db7f Levels/Intro.wld
+  87204561ce8f33c2eedb2a81441d8d7e5ac5d6de Levels/KarnakDemo.wld
+  d858b8a4832a84fad9492d0c00d88086c430e0cc Levels/KarnakDemoTbn.tex
+  4e4ac4432000aaec30a1fc0946a03fa0116c8400 Levels/TechTest.wld
+  bf6252ceb5fa8bf3d86a02dcd595ec1efd562fa4 Levels/TechTestTbn.tex
+  5fd10ba5e6893e51275187848b1a4c444c5e4506 Locales/eng/Controls/00-Default.des
+  a8d728659f24ec057cc246fdd990d7f84d1d0479 Locales/eng/Controls/01-Keyboard.des
+  24792a557e3885e643f4e50f3d5c32b6838adbc2 Locales/eng/Controls/02-PantherXL.des
+  b40e76249d449e1292885684c167e146e0d55f48 Locales/eng/Controls/03-Wingman Extreme.des
+  a000c284d97cd5a5d443b77e5747bb17398eb745 Locales/eng/Controls/04-Wingman GamePad.des
+  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Locales/eng/Controls/10-DEN.des
+  29cb4ec8a980f6a42f2a8af620ad312f9cb76680 Mods/SeriousSam.des
+  84d627e62f98dd4f20e381660441bc4d9878802f Mods/SeriousSam/BaseBrowseInclude.lst
+  84d627e62f98dd4f20e381660441bc4d9878802f Mods/SeriousSam/BaseWriteInclude.lst
+  ba4320121596ca75dd00213ba0a362c3a635a7c7 Mods/SeriousSamTbn.tex
+  63e350264118215a5428c981b0fcf126827eab8d Scripts/Commands/kick.ini
+  a8cccfd111e1657b52d8676e1b3508cab79da649 Scripts/Commands/list.ini
+  89e15a0afd1d4ef28cf0b3b57c10bc0a41bce46b Scripts/Commands/rkick.ini
+  cd64c2ba282e9593047c216a82ff106fba877d5e Scripts/Commands/rlist.ini
+  9f50ff10eca3b8fd7f6c58085b3c1d459e51a086 Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  36b15c4f94a84fdbc45cc7113e252ffb3215ed4d Scripts/Dedicated/DefaultCoop/1_end.ini
+  2f98331f5e98ef479584d005874b91b28d922d40 Scripts/Dedicated/DefaultCoop/init.ini
+  47bbf47ce3c5aef5ebaed19c87471d4e62ad3ee2 Scripts/Dedicated/DefaultFragmatch/1_begin.ini
+  522ea8289fd9b095bc2e6c6a2e4fa0b569ce96f4 Scripts/Dedicated/DefaultFragmatch/1_end.ini
+  34527c8a9618b74e240173cdb631d70ae10b1d42 Scripts/Dedicated/DefaultFragmatch/init.ini
+  47bbf47ce3c5aef5ebaed19c87471d4e62ad3ee2 Scripts/Dedicated/DefaultScorematch/1_begin.ini
+  522ea8289fd9b095bc2e6c6a2e4fa0b569ce96f4 Scripts/Dedicated/DefaultScorematch/1_end.ini
+  d3c052b911ec40a86661411f002d636816b51bad Scripts/Dedicated/DefaultScorematch/init.ini
+  b7d279f22982deb53a9e3ae84ad6ba9ba251c8d0 Scripts/Dedicated/DemoCoop/1_begin.ini
+  9cd4efcb9d48638a957e09b8505ce4f42d2d5da1 Scripts/Dedicated/DemoCoop/1_end.ini
+  fd1e6be5d3f837dadb18b76a7e34f5c3329806a1 Scripts/Dedicated/DemoCoop/2_begin.ini
+  9cd4efcb9d48638a957e09b8505ce4f42d2d5da1 Scripts/Dedicated/DemoCoop/2_end.ini
+  661bfa6d7810c91891041ee66d3ad6a7e30d8d17 Scripts/Dedicated/DemoCoop/3_begin.ini
+  9cd4efcb9d48638a957e09b8505ce4f42d2d5da1 Scripts/Dedicated/DemoCoop/3_end.ini
+  901c5f896d52d8753f3ecb9339fdd0332cdec880 Scripts/Dedicated/DemoCoop/init.ini
+  e71d73a240fb1b7685f6a99b17fde4c7c57f33f3 Scripts/Dedicated_startup.ini
+  95f6e231a50f3419cb78433fd609ad60c28cef49 Scripts/GLSettings/3Dfx-V1.ini
+  25100af304a4a8e067a9b7dcde30c4337c4d463f Scripts/GLSettings/3Dfx-V2.ini
+  ea3e107ac6b11bfedb35d01c0ebe20372631420e Scripts/GLSettings/3Dfx-V3.ini
+  a3b600f6082c5d4d6d9406cfd2d8985dca31730f Scripts/GLSettings/3Dfx-V5.ini
+  3b59fea76a9aa6578679cd7aade9e045d2951568 Scripts/GLSettings/ATI-FGL.ini
+  f00d93b8ea50d4e2f1bfc7ce1dcca30fe035f2ae Scripts/GLSettings/ATI-Maxx.ini
+  31ec806a85f3fafec398bd789d778a665449765c Scripts/GLSettings/ATI-R128.ini
+  7c001333d91a503416fab232f501815a558e7b63 Scripts/GLSettings/ATI-RPRO.ini
+  1b6d6417432857a76ab618fc8da103e3b638167f Scripts/GLSettings/ATI-Radeon.ini
+  8b460c61689bafd05bb283a403b2e0c3ec3880d1 Scripts/GLSettings/Default.ini
+  10e3472713f7eb392e5dba782ba6945d6f104953 Scripts/GLSettings/GLSettings.lst
+  35c0d6b5f676a69a6c21d991e3c72ca92f142da2 Scripts/GLSettings/I-i740.ini
+  89bfdd5545ed5982ee26317c67a1b4aeb6b2c0b3 Scripts/GLSettings/I-i752.ini
+  f90e91159dae9298e86e58bf0616cb52af39ad78 Scripts/GLSettings/Initial.ini
+  2a32c17533b2629394ffddb921a515bacec9f606 Scripts/GLSettings/MGA-G200.ini
+  2622be5275cb8ca7f07ad06b89ce932d44ce856f Scripts/GLSettings/MGA-G400.ini
+  3724579ab1b6c20e724c47a73d1c9c254c6f2adb Scripts/GLSettings/NV-GF.ini
+  7021a7bfbbbcf3a01a8c5154aa8f5e7805ddae29 Scripts/GLSettings/NV-TNT.ini
+  b040d3e56f167adf6b38fb8ebd0e34421c496f06 Scripts/GLSettings/PVR-Kyro.ini
+  ea9446d6635a139299c57833ce9153b04a81cd62 Scripts/GLSettings/RAM.ini
+  dec5ad3e7037cb9155d10e557be1b011ada7ce5e Scripts/GLSettings/S3-S2K.ini
+  4f814101898ae4015bd780fe19de38f68bed3ff8 Scripts/GLSettings/S3-S4.ini
+  aae8302c20ffefb3b592df91078889a03456a092 Scripts/Game_startup.ini
+  d50835b10952c0bf8323589ad688c95573ee98f6 Scripts/Menu/GameOptions.cfg
+  c2f21f3c81fc8d3373a4ad4a6a057f1d9137c96e Scripts/NetSettings/56-normal.des
+  f4f442183c7084b90a37428dc33aef2b8e0a2aab Scripts/NetSettings/56-normal.ini
+  d080a84b8fddc176e0c7f59eec5fb97f6aae87e0 Scripts/NetSettings/56k-quality.des
+  ca1e343973bbeb76a410579e689ab775fad875a0 Scripts/NetSettings/56k-quality.ini
+  890f4132292d56d0917b6a7f3ddae092ae67e1e7 Scripts/NetSettings/DSLCable.des
+  714edeb9f1420ba8278361ecef35e5aa4e85f3f1 Scripts/NetSettings/DSLCable.ini
+  2a6e1fbae75e736682e0dadf06ced408268a6e46 Scripts/NetSettings/ISDN.des
+  70d62c8ae28f04d36396c628339c1940408893df Scripts/NetSettings/ISDN.ini
+  836a1ab104dc56448a40b2b512dd9c1c81b4c9f4 Scripts/NetSettings/LAN.des
+  33cbbbb265d85aa783c3e518f1a4febf0e7094bf Scripts/NetSettings/LAN.ini
+  a4ca6eb029f880d6d2dbda4fa62678098ceefa0a Scripts/NetSettings/OldModem.des
+  1ef0d30fdbe26bd5356597d7fc01085411594eab Scripts/NetSettings/OldModem.ini
+  77d7c96524791a41130142863f7ea4478a4d0d70 VirtualTrees/BasicVirtualTree.vrt
+  2990533f68419668b4b84f866031eace2f6ec4ad license.txt
+  58e2a5664e7a240d34a929a8397d5cae14163eec goggame-1207658876.ico
+sha256sums: |
+  5598a3c37a1a1e1de1b63b126988f52cd028161fd6dc7a8312295e266358a295 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+  53a5ac4aef529409688d07c9a3a5a1d61152008089628d375e3e45b73d9c4d8c 1_00_ExtraTools.gro
+  7e1f37434175f53dc39361eb81ba26c2ecc9e495c76ed86a4685acdcb4b4116c 1_00_music.gro
+  a7b6b62f80b1719ee7fbed0eba7db142c2a0ea36d77ce4ab77f69a99abb89422 1_00c.gro
+  feaffb582ce9ad48e3c9c9bb25596ac394304ce82bfc7d2498ba342b495c3b2d 1_00c_Logo.gro
+  5ae16b0a3e153a0fac632421804e247ff15d11d163ce4c55cdd0f37c2b2fe6de 1_00c_scripts.gro
+  dcc071443c4b9b09a85f973d410b918e53b71f61a3e2e2320a9b1b9405c570aa 1_04_patch.gro
+  2fa25cb7df1d390c4d1be2ff45e368a3951a14e0cd7cd9bc6462a42576cf007a Controls/00-Default.ctl
+  032097e9e1810c04bb1c91e18e464c1e58821f773311e971e41d4bffa6837bb6 Controls/01-Keyboard.ctl
+  3e3762f5cdc27c8d733290b8cb08932bc189ce59d29e1013b097c6c1d684ff2f Controls/02-PantherXL.ctl
+  7dd92d35e2c19a767f40b79a22f47d12bb873b8e5b98db60ac919df035b04ac5 Controls/03-Wingman Extreme.ctl
+  4d648dad53400613e739f37b1f891fd5d4b124da751e663f9485fae99773a2bd Controls/04-Wingman GamePad.ctl
+  fc9c82c7d0f025b70e3f257c1b2407e524a27bff93fe5f1f59fdb935d7350c89 Controls/05-2nd Mouse.ctl
+  da9166a1728262d18b976838aef90d0d3e2320e035d16ed8ee2f44336906c8b9 Controls/05-2nd Mouse.des
+  de72baeab85f1077895a19a8ddbe1357dd6f611a5be299445c3267ea7ea8183c Controls/10-DEN.ctl
+  e99388267fcb4a234985fb31a24ed545787a549e32f7f6ef1d56a716b1274b26 Controls/System/Common.ctl
+  71a1ab736d47750be1c90c6a61f31c8848632fc7fdde7d520300809f6ca2d136 Data/Default.ifr
+  12290723349a606488d636ada8a9d8bacda3f44b710bb90d0b97b139137ee4e9 Data/IFeel.txt
+  af9c8936ca57cdeccde2c2b4d000e31515ca4fc8c4ed5d9ca2f37bf00d5ae8fa Data/Logitech.ifr
+  11c64036395dc9cf7b2c1be062d13d5259931db6068d4e112d201dd633eb9720 Data/NoCRC.lst
+  267d89424917df45f03a72320b8959dd1d7d74d20c7efb562e257f0354797af9 Data/SED_TipOfTheDay.txt
+  b7a616f40a6b9aad6fdf8469834ae348f29baaf115cfbbb41b71b7bc1486805e Data/Var/DefaultPlayer.var
+  573a75057b306aebdbb66928096da294dc9c8bb7557c49635ba4ce7c7f244750 Data/Var/Sam_Version.var
+  6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b Levels/01_Hatshepsut.vis
+  0505c59df39efb529f3dbb12bebc185d1f97572ea256e6a1525dfd1da2f90fef Levels/01_Hatshepsut.wld
+  7b00f09526b096457abb84fa1694431303a7b47ffa8ccb2eef582291da21cd4f Levels/01_HatshepsutTbn.tex
+  daa7089d342d9d664e1430b56efbfadba69a3c15a833ae2ad0cb7fd34369ed49 Levels/02_SandCanyon.wld
+  f03a23628cf7db1fad823294ddf1f78e18992175540adb37956c4270d49176d8 Levels/02_SandCanyonTbn.tex
+  12268d9c205a03a2c569558cd4e74eb9b7df8440409a032d0d9f49050f43c671 Levels/03_TombOfRamses.wld
+  493a3507842cb9384e7a4c38d1635ed77d423514f7d22afce5c0f4a88ff538bf Levels/03_TombOfRamsesTbn.tex
+  ee72463be0b0bd29dacaf5989934d8fe691a02470e42682a9af27700cc3d60b3 Levels/04_ValleyOfTheKings.wld
+  67afe25c64b81f1af5d54fbb85af769b30bb38bc9f4d8ed2d7614e9ebbea3c33 Levels/04_ValleyOfTheKingsTbn.tex
+  98fe2843aa9fb9c3a4c760bb692967a24e76713f1cebac6a556c9943b345da2a Levels/05_MoonMountains.wld
+  69b7ff6f4edc2b5c4dc609b4f1c4b9b69ff04b7902a84ee37b24d0995a99d03d Levels/05_MoonMountainsTbn.tex
+  121d911cdd13f027e4c7f8e3f4227c5b0d798a2f2e252fcb521d83c1453a896f Levels/06_Oasis.wld
+  50be48774fded327c1021fd62a68559a31679b5f2cc8e64eeae72e3a48c78ec9 Levels/06_OasisTbn.tex
+  bf237addf3606341f108b7040862048f4a71ed4c2b02fac824c143d98cbc15fd Levels/07_Dunes.wld
+  ad61bf88e517235351a806e4ac93ad470c7d449b9ebe445d6ddc7e7b13898f3b Levels/07_DunesTbn.tex
+  b31faae49dc9293079b65ea259bb2ba124b6ceb3b9fd4b2348419e5ae03969a2 Levels/08_Suburbs.wld
+  fbcaedf25d954a1531e09a8cdecceb8fc703c2058f51c066bfa5ebae39cfb3c1 Levels/08_SuburbsTbn.tex
+  17c197951a346cd7781977d9f19a93e7e1878dc9ee61d82c36e2d4e104b5c1b6 Levels/09_Sewers.wld
+  209f9b7250aab5f824e400d4d93c8d8a11a885010b0063e0cf36e9e39327c5e8 Levels/09_SewersTbn.tex
+  7a47beb71a542ce0dc87aaf3520a357aae37e5556995a58faad41c517d9a5404 Levels/10_Metropolis.wld
+  94739a1838d7fab9bba8a667efb65f02f2d27dc9286b89513df44ec195bd8154 Levels/10_MetropolisTbn.tex
+  df48620aead70271f87dc1188bac767ea93046c59da3640dc5c0609d1bb86a92 Levels/11_AlleyOfSphinxes.wld
+  17fee05b69c7a4f73bd7f5c0fe047d84aa961b1af1b769382985c7ea7ed3d3c1 Levels/11_AlleyOfSphinxesTbn.tex
+  af9f67df0290a28b35fd205a6ee128c8392c92c5d9ff88dcb2830e5c609d834e Levels/12_Karnak.wld
+  81a2261dfed3412cbf683ed1b27bedd6f7005a6ce40ab6f446c6416d89a4e628 Levels/12_KarnakTbn.tex
+  712b5fa464eaff1967de885420141c0ea2db9b8c9a0c9a3fe0b31bc6c9217713 Levels/13_Luxor.wld
+  7f806767dd860d56eb731061be4c9577a8052dc4da1975cc3d2d6dc120c08d6f Levels/13_LuxorTbn.tex
+  fdf33a32a9879c40878c49237b201b91e1754f6dab4fab0e7a7b76f4125a1cef Levels/14_SacredYards.wld
+  9347db099e663c214626fc18fd31b5ca37cc757c20df259e48a35f02319c4a43 Levels/14_SacredYardsTbn.tex
+  6f6729edf4a3611802d4e7f24b78e247d401819d7a48eb696cf7f85b56449a0f Levels/15_TheGreatPyramid.wld
+  c69bf366bd4f540ff83648c0131728df0f4e6a1441e049eebebe610c4ff7490d Levels/15_TheGreatPyramidTbn.tex
+  5973c2829092804477b2220610d15b692d5ec17be749629b5088d8500bc9107b Levels/Deathmatch/DesertTemple.wld
+  cd81ab511530b097825253511f0fe5c91932a5d1d54e15c54b9ef6594b072e88 Levels/Deathmatch/DesertTempleTbn.tex
+  32b07f096f86112ecd425bc391842221c91636c34b811e3ef3ccff713d5fd9b7 Levels/Intro.wld
+  bafcd338f11e783b1d792748ffee547f8e28a7f00d9b0b98904c0e63591da7ee Levels/KarnakDemo.wld
+  2666afa02c05adb685a2da17e55bb9df13474e54c2f974ef32e5a2450534db4f Levels/KarnakDemoTbn.tex
+  fc52763f8fe246d9a34e329c424e92024b260c4f1ca47043700343036b89f0fb Levels/TechTest.wld
+  1e780b5dcefad48e47dad56b052f8438675c30cda9b07a600a56d59011348ee3 Levels/TechTestTbn.tex
+  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Locales/eng/Controls/00-Default.des
+  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Locales/eng/Controls/01-Keyboard.des
+  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Locales/eng/Controls/02-PantherXL.des
+  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Locales/eng/Controls/03-Wingman Extreme.des
+  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Locales/eng/Controls/04-Wingman GamePad.des
+  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Locales/eng/Controls/10-DEN.des
+  78f887acd35a2866b166fe7eabde06f49d0769dc106345f2b9ad58446a312a04 Mods/SeriousSam.des
+  45549a9ffd9963f855d72829e978a31c05b82894b14b1d8fbdd43083b20c2d86 Mods/SeriousSam/BaseBrowseInclude.lst
+  45549a9ffd9963f855d72829e978a31c05b82894b14b1d8fbdd43083b20c2d86 Mods/SeriousSam/BaseWriteInclude.lst
+  7b00f09526b096457abb84fa1694431303a7b47ffa8ccb2eef582291da21cd4f Mods/SeriousSamTbn.tex
+  ef37715e14f849f96de8e7a61ea517ab55b4271b4b51d39586921625e4279f33 Scripts/Commands/kick.ini
+  2e529b5073ec25a38af94be9778e1f8c64f07166c130a8b6475a91ec70f2d102 Scripts/Commands/list.ini
+  b9974937afc29b393818e1611c07d1ef88f6031d599bf09bd7ef235df7fe16ce Scripts/Commands/rkick.ini
+  ec5c021663e87da24395ccb5bf279ef901cd7fd99b5abd803e84523c30031f2b Scripts/Commands/rlist.ini
+  88bd781677e92f77c988b10a3819e72ea75a424e24abc970ea6959751cd24e2e Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  d72743a29a2135421316ef40a2e36dba3adba89a1e14504dfe468bcbedb94b1a Scripts/Dedicated/DefaultCoop/1_end.ini
+  0ac3329eb25b2c0c9b2c540fe68bda55609e01c7f98c8d53f29787748197437b Scripts/Dedicated/DefaultCoop/init.ini
+  fd9429d6755a5285acd747910064ee13fab46c630fb24cab67a872285fb5f617 Scripts/Dedicated/DefaultFragmatch/1_begin.ini
+  379237c1919707770dc2d820bbb7f8a5459aff1edb15b35540178b26002811cd Scripts/Dedicated/DefaultFragmatch/1_end.ini
+  cff904e96baf4fecb4147638de75e0b1d8c09ec637c45f94f4d174a246f16766 Scripts/Dedicated/DefaultFragmatch/init.ini
+  fd9429d6755a5285acd747910064ee13fab46c630fb24cab67a872285fb5f617 Scripts/Dedicated/DefaultScorematch/1_begin.ini
+  379237c1919707770dc2d820bbb7f8a5459aff1edb15b35540178b26002811cd Scripts/Dedicated/DefaultScorematch/1_end.ini
+  af6c95f2ca76b4944148cee0b3916cdcb9fbbd2118077648ba702d51dd667fcb Scripts/Dedicated/DefaultScorematch/init.ini
+  5689440deb2d246c58794df45e96404dc334a26f690fb14f3b41104eef9b48d1 Scripts/Dedicated/DemoCoop/1_begin.ini
+  d769f20a2271f40a768b2d1276a80dd1daa9eb05940f14a54f460f95809ea0cc Scripts/Dedicated/DemoCoop/1_end.ini
+  7ec5326206af5c8523b138b0c9275e3d886e17cf74b403616c14b5c7ba8d3a62 Scripts/Dedicated/DemoCoop/2_begin.ini
+  d769f20a2271f40a768b2d1276a80dd1daa9eb05940f14a54f460f95809ea0cc Scripts/Dedicated/DemoCoop/2_end.ini
+  8e1c4a5d20de7bab2a7a12a78bfd1cc09016aec3cfbbdd29ff09c5d7fe33269c Scripts/Dedicated/DemoCoop/3_begin.ini
+  d769f20a2271f40a768b2d1276a80dd1daa9eb05940f14a54f460f95809ea0cc Scripts/Dedicated/DemoCoop/3_end.ini
+  715a7b1a6f53d432def1da9fad4ff007f28d52611f423f479a0567e18971e856 Scripts/Dedicated/DemoCoop/init.ini
+  378384f439e216dd2f353576c5a692bc733025c61e3742b61df95f6c3dd87e58 Scripts/Dedicated_startup.ini
+  b69a3edf915cf46253db5fd73580d6a52cc9081dd09696cfb82c47cb2d926e59 Scripts/GLSettings/3Dfx-V1.ini
+  a469ca963d508ce86a18ba5407ed4bd333db5215cdd2728cdad0be21594b374b Scripts/GLSettings/3Dfx-V2.ini
+  6b31661f573f1d25c98bae7d326f0133cdfcde3698383a97a6a9f1bb181ccdef Scripts/GLSettings/3Dfx-V3.ini
+  763fa749474029cf418191ba3ba052ad396da82aadffaecd8fb55eebde76eb8a Scripts/GLSettings/3Dfx-V5.ini
+  abf1a8234e738f1d2cc05b1afc09843ca3ee61e70d81aec6495e19224dcbf87a Scripts/GLSettings/ATI-FGL.ini
+  60a3507a429ccc544e357328a31249bf214eb3800da47c7329b07aca5292af76 Scripts/GLSettings/ATI-Maxx.ini
+  598db9bf4109e914f2029f8f8d7805c03695c21aceac825e38efadfb478a8d86 Scripts/GLSettings/ATI-R128.ini
+  768dfd163e1ac6ed01469e803e33844b5c5baeba95a6e45b5108918c82166377 Scripts/GLSettings/ATI-RPRO.ini
+  b4d17aff3d53e69805c6b29c68a64f6b927155691c9a56ae93d241cebb4e4592 Scripts/GLSettings/ATI-Radeon.ini
+  d4252a632e5f983c22d83ebfbc02f96148b4ec010dea9faa26d66c94033aebd3 Scripts/GLSettings/Default.ini
+  2fc555a40bdc3f00d9ec280bc427c0c56bf0f78e4752a62302773117ec4d7692 Scripts/GLSettings/GLSettings.lst
+  434f53aed411da4ce1a0b08ca67362541de5884cea6c5afbbe1e7cda0751739d Scripts/GLSettings/I-i740.ini
+  305b563a71d575e0d03282e3f57c73d42a8779e11176f15cf5e0ced4a6509c3c Scripts/GLSettings/I-i752.ini
+  3583297100d2a4eeb27ed495b11d66c91f4e4159321dda157e146092f13636f3 Scripts/GLSettings/Initial.ini
+  2cd39171a61da4abfb158d85ec397adc403acd5b69251147f4b5a56e7fe5e710 Scripts/GLSettings/MGA-G200.ini
+  4646a20747deb98dfad03fa6cc07d87bce558f205c94de8580ecdc2661dfa638 Scripts/GLSettings/MGA-G400.ini
+  5528df0abebcbe781d5bec7999b014ec8511ec8d03eb5d5260be4c8f59090718 Scripts/GLSettings/NV-GF.ini
+  1de39a7752689267ffe0411c016f20e21babd3e8255e4df83432e920791d952f Scripts/GLSettings/NV-TNT.ini
+  f57d244b731749814f764c7f9c0b18517c5f36caaf5e6094087e5054483843b3 Scripts/GLSettings/PVR-Kyro.ini
+  4ad5e928bc26acf454444f4bbe9cd65db206382ef09f8f5a22b06f89d6fc2f9b Scripts/GLSettings/RAM.ini
+  03961e2b97d19dabe91f0d09eee15e3c48b0ddf277157a2b0a8499f4b4c7c859 Scripts/GLSettings/S3-S2K.ini
+  951615169e886027ad4259188390aeed381d9ce6e1a68e79ad372afcb3e6d755 Scripts/GLSettings/S3-S4.ini
+  5d196ee1919fedae11a11f76a83f754e3c2b0ead5ffd63cd59653610ea7f636f Scripts/Game_startup.ini
+  380ea67ddc9d237e80b06e70d74f473d3dcd03ed62bdfe7b406961087cd97fee Scripts/Menu/GameOptions.cfg
+  e2139075719d6f7e63fec0c87e8ffc9a6b73fd0456f1345bad93cee398dbc150 Scripts/NetSettings/56-normal.des
+  e7cc088715de18dc952d6735401cba95323fed285b7d4dcdaa2b6d23de6a1992 Scripts/NetSettings/56-normal.ini
+  6fbcef1ef43b5483d5027b6f0d66c7130e59839847a0f78f3bec5af06806f5eb Scripts/NetSettings/56k-quality.des
+  ccce97c18828e0031fa31b26a6acf5b70c1a38bab07f22962c1b7d555b204f2d Scripts/NetSettings/56k-quality.ini
+  65c0ec944d42dae2e8e8b94fe383607f85bad24b8775364d9a6dd489e4893dd6 Scripts/NetSettings/DSLCable.des
+  cdb7aa44402b30a3fb3d46f88a82a2eceffc19c4014134ba4c43b414a5264999 Scripts/NetSettings/DSLCable.ini
+  0b86af5027bdcc6a4a1706321b0fa3e2115caa3b8112e3bd64ae5917ad6be8b5 Scripts/NetSettings/ISDN.des
+  65732d7c5e65a5dddd31ad3b367ee1c28079450780154d196aaae2cef51c659c Scripts/NetSettings/ISDN.ini
+  fae3c5c310cf5f7fede2445616dc4632daac02639958baecdbd8c50880fdb52a Scripts/NetSettings/LAN.des
+  800b1c8ff41dab56d7784a69672ceabd8c2472e26e4f4d8166077f5411436386 Scripts/NetSettings/LAN.ini
+  89dcca2da0e51cf17a0287376c6fb7052340a5ca5a8a78da6d2bb6789705b18c Scripts/NetSettings/OldModem.des
+  3ca9d1857fb4590f4a0d1f9b6bdd17e8f8b1b286c3e8a80e2d2182052df7d3b8 Scripts/NetSettings/OldModem.ini
+  55d3c8cda43b37fd41fe5d1d9b58d85b07efe79cbcfed3c54f9d1ae764c926e3 VirtualTrees/BasicVirtualTree.vrt
+  a0b7d8c0caf85b350db05cd3f9095e5c69693afeeefc8be82562abf3366e404c license.txt
+  c1e27ac8478a2b6f240810bd4ba5abca378f3d4aea2c94d169ffbfc1a45ca829 goggame-1207658876.ico
+...
