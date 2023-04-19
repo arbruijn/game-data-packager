@@ -12,6 +12,7 @@ install_data(
   'quake2.py',
   'rott.py',
   'scummvm_common.py',
+  'serious_sam.py',
   'unreal.py',
   'wolf3d.py',
   'z_code.py',

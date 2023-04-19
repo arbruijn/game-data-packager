@@ -9,6 +9,8 @@ usr/share/games/game-data-packager-runtime/gdp-launcher
 usr/share/games/game-data-packager-runtime/gdp-openurl
 usr/share/games/game-data-packager-runtime/gdp_launcher_base.py
 usr/share/games/game-data-packager-runtime/gdp_launcher_version.py
+usr/share/games/game-data-packager-runtime/launch-serious-sam-tfe.json
+usr/share/games/game-data-packager-runtime/launch-serious-sam-tse.json
 usr/share/games/game-data-packager-runtime/launch-unreal-gold.json
 usr/share/games/game-data-packager-runtime/launch-unreal.json
 usr/share/games/game-data-packager-runtime/launch-ut99.json
