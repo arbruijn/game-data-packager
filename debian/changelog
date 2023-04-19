@@ -1,3 +1,14 @@
+game-data-packager (74) UNRELEASED; urgency=medium
+
+  * New games:
+    - Serious Sam 1&2 (Closes: #817941) [Sébastien Noel]
+  * New versions:
+    - loom: add french version [Sébastien Noel]
+  * Internal changes:
+    - fix some ResourceWarning's [adetiste]
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 19 Apr 2023 17:23:59 +0200
+
 game-data-packager (73) unstable; urgency=medium
 
   * New features:
