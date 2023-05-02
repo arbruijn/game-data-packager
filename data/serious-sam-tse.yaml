@@ -4,6 +4,7 @@ franchise: Serious Sam
 copyright: "\u00a9 2002 Croteam"
 genre: First-person shooter
 engine: serious-engine
+plugin: serious_sam
 gog:
   url: serious_sam_the_second_encounter
 

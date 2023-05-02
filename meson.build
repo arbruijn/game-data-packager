@@ -218,6 +218,8 @@ foreach game : [
   'quake4',
   'quake-server',
   'quake',
+  'serious-sam-tfe',
+  'serious-sam-tse',
   'unreal-gold',
   'unreal',
   'ut99',

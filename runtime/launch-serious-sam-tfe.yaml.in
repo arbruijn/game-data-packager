@@ -1,0 +1,10 @@
+---
+required_files:
+  - 1_00c.gro
+  - Data/Var/Sam_Version.var
+  - Levels/01_Hatshepsut.wld
+  - VirtualTrees/BasicVirtualTree.vrt
+base_directories:
+  - $assets/serious-sam-tfe
+dot_directory: ~/.local/share/Serious Engine/serioussamfe/
+argv: ["$prefix/lib/serious-engine/tfe/Bin/ssam-tfe", "+cdpath", "$assets/serious-sam-tfe/"]
