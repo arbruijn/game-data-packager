@@ -7,14 +7,30 @@ engine: serious-engine
 plugin: serious_sam
 gog:
   url: serious_sam_the_second_encounter
+steam:
+  id: 41060
+  path: common/Serious Sam Classic The Second Encounter
 
 packages:
+  serious-engine-data:
+    longname: Serious Sam, both Encounters
+    short_description: game data shared by SeriousSam-TFE and SeriousSam-TSE
+    install:
+    - SE1_10.gro
+
   serious-sam-tse-data:
     longname: Serious Sam - The Second Encounter
+    depends:
+      - serious-engine-data
     install:
     - ssam-tse-data
+    optional:
+    - goggame-1207658877.ico
     license:
     - ssam-tse-license
+    symlinks:
+      $assets/serious-sam-tse/SE1_10.gro:
+        $assets/serious-engine/SE1_10.gro
 
 files:
   setup_serious_sam_the_second_encounter_1.07_(21759).exe:
@@ -24,9 +40,16 @@ files:
     - ssam-tse-data
     - ssam-tse-license
 
+  SE1_10.gro:
+    download:
+      https://github.com/Croteam-official/Serious-Engine/raw/master/SE1_10.gro
+
 groups:
     archives: |
       477157280 673ed13ceb18586dea6bfabb36bc285e setup_serious_sam_the_second_encounter_1.07_(21759).exe
+       86568558 06fcea2c836258638d3d4a70e312880c SE1_10.gro
+    misc: |
+      104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
     ssam-tse-license: |
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tse-data: |
@@ -51,28 +74,28 @@ groups:
       88350     27bb45732cde7567ca285f8c7bcf5195 Data/Logitech.ifr
       3675      ad4f1ef837ee00f7ae9a46ccab3b73e9 Data/SED_TipOfTheDay.txt
       5         17bd7f42d49712841125dd9d34fd4b94 Data/Var/Sam_Version.var
-      63        79e1e1163ce23f35cea1ae4e44f81db3 Locales/eng/Controls/00-Default.des
-      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Locales/eng/Controls/01-Keyboard.des
-      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Locales/eng/Controls/02-PantherXL.des
-      56        ab83560dbe226d01a57e440107b2e56d Locales/eng/Controls/03-Wingman Extreme.des
-      71        59bcb172f8be18304db0c42cf06a3e85 Locales/eng/Controls/04-Wingman GamePad.des
-      57        b63e8345a30391eb0282f9b9276e4248 Locales/eng/Controls/05-2nd Mouse.des
-      48        effe2a074181a6bc1e95159fb30a2e0d Locales/eng/Controls/10-DEN.des
-      43        a4ea0bcbd51618403b63591c1bfa2d8f Locales/eng/Data/Var/ModName.var
-      33        ed5b8f3d5587e788cd88431b44a1fd23 Locales/eng/Mods/SecondEncounter.des
-      65        168c049c29890d74b964a3a84a73941b Locales/eng/Scripts/Addons/Default.des
-      51        962448a28128b1d0d49d3bbbaa36c318 Locales/eng/Scripts/Addons/Extreme.des
-      72        99e86e8cb3f3be42dccaa97159920060 Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
-      51        72b9a955a382829c85e8ec2344fb1638 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
-      62        9270088b1b89957cd92023e894657e5d Locales/eng/Scripts/Addons/SafeMode.des
-      70        3b799500b4ce8cb6cc70cbc529a948ca Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
-      76        90d73c64406c98a8300db9d5e62b9a96 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
-      83        2ad44febbc80086ffeb3f5cd36b341f5 Locales/eng/Scripts/NetSettings/56-normal.des
-      94        16e8f7577fb3e23f5617f02f19995493 Locales/eng/Scripts/NetSettings/56k-quality.des
-      63        7e3ca066aef1680a34c3eb949798eb6a Locales/eng/Scripts/NetSettings/DSLCable.des
-      30        71e9606e83bde7ed4cde30f00a3113e5 Locales/eng/Scripts/NetSettings/ISDN.des
-      40        da28d271ea4c2daeeff86ea4598cd0a0 Locales/eng/Scripts/NetSettings/LAN.des
-      62        fc8bb0b8af5216fa20a584871bc49b63 Locales/eng/Scripts/NetSettings/OldModem.des
+      63        79e1e1163ce23f35cea1ae4e44f81db3 Controls/00-Default.des
+      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Controls/01-Keyboard.des
+      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Controls/02-PantherXL.des
+      56        ab83560dbe226d01a57e440107b2e56d Controls/03-Wingman Extreme.des
+      71        59bcb172f8be18304db0c42cf06a3e85 Controls/04-Wingman GamePad.des
+      57        b63e8345a30391eb0282f9b9276e4248 Controls/05-2nd Mouse.des
+      48        effe2a074181a6bc1e95159fb30a2e0d Controls/10-DEN.des
+      43        a4ea0bcbd51618403b63591c1bfa2d8f Data/Var/ModName.var
+      33        ed5b8f3d5587e788cd88431b44a1fd23 Mods/SecondEncounter.des
+      65        168c049c29890d74b964a3a84a73941b Scripts/Addons/Default.des
+      51        962448a28128b1d0d49d3bbbaa36c318 Scripts/Addons/Extreme.des
+      72        99e86e8cb3f3be42dccaa97159920060 Scripts/Addons/SFX-AutoAdjust.des
+      51        72b9a955a382829c85e8ec2344fb1638 Scripts/Addons/SSam_Voodoo2.des
+      62        9270088b1b89957cd92023e894657e5d Scripts/Addons/SafeMode.des
+      70        3b799500b4ce8cb6cc70cbc529a948ca Scripts/CustomOptions/GFX-AdvancedRendering.des
+      76        90d73c64406c98a8300db9d5e62b9a96 Scripts/CustomOptions/NET-PredictionOptions.des
+      83        2ad44febbc80086ffeb3f5cd36b341f5 Scripts/NetSettings/56-normal.des
+      94        16e8f7577fb3e23f5617f02f19995493 Scripts/NetSettings/56k-quality.des
+      63        7e3ca066aef1680a34c3eb949798eb6a Scripts/NetSettings/DSLCable.des
+      30        71e9606e83bde7ed4cde30f00a3113e5 Scripts/NetSettings/ISDN.des
+      40        da28d271ea4c2daeeff86ea4598cd0a0 Scripts/NetSettings/LAN.des
+      62        fc8bb0b8af5216fa20a584871bc49b63 Scripts/NetSettings/OldModem.des
       2         c90a918b859bd1e56cf99af6246b128e ModEXT.txt
       196704    dacdf385b2aa06ab77ee5f48a51fb2d9 Mods/SecondEncounterTbn.tex
       842       05ff13369df1d7585dcaa623ae865cfc Scripts/Addons/Default.ini
@@ -137,10 +160,10 @@ groups:
       38589     456ede26706937b1da845ad0d9bc1c3f Worlds/TemplatesSE/StatuesGothic.wld
       49248     4ff28d9e7297ae68cd293479db66d2b2 Worlds/TemplatesSE/StatuesSouthAmerica.tbn
       35736     0c38c0c2994359d778be1bf9421af648 Worlds/TemplatesSE/StatuesSouthAmerica.wld
-      104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
 
 sha1sums: |
   a19972e95b011ced0c358a193279d9ed23b1ae7b setup_serious_sam_the_second_encounter_1.07_(21759).exe
+  ea03830fe9f0014b8fed9c5141c5f498c9579ea4 SE1_10.gro
   3e80e6726ac6f85a01a075e01803c3f423357619 1_04_patch.gro
   e0879a328a1ab85722cd74e937bfdf8e766b3194 1_07_tools.gro
   98f63a5c4492e9eee0846b9a186d15aa796820b6 SE1_00.gro
@@ -150,53 +173,47 @@ sha1sums: |
   2d1969f5957c45795cafb72a781bd5d57859fd0a SE1_00_Logo.gro
   89af47751a3257555ea6e5197873c1cde312ad7d SE1_00_Music.gro
   428c6044b04b47c9c4e10d9fb1fc8a4b8b631dc6 Controls/00-Default.ctl
+  5fd10ba5e6893e51275187848b1a4c444c5e4506 Controls/00-Default.des
   9223cc36da35747c26a415b3d2ebf000f986ad67 Controls/01-Keyboard.ctl
+  a8d728659f24ec057cc246fdd990d7f84d1d0479 Controls/01-Keyboard.des
   e758237eceefb4723b7471e9542c07daa4e9cb2e Controls/02-PantherXL.ctl
+  24792a557e3885e643f4e50f3d5c32b6838adbc2 Controls/02-PantherXL.des
   5be939adb04fd244554f8933eaaabbbb7f9ac0c6 Controls/03-Wingman Extreme.ctl
+  b40e76249d449e1292885684c167e146e0d55f48 Controls/03-Wingman Extreme.des
   1c7900f32aa8f8d5bbd5843eb46c022837cac5a0 Controls/04-Wingman GamePad.ctl
+  a000c284d97cd5a5d443b77e5747bb17398eb745 Controls/04-Wingman GamePad.des
   689934dc2e99bddf508de3a32c1e598f82c6513b Controls/05-2nd Mouse.ctl
+  7af87fbf2113efd05f9f72922baa2fd340f5d623 Controls/05-2nd Mouse.des
   6b3534a32fa2516ecf25227893f073f961a91498 Controls/10-DEN.ctl
+  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Controls/10-DEN.des
   f60b250b6ea3a3e6e8edea9e088abfb8eefec415 Controls/System/Common.ctl
   ee4ab1097144e2bdad7d9fd12762dcee3bbefa2b Data/Default.ifr
   17944117c09b94f14c16240eb65cc10c62522556 Data/IFeel.txt
   5c433257369c13fa0e81b69610ced9fd1340181e Data/Logitech.ifr
   214c8799a7911707045afe663c3a69ad57ca6671 Data/SED_TipOfTheDay.txt
+  2e944420463e1c84f13d63c104569e7c3e1ceca2 Data/Var/ModName.var
   5b4736de8bdb50576f4e2c4c732cc0b27f6ae679 Data/Var/Sam_Version.var
-  5fd10ba5e6893e51275187848b1a4c444c5e4506 Locales/eng/Controls/00-Default.des
-  a8d728659f24ec057cc246fdd990d7f84d1d0479 Locales/eng/Controls/01-Keyboard.des
-  24792a557e3885e643f4e50f3d5c32b6838adbc2 Locales/eng/Controls/02-PantherXL.des
-  b40e76249d449e1292885684c167e146e0d55f48 Locales/eng/Controls/03-Wingman Extreme.des
-  a000c284d97cd5a5d443b77e5747bb17398eb745 Locales/eng/Controls/04-Wingman GamePad.des
-  7af87fbf2113efd05f9f72922baa2fd340f5d623 Locales/eng/Controls/05-2nd Mouse.des
-  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Locales/eng/Controls/10-DEN.des
-  2e944420463e1c84f13d63c104569e7c3e1ceca2 Locales/eng/Data/Var/ModName.var
-  cfaa2dd23db2a6a5a190928bbfe49320f53b6a43 Locales/eng/Mods/SecondEncounter.des
-  683c2739d396aa1a68e9cc75fe6a94635a673120 Locales/eng/Scripts/Addons/Default.des
-  a93c8e7335a454b475eaee7f8968a32adbf55d4b Locales/eng/Scripts/Addons/Extreme.des
-  97eec444a9a0e15401fc8a90a9ee79fef437a5ec Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
-  3805adf7a442539596f8699f30ff1a11fb2ff4a8 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
-  59461d78af813b4f36b6287032f683ccbc4c59ec Locales/eng/Scripts/Addons/SafeMode.des
-  e4f07aa092da69254ef8aca56e52f8606f6fcf1f Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
-  301b01e6f5b88a242ec7cc99b9d345d47d54e6f2 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
-  c2f21f3c81fc8d3373a4ad4a6a057f1d9137c96e Locales/eng/Scripts/NetSettings/56-normal.des
-  d080a84b8fddc176e0c7f59eec5fb97f6aae87e0 Locales/eng/Scripts/NetSettings/56k-quality.des
-  890f4132292d56d0917b6a7f3ddae092ae67e1e7 Locales/eng/Scripts/NetSettings/DSLCable.des
-  2a6e1fbae75e736682e0dadf06ced408268a6e46 Locales/eng/Scripts/NetSettings/ISDN.des
-  836a1ab104dc56448a40b2b512dd9c1c81b4c9f4 Locales/eng/Scripts/NetSettings/LAN.des
-  a4ca6eb029f880d6d2dbda4fa62678098ceefa0a Locales/eng/Scripts/NetSettings/OldModem.des
+  cfaa2dd23db2a6a5a190928bbfe49320f53b6a43 Mods/SecondEncounter.des
   3704f1f9dae9461db6c9186a2f36ed9eef17161a ModEXT.txt
   3e69fafe39e1cee0d963afac18e02e3e33ee1235 Mods/SecondEncounterTbn.tex
+  683c2739d396aa1a68e9cc75fe6a94635a673120 Scripts/Addons/Default.des
   e66ce4af46ac838f768c473f674eb144eb5b91c0 Scripts/Addons/Default.ini
+  a93c8e7335a454b475eaee7f8968a32adbf55d4b Scripts/Addons/Extreme.des
   d06c6337b46b2f381862478713e2e67593f567cf Scripts/Addons/Extreme.ini
+  97eec444a9a0e15401fc8a90a9ee79fef437a5ec Scripts/Addons/SFX-AutoAdjust.des
   5dd4a7fe08162906a8078e1dc36b9dc68444fe40 Scripts/Addons/SFX-AutoAdjust.ini
+  3805adf7a442539596f8699f30ff1a11fb2ff4a8 Scripts/Addons/SSam_Voodoo2.des
   8a020ebd04ca6d4904ee45a1cb17a732ce0bdd24 Scripts/Addons/SSam_Voodoo2.ini
+  59461d78af813b4f36b6287032f683ccbc4c59ec Scripts/Addons/SafeMode.des
   335779304fdc8bf61dd169b25b71188c5b833e20 Scripts/Addons/SafeMode.ini
   63e350264118215a5428c981b0fcf126827eab8d Scripts/Commands/kick.ini
   a8cccfd111e1657b52d8676e1b3508cab79da649 Scripts/Commands/list.ini
   89e15a0afd1d4ef28cf0b3b57c10bc0a41bce46b Scripts/Commands/rkick.ini
   cd64c2ba282e9593047c216a82ff106fba877d5e Scripts/Commands/rlist.ini
   18d3655906cfa485cabdf3c5a494d8c5d7bb274c Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  e4f07aa092da69254ef8aca56e52f8606f6fcf1f Scripts/CustomOptions/GFX-AdvancedRendering.des
   d668329cd5d02a73ab39fb1fa81068ce86ea79a0 Scripts/CustomOptions/NET-PredictionOptions.cfg
+  301b01e6f5b88a242ec7cc99b9d345d47d54e6f2 Scripts/CustomOptions/NET-PredictionOptions.des
   95f6e231a50f3419cb78433fd609ad60c28cef49 Scripts/GLSettings/3Dfx-V1.ini
   25100af304a4a8e067a9b7dcde30c4337c4d463f Scripts/GLSettings/3Dfx-V2.ini
   ea3e107ac6b11bfedb35d01c0ebe20372631420e Scripts/GLSettings/3Dfx-V3.ini
@@ -221,11 +238,17 @@ sha1sums: |
   dec5ad3e7037cb9155d10e557be1b011ada7ce5e Scripts/GLSettings/S3-S2K.ini
   4f814101898ae4015bd780fe19de38f68bed3ff8 Scripts/GLSettings/S3-S4.ini
   4a404efb95af3c93ef1d1b61b036a8422bf72081 Scripts/Game_startup.ini
+  c2f21f3c81fc8d3373a4ad4a6a057f1d9137c96e Scripts/NetSettings/56-normal.des
   f4f442183c7084b90a37428dc33aef2b8e0a2aab Scripts/NetSettings/56-normal.ini
+  d080a84b8fddc176e0c7f59eec5fb97f6aae87e0 Scripts/NetSettings/56k-quality.des
   ca1e343973bbeb76a410579e689ab775fad875a0 Scripts/NetSettings/56k-quality.ini
+  890f4132292d56d0917b6a7f3ddae092ae67e1e7 Scripts/NetSettings/DSLCable.des
   714edeb9f1420ba8278361ecef35e5aa4e85f3f1 Scripts/NetSettings/DSLCable.ini
+  2a6e1fbae75e736682e0dadf06ced408268a6e46 Scripts/NetSettings/ISDN.des
   70d62c8ae28f04d36396c628339c1940408893df Scripts/NetSettings/ISDN.ini
+  836a1ab104dc56448a40b2b512dd9c1c81b4c9f4 Scripts/NetSettings/LAN.des
   880ddc462f911c89c5b1c02dd91272d289af9771 Scripts/NetSettings/LAN.ini
+  a4ca6eb029f880d6d2dbda4fa62678098ceefa0a Scripts/NetSettings/OldModem.des
   1ef0d30fdbe26bd5356597d7fc01085411594eab Scripts/NetSettings/OldModem.ini
   7f972a854ef9187b6c1d862acad795af6a4441ea Scripts/menu/ApplyShadowmaps.ini
   1a0dad21150115fa95fa12a04c28d637d0fcf44f Scripts/menu/ApplyTextures.ini
@@ -253,6 +276,7 @@ sha1sums: |
 
 sha256sums: |
   44ec77e866aece7c1a07a809138ea8ee594eda2e8c249e5a9f8eab6be079b867 setup_serious_sam_the_second_encounter_1.07_(21759).exe
+  f76c3cfb9892b05d4f255ea00e6fd9dceb1b87ce06ffd289c950ef9ad7d70ae8 SE1_10.gro
   dcc071443c4b9b09a85f973d410b918e53b71f61a3e2e2320a9b1b9405c570aa 1_04_patch.gro
   10cb425d46476e770ed890a975857880973837fd49d6741dc9da6419029c1c06 1_07_tools.gro
   066fc63647381dafd338965b6411806633249801cdae8e81385baf4f7fd3affc SE1_00.gro
@@ -262,53 +286,47 @@ sha256sums: |
   feaffb582ce9ad48e3c9c9bb25596ac394304ce82bfc7d2498ba342b495c3b2d SE1_00_Logo.gro
   b25d57684badd584c87a6952ba74591ff82ef2b7edc6262b8dba15a3c4f564b1 SE1_00_Music.gro
   e7c4923618f0e866b4f29799c7e5988e6bf8c62c20b13b629efd819f8a137442 Controls/00-Default.ctl
+  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Controls/00-Default.des
   83875adb977a8c080fc28a2e1e6f710f47d3c5d213d6bf166423bc8deab125dc Controls/01-Keyboard.ctl
+  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Controls/01-Keyboard.des
   635d89ab25c2110b1c7a0224783e07d492e97b1eb3446ecfcdec6ed2ff330f9f Controls/02-PantherXL.ctl
+  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Controls/02-PantherXL.des
   759a04eaf5520ebcff0ab5810dc2c3855aba33d795cd26877d97a55eba8b2b30 Controls/03-Wingman Extreme.ctl
+  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Controls/03-Wingman Extreme.des
   3807e950c0e5422941f4dad00668b5eb8d316b8eaef06b93778d273d6a47bfc0 Controls/04-Wingman GamePad.ctl
+  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Controls/04-Wingman GamePad.des
   8a90e16135e21a736146e44ca65cb2c4cff8f81b6e5e2cb26c0ba4c678a698cf Controls/05-2nd Mouse.ctl
+  da9166a1728262d18b976838aef90d0d3e2320e035d16ed8ee2f44336906c8b9 Controls/05-2nd Mouse.des
   4dbb32707c956cb97b2297c987a7b082aa2160cf69afbd57fa2c55d6a0e8a704 Controls/10-DEN.ctl
+  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Controls/10-DEN.des
   e99388267fcb4a234985fb31a24ed545787a549e32f7f6ef1d56a716b1274b26 Controls/System/Common.ctl
   71a1ab736d47750be1c90c6a61f31c8848632fc7fdde7d520300809f6ca2d136 Data/Default.ifr
   12290723349a606488d636ada8a9d8bacda3f44b710bb90d0b97b139137ee4e9 Data/IFeel.txt
   af9c8936ca57cdeccde2c2b4d000e31515ca4fc8c4ed5d9ca2f37bf00d5ae8fa Data/Logitech.ifr
   267d89424917df45f03a72320b8959dd1d7d74d20c7efb562e257f0354797af9 Data/SED_TipOfTheDay.txt
+  d3e0c749c6c242c89ecbe948b201039f65ad8e7cd0b07aea98e83a0f123f8e22 Data/Var/ModName.var
   8f963e1bed79628f5b75d1966bc451f1746d02892ee4259cda402b8075b5837e Data/Var/Sam_Version.var
-  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Locales/eng/Controls/00-Default.des
-  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Locales/eng/Controls/01-Keyboard.des
-  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Locales/eng/Controls/02-PantherXL.des
-  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Locales/eng/Controls/03-Wingman Extreme.des
-  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Locales/eng/Controls/04-Wingman GamePad.des
-  da9166a1728262d18b976838aef90d0d3e2320e035d16ed8ee2f44336906c8b9 Locales/eng/Controls/05-2nd Mouse.des
-  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Locales/eng/Controls/10-DEN.des
-  d3e0c749c6c242c89ecbe948b201039f65ad8e7cd0b07aea98e83a0f123f8e22 Locales/eng/Data/Var/ModName.var
-  7e35eb6b069a015268ec2de5ad276561ad5aab5456758d8811b4088bf0cd7912 Locales/eng/Mods/SecondEncounter.des
-  3b4017c495c771e487544db43f34621fb0c45774e83f3654b1f52f9c9c6a4f99 Locales/eng/Scripts/Addons/Default.des
-  0613bff3c45d25488c2a8cc66fcdf80514de582b1f8807d5d1518891538d9494 Locales/eng/Scripts/Addons/Extreme.des
-  204f30887d01baf9d7259877e441ab6f0aaeeb84321657d9da2ed3bdde3ac6c8 Locales/eng/Scripts/Addons/SFX-AutoAdjust.des
-  ac1033d752b920273a5ea50fd4639413ad9af83d7ae7b57cc79e90746915b7e9 Locales/eng/Scripts/Addons/SSam_Voodoo2.des
-  f484cbc8c6f77ef60ba192ed6a8557a8173039b86d848b23df78e834307f0317 Locales/eng/Scripts/Addons/SafeMode.des
-  aaedfdd90b6f50a47b7041f01399697b16b8e17dd81e55048ed22046efdc0b4c Locales/eng/Scripts/CustomOptions/GFX-AdvancedRendering.des
-  03e8dc101e1d4dce84f850475c83f268740e5c405a3a4036b407d305df30e4e5 Locales/eng/Scripts/CustomOptions/NET-PredictionOptions.des
-  e2139075719d6f7e63fec0c87e8ffc9a6b73fd0456f1345bad93cee398dbc150 Locales/eng/Scripts/NetSettings/56-normal.des
-  6fbcef1ef43b5483d5027b6f0d66c7130e59839847a0f78f3bec5af06806f5eb Locales/eng/Scripts/NetSettings/56k-quality.des
-  65c0ec944d42dae2e8e8b94fe383607f85bad24b8775364d9a6dd489e4893dd6 Locales/eng/Scripts/NetSettings/DSLCable.des
-  0b86af5027bdcc6a4a1706321b0fa3e2115caa3b8112e3bd64ae5917ad6be8b5 Locales/eng/Scripts/NetSettings/ISDN.des
-  fae3c5c310cf5f7fede2445616dc4632daac02639958baecdbd8c50880fdb52a Locales/eng/Scripts/NetSettings/LAN.des
-  89dcca2da0e51cf17a0287376c6fb7052340a5ca5a8a78da6d2bb6789705b18c Locales/eng/Scripts/NetSettings/OldModem.des
   204ac66a8856d0cc4eca88d8a2560079f64a9aaaa840308817934574949e04ee ModEXT.txt
+  7e35eb6b069a015268ec2de5ad276561ad5aab5456758d8811b4088bf0cd7912 Mods/SecondEncounter.des
   3b0d83317e707bc25523b98f7b8ba6bf1622ec6f4e51bec2fe27d7c3db2e75d6 Mods/SecondEncounterTbn.tex
+  3b4017c495c771e487544db43f34621fb0c45774e83f3654b1f52f9c9c6a4f99 Scripts/Addons/Default.des
   5a2598e4dd8d96c069a46f1e90da03625f5eab6a8e942715d8dcb320922e5759 Scripts/Addons/Default.ini
+  0613bff3c45d25488c2a8cc66fcdf80514de582b1f8807d5d1518891538d9494 Scripts/Addons/Extreme.des
   7604c9f24793f4b343e6f1b82b8232dc6925e055b01dcdeab539f7d051c91dcc Scripts/Addons/Extreme.ini
+  204f30887d01baf9d7259877e441ab6f0aaeeb84321657d9da2ed3bdde3ac6c8 Scripts/Addons/SFX-AutoAdjust.des
   9e72a0b32ddcd8a77ac4c85d6ad1eb4e33f97e17e6e02239b93bf752f50c2bc3 Scripts/Addons/SFX-AutoAdjust.ini
+  ac1033d752b920273a5ea50fd4639413ad9af83d7ae7b57cc79e90746915b7e9 Scripts/Addons/SSam_Voodoo2.des
   5e6d26dd3e4d286ce1b661451e835588f701ecf1b56c58ed8ef76b99aba74adb Scripts/Addons/SSam_Voodoo2.ini
+  f484cbc8c6f77ef60ba192ed6a8557a8173039b86d848b23df78e834307f0317 Scripts/Addons/SafeMode.des
   c3454701ff45e08984cc988398f9640cdb5c0c1be719c305140de13ac9f140bf Scripts/Addons/SafeMode.ini
   ef37715e14f849f96de8e7a61ea517ab55b4271b4b51d39586921625e4279f33 Scripts/Commands/kick.ini
   2e529b5073ec25a38af94be9778e1f8c64f07166c130a8b6475a91ec70f2d102 Scripts/Commands/list.ini
   b9974937afc29b393818e1611c07d1ef88f6031d599bf09bd7ef235df7fe16ce Scripts/Commands/rkick.ini
   ec5c021663e87da24395ccb5bf279ef901cd7fd99b5abd803e84523c30031f2b Scripts/Commands/rlist.ini
   429c78475c4196ccc2da89533db7beb424a639366a079789f315a13f491bdeea Scripts/CustomOptions/GFX-AdvancedRendering.cfg
+  aaedfdd90b6f50a47b7041f01399697b16b8e17dd81e55048ed22046efdc0b4c Scripts/CustomOptions/GFX-AdvancedRendering.des
   3a2aa38183637dc9557fde6bad57f883082afe46fa4a2115086011b2967a7149 Scripts/CustomOptions/NET-PredictionOptions.cfg
+  03e8dc101e1d4dce84f850475c83f268740e5c405a3a4036b407d305df30e4e5 Scripts/CustomOptions/NET-PredictionOptions.des
   b69a3edf915cf46253db5fd73580d6a52cc9081dd09696cfb82c47cb2d926e59 Scripts/GLSettings/3Dfx-V1.ini
   a469ca963d508ce86a18ba5407ed4bd333db5215cdd2728cdad0be21594b374b Scripts/GLSettings/3Dfx-V2.ini
   6b31661f573f1d25c98bae7d326f0133cdfcde3698383a97a6a9f1bb181ccdef Scripts/GLSettings/3Dfx-V3.ini
@@ -333,11 +351,17 @@ sha256sums: |
   03961e2b97d19dabe91f0d09eee15e3c48b0ddf277157a2b0a8499f4b4c7c859 Scripts/GLSettings/S3-S2K.ini
   951615169e886027ad4259188390aeed381d9ce6e1a68e79ad372afcb3e6d755 Scripts/GLSettings/S3-S4.ini
   602d15e0e6f310822d146f69b5c40770bc9217555542b0eeb89cb5cacf2613dd Scripts/Game_startup.ini
+  e2139075719d6f7e63fec0c87e8ffc9a6b73fd0456f1345bad93cee398dbc150 Scripts/NetSettings/56-normal.des
   e7cc088715de18dc952d6735401cba95323fed285b7d4dcdaa2b6d23de6a1992 Scripts/NetSettings/56-normal.ini
+  6fbcef1ef43b5483d5027b6f0d66c7130e59839847a0f78f3bec5af06806f5eb Scripts/NetSettings/56k-quality.des
   ccce97c18828e0031fa31b26a6acf5b70c1a38bab07f22962c1b7d555b204f2d Scripts/NetSettings/56k-quality.ini
+  65c0ec944d42dae2e8e8b94fe383607f85bad24b8775364d9a6dd489e4893dd6 Scripts/NetSettings/DSLCable.des
   cdb7aa44402b30a3fb3d46f88a82a2eceffc19c4014134ba4c43b414a5264999 Scripts/NetSettings/DSLCable.ini
+  0b86af5027bdcc6a4a1706321b0fa3e2115caa3b8112e3bd64ae5917ad6be8b5 Scripts/NetSettings/ISDN.des
   65732d7c5e65a5dddd31ad3b367ee1c28079450780154d196aaae2cef51c659c Scripts/NetSettings/ISDN.ini
+  fae3c5c310cf5f7fede2445616dc4632daac02639958baecdbd8c50880fdb52a Scripts/NetSettings/LAN.des
   16851426808ef56e747bcbc3034ec52f3dd9aa9bb332a5015910fafddc55371c Scripts/NetSettings/LAN.ini
+  89dcca2da0e51cf17a0287376c6fb7052340a5ca5a8a78da6d2bb6789705b18c Scripts/NetSettings/OldModem.des
   3ca9d1857fb4590f4a0d1f9b6bdd17e8f8b1b286c3e8a80e2d2182052df7d3b8 Scripts/NetSettings/OldModem.ini
   d2b0f8361a58e8986fcfceec9dbb6cb0115205743808051b578aa1b0ccffa5e7 Scripts/menu/ApplyShadowmaps.ini
   d6e098ee70dc433daadcd3cc6a63f981c3320919620c3602f824bdea6f9d7b3a Scripts/menu/ApplyTextures.ini

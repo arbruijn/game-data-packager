@@ -7,14 +7,30 @@ engine: serious-engine
 plugin: serious_sam
 gog:
   url: serious_sam_the_first_encounter
+steam:
+  id: 41050
+  path: common/Serious Sam Classic The First Encounter
 
 packages:
+  serious-engine-data:
+    longname: Serious Sam, both Encounters
+    short_description: game data shared by SeriousSam-TFE and SeriousSam-TSE
+    install:
+    - SE1_10.gro
+
   serious-sam-tfe-data:
     longname: Serious Sam - The First Encounter
+    depends:
+      - serious-engine-data
     install:
     - ssam-tfe-data
+    optional:
+    - goggame-1207658876.ico
     license:
     - ssam-tfe-license
+    symlinks:
+      $assets/serious-sam-tfe/SE1_10.gro:
+        $assets/serious-engine/SE1_10.gro
 
 files:
   setup_serious_sam_the_first_encounter_1.05_(21759).exe:
@@ -24,9 +40,16 @@ files:
     - ssam-tfe-data
     - ssam-tfe-license
 
+  SE1_10.gro:
+    download:
+      https://github.com/Croteam-official/Serious-Engine/raw/master/SE1_10.gro
+
 groups:
     archives: |
       325692152 0ca4db228b9655791c4aeb5466fadda5 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+       86568558 06fcea2c836258638d3d4a70e312880c SE1_10.gro
+    misc: |
+      97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
     ssam-tfe-license: |
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tfe-data: |
@@ -37,13 +60,19 @@ groups:
       10859     492557929e2806ee8e14dd40d7ab1c04 1_00c_scripts.gro
       23553     cdaa918f2c1c8aa51a35b2b37679cc19 1_04_patch.gro
       4945      15eb434aaf4994993f385af029efe01a Controls/00-Default.ctl
+      63        79e1e1163ce23f35cea1ae4e44f81db3 Controls/00-Default.des
       4651      671bb5694b728cdd70ad8b4a3c7445a8 Controls/01-Keyboard.ctl
+      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Controls/01-Keyboard.des
       4748      712198deabef0ac6b1879d8a8a747ec2 Controls/02-PantherXL.ctl
+      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Controls/02-PantherXL.des
       4747      34b2b0b267caa826f019cae43c981777 Controls/03-Wingman Extreme.ctl
+      56        ab83560dbe226d01a57e440107b2e56d Controls/03-Wingman Extreme.des
       4701      e89989d4463c95a9e06742eda8bbcee0 Controls/04-Wingman GamePad.ctl
+      71        59bcb172f8be18304db0c42cf06a3e85 Controls/04-Wingman GamePad.des
       4889      010414bc390015637182e39d9514887d Controls/05-2nd Mouse.ctl
       57        b63e8345a30391eb0282f9b9276e4248 Controls/05-2nd Mouse.des
       4870      bfb959aa0b5b576558900fbe855c0e13 Controls/10-DEN.ctl
+      48        effe2a074181a6bc1e95159fb30a2e0d Controls/10-DEN.des
       3437      19e5482dbb1b76b4b927e9f372fb1f85 Controls/System/Common.ctl
       93802     a3b5606785825e781ca3ea156f42a8d7 Data/Default.ifr
       198       dfa91fb4905cc96fd9f26f6a3f7cf4fe Data/IFeel.txt
@@ -90,12 +119,6 @@ groups:
       49248     7bd190ee12a8268c8a0ce2f680cf19db Levels/KarnakDemoTbn.tex
       2627091   bd7a0f6f9f7dfc9386039b68d6d8dc9a Levels/TechTest.wld
       49248     8a791a98792f64fb768d73c32cfb49fe Levels/TechTestTbn.tex
-      63        79e1e1163ce23f35cea1ae4e44f81db3 Locales/eng/Controls/00-Default.des
-      43        02c70bb22ff0b7cbfde5c8536b4c91f5 Locales/eng/Controls/01-Keyboard.des
-      45        06d9ed0e6aaa7b2f7c713c6e9c9e7612 Locales/eng/Controls/02-PantherXL.des
-      56        ab83560dbe226d01a57e440107b2e56d Locales/eng/Controls/03-Wingman Extreme.des
-      71        59bcb172f8be18304db0c42cf06a3e85 Locales/eng/Controls/04-Wingman GamePad.des
-      48        effe2a074181a6bc1e95159fb30a2e0d Locales/eng/Controls/10-DEN.des
       32        78142d846e13407b1996191fb76eedd3 Mods/SeriousSam.des
       3         138583fae96cd10e9cecebd2d220b7da Mods/SeriousSam/BaseBrowseInclude.lst
       3         138583fae96cd10e9cecebd2d220b7da Mods/SeriousSam/BaseWriteInclude.lst
@@ -158,10 +181,10 @@ groups:
       62        fc8bb0b8af5216fa20a584871bc49b63 Scripts/NetSettings/OldModem.des
       89        e405e95c184e51ef6719f1fd5feff156 Scripts/NetSettings/OldModem.ini
       111283    2c748afda84ec1c2fd860b20699efac6 VirtualTrees/BasicVirtualTree.vrt
-      97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
 
 sha1sums: |
   d2ec8b613d1f8bedd39162bc2e92f180bcf5ff92 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+  ea03830fe9f0014b8fed9c5141c5f498c9579ea4 SE1_10.gro
   f2949b9020f41f9fce8f2da83d1ea0cb55e0f27a 1_00_ExtraTools.gro
   9d17d5b0e63e084ad77ce8c9e94cd2b3c4308bfd 1_00_music.gro
   c6be2d243d562a7559de06db7f66a268fea066d2 1_00c.gro
@@ -169,13 +192,19 @@ sha1sums: |
   e0ce1d79e0b88d9355e5d5e4bdee4603613686d1 1_00c_scripts.gro
   3e80e6726ac6f85a01a075e01803c3f423357619 1_04_patch.gro
   4a6f00e354b83697ca47e2a5713f70312ea07b48 Controls/00-Default.ctl
+  5fd10ba5e6893e51275187848b1a4c444c5e4506 Controls/00-Default.des
   b0e804999f56554fb0967ac238984eb67f0d233f Controls/01-Keyboard.ctl
+  a8d728659f24ec057cc246fdd990d7f84d1d0479 Controls/01-Keyboard.des
   6f68cc1e3bb5bfcc31bf05207ac317c9b13ae3bd Controls/02-PantherXL.ctl
+  24792a557e3885e643f4e50f3d5c32b6838adbc2 Controls/02-PantherXL.des
   4c27ed60566dc7440572a0656505ade926e83bf7 Controls/03-Wingman Extreme.ctl
+  b40e76249d449e1292885684c167e146e0d55f48 Controls/03-Wingman Extreme.des
   c6de99324d6853911bcf7005c71f465c7d321e45 Controls/04-Wingman GamePad.ctl
+  a000c284d97cd5a5d443b77e5747bb17398eb745 Controls/04-Wingman GamePad.des
   93a0ec4b4220920b72aba0a70e3a4d87a2a14290 Controls/05-2nd Mouse.ctl
   7af87fbf2113efd05f9f72922baa2fd340f5d623 Controls/05-2nd Mouse.des
   dcf2ad4d698c49ef073c1aad195953839c56c31d Controls/10-DEN.ctl
+  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Controls/10-DEN.des
   f60b250b6ea3a3e6e8edea9e088abfb8eefec415 Controls/System/Common.ctl
   ee4ab1097144e2bdad7d9fd12762dcee3bbefa2b Data/Default.ifr
   17944117c09b94f14c16240eb65cc10c62522556 Data/IFeel.txt
@@ -222,12 +251,6 @@ sha1sums: |
   d858b8a4832a84fad9492d0c00d88086c430e0cc Levels/KarnakDemoTbn.tex
   4e4ac4432000aaec30a1fc0946a03fa0116c8400 Levels/TechTest.wld
   bf6252ceb5fa8bf3d86a02dcd595ec1efd562fa4 Levels/TechTestTbn.tex
-  5fd10ba5e6893e51275187848b1a4c444c5e4506 Locales/eng/Controls/00-Default.des
-  a8d728659f24ec057cc246fdd990d7f84d1d0479 Locales/eng/Controls/01-Keyboard.des
-  24792a557e3885e643f4e50f3d5c32b6838adbc2 Locales/eng/Controls/02-PantherXL.des
-  b40e76249d449e1292885684c167e146e0d55f48 Locales/eng/Controls/03-Wingman Extreme.des
-  a000c284d97cd5a5d443b77e5747bb17398eb745 Locales/eng/Controls/04-Wingman GamePad.des
-  7db67cb0b4fd3835fcefe35b89fdef1dfe0bbaec Locales/eng/Controls/10-DEN.des
   29cb4ec8a980f6a42f2a8af620ad312f9cb76680 Mods/SeriousSam.des
   84d627e62f98dd4f20e381660441bc4d9878802f Mods/SeriousSam/BaseBrowseInclude.lst
   84d627e62f98dd4f20e381660441bc4d9878802f Mods/SeriousSam/BaseWriteInclude.lst
@@ -294,6 +317,7 @@ sha1sums: |
   58e2a5664e7a240d34a929a8397d5cae14163eec goggame-1207658876.ico
 sha256sums: |
   5598a3c37a1a1e1de1b63b126988f52cd028161fd6dc7a8312295e266358a295 setup_serious_sam_the_first_encounter_1.05_(21759).exe
+  f76c3cfb9892b05d4f255ea00e6fd9dceb1b87ce06ffd289c950ef9ad7d70ae8 SE1_10.gro
   53a5ac4aef529409688d07c9a3a5a1d61152008089628d375e3e45b73d9c4d8c 1_00_ExtraTools.gro
   7e1f37434175f53dc39361eb81ba26c2ecc9e495c76ed86a4685acdcb4b4116c 1_00_music.gro
   a7b6b62f80b1719ee7fbed0eba7db142c2a0ea36d77ce4ab77f69a99abb89422 1_00c.gro
@@ -301,13 +325,19 @@ sha256sums: |
   5ae16b0a3e153a0fac632421804e247ff15d11d163ce4c55cdd0f37c2b2fe6de 1_00c_scripts.gro
   dcc071443c4b9b09a85f973d410b918e53b71f61a3e2e2320a9b1b9405c570aa 1_04_patch.gro
   2fa25cb7df1d390c4d1be2ff45e368a3951a14e0cd7cd9bc6462a42576cf007a Controls/00-Default.ctl
+  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Controls/00-Default.des
   032097e9e1810c04bb1c91e18e464c1e58821f773311e971e41d4bffa6837bb6 Controls/01-Keyboard.ctl
+  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Controls/01-Keyboard.des
   3e3762f5cdc27c8d733290b8cb08932bc189ce59d29e1013b097c6c1d684ff2f Controls/02-PantherXL.ctl
+  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Controls/02-PantherXL.des
   7dd92d35e2c19a767f40b79a22f47d12bb873b8e5b98db60ac919df035b04ac5 Controls/03-Wingman Extreme.ctl
+  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Controls/03-Wingman Extreme.des
   4d648dad53400613e739f37b1f891fd5d4b124da751e663f9485fae99773a2bd Controls/04-Wingman GamePad.ctl
+  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Controls/04-Wingman GamePad.des
   fc9c82c7d0f025b70e3f257c1b2407e524a27bff93fe5f1f59fdb935d7350c89 Controls/05-2nd Mouse.ctl
   da9166a1728262d18b976838aef90d0d3e2320e035d16ed8ee2f44336906c8b9 Controls/05-2nd Mouse.des
   de72baeab85f1077895a19a8ddbe1357dd6f611a5be299445c3267ea7ea8183c Controls/10-DEN.ctl
+  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Controls/10-DEN.des
   e99388267fcb4a234985fb31a24ed545787a549e32f7f6ef1d56a716b1274b26 Controls/System/Common.ctl
   71a1ab736d47750be1c90c6a61f31c8848632fc7fdde7d520300809f6ca2d136 Data/Default.ifr
   12290723349a606488d636ada8a9d8bacda3f44b710bb90d0b97b139137ee4e9 Data/IFeel.txt
@@ -354,12 +384,6 @@ sha256sums: |
   2666afa02c05adb685a2da17e55bb9df13474e54c2f974ef32e5a2450534db4f Levels/KarnakDemoTbn.tex
   fc52763f8fe246d9a34e329c424e92024b260c4f1ca47043700343036b89f0fb Levels/TechTest.wld
   1e780b5dcefad48e47dad56b052f8438675c30cda9b07a600a56d59011348ee3 Levels/TechTestTbn.tex
-  6ad5bf2dda4e8561c0e8de5345a822a39217ea4e1c59ba79cbe258eac904c491 Locales/eng/Controls/00-Default.des
-  97c48c6a1ee9516dbf52730e7a350c2602f21b89688fc17d5e1533c23ef38bce Locales/eng/Controls/01-Keyboard.des
-  95d3be29ac2d0ce8d646d1115fc4d0def5e59ae71ba7de674ffdd0ee999fe3e4 Locales/eng/Controls/02-PantherXL.des
-  cdffb3933b46c3bbf6111fedb6db339c42ca128cf7fa93f206f48cdfd156dbfc Locales/eng/Controls/03-Wingman Extreme.des
-  248348688cc9b671c61c76f90dd9a179f2fd06f92eaa48c79d44f663b6571cc4 Locales/eng/Controls/04-Wingman GamePad.des
-  ea755ba53e4e45a8ebde2fbe7f90780e1df9ec450ba5ba6c9394759235438b34 Locales/eng/Controls/10-DEN.des
   78f887acd35a2866b166fe7eabde06f49d0769dc106345f2b9ad58446a312a04 Mods/SeriousSam.des
   45549a9ffd9963f855d72829e978a31c05b82894b14b1d8fbdd43083b20c2d86 Mods/SeriousSam/BaseBrowseInclude.lst
   45549a9ffd9963f855d72829e978a31c05b82894b14b1d8fbdd43083b20c2d86 Mods/SeriousSam/BaseWriteInclude.lst

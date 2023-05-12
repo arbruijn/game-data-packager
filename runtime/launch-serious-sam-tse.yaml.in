@@ -5,5 +5,5 @@ required_files:
   - VirtualTrees/BasicVirtualTree.vrt
 base_directories:
   - $assets/serious-sam-tse
-dot_directory: ~/.local/share/Serious Engine/serioussamse/
+dot_directory: null
 argv: ["$prefix/lib/serious-engine/tse/Bin/ssam", "+cdpath", "$assets/serious-sam-tse/"]
