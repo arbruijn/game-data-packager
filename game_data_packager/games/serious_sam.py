@@ -35,15 +35,18 @@ class SeriousSamTask(PackagingTask):
         else:
             raise AssertionError('Method should not be called for this package')
 
+        ico_file = os.path.join(destdir,
+                self.packaging.substitute(package.install_to, package.name).strip('/'),
+                input_ico_filename)
+
         if not have_pil:
             logger.warning(
                 'Unable to load PIL modules. '
                 'No icons will get extracted from ICON files.'
             )
+        elif not os.path.exists(ico_file):
+            logger.warning('GOG ico file unavailable.')
         else:
-            ico_file = os.path.join(destdir,
-                    self.packaging.substitute(package.install_to, package.name).strip('/'),
-                    input_ico_filename)
             img = Image.open(ico_file)
             png_destdir = os.path.join(destdir, 'usr', 'share', 'icons',
                                                 'hicolor', '256x256', 'apps')
