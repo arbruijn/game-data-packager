@@ -4,36 +4,51 @@ copyright: "\u00a9 1987 Lankhor"
 plugin: scummvm_common
 engine: scummvm (>= 1.7.0)
 wiki: Mortville_Manor
-missing_langs: [en,de]
+missing_langs: [en]
+gameid: mortevielle
 
 packages:
   mortville-manoir-fr-data:
     provides: mortville-manoir-data
-    gameid: mortevielle-fr
     longname: Le Manoir de Mortevielle
     lang: fr
     install:
+    - assets common
     - assets french
 
+  mortville-manoir-de-data:
+    provides: mortville-manoir-data
+    longname: Der Landsitz von Mortville
+    lang: de
+    install:
+    - assets common
+    - assets german
+
 groups:
-  assets french:
+  assets common:
     group_members: |
       15104     1bdb13fe5a86193ec5ee0bb36473f2bb axx.mor
       1280      591811ee63458165c0ee38e81242fa58 azz.mor
       1916      9fc35e6725eca9a62fc8cf78812a06c7 bmor.mor
-      8382      da36191241dc858f01d6743731b8c3cb bruit1
-      1890      2dee34c3c07999822c49b1dbdd7a9d37 bruit2
-      8790      5cb87ded3bb858aaa37dcd968a253a8d bruit3
-      32000     b94d2060524c43f4c98b24685ca7b711 bruit4
       19014     37a3928a59e07266586dc3ad7ae2dde1 bruit5
-      19097     7f0b7de44298f4e0693e0a82ab5deb3c bruit6
-      105123    0e14f776fe60f2abf62c6e3285deb117 cfiec.mor
-      12760     6cf16d3c6beabfa099f9d6322244cba4 cfiph.mor
-      390       b1834f4e9b724ef739936bbd959fff88 chai.mor
       7577      08cddb2917befe16ee504423113a3078 cxx.mor
       1664      689e42c356a366ef35cc613587c32a77 dec.mor
       3674      eff42847830d559f09e647a345a1ef98 don.mor
       207744    36f886422fe0ff2799ae3c4d04a2064f dxx.mor
+      334       c4409678a7ad68615d1ab88681bf6951 phbrui.mor
+      2912      b58c69cb760cad337c42bd2e69ed61fc plxx.mor
+      34944     bc91983561d141411cdbd35c6291e169 sonmus.mor
+
+  assets french:
+    group_members: |
+      8382      da36191241dc858f01d6743731b8c3cb bruit1
+      1890      2dee34c3c07999822c49b1dbdd7a9d37 bruit2
+      8790      5cb87ded3bb858aaa37dcd968a253a8d bruit3
+      32000     b94d2060524c43f4c98b24685ca7b711 bruit4
+      19097     7f0b7de44298f4e0693e0a82ab5deb3c bruit6
+      105123    0e14f776fe60f2abf62c6e3285deb117 cfiec.mor
+      12760     6cf16d3c6beabfa099f9d6322244cba4 cfiph.mor
+      390       b1834f4e9b724ef739936bbd959fff88 chai.mor
       12288     02289b4456b8993713cd32d2f3cd5158 dzz.mor
       216       f846fdbbcf964a411359f2e929734f98 fxx.mor
       160       3fef0a3f8fca99fdcb6dbca8cbcef46f menu.mor
@@ -46,15 +61,40 @@ groups:
       18432     a80c7029b3a4f5af3b9c2733ed584910 mort.006
       79744     425da0878990c13e0284939d83626048 mortp2
       175       6df4bc3820b87a152b6bd1fb45bc1916 mxx.mor
-      334       c4409678a7ad68615d1ab88681bf6951 phbrui.mor
-      2912      b58c69cb760cad337c42bd2e69ed61fc plxx.mor
       107       172fa72d762635d8ca82825ab035b662 sauv.mor
-      34944     bc91983561d141411cdbd35c6291e169 sonmus.mor
       15946     00d4d91045934bd3c55e6c12e9db392b txx.inp
       1761      c8ce0a2940f9ef40baecc63919ca09b1 txx.ntp
 
       #3708      adcbfd476a2d8f456183a7700a738c08 mort.exe
       #54694     20e9df65e21fa515e462b257b56e4ab0 mortevil.com
+
+  assets german:
+    group_members: |
+      # AL.lemand = GE.rman
+      # al..cfiec.mor
+      # al..cfiph.mor
+      # dzz..all
+      # menu..al.mor
+
+      51062     3d0750f4712e7511fd3472eed63da191 bruits
+      108416    b9e1fe8d5ab3486a92932784fcae4569 alcfiec.mor
+      17024     4382852473598994067c121bab3b9f38 alcfiph.mor
+      12416     9d77a210b4d61bd3323abfb9d15fa944 dzzall
+      144       792aea282b07a1d74c4a4abeabc90c19 menual.mor
+      391       96ee1fb782fb0510275cf9a712798ae8 mfxx.mor
+      6400      740dd7c6dc787bd7ec45bf9b280d218c mort.000?de
+      2816      4f9eea9e3704702f09e0c81d5605a34f mort.001?de
+      2048      a88059a8e009ec6dbba2e39aa943ed75 mort.002?de
+      8192      f90978141954edea97caba0b7443a177 mort.003?de
+      4864      73410f9f506fc29cbf9304cf1a1d9e43 mort.004?de
+      6400      947e34d5198be72d5ff47f16375f24ca mort.005?de
+      19712     508e2105b5f444887bf6de625f96bc14 mort.006?de
+      79744     425da0878990c13e0284939d83626048 mort.img
+      1752      ce83efe100a9108de8300dd8b0c6f038 txx.ind
+      16516     1be5c7bf73889b7958508ef4a0d443ca txx.mor
+
+      #55170     23b45e29885b0039661de5b6126fdcec mort.com
+
 
 sha1sums: |
   782c9ce3c683786fe7fe3e8d2f3fda245ebc1d91 axx.mor
@@ -93,6 +133,13 @@ sha1sums: |
   9fc77e4b7a5c16fa8ca67002c0275f13c34d0652 txx.ntp
   #78aa9c9a37ec98ae1c14291879a64511b312e0e3 mort.exe
   #f4e90e890e702f20ce12a4d928b0a02add2c9e87 mortevil.com
+
+  5294f01f07f8e4dc2f6d628562130c8ffe0c0e01 alcfiec.mor
+  a220a587a7c581b02aa7943830da05b963de0bec alcfiph.mor
+  1114d89e7ed733d9c4f7fb208b9f23ea4e904b71 bruits
+  8d72000f87dc55074a3f493b5848bccfdd879461 dzzall
+  028058613992d93f5db454d9403a4f8bde1885d5 mort.img
+  3605e33e87d85d94af009520fcc2ed9766c04132 txx.mor
 
 sha256sums: |
   2bad85d665fe08f69c7f0a19be868db9bc51fc9895473d9d34c3c90db2f6f1f3 axx.mor
