@@ -12,7 +12,8 @@ from game_data_packager.util import load_yaml
 
 def main(f, out):
     data = load_yaml(open(f, encoding='utf-8'))
-    json.dump(data, open(out + '.tmp', 'w', encoding='utf-8'), sort_keys=True)
+    with open(out + '.tmp', 'w', encoding='utf-8') as fd:
+        json.dump(data, fd, sort_keys=True)
     os.rename(out + '.tmp', out)
 
 if __name__ == '__main__':

@@ -17,7 +17,8 @@ srcdir = os.path.dirname(
 )
 
 def main(f, out):
-    data = load_yaml(open(f, encoding='utf-8'))
+    with open(f, encoding='utf-8') as fd:
+        data = load_yaml(fd)
     game = os.path.basename(f)[5:].split('.')[0]
 
     with open(
@@ -33,7 +34,8 @@ def main(f, out):
     v = data.pop('files', None)
     offload = os.path.splitext(out)[0] + '.files'
     if v is not None:
-        json.dump(v, open(offload + '.tmp', 'w', encoding='utf-8'), sort_keys=True)
+        with open(offload + '.tmp', 'w', encoding='utf-8') as fd:
+            json.dump(v, fd, sort_keys=True)
         os.rename(offload + '.tmp', offload)
     elif os.path.isfile(offload):
         os.remove(offload)
@@ -131,7 +133,8 @@ def main(f, out):
         elif os.path.isfile(offload):
             os.remove(offload)
 
-    json.dump(data, open(out + '.tmp', 'w', encoding='utf-8'), sort_keys=True)
+    with open(out + '.tmp', 'w', encoding='utf-8') as fd:
+        json.dump(data, fd, sort_keys=True)
     os.rename(out + '.tmp', out)
 
 if __name__ == '__main__':
