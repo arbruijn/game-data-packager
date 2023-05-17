@@ -57,18 +57,18 @@ for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
             if 'cdaccess.com/' in url:
                 continue
 
-            m = re.search('/index.php/(.*?)$', url)
+            m = re.search(r'/index.php/(.*?)$', url)
             if m:
                 game = m.group(1)
                 downloads.setdefault(game, dict())
                 continue
 
-            m = re.search('http://gog.com/game/(.*?)\?pp\=22d200f8670dbdb3e253a90eee5098477c95c23d', url)
+            m = re.search(r'http://gog.com/game/(.*?)\?pp\=22d200f8670dbdb3e253a90eee5098477c95c23d', url)
             if m:
                 downloads[game]['gog'] = m.group(1)
                 continue
 
-            m = re.search('http://store.steampowered.com/app/(.*?)$', url)
+            m = re.search(r'http://store.steampowered.com/app/(.*?)$', url)
             if m:
                 downloads[game]['steam'] = int(m.group(1))
                 continue

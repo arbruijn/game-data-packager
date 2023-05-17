@@ -66,7 +66,7 @@ for release in sorted(releases):
         backported.add('control')
         build_dep = 'debhelper-compat ( = %d)' %  supported_debhelper
         subprocess.check_call(['sed', '-i',
-                               's/\ *debhelper-compat.*/ ' + build_dep + ',/',
+                               r's/\ *debhelper-compat.*/ ' + build_dep + ',/',
                                'debian/control'],
                               cwd = GDP)
 
