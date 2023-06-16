@@ -47,7 +47,7 @@ packages:
     wiki: No_Rest_for_the_Living
     expansion_for: doom2-wad
     engine:
-      deb: prboom-plus | boom-engine
+      deb: dsda-doom | prboom-plus | boom-engine
       fedora: prboom-plus
     steam:
       id: 208200

@@ -54,7 +54,7 @@ packages:
     copyright: "\u00a9 2016 John Romero"
     wiki: Phobos_Mission_Control
     engine:
-      deb: prboom-plus | boom-engine
+      deb: dsda-doom | prboom-plus | boom-engine
       fedora: prboom-plus
     main_wads:
       e1m4b.wad:
@@ -74,7 +74,7 @@ packages:
     copyright: "\u00a9 2016 John Romero"
     wiki: Tech_Gone_Bad
     engine:
-      deb: prboom-plus | boom-engine
+      deb: dsda-doom | prboom-plus | boom-engine
       fedora: prboom-plus
     main_wads:
       e1m8b.wad:
@@ -131,7 +131,7 @@ packages:
     copyright: "\u00a9 2019 John Romero"
     wiki: SIGIL
     engine:
-      deb: prboom-plus | boom-engine
+      deb: dsda-doom | prboom-plus | boom-engine
       fedora: prboom-plus
     install:
     - sigil_compat.wad
@@ -149,7 +149,7 @@ packages:
     copyright: "\u00a9 2019 Buckethead"
     wiki: SIGIL
     engine:
-      deb: prboom-plus | boom-engine
+      deb: dsda-doom | prboom-plus | boom-engine
       fedora: prboom-plus
     main_wads:
       sigil_shreds_compat.wad:
