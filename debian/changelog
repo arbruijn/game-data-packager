@@ -1,3 +1,9 @@
+game-data-packager (75) UNRELEASED; urgency=medium
+
+  * ...
+
+ -- Unreleased <game-data-packager@packages.debian.org>  Fri, 23 Jun 2023 23:27:15 +0100
+
 game-data-packager (74) unstable; urgency=medium
 
   * New games:
