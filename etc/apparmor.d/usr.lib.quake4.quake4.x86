@@ -14,6 +14,7 @@ profile quake4 /usr/lib/quake4/quake4{,smp}.x86 flags=(complain) {
   #include <abstractions/nameservice>
   #include <abstractions/nvidia>
   #include <abstractions/private-files-strict>
+  #include <abstractions/ubuntu-helpers>
 
   network inet dgram,
   network inet stream,
@@ -57,7 +58,6 @@ profile quake4 /usr/lib/quake4/quake4{,smp}.x86 flags=(complain) {
     #include <abstractions/base>
     #include <abstractions/dbus-session-strict>
     #include <abstractions/ubuntu-browsers>
-    #include <abstractions/ubuntu-helpers>
 
     /usr/bin/xdg-open rm,
     /{usr/,}bin/dash rmix,
