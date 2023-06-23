@@ -1,4 +1,4 @@
-game-data-packager (74) UNRELEASED; urgency=medium
+game-data-packager (74) unstable; urgency=medium
 
   * New games:
     - Serious Sam 1 and 2 (Closes: #817941) [Sébastien Noel]
@@ -13,7 +13,7 @@ game-data-packager (74) UNRELEASED; urgency=medium
   * Internal changes:
     - Silence some Python deprecation and resource warnings [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 23 Jun 2023 16:26:45 +0100
+ -- Simon McVittie <smcv@debian.org>  Fri, 23 Jun 2023 16:53:14 +0100
 
 game-data-packager (73) unstable; urgency=medium
 
