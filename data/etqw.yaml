@@ -41,6 +41,9 @@ packages:
       - libjpeg.so.62
       - libSDL-1.2.so.0 (>= 1.2.10)
       - libstdc++.so.6 (>= 4.1.2)
+    breaks:
+      - etqw (<< 75~)
+      - etqw-server (<< 75~)
     suggests:
       - etqw-pb-bin
     install:

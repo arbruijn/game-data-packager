@@ -36,7 +36,7 @@ foreach pair : [
   install_data(
     'gdp_launcher_base.py',
     install_dir : libdir / pair[0],
-    rename : pair[1],
+    rename : pair[1] + '.py',
   )
   install_symlinks += {
     'link_name' : program_prefix + pair[0],
@@ -46,7 +46,7 @@ foreach pair : [
   install_symlinks += {
     'link_name' : program_prefix + pair[1],
     'install_dir' : get_option('bindir'),
-    'pointing_to' : get_option('prefix') / libdir / pair[0] / pair[1],
+    'pointing_to' : get_option('prefix') / libdir / pair[0] / pair[1] + '.py',
   }
 endforeach
 
