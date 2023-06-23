@@ -1,13 +1,19 @@
 game-data-packager (74) UNRELEASED; urgency=medium
 
   * New games:
-    - Serious Sam 1&2 (Closes: #817941) [Sébastien Noel]
+    - Serious Sam 1 and 2 (Closes: #817941) [Sébastien Noel]
   * New versions:
-    - loom: add french version [Sébastien Noel]
+    - Loom: add French version [Sébastien Noel]
+    - Mortville Manor: add German version "Der Landsitz von Mortville"
+      [adetiste]
+  * Bug fixes:
+    - On Debian, use dsda-doom in preference to prboom-plus [smcv]
+    - Fix the invalid AppArmor profile for Quake 4, avoiding a kernel
+      bug on Linux 6.3 and warnings on older kernels (see #1038945) [smcv]
   * Internal changes:
-    - fix some ResourceWarning's [adetiste]
+    - Silence some Python deprecation and resource warnings [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 19 Apr 2023 17:23:59 +0200
+ -- Simon McVittie <smcv@debian.org>  Fri, 23 Jun 2023 16:26:45 +0100
 
 game-data-packager (73) unstable; urgency=medium
 
