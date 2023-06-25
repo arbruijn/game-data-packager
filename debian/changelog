@@ -1,8 +1,12 @@
 game-data-packager (75) UNRELEASED; urgency=medium
 
-  * ...
+  * Bug fixes:
+    - etqw: Rename etqw-dedicated launcher to avoid colliding with etqw-bin
+      (Closes: #1039013) [smcv]
+    - etqw, quake4: Add Recommends for audio via Pulseaudio or Pipewire
+      [smcv]
 
- -- Unreleased <game-data-packager@packages.debian.org>  Fri, 23 Jun 2023 23:27:15 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 25 Jun 2023 13:11:53 +0100
 
 game-data-packager (74) unstable; urgency=medium
 
