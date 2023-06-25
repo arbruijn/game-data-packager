@@ -193,6 +193,7 @@ class Launcher:
         logger.debug('Working directory: %s', self.working_directory)
 
         self.argv = force_list(self.data.get('argv', []))
+        extra_argv_quiet = force_list(self.data.get('extra_argv_quiet', []))
 
         self.exit_status = 1
 
@@ -259,6 +260,9 @@ class Launcher:
 
                     self.base_directories = base_directories
                     break
+
+        if self.args.quiet:
+            self.argv = self.argv + extra_argv_quiet
 
         logger.debug('Arguments: %r', self.argv)
 
