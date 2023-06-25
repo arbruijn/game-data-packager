@@ -5,8 +5,13 @@ game-data-packager (75) UNRELEASED; urgency=medium
       (Closes: #1039013) [smcv]
     - etqw, quake4: Add Recommends for audio via Pulseaudio or Pipewire
       [smcv]
+  * Internal changes:
+    - Set up infrastructure to use game-data-packager's launcher for
+      Return to Castle Wolfenstein, Jedi Knight II and Jedi Academy.
+      Additional changes will be needed in iortcw and openjk to put this
+      into effect.
 
- -- Simon McVittie <smcv@debian.org>  Sun, 25 Jun 2023 13:11:53 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 25 Jun 2023 19:54:03 +0100
 
 game-data-packager (74) unstable; urgency=medium
 
