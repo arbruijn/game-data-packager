@@ -192,9 +192,7 @@ class Launcher:
         )
         logger.debug('Working directory: %s', self.working_directory)
 
-        self.argv = self.data.get('argv', [])
-        if isinstance(self.argv, str):
-            self.argv = self.argv.split()
+        self.argv = force_list(self.data.get('argv', []))
 
         self.exit_status = 1
 
@@ -230,9 +228,7 @@ class Launcher:
                 self.base_directories = demo_directories
 
             if 'argv' in self.data['demo']:
-                self.argv = self.data['demo']['argv']
-                if isinstance(self.argv, str):
-                    self.argv = self.argv.split()
+                self.argv = force_list(self.data['demo']['argv'])
         else:
             # assume expansions only work with non-demo data
             for expansion, data in self.data.get('expansions', {}).items():
@@ -249,15 +245,11 @@ class Launcher:
                             self.symlink_into_dot_directory +
                             data.get('symlink_into_dot_directory', []))
 
-                aliases = data.get('aliases', [])
-                if isinstance(aliases, str):
-                    aliases = aliases.split()
+                aliases = force_list(data.get('aliases', []))
 
                 if (self.expansion_name == expansion or
                         self.expansion_name in aliases):
-                    extra_argv = data.get('extra_argv', [])
-                    if isinstance(extra_argv, str):
-                        extra_argv = extra_argv.split()
+                    extra_argv = force_list(data.get('extra_argv', []))
                     self.argv = self.argv + extra_argv
 
                     extra_required_files = force_list(
