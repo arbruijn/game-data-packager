@@ -68,7 +68,22 @@ install_data(
   install_dir : runtimedir,
 )
 
-foreach game : ['unreal', 'ut99']
+foreach game : [
+  'ja',
+  'jk2',
+  'rtcw',
+]
+  install_symlinks += {
+    'link_name' : game + '.missing-data.txt',
+    'install_dir' : runtimedir,
+    'pointing_to' : 'missing-data.txt',
+  }
+endforeach
+
+foreach game : [
+  'unreal',
+  'ut99',
+]
   install_symlinks += {
     'link_name' : game + '.missing-engine.txt',
     'install_dir' : runtimedir,
@@ -76,7 +91,13 @@ foreach game : ['unreal', 'ut99']
   }
 endforeach
 
-foreach game : ['etqw', 'quake', 'quake2', 'quake3', 'quake4']
+foreach game : [
+  'etqw',
+  'quake',
+  'quake2',
+  'quake3',
+  'quake4',
+]
   install_symlinks += {
     'link_name' : game + '.missing-data.txt',
     'install_dir' : runtimedir,
@@ -87,8 +108,7 @@ endforeach
 foreach game : ['etqw', 'quake4']
   install_symlinks += {
     'link_name' : game + '.missing-engine.txt',
-    # TODO: Remove prefix after testing
-    'install_dir' : get_option('prefix') / runtimedir,
+    'install_dir' : runtimedir,
     'pointing_to' : 'quakeX.missing-data.txt',
   }
 endforeach

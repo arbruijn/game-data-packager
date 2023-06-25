@@ -1,0 +1,14 @@
+---
+package: openjk-academy
+game: ja
+dot_directory: $${XDG_DATA_HOME}/openjk
+engine: $prefix/lib/openjk/JediAcademy/openjk_sp
+extra_argv_quiet: +set ttycon 0
+base_directories:
+  - $prefix/lib/openjk/JediAcademy
+working_directory: $prefix/lib/openjk/JediAcademy
+required_files:
+  - base/assets0.pk3
+  - base/assets1.pk3
+  - base/assets2.pk3
+  - base/assets3.pk3

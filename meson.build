@@ -207,27 +207,34 @@ foreach game : [
   )
 endforeach
 
-foreach game : [
-  'etqw-dedicated',
+foreach exe : [
   'etqw',
-  'quake2-server',
-  'quake2',
-  'quake3-server',
-  'quake3',
-  'quake4-dedicated',
-  'quake4',
-  'quake-server',
+  'etqw-dedicated',
+  'openjk',
+  'openjk_sp',
+  'openjkded',
+  'openjo_sp',
   'quake',
+  'quake-server',
+  'quake2',
+  'quake2-server',
+  'quake3',
+  'quake3-server',
+  'quake4',
+  'quake4-dedicated',
   'serious-sam-tfe',
   'serious-sam-tse',
-  'unreal-gold',
   'unreal',
+  'unreal-gold',
   'ut99',
+  'wolfded',
+  'wolfmp',
+  'wolfsp',
 ]
   yaml = custom_target(
-    'launch-' + game + '.yaml',
-    input : 'runtime' / 'launch-' + game + '.yaml.in',
-    output : 'launch-' + game + '.yaml',
+    'launch-' + exe + '.yaml',
+    input : 'runtime' / 'launch-' + exe + '.yaml.in',
+    output : 'launch-' + exe + '.yaml',
     command : [
       'env',
       'PYTHONPATH=' + meson.project_source_root(),
@@ -237,9 +244,9 @@ foreach game : [
     ],
   )
   custom_target(
-    'launch-' + game + '.json',
+    'launch-' + exe + '.json',
     input : yaml,
-    output : 'launch-' + game + '.json',
+    output : 'launch-' + exe + '.json',
     command : [
       'env',
       'PYTHONPATH=' + meson.project_source_root(),

@@ -322,11 +322,14 @@ Description: Launcher for proprietary games
  .
  The following games currently require this package:
  .
-  * Doom 2: The Master Levels
-  * Quake series
-  * Unreal
-  * Unreal Gold
-  * Unreal Tournament
+  * Doom 2: The Master Levels (doom2-masterlevels-wad)
+  * Quake series and Enemy Territory: Quake Wars
+    (quake, quake2, quake3, quake4, etqw)
+  * Return to Castle Wolfenstein (rtcw)
+  * Star Wars Jedi Knight 2: Jedi Outcast and Jedi Academy
+    (openjk-outcast, openjk-academy)
+  * Unreal, Unreal Gold and Unreal Tournament
+    (unreal-classic, unreal-gold, ut99)
 
 Package: quake
 Architecture: all
