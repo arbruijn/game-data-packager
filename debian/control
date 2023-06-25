@@ -242,6 +242,10 @@ Depends:
  etqw-bin | game-data-packager,
  game-data-packager-runtime (>= ${source:Version}),
  ${misc:Depends},
+Recommends:
+ libasound2-plugins | pipewire-alsa,
+ pulseaudio | pipewire-alsa,
+ pulseaudio | pipewire-audio,
 Suggests:
  etqw-pb-bin,
 Description: science-fiction-themed multiplayer first person shooter
@@ -497,7 +501,9 @@ Depends:
  zlib1g,
  ${misc:Depends},
 Recommends:
- libasound2-plugins,
+ libasound2-plugins | pipewire-alsa,
+ pulseaudio | pipewire-alsa,
+ pulseaudio | pipewire-audio,
 Description: science-fiction-themed first person shooter
  Quake 4 is a first-person shooter game by Raven Software and id Software,
  released in 2005. This package contains a launcher script and menu
