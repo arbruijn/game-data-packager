@@ -10,7 +10,8 @@ compression: false
 help_text: |
   Data from Wolfenstein Enemy Territory can be downloaded automatically.
   You can skip the download by providing et260b.x86_full.zip.
-
+gog:
+  url: wolfenstein_enemy_territory
 
 packages:
   enemy-territory-data:
@@ -22,6 +23,7 @@ packages:
     license:
     - license.rtf
     - EULA_Wolfenstein_Enemy_Territory.txt
+    - EULA.txt?gog
 
 files:
   et260b.x86_full.zip:
@@ -50,6 +52,18 @@ files:
     - license.rtf
     - EULA_Wolfenstein_Enemy_Territory.txt
 
+  setup_wolfenstein_enemy_territory_1.0_(58735).exe:
+    size: 341347256
+    md5: a733204feaa5592cf9911b4dcbbf7d1a
+    sha1: 3baa5ccccee1ce4e1655030ff975fa500bcff578
+    sha256: d72ef47cbd63da45e6026a2c63e7cd393dbfda560c4f579288bb8b2c44313ad5
+    unpack:
+      format: innoextract
+    provides:
+    - etmain/pak0.pk3
+    - etmain/pak1.pk3
+    - etmain/pak2.pk3
+    - EULA.txt?gog
 
 size_and_md5: |
   275647724 6db59b543d42ee096ce263f3df571c08 et260b.x86_full.zip
@@ -59,6 +73,7 @@ size_and_md5: |
   228138631 9558347f477bfbdc65b06768ce2e31d1 etmain/pak0.pk3
   51616     2502d531f5505d920ee1129baf392925 etmain/pak1.pk3
   89910     256da2aa10c43728f36515ddad1aa582 etmain/pak2.pk3
+  47240     bb435dc8609cb92eab7b8236e714ba75 EULA.txt?gog
 
 sha1sums: |
   dda982dcaf9911c347f4b4d86c319da56be2a9ae  et260b.x86_full.zip
@@ -68,5 +83,6 @@ sha1sums: |
   381660cd64aff71b87919c0883fb6b9d082a3835  etmain/pak0.pk3
   25ab5c29c9534f7593e0dae33052478bb5b8a64e  etmain/pak1.pk3
   64301bab7170e8e675e9ea8b94b4f77e1091e6c9  etmain/pak2.pk3
+  247544be4b9bc951abdfe4ac10c4007ed4e4f869  EULA.txt?gog
 ...
 # vim:set sw=2 sts=2 et:
