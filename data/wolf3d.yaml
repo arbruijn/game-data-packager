@@ -247,6 +247,23 @@ files:
     - vgahead.wl6?steam
     - vswap.wl6?steam
 
+  setup_wolfenstein_3d_1.4_(28045).exe:
+    size: 13339816
+    md5: e39317921431c979402d11b7f6e1d7e1
+    sha1: 89d7c3133dac01a6e4ded9656d20707912643686
+    sha256: 086fb05bc51b1a276e6757869b6c2279ce8fdcc4c63ddd7286aa51c1b37d988b
+    unpack:
+      format: innoextract
+    provides:
+    - audiohed.wl6
+    - audiot.wl6
+    - gamemaps.wl6
+    - maphead.wl6
+    - vgadict.wl6?steam
+    - vgagraph.wl6?steam
+    - vgahead.wl6?steam
+    - vswap.wl6?steam
+
   # older demos
   AUDIOHED.WL1?1.0:
     unsuitable: Wolfenstein 3D v1.4 is required, this file is from v1.0
