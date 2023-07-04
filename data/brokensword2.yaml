@@ -147,6 +147,19 @@ files:
     unpack:
       format: innoextract
 
+  broken_sword_2_remastered_3_3_0_59987.sh:
+    size: 791375203
+    md5: 7e9b9959778dfcf4b2e346dbe6657c3f
+    sha1: a1c2477bdc55d08296050a4c66e9f2a359ac4fee
+    sha256: 7ae41b36aec6d12c2b7654be0134efae1520b05616afa6f4cf01db41b00433c8
+    unpack:
+      format: zip
+    provides:
+      - data
+      - DXA videos
+      - Readme.txt?gog
+      - manual.pdf?gog
+
   music1.clu:
     look_for:
       - music.clu
