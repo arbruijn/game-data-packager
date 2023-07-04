@@ -64,6 +64,22 @@ files:
     unpack:
       format: innoextract
 
+  setup_the_longest_journey_142_lang_update_(24607).exe:
+    other_parts:
+      setup_the_longest_journey_142_lang_update_(24607)-1.bin
+    provides:
+      - assets common
+      - assets common bbb
+      - assets english
+      - assets english bbb
+      - fonts
+      - fonts/fonts.txt
+      - gog_eula.txt
+      - manual.pdf?gog
+      - readme.txt
+    unpack:
+      format: innoextract
+
   # English Windows demo
   #
   # According to the ScummVM wiki, the Steam version of the game does not
@@ -152,6 +168,8 @@ groups:
       1112564   7ffe8c1102d539c96ad28358d61634be setup.exe?de
       1654701488 89b3cae144856579ed5fee10ecc76154 setup_the_longest_journey_2.0.0.12.exe
       82297504  c227a1ff2b6cbae9f23bbe0baee855fa tlj-demo-en.zip
+      2126208   540b2e016ab90dd509c53fc7df4397fd setup_the_longest_journey_142_lang_update_(24607).exe
+      1731065137 efb1cd664b1cbbd29d0e641ad2f81e05 setup_the_longest_journey_142_lang_update_(24607)-1.bin
 
   assets common:
     group_members: |
@@ -39967,6 +39985,8 @@ sha1sums: |
   ceaf0e5be9d7bade180a761fa806bdcdfa1d2ffd setup-2.bin?de
   cdfda8fa7d617e6ae7ce6a55c3ccfa47bc0c9885 setup.exe?de
   4997fd905734bc34af624555fb7c491724aedabf setup_the_longest_journey_2.0.0.12.exe
+  b0578e1cac06a62631cc9651e01187ecd56b38d1 setup_the_longest_journey_142_lang_update_(24607).exe
+  54c267b8e2590b6427fd8c1906e0beee3d6ab39a setup_the_longest_journey_142_lang_update_(24607)-1.bin
   110135400918f33f44e9ca52853f068dfe0b7451 static/diaryfmv/diaryfmv.xarc
   0f9b0d50dcd706017c26e9d3b292008673c6eeec static/diaryfmv/diaryfmv.xarc?de
   f2018ab53c23e65bc52192cdbc4c929e61b620aa static/diaryfmv/xarc/0001.ovs?de
@@ -59887,6 +59907,8 @@ sha256sums: |
   c36d102d00836052a0549ef16472ba086ba1227c58a4eb14663194de51e28e6d setup-2.bin?de
   c68e0ccbe19580c3b96a5984c5a36ff1cab52b1b7546355048a6076f9cd17c74 setup.exe?de
   4de1f0caaebe3b889dce27ab860a61ab033f26aeedef17163be2bfff1e71e0db setup_the_longest_journey_2.0.0.12.exe
+  ec7bdcf34bfda8ca7bdf7e92ec797817e6419b6fbc9d9109001fd6e2e0128cc0 setup_the_longest_journey_142_lang_update_(24607).exe
+  ec67444058097feb5f699191fcc3b41cfeb41f5c55d333f0bdfdcf4ead2e4f22 setup_the_longest_journey_142_lang_update_(24607)-1.bin
   96523d2cdfee4acf7bb94e47619a0845c3d9f7f4cbaa7b807a42ecfe8d60c10f static/diaryfmv/diaryfmv.xarc
   f47de8169379f08d14372e70d09e99a8f10c6881327fdfc0540b2c4a9baa2dde static/diaryfmv/diaryfmv.xarc?de
   4ab58bf4173c9beba96b4d1eab8524ed55efbaa0f4b75b6f9ff029ba9fb3ed60 static/diaryfmv/xarc/0001.ovs?de
