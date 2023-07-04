@@ -7,6 +7,7 @@ gog:
   # also seen with language suffix: "... (French)" or "... French",
   # and the same for German, Italian, Spanish
   path: "The Dig"
+  url: the_dig
 
 packages:
   the-dig-en-data:
