@@ -118,6 +118,20 @@ files:
     - hintbook.pdf
     - manual.pdf?gog
 
+  sam_and_max_hit_the_road_en_gog_2_20100.sh:
+    size: 258750073
+    md5: 0771889c051c7e1cc6e6c8e8ca8fbe1f
+    sha1: 8055a8586b88d6d5f38f32ac4b0c6d1f8646426f
+    sha256: d25a8504fa7f956d7d07b648ae75e9310fc51d30b34e68297c7eb54c0f402c70
+    unpack:
+      format: zip
+    provides:
+    - monster.sou
+    - samnmax.000
+    - samnmax.001
+    - hintbook.pdf
+    - manual.pdf?gog
+
   ##########
   # GERMAN #
   ##########
