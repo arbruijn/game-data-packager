@@ -5,7 +5,8 @@ copyright: "\u00a9 1989 LucasArts Entertainment Company"
 plugin: scummvm_common
 gameid: indy3
 wiki: Indiana_Jones_and_the_Last_Crusade
-
+gog:
+  url: indiana_jones_and_the_last_crusade
 missing_langs: [es,fr,it]
 
 packages:
@@ -33,6 +34,17 @@ files:
     alternatives:
     - 14.lfl?cd
     - 14.lfl?floppy
+
+  indiana_jones_and_the_last_crusade_en_gog_2_20145.sh:
+    size: 39568581
+    md5: b00d2c5498376718caad19db54265b29
+    sha1: 3a0508b79e9bafe85343f8cd8442add4028da52e
+    sha256: d7532266b5495d6ff2318530f62b1a028f942fe68cb220cd3e9c950345c8da3d
+    unpack:
+      format: zip
+    provides:
+     - assets english
+     - 14.lfl?floppy
 
 groups:
   stuff:
