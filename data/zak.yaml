@@ -4,7 +4,8 @@ copyright: "\u00a9 1988 Lucasfilm Games"
 plugin: scummvm_common
 wiki: Zak_McKracken_and_the_Alien_Mindbenders
 missing_langs: [ja]
-
+gog:
+  url: zak_mckracken_and_the_alien_mindbenders
 help_text: |
   GOG.com only sells the English version.
 
