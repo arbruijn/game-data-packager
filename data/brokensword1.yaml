@@ -244,34 +244,56 @@ files:
     alternatives:
       - compacts.clu?cd
       - compacts.clu?steam
+    install_as: clusters/compacts.clu
   general.clu:
     alternatives:
       - general.clu?cd
       - general.clu?steam
+    install_as: clusters/general.clu
+  ireland.clu:
+    install_as: clusters/ireland.clu
+  maps.clu:
+    install_as: clusters/maps.clu
+  paris1.clu:
+    install_as: clusters/paris1.clu
   paris2.clu:
     alternatives:
       - paris2.clu?cd
       - paris2.clu?steam
+    install_as: clusters/paris2.clu
+  paris3.clu:
+    install_as: clusters/paris3.clu
+  paris4.clu:
+    install_as: clusters/paris4.clu
   scotland.clu:
     alternatives:
       - scotland.clu?cd
       - scotland.clu?steam
+    install_as: clusters/scotland.clu
   scripts.clu:
     alternatives:
       - scripts.clu?cd
       - scripts.clu?steam
+    install_as: clusters/scripts.clu
   spain.clu:
     alternatives:
       - spain.clu?cd
       - spain.clu?steam
+    install_as: clusters/spain.clu
   swordres.rif:
     alternatives:
       - swordres.rif?cd
       - swordres.rif?steam
+    install_as: clusters/swordres.rif
+  syria.clu:
+    install_as: clusters/syria.clu
   text.clu:
     alternatives:
       - text.clu?cd
       - text.clu?steam
+    install_as: clusters/text.clu
+  train.clu:
+    install_as: clusters/train.clu
 
   # http://forums.scummvm.org/viewtopic.php?t=9088&highlight=2m29
   #
