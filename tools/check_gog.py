@@ -61,7 +61,12 @@ if not os.path.isfile(cache):
 
 data = json.load(open(cache, encoding='utf-8'))
 for game in data['games']:
-    for installer in game['installers']:
+    try:
+        installers = game['installers']
+    except KeyError:
+        print('No installers for', game['gamename'])
+        continue
+    for installer in installers:
         filename = installer['path']
         filename = os.path.basename(filename)
         if filename.startswith('setup_') and filename.endswith('.exe'):
