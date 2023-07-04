@@ -20,6 +20,13 @@ packages:
     license:
       - End User License Agreement.txt?gog
 
+  gemini-rue-2.3-data:
+    install:
+      - assets v2.3
+      - German.tra
+    license:
+      - End User License Agreement.txt?gog-2.3
+
 files:
   # GOG.com installer (Linux)
   gog_gemini_rue_2.0.0.3.sh:
@@ -31,6 +38,18 @@ files:
       - German.tra
       - preload.pcx
       - speech.vox
+    unpack:
+      format: zip
+
+  gemini_rue_2_3_56797.sh:
+    size: 265354454
+    md5: f7883371b14f945163ffa040ee47806e
+    sha1: ab8c62842c1a0eb38a9748fbeec91dcdedb47623
+    sha256: 7673263e4c070977fa16bddd24e9bef5be18ffebc647f36c528ac6c12cef4170
+    provides:
+      - assets v2.3
+      - End User License Agreement.txt?gog-2.3
+      - German.tra
     unpack:
       format: zip
 
@@ -48,9 +67,17 @@ groups:
       7448      a914dbbb42e9bde3986c05d4d6f63a20 preload.pcx
       152149420 eedddcda0faeb8cb79b7bdee3d40e043 speech.vox
 
+  assets v2.3:
+    group_members: |
+      73541907  022c4117eb471bc79868925d443166cc Gemini Rue.exe?gog-2.3
+      556       f2a669cb97b0ac02459fc87797fbb846 acsetup.cfg?gog-2.3
+      65883264  47bae33c257e08057d761260ff9f9997 audio.vox?gog-2.3
+      152192502 208c08c9f684b58375cc3c73cdb8cb07 speech.vox?gog-2.3
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      57620     9f1ac0fafec89e43aa2e714a54e990be End User License Agreement.txt?gog-2.3
     license: true
 
 sha1sums: |
@@ -62,6 +89,11 @@ sha1sums: |
   7591d37ceb8b25e012d1460bd60c9539aa1c282f gog_gemini_rue_2.0.0.3.sh
   9cc70333c15ea90062cf757259a9d9e0c87b1316 preload.pcx
   12ac681a1b2ff26e1c6d43c6c9af5e02ed3a510a speech.vox
+  56d5968be46af4326e92f84a33b5248b9cf7560a Gemini Rue.exe?gog-2.3
+  c46879a15f30da7370b7a6b5c29273ce238291fb acsetup.cfg?gog-2.3
+  ee6d11411b5cba6a5a6c3bc4da822871c5f6da54 audio.vox?gog-2.3
+  224fefcec05c09896d0025c5000baa1a63ba762f speech.vox?gog-2.3
+  c22faa29de0223eb631365d33fcc7fce0f2afb52 End User License Agreement.txt?gog-2.3
 
 sha256sums: |
   b88c1653e8c7c4104f96a386f82fd65ae59f930b44237993877af35650de4c82 acsetup.cfg
@@ -72,5 +104,10 @@ sha256sums: |
   a3c3aa779f3e0933eaa1c1f4d7c8dda03d8b0cca1580ca375c105820d0ec310d gog_gemini_rue_2.0.0.3.sh
   0ce5af5881ac73252015d4b41a8b238ce42bd39b5576c195b12a4af086c8c0f1 preload.pcx
   5961862a03d62c27f6df4381cabe1047023600a38ea2639a969970ad7819fd32 speech.vox
+  4e69334ca707efd903e8231bf8543e6bf4604da5b036c7ce4d6122beb83bbed0 Gemini Rue.exe?gog-2.3
+  6ced96110c0786c2a130eeae704324ad1a0ee723926007c2d799d06e76abab9f acsetup.cfg?gog-2.3
+  f8652f213ed851c061f77b1a48880805912fd5f74f869b1f5befe7c0aaacb8cf audio.vox?gog-2.3
+  77b5032810ed345ad0d37bc7776bf69dee6c450da69f570566028ae28cbb28a6 speech.vox?gog-2.3
+  4a025fd0dafe1d7b28b303c5504d0d59a1512efdcd99930cbb7078f2340f39e4 End User License Agreement.txt?gog-2.3
 
 ...
