@@ -79,6 +79,7 @@ packages:
     - readme.txt?de
 
   brokensword1-orig-music:
+    expansion_for_ext: brokensword1-data
     longname: 'Broken Sword 1 - music'
     provides: brokensword1-music
     install_to: $assets/brokensword1-common
@@ -88,6 +89,7 @@ packages:
     - music/2m29.wav
 
   brokensword1-flac-music:
+    expansion_for_ext: brokensword1-data
     longname: 'Broken Sword 1 - music compressed with FLAC'
     provides: brokensword1-music
     install_to: $assets/brokensword1-common
@@ -95,6 +97,7 @@ packages:
     - music flac
 
   brokensword1-ogg-music:
+    expansion_for_ext: brokensword1-data
     longname: 'Broken Sword 1 - music compressed with Ogg Vorbis'
     provides: brokensword1-music
     install_to: $assets/brokensword1-common
