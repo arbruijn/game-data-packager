@@ -9,10 +9,21 @@ engine: scummvm (>= 2.2.0)
 packages:
   myst3-en-data:
     provides: myst3-data
+    install:
+    - assets common
+    - assets v1.22
+    version: "1.22"
+
+  myst3-multi-data:
+    provides: myst3-data
     gog:
       url: myst_3_exile
+    langs: [en,de,es,fr,it,nl]
     install:
-    - assets
+    - assets common
+    - assets v1.27
+    - documentation
+    version: "1.27"
 
 files:
   myst3v122patch.exe:
@@ -21,18 +32,70 @@ files:
       format: innoextract
     provides:
     - M3Data/OVER101.m3o
-    - M3Data/TEXT/ENGLISH.m3t
+    - M3Data/TEXT/ENGLISH.m3t?1.22
+
+  setup_myst_3_exile_1.27_rvm_(21807).exe:
+    other_parts:
+      setup_myst_3_exile_1.27_rvm_(21807)-1.bin
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets v1.27
+    - documentation
 
 groups:
   archives:
     group_members: |
       6475108    b1c65318f66230db61275f90d349fad3 myst3v122patch.exe
+      845728     e2b8e962326b8802009d3e30b9e4c8ff setup_myst_3_exile_1.27_rvm_(21807).exe
+      2371615514 c69e2780274f2830ab210d230889e5bb setup_myst_3_exile_1.27_rvm_(21807)-1.bin
 
-  assets:
+  documentation:
+    doc: true
+    group_members: |
+      1206026 ed618ab16826991c299df5c530d11501 manual.pdf
+
+  assets v1.22:
+    group_members: |
+      63032850   a3596fcab11ad6ac8368e56ed088876a Data/ENEMnodes.m3a?1.22
+      208386888  5c9cc05d919239687533c01b46b684b6 Data/LEOSnodes.m3a?1.22
+      133651566  3954bcdddd0ef68b9dedaf5edef7afc6 Data/LIFOnodes.m3a?1.22
+      114142125  5c4ada498b407651b5a7074a96fa8964 Data/MATOnodes.m3a?1.22
+      261740939  1139eacd0575d7f1020508a862966d9c Data/NACHnodes.m3a?1.22
+      69116955   5030b76d92c1faf22f8e8300b4e363fd Data/TOHBnodes.m3a?1.22
+      123705114  2c64f1094c18cb0f4a568843fc0a2843 Data/TOHOnodes.m3a?1.22
+      5660070    0cdf446840b133b62617041881e68094 M3Data/TEXT/ENGLISH.m3t?1.22
+
+  assets v1.27:
+    # Note: the 1.27 version is a 6-language multi-lingual DVD release.
+    # The scummvm (ex-residual) engine handles the switching internaly.
+    group_members: |
+      68515710   4176215e2dd250ce852755679308a8d2 Data/ENEMnodes.m3a?1.27
+      217082224  029c7e43050c3576b17e2197595bf267 Data/LEOSnodes.m3a?1.27
+      139134426  c1e324422999e0ae10d59de8b86f2a4f Data/LIFOnodes.m3a?1.27
+      119671921  c39130199587d8753e59a417442e5e1e Data/MATOnodes.m3a?1.27
+      276381755  a068ea834ef1f7b594527dbe5a26523b Data/NACHnodes.m3a?1.27
+      77153683   31a09e7434dbfda78453ef4b365567d4 Data/TOHBnodes.m3a?1.27
+      131239898  f26711a5a7f5f539e547595eb5fda64d Data/TOHOnodes.m3a?1.27
+      3835914    ab1f05d0fae6b9dbf5fd066278451dd8 M3Data/TEXT/DUTCH.m3t?1.27
+      2608209    bd9c12056dd1bfd648f806d167b11646 M3Data/TEXT/DUTCH.m3u?1.27
+      3407120    c7ff80c13ae1125ea69c14d39164b922 M3Data/TEXT/ENGLISH.m3t?1.27
+      2420378    4952685a9c981ac58dc72a28b63fd44d M3Data/TEXT/ENGLISH.m3u?1.27
+      3355603    0e52e95bd29265f910610953bd7cd588 M3Data/TEXT/ENGLISHjp.m3t?1.27
+      3614472    ad01308a9cd6b2736bfe628c258bb7bd M3Data/TEXT/FRENCH.m3t?1.27
+      2612278    e439549e6d0d4b56a74ee9766f45d04b M3Data/TEXT/FRENCH.m3u?1.27
+      3778465    ebf05cc477d8964ee714f9009e6d8909 M3Data/TEXT/GERMAN.m3t?1.27
+      2610565    c5f60cae44b58d3261685c600d0d92a3 M3Data/TEXT/GERMAN.m3u?1.27
+      3488814    28085f2dd6f56d9a8ab24b0914a4a2db M3Data/TEXT/ITALIAN.m3t?1.27
+      2607136    33440e28b8bdcf1a0f35bcca73bd7b3d M3Data/TEXT/ITALIAN.m3u?1.27
+      3595672    5e6d11557633f0c78b51aa06b23489a0 M3Data/TEXT/SPANISH.m3t?1.27
+      2604318    de8bb947585fbc8f56218065ec89dde0 M3Data/TEXT/SPANISH.m3u?1.27
+
+  assets common:
     group_members: |
       69960679   ceb08aea1a3eaf2fc6a3a92488d9ddee Data/ENCHnodes.m3a
       49141684   e68f3a8f9cf21f32423810ece3970d91 Data/ENDDnodes.m3a
-      63032850   a3596fcab11ad6ac8368e56ed088876a Data/ENEMnodes.m3a
       73449354   2fae6cf12e40dc48271dd356b8f2488f Data/ENLCnodes.m3a
       49559320   d81229b1dbe033a22210bb85e12e15ed Data/ENLInodes.m3a
       56126250   bb1eec00996058a2cf89bc05ff6e8618 Data/ENPPnodes.m3a
@@ -42,9 +105,7 @@ groups:
       19925422   b99ba98de33b11f5e6316305ec91a0df Data/LELTnodes.m3a
       43545815   f010b5e6d8e13165c682647f8b1f036b Data/LEMTnodes.m3a
       70417928   d6efde8ff236f8abc9981042b0680c4b Data/LEOFnodes.m3a
-      208386888  5c9cc05d919239687533c01b46b684b6 Data/LEOSnodes.m3a
       74285365   fc4a7db77ce6fa45f78dd3b20e00a305 Data/LIDRnodes.m3a
-      133651566  3954bcdddd0ef68b9dedaf5edef7afc6 Data/LIFOnodes.m3a
       27532340   0f7e4e2cfff16a5ffebc0632b8be2c3e Data/LINEnodes.m3a
       59820947   ae6fbe6a9eb31aa49d851791a0b53559 Data/LISPnodes.m3a
       130085519  313078c23c554d9cba512f3ecb42d080 Data/LISWnodes.m3a
@@ -52,11 +113,7 @@ groups:
       36545585   1318f41fbdff7357da51deabd13d7fa4 Data/MAISnodes.m3a
       49592383   35403022605c526e5470084a96374d59 Data/MALLnodes.m3a
       59484550   8b54d5ea0a52f274a0a8ef511a508331 Data/MASSnodes.m3a
-      114142125  5c4ada498b407651b5a7074a96fa8964 Data/MATOnodes.m3a
       68985182   4a674d58da0e0f556427d4a2c0f23c8e Data/MAWWnodes.m3a
-      261740939  1139eacd0575d7f1020508a862966d9c Data/NACHnodes.m3a
-      69116955   5030b76d92c1faf22f8e8300b4e363fd Data/TOHBnodes.m3a
-      123705114  2c64f1094c18cb0f4a568843fc0a2843 Data/TOHOnodes.m3a
 
       306273     7601cb222c9f31e35e351ec33937c3a3 M3Data/OVER101.m3o
       1223862    06b7db0153c6741329d4c9ef542975c8 M3Data/RSRC.m3r
@@ -640,9 +697,7 @@ groups:
       617484     77ea8df8f7f6e0f054d55fe32c63afa1 M3Data/NA_S/NA_SCENE10_winds1
       2011637    338215615e477d4520f0c7786b8f8c67 M3Data/NA_S/NA_SCENE12.mp3
       82424      48b0a74b1265cb659137b9f8751f8bb0 M3Data/TEXT/arir67w.ttf
-      5660070    0cdf446840b133b62617041881e68094 M3Data/TEXT/ENGLISH.m3t
       47276      317b32e4a6db4b7861a78f9f4860c052 M3Data/TEXT/GIFFRD-H.TTF
-      0          d41d8cd98f00b204e9800998ecf8427e M3Data/TEXT/MacFonts.suit
       2552894    6c1db978133f495afb88e0ef27891435 M3Data/TOHB/TOHB_Endgame_Music.mp3
       806860     03d481389cef5c345ebc1f2a195064fe M3Data/TOHO/TOHOamb_FireLoop
       255470     410be1f14e4748a98812c68bb4c1f3fd M3Data/TOHO/TOHOamb_GenericIndoors
@@ -655,9 +710,13 @@ groups:
       125484     8b1183323cea64200be776f27a9fe17f M3Data/TOHO/TOHOstg_Scene03End
 
 sha1sums: |
+  b0fcbcb71fd013020b0e87af935ff7d33d937e05 setup_myst_3_exile_1.27_rvm_(21807).exe
+  fc7f293922e61ad81e1d936fa6715e9ecb397388 setup_myst_3_exile_1.27_rvm_(21807)-1.bin
+
   0a3018d1b17b74f1c8cb8d0962173bbec256db24 Data/ENCHnodes.m3a
   1e271edd010dcab9c6767e42844aefa617217ed5 Data/ENDDnodes.m3a
-  39f76a1f7a7bde2c5ab02f8729124023c9618c95 Data/ENEMnodes.m3a
+  39f76a1f7a7bde2c5ab02f8729124023c9618c95 Data/ENEMnodes.m3a?1.22
+  939444cdea60b2f6a2d9f0067d84768ed9fe289c Data/ENEMnodes.m3a?1.27
   1b92bb2905f552541373787f2ba6ab8df13bdd4a Data/ENLCnodes.m3a
   f11d1ddcbf0e6a4ac115f8eda31d97a6ab31ffd2 Data/ENLInodes.m3a
   bd5bb522f8ae6de0ede4694f3d629ede34ec770f Data/ENPPnodes.m3a
@@ -667,9 +726,11 @@ sha1sums: |
   141dd81882bfb1a5577d1bebd12130c48f1edf83 Data/LELTnodes.m3a
   71c4108d435dbf3a40df92c6c3c2cfae8b77c87e Data/LEMTnodes.m3a
   6b78f889c2e79278d644cb1323a9671db32cc70e Data/LEOFnodes.m3a
-  19bef0134a6e197c1c5512b9813e3e070fb55fc7 Data/LEOSnodes.m3a
+  19bef0134a6e197c1c5512b9813e3e070fb55fc7 Data/LEOSnodes.m3a?1.22
+  74ef467cd963e2b4fb0011a874c32740129c37d2 Data/LEOSnodes.m3a?1.27
   54dc78609263ccbc0f02509f909afb9ad44ee653 Data/LIDRnodes.m3a
-  5addaac5c21e2c1e2579ee0a696a6c4824b7d598 Data/LIFOnodes.m3a
+  5addaac5c21e2c1e2579ee0a696a6c4824b7d598 Data/LIFOnodes.m3a?1.22
+  f6214f894ef7e7eb6feba4a48f886ca87ba20017 Data/LIFOnodes.m3a?1.27
   f1cee793c19443f4e1f0861df65ce31533e65980 Data/LINEnodes.m3a
   5ef3d51a4795a3bd4c109a76e36e483ffbd52492 Data/LISPnodes.m3a
   dc518a98be62f68d0367b903a52912a20d06c9f5 Data/LISWnodes.m3a
@@ -677,11 +738,15 @@ sha1sums: |
   8b7333ed32c6af637215b312e347a97dd7ec2ec9 Data/MAISnodes.m3a
   5b98993541f9f695238f8563e96c2c6d5c92700a Data/MALLnodes.m3a
   dc1bc590eeebe2cdfcc27650f3806d04ce52536f Data/MASSnodes.m3a
-  bfe3fc7c6d8a4095f1a210ee1824ac30a535209f Data/MATOnodes.m3a
+  bfe3fc7c6d8a4095f1a210ee1824ac30a535209f Data/MATOnodes.m3a?1.22
+  a70e94ccb1935e66329ed2dbea1a4d3085f5bb84 Data/MATOnodes.m3a?1.27
   80ed51c90b1807e23563eb96f09151b4546f6913 Data/MAWWnodes.m3a
-  84e0b0e2ea70bf5c7b966b5ce154074edab4ce13 Data/NACHnodes.m3a
-  99f26a2993a04326d6f41d5d1cba7fd338fc1cbd Data/TOHBnodes.m3a
-  505a14d392559d4b93a173bff05faaf8751acece Data/TOHOnodes.m3a
+  84e0b0e2ea70bf5c7b966b5ce154074edab4ce13 Data/NACHnodes.m3a?1.22
+  99f26a2993a04326d6f41d5d1cba7fd338fc1cbd Data/TOHBnodes.m3a?1.22
+  505a14d392559d4b93a173bff05faaf8751acece Data/TOHOnodes.m3a?1.22
+  6c8601175bd68c864f0fb1a745bff08a9a1a7624 Data/NACHnodes.m3a?1.27
+  f134b5491be27d3ce99a7dc2640abe3acf536f05 Data/TOHBnodes.m3a?1.27
+  354025dcedf217e09689e7ac404e05ca8447e274 Data/TOHOnodes.m3a?1.27
 
   ff1f8d8e70d0c8335de94a7d2302f9ee8745bde8 M3Data/OVER101.m3o
   f4f9c42ac26d082b373661db1d5df24c90918844 M3Data/RSRC.m3r
@@ -1265,9 +1330,22 @@ sha1sums: |
   40249b4891c7ab553cccc4a11c8765feafe04f68 M3Data/NA_S/NA_SCENE10_winds1
   f7b68215023d6368a83ebe7f25874f114e9bdd7c M3Data/NA_S/NA_SCENE12.mp3
   53eaf0a20a7ea7436c54ba5c5a9457aa5e8eb34e M3Data/TEXT/arir67w.ttf
-  0069dcd5b6de82a081d453f823b72eec10415b07 M3Data/TEXT/ENGLISH.m3t
+  0069dcd5b6de82a081d453f823b72eec10415b07 M3Data/TEXT/ENGLISH.m3t?1.22
+  d3a936398c1f942e3599914faf1eaac2d3911426 M3Data/TEXT/DUTCH.m3t?1.27
+  02a11ebfacc85a49213525f6b25dc19f9c88e2f7 M3Data/TEXT/DUTCH.m3u?1.27
+  302b62d97c322643a365a422969c08e5e5f0edab M3Data/TEXT/ENGLISH.m3t?1.27
+  68800399f5733569d1edb6719abaae4d406b974a M3Data/TEXT/ENGLISH.m3u?1.27
+  6545e91c349521806062f0b4076311534d8b4d67 M3Data/TEXT/ENGLISHjp.m3t?1.27
+  6a8ed40a040ea7394cec95a72715341820ffba40 M3Data/TEXT/FRENCH.m3t?1.27
+  dd0bb3d492dddc29ab61145822db7e3e4c072c1c M3Data/TEXT/FRENCH.m3u?1.27
+  9838795e853cbc94304f607b5224bf680d788ead M3Data/TEXT/GERMAN.m3t?1.27
+  293771602a2b7f98e631bc96e742614e4ace7246 M3Data/TEXT/GERMAN.m3u?1.27
   829c84244f0a4ec31b47961e288c5dee073b37d5 M3Data/TEXT/GIFFRD-H.TTF
-  da39a3ee5e6b4b0d3255bfef95601890afd80709 M3Data/TEXT/MacFonts.suit
+  1e7e4faccbffbe2dc3bff01d07382ee78ebca650 M3Data/TEXT/ITALIAN.m3t?1.27
+  447431d04c273b8a507d946198f7e561505bbc08 M3Data/TEXT/ITALIAN.m3u?1.27
+  ed3bf5c8c6748aa7f179b0eb5c4396a3b5a7339e M3Data/TEXT/SPANISH.m3t?1.27
+  60fb5e702ed2dd3678c3d71452ce7a93b3f17cde M3Data/TEXT/SPANISH.m3u?1.27
+
   75c292c5cfe431821e9f152433d602ee6585c259 M3Data/TOHB/TOHB_Endgame_Music.mp3
   c429dcdd8100c07c50029ba0c4b4555a75158989 M3Data/TOHO/TOHOamb_FireLoop
   970587e1472f53ef2c4512d77a311c6f404eb111 M3Data/TOHO/TOHOamb_GenericIndoors
@@ -1281,10 +1359,13 @@ sha1sums: |
 
 sha256sums: |
   1c990b4c84a037dccebe24d39bf17947745f43662a9483b8a5b0339022c43796 myst3v122patch.exe
+  4b2a3e0d359996f3f5f0e20e317fa8f43a7dc36e4079e562d8520051d823a998 setup_myst_3_exile_1.27_rvm_(21807).exe
+  fd98734a41c87e23347351446a3203ee06b9480b1fc78acfccd799362eba5287 setup_myst_3_exile_1.27_rvm_(21807)-1.bin
 
   14827240299acbe78bd95b1d120bda6b9dcf1e481af74be7e250cf98c9a5a86e Data/ENCHnodes.m3a
   aec400da2a8d6b4edae543e6ab567febad40e4b0d5362161f54afb3c66fe5ff8 Data/ENDDnodes.m3a
-  854019195a115def2b467e640dc54c86daf6bf18fc565d86976ee51f39f1e45e Data/ENEMnodes.m3a
+  854019195a115def2b467e640dc54c86daf6bf18fc565d86976ee51f39f1e45e Data/ENEMnodes.m3a?1.22
+  eb4eee98c41599b56994d81d152f551c276e3fb790989a4040527c4c39ca895a Data/ENEMnodes.m3a?1.27
   efcf6d08dc9c6036eed80d43354ac32a085fb414c08f659d331a947f250bda8f Data/ENLCnodes.m3a
   bac9930467fe2b546e09c52e208139213b9a3fe7f8daece2c6f5cf2411b305e4 Data/ENLInodes.m3a
   e7a06fd32b6a7fd65bced74b977fc386ef5f0f0270143add6fb105ed15547f79 Data/ENPPnodes.m3a
@@ -1294,9 +1375,11 @@ sha256sums: |
   c5fe16501ba04ff23e384bc6091ab98000e9c55f1e66b6433dbb67d2baf7151d Data/LELTnodes.m3a
   98223ff71b98e73771dd2ef254a3677db570c0f947be643a73227982e8da12a4 Data/LEMTnodes.m3a
   311f567fa74a9953faed215bb19a7af0610c1ce5f65b48976c01b5bd1c1ea771 Data/LEOFnodes.m3a
-  a3103fa58ad0536fbc77646a0f2f4d2dbd5ebcc7e1222abae7740fc40a209cf0 Data/LEOSnodes.m3a
+  a3103fa58ad0536fbc77646a0f2f4d2dbd5ebcc7e1222abae7740fc40a209cf0 Data/LEOSnodes.m3a?1.22
+  4a5404930d13e25e8b8bfadd58ea60986438b2f2f39551063fef3cd0c9ec9c14 Data/LEOSnodes.m3a?1.27
   cd9778c836c37e132bc5e7fec44114a47a62b379d59d702977dc73744102b546 Data/LIDRnodes.m3a
-  0de190eadce8996ed5881507ff1462f5eaad5415ea01dbf35fce9617a4129b4f Data/LIFOnodes.m3a
+  0de190eadce8996ed5881507ff1462f5eaad5415ea01dbf35fce9617a4129b4f Data/LIFOnodes.m3a?1.22
+  d1bc8b6a73a2522814e6c26aa1addb5635518841f903977feb604d1ba67266b9 Data/LIFOnodes.m3a?1.27
   aabc2e5c1979c181ce18f9b6f211b4f0b515c5de08444a073cfced921c8178b0 Data/LINEnodes.m3a
   78b93ad9cac8997c457c174d769c13715a54d0fbdcb23c16d352e1f2ed29d9fa Data/LISPnodes.m3a
   e7ca45ebd78ccd8835dcda2fa5bc062ca6b173167f67d2187d572ae66b025a7e Data/LISWnodes.m3a
@@ -1304,11 +1387,15 @@ sha256sums: |
   4421696684dd098d3b987892dab51b13d25f874c3efad3e4e4eecd0f026fc3cf Data/MAISnodes.m3a
   564cd60683506f9cde1bf1ff41f96c6ca07d495d0241f9e23c84d7a47c27d7ce Data/MALLnodes.m3a
   ab7a41be10c1772eea8e80da79c9a9657560d68a5c9f99112cd1c1f66385266b Data/MASSnodes.m3a
-  98dc005f4e5367f1b3576005be82c6711658c4a77f0192a52461f04dfcdf9dec Data/MATOnodes.m3a
+  98dc005f4e5367f1b3576005be82c6711658c4a77f0192a52461f04dfcdf9dec Data/MATOnodes.m3a?1.22
+  828d7219796dd709b97f4fd68df1ab283a1226583dbac5f0cfa29c433536dba0 Data/MATOnodes.m3a?1.27
   efa93293978ac762f5e286dfa03c15c7c0af63eab1d44e94ed3d78be59c18038 Data/MAWWnodes.m3a
-  4db7972d3c9fb0fc75cec7d04204ad63ae540b232010ff736595af37efc51ae7 Data/NACHnodes.m3a
-  5971e547db01f3aceb97442f9571644247f2f0d767a5f84419aea190b8cfc7bc Data/TOHBnodes.m3a
-  6b813fd4b03e22353c3c503695a45bd69d4899d68c0a708843a755ee97f4b76c Data/TOHOnodes.m3a
+  4db7972d3c9fb0fc75cec7d04204ad63ae540b232010ff736595af37efc51ae7 Data/NACHnodes.m3a?1.22
+  5971e547db01f3aceb97442f9571644247f2f0d767a5f84419aea190b8cfc7bc Data/TOHBnodes.m3a?1.22
+  6b813fd4b03e22353c3c503695a45bd69d4899d68c0a708843a755ee97f4b76c Data/TOHOnodes.m3a?1.22
+  4654a6fb9672ea521b53ffeaf4ee3dfdbe59ead9fbbe06885ed458021379641b Data/NACHnodes.m3a?1.27
+  72270744300da37490a45cd61e23a800056563e852918a0d2aa33269e03d63f8 Data/TOHBnodes.m3a?1.27
+  6ddadc001161381911316157ce2fd82c66d7524e11d97f8170127afe85c72c43 Data/TOHOnodes.m3a?1.27
 
   df362245a1b6bdf4c4a067002e44dce8755377f5591d0edd3cb38342c3af8844 M3Data/RSRC.m3r
   a91dbf3ff3a12375ae772eb2049fcf954d6617ac0c8df0386a35724145721fa6 M3Data/OVER101.m3o
@@ -1892,9 +1979,22 @@ sha256sums: |
   1932fe510718870aff8a3db61b692ebfcb1c276ac35511565edf9e9a27dd91cf M3Data/NA_S/NA_SCENE10_winds1
   983434d53826414aa5c25eee6ab019c1fc83c6892c95b7cb854ad4b6e4e94226 M3Data/NA_S/NA_SCENE12.mp3
   ce6deaa88a6eb38a08161a4562adc9a41fe01b3d102c5a34c719f6026901f0c0 M3Data/TEXT/arir67w.ttf
-  7774ba8ce86b3d5925dd91fa8cd5f9289a033c510a64b2b25a9cf7f02ff09719 M3Data/TEXT/ENGLISH.m3t
+  7774ba8ce86b3d5925dd91fa8cd5f9289a033c510a64b2b25a9cf7f02ff09719 M3Data/TEXT/ENGLISH.m3t?1.22
+  8b8f2689722c4c95ebb229b8be868a9181e797c0da3d67a78b692c6d600bc544 M3Data/TEXT/DUTCH.m3t?1.27
+  dae8451859c66cb5c668ae527dac91154d8700cffc96e9fe7d072ad1b4840a79 M3Data/TEXT/DUTCH.m3u?1.27
+  f15e613b4ce3be2735f79165ae07cabec5e73f8544a9ba23aec9f0af2f5519dd M3Data/TEXT/ENGLISH.m3t?1.27
+  0951fcb3fbf078648d437ae37c168974b44ed4f18bde2c75a0902b68a8521306 M3Data/TEXT/ENGLISH.m3u?1.27
+  adb7f735b1c21be9575593bfc5cfeb10842e234f6858a2bce988c92b0deea373 M3Data/TEXT/ENGLISHjp.m3t?1.27
+  6a661a066176e53bcbebee935375eb8d6458dc385411c74e174a063575cb0bce M3Data/TEXT/FRENCH.m3t?1.27
+  bcb02092c2628df7d1e6caf8ac043e9543aa8252aacda809f0b908d8e3a7ba4d M3Data/TEXT/FRENCH.m3u?1.27
+  d90969d952a665d947a969418e42e749eff5c85625dc2fbca23919dae07c4601 M3Data/TEXT/GERMAN.m3t?1.27
+  07d8fbf962d8343276e1bd0322f923b4433c2a8050df7bf4a940826d8bc19ccd M3Data/TEXT/GERMAN.m3u?1.27
   d605c8f99410cf48980494d06b77bcc41f1509a44044aa10354ba49cc1d9ddaa M3Data/TEXT/GIFFRD-H.TTF
-  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 M3Data/TEXT/MacFonts.suit
+  96c4ea7504383440b71b9a5e939e40cd4bcdfce6e52249b9bf838766388074ea M3Data/TEXT/ITALIAN.m3t?1.27
+  f35c6f305a57e56d7f55b8b6043d7b42c227fbe686076d041b3871a9ac5ea9ad M3Data/TEXT/ITALIAN.m3u?1.27
+  b096a514ed2f419f538ee6d7b8acf56c30dea87c352db8df21e3252584327161 M3Data/TEXT/SPANISH.m3t?1.27
+  f2ece845918f8955e91e232c6590ada7f8d406ae166017e928b6f367d6116f54 M3Data/TEXT/SPANISH.m3u?1.27
+
   a5a6cc110069d53bb89988d1a448c85cf8b2ff71887f30182afd1a5c87f770a2 M3Data/TOHB/TOHB_Endgame_Music.mp3
   23c4713e9a89f37329251055a45759d9508311c5cb67c225e0d27708cc0a2924 M3Data/TOHO/TOHOamb_FireLoop
   7b652705dbb50d00c5a568f0470a61c1cb949a99b2cc60fb10c9dde14ec22c55 M3Data/TOHO/TOHOamb_GenericIndoors
