@@ -5,6 +5,8 @@ genre: First-person shooter
 engine: raze
 gog:
   url: redneck_rampage_collection
+try_repack_from:
+- ~/.erampage
 
 packages:
   redneck-rampage-data:
