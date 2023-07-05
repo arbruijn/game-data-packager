@@ -26,6 +26,7 @@ packages:
 
   redneck-rampage-rides-again:
      longname: "Redneck Rampage Rides Again"
+     copyright: "\xA9 1998 Xatrix Entertainment"
      steam:
        id: 580940
      install:
