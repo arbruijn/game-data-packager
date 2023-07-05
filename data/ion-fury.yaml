@@ -1,0 +1,30 @@
+---
+franchise: "Bombshell"
+longname: "Ion Fury"
+copyright: "\xA9 2019 3D Realms"
+genre: First-person shooter
+engine: eduke32
+steam:
+  id: 562860
+gog:
+  url: ion_fury
+
+packages:
+  ionfury-data:
+    install:
+    - assets
+
+groups:
+  assets:
+    group_members: |
+      92585117  b8a19d692733d276477d9a0bb497e63e fury.grp
+      39        68f4b7e312bbaf6e7fd564ca2ba552ad fury.def
+      167       bca8337eabcb38c524103628a63a815a fury.grpinfo
+
+sha1sums: |
+  1da4d48e89cdeff2563739bf1d0e666552cd1964 fury.grp
+
+sha256sums: |
+  b1bd6edead79cf21bfbf94f9e1b3e7ae85c08858dcbb462f5fabe723e898882a fury.grp
+
+...

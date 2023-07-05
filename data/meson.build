@@ -101,6 +101,7 @@ supported_games = [
   'icewind-dale-2',
   'infidel',
   'inherit',
+  'ion-fury',
   'ja',
   'jazz-jackrabbit',
   'jk2',
