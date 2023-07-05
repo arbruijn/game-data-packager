@@ -1,0 +1,210 @@
+---
+longname: "Redneck Rampage"
+copyright: "\xA9 1997 Xatrix Entertainment"
+genre: First-person shooter
+engine: raze
+gog:
+  url: redneck_rampage_collection
+
+packages:
+  redneck-rampage-data:
+    steam:
+      id: 565550
+    install:
+    - redneck rampage common
+    - redneck rampage original
+
+  # how to divert "coot.con" ?
+  #redneck-rampage-cusspack-data:
+  #  expansion_for: redneck-rampage-data
+  #  install:
+  #  - redneck rampage cusspack
+
+  #redneck-rampage-route66-data:
+  #   longname: "Redneck Rampage: Suckin' Grits on Route 66"
+  #   expansion_for: redneck-rampage-data
+
+  redneck-rampage-rides-again:
+     longname: "Redneck Rampage Rides Again"
+     steam:
+       id: 580940
+     install:
+     - redneck rampage common
+     - redneck rampage rides again
+
+files:
+  # https://www.moddb.com/games/redneck-rampage/addons/cuss-pack-for-redneck-rampage
+  # this file is overwritten by this add-on pack which ship with a backup
+  coot.con:
+    look_for:
+    - coot.con
+    - oldcoot.con
+
+
+groups:
+  redneck rampage common:
+    group_members: |
+      4400      2ff3c7ac4b72600d8e8f0a67033fcb79 dog.con
+      3516      bb33189a4209aa2e7d3223e1d0baccf4 mosquito.con
+      3050      5d36ad94b20b378bf79942e161c70209 pig.con
+      1815      d55b8aea1caf888bc7ce026863742fd6 tornado.con
+      7723      400964801b58d2da945ab16e87a72196 turdboss.con
+      15867     95270dec5ee235de094b56cba5b0d5b2 vixen.con
+      #734      855c739418956fe11d6bb7f575dc6217 commit.dat
+      10266     baf18c1cc5fb741ba493132280d7b395 lookup.dat
+      82690     537748a8ad2e86091d13c8a12777e7e8 palette.dat
+      8448      97dbb2729be8ce9c967ec1e73864713f tables.dat
+      1038870   fde74164c319b5e080a6569c0b832e2e redneck.rts
+
+  redneck rampage original:
+    group_members: |
+      11369     69bf6c5974efc5f9239af7259de07866 billy.con
+      5294      b6ef7f4e8722bfa94e2f41d34de16794 bubba.con
+      9530      16a8878be8e02870f0a46c8f3adf1f45 coot.con
+      3753      a412ede97b470e2174b23dc239a7a73d cow.con
+      2474      9333b44196787ccf63f17c224febfca3 cricketc.con
+      24992     89ce78aacf8128a66164336e0489a33e defs.con
+      30879     099c148da939debb0549e8ed077e05cc game.con
+      2282      03371f6fc5faeed0c5b5c6562100994f hen.con
+      7719      d246dec4ca105090115f0b6bfc1660f8 hulk.con
+      9414      29794dc5a8cb43b5b93f806b8696d402 leonard.con
+      5157      ca12a7de763c7b364222bc9cda358a85 minion.con
+      8025      e8799ac6f567288a409775f2fd395ea0 sheriff.con
+      37823     0954d3cd973d4db3985d44e052e900e6 user.con
+      1662      0f6341041aeaeb93085ec7c53072dab7 demo1.dmo
+      3294      ac3ce67af11972c8d733b10cc701ed3b demo2.dmo
+      3009      6abb4b0c00bbbb086f21f25386bee363 demo3.dmo
+      141174222 88457bae377dabfe0d55dccf8f50c6d3 redneck.grp
+
+  redneck rampage rides again:
+    group_members: |
+      12093     8e6f83b3703972f6688624434d736b96 billy.con?ra
+      7203      fe7b1041f342261d74f29e4de3d50c71 bubba.con?ra
+      10132     4f7b7aefd7c14f7ad75ddfe66c564aa1 coot.con?ra
+      3551      ce67b693cc0fd906023762f44bfbd159 cow.con?ra
+      2954      60b5d70f9862b9ca5dcdea30d3fbd43c cricketc.con?ra
+      26686     01cc421eebcefb40d7eee7f7627a6503 defs.con?ra
+      37383     bb939eb050434a808bc3fd6f235f63f8 game.con?ra
+      2854      0e7b1dd5ddb42d9958d14dd438390cc4 hen.con?ra
+      7723      932d8099335a7daed874849fea370d82 hulk.con?ra
+      10120     e8ebaa42aeac56d159e9a83a6a7b2dd4 leonard.con?ra
+      5221      679446911ec06412511b8acbdb19a8a9 minion.con?ra
+      8017      166bb414bb33860494563836406ec58e sheriff.con?ra
+      49419     833bf916476b14de789b64b15494a674 user.con?ra
+      2487      864aad469525b9ab5bc1dbb2f367064f demo1.dmo?ra
+      3635      0d2062ac4d928c61655059bcef2dd5ce demo2.dmo?ra
+      191798609 ed33b10e66b684d34eb5c7d710f480da redneck.grp?ra
+
+      # new files
+      22972722  a2f4caea0c7535ede36a3d3f29dd74af redint.mve
+      10500     ee60eea880a50fdc47b0290f424829af biker.con
+      6558      231af8e72ccc433028dbdb7922e0045b bikerb.con
+      5032      0063a5634e90da290d7bf1f3ddb2a587 bikerbv2.con
+      633       938bcf943741f407bc0044f365b9fa81 billplay.con
+      7668      e64fb5dfd96942392a2e36fade61860f cheer.con
+      6855      148cd881a414c4b1948140a43e8aa1ad cheerb.con
+      4036      8a94477b38b093f7cd6257e5b7e21dec cheerbt.con
+      5405      b37c87bc9d6f4f9836a098e5f9c85aa1 cheers.con
+      629       21ee278b445603451bc9a2dbaff0ee5a cootplay.con
+      3889      07e904e2d57db030338bd2dad969b26b hulkbt.con
+      1647      720134bed399a5b3b23b2f3eb655e7de makeout.con
+      12804     a296644893d5b42355f2406542cbe5d2 mama.con
+      767       57c8274e1cfec6c3432fef9e4d41b216 mamac.con
+      3971      9262ed4c38da791396415afe8910199d minionbt.con
+      5458      bb75ae5a98db9d3c9a74cf82b2bfb132 rabbit.con
+      458       5eee6d0c49aecfcbbbf98bf2923b7693 rock.con
+      2775      3f519f5ac7f1d315a259f63f27f46a88 stuff.con
+
+  redneck rampage cusspack:
+    group_members: |
+      1141331   838690972981333a554b50d8c1e7aa57 cusspack.rts
+      9534      2dd9f522ec6678b778a8f6f3fb3c8dc1 coot.con?cusspack
+      #9530      16a8878be8e02870f0a46c8f3adf1f45 oldcoot.con
+      157712    a0ccb8eb601bba8f4bb025d8e1ba306e br_itch.voc
+      98770     254c1ffd2d9f1bc402d1daf987246602 br_pain.voc
+      107922    abc8a3480f610833efa71101be148c00 br_recog.voc
+      86898     8ee1e304c45498ca0e5c3474dbf66ed7 br_roam1.voc
+      119644    fcfc4ffee53398eb542c08cc25fd4924 br_roam2.voc
+      194900    b5473a05119c2dad8955c4347f3f0ace br_roam3.voc
+      227367    9943865f90f949dd06f34ec0fabdaf76 crap.voc
+      254082    3970315bfe66037b2bdc24171144133f ct_die.voc
+      257814    02a26e7631b053a0a96f03db4eba2688 ct_get.voc
+      169278    f5552b2408621251124964a5215c4f95 ct_land.voc
+      116895    23748557bf92c23d0a473612d3e534c4 ct_pain.voc
+      152408    2cddd204f3cbad64aff57f23c6e8d0b1 e1l1.voc
+      133286    0c4a33f857116706cef8dc8ae3e92eba ln_bacon.voc
+      178140    ded792e7e1d9d7f6b7fe5e8c921b928a ln_bnch.voc
+      103418    b075832b59fc2d8ab56f42c265a1c8ca ln_bust.voc
+      81740     e58fac72e4f06c19b7af673191d52892 ln_crap.voc
+      163506    cf7bb0b8f926ea7fa47ad73c3690279e ln_fkyou.voc
+      97960     52ba4027c67d7cd099859845a08d888d ln_grass.voc
+      156180    c1ff5713eadd41bccc21372966916c81 ln_hush.voc
+      99472     8bd02d4ca3ecc3b5a491fd5bff9e39c0 ln_rode.voc
+      152408    2cddd204f3cbad64aff57f23c6e8d0b1 ln_sorry.voc
+      152408    2cddd204f3cbad64aff57f23c6e8d0b1 ln_whup.voc
+      68521     f4cceb7b886da526507e0ea49f837ddd lokdoor.voc
+      68533     4b552d1ac791593d5746d486e50838f4 lokgate.voc
+      135048    964a67c60f46e6bb0054b6b5e36c1439 sf_name.voc
+      259674    77aaa8b3776616b7465beede1d8ceffe sf_over.voc
+      130136    ab25e71f2d6211bb538a27a2c071dc4a sf_rload.voc
+      87528     5fce5408b70184c23e5f942d274c3e1b sf_rlod2.voc
+      135218    2575c51e3e5aa74b2b2688e58541a253 vx_hiya.voc
+      135218    2575c51e3e5aa74b2b2688e58541a253 vx_hiya2.voc
+
+sha1sums: |
+  966b21bb8668a6ccbb21ca85dbf70aa05fe6bf6c billy.con
+  ddf1c41ef42b59b052d209331dc91f1066918735 bubba.con
+  44dec2246d27e5c220b9950aca9c1f5b6408b53e coot.con
+  6a974e533ceed353703fd5339cff5ebfbd883b8b cow.con
+  02d99c7123078a4693d9a060fd390c704ce7f164 cricketc.con
+  07240f7c56b6aea9dc3856df3e2af8766825685e defs.con
+  440c4500a43bcc91df4404be4184843b1037ad37 dog.con
+  b080e349f39fbe5d0965b93528e2e9e7b924c38a game.con
+  74ee0d64f5cea2d9f2765a3305222195f1a55104 hen.con
+  0f695e98d79d0760e9aca42def532786db4ab2b5 hulk.con
+  c18d61061b9f9526cbee2fc5ae01a13682d7a0f4 leonard.con
+  38a50c304814242725b6a869173e9b02f9588e3d lookup.dat
+  beb075e778fe1c06545d22cd16d53caf36ff7dee minion.con
+  092b4298daed33f79af7192b0d29ef1a608d11b3 mosquito.con
+  9092a4216a605399a11cd8aec3dedccae39be221 palette.dat
+  45d4e578236f651f49cd33f45cd609a052f9759d pig.con
+  1d676ae77b492d671c86e2050cc9b831532c22b7 redneck.grp
+  03b1d91c9c3f6122410c8b142b4e5be7f1b1a816 redneck.rts
+  c4ac296b63236371bc7f72030e93a73e4ee2bc28 sheriff.con
+  533d9d5e5ae7657d822a10ecb07adb2b61d02851 tables.dat
+  c4161661a394ae8f43b9a7d6d4dc10acb1e33acb tornado.con
+  3bcad76e1cfd675d787000cbf4ae0b48d200fb85 turdboss.con
+  72cb51f2c59105a19027022b999d2cee049ad715 user.con
+  39490210bdf66dc6b7f25761b27ccb2266578ac0 vixen.con
+
+  4d0189215daf06517f236e2d3e909af479a5acaf cusspack.rts
+
+  8382850e56943985bd82bab78fb64ea6c9415b54 redneck.grp?ra
+
+sha256sums: |
+  9a18950a1a58fc6ec95223161968fa2110768a117eb0dec23f88d322d33ab2e2 billy.con
+  b7ed51b0b605eb13e4ffbda7dc30d76f2899a6c9ca771a677cd318b5c7b9f0dd bubba.con
+  49353db420d7c1abcb5f65b96065a2e16826ec9dbaf2942e5c1d3f25dad1242b coot.con
+  08666de332c009a8df0bd8676b218911036d49f43127996aaa8e2c658d4d5ed2 cow.con
+  cc386af83bdc409a477c6ac2ec6fc9c65a8c3dd0d06ac7ae8fcc41532b4bef70 cricketc.con
+  e47b948158b5bb86acf5b11e84fd82c23f7dacddd99c3e138a50ac20f22ebf10 defs.con
+  e8036e912c07fb71f29b864f7231099a8d5ee22d781dcde5c18183e2d496bef9 dog.con
+  59b50bb3bad678f0a05206c33ef8c7d24cfb13dfe9698dc4ed3b67c655014979 game.con
+  d44c4ae834d7fc18847263abbcc6fc74cb8791e3c19c127f62a73a822fab1bbd hen.con
+  954ab00ac68bb92d5fd4fb0588d2c3c120c0a5870c163336c29d1254ab595126 hulk.con
+  c1f9212dd70042be3951b89d4ff92820c0e57ccee6e82c847f23f0dcd55b40a6 leonard.con
+  675c0da8115b38467b8f5cd132555050003b863260f01c9817f201f1521c62c5 lookup.dat
+  0fff0f13e4935b8805cd1005c516262396489d165340987d8805d295f9250793 minion.con
+  5fb1b00d033b08758ed36f8e4cbad772c658005109ee8efa929c114c4e284b95 mosquito.con
+  8b80ff9b54963fc898a5a45f650ce80d5c5acb472249c705ecf1140c2f8d8027 palette.dat
+  660f6b65d3b4afc149c8e688b0211ce377bf9f65eaf0db85b3fa1c6d9ebe1be1 pig.con
+  b6656379763fd95e7325028f3b7c2ad698e9385f54d419d70fa710e94352dd7f redneck.grp
+  64e6c1e2eb1ca02ae24fff338dc8a41a37f4e00649740e9a5202d7c0299f4cc9 redneck.rts
+  4982d13f4a99dddc1cc24574fd0595c6b683c57ed21c3fca570954a8ae1fff3c sheriff.con
+  b102eafc589bc2773e129bd1f5a23f8685019a0c2ab2fd0358f7897bb356426d tables.dat
+  8d3260877e55b9106c7a39ebcbb280f7cd7e17365d211ecfb0d3ae6d3925e5ba tornado.con
+  279629f32cdaf87cd3ea022d35622fd1396be508cd04ab469de0d7576ed3ea76 turdboss.con
+  858f47820d2525f3de268cb3fe9122f4ddd5250618bf64f2a8fdf5fccd98b4c5 user.con
+  0e1192038695eb685562dec1d926d87335b46b97f4b275edcb9b358610e9c8d6 vixen.con
+
+...

@@ -184,6 +184,7 @@ supported_games = [
   'quake3',
   'quake4',
   'quake',
+  'redneck-rampage',
   'resonance',
   'return-to-zork',
   'ringworld1',
