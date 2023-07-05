@@ -5,11 +5,15 @@ copyright: "\xA9 1991 Apogee Software"
 engine: freenukum
 genre: First-person shooter
 try_repack_from: [~/.local/share/freenukum/data/original]
+gog:
+  url: duke_nukem
 
 packages:
-  duke1-demo-data:
+  duke1-shareware-data:
     install:
-    - demo assets
+    - shareware assets
+    optional:
+    - my_demo.dn1
     license:
     - vendor.doc
 
@@ -26,10 +30,12 @@ files:
       format: id-shr-extract
     provides:
     - demo assets
+    - my_demo.dn1
     - vendor.doc
 
 groups:
   demo: |
+    17002     96c846a3f651322ce81026dc5ef17cd0 my_demo.dn1
     313109    d97fadf59b7a951f66075bb5961320ed 1duke.zip
     251428    2ce9d8caa9878f3a4d9899e718f1fdf0 DN1SW20.SHR
     10072     9d8b2f6f0eef573e77b226a839e0b3d7 vendor.doc
@@ -37,7 +43,7 @@ groups:
     .5913      0d31f362153df49087d40ce132c8a24e order.frm
     .54688     c6c8513ed6fda53265e8e4b90719f97a dn1.exe
 
-  demo assets: |
+  shareware assets: |
     8064      e6dae1553ce2fdd911a136ac5003bff7 anim0.dn1
     8064      333a8098deccfc5c2c3f21ea5a66fd85 anim1.dn1
     8064      81da711ebf8b45df247339bdeeb8dfa6 anim2.dn1
@@ -72,7 +78,6 @@ groups:
     8064      269ef795d799b720dc7c9ba63a7dd382 man2.dn1
     8064      fa6c51170200e70eb6b796557674130f man3.dn1
     8064      7a02e12b3e523211e13e92f40274caee man4.dn1
-    17002     96c846a3f651322ce81026dc5ef17cd0 my_demo.dn1
     7168      669b75020276e2fe120289abf62541c9 numbers.dn1
     8064      a4437ce58739b7573e020d723ddcc9fb object0.dn1
     8064      96dc616fd7c4603efdeac55d826a41d3 object1.dn1
