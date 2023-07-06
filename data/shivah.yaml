@@ -18,6 +18,17 @@ packages:
       - EULA.txt?2.1
     version: "2.1"
 
+  shivah-classic-data:
+    longname: "The Shivah: Classic edition"
+    copyright: "\u00a9 2006 Wadjet Eye Games"
+    gameid: shivah
+    install:
+      - assets classic v1.2
+    doc:
+      - shivah_help.txt?1.2
+    version: "1.2"
+    better_version: shivah-data
+
 files:
   # GOG.com installer (Windows)
   # As of this writing, the most recent linux installer version contains the 2.0
@@ -34,6 +45,28 @@ files:
     unpack:
       format: innoextract
 
+  # GOG.com "extras" archive
+  shivah_classic.zip:
+    size: 94155172
+    md5: 5da96da85d1d4324797ae3a7c792a0e2
+    sha1: 9eef8a0fd11840a1e380bc266c226b2dc0a3573e
+    sha256: de2bf869781e4a35d5135610e89e9f47501db123801d810150f2e4ad833f654e
+    provides:
+      - The Shivah Original Version.exe
+    unpack:
+      format: zip
+
+  The Shivah Original Version.exe:
+    size: 94154804
+    md5: fa4b9f74ce1f97654afbe4d682b41364
+    sha1: 56019ecd961ec298e1aa6ba75e6f8e635861cb50
+    sha256: d1bc0d4bde8b75c14bdccecbd2d03b6d52eeaccbd3bf12cf48532ce6e3b8f5d5
+    provides:
+      - assets classic v1.2
+      - shivah_help.txt?1.2
+    unpack:
+      format: innoextract
+
 groups:
   assets kosher v2.1:
     group_members: |
@@ -42,10 +75,22 @@ groups:
       28532950  483e9644049d4952bcf3b25f7f700c05 audio.vox?2.1
       49191132  3380192ac6ca9a1e65baa302ae233d1f speech.vox?2.1
 
+  assets classic v1.2:
+    group_members: |
+      223       6bd934166bb5c4784b55f5100991a035 acsetup.cfg?1.2
+      23036762  a5d3b54600e6bd4d6be212613bcd47b0 music.vox?1.2
+      70719037  e033ad4ebeaa058869178b0ad6f79f97 speech.vox?1.2
+      19542815  7f5c1ed822d088a7c76d200b51823ace shivah.exe?1.2
+
   licenses:
     group_members: |
       36755     d956462aed1a0e2bce34d1b60abfca37 EULA.txt?2.1
     license: true
+
+  documentation:
+    group_members: |
+      4856      199c6bf256288de541ef6fd5903669e4 shivah_help.txt?1.2
+    doc: true
 
 sha1sums: |
   edf68f52ff150497e6f5e3d8458509ba6e4c4497 Shivah.exe?2.1
@@ -53,6 +98,11 @@ sha1sums: |
   4b8b9338c2aeebe83aca2ff97ceba8ab9189e34b acsetup.cfg?2.1
   c8a7d66b57523d8ce1a66e5c102c4abe33eeecda audio.vox?2.1
   e39c93bf6297dfd9c5c2b758d7ed44f5192f7a39 EULA.txt?2.1
+  29c9c80a0fc8366dbe9bde7e0c235e24f67d2392 acsetup.cfg?1.2
+  3e35f64d8f9cb5f6fd98535124824b40749a7d28 music.vox?1.2
+  085df94eaa19d6c2000feac5745f43ceb25b0994 shivah.exe?1.2
+  60dffa8952043a1860420fa98e5554985864adda shivah_help.txt?1.2
+  4af936e6eaed19d5e67a5fde87319e51f1116205 speech.vox?1.2
 
 sha256sums: |
   65e6f3c0e6ae3f0009ffc832b16ae3f956d11931210c67ae795ba529838891ea Shivah.exe?2.1
@@ -60,4 +110,9 @@ sha256sums: |
   a2a1efb39570e52db1af14dc30de59faee2fb1f85ccb704e0b0d6c0207179638 acsetup.cfg?2.1
   9021ee8da33817faae1788c2ea6f0dab5fbb3b4badd5687ba3ffb68d5c0a34a5 audio.vox?2.1
   92f8b49d186c49c154bee5eae025934a896b26a0836ae3147e0488c2a1eb3a2f EULA.txt?2.1
+  4f0f3e0b1e0f54da8794694a94b4d7d56730d4c95e9965895489546ca0be9058 acsetup.cfg?1.2
+  cd9f8921d21afef1001cc2d462ea94781f76930bbe4ec99b7d1dd9d04fcea678 music.vox?1.2
+  3c934e9f4d9648c830f34c2f9cb8992538359045eb00b19bb52ddb1673997cad shivah.exe?1.2
+  3ed95f339ae67cf04f679fccec102357595f7f815ce678949105e2ba8c2a552b shivah_help.txt?1.2
+  5ac92b5e4569ab71200420db5623c00008fe9ad30ae6b3963547528566fce09e speech.vox?1.2
 ...
