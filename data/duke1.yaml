@@ -136,6 +136,17 @@ files:
     - my_demo.dn1
     - vendor.doc
 
+  gog_duke_nukem_2.0.0.2.sh:
+    size: 6848432
+    md5: e28853d102afec348588b8af1460af57
+    sha1: bcbe858e830dff41cf8680ed8aadab98eef1a7ff
+    sha256: a703ee090b68a2bbab70976390d7707089a7bd310975384d0f137b5e14e55831
+    unpack:
+      format: zip
+    provides:
+    - shareware assets
+    - full game extra assets
+
 groups:
   demo: |
     17002     96c846a3f651322ce81026dc5ef17cd0 my_demo.dn1
