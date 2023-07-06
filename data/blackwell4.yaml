@@ -28,6 +28,12 @@ packages:
     license:
       - gog_eula.txt
 
+  blackwell4-2.3a-data:
+    install:
+      - assets v2.3a
+    license:
+      - EULA.txt?2.3a
+
 files:
   # GOG.com installer (Linux)
   gog_blackwell_deception_2.0.0.3.sh:
@@ -51,6 +57,17 @@ files:
     unpack:
       format: innoextract
 
+  setup_blackwell_deception_2.3(a)_(53727).exe:
+    size: 352189912
+    md5: 5f38ba50b6d6335bd3120b008e7cf75c
+    sha1: 807c4dc5f5d7980669aaeb87c6210428b522facd
+    sha256: b3395db58061d3efbdda2360db801731393fe950323ddbca3a3d8d3135b6df3e
+    provides:
+      - assets v2.3a
+      - EULA.txt?2.3a
+    unpack:
+      format: innoextract
+
 groups:
   archives:
     group_members: |
@@ -66,10 +83,18 @@ groups:
       304040703 6c56bd8abbe6ac2c0279bbd3f0a5b484 deception.exe
       253040953 5f7cb6979cffd4b2de8f111069a70275 speech.vox
 
+  assets v2.3a:
+    group_members: |
+      305294420 c84f2c2a3e17f52a4542e4937a82af65 Deception.exe?2.3a
+      444       56379a0e2769f4423f625963697204ff acsetup.cfg?2.3a
+      56547607  8f49a7d0d70f37fc83e9b68a933e5b72 audio.vox?2.3a
+      253093020 e1cb1f3a3b36363f8e50ddaacbdabe63 speech.vox?2.3a
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+      36755     d956462aed1a0e2bce34d1b60abfca37 EULA.txt?2.3a
     license: true
 
 sha1sums: |
@@ -83,6 +108,11 @@ sha1sums: |
   8b60172cf3c7d72ea76fa7876802f08507dc4223 gog_eula.txt
   f67a2e95cbf958f1924ebf18ad2cd08113ff4bdc setup_blackwell_deception_2.1.0.13.exe
   35bdb6e55fc495f469f80f9ed500f2ccb870c334 speech.vox
+  84c0076a63575d6af6b578dbec180d0d06c5aafd Deception.exe?2.3a
+  e39c93bf6297dfd9c5c2b758d7ed44f5192f7a39 EULA.txt?2.3a
+  9ccdfe1d012d517302c95f7d554904e82179ae57 acsetup.cfg?2.3a
+  cbaf094c610f43783e8a4b1a724b6ca78673641f audio.vox?2.3a
+  4244e4b1b69199a59941e65c1df2e32b3931acfa speech.vox?2.3a
 
 sha256sums: |
   e8197824c320ab857ee5fe16367d5cc4c2781d2fc7444dbc1308253535de2e7b acsetup.cfg?linux
@@ -95,5 +125,10 @@ sha256sums: |
   5dc12cf6501771051b162d2965e7bb5970dd050bacb69790483a7555ccd9e566 gog_eula.txt
   7daad7e56f85847ea9124e7594148a5cca9afda7dba2e09d772b0393b01826b4 setup_blackwell_deception_2.1.0.13.exe
   023411b8f90323233263cd7eeac47f16afa54ee397cbb719711d67b2f9f1cb73 speech.vox
+  1709d1e7a2c93d9c1bb70b3089b02896d59f1091c1b0d1b5cc8c3793dca4c04e Deception.exe?2.3a
+  92f8b49d186c49c154bee5eae025934a896b26a0836ae3147e0488c2a1eb3a2f EULA.txt?2.3a
+  ebe2966b2f138aa7b486fa2d4e5343456719205d62c0f6246287471f0e5ad51b acsetup.cfg?2.3a
+  29e7759c4f0cb577a594456b037f22828533f649945b47a30558d42ec91a9fa5 audio.vox?2.3a
+  db0b461a3117978cbb8240d1c7554ab19ce8f7e0739e7d5a23836d3ab8c9194c speech.vox?2.3a
 
 ...
