@@ -17,6 +17,12 @@ packages:
     license:
     - vendor.doc
 
+  duke1-registered-data:
+    DISABLED: we need to coordinate with the engine packager
+    expansion_for: duke1-shareware-data
+    install:
+    - full game extra assets
+
 files:
   1duke.zip:
     download: ftp://ftp.3drealms.com/share/1duke.zip
