@@ -7,9 +7,13 @@ genre: First-person shooter
 try_repack_from: [~/.local/share/freenukum/data/original]
 gog:
   url: duke_nukem
+steam:
+  id: 240160
 
 packages:
   duke1-shareware-data:
+    longname: "Duke Nukem - Episode 1"
+    install_to: $assets/duke1
     install:
     - shareware assets
     optional:
@@ -17,11 +21,104 @@ packages:
     license:
     - vendor.doc
 
+    # volatile files found on an old install:
+    #highs.dn1
+    #keys.dn1
+    #saved1.dn1
+    #savedt.dn1
+    #speed.dn1
+    #userdemo.dn1
+
   duke1-registered-data:
-    DISABLED: we need to coordinate with the engine packager
+    longname: "Duke Nukem - Episode 2&3"
+    install_to: $assets/duke1
     expansion_for: duke1-shareware-data
     install:
     - full game extra assets
+    symlinks:
+      $install_to/anim0.dn2: $install_to/anim0.dn1
+      $install_to/anim0.dn3: $install_to/anim0.dn1
+      $install_to/anim1.dn2: $install_to/anim1.dn1
+      $install_to/anim1.dn3: $install_to/anim1.dn1
+      $install_to/anim2.dn2: $install_to/anim2.dn1
+      $install_to/anim2.dn3: $install_to/anim2.dn1
+      $install_to/anim3.dn2: $install_to/anim3.dn1
+      $install_to/anim3.dn3: $install_to/anim3.dn1
+      $install_to/anim4.dn2: $install_to/anim4.dn1
+      $install_to/anim4.dn3: $install_to/anim4.dn1
+      $install_to/anim5.dn2: $install_to/anim5.dn1
+      $install_to/anim5.dn3: $install_to/anim5.dn1
+      $install_to/back0.dn2: $install_to/back0.dn1
+      $install_to/back0.dn3: $install_to/back0.dn1
+      $install_to/back1.dn2: $install_to/back1.dn1
+      $install_to/back1.dn3: $install_to/back1.dn1
+      $install_to/back2.dn2: $install_to/back2.dn1
+      $install_to/back2.dn3: $install_to/back2.dn1
+      $install_to/back3.dn2: $install_to/back3.dn1
+      $install_to/back3.dn3: $install_to/back3.dn1
+      $install_to/badguy.dn2: $install_to/badguy.dn1
+      $install_to/badguy.dn3: $install_to/badguy.dn1
+      $install_to/border.dn2: $install_to/border.dn1
+      $install_to/border.dn3: $install_to/border.dn1
+      $install_to/credits.dn2: $install_to/credits.dn1
+      $install_to/credits.dn3: $install_to/credits.dn1
+      $install_to/drop0.dn2: $install_to/drop0.dn1
+      $install_to/drop0.dn3: $install_to/drop0.dn1
+      $install_to/drop1.dn2: $install_to/drop1.dn1
+      $install_to/drop1.dn3: $install_to/drop1.dn1
+      $install_to/drop2.dn2: $install_to/drop2.dn1
+      $install_to/drop2.dn3: $install_to/drop2.dn1
+      $install_to/drop3.dn2: $install_to/drop3.dn1
+      $install_to/drop3.dn3: $install_to/drop3.dn1
+      $install_to/drop5.dn2: $install_to/drop5.dn1
+      $install_to/drop5.dn3: $install_to/drop5.dn1
+      $install_to/drop9.dn2: $install_to/drop9.dn1
+      $install_to/drop9.dn3: $install_to/drop9.dn1
+      $install_to/drop11.dn2: $install_to/drop11.dn1
+      $install_to/drop13.dn2: $install_to/drop13.dn1
+      $install_to/drop13.dn3: $install_to/drop13.dn1
+      $install_to/duke.dn2: $install_to/duke.dn1
+      $install_to/duke.dn3: $install_to/duke.dn1
+      $install_to/duke1.dn2: $install_to/duke1.dn1
+      $install_to/duke1.dn3: $install_to/duke1.dn1
+      $install_to/duke1-b.dn2: $install_to/duke1-b.dn1
+      $install_to/duke1-b.dn3: $install_to/duke1-b.dn1
+      $install_to/font1.dn2: $install_to/font1.dn1
+      $install_to/font1.dn3: $install_to/font1.dn1
+      $install_to/font2.dn2: $install_to/font2.dn1
+      $install_to/font2.dn3: $install_to/font2.dn1
+      $install_to/man0.dn2: $install_to/man0.dn1
+      $install_to/man0.dn3: $install_to/man0.dn1
+      $install_to/man1.dn2: $install_to/man1.dn1
+      $install_to/man1.dn3: $install_to/man1.dn1
+      $install_to/man2.dn2: $install_to/man2.dn1
+      $install_to/man2.dn3: $install_to/man2.dn1
+      $install_to/man3.dn2: $install_to/man3.dn1
+      $install_to/man3.dn3: $install_to/man3.dn1
+      $install_to/man4.dn2: $install_to/man4.dn1
+      $install_to/man4.dn3: $install_to/man4.dn1
+      $install_to/my_demo.dn2: $install_to/my_demo.dn1
+      $install_to/my_demo.dn3: $install_to/my_demo.dn1
+      $install_to/numbers.dn2: $install_to/numbers.dn1
+      $install_to/numbers.dn3: $install_to/numbers.dn1
+      $install_to/object0.dn2: $install_to/object0.dn1
+      $install_to/object0.dn3: $install_to/object0.dn1
+      $install_to/object1.dn2: $install_to/object1.dn1
+      $install_to/object1.dn3: $install_to/object1.dn1
+      $install_to/object2.dn2: $install_to/object2.dn1
+      $install_to/object2.dn3: $install_to/object2.dn1
+      $install_to/solid0.dn2: $install_to/solid0.dn1
+      $install_to/solid0.dn3: $install_to/solid0.dn1
+      $install_to/solid1.dn2: $install_to/solid1.dn1
+      $install_to/solid1.dn3: $install_to/solid1.dn1
+      $install_to/solid2.dn2: $install_to/solid2.dn1
+      $install_to/solid2.dn3: $install_to/solid2.dn1
+      $install_to/solid3.dn2: $install_to/solid3.dn1
+      $install_to/solid3.dn3: $install_to/solid3.dn1
+      $install_to/worldal2.dn2: $install_to/worldal2.dn1
+      $install_to/worldal2.dn3: $install_to/worldal2.dn1
+      $install_to/worldalc.dn2: $install_to/worldalc.dn1
+      $install_to/worldalc.dn3: $install_to/worldalc.dn1
 
 files:
   1duke.zip:
@@ -35,7 +132,7 @@ files:
     unpack:
       format: id-shr-extract
     provides:
-    - demo assets
+    - shareware assets
     - my_demo.dn1
     - vendor.doc
 
@@ -108,10 +205,6 @@ groups:
   full game extra assets: |
     # in most cases, the .dn2 and .dn3 files
     # are exact copies of the .dn1 files
-    #
-    # a working game installation would either
-    # require the definition of a linkfarm here,
-    # or a bit of extra logic in the game engine itself
     32000     b36d6194ed8ea1d196869947b98a116d dn.dn2
     32000     15c441dcd260cf44d200631b07f95b72 dn.dn3
     20803     32ffd1f6217eb6255e2dc30846c4470a drop6.dn3
