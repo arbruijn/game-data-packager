@@ -227,6 +227,72 @@ files:
     - hintbook.pdf
     - manual.pdf
 
+  indiana_jones_and_the_fate_of_atlantis_en_gog_2_20145.sh:
+    size: 251379310
+    md5: f7c093e148b001520809032095d7e8d7
+    sha1: 340cdc763a7b28f9630b5024a793a9867357a7f2
+    sha256: 53e3a979b1c80c191eb4675673edc87da313421e8b0a6bd22402f905eec83236
+    unpack:
+      format: zip
+    provides:
+    - atlantis.000
+    - atlantis.001
+    - monster.sou
+    - hintbook.pdf
+    - manual.pdf
+
+  indiana_jones_and_the_fate_of_atlantis_de_gog_2_20145.sh:
+    size: 179885142
+    md5: 666f2471afb8927e27aab8c0a2220442
+    sha1: 74ef4ad6dcb51dfcefb8299b085f97d282546a92
+    sha256: 09fa22bd0f65f22e8f702f58f7a132fb08ecaa97218ab6c6670864dc5c8a462b
+    unpack:
+      format: zip
+    provides:
+    - atlantis.000?de_floppy
+    - atlantis.001?de_floppy
+    - hintbook.pdf
+    - manual.pdf
+
+  indiana_jones_and_the_fate_of_atlantis_es_gog_2_20145.sh:
+    size: 179867658
+    md5: 4802d5cf466b043bdc6c1e53d5cd75f4
+    sha1: 2e8ef2e49bc3128e8486f6860f4675b65145aed3
+    sha256: e24df8dec907830746e475d0bc333214d790b875e4a52a3dc06e2c507e5e837d
+    unpack:
+      format: zip
+    provides:
+    - atlantis.000?es_floppy
+    - atlantis.001?es_floppy
+    - hintbook.pdf
+    - manual.pdf
+
+  indiana_jones_and_the_fate_of_atlantis_fr_gog_2_20145.sh:
+    size: 179878472
+    md5: edbfebcf9daa23e329e41ccf9c89286c
+    sha1: 79b71f4d5a61f6a9b3cc8d3a387fa28710282262
+    sha256: fb1282496f13b505d2c127d9de8d69dc658b748aab5f4baba15ee4761e9fb55f
+    unpack:
+      format: zip
+    provides:
+    - atlantis.000?fr
+    - atlantis.001?fr
+    - hintbook.pdf
+    - manual.pdf
+
+  indiana_jones_and_the_fate_of_atlantis_it_gog_2_20145.sh:
+    size: 179877830
+    md5: 2825b06b27b18622273af7c04f346138
+    sha1: 706e5b2c9377f43b03f2290b04b65985d4567e29
+    sha256: 2343017b3fc0ddca23b83b74ac59fb2eb9c3f8a5dc7fdabcd648973d6a7ef620
+    unpack:
+      format: zip
+    provides:
+    - atlantis.000?it
+    - atlantis.001?it
+    - hintbook.pdf
+    - manual.pdf
+
 size_and_md5: |
   12035     182344899c2e2998fca0bebcd82aa81a atlantis.000
   9823920   4c8e73ac88f522b3452b37a607240190 atlantis.001
@@ -306,4 +372,26 @@ sha1sums: |
   f0450e84a9c93a9e6f0a269bca38d8624d2dc00f  gog_indiana_jones_and_the_fate_of_atlantis_1.1.0.24.deb
   79ae380d6d65a82fdba316492c1ebb1800c4adcf  hintbook.pdf
   b196d7ced9ced178544adb57111e57c0ee1a5796  manual.pdf
+
+sha256sums: |
+  # atlantis.000?de
+  # atlantis.001?de
+  05736f2f00d29e2b2af04ba474ab6aa653691ccd521127d75e3070cc787d09d2 atlantis.000?de_floppy
+  814cf5a64d9b916393fc64665b62a07c5a3f25f554e2568b136bf9f11810ce12 atlantis.001?de_floppy
+  5d6f9a56bf947916b8c524035677c95928730792cd728580500ba16199a8cf93 hintbook.pdf
+  1868639ec08d7838000f1b4b4aea8d0ef1ba56fec17ef7a0845dd12a49ac84c8 manual.pdf
+  72913003d61fffaa614795f12b33d9f2ef3bdcebb155cc5a53fc93b88e57c3bb atlantis.000
+  8381ba5a2eee3ed887a42d63794f7c6f1b4bbf809c928a4223f95ee3646a7baf atlantis.001
+  3c3a5d9465937b73d84ecdcb6403b49abcd098a7de9ebb61c4347a39120e4a07 monster.sou
+  # monster.sog
+  # monster.so3
+  # atlantis.000?es
+  # atlantis.001?es
+  ee30779fe93d0096d3334654835ed0aa7fd7c7f605b92859a50243ffafa9b8d1 atlantis.000?es_floppy
+  ecb3e9b819b82e901e1f53d5f692c14922fd78456a938e1f6e70f2fce0d4273a atlantis.001?es_floppy
+  30b7711ba7651407bb120a15c9321c50364e2717bce0c5fbe6fa1fae187e1685 atlantis.000?fr
+  367d438c6c62a4acd4e876490557048e0d66b9fe55c13d301a3c5234e46edeb9 atlantis.001?fr
+  87e2e583d730f41f78af493232f4abdc0bc73bba4663f15f72736f72e21be792 atlantis.000?it
+  62bb2a159fae107a5d4b9dc32355839fae00f1741103ff6d363a9833657ba49a atlantis.001?it
+
 ...
