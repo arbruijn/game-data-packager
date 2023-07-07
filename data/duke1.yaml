@@ -10,6 +10,8 @@ gog:
 steam:
   id: 240160
 
+# https://salsa.debian.org/silwol/freenukum/-/blob/main/doc/dukefileformat/dukefiles.xml
+
 packages:
   duke1-shareware-data:
     longname: "Duke Nukem - Episode 1"

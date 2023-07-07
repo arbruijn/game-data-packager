@@ -1,3 +1,39 @@
+game-data-packager (76) UNRELEASED; urgency=medium
+
+  * New games:
+    - Ion Fury (Closes: #1040059) [Konstantin Korshunov]
+    - Redneck Rampage (Closes: #787236) [adetiste]
+  * New versions:
+    - Duke Nukem (1): add Registered Episodes 2&3 [adetiste]
+    [Vincent Pelletier]:
+    - Atlantis: Add support for latest GOG release
+    - Blackwell{1..5}: Update to current GOG.com versions
+    - Brokensword2: Add support for latest GOG release
+    - Enemy-Territory: Add support for latest GOG release
+    - Gemini-rue: Add support for latest GOG release
+    - Goldenwake: Add support for latest GOG release
+    - Last Crusade: Add support for latest GOG release
+    - Longest Journey: Add support for latest GOG release
+    - Resonance: Add support for latest GOG release
+    - Sam and Max: Add support for latest GOG release
+    - Shivah: support both "Classic" and "Kosher" editions,
+              update for scummvm >=2.7.0 [Vincent Pelletier]
+    - Wolf3d: Add support for latest GOG release
+  * Bug fixes:
+    - Brokensword1: Fix compatibility with scummvm >=2.7.0
+      [Vincent Pelletier]
+    - Brokensword1: Do not create launchers for music packages
+      [Vincent Pelletier]
+    - check_gog: Tolerate (skip) installer-less games
+      [Vincent Pelletier]
+  * Internal changes:
+    - dig: Tag as being available from GOG [Vincent Pelletier]
+    - zak: Tag as being available from GOG [Vincent Pelletier]
+    - tools/stats.py: Add support for "section: doc" packages
+      [Vincent Pelletier]
+
+ -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
+
 game-data-packager (75) unstable; urgency=medium
 
   * Bug fixes:
