@@ -26,6 +26,8 @@ DH_VERSIONS = {
 
 subprocess.check_call(['rm', '-rvf', 'ref.zip'],
                        cwd = GDP)
+subprocess.check_call(['rm', '-rvf', 'build'],
+                       cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
                        cwd = GDP)
 subprocess.check_call(['git', 'checkout', 'debian/control'],
