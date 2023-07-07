@@ -36,6 +36,14 @@ packages:
       - eula.txt?gog
       - gog_eula.txt
 
+  resonance-2.3-data:
+    install:
+      - assets v2.3
+    doc:
+      - readme.txt
+    license:
+      - EULA.txt?gog-2.3
+
 files:
   # GOG.com installer (Linux)
   gog_resonance_2.0.0.2.sh:
@@ -63,6 +71,18 @@ files:
     unpack:
       format: innoextract
 
+  setup_resonance_2.3_(53643).exe:
+    size: 511111088
+    md5: cdb42f23bd2412754e77cee488d6b424
+    sha1: 70b54923ba2ff8862b7bcb8226faa3245f9ffa85
+    sha256: 51f7053cc465034de2b2b3677f6a47f898917adbfe166c0480e2806b44253d94
+    provides:
+      - assets v2.3
+      - readme.txt
+      - EULA.txt?gog-2.3
+    unpack:
+      format: innoextract
+
 groups:
   archives:
     group_members: |
@@ -80,6 +100,13 @@ groups:
       211934152 99a7b4cd7c4230fef79cd4351e2c77ec speech.vox?linux
       211934152 17485981f79940b362492dddd390e77c speech.vox?windows
 
+  assets v2.3:
+    group_members: |
+      850643390 7bbebe1e20d268df6b287e37b7cfada4 Resonance.exe?gog-2.3
+      419       b7da029ca723326ef73a27f1d68fa751 acsetup.cfg?gog-2.3
+      49934428  1f454f61b9906c4ea0955f014582e4d5 audio.vox?gog-2.3
+      211982190 33451aceae09a3db3088bfbd19c7bed1 speech.vox?gog-2.3
+
   documentation:
     doc: true
     group_members: |
@@ -90,6 +117,7 @@ groups:
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       6752      b9bb6a1bbe5232c845d2f0b350f27bfc eula.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+      36755     d956462aed1a0e2bce34d1b60abfca37 EULA.txt?gog-2.3
     license: true
 
 sha1sums: |
@@ -107,6 +135,11 @@ sha1sums: |
   d99ce7403b8bc25ede281885b5976f805e3c686a setup_resonance_2.1.0.11.exe
   dac0bc1f8cf4a18d48e9304645b369ed9aa30aa0 speech.vox?linux
   a7ec76b3cb1adc7d75790e1847ac60534bbe905c speech.vox?windows
+  e39c93bf6297dfd9c5c2b758d7ed44f5192f7a39 EULA.txt?gog-2.3
+  c32a79f80d09d40188707bd87641c21931d29ab7 Resonance.exe?gog-2.3
+  c78b7dda7f2d3b43aaf87a1f1020d81bf53d8587 acsetup.cfg?gog-2.3
+  73b5633dced00246ba4471b2baab7d5c9629bdc6 audio.vox?gog-2.3
+  ec0f6576bafe784984295b310f9796823d878a13 speech.vox?gog-2.3
 
 sha256sums: |
   90bfed244f91f9f75ab672c9d4574edf422667df8aced3f6ff3e100801133f46 acsetup.cfg?linux
@@ -123,5 +156,10 @@ sha256sums: |
   78e01c09296eee589266b4f9f818d58da3cfdab8ab5057a1df29abeeced4c131 setup_resonance_2.1.0.11.exe
   8494850b205c23d24e784750cd0573fddde1a2f64693516f55cd73db67f5831f speech.vox?linux
   3cbc7d8d01a2021ce39da0f650e111a4b191d42f90112dec0241bb589bc50949 speech.vox?windows
+  92f8b49d186c49c154bee5eae025934a896b26a0836ae3147e0488c2a1eb3a2f EULA.txt?gog-2.3
+  524c33f03ed2648530e894fdabc26cc6e5c8fe6ba23ed24cb307df16aa240ca4 Resonance.exe?gog-2.3
+  4233c9fddb26fbec7a1c5a849417b83041172c228b114ba76f5b15e59b6dc841 acsetup.cfg?gog-2.3
+  c676cac79f84e0d768c617ba54296a00a7a048b054436ef551f09346111c8824 audio.vox?gog-2.3
+  bed26f72b16c3c86d9095badccacd63223d47ed0de5b10b6031980efb69eac63 speech.vox?gog-2.3
 
 ...
