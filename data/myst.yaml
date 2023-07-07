@@ -24,6 +24,7 @@ packages:
     - assets common
     - assets english
     - qtw/intro/broder.mov
+    - assets masterpiece
     doc:
     - manual.pdf
 
@@ -36,9 +37,41 @@ packages:
     - assets common
     - assets german
     - qtw/intro/broder.mov
+    - assets masterpiece
     doc:
     - liesmich.txt?de
     version: "1.0"
+
+  myst-masterpiece-25th-aniversary-data:
+    longname: Myst Masterpiece Edition - 25th Anniversary
+    copyright: "\u00a9 1993-2018 Brøderbund"
+    langs: [en,de,es,fr,pl]
+    install:
+    - assets common
+    - assets english
+    - assets masterpiece 25th
+    - qtw/intro/broder.mov?download
+    license:
+    - EULA.txt
+    - EULA_de-DE.txt
+    - EULA_fr-FR.txt
+    - EULA_pl-PL.txt
+    - LICENSE.NOTO.txt
+    doc:
+    - manual.pdf
+    symlinks:
+      $install_to/polish/qtw/channel/HOLOAMTH.MOV: $install_to/qtw/channel/holoamth.mov
+      $install_to/polish/qtw/channel/HOLOALGH.MOV: $install_to/qtw/channel/holoalgh.mov
+      $install_to/polish/qtw/channel/MONASIRS.MOV: $install_to/qtw/channel/monasirs.mov
+      $install_to/polish/qtw/channel/MONALGH.MOV: $install_to/qtw/channel/monalgh.mov
+      $install_to/polish/qtw/channel/HOLOASIR.MOV: $install_to/qtw/channel/holoasir.mov
+      $install_to/polish/qtw/channel/MONAMTH.MOV: $install_to/qtw/channel/monamth.mov
+      $install_to/german/qtw/intro/BRODER.MOV: $install_to/qtw/intro/broder.mov
+      $install_to/polish/qtw/intro/BRODER.MOV: $install_to/qtw/intro/broder.mov
+      $install_to/spanish/qtw/intro/BRODER.MOV: $install_to/qtw/intro/broder.mov
+      $install_to/spanish/qtw/mech/HOLOON.MOV: $install_to/qtw/mech/holoon.mov
+      $install_to/french/qtw/dunny/ATRMIDC2.MOV: $install_to/qtw/dunny/atrmidc2.mov
+      $install_to/german/qtw/dunny/ATRMIDC2.MOV: $install_to/qtw/dunny/atrmidc2.mov
 
 files:
   setup_myst_masterpiece_2.0.0.22.exe:
@@ -48,6 +81,18 @@ files:
     - assets common
     - assets english
     - qtw/intro/broder.mov?download
+    - manual.pdf?download
+    - assets masterpiece
+
+  setup_myst_masterpiece_edition_1.0_svm_update_4_(22598).exe:
+    other_parts:
+      setup_myst_masterpiece_edition_1.0_svm_update_4_(22598)-1.bin
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - assets masterpiece 25th
     - manual.pdf?download
 
   manual.pdf:
@@ -123,7 +168,6 @@ groups:
       1200906   2af04f3e24007920b2a849f8b80133ea qtw/dunny/atrrocks.mov
       2489646   3514023acb6543be107b6b1514ef5e8a qtw/dunny/atrwrite.mov
       213210    b30594658e2484e9b0b3b5ebbf0bbe58 qtw/dunny/mystlib.mov
-      440533    69089e211e881298514fa2080a981edf qtw/intro/cyanlogo.mov
       1443138   5ae73967dd1f7eb91cf0e31ddaf0b4b8 qtw/intro/intro2.mov
       4895951   2818e18598f1e3f114804fa91bcc2190 qtw/mech age flyby.mov
       319366    8b362a20947c1a2bd46420123e216f27 qtw/mech/a_snake.mov
@@ -239,6 +283,155 @@ groups:
       313397    b380bef8fb87c2d80dced7f2b8531236 qtw/stone/tuncup.mov
       69538999  206e00cc62565d24c186f5df4b60ce05 selen.dat
 
+  assets masterpiece:
+    group_members: |
+      440533    69089e211e881298514fa2080a981edf qtw/intro/cyanlogo.mov
+
+  assets masterpiece 25th:
+    group_members: |
+      314640    7d73bb09f57d68c30cc66ff6c035a216 NotoSans-ExtraBold.ttf
+      2678148   c1488f896c61716d2cde057f1259f275 qtw/intro/cyanlogo.mov?masterpiece-25
+      28758     74da3edb8466a8d02ab675561959efa3 channel_french.dat
+      26560     92c3fe01cac1e653dec3b8838dbd8fcb channel_german.dat
+      23186     4de4738d754ea4ffd930f2f2ce7f5930 channel_polish.dat
+      11076     ddd31d76ab901da735b5360032240f5d channel_spanish.dat
+      80722     9cab9f2cd75f99f74b89d661e0fb3c23 credits_french.dat
+      82336     146526bf51c1f57daca28eae16ae3cbe credits_german.dat
+      862066    759cc3b977e4a7da030b5404489833be french/qtw/channel/HOLOALGH.MOV
+      1551718   071c638f901b870e5c854f46472f6722 french/qtw/channel/HOLOAMTH.MOV
+      709684    305d0475154ee437c79a4d479fbdc025 french/qtw/channel/HOLOASIR.MOV
+      1854946   7f0c762e4c9e7295e91d6e8c14a2df4f french/qtw/channel/HOLOSMSG.MOV
+      820820    a64253a4516d09562a8088f4ee8f88fa french/qtw/channel/MONALGH.MOV
+      1180102   9be93ca5e6f9930330217ace2288fe38 french/qtw/channel/MONAMTH.MOV
+      625198    fb58a96ebe56849610bb021ef8626aa3 french/qtw/channel/MONASIRS.MOV
+      1774690   70d243ecc265bb04d9be3cbeb5f59506 french/qtw/channel/MONSMSG.MOV
+      3887890   819802fbc5239fc5f2dab6725cd5f184 french/qtw/dunny/ATR1NOPG.MOV
+      3840466   1efba80195bec7674c728992d21752c5 french/qtw/dunny/ATR1PAGE.MOV
+      8517902   95671d07ad19d32201b67293841dad79 french/qtw/dunny/ATRUS2.MOV
+      22730     15ae078ceaab057433de3cc234ed8f62 french/qtw/intro/BRODER.MOV
+      2124852   03dbd3139d41ec4dc0b47719dec4e99b french/qtw/intro/INTRO.MOV
+      242533    46f6f4b27bc557a81735d7480215a257 french/qtw/mech/HOLOON.MOV
+      1657084   a8c4be3982d6daff503efc2beb2df5c4 french/qtw/myst/AEXTRA.MOV
+      8809482   0dfc5726cb9fe7fb4c6b11405488b3f1 french/qtw/myst/ALOSE.MOV
+      4092086   d867f2cfdf9d9a2eb96d641cb94d281e french/qtw/myst/APAGE1.MOV
+      5421346   309f677d637f3ff30fd7021866ae76ee french/qtw/myst/APAGE2.MOV
+      7219298   77879c7773a32e330a4a2cab9e7ee3bc french/qtw/myst/APAGE3.MOV
+      7073314   e6a0aac27d3ddbf831b91f47e85adbe5 french/qtw/myst/APAGE4.MOV
+      14670446  c43c0ca3397c57340fb5449512077bea french/qtw/myst/APAGE5.MOV
+      14428456  9da7e8c3a14270392604c2e3a32d9a3a french/qtw/myst/ATRUSBK1.MOV
+      1199848   87af8f6de5638e4aebaab9ad6de21ced french/qtw/myst/ATRUSBK2.MOV
+      2194802   b85217ffc74d5ac4d294eb830dddd675 french/qtw/myst/SEXTRA.MOV
+      8765866   82308591842330d50d2c3549986c9d88 french/qtw/myst/SLOSE.MOV
+      4312278   0b4e57c21c36467b6568d9b54399f471 french/qtw/myst/SPAGE1.MOV
+      7039084   9baf73569aea9421da706e51d1c5fdff french/qtw/myst/SPAGE2.MOV
+      8234284   ca8d7cb1b18154658ef3c17c67fc588f french/qtw/myst/SPAGE3.MOV
+      8929756   7c35c55f6292d5e2b144dd63187d6935 french/qtw/myst/SPAGE4.MOV
+      18118986  50d3be0599f15232ee9cac520edd4138 french/qtw/myst/SPAGE5.MOV
+      3418970   58a367db8f7591e6a0fe908048d1c88a french/qtw/myst/VLTATRUS.MOV
+      862066    f1a1b6d8df7bb8d7e728eda146001156 german/qtw/channel/HOLOALGH.MOV
+      1551718   b3c0ee6c7d1024fe7c33bf49f2a4128f german/qtw/channel/HOLOAMTH.MOV
+      709684    80a970563f771b8cd05e12fb9515e3ff german/qtw/channel/HOLOASIR.MOV
+      1854946   e77f3737f26124776f8fc661d7fe339c german/qtw/channel/HOLOSMSG.MOV
+      820820    b497e090dca6fe7c947569db2168ce58 german/qtw/channel/MONALGH.MOV
+      1180102   2072138a6193a31db7df17390171aaf0 german/qtw/channel/MONAMTH.MOV
+      625198    34e92260122fc530c86407141aa058d8 german/qtw/channel/MONASIRS.MOV
+      1774690   da69d83d32401862979e77e1a82b20c6 german/qtw/channel/MONSMSG.MOV
+      3887890   2cfc8fedc6d40a7bdb2bc9d84a443e97 german/qtw/dunny/ATR1NOPG.MOV
+      3845170   6c58000d566cec8139510485c4f4214e german/qtw/dunny/ATR1PAGE.MOV
+      8517902   0e32ff3c7f1352ee476e44573f192fdd german/qtw/dunny/ATRUS2.MOV
+      2123932   8eb5565d0bb11e2baf976cdcf97aff21 german/qtw/intro/INTRO.MOV
+      238781    c23d00119a0bf6a3ea68c426c993bc5b german/qtw/mech/HOLOON.MOV
+      1657084   00ac956f5274355d55e4ebeb6f6777c6 german/qtw/myst/AEXTRA.MOV
+      8809482   5ff74ae085f016b7ac9bb4c537ae717a german/qtw/myst/ALOSE.MOV
+      3658733   80a389993c2eacbcfcf7e92962439067 german/qtw/myst/APAGE1.MOV
+      5421346   dbe695f9a56b14e77eeddcdcddedfb23 german/qtw/myst/APAGE2.MOV
+      7219298   5a2c4e5156f9064d8640e5ac087f1943 german/qtw/myst/APAGE3.MOV
+      7073314   7bc6a12176e8a1274f76ff2ce7709180 german/qtw/myst/APAGE4.MOV
+      14670446  7a6e423de7084561ae30bf379ea8bb5b german/qtw/myst/APAGE5.MOV
+      14428456  f427c6dae29763e0e8a4a31ca7cd775b german/qtw/myst/ATRUSBK1.MOV
+      1199848   ff19450aa47b3ddc5fccf52520b389c0 german/qtw/myst/ATRUSBK2.MOV
+      2194802   e45cf9e78217957bc360afc62ce6dfc0 german/qtw/myst/SEXTRA.MOV
+      8765866   aba4b5e65cf00f2947dc94928ae19e34 german/qtw/myst/SLOSE.MOV
+      4312278   fb16d66a1481a427c7caeca13a6641c7 german/qtw/myst/SPAGE1.MOV
+      7039084   6494d57b826d518bd7d504953a2d1084 german/qtw/myst/SPAGE2.MOV
+      8234284   44cc7bd297b60c916d52753f803385fc german/qtw/myst/SPAGE3.MOV
+      8929756   f378b785bfd735750117edbd46fcfb2e german/qtw/myst/SPAGE4.MOV
+      18118986  5891616b1284b13c1a5886397cc3a020 german/qtw/myst/SPAGE5.MOV
+      3418970   d1e1d0cbcb092b0925738a1a645c20ad german/qtw/myst/VLTATRUS.MOV
+      1864898   671ec7017e7c4225a0e88f05b767ce63 help_french.dat
+      1923844   2e31ed868f771462604cc06095e66aa2 help_german.dat
+      2809658   dcf5642e4be048bbc0ab2d1a4f4e6d49 help_polish.dat
+      133862    4b5dd52834a116513983fabbc4bd66cc mechan_french.dat
+      136060    3270b812d46a52e38c33ee3abced23da mechan_german.dat
+      134658    25d7c6c6eb6f9f70bf05f5c6992fd69b mechan_polish.dat
+      44656     ffc2ae436d1746d7a797621226871aae mechan_spanish.dat
+      6549364   a558052446d366c74a89759ab7d6b28c myst_french.dat
+      6652814   eb7355338b585e5a50bba2208ccb42d3 myst_german.dat
+      6723446   d902f7c234952bf8b3802bb296ae74c9 myst_polish.dat
+      2571548   434d9edafa26cb30e6e69361fa9490d9 myst_spanish.dat
+      3932009   8ab5f724e86448d7d60259f28a508d95 polish/qtw/channel/HOLOSMSG.MOV
+      4058315   1ba080cc64e8aaf851af63030e5a6dd8 polish/qtw/channel/MONSMSG.MOV
+      6888353   d72844bf8aef27045a8f6f17d03058f2 polish/qtw/dunny/ATR1NOPG.MOV
+      6750342   acd4afb90b3ecbfa873e3fd68b30b2c3 polish/qtw/dunny/ATR1PAGE.MOV
+      3147568   e80a23b6e102b8641eb1f6728b998dcd polish/qtw/dunny/ATRMIDC2.MOV
+      14871843  959528a5aa5f42252539f32bd238e27d polish/qtw/dunny/ATRUS2.MOV
+      3906875   2b4917c88725619a2908b004fb26fd79 polish/qtw/intro/INTRO.MOV
+      1789394   589d434b02ca24625cc3eb1453a6c6d7 polish/qtw/mech/HOLOON.MOV
+      2818685   84547cda2f7b960ae5f8a62678a208d0 polish/qtw/myst/AEXTRA.MOV
+      13340581  0df6231259e3c46af954ef633737e1ae polish/qtw/myst/ALOSE.MOV
+      6515303   d27927750015078c1254190d8068171a polish/qtw/myst/APAGE1.MOV
+      8652217   df0a34211ed7600c6eb00c5bf0194ec0 polish/qtw/myst/APAGE2.MOV
+      11493309  34fdbdd67f5edc3564fc4112299b16de polish/qtw/myst/APAGE3.MOV
+      11271934  eb99ed55cc7a5ecb3e97519ebf9701e4 polish/qtw/myst/APAGE4.MOV
+      23980798  22da8f56b88d46a6f1b58390b94aff60 polish/qtw/myst/APAGE5.MOV
+      15620927  91a5b96db7b36f438eb512f354fa1cb4 polish/qtw/myst/ATRUSBK1.MOV
+      1839519   d86a3157f3c797ef6f1ecaa321e92178 polish/qtw/myst/ATRUSBK2.MOV
+      3619751   ff0b2dfc35616e156073c483130e9e08 polish/qtw/myst/SEXTRA.MOV
+      12877394  32468c959066948d80b939f1584460ed polish/qtw/myst/SLOSE.MOV
+      6855728   61e9df8d37e6db705b00d392062e32a7 polish/qtw/myst/SPAGE1.MOV
+      11195006  75133866421de88f12dbec80f24b7245 polish/qtw/myst/SPAGE2.MOV
+      13040952  60171c64e5642d39e7fb380e5f1defb1 polish/qtw/myst/SPAGE3.MOV
+      14138159  b9d7fe497575266fb4bcc38331b23deb polish/qtw/myst/SPAGE4.MOV
+      29406461  8a12217bd785480f7b6e5c343a33bc24 polish/qtw/myst/SPAGE5.MOV
+      7315719   43f2713b443172daf1c8d341b9cf30bc polish/qtw/myst/VLTATRUS.MOV
+      2452425   d3654c38a17bc7d89940c0ca15afdd16 selen_french.dat
+      349160    35dc3e9a5554d77b9bbca181e2588254 selen_polish.dat
+      61110     011b70b1b8d15bab9afe37776b900413 selen_spanish.dat
+      974876    edc5aee7a6b88774542b2cb014708e0f spanish/qtw/channel/HOLOALGH.MOV
+      1709237   9710143f98b127c232077d00e2f99689 spanish/qtw/channel/HOLOAMTH.MOV
+      801944    83521c3d30eb80e65facfafd94f22e1f spanish/qtw/channel/HOLOASIR.MOV
+      2104896   0fb7c31c6dd5c6bd02eb2422bb7caac7 spanish/qtw/channel/HOLOSMSG.MOV
+      940334    d1c27b637a5aa5206290f860b870e9cf spanish/qtw/channel/MONALGH.MOV
+      1343327   5a1b2e2d0547d43a986aaa819e4d5f7f spanish/qtw/channel/MONAMTH.MOV
+      736008    c3f61c540010c639abe689632195d951 spanish/qtw/channel/MONASIRS.MOV
+      1989781   0a40859d9a2958e4affc78ee9ab6f36e spanish/qtw/channel/MONSMSG.MOV
+      8164681   d36fb367b84a1f7b45435205b32b8bb4 spanish/qtw/dunny/ATR1NOPG.MOV
+      4323099   6c21b5dc2f0daf3e744e783e551ba22a spanish/qtw/dunny/ATR1PAGE.MOV
+      1514517   f04838e5f5a0f196f9bd54e4cf8da449 spanish/qtw/dunny/ATRMIDC2.MOV
+      9703198   422db0c20479464cbe9feb27e14c48bf spanish/qtw/dunny/ATRUS2.MOV
+      4040965   2e15ebc8404d5b5d19d4b18aeda97b8b spanish/qtw/intro/INTRO.MOV
+      1838869   beb08288a40b48a53f7d5a2872a8e236 spanish/qtw/myst/AEXTRA.MOV
+      9677550   462df625c8c4498d96fd94d93689c6ba spanish/qtw/myst/ALOSE.MOV
+      4507815   29c7457ce4366bf3a25be05444d6eb0c spanish/qtw/myst/APAGE1.MOV
+      5972764   87bc3608e1e01fbd7b93d8fc3b0cbaf8 spanish/qtw/myst/APAGE2.MOV
+      7949960   12796c9be8d54c5b38ea5678556944c0 spanish/qtw/myst/APAGE3.MOV
+      7789653   42b0361af299c7e2b93f90729dd6b255 spanish/qtw/myst/APAGE4.MOV
+      16193094  fc0696b85634108ffff4e61dd831f6e4 spanish/qtw/myst/APAGE5.MOV
+      15823874  964e64499e1461fcdfff21629af3f1c0 spanish/qtw/myst/ATRUSBK1.MOV
+      1317970   4411510d49a131334f534d5ed6759a50 spanish/qtw/myst/ATRUSBK2.MOV
+      2426168   c47e8aad1e4120989ec9af30667cf6dd spanish/qtw/myst/SEXTRA.MOV
+      9601386   7e19b4d07f2026b255339d00241d6937 spanish/qtw/myst/SLOSE.MOV
+      4748826   8fbb82869755586c5a7e8ea16fe5aaf0 spanish/qtw/myst/SPAGE1.MOV
+      7751682   ad2cdf68d7772dab6ec9018b2708d65a spanish/qtw/myst/SPAGE2.MOV
+      9063690   6b7d70f943df5bea792e3f5b1b37de55 spanish/qtw/myst/SPAGE3.MOV
+      9828449   e533f4fff6819e32b05cd0747f3eef87 spanish/qtw/myst/SPAGE4.MOV
+      19986108  e20e047b0cc7fa73d35b4872658600b8 spanish/qtw/myst/SPAGE5.MOV
+      3887769   29d10e242a74db2e804d03b212446ee8 spanish/qtw/myst/VLTATRUS.MOV
+      1250240   f9656ab7f88fff33bdd7e29f74fd0d95 stone_french.dat
+      145814    f3683a2e9726387ffa9f084bdab2f381 stone_german.dat
+      147880    4119e1475516495b803958d0cf13d83e stone_polish.dat
+      62126     aa109899f0e18a3c9e10cfc9671cf9af stone_spanish.dat
+
   assets english:
     group_members: |
       63780140  6e8e8bf36875eb11802305a9ca4d611e channel.dat
@@ -331,11 +524,28 @@ groups:
       801529    1b79e64ab433f867aafced1d247d4b75 manual.pdf?ubidvd
       8187      b7bb040a6f6105a3836139c5f76f7ea5 liesmich.txt?de
 
+  licenses:
+    group_members: |
+      34999     d92d8c00768fae1ad63d04272938d9b8 EULA.txt
+      41633     43a564f6ab6fa72004bd4850ef280312 EULA_de-DE.txt
+      43539     dde4afcffd26586407f185536392c244 EULA_fr-FR.txt
+      37911     0a9a721cbc67414882b12fe5afc8b2d8 EULA_pl-PL.txt
+      4561      448c5c7c2243dc2f5c88bf0428ce553e LICENSE.NOTO.txt
+    license: true
+
   archives:
     group_members: |
       430463248 e7a979dc6ca044eaec2984877ac032c5 setup_myst_masterpiece_2.0.0.22.exe
+      787032    e3c62eeb19abd2c9a947aee8300e995d setup_myst_masterpiece_edition_1.0_svm_update_4_(22598).exe
+      1108273980 4b84a68ec57e55bcc9b522c6333c669c setup_myst_masterpiece_edition_1.0_svm_update_4_(22598)-1.bin
 
 sha1sums: |
+  c5c05fdb22205a3005fc94b70f19c66b9f59f497 EULA.txt
+  b1ee1cd344b4b918beeea2e6ea7fcf524297f320 EULA_de-DE.txt
+  a3488e6501522f5662f745516c188d462c2e1dce EULA_fr-FR.txt
+  923bbc313da3f0fd392ae2cd7f93fd88080892cf EULA_pl-PL.txt
+  cce6a15f3be9227007645ad4ed05e665f19dff6e LICENSE.NOTO.txt
+  a706e8f420e17b93c534371f8e6c8665cfb1c407 NotoSans-ExtraBold.ttf
   #2c3697678bfdbe655d2ad6c574044cde0ad6e977 myst.exe
   73c6a0dda40de8781d371e26d5da440b8a934eae channel.dat
   7c4eae1631cc0cf97381909d01528529a4843dae channel.dat?de
@@ -588,10 +798,156 @@ sha1sums: |
   aa80285345217313c19ca3300788bc5821fb598c qtw/stone/tuncup.mov
   b37771ab14f2e83f87d5daf643f8f0381fd3aad1 selen.dat
   c0abecc887b3a8c9590aa4252b6c50ffffb024f1 setup_myst_masterpiece_2.0.0.22.exe
+  4c978c4d659b4c2d93843187377fc6d83c135200 setup_myst_masterpiece_edition_1.0_svm_update_4_(22598).exe
+  8e3c6c0f39c3407ba1d47e910afbed7c7086ea27 setup_myst_masterpiece_edition_1.0_svm_update_4_(22598)-1.bin
   b0636f5bd6ca40324dc5d7e77f2466ce1cbbb0bf stone.dat
   90f69603e7ea929a1a129dba02d66bf107bf1722 stone.dat?de
+  1c2fecbf93066557303c86aec8321c86a746d4ad channel_french.dat
+  374c49bf60ac006d19d6f15d97adb7649a95730c channel_german.dat
+  9941d872c6dd2bf1113d39fe2907038eeda4255a channel_polish.dat
+  1482b661b05fcaead01fbe2486b912591ccf0ae6 channel_spanish.dat
+  612aaef07c77f5aa89e9f2c43ccba9a513a2e7e7 french/qtw/channel/HOLOALGH.MOV
+  1caa5eed7bb51dec723541eae92db0a6bf8d5060 french/qtw/channel/HOLOAMTH.MOV
+  3290cece0ec7383e8e743eecd2b9e5d672efdf1c french/qtw/channel/HOLOASIR.MOV
+  e0c482f12c672315f21de585ab3a48ceefcf8c73 french/qtw/channel/HOLOSMSG.MOV
+  754098dccd4822013417f1e0d8da5d15e76199b8 french/qtw/channel/MONALGH.MOV
+  685a0b2e4e62025ce3c7fa35219c4417e5742814 french/qtw/channel/MONAMTH.MOV
+  7023e76e0bb188f96231a80c1f4e8f2ef09ae7d5 french/qtw/channel/MONASIRS.MOV
+  c9232ad6e5e4f0dce0083bfa31ef8c8451c7a86c french/qtw/channel/MONSMSG.MOV
+  ebc2e027ecc9e4bf1c3db467c9e2cb327de40f90 french/qtw/dunny/ATR1NOPG.MOV
+  5819e95833d1326286225c16b2576ccd90b3911e french/qtw/dunny/ATR1PAGE.MOV
+  a17e47957724fecd9167a7c8b9d46997e40f2e7d french/qtw/dunny/ATRUS2.MOV
+  6861e5bc6065197c3f9dd85909bbbda0507cfd1e french/qtw/intro/BRODER.MOV
+  88e2ae30e45158c2dc20ec59411e2fd1aea5a484 french/qtw/intro/INTRO.MOV
+  1f3b326091db08f43adebc7f1e009472e0a82fe0 french/qtw/mech/HOLOON.MOV
+  708417a505aedb4744406c7f4fac01e33a125f68 french/qtw/myst/AEXTRA.MOV
+  e387747a80a08342dcb7c8cf1f0710d597cdcd1c french/qtw/myst/ALOSE.MOV
+  8a1e5c5641144bce7d5149c07f33257f12a025f6 french/qtw/myst/APAGE1.MOV
+  39eec934905a3f53815e5dd1236b072b0a918664 french/qtw/myst/APAGE2.MOV
+  d414f9a00b0e07cd2c22cef8028e2d4dc7072109 french/qtw/myst/APAGE3.MOV
+  437f9530b430112fe74a291c66b5d0f229c9236e french/qtw/myst/APAGE4.MOV
+  a1e8a27e92579fe8b1b1867fcfdddcf9a93f3be2 french/qtw/myst/APAGE5.MOV
+  edc89cd499a886307268b32de818b66cef54896a french/qtw/myst/ATRUSBK1.MOV
+  8e483ac4badababb9c6dc03c40f5ddda92419b7c french/qtw/myst/ATRUSBK2.MOV
+  c4d94d9b7c83143395185041a0b8c14fcb646955 french/qtw/myst/SEXTRA.MOV
+  0a66085b95a5f322c1ca72150b29d892b79bf818 french/qtw/myst/SLOSE.MOV
+  1a485a4c271ff4ac6cdf995fe1eff300abd7cb7a french/qtw/myst/SPAGE1.MOV
+  6287a8bfc3a5e46288f7ef8c72bb020e5fa85eb2 french/qtw/myst/SPAGE2.MOV
+  4ce04a8eda68724f20dd1b3575bf57a988c2d8cd french/qtw/myst/SPAGE3.MOV
+  d964abbb748877cab01a50334e972fd9d29be73b french/qtw/myst/SPAGE4.MOV
+  92b9f3b0e250ded01f1f5b7c3f08063e85137721 french/qtw/myst/SPAGE5.MOV
+  e8f15206ccfaa79cf9cdfb000153ff2fd0b631ff french/qtw/myst/VLTATRUS.MOV
+  55596032a503a7ed2f48f3dfba3c40bd12c6f579 german/qtw/channel/HOLOALGH.MOV
+  9c8291b40afe7e6bcb3c1cbe8d3af0c7de60fe34 german/qtw/channel/HOLOAMTH.MOV
+  478a305f5d35f9e550cf438dca526a5f7f2a333d german/qtw/channel/HOLOASIR.MOV
+  ebf5063e830a537209d877d4e30f22dae9833dbb german/qtw/channel/HOLOSMSG.MOV
+  b1222084b0b19638dfcc7dfdbad42c3627695cc0 german/qtw/channel/MONALGH.MOV
+  9f52b1a5072b0ce7aaaf9fd85b0b5feec9468c1e german/qtw/channel/MONAMTH.MOV
+  94c827d18e261ff59b16ef22149ec5409b9afc79 german/qtw/channel/MONASIRS.MOV
+  9f94afa5ae855edc27b279af2c682362fe6892e3 german/qtw/channel/MONSMSG.MOV
+  559c730417b4e96b6665d16fc44ab3ddb85b4abf german/qtw/dunny/ATR1NOPG.MOV
+  b0da49008f548173bb8b81716cb5050357b97cd9 german/qtw/dunny/ATR1PAGE.MOV
+  65670b424fbe17999a470a5bb3c7b5bbfc0980a3 german/qtw/dunny/ATRUS2.MOV
+  a71f6788c45d171a2f55f0bc23589cba5ed32485 german/qtw/intro/INTRO.MOV
+  b621e6c8cdf02e9898ab80fa26a8485d68fc2bad german/qtw/mech/HOLOON.MOV
+  978a21b2d57570898628cfd4563502db12148896 german/qtw/myst/AEXTRA.MOV
+  2ee24d3cc67914af1a6f5164ba4435ffb2fbc73b german/qtw/myst/ALOSE.MOV
+  c5279df4a5fd5a05fd5bea6f1cfa387a6046311d german/qtw/myst/APAGE1.MOV
+  f68f5357bde853e9a069d6f7f24ddb7109b4154b german/qtw/myst/APAGE2.MOV
+  97601b41ec79baf0501cf549ac6abe7d2f43bba2 german/qtw/myst/APAGE3.MOV
+  8f9efdd131c2850446857b622728f95fb0171025 german/qtw/myst/APAGE4.MOV
+  f6e7503fea9e9a10b51c377b8f6f2ee61be53d83 german/qtw/myst/APAGE5.MOV
+  2e9d2b7f47fd3ad74294bea2e39060d15d5f07f5 german/qtw/myst/ATRUSBK1.MOV
+  2f127d971b0e1197b710a7e53267589638f330cd german/qtw/myst/ATRUSBK2.MOV
+  545fa1faea5fa133120725c20f411b3d62803b42 german/qtw/myst/SEXTRA.MOV
+  83e781b4644299272dbe831ab889bc68a96b0087 german/qtw/myst/SLOSE.MOV
+  fdbe2b6601a8713fd86e1073acdb0b5f92fc71e8 german/qtw/myst/SPAGE1.MOV
+  d95e64b5d390422b83abd03cae6adfecc5193a3d german/qtw/myst/SPAGE2.MOV
+  420c7e087a003d68655f2e505567dfa721d96118 german/qtw/myst/SPAGE3.MOV
+  bbb8b5ffa6a4291d880aa706ff5522f404fd44f8 german/qtw/myst/SPAGE4.MOV
+  ffbc2398693ddd761ced46800703061af42c3cf0 german/qtw/myst/SPAGE5.MOV
+  c9ba6667a1d95269ce15ac7a642107d19c163cec german/qtw/myst/VLTATRUS.MOV
+  3b3dae3fe71edbc66c7b98addc36ba132c5eba23 help_french.dat
+  14fbeb8953fbb31fa04e5f88194e20ef9bad8165 help_german.dat
+  8cc79c7c163dbef4acfc66d1ac33d75736aa0972 help_polish.dat
+  ee81fd6db609f0df1386b8f873e78e5af8b50f28 mechan_french.dat
+  e3649fa15e8e4a036d956026c1ed6b0ac2fb6475 mechan_german.dat
+  5f18cc08f28f8892fb5af7c130ef09802ae94571 mechan_polish.dat
+  86cd9f7b2c4911ccfd735b5436e7f088e4338473 mechan_spanish.dat
+  4c610e4bfe481b45ca0c5b3c71a13ff457b806b4 myst_french.dat
+  cb7bc73fd5085782fb8df133eb18ebf17c0d0e89 myst_german.dat
+  bb093b7f64a598fc84330b49c3b17649bd6e055d myst_polish.dat
+  1a9c23984c4e722886f7945d5f67db5162198d2b myst_spanish.dat
+  8655770be45859cf5dc7e0035b1a98f17fc85cd0 polish/qtw/channel/HOLOSMSG.MOV
+  2de3c543118b4d61805298ea32e74ea511cd861c polish/qtw/channel/MONSMSG.MOV
+  02e02e86a7c95d44c43b7797aea09d1b6310cb47 polish/qtw/dunny/ATR1NOPG.MOV
+  21a62b4f56996978606e6b29a262d096ce99289e polish/qtw/dunny/ATR1PAGE.MOV
+  d74c8b4b1d5edf67f73dde9f847e2c4da85b0fcb polish/qtw/dunny/ATRMIDC2.MOV
+  066808a73b8ac44cfe8c0bbcc7ffa6cad540f8d6 polish/qtw/dunny/ATRUS2.MOV
+  b8e25a19e254cec13e840de94110a4bce56bd2f5 polish/qtw/intro/INTRO.MOV
+  558f858bb5d82261833365902a8985d913408d94 polish/qtw/mech/HOLOON.MOV
+  5338c8bc1a3bb0a2d7ba39675111f7228713df73 polish/qtw/myst/AEXTRA.MOV
+  5123c847467f1fdafd855a971390fcbe9edbd599 polish/qtw/myst/ALOSE.MOV
+  be261751b5dc282879f84fa546e321f8a3eed429 polish/qtw/myst/APAGE1.MOV
+  eee68735f914e902fb78996dd50605ea80ce71cd polish/qtw/myst/APAGE2.MOV
+  84fd0951da97b3864a4447557adea23ab67c2012 polish/qtw/myst/APAGE3.MOV
+  f3899f4a1745331bf4e99f4d929c2558a44150b2 polish/qtw/myst/APAGE4.MOV
+  9200b4af9bd833ca0d1b00b727f373a58c2b7464 polish/qtw/myst/APAGE5.MOV
+  d5c2b313cec84a323b59cda09988a39f6d24171b polish/qtw/myst/ATRUSBK1.MOV
+  6aab69df61e8a9fa27342aa06aba134699cb3305 polish/qtw/myst/ATRUSBK2.MOV
+  453fcbf37c67bc9349e14f42679369d95bb45bda polish/qtw/myst/SEXTRA.MOV
+  03b7237627576caeea9d79b51f24531285ef12c6 polish/qtw/myst/SLOSE.MOV
+  9f81af68eb81b250414395e8302d90e20be83405 polish/qtw/myst/SPAGE1.MOV
+  878388eebc20318fcb2dbd34c5e0fcad09274377 polish/qtw/myst/SPAGE2.MOV
+  04078fe9f3377722b0ffe5d06a6f7d1819d2c9e9 polish/qtw/myst/SPAGE3.MOV
+  bce6dea2f1951b70de33a858a7f5e190f2d06692 polish/qtw/myst/SPAGE4.MOV
+  5907a23987b5f24da3068c58216fffe3e9659532 polish/qtw/myst/SPAGE5.MOV
+  be8a24987168fe12c02dd359026035e85df83ced polish/qtw/myst/VLTATRUS.MOV
+  4672861b21bf861fdc1d36f5a590ab3cc5d3e878 selen_french.dat
+  52c9dfd622f7ea9547b453d3eab79951ef344b10 selen_polish.dat
+  3f7acf258a20efb8b4b99e6fa3a7381718b0a477 selen_spanish.dat
+  a4c8889e2b6099e89f1619348fe4d5c7b82b75ac spanish/qtw/channel/HOLOALGH.MOV
+  27e660ac981c2345b7d1448987a3b26354bb6658 spanish/qtw/channel/HOLOAMTH.MOV
+  bc700702b06787eaf284be91b1b6a967f614ba62 spanish/qtw/channel/HOLOASIR.MOV
+  a54be42e25703273196eda8f2474c0a9c78dcadb spanish/qtw/channel/HOLOSMSG.MOV
+  21424861f4880b9dd728ac5206584e0db647bd5c spanish/qtw/channel/MONALGH.MOV
+  1b5a940cde9ca4067fd06549b14f45daeda79092 spanish/qtw/channel/MONAMTH.MOV
+  827d536007942c7d738a4f80a108b97e74b61d25 spanish/qtw/channel/MONASIRS.MOV
+  14147a354a8ccf07ae261e56291ae6a2c8425c61 spanish/qtw/channel/MONSMSG.MOV
+  672b5983aa3f75abc9d1a29f765078025e396915 spanish/qtw/dunny/ATR1NOPG.MOV
+  4fcb46f5ff399f2fc63397a0636f0458d1740412 spanish/qtw/dunny/ATR1PAGE.MOV
+  fb2bc18faec25fe181fe0abda92705ab373ea95a spanish/qtw/dunny/ATRMIDC2.MOV
+  827a1c504c20babd04ecbf12f6acb1414abf07a9 spanish/qtw/dunny/ATRUS2.MOV
+  9e4800571e28a12803666d213bf87e02a8ee96fb spanish/qtw/intro/INTRO.MOV
+  3ab0f18159b34e8be27af0d0f12aab0dafed0d67 spanish/qtw/myst/AEXTRA.MOV
+  2660e3c0f11aae28589203bc8b507d08873ffc07 spanish/qtw/myst/ALOSE.MOV
+  6af048278e947c537f66370b43c527174bb78943 spanish/qtw/myst/APAGE1.MOV
+  64ed33f29a905b25a1a2af536b4795fe2ada242a spanish/qtw/myst/APAGE2.MOV
+  ae5a13be1a957f885294c5e707c6cc94f6ec9850 spanish/qtw/myst/APAGE3.MOV
+  179bf76c49fb1c5f0714f0da3f2fce3a040dd1eb spanish/qtw/myst/APAGE4.MOV
+  855d285947141dbd56f79c1627220ed7b17b3d20 spanish/qtw/myst/APAGE5.MOV
+  6e37bb2f333f01ade80a95dc92d693b531f00017 spanish/qtw/myst/ATRUSBK1.MOV
+  1080bfb903db852aa80f2cb82c5bc2e94eea1190 spanish/qtw/myst/ATRUSBK2.MOV
+  7e9c7440c31145f2ccd4f2c954ae8767d483d8fe spanish/qtw/myst/SEXTRA.MOV
+  6d9b0f247de130a18734189331799389a7579e81 spanish/qtw/myst/SLOSE.MOV
+  a7ba78c46a7d0b68f25c6fd2ffc2b008648179fa spanish/qtw/myst/SPAGE1.MOV
+  40a3a9088cd3f51b6bcda36cadf01dc8902910c3 spanish/qtw/myst/SPAGE2.MOV
+  e72bd42711aa3625eafc9dec402f4b915e25b377 spanish/qtw/myst/SPAGE3.MOV
+  630c935bd2a019dad89704f825ac88dc71db943b spanish/qtw/myst/SPAGE4.MOV
+  eda848e11f0b42db59d20e7ab130fac45b861f2a spanish/qtw/myst/SPAGE5.MOV
+  230feb14288ecb9953b6809b2f89f09aa67f12a4 spanish/qtw/myst/VLTATRUS.MOV
+  932e17944b9afdcd3fd81a7f3406734e5900ff1e stone_french.dat
+  722dd75f98a9e5ee4d427cd21327bf0160d14267 stone_german.dat
+  ac13f9439a939daa4dbf867a634567910c77ec62 stone_polish.dat
+  9574215d8da8ab52abbeca01c211d2ad8c07dee0 stone_spanish.dat
 
 sha256sums: |
+  2b93b19a089e67a57fabb4e5b29f9361286f41010af0ba80fd285c9e20dc4c82 EULA.txt
+  d1c600ecfb54d2c158247ad6b8d4fd79af96167a6bbb0beaa9d85e8cf6f5bc6b EULA_de-DE.txt
+  f3f37a81b69883b99a816d89bfaaa84e1418565741a244ef40ee3835a164a8c3 EULA_fr-FR.txt
+  e28c562fa68cb08c4156e9d8e2d58062229b83608b7c52ff0937c34302b664fd EULA_pl-PL.txt
+  18fb3a970a962f2cb416549a43db84c33631f0433b259ed0bddc8b50351420b9 LICENSE.NOTO.txt
+  581e38baee319f227356ffcdb1d1d0d992e03323a1bbe5047cd399a8c5317ea3 NotoSans-ExtraBold.ttf
   5fd6a1b024b96ca1cbe8edee5554c904b50b358184ac7823be8260918e73d1d1 channel.dat
   d611d076cde2ef0c6b7acbc41a029ff3012b5bc5e6166a195c432009b40457c2 channel.dat?de
   49dac5cce0520cc2c5c9e98a813e4e763598ca28e0e8d9f7786a32dbf318e381 credits.dat
@@ -843,7 +1199,149 @@ sha256sums: |
   aea4e66df4c11c67fb626514a4abf13ba6ef7ba9899692903070c480880a72f0 qtw/stone/tuncup.mov
   cabc04d3bfa84439f98cccc4c1958a961b3edb4d80a7ea2db6b67490e1118bb2 selen.dat
   b63d84d49e4a11138a6de9e8f582f44155096eb36198923cdbffb9dada30f47b setup_myst_masterpiece_2.0.0.22.exe
+  37de296612fcc9233a470fcd5d5b86a8fac48265bbd22df3256f48cc1d821264 setup_myst_masterpiece_edition_1.0_svm_update_4_(22598).exe
+  25e578cc3c388720d065a00258122ab73c2ec05bce1cc6130c3dd0112bf8c7ba setup_myst_masterpiece_edition_1.0_svm_update_4_(22598)-1.bin
   87d0d83a5ab10d36a112fe61d3d74840d6a8a34225d4c74d3f8ea3e05dc13f28 stone.dat
   92d526792baf6b8b95458ebc534667d4c54204ca2bbd15d66a46f02dcb39afa2 stone.dat?de
+  8e56028b737e9b9eeb4f57743ea92ca68846c9bb104d1de00212fe7bfda10b64 channel_french.dat
+  12fe20ccb6ceab26be383fab4e31dd160a54573cee82b06d302ded54e247a20a channel_german.dat
+  8e90f7bb61b14371c410ce2fc83226f96a3abf4cf28ace40a77caf18f90331ff channel_polish.dat
+  279f117c0ede723d0e59b1b091e2c6f817d8c4717a210854797ec266f5919d75 channel_spanish.dat
+  ca0fd5c8cf64fe9bec86c5ebbd8ec1596b7a666f7f5c90af1e57ea2aa28a9df1 credits_french.dat
+  ed028fbf6d4510ab490fe1aec0f258e6d9ef760581396db03d32aac4e8e5e563 credits_german.dat
+  9744ee664293ab15ac8853a984137f7309b9e29b846b902921e5c2a7fb2258b8 french/qtw/channel/HOLOALGH.MOV
+  7ba35694b0e133b94e1ebfcd410dce1ec8b54c1436cd58979e08916482502e3c french/qtw/channel/HOLOAMTH.MOV
+  d8bc50694c6235fa17f0aab635ef8de0c2fcc520891ae883c05a602e4cd3fb0c french/qtw/channel/HOLOASIR.MOV
+  4b0bc632b0ead2d53188d4d6d3e7b17ab3b03f934e52eb75f273132318cb577f french/qtw/channel/HOLOSMSG.MOV
+  b04f4465d72c39ab181b80ea0baad0fd31209aced37f7f762e535eb9cdbf6f27 french/qtw/channel/MONALGH.MOV
+  f38d8ddca8cc8c3f6922fd5b5f75d44d4b963e71cb0341564d22bb72f7b8a981 french/qtw/channel/MONAMTH.MOV
+  69ae91118ce494396df5d71e394a8297cf4aeb4bc41cc4d1585592ebc237c5ab french/qtw/channel/MONASIRS.MOV
+  f743d563460012c5e9afa46ab69bb27cd951aaf9de6dd7e20806d8321694bb75 french/qtw/channel/MONSMSG.MOV
+  8c462801a7603fed2d43f2052ed676d421d0be27d2a2011ae754d3e269d72ac8 french/qtw/dunny/ATR1NOPG.MOV
+  234bd736997e49263a710cff334b8983674dea19baf28584d928591ac2c3817d french/qtw/dunny/ATR1PAGE.MOV
+  1a6bd3420244d89cd46d51c826f9b4dd1e584f2725ba49209652283a4c02ebbc french/qtw/dunny/ATRUS2.MOV
+  f3f7327a9e16da26a76fb3e358036cf09d7dc1fa9c00e235f13245efc1b26b7a french/qtw/intro/BRODER.MOV
+  6bb45cdaeb68e0629b37a8a45004239b0b9ebcad15c09188060c2d36f24dd279 french/qtw/intro/INTRO.MOV
+  e9e3b468f1b912c2f6d6d91e777b9da3dbb79dad33eab3b33df302aaef12c5ef french/qtw/mech/HOLOON.MOV
+  d3a722dcf8e34c24427c057c99905cb6fbc9065820dac6a4ed6e468f8bb9e4dc french/qtw/myst/AEXTRA.MOV
+  0a68064a373894320455d48acbbfb8bbc1ef616fb169bcb44a2cb6f17b861545 french/qtw/myst/ALOSE.MOV
+  564b9c59efc7af01de2aeeefdd9d85973432bb332bb4eb29e2c159d568ab77af french/qtw/myst/APAGE1.MOV
+  990917af6b10836645720300fc30a24d87622be1fca89c916d9c1ea96d529700 french/qtw/myst/APAGE2.MOV
+  b383a3a74e71ae194124060db6fe7bc4e2a93f2f50a38bfb007ae7b756e608e3 french/qtw/myst/APAGE3.MOV
+  940f9b86f7c02775ce9df06be71c25f0243e3a9c3f39a3bffee0064455cdbe61 french/qtw/myst/APAGE4.MOV
+  f848b06265d536a21cb29e5ab7bec4152e3bb662597de64f56ec1c0deb7e4505 french/qtw/myst/APAGE5.MOV
+  f9d05cb8af4f23d14f93042b5d720f7a2376395382c8700ded3f152c49582827 french/qtw/myst/ATRUSBK1.MOV
+  714d8d79f04d7e43fad249e6c5b9763183ee4b8e8984178de70938c06aa7dcaa french/qtw/myst/ATRUSBK2.MOV
+  e5ce7d40d3e5af6eb98840a6e27e021d27770efae9cd9fe9431ad6795e360829 french/qtw/myst/SEXTRA.MOV
+  f278a0769b6ea3cbaa21e019e236df9450826ce5d0165fdcfd2282145ca5d4e4 french/qtw/myst/SLOSE.MOV
+  7853898d8525208c755a91294ed4b69f81a1f8fe8c6b8a243ad41bd233e378d9 french/qtw/myst/SPAGE1.MOV
+  6d13401a13486a0865cd65ab75ce5cbc77a8f00088354ae4701e5d97e26b3403 french/qtw/myst/SPAGE2.MOV
+  1cf7a4139c95d5adcd1d0dd42dbd3cdb8e040269823154077da8a828e39af1ae french/qtw/myst/SPAGE3.MOV
+  5acf955c470930fa83335d25e2d9090f294337295b05059314663759580036f2 french/qtw/myst/SPAGE4.MOV
+  d70073ff33b2a5eca8f40adca98b721c863e2b1b93db2734a0a5c43c0a110e5b french/qtw/myst/SPAGE5.MOV
+  bfe7490c63e62b23dc89506592feab618add7c15f125c584abfda1c5552ce67e french/qtw/myst/VLTATRUS.MOV
+  3a4c1ab6b8528280361e011c0a4920cdcc7aadabd1023e90118a20fd53d4629b german/qtw/channel/HOLOALGH.MOV
+  74603a0987f9d72fcbe65c9fd9d6fc3365f841a52561d5124e0830835885dffd german/qtw/channel/HOLOAMTH.MOV
+  fda127024d0fd64f0f13ea232db912fca4274f01c5c8249c0fa44d0c12b98d4f german/qtw/channel/HOLOASIR.MOV
+  1b41c6736e320e0182c6d58fb393dd5ec8c81ee7552227b5a8c412d1ea1eb2ac german/qtw/channel/HOLOSMSG.MOV
+  7d0548291dc529d104a97a62f8d28b837d4b94a6239174be4225ac358fbd00cd german/qtw/channel/MONALGH.MOV
+  ee6820cd01bf20feee1e2b1a75aa9459c098461b9e32ec9dead04d9b7f82d9e3 german/qtw/channel/MONAMTH.MOV
+  712815edf809b7ad79663a6b105eebce05b74bba9ff7eadafde002ad99c0b906 german/qtw/channel/MONASIRS.MOV
+  19e45c8c1bdb8c46e95b731db2de64ec11230935577ddef5ee2db442348f1947 german/qtw/channel/MONSMSG.MOV
+  7747fbc02b6527eb689f5f150f0b6241f29f7c9d74880a62d26fb3f8bca01f6a german/qtw/dunny/ATR1NOPG.MOV
+  4f0688bca27a30d4a32c61837bedfe01c615534871935092db9d0c274a76e7f8 german/qtw/dunny/ATR1PAGE.MOV
+  9b25ba5ec416520968e86312af7a2d9164a8fe1af26b3c16aab295209a9c6958 german/qtw/dunny/ATRUS2.MOV
+  733135ef789a09d0b57dd7f21cb874f91e435049c326510e2dd98d916be3f2fe german/qtw/intro/INTRO.MOV
+  4366e476335d0b150ff898498604ec2fad65eaf0039f1fd19093029a1f83dce4 german/qtw/mech/HOLOON.MOV
+  91664fb748a6b49d4d32b2a6df086cf4c218dde217d0636025f1e3d2aca03715 german/qtw/myst/AEXTRA.MOV
+  27e9d36684817435b8ebfd5cc3a9bca243c08fa122e872d6da2cc52e38fb0b1f german/qtw/myst/ALOSE.MOV
+  b3c547c9bc49e1f70f28f1bd71fa9e646cf1ae4936ea0aeb796bceaa97a4f2db german/qtw/myst/APAGE1.MOV
+  9f51bed35baead30cdcda9bcf824871797eef4cb57c554c298929fa16fd99f5d german/qtw/myst/APAGE2.MOV
+  403deaa78f9b3c7627bbe14afb5be51f272e895823a2627282a35560afacfd12 german/qtw/myst/APAGE3.MOV
+  5aa81f16d00dd258334f54176191eaf42d0f7ba66a11b728447c6b1c6167ab2f german/qtw/myst/APAGE4.MOV
+  da9dd20777762698aea18a5767b8e0d7a998f9d885cc1df166228e83bf7b4a36 german/qtw/myst/APAGE5.MOV
+  081fffabd9d2aaa34afc4b8ac9d60f6ffd41e98d7364018534b583aef84f7271 german/qtw/myst/ATRUSBK1.MOV
+  0f0526ba44189b0e5aa920ca350d3bf9f3c23179759d1e4334574880c456758e german/qtw/myst/ATRUSBK2.MOV
+  26aa0d3f13e224560a489b329dcace83ada4e27ed05e574617c9107ea9e8db96 german/qtw/myst/SEXTRA.MOV
+  41c8569ce29088e7dad1ad725e341bf8081d02b8bcb9e6612ccfb023289703d6 german/qtw/myst/SLOSE.MOV
+  5d33c59a2e0a5b3575c2adbf3ad943a259b1ee03978ff45365b5f0cebf88d7ec german/qtw/myst/SPAGE1.MOV
+  0270bf6f182c88704eeb37a527b7754f32360cc298e86f728dcc9a33b70c1a3e german/qtw/myst/SPAGE2.MOV
+  641ed526739e6aa1f2359a64a6153d53292892a6ceff9295a01a7deff91d13af german/qtw/myst/SPAGE3.MOV
+  5b312763fb737b754f33ea42308893952919d4b72f87d07c2222578bd3852091 german/qtw/myst/SPAGE4.MOV
+  893e92583545d01955270539dc02ef3963a9cfa1072d3d25ac701c5d2634afc2 german/qtw/myst/SPAGE5.MOV
+  48a456de01cd4861443c933558229d5f8dcc9bd4a9b32d6b2fef750d5946d3fc german/qtw/myst/VLTATRUS.MOV
+  da70f8440b45fa78c8d37aa5cbc6a89b8c6137f5ae99d21283515e2139b461b6 help_french.dat
+  f9cf5ba2f0e1b118a4d386435a55f6f97ea50462fea4b6a231a1e8c0e0b9e2db help_german.dat
+  20309d9659e243cdf7d306b785a86d40138bf877c49567b2bcbe811a6dde6e59 help_polish.dat
+  4bde32873b5c6cfe54f5652b927d763bb3a2f6e019064f9b9ea5b82aaa185468 mechan_french.dat
+  22bafbc37ba3c5498203d8e121c08169df334ef0f0c80cd67869fdd52378675d mechan_german.dat
+  d2aaf09d5127ab8f3011a3c359bb7df92a58333064aa0d8b9aacaba91151937d mechan_polish.dat
+  3399174bea160d2082c2194f8c4b1c5115f1a0aa66f048a0b2fe58c41cfa8f1a mechan_spanish.dat
+  4193eccc8e51a83ff46e6cde9c3753d73dbbd1f4bfefb7cfd0481d81faf04b5e myst_french.dat
+  e9033d614ffcfa85e16ed64f4289123a055be88ca0037fdeb6a8edccb253ad2d myst_german.dat
+  e94c76aa24bed4a1b0e199fa549f3e4aa97f0ba273673c27c057b65bc7b68ae1 myst_polish.dat
+  d1240d4e130b17b8cde4169e4402ecb62414a32111a77fe9e228fd775c6d5fe4 myst_spanish.dat
+  df3f4b50d1261059a2637029fca7dd6717e1f2218c679d4999e7fec557cbfe6d polish/qtw/channel/HOLOSMSG.MOV
+  5464b1d35e2024609586f263626fd0d69c0f4ae88f140b67d13ff64672c48cc1 polish/qtw/channel/MONSMSG.MOV
+  50059c6743cc2749b1a5c47054bc056222c159a9f3725dba36a675c588596415 polish/qtw/dunny/ATR1NOPG.MOV
+  f69bd34eb13aa1f8ec0de1151973b6e6a45e9f4b21c1aaf38294d2d9dfaefe56 polish/qtw/dunny/ATR1PAGE.MOV
+  a5e3690343f94352fa773909eb01a8ecc72624430f15ceaafac05c8842ff020c polish/qtw/dunny/ATRMIDC2.MOV
+  7142d8c151fdc6ea7a9c547826978bbd66b2aaf0a623af30ddf5f20393ccd9c1 polish/qtw/dunny/ATRUS2.MOV
+  37e68951dff407627e082be769e4300b98fe562c1468f202f9c712c5727bb7a9 polish/qtw/intro/INTRO.MOV
+  20e0f47e87b826ec7e67566bccf33e1a4bb8eaf96a6b8f258c6fba51bb4ec843 polish/qtw/mech/HOLOON.MOV
+  5b595a76ac2a93bf8cea5054b3a4453e9b60eabbd024c80b36d7b804f9ff0d81 polish/qtw/myst/AEXTRA.MOV
+  2fb6b2c0856e5c86511e1ae20c65867045310ab1eed07582fb0bcd2884926934 polish/qtw/myst/ALOSE.MOV
+  647f34aa0ae5a2e837c17e2d1a8eec5052a2125f6ec6f87fd495981b3cd763d1 polish/qtw/myst/APAGE1.MOV
+  2c2d8e51f784d6f4ac474ca04498d46cff0ea265e7ede56425e1ac4368ef44dc polish/qtw/myst/APAGE2.MOV
+  ef93edc94543e4b3c09742dab2854492ffb0859dc9581a337cfac0adf6d95345 polish/qtw/myst/APAGE3.MOV
+  ad126ed30e8ed2e06a0050bd4344e665ed5d21edb095ca1197f950f09f26ede9 polish/qtw/myst/APAGE4.MOV
+  cdc713105a2e3023a9c05d83d37b32edda566ac3d877b618a4dd42f2fe530a41 polish/qtw/myst/APAGE5.MOV
+  276973367e41e7ad6bd9065f86926a9cb0963e1216e5ed70e8fb13c6437cde7c polish/qtw/myst/ATRUSBK1.MOV
+  7aa2fbf89489e6f26401401d8811083648527e421c16011c6c84b145912ee94c polish/qtw/myst/ATRUSBK2.MOV
+  30102762dea721fe273cf6e8ae158da04d3592df173dbabb046263b7bfcb33ff polish/qtw/myst/SEXTRA.MOV
+  f3733aa9528ec6be3e8eae4bfac5d8841afebd2baaa48a18354772ae30e8135f polish/qtw/myst/SLOSE.MOV
+  b3e34f587a045cb6580db057a4e528e0d3719aa76f7aa5d1dda5b0cd5b0ee97b polish/qtw/myst/SPAGE1.MOV
+  3e26a704ba51fcd78d7b1bd0f349d0e87d471921158bd120778d445d5b338fca polish/qtw/myst/SPAGE2.MOV
+  b83c77efa15d4eef6e31ee9524adad1b2499e6e4facd12ea2125f95833c6c0bf polish/qtw/myst/SPAGE3.MOV
+  40cdd1714634dde44c128fa871c8f2b55b92ea101d7a6d4b3ee94f2e737883ee polish/qtw/myst/SPAGE4.MOV
+  d45e715a5e39a42d7d7dd6f38c08b5d8f8b777862391025c6b521045ee66f022 polish/qtw/myst/SPAGE5.MOV
+  b58cecdae4bcfad5565ec880eb645256dda6df579e634a86d87b38819cd3abf8 polish/qtw/myst/VLTATRUS.MOV
+  6153cefbad755e5861726b7a57c70a396c62c1310b30429401e585f02fa86c5d selen_french.dat
+  6f0ff47797d99984af787238d7bc7a4d318b2ad1b2a5b92f738353c193bc7466 selen_polish.dat
+  f2826cd14aab64d655b40d16c85c9a193be3951b1116c5cd227dbecf5b6ccdbc selen_spanish.dat
+  3d71ae16148de8a8fdc25ae2ba85b668d7e14b0fb4500323d8fd2fecd384b104 spanish/qtw/channel/HOLOALGH.MOV
+  361d6b787d566fd0798f6b923f595341656e4651bba1339621dd93434084926b spanish/qtw/channel/HOLOAMTH.MOV
+  f78c1b48cc800ec6ee67d265266d89eabcc16ae9ddad317066560cce4919c9cf spanish/qtw/channel/HOLOASIR.MOV
+  d84dc723b6fb958865064514295c761ff5ae644b5b0c4baab61936668b807c39 spanish/qtw/channel/HOLOSMSG.MOV
+  69041cfd48690ad41ca0c9bb2f455ba7f75587e5ab8c6306ab3c1387646d1c14 spanish/qtw/channel/MONALGH.MOV
+  5f30e30d9cafaaa9c8a7490762cdea606e2ccc41e485973ceeca81033e41ebb5 spanish/qtw/channel/MONAMTH.MOV
+  d9f0b0aca93243d198c693ec904e61e4964299c1e9f235a23d2874d85212694f spanish/qtw/channel/MONASIRS.MOV
+  01a26961059dda9ca49974a6ef6981edeabf68889ad574b10de7acaa01f7e124 spanish/qtw/channel/MONSMSG.MOV
+  7697d65cb6992d3b6f246131da8bf600d2bfd77f0377497335ee2967a5f511fd spanish/qtw/dunny/ATR1NOPG.MOV
+  4ad3244a10a66fa26cb969b5300707341d62c3137e4a6b17a960aea93e377982 spanish/qtw/dunny/ATR1PAGE.MOV
+  da0a25114b0a670ef12c3db93867be2fc12c609799321a7e4b41635fa7e52af4 spanish/qtw/dunny/ATRMIDC2.MOV
+  77b36ebec0e561a2b46b24726347f6a2ff9fc9e8ae1fd137be3b25139a5bff76 spanish/qtw/dunny/ATRUS2.MOV
+  2170858d3fd2a742fb284b616728be4528649369cde8f8765c4bdba90a889ca4 spanish/qtw/intro/INTRO.MOV
+  ece5f81ac9fe6e941913d4d04455d234d6ae6d21e627c2cb493fae7ddddee798 spanish/qtw/myst/AEXTRA.MOV
+  8dc7ff55c129e06bc2ddec9abc192b4532bc4ea38c0298ba2d84f904d53e564f spanish/qtw/myst/ALOSE.MOV
+  8b4985e7bda22d5fbcdf1b8ead59a26426fa8eb10e6659610c4533fc745775b6 spanish/qtw/myst/APAGE1.MOV
+  7e9f42000a56f7c99629eee93adf1848f19e4b3d661e8f0c430fdbffe9ca0d81 spanish/qtw/myst/APAGE2.MOV
+  66da4983152b5fbcebc78f445f8ff6baaaf0f8db94e8e7e0fc09453455238d01 spanish/qtw/myst/APAGE3.MOV
+  4c66671e5de25b835db0829ab841dcf9a7001d7c0b5421235197fb2479502b9d spanish/qtw/myst/APAGE4.MOV
+  174b8ca88023f9a9329bf0e8a0200a577c4774d18bdbd7786b88a02966657bb0 spanish/qtw/myst/APAGE5.MOV
+  7b8fc3f46e724802bd390d59896c01a6eafad018944072ef33991306543c9313 spanish/qtw/myst/ATRUSBK1.MOV
+  ecdb1b3b4dbcc3650451a020acbb082624cc4880e3e0fb77ab956cfe78dd17b9 spanish/qtw/myst/ATRUSBK2.MOV
+  9bd4258cb9be0628ada1b1dd256d21a9a1e2c1394bf9d741b63751397b46586a spanish/qtw/myst/SEXTRA.MOV
+  d905f8ec5bbdf3f44ab076373775c7a5af8b320ff25f846ac20e070e7b7a9c29 spanish/qtw/myst/SLOSE.MOV
+  2897cbb9c673cf72b418726eb9c621251a41d0a012af3dae3a5a746949e83709 spanish/qtw/myst/SPAGE1.MOV
+  84ac85541974f797c65203755e72536939faef180336fe260dc4f762cc47aa7d spanish/qtw/myst/SPAGE2.MOV
+  a7c368e11052663eff91e01e94024e924482487ba26e89deb644a04120681b4c spanish/qtw/myst/SPAGE3.MOV
+  eff573d0cefc74319ae8742163e653ba6fc06f7802d743849f944579aca5b335 spanish/qtw/myst/SPAGE4.MOV
+  4f50ce84b3da29346ad98498398e1e2f45ee57ae1d167ab2cb3f6beba4d8bfa2 spanish/qtw/myst/SPAGE5.MOV
+  e7653314b1c2c1d9c7b7067b685e728dbcdda9a2f2dc06d5c3520d165b75412a spanish/qtw/myst/VLTATRUS.MOV
+  12961daa045c923df1ad98698e682665f848a8c294f679c92ccd748dfa53dc80 stone_french.dat
+  eea5053c7b83033226df1c8e0d913f754fc3fabeda19cd0d54615ea77bfa7ef7 stone_german.dat
+  b3fbc4243d1f3b07df8d81fcc051cd0c6d66f6b7e02affc8a3018ae44e636470 stone_polish.dat
+  f2dcde5bd40ac7b1077a746eab9c31d880102163b10347df16069203cff0b258 stone_spanish.dat
 
 ...
