@@ -32,6 +32,13 @@ packages:
       - gog_eula.txt
     version: '1.7'
 
+  blackwell1-2.4a-data:
+    longname: The Blackwell Legacy v2.4a
+    install:
+      - assets v2.4a
+    license:
+      - End User License Agreement.txt?2.4a
+
 files:
   # GOG.com installer (Linux)
   gog_blackwell_legacy_2.0.0.2.sh:
@@ -57,6 +64,17 @@ files:
     unpack:
       format: innoextract
 
+  blackwell_legacy_2_4a_55329.sh:
+    size: 232832627
+    md5: 4ac2a52315daa0ccde214adf68dadfc9
+    sha1: 3009fbf34ce9f3cff7be168b4523fac58aa30359
+    sha256: 99c920de838274f04fcaa9d6c9ceb4d1d2373b365e367405d6c600dbfdc2390b
+    provides:
+      - assets v2.4a
+      - End User License Agreement.txt?2.4a
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
@@ -75,10 +93,18 @@ groups:
       159196017 e0b52e3628049be0a4bf1c7acf2de200 speech.vox?linux
       159196017 fa796e7a2c8ef7f416b992cd531c75ce speech.vox?windows
 
+  assets v2.4a:
+    group_members: |
+      67337164  43e3ff64053777583a28eff92de3fa1f Blackwell Legacy.exe?2.4a
+      397       ab7803c51f5306a15aab011e7e45d3b6 acsetup.cfg?2.4a
+      41666630  83eb385154060e5c45a363be9fa7d610 audio.vox?2.4a
+      159232591 4044c3f7096117ae9fbd0b5e3c6bc50b speech.vox?2.4a
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+      57620     9f1ac0fafec89e43aa2e714a54e990be End User License Agreement.txt?2.4a
     license: true
 
 sha1sums: |
@@ -95,6 +121,11 @@ sha1sums: |
   0b8839a3bda9b5e4ec1fc1dc2cb0780b479aa730 setup_the_blackwell_legacy_2.1.0.12.exe
   bd0415a0f788acb348bd0f00a2b835284e633835 speech.vox?linux
   36013383fdf4ea05d0e0c54bfeda8c9509f0d0e0 speech.vox?windows
+  0d3d509529ed7fba7ebd4eab9d9a0e9d0f982178 Blackwell Legacy.exe?2.4a
+  c172086faed67eec25a2b340663933b61dc52465 acsetup.cfg?2.4a
+  906960c9e76a502b7231aa89122a4891e83ae9a4 audio.vox?2.4a
+  04726c2cf55f1b172f4aebef78f8e0a94b038d2a speech.vox?2.4a
+  c22faa29de0223eb631365d33fcc7fce0f2afb52 End User License Agreement.txt?2.4a
 
 sha256sums: |
   cc96f864a3dead32c227198ce97ae99769a6cbfd107d539a722cd9faf245de59 ac2game.dat
@@ -110,5 +141,10 @@ sha256sums: |
   624dfd71d55481719bfac20d8e39b05a1137a5fc148f059d985981593e5657bb setup_the_blackwell_legacy_2.1.0.12.exe
   2c26ad380a6b98a7cd0dcf33ff0b08d50af6e4d08bb2149a984837aa6769ad53 speech.vox?linux
   67431230dbf2b5340dcb082a32c79dd12e0da0d91565ac3da86b79a87c5424f9 speech.vox?windows
+  1c0ede007de099074fbc55bded3b207bd9852c9d8407dfab879b7c2cc5ce4fe6 Blackwell Legacy.exe?2.4a
+  bb114218713b723ab671caeecf70541478a41123df8afab414f6cb0d7646ddc4 acsetup.cfg?2.4a
+  0488d314213e182c131bf1e22afb978b32e0500a4a4ea12a171ff9e68e5ed386 audio.vox?2.4a
+  0fa4396f4dd49b8879b12290aa6abc5f2745344de062ede1c39b9343dc0044ea speech.vox?2.4a
+  4a025fd0dafe1d7b28b303c5504d0d59a1512efdcd99930cbb7078f2340f39e4 End User License Agreement.txt?2.4a
 
 ...

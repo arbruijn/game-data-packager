@@ -18,6 +18,12 @@ packages:
     license:
       - End User License Agreement.txt?gog
 
+  blackwell5-2.3a-data:
+    install:
+      - assets v2.3a
+    license:
+      - EULA.txt?2.3a
+
 files:
   # GOG.com installer (Linux)
   gog_blackwell_epiphany_2.0.0.2.sh:
@@ -29,6 +35,18 @@ files:
       - speech.vox
     unpack:
       format: zip
+
+  # GOG.com installer (Windows)
+  setup_blackwell_epiphany_2.3(a)_(53726).exe:
+    size: 644146400
+    md5: 1ed7f19483c49dd7eb9e58f856a2f7c4
+    sha1: a055c29089ee741f57bea222e771078dda50a318
+    sha256: 98fbfd415cebe4e7c9de28815463e7e52e165436edfc940ec4a782489acac438
+    provides:
+      - assets v2.3a
+      - EULA.txt?2.3a
+    unpack:
+      format: innoextract
 
 groups:
   archives:
@@ -42,9 +60,17 @@ groups:
       112131703 b79c0356f7c66959a3c2ccea027a700a audio.vox
       455678218 0c058401805bb810c2feca4d9ec3fe2c speech.vox
 
+  assets v2.3a:
+    group_members: |
+      283092983 581d906eb1d06fdc8053c980bd2874a3 Epiphany.exe?2.3a
+      428       179e6819cbc45ace53c0b38369204242 acsetup.cfg?2.3a
+      112132479 3e47b6d28f655958ac4dfe0dfa2de1c0 audio.vox?2.3a
+      455758669 5da410f7662f80e8bc2cf3b2d120a71d speech.vox?2.3a
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
+      36755     d956462aed1a0e2bce34d1b60abfca37 EULA.txt?2.3a
     license: true
 
 sha1sums: |
@@ -54,6 +80,11 @@ sha1sums: |
   fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
   2304f2caffff0ef5b409d02e11f0b12cc9628120 gog_blackwell_epiphany_2.0.0.2.sh
   9a2edd56eed36162815b8dad4d538a5ec62da24a speech.vox
+  e39c93bf6297dfd9c5c2b758d7ed44f5192f7a39 EULA.txt?2.3a
+  c9604c993ba10781ef073afcf94edef5c29c5069 Epiphany.exe?2.3a
+  7b168b9732dc0246fb2b59eb08f0f250743a3066 acsetup.cfg?2.3a
+  a2989beac9a5e1cab713f87fff3063df3bb454c9 audio.vox?2.3a
+  e137ab43ff3cfad359605dd0587073502c3028ae speech.vox?2.3a
 
 sha256sums: |
   b3b5e65661589134efcae6fc21626a1e77319b9514a32a5021b1ab7c60a73544 acsetup.cfg
@@ -62,5 +93,10 @@ sha256sums: |
   ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
   fb3686995f158af7717176721093a8fc758ded976be764b3f19821d5218e1b21 gog_blackwell_epiphany_2.0.0.2.sh
   e1c7bd5b4c5d371e71f343c597f30aee1a4d747cf4154c6ff1f2b01e8452b1cd speech.vox
+  92f8b49d186c49c154bee5eae025934a896b26a0836ae3147e0488c2a1eb3a2f EULA.txt?2.3a
+  fe2b1f07fa7c6415172991368a62865bc897408615ff231c22945f515f9c2a9b Epiphany.exe?2.3a
+  086647c18b189e19f42908a59d1de1b05d4e48c4bca24e0a941022f92e1460e7 acsetup.cfg?2.3a
+  9d5fe716deeed64a83fbee77f52c550b8d46d2b378f36b7f7a30465c45ed5fcc audio.vox?2.3a
+  b58a8a460fb2cc89f38357121a99182f7f40d7c204573c6c31f45b88477529b5 speech.vox?2.3a
 
 ...

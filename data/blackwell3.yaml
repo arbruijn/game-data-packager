@@ -28,6 +28,12 @@ packages:
     license:
       - gog_eula.txt
 
+  blackwell3-2.3-data:
+    install:
+      - assets v2.3
+    license:
+      - End User License Agreement.txt?2.3
+
 files:
   # GOG.com installer (Linux)
   gog_blackwell_convergence_2.0.0.2.sh:
@@ -51,6 +57,17 @@ files:
     unpack:
       format: innoextract
 
+  blackwell_convergence_2_3_65124.sh:
+    size: 201683529
+    md5: 09ec0f8d4bcdcaf14fc85e0705eded8d
+    sha1: 89a302f6ab01c187c243dbbe6e476c7a7b0ee0ba
+    sha256: 8335833ddbc4e542c5b8e1811493651822bed8add72b6c9c63909701834a1574
+    provides:
+      - assets v2.3
+      - End User License Agreement.txt?2.3
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
@@ -67,10 +84,18 @@ groups:
       130863611 7c954369945fac3424edd617a42df150 speech.vox?linux
       130863611 76653b2f22141aa30474ed2332b7fbb9 speech.vox?windows
 
+  assets v2.3:
+    group_members: |
+      173960748 ab37b68df36563b78c5a197c75edef2d Convergence.exe?2.3
+      446       9b82e2ca0bff1055fa5c6895410d8f55 acsetup.cfg?2.3
+      27098321  151109ade240d5692a4d2623d490e035 audio.vox?2.3
+      130904435 cd6ce781caa38ca846acacf4c5fa7646 speech.vox?2.3
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+      57620     9f1ac0fafec89e43aa2e714a54e990be End User License Agreement.txt?2.3
     license: true
 
 sha1sums: |
@@ -85,6 +110,11 @@ sha1sums: |
   f8ed2612db94962fbee8aed48d61f8774f9cde3a setup_blackwell_convergence_2.1.0.12.exe
   56fc42abfa29dd3d4e3393ef469507a095976291 speech.vox?linux
   287649c25b9017e6b1dbc7bf212d3991203ddef2 speech.vox?windows
+  446466cac629e57e81b0aba73013d4280321faa4 Convergence.exe?2.3
+  c22faa29de0223eb631365d33fcc7fce0f2afb52 End User License Agreement.txt?2.3
+  580b5f62320d0ed04b590b838e10f4fdb2371bfd acsetup.cfg?2.3
+  6402e003a38470d95dfc63766a3b8a85ad2e14c1 audio.vox?2.3
+  b625c50fd18a0461ad77484936855c9f0b33e623 speech.vox?2.3
 
 sha256sums: |
   b51a2e4c2e320dac9ce04cc7c935f05f098efa200df96444dee53448d0b3b1c3 ac2game.dat
@@ -98,5 +128,10 @@ sha256sums: |
   9b43daa2fe7470eafd4bd59acd3a4c4a7345c9df67064a9ecfbc7e0653203ce7 setup_blackwell_convergence_2.1.0.12.exe
   7ffe9bd3f00f1674cbb8dade0ade62228944d07267f95ec5ae921d0a4c72cf65 speech.vox?linux
   20203adc3d1a9b407c4af7c62827d4c7f0d958475fdedab33c612f970a655f3e speech.vox?windows
+  82521638f13ca8bfe2a47dfb35daa47c607f8c89ff45f69e1d31ea1e5d222ccb Convergence.exe?2.3
+  4a025fd0dafe1d7b28b303c5504d0d59a1512efdcd99930cbb7078f2340f39e4 End User License Agreement.txt?2.3
+  db0674dd802e94006eb0b4fae6a717fd31da913b4e8696bca1a98aab29dcc973 acsetup.cfg?2.3
+  fe2d09fa3889e67a65e055b42ed68129783a8d07a604a4436f83ce113fbadfcf audio.vox?2.3
+  5fd9d2387cfb5bf1da6496ed61f21eee3ddc8c0174fb417d26b565f866271615 speech.vox?2.3
 
 ...

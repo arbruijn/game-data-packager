@@ -30,6 +30,12 @@ packages:
     license:
       - gog_eula.txt
 
+  blackwell2-2.4-data:
+    install:
+      - assets v2.4
+    license:
+      - End User License Agreement.txt?2.4
+
 files:
   # GOG.com installer (Linux)
   gog_blackwell_unbound_2.0.0.2.sh:
@@ -55,6 +61,17 @@ files:
     unpack:
       format: innoextract
 
+  blackwell_unbound_2_4_57370.sh:
+    size: 186467266
+    md5: 3eaef9e29721384d1aec74fe0901f195
+    sha1: 37b6a28edb843b89b31a25c6eb63ca8f59c25616
+    sha256: 1586ba4121272aaf2d5f75e71a85a72aa793b65a998d02cd0160024c8d9175af
+    provides:
+      - assets v2.4
+      - End User License Agreement.txt?2.4
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
@@ -73,8 +90,16 @@ groups:
       3417728   cf24a210dbcfdd1f7b7c7903d8834eea unbound.002
       14493753  0bf7581428ac83b253f7a0e236c950fc unbound.exe
 
+  assets v2.4:
+    group_members: |
+      60768044  aa77668cf78ccf0e8049df8b32109da4 Unbound.exe?2.4
+      442       2b14f8a842b61318788ef39d0924ac1a acsetup.cfg?2.4
+      36257376  89d62ffcdc5cbc25a7a38c4ac0e2855b audio.vox?2.4
+      121407796 973727e1e27e0e8513c15dc216dbcd8f speech.vox?2.4
+
   licenses:
     group_members: |
+      57620     9f1ac0fafec89e43aa2e714a54e990be End User License Agreement.txt?2.4
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
     license: true
@@ -93,6 +118,11 @@ sha1sums: |
   a3f523fcd6b462cb774c28cde25c6368e919dbfc unbound.001
   8874658922ce1988b4fd4e82f3fe9225f80aae6a unbound.002
   f4603545734158fc1ce85f041cb35db87cf29e1f unbound.exe
+  c22faa29de0223eb631365d33fcc7fce0f2afb52 End User License Agreement.txt?2.4
+  c2cbb29fe02d997ba24d1643479e75b235428dbc Unbound.exe?2.4
+  4db33fdfddfca7ede90df8e0834c111878764c54 acsetup.cfg?2.4
+  36644243898854ae462712167d16338d8d770769 audio.vox?2.4
+  92f57c342432404c5cd028b5aeebad78990b8803 speech.vox?2.4
 
 sha256sums: |
   e89a38d7a88fe7be4ad9d72cd17c536239bd349e39633b17930dc493150d25e7 ac2game.dat
@@ -108,5 +138,10 @@ sha256sums: |
   a94f5dff829b86432a81546a42b82113d868f5cf4bb32bb3bd66947e73fe864a unbound.001
   4bb24f0288e8323341262e763d13b3c6d309b6411bd3075ab124386996eae8b9 unbound.002
   fa97b22200d240efbb5a7819e744fe370084b00267564001a265071eff867159 unbound.exe
+  4a025fd0dafe1d7b28b303c5504d0d59a1512efdcd99930cbb7078f2340f39e4 End User License Agreement.txt?2.4
+  b52604cbde9b7e06cd1ee5a4243cc51ed9738a652506fbae609dbf3697460939 Unbound.exe?2.4
+  49dc25eee0ed5e67ea48b3ae9265761aa5cc967c03bed823e4b2dcfafdda270a acsetup.cfg?2.4
+  54a1e4572b3a5e3613472a910109c9c5974887acf65c73d852744c0601b7f767 audio.vox?2.4
+  74b11d84f3145cdcf1b09962a08cf7ff1563ef351636d973eb45e19f4ef5a703 speech.vox?2.4
 
 ...
