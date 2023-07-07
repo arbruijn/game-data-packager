@@ -9,7 +9,8 @@ from game_data_packager.game import (load_games)
 games = []
 order = { 'demo' : 1,
           'full' : 2,
-          'expansion' : 3}
+          'expansion' : 3,
+          'doc': 4}
 for name, game in load_games().items():
     game.load_file_data()
     for package in game.packages.values():
