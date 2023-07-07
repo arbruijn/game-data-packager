@@ -17,6 +17,12 @@ packages:
     license:
       - End User License Agreement.txt?gog
 
+  goldenwake-gog5-data:
+    install:
+      - assets gog-5
+    license:
+      - End User License Agreement.txt?gog
+
 files:
   # GOG.com installer (Linux)
   gog_a_golden_wake_2.0.0.4.sh:
@@ -26,6 +32,17 @@ files:
       - audio.vox
       - End User License Agreement.txt?gog
       - speech.vox
+    unpack:
+      format: zip
+
+  a_golden_wake_gog_5_49747.sh:
+    size: 384693628
+    md5: 7572d59e5806a882fb7e8edce9591ad6
+    sha1: 6b2798e20b27ffeb552f0a37d09777c1d03f3fd3
+    sha256: 75aeac79645c8c83540a47d88ab539ab00a953018917160b3122880943a7260b
+    provides:
+      - assets gog-5
+      - End User License Agreement.txt?gog
     unpack:
       format: zip
 
@@ -41,6 +58,13 @@ groups:
       81148959  b2f6a601a7358ede5fefc0fd1baee234 audio.vox
       238786071 a3aac726370bbed700d2db5967a705ee speech.vox
 
+  assets gog-5:
+    group_members: |
+      130844832 a0b74e228da1f3bf741f4260294b26b6 a-golden-wake.exe?gog-5
+      535       76dafc3b38d90c584fb0463057ad540b acsetup.cfg?gog-5
+      238812942 b42ecd732b3d8f124b1427168373b0e5 speech.vox?gog-5
+      81149361  0c086c407d4f433efe570bcc2f12918e audio.vox?gog-5
+
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
@@ -53,6 +77,10 @@ sha1sums: |
   fc049ee37a7f768c1ac9af42bf38522cb69443e4 End User License Agreement.txt?gog
   5325d6e50a786e5d01bc3868a42d45bdb03e4a9e gog_a_golden_wake_2.0.0.4.sh
   50916ecaff532c2815366aed153fa3ff72726fd4 speech.vox
+  6c831e7389a5986eb712fd62f870e79b9ff34ee4 a-golden-wake.exe?gog-5
+  4cf38f7751c7f79dcce28807eac6523c87af53f6 acsetup.cfg?gog-5
+  f2fe72bf93f11a6c4c02b52e69d7e381f875656e speech.vox?gog-5
+  19f19cd25e506631d62ef8b42d682326ff863647 audio.vox?gog-5
 
 sha256sums: |
   0aa2543347311db2adaffa981b6280415c8bc4601459a5fb3ca0c94102987bb4 ac2game.dat
@@ -61,5 +89,9 @@ sha256sums: |
   ff3533c154a6b5ae41e5770c991207d923175f384f02bbbc2730e13e1d392e91 End User License Agreement.txt?gog
   c855b7b5e8253468b44c4208cab825ad10111cd57b443e34867d5cb81c176e25 gog_a_golden_wake_2.0.0.4.sh
   d4d73bb56b531776d54e857d7c31e029ce791a46ffc422525ce4ec864a9e3481 speech.vox
+  54c041ff0f26d0e33234f759ecb5cac79010fa68817433e65ecb8daf4586adba a-golden-wake.exe?gog-5
+  e4687ed3ea2f5b851b52ef930f1cf2fd27431541a0091902ce31538618d20659 acsetup.cfg?gog-5
+  e5cb1f458643f46b72347ef8d0a03c2483c87d74fffbb4ad908ce5300cd8d902 speech.vox?gog-5
+  abbdcc7df512b1d802cc2892c8d2ff9a2bd6b79f887642cabeff52945e6dcb1f audio.vox?gog-5
 
 ...
