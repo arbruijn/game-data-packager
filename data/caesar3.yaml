@@ -1,0 +1,1960 @@
+---
+longname: Caesar III
+franchise: Caesar
+copyright: "\u00a9 1998 Activision Publishing Inc."
+engine: julius | augustus
+gog:
+  url: caesar_3
+
+packages:
+  caesar3-en-data:
+    lang: en
+    install:
+      - assets
+      - editor assets
+      - Rome1.mp3
+      - Rome2.mp3
+      - Rome3.mp3
+      - Rome4.mp3
+      - Rome5.mp3
+    doc:
+      - documentation
+      - editor documentation
+    license:
+      - licenses
+    version: '1.0.1.0'
+
+files:
+  setup_caesar3_2.0.0.9.exe:
+    size: 383262208
+    md5: 2ee16fab54493e1c2a69122fd2e56635
+    sha1: 286a53373fb6a43cb66570936761dc23271814e3
+    sha256: d8880ff7cfb5da3643b99b4154d8fecce2e2764795f9c7638130929d45b30306
+    unpack:
+      format: innoextract
+    provides:
+      - assets
+      - documentation
+      - licenses
+
+  caesar3_map_editor_english.zip:
+    size: 9700027
+    md5: 2df6fc7c31a7c645a1eca7a558360bb2
+    sha1: 5c57e3c79fd85b2f4bf4669037a1c630e5da02a7
+    sha256: 0b1715ebf06307a6bf170ceadb0493cdbe3936a254f215642ca265dec76fb83f
+    download: https://github.com/bvschaik/julius-support/releases/download/editor/caesar3_map_editor_english.zip
+    unpack:
+        format: zip
+    provides:
+      - editor assets
+      - editor documentation
+
+  Rome1.mp3:
+    size: 5807605
+    md5: 676ecb0b156c6a763db5cd8cc686d770
+    sha1: cd8d36ef177f471bc6a801982db28f26a7edcce7
+    sha256: a0e55e1a6f96f648c73e89d39c8a5246409174590f3eb9a811054f238acafc1b
+    download: https://github.com/bvschaik/julius-support/releases/download/music/Rome1.mp3
+    install_as: mp3/Rome1.mp3
+
+  Rome2.mp3:
+    size: 5708359
+    md5: 7b1b3bfa95ae3aef833c938332b4329e
+    sha1: a67f8f17536ddb1421010518479b249dc9900d6d
+    sha256: ec27bbbfa60170bc085503b9dade50501f5733e471c1cadd495cb2f2bd0eabec
+    download: https://github.com/bvschaik/julius-support/releases/download/music/Rome2.mp3
+    install_as: mp3/Rome2.mp3
+
+  Rome3.mp3:
+    size: 6263803
+    md5: d53203a687b5b0c0e1c709ff36fd591a
+    sha1: 67fff1217b9e485a6c68b6115697eaa4eebf8036
+    sha256: c7ab84359a13905aee805a7cd1765ca02b35c0b8004a5223cc4f3e85a2f68df1
+    download: https://github.com/bvschaik/julius-support/releases/download/music/Rome3.mp3
+    install_as: mp3/Rome3.mp3
+
+  Rome4.mp3:
+    size: 5535305
+    md5: 2ee63e7c7251c0cc771eea0ec3f73150
+    sha1: 296c4d8370640acecf45c033dec4922fd25e408b
+    sha256: 4d90e2e555d93cddf1c77c01a2bb432d3a17b96be5e0b813200149014f4d7432
+    download: https://github.com/bvschaik/julius-support/releases/download/music/Rome4.mp3
+    install_as: mp3/Rome4.mp3
+
+  Rome5.mp3:
+    size: 6855109
+    md5: cf3fbca4fe863a6c99eba503284fc529
+    sha1: c5a00113698dcbd1f1e530c708eabbf154d14a54
+    sha256: a112196c99bd9a5b195a104e104ed78ab0ea1bc7eaa47a928eff0735fce985ca
+    download: https://github.com/bvschaik/julius-support/releases/download/music/Rome5.mp3
+    install_as: mp3/Rome5.mp3
+
+groups:
+  assets:
+    group_members: |
+      1572864   4802121396efe026d239598f42bf6f36 555/01b.555
+      1572864   b7cc2ddd891365c48597e016c6441f65 555/01w.555
+      1572864   3f1e7c4e1c473f88be4bee9cef8cdc66 555/02W.555
+      1572864   2689c927fe3f7d1a4f9ad484dd29586d 555/02b.555
+      1572864   cade16df5d267ec901bf4b0a1fcaf18f 555/03b.555
+      1572864   d0e51e17735ac2b4b5230cf9bce8d811 555/03w.555
+      1572864   0ddc077348a970b0cd503d68f2e03f6a 555/04B.555
+      1572864   870c427752e4c00171f90cc8044d7c12 555/04w.555
+      1572864   8c45fa849bd14642dba81fbf122ddbfc 555/05b.555
+      1572864   ca3b29bf1e955ff4b63b4673b6c85195 555/05w.555
+      1572864   4802121396efe026d239598f42bf6f36 555/06b.555
+      1572864   9e9ff24ea61f610e4598d3b247679cef 555/06w.555
+      1572864   16aa065f9542a5ecda1977ae5e59070c 555/07b.555
+      1572864   e75a2aa15b7481d5c6099b00d0607d65 555/07w.555
+      1572864   0a6adb36bb57ac1d943eaa941af5646b 555/08b.555
+      1572864   d543dcff054eaabeea2ebca8cbff435a 555/08w.555
+      1572864   88d860f1737c2374dfde1cb474d532a2 555/09b.555
+      1572864   097dba9da5f4025c790a956ee3a6e5c9 555/09w.555
+      1572864   7289135924db0000f41b0f833be3b63e 555/0_fired.555
+      1572864   55371c180c6974c3f50e2858cea19100 555/10b.555
+      1572864   32cbb2d6a90d2f88dd2484f18eae04a5 555/10w.555
+      1572864   ce9bd76d03280e2faa70624499e95123 555/11b.555
+      1572864   16aa065f9542a5ecda1977ae5e59070c 555/11w.555
+      1572864   bd0c9499b62a63ffe1a48b22af60845c 555/12b.555
+      1572864   64a920262579ef03d5a12f9829d09b8a 555/12w.555
+      1572864   9cbb14eec99f831d959bd92ff0f8769e 555/13b.555
+      1572864   49586b4b31ac154e955d12cb7e53be2b 555/13w.555
+      1572864   4802121396efe026d239598f42bf6f36 555/14b.555
+      1572864   cfcb2e8d6a61481b04ee6a3806cbfc2c 555/14w.555
+      1572864   8819fa781175f35e419081fbf6c8beb1 555/15b.555
+      1572864   5f6651982198822c74c5632aa87396b5 555/15w.555
+      1572864   b2ebf74abb0fe90c74191850c9f07f42 555/16b.555
+      1572864   2230a07da880a2751515644bffe5bfdb 555/16w.555
+      1572864   3a065fba019ac24abe4d0a57901af006 555/17b.555
+      1572864   e75a2aa15b7481d5c6099b00d0607d65 555/17w.555
+      1572864   207a4fc661349d4fd42487818997afd0 555/18b.555
+      1572864   83e8656f1ffe3cd8b31c73779162f12d 555/18w.555
+      1572864   f8ab6d79515669bd615b58680ec0aa5c 555/19b.555
+      1572864   5c917d3570ea2153af40cd6a2cb42ad7 555/19w.555
+      1572864   c4109d6a0d744ce3c4a25a9396210394 555/20B.555
+      1572864   d36527585af3fba09793f1f065039686 555/20w.555
+      1572864   57692b2598e897451e783d86b1eb452f Briefing1a.555
+      11953671  af67af77494ec158688ccaf78becfa32 C3.555
+      660680    3bbd7b848abe2e8181ca9bab5a3a4d79 C3.sg2
+      12040882  51066f0c7b0e116a53fe7e9747957099 C3_North.555
+      660680    a85a721d24dfe9375793f818ba4c1f63 C3_North.sg2
+      294728    613663a0485d368175c51c90cde1ff00 C3_mm.eng
+      660680    236dbb1cba047f2952a956bae44dc9f7 C3_south.sg2
+      614400    59cb653b6db17ec221f1e371d6e79b3c C3title.555
+      33        348f30a2a10c11684aa2849b54ff9a26 Caesar3.ini
+      211692    390140970ebc799242292f873f181679 Caesarea.map
+      211692    ce0f7e7efd6530723f6d13f874ff95f1 Carthago.map
+      211692    01fdd5eef43b579b9c65842cd6d4fde0 Corinthus.map
+      211692    b48fdb66db56d0764f815182cd48ea10 Cyrene.map
+      614400    7fce6ddbd47c47ecba3c05a4233cc221 Demo1.555
+      614400    7af7f2e656a67fd9fe77f27cb70e21ba Demo2.555
+      614400    2c3d76ca2f7c920d9928cb612e3cbe02 Demo3.555
+      453773    c7a29646e56505d6fdf9d4201ae494ef Etruscan.555
+      660680    cdfa3a733bacf2a0fbb9021f60aaa8cf Etruscan.sg2
+      3072000   7add3295f3cc6c2e20b18ccf2ac7a902 Europe01.555
+      1548696   d72a1c9cc2d3eca4cae678a71b1aa63f Europe02.555
+      381902    018a8a9947146f54f2d2e6f1acb9eb52 Gaul.555
+      660680    cf451a3ac692ef499cd75eb2ffcec403 Gaul.sg2
+      454920    a09247f1f7b6ebd05125c8ade4323504 Greek.555
+      660680    302f058eb3879d1cb31ebc627395989f Greek.sg2
+      211692    7e298ba3c1e3a4295690c636edf2f798 Hierosolyma.map
+      211692    15c3798a21803a14d8c2bff47f7b6664 Lindum.map
+      614400    ba2e62508c6f08d8f50c968a7846952e Load1.555
+      614400    0f9284e59de7ffb3d7083b133913d8aa Load2.555
+      614400    94cafaa58b04d0987c151e5336090f5c Load3.555
+      614400    2f5b0bff0c7bf6de931a9fcb12a315bd Load4.555
+      211692    e96117f201d77da9d8d7699510a47194 Londinium.map
+      211692    78c4894d29a85fdc8327f8966e64740e Lugdunum.map
+      1572864   8aa02eb654a0dcd75190bc4a81ebbc22 Mapback.555
+      211692    6f2ed788506be4625ab1a70f09717638 Mediolanum.map
+      297115    0096a7aea95151c92da4da901ffa5f1f North African.555
+      660680    63b853ae036e09c8bbdfde40181a8125 North African.sg2
+      403982    41f7f362c1e1406521b3eb1db3e89cba Persians.555
+      660680    edfde36f1b1d7220eeb4a7a8f0c39b9b Persians.sg2
+      424690    f3a4619f28849a231bebd4985e48ba7d Phoenician.555
+      660680    57bb96fc86b08338a902e3269d53bf4e Phoenician.sg2
+      1062466   f9f7f684ce08f6f1ce765e90c6f2042c Picture0.555
+      486820    148565ec8c3508d22261ade0a3932618 Picture1.555
+      738344    4174903c773a1eaf3c9361ad2584cb94 Picture2.555
+      937044    0e6cb7199f9a948a92401ad7d92dc421 Picture3.555
+      913284    58d55b7b71b05c8a8f21f8092bff049e Picture4.555
+      1523660   539716ff15e7b99c00f97dd403bd84ea Picture5.555
+      806400    76da820f95d09eb5b08068252ecd50a7 Picture9.555
+      1572864   921c4d108679391eb340acd9a97221ac Senate.555
+      62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico
+      211692    7304c74dbb0ead4ad3e3de8a1a0b0977 Tarraco.map
+      4000000   fb4942a60d372c4a45ce1fb8b5b36bc2 The_empire.555
+      211692    fa457546eeae3f20c18a6a8f987192a5 Toletum.map
+      211692    57d5accbe93188160083b729963a7210 Valentia.map
+      547250    81f6ab25f56b0c80e793a50b09b56e54 bigpeople.555
+      513280    86731adaba0515e22fc81f562b995057 c3.emp
+      141672    f0c8233723bf889d1a9b3a34c7ba142a c3.eng
+      560       0173bc6ba7c934b095d7dffdc7317a0e c3.inf
+      513280    f0162be6d999fdcfebeb23747168d7e0 c32.emp
+      11904724  b5e958163ce60d7a817e0f8ff377561e c3_South.555
+      9375      0e2ef9aa3d299d31363c930bfbcca14d c3_model.txt
+      48        c92a4b3a273359e383a8ca38d2fdc9d2 c3map.inf
+      863775    165f701b104491c43b4d7edec65200dd carthage.555
+      660680    f3c314f5131a21fc573c48aff854fdd7 carthage.sg2
+      877042    9ef22d66813e856809f47bff1a72f86f celts.555
+      660680    604bf5ea25ca32a63e9d11a85d985d7f celts.sg2
+      1572864   c7468be04bea9b8833732dd5f0bf9cc2 ckit.555
+      727830    aac9bf2ea2a4b67c1cd965be1a136291 egyptians.555
+      660680    af6d911e312fd03635038bedcf561bb7 egyptians.sg2
+      677199    287b783c575b8f7376150c996a06c43a goths.555
+      660680    ea91bd3d296936cc314a53f1a0edefc9 goths.sg2
+      7398      f36fe65c04efc26524215b614d50136d gpl.ico
+      64        944c9e1fb38aaa53338260e16d521f83 language.inf
+      # Overridden by editor assets
+      #277020    e8ce4053da68322ae9654a5d3c236a00 map_panels.555
+      1614017   906fb26223ab224c4a4569b388d14fec mission1.pak
+      1100642   1e2feb4770f416a9eb95da8d62e7fbf2 panelwindows.555
+      1572864   a4bf16edade59d0213333dc2d08274de scoreb.555
+      3862704   df17d9969c52d4543b9b175f0d9de30b smk/1ST_GLAD.SMK
+      11588728  cca4d6db861e317ee8f89c8b4d9bde84 smk/1st_Chariot.smk
+      3221072   75a3c2287bdf48d88012bd5af867f288 smk/ARMY_WIN.SMK
+      3358284   09ebe3c7a5a6a18bad54d37cc3056df7 smk/Army_Lose.smk
+      4682500   ce5815a342454b02e5708c4965c04efc smk/CREDITS.SMK
+      4244104   8468f4038eada93c0a1f1ae37df10270 smk/Emmigrate.smk
+      3488508   d31840b53fc0f65f03db1e817897e4f3 smk/Emp_2nd_chance.smk
+      885076    37c988d221280afa052f3934ec469680 smk/Emp_angry.smk
+      2354396   8dd5ca6be3ad6b562ada5ad9eba7c355 smk/Emp_displeased.smk
+      1112348   bc5ad53f589e200501db7c3afbccd219 smk/Emp_send_army.smk
+      2922808   45a57e6bc93f2e8053779156c110c208 smk/Empire_Contract.smk
+      4234692   f38917601290216574c63b9fadeb9a3c smk/Empire_Expand.smk
+      4033456   18933c7578c59e599483b9ded45e4ca8 smk/Festival2_chariot.smk
+      1188672   890775e6caf7b1906b7288731d0034a3 smk/Festival3_Glad.smk
+      3265312   3e822c708c9d02cd47ea4191cd88382a smk/GOD_MARS.SMK
+      3998236   deb0539719bf7f3dd018e4223775cf0a smk/Glad_revolt.smk
+      5458600   7d431402771d5c0ed0e5ae450f41d436 smk/God_Ceres.smk
+      2387436   b5447248fabd786a6f381b5a57c73db7 smk/God_Mercury.smk
+      6524820   b414c880521f6448d00b84bb2a5661e4 smk/God_Neptune.smk
+      4125124   89156bd575f346046c882fd83162b71c smk/God_Venus.smk
+      785608    b51e79509bcbaed557ffc7f609d0c941 smk/Logo.smk
+      9808008   b49aa7677ce7256708a9b19867baf5ef smk/Lose_game.smk
+      2366528   3a491dc523232ab67f64fab6eb479999 smk/Mugging.smk
+      4163264   040dd95a45e6bf8298c2e4305be89a6f smk/Population1.smk
+      4221548   094f3088067a8a482ef43b6ddbf6fdf5 smk/Population2.smk
+      3562360   3b486c28048f2a4af8b9ee0099373b4e smk/Population3.smk
+      3180748   e43abeaf385489f71c87d23bb28bfe97 smk/QUAKE.SMK
+      4362232   f01bbfe07482de425ab30fe03b789436 smk/RIOT.SMK
+      3661320   768dd8f16e503455a8aff68b9664624b smk/SICK.SMK
+      2623444   fe2436277e42f8c1ae5af1e76a91cc62 smk/SPY_ARMY.SMK
+      2213020   2e25a3bacd37323fb6d9124defbb27ff smk/SPY_RIOT.SMK
+      2664772   b0694243044747e0a7da15b1e1cf9d82 smk/Spy_Barbarian.smk
+      2705836   7f8cefdfb57b96492ad92b7833207505 smk/Urgent_message1.smk
+      2585444   428c15514da23c35f35e7508bd0f026f smk/Urgent_message2.smk
+      4709156   6a541061526b47104fbfef116feccabc smk/Victory_Balcony.smk
+      4733520   33a3aa278f3ba89bd42bf521ef4ac7bd smk/Victory_Senate.smk
+      14089568  a070dbf4fe2127746f5777f554fb81bf smk/WIN_GAME.SMK
+      2060060   9b6f74c5eac922b3da4c95e8a9e28e02 smk/city_Fire.smk
+      3679700   fcd89fff275ae6e5c0ceb4ace6a33912 smk/festival1_feast.smk
+      60526420  9c4faf464441571b580020568d729805 smk/intro.smk
+      766       cdd269ad6632f5846b4b105efba01832 swat.ico
+      614400    8cc7f14bd74558c19f39b53603be1e20 title.555
+      831608    f24b39cf89a18aae2f6634383594a49e wavs/01B.WAV
+      391288    96f8c2d24fe894f0ea60b3dccfb59e78 wavs/01W.WAV
+      1144952   17a00c81f9cc90f0823b83a5751a6f25 wavs/02B.WAV
+      469112    91ad6a0d865dd650db7ed5aab520b152 wavs/02W.WAV
+      3481720   a0cbc4225fb3847a5c8ef34bed838ea6 wavs/03B.WAV
+      507000    096a74e8b2cfdfd82dbf33445eeceb37 wavs/03W.WAV
+      5078648   2a637bbd494ee45142e13accf9bc720d wavs/04B.WAV
+      390264    34a4e73970fe91573339ba0d64cbe11b wavs/04W.WAV
+      2003064   790c26a422c40f16c263f4da70b38ce4 wavs/05B.WAV
+      390264    510f4c0d5bcaa8e4b27f324760081511 wavs/05W.WAV
+      1857656   e27026a563f7d1155aea24980f899a67 wavs/06B.WAV
+      427128    47038b6ea2c2618fbc690112608f295e wavs/06W.WAV
+      2797688   e1115d5ed0f4a8320fa239df524de91e wavs/07B.WAV
+      349304    8b4cafdfa9be9da887abb81fbc3818a9 wavs/07W.WAV
+      1852024   214901562347060c76a84209a7d84dbd wavs/08B.WAV
+      429176    ecfe1105730a25e3e4bbe9be42317f86 wavs/08W.WAV
+      2508920   20d3c21e44cfeab6d008795a68771b53 wavs/09B.WAV
+      302200    55c69de439040a3af40572b82e1ecfb8 wavs/09W.WAV
+      4516984   05b7815c316a51481a79d82701331de4 wavs/10B.WAV
+      353400    4b17a264d5c3f940bedda5e8a267875a wavs/10W.WAV
+      1859448   e6f92029096c91474fa8557041cb7954 wavs/11B.WAV
+      389240    14677fb1c159f444f93784fb1a495363 wavs/11W.WAV
+      1359992   4a05163d17b5c0db215200341b65ac3d wavs/12B.WAV
+      391288    e389da77f80d5dcd6766f1b5882f136a wavs/12W.WAV
+      1360672   0a9c702017ac7a9e190476698b2851b0 wavs/13B.WAV
+      389240    60f2654b868a54d3ede78157cfd40840 wavs/13W.WAV
+      1310336   615379f6af2123946fb9d40907194b3b wavs/14B.WAV
+      304248    ef1d9b3126318181f03f1f1e6d027c7a wavs/14W.WAV
+      2334840   80df79be65bf2d329d2d5c332120efa1 wavs/15B.WAV
+      390264    7bdd62e1aacd38ec9f9e6b213179a3c7 wavs/15W.WAV
+      958584    fefa740fdb815033d076f46b04a344a1 wavs/16B.WAV
+      391288    5f4aedde4cc0d3320e4730777057ccd8 wavs/16W.WAV
+      1477320   52a39c5a3333bfb532629d0f6a569632 wavs/17B.WAV
+      391288    e2cd98451b0cc00f2e4683c2538655dc wavs/17W.WAV
+      1562104   d8e810efdf6fe544f297b1ca1ff87e1d wavs/18B.WAV
+      390264    eead64f8fed23fb256aefe750361a295 wavs/18W.WAV
+      2502776   0dfb2986ca10751e2d5ffd6a8be96dc8 wavs/19B.WAV
+      1401208   944f39cdbf5e42533a62fc8db6be536e wavs/19W.WAV
+      1714048   74642cc327b285ec8871cd8511fdc678 wavs/20B.WAV
+      1548018   87c3fbc3a1d87692bea8dd4633bf2137 wavs/20W.WAV
+      42366     d165edb48ff2aee647d9347337ae22a7 wavs/ACADEMY.WAV
+      67064     5662bf11274084f338b8ff220b7fbb42 wavs/AQUADUCT.WAV
+      8260      2d90e58680b3babe84602dfb6ceb58cc wavs/ARROW.WAV
+      103664    1d9598ca41b3b75c84f058c1450a09f9 wavs/ART_PIT.WAV
+      9000      003f9a615cfa7825b8a91e940d3033db wavs/AXE.WAV
+      113656    b9089769cd94c5c4a750d519f3cfbb4d wavs/Army_war_cry.wav
+      30868     09992f906426df308bf8ae829f0f801b wavs/BALLISTA.WAV
+      26296     e0920b13de6d7efa5395c94572c1533b wavs/BARBER.WAV
+      74872     e402879ce49521e94d147e2686a057e4 wavs/BARRACKS.WAV
+      88178     c7821f4e6d5110837cef652adbac7324 wavs/BATHS.WAV
+      8408      e31f688985601cbb934ffc9bff51182b wavs/BUILD1.WAV
+      33112     4d1ba29cb0a5e2499077e31faa307d7c wavs/CAMEL1.WAV
+      46744     415523c735708d7b793a6fa7ca9a5349 wavs/CAMEL2.WAV
+      116856    9425a653cfdcc38c2b9c3a74a75ffde1 wavs/CHAR_PIT.WAV
+      84472     6f88108dfbc34278aec9b58229788b9d wavs/CLAY.WAV
+      76844     7562fa1496bd7fe2aae344a553f15417 wavs/CLAY_PIT.WAV
+      25592     b6227a84311e82d212b1119d0057ea19 wavs/CLINIC.WAV
+      9320      07c6b67f5067c21843b8b2d77051e3ad wavs/CLUB.WAV
+      52600     48880e9e00a749bd965b07ede16d6901 wavs/COHORT.WAV
+      52600     48880e9e00a749bd965b07ede16d6901 wavs/COHORT1.WAV
+      38840     c7963129a03ac35e9b58e05cac02c6a9 wavs/COHORT2.WAV
+      65306     eba841a0f6ae736f5737eefd8a4f4340 wavs/COHORT3.WAV
+      60536     d466e893c29b50df291e9c80a0937e68 wavs/COHORT4.WAV
+      51424     4c48dea33da10c302fe18d6b636b0207 wavs/COHORT5.WAV
+      9980      353caba24e8132a8a74c0ec92a6b4d3c wavs/COIN.WAV
+      8791776   337f0ebe33416825007a2b705f3f5e43 wavs/Combat_Long.wav
+      2604928   6bd66127cb860d3a50688a8136358bfa wavs/Combat_Short.wav
+      21890     bdb93c6fb3c8a4e91eaaec11f9b1a16a wavs/DIE1.WAV
+      12952     c058a5a10c43d4e2988b5cb03f9c7855 wavs/DIE10.WAV
+      15608     534210041c6edc554b396b74fa751d5a wavs/DIE11.WAV
+      29100     b157edddc2abaacc3f27f154592c4e05 wavs/DIE2.WAV
+      18988     856292c87265a47055bc79755e1ff1d5 wavs/DIE3.WAV
+      18988     b83a874bc9a76a267eb241ba01b837a3 wavs/DIE4.WAV
+      19288     5e4b1176f60a91cc4fcd4ca9fb6577be wavs/DIE5.WAV
+      13752     88455d80ec8c337d7e88b806c417db7f wavs/DIE6.WAV
+      22456     2db53c54c6ba265a9bccaf2a7d7964c4 wavs/DIE7.WAV
+      12440     e89584e8c6f264bd6577e0d383211eaa wavs/DIE8.WAV
+      14136     48f597166d828f5cefe480e0763643d2 wavs/DIE9.WAV
+      92280     9dd472c8fbe18314eb9ea1a1da3bdd05 wavs/DOCK.WAV
+      71416     308e9ed96ca18e9fe765a305e5315dc3 wavs/DOCK1.WAV
+      61664     41ed4b31ab200f40a353ae9beb2fd7e7 wavs/DOCK2.WAV
+      163144    370e1023d85bbbf8e27d7c9e59697205 wavs/DRUMS.WAV
+      31928     9cb4009ff85ce119ec6b2d4ebd6bd07d wavs/ELEPHANT.WAV
+      35128     8fd1fad8d13974b53275ef95b0f8cdd4 wavs/EXPLO1.WAV
+      35960     0afcb86c32bc03679ff30bbcd98bcb0e wavs/EXPLOD1.WAV
+      34040     6763f7818dab9ce30ee15890ceb796da wavs/Empty_land1.wav
+      28536     080b8e4f521aae52d13d1f3a4261379b wavs/Empty_land2.wav
+      64376     4e14bb1f1404a51d1f8cfccdf834c794 wavs/Empty_land3.wav
+      44920     091ae54577eb509c587dd9d467eae6f5 wavs/Empty_land4.wav
+      56950     6e3b1542dbc5fecedd292541909de18a wavs/FANFARE.WAV
+      70518     999de44f4dcf37b5922b0f79c5bdd7ae wavs/FANFARE2.WAV
+      84856     e94553ad0420c75aa14648618d7bbb8d wavs/FORT.WAV
+      84856     e94553ad0420c75aa14648618d7bbb8d wavs/FORT1.WAV
+      95460     d998e7a00bd86f305439657bc37da1f6 wavs/FORT2.WAV
+      83960     5ed68c508dd54253cd549afa78f951b6 wavs/FORT3.WAV
+      71648     b29be9c3900488340938b2737171ad0b wavs/FORT4.WAV
+      67036     947237dfbf427a602bae0f4ea358a9b9 wavs/FORUM.WAV
+      79232     852251c802a699efcfc2b7d844e2f4ab wavs/FOUNTAIN.WAV
+      30072     342ca134447e4eb902a97b060ae4683c wavs/Fire_splash.wav
+      34040     86802dec9836e96cacbc5c56742eb107 wavs/GARDENS1.WAV
+      28536     f453f994495d1cdac9cbf12eea1492a9 wavs/GARDENS2.WAV
+      64376     1be9ba96046ae2383b995a9bb7051376 wavs/GARDENS3.WAV
+      44920     29654f5427295934e5dc4f01a1fed664 wavs/GARDENS4.WAV
+      57596     55a6d41203f41161552ddc99616512ae wavs/GLAD_PIT.WAV
+      72928     003202012a6fc016fc31b3473b2b78ec wavs/GRANARY.WAV
+      53114     4a8bbec47066eaa27a5d2225902a745a wavs/GRANARY1.WAV
+      60152     ad40096fc3fac3b0aef980a592eb83d6 wavs/GRANARY2.WAV
+      40476     259ffe853971c9d35160baf981c4fcc6 wavs/HORN1.WAV
+      47816     5e140a4a7da39409cafaf4e9f0097f75 wavs/HORN2.WAV
+      46410     86aa4b1c0935a5c0728e9f1b12311df3 wavs/HORN3.WAV
+      47816     5e140a4a7da39409cafaf4e9f0097f75 wavs/HORN4.WAV
+      30520     4c90429e16de61ba7a1608a2ed2a2e32 wavs/HORSE.WAV
+      54904     4f0c15ef0eedc3e16c16461675d60e90 wavs/HORSE2.WAV
+      109024    81f9e180e52010fda9492e3b46ffe3c6 wavs/HOSPITAL.WAV
+      119512    d785b2b845b1fc52902de5ca80a3c2e2 wavs/HOUSING.WAV
+      3530      d8113a7d30f654489c7fe4e7ad0daf68 wavs/ICON1.WAV
+      5194      359631303e1fb210c4d228455b8a4028 wavs/JAVELIN.WAV
+      58616     49ee400494881c3195b0a8283c96c56e wavs/LIBRARY.WAV
+      21448     01b83e1b2641edea9792c2eb3217bfda wavs/LION_DIE.WAV
+      64568     c8c36a65d28452d09bd548cf7315a3bb wavs/LION_PIT.WAV
+      48504     f54acda684e881e48b4b39e1d84186d3 wavs/MARCHING.WAV
+      80228     5d33cf5c58351386f6597d3b64d93fe7 wavs/MARKET.WAV
+      80228     03a9a90f8c7062465f9f3c8c23c866c2 wavs/MARKET1.WAV
+      118752    6cb3fe48381b3021e4edfa0c92c10ea1 wavs/MARKET2.WAV
+      104568    0129e06cb420d4195cdaeebee45e37b4 wavs/MARKET3.WAV
+      67704     40594ae87684f12a0b963a2a465acafc wavs/MARKET4.WAV
+      68216     10de80cc3ff3465d579ba006475c5cc8 wavs/MIL_ACAD.WAV
+      71032     0ce9ee24ffb25c519478d094f57283e8 wavs/MINE.WAV
+      54624     05324e479fee9832592b9552cb0f42e7 wavs/ORACLE.WAV
+      117880    14a3f10712ce93d8c995175921ae5d0c wavs/PALACE.WAV
+      12598     53a6c85956e196825d4d6196dbfb22a8 wavs/PANEL1.WAV
+      10826     5f77fef5ec8b581a0ce4eb02346869d4 wavs/PANEL2.WAV
+      19062     1980897c23c83587514a1ba7d51c3b17 wavs/PANEL3.WAV
+      89080     dcaa3a58ea85453c73c307e72fd16437 wavs/PARK.WAV
+      83064     2628c08b475fa011b81aa24abfe090e3 wavs/QUARRY.WAV
+      106976    2f1b0edec38f1711cbdcc084af2d74f7 wavs/RESEVOIR.WAV
+      67064     ef3ec903f51d9f1f1f1268ee8b569bb7 wavs/RIVER.WAV
+      11049952  147fbcabeb6e73dd4610ed86e8e2bc57 wavs/ROME1.WAV
+      15764242  a40fb23c4d1dc3346a92834181684987 wavs/ROME2.WAV
+      17296118  7cce75761ead5a5857d9041da991a9d0 wavs/ROME3.WAV
+      16049954  304e92df3ec2e8193f1cce1091bf2b3e wavs/ROME4.WAV
+      18982282  82cf83160ce16793dd35a8be27c9abd2 wavs/ROME5.WAV
+      50916     45ce8b077d8c61d42d1e997c76436a9b wavs/RUIN.WAV
+      110968    1c238fb341e6bc9fc794237c1b1eca6d wavs/SCHOOL.WAV
+      62712     5201115fb7a555fc338f4cc14ebae6a6 wavs/SENATE.WAV
+      2262826   bce7790a38923f8b033f1382a028d52f wavs/SETUP.WAV
+      92896     04aa4b649f45d93dfc3fe9527fdc6370 wavs/SHIPYARD.WAV
+      84320     bbec1cabf1a163298e41a81270513b01 wavs/STATUE.WAV
+      18482     4248b180e538000220fab7f6f1259e0f wavs/SWORD.WAV
+      69752     dbff6904a78010b20a8e996a93c727d3 wavs/TEMP_WAR.WAV
+      95088     db484af2a9c18888060730dc93af090c wavs/THEATRE.WAV
+      125432    20c3cc7c87dcdd44d5364ad4e2d97493 wavs/TIMBER.WAV
+      53880     d3c152b605f568be03ac2225500ac435 wavs/TOWER.WAV
+      53880     d3c152b605f568be03ac2225500ac435 wavs/TOWER1.WAV
+      86520     9c003f0fcdc4f8531e210e0e0b905456 wavs/TOWER2.WAV
+      97816     c09f87fd28c4f24de7b6fa0d4ac5d5a2 wavs/TOWER3.WAV
+      65016     fca07b5ddd9c41e610832fdb9ddf6d5f wavs/TOWER4.WAV
+      65656     3a04d7ee4f4c2cbdb157f4ccd8065e50 wavs/VEG_FARM.WAV
+      61156     373ca7d2730c3bad606fcca16aa1a5c6 wavs/VIGILS_NEEDJOB1.wav
+      83854     be6719201c48fb07fe09c628e9ed2ef0 wavs/VIGILS_NOFUN1.wav
+      49842     6ddd92a026b4c52559b004207c08e1e1 wavs/VIGILS_NOJOB1.wav
+      85648     a76b4b488e6e5ee514ce0a90de14ffe5 wavs/VIGILS_STARV1.wav
+      68652     09d038dcb88c0a236989570fac0a0062 wavs/VIGILS_relig1.wav
+      97760     c3336fb887c386590ea3987237ae36d0 wavs/WELL.WAV
+      113376    afc877abde09797169828f0f318aff8f wavs/WHARF.WAV
+      61560     01ca86b9235d35f6cc18e48ef9cfb4d5 wavs/WHARF1.WAV
+      71416     0a58f4b16986cbae6f5b4d5044071037 wavs/WHARF2.WAV
+      68704     1c4019a9fbcd7082238fced347068997 wavs/WHEAT.WAV
+      17912     0e3c0be225703d71fa44a239f15ac573 wavs/WOLF_DIE.WAV
+      2821918   eea6616891f1f7248976f60fa64469e5 wavs/WinAssignment.wav
+      51842     7ad926a6e441be2591e466001dcd8865 wavs/actors_great1.wav
+      72118     f4a00fcccec6e07e9d9862664aa3178b wavs/actors_great2.wav
+      70188     133a14bd8f9a33c3660420c64ad0c905 wavs/actors_needjob1.wav
+      153262    9ae647ed3071016fa0c801bcb638c0c4 wavs/actors_nofun1.wav
+      124204    07a119a60354c30016290e5266068745 wavs/actors_nojob1.wav
+      122140    15991460da50ff501261a3b35ed0785b wavs/actors_relig1.wav
+      88620     df0756755c818b28a9fb887be557f774 wavs/actors_starv1.wav
+      204398    387883a26cbce9bf8ded0346725e85d5 wavs/ampitheatre.wav
+      8376      2a925c487fc87615640500e9190987e3 wavs/arrow_hit.wav
+      14936     b234d83f8b154038b3a6a78879359e13 wavs/ballista_hit_ground.wav
+      10888     9f5a49b5fdde4fd9df840b172a7135ed wavs/ballista_hit_person.wav
+      12642     00d3aff62624d4cfb579c7c7611c10d1 wavs/ballista_hit_person2.wav
+      94840     b2797545d1bdb76b776f9fe02be51b05 wavs/barbarian_war_cry.wav
+      108026    d6ba1ae4eb17a2be12c38fc0838a5be7 wavs/barber_great1.wav
+      87852     6a81f522cc55ff81e7c452f7287879a2 wavs/barber_great2.wav
+      46892     5405c1685a6058255c6f90035aeb53f2 wavs/barber_needjob1.wav
+      157510    9d563158e7e8e9401a968e089e3e7747 wavs/barber_nofun1.wav
+      85554     e5e5a5d1a53fc553f728dfccece069fc wavs/barber_nojob1.wav
+      94252     7cd7058fd04abe826f248f8cd7a9a549 wavs/barber_relig1.wav
+      109868    fd50cfeb95ee3a2ea65750d40f228dba wavs/barber_starv1.wav
+      57922     b13d5e713e5758af19342fb3ed8b5fca wavs/bather_great1.wav
+      74484     addcdac1dcb763b7c3c2f6a5944c2def wavs/bather_great2.wav
+      66454     b1ec958b472b663038891a9314175a40 wavs/bather_needjob1.wav
+      72020     b9549f355a251b7b441f590690e026fe wavs/bather_nofun1.wav
+      85376     73b679536bee43634257a56836bc8315 wavs/bather_nojob1.wav
+      68310     c7850461977f99c8afa3037a7f7068ea wavs/bather_relig1.wav
+      121048    9ab5f179c4a2ba0857108ee02c699c2b wavs/bather_starv1.wav
+      73132     20208560b8a372955195bc378177cafb wavs/boats_exact1.wav
+      74028     c3697c34e6376fbb0d249fff27d8766d wavs/boats_exact2.wav
+      175148    b1293099999cad008090090077743da6 wavs/boats_exact3.wav
+      88108     e0b31c5b7670d55fc54f10fe463a96f8 wavs/boats_exact4.wav
+      157484    da7954ed23bdb1b4dee46ecbb9f34985 wavs/boats_exact5.wav
+      50916     baa742b39900bcd2470d7747e1458ba7 wavs/burning_ruin.wav
+      44332     ef7e150dddd0c049b7887fdd3d93b43d wavs/charot_great1.wav
+      43500     3727726fe86eccb3ed202dbe73a32666 wavs/charot_great2.wav
+      55724     aefda15b9b4eb16cf0496d45e1fd90fd wavs/charot_needjob1.wav
+      120876    7151d76f848213c22e9cb93bb3280efe wavs/charot_nofun1.wav
+      64744     eebe09e1697a2aab38ac5d0730f28524 wavs/charot_nojob1.wav
+      74412     1ff0132fcfce211ad2c4e563461c302a wavs/charot_relig1.wav
+      72106     e1ad63650b976cbacdd53988715e2902 wavs/charot_starv1.wav
+      177162    7bd735dae4a0e85d46c842b388b20790 wavs/colloseum.wav
+      112112    3e79d0095450302a79b08e28cbc5ba26 wavs/crtpsh_exact1.wav
+      65964     b07d09a06df5e1190eea98a35dfea88e wavs/crtpsh_exact2.wav
+      88108     6ba34b185f6eb701c14b3dddf75d227e wavs/crtpsh_exact3.wav
+      61680     e6aa0431935fa15c236d4b355036c487 wavs/crtpsh_great1.wav
+      136504    acfe093ffe47bb04b4abb3bcb320eea6 wavs/crtpsh_great2.wav
+      82604     900d78b392b6f1ef9943cee0a5ee597c wavs/crtpsh_needjob1.wav
+      93996     a384a1e31121d33fcbf888f397b2144d wavs/crtpsh_nofun1.wav
+      112940    be7d17c62dabc58ea5488f06f514f2dd wavs/crtpsh_nojob1.wav
+      100652    c8cce936d6c25e95d83e8429abecda37 wavs/crtpsh_relig1.wav
+      131372    42978524003d0827a39e6ed15b8c5a93 wavs/crtpsh_starv1.wav
+      45228     c3ca301546c20a539e5ccdc84e264fe3 wavs/doctor_great1.wav
+      47128     f1eaca4905c743309de244a2462113a1 wavs/doctor_great2.wav
+      75418     a6f213cff093c92b56f3260fa2a592be wavs/doctor_needjob1.wav
+      126456    4b707229b3bc08236a84a9e903a8f507 wavs/doctor_nofun1.wav
+      83730     576133995eec6e13e53342e62eb135db wavs/doctor_nojob1.wav
+      108588    3dc1756b6c68e65059a7c88170c51687 wavs/doctor_relig1.wav
+      81246     3883b9ca9aa0dd18d811e8345bf0975a wavs/doctor_starv1.wav
+      121644    98882091d619591f33d74f6eb667e0ad wavs/donkey_exact1.wav
+      95020     c4bd5bedb5b5ef6ed1b19ba8f0caa401 wavs/donkey_exact2.wav
+      84268     b8107301db7db52e9390855c787ca25b wavs/donkey_exact3.wav
+      74924     0510ff7597907a8cb8d42405317ff6eb wavs/donkey_exact4.wav
+      143294    afaadbc0075c6fae081913ee1f8e4db1 wavs/donkey_exact5.wav
+      40248     cc2e2007972e9a2b33a5a266c4acdf5d wavs/elephant_die.wav
+      33272     877440fb08d6e509ab0bb9fe10d7d49c wavs/elephant_hit.wav
+      33272     fbbafc7ffa07cb14a650de6ea488a707 wavs/elephant_hit2.wav
+      63916     0f81109bdd5b14428b62c288ff92149c wavs/emigrate_exact1.wav
+      84268     64d5e2e5d461c42dee1193c80af0d136 wavs/emigrate_exact2.wav
+      85164     214b5a25639d5980726a041cce99c61d wavs/emigrate_exact3.wav
+      86188     4fe2cdc2c4457e11b9fa5b58a668d914 wavs/emigrate_exact4.wav
+      97760     8f696bc6bf28a979045a259ba56d4175 wavs/empty_land.wav
+      98528     9841fdffb596ea48961c45d0c48a8119 wavs/engine_exact1.wav
+      77022     16b31bb5fcf6e1058ecadac693a17b3e wavs/engine_exact2.wav
+      57664     810bcbc2fb7098fc3ff02f462bd04207 wavs/engine_great1.wav
+      68652     80e3203e0bc943bf59fdfebbc0e7f474 wavs/engine_great2.wav
+      79398     8acbf5151bc45252cb8c9eb4d2f39bd0 wavs/engine_needjob1.wav
+      167104    8deecd65542b5c73bc70742edff7b4dd wavs/engine_nofun1.wav
+      61740     79dbe094d9177a62cf2602423909df40 wavs/engine_nojob1.wav
+      100440    a75d855a9b273f3f9c3c0910062675c2 wavs/engine_relig1.wav
+      70526     56093a039da866ade367ea962482fa7a wavs/engine_starv1.wav
+      44978     bb9a720c6ab4956001d42bd9323ec025 wavs/fanfare_nu1.wav
+      78056     9d2e5b908da6cc6d32b7414e1f5b106c wavs/fanfare_nu2.wav
+      91388     001a5cb482ff4d15bb2db9bc9c8e93e4 wavs/fanfare_nu3.wav
+      64368     412ee0d91ca5377c74b61f3fc736da9f wavs/fanfare_nu4.wav
+      64368     652dfa6ba44f8a727be1593fc4b7cde7 wavs/fanfare_nu5.wav
+      57720     1b30100e770ecb43f7341715c677f8b9 wavs/figs_farm.wav
+      15352     fba38d4b38ce97a1514c5f318ac4954e wavs/formation_shield.wav
+      76588     b8eb7c07296c4828c0472a00f86266f0 wavs/furn_workshop.wav
+      51448     43dde74ce367e059131bc484dc6d4c1b wavs/furniture_workshop.wav
+      102716    465552ca07f20adf3576ede838657030 wavs/gladtr_exact1.wav
+      85336     670033046fc456dc7aa0d0f5f70a882f wavs/gladtr_great1.wav
+      125228    fcc54653c6fd66437873bb4da42ed45c wavs/gladtr_great2.wav
+      104492    04dce7fbb8efa81a209ff6332646a0cf wavs/gladtr_needjob1.wav
+      197146    d37271527503dd1a70c4add4a12a5bd1 wavs/gladtr_nofun1.wav
+      92076     547ab6e7887d5f347683ba8a1f2388a3 wavs/gladtr_nojob1.wav
+      74540     9d9717dfdf625ee66d35f559a41e7a42 wavs/gladtr_relig1.wav
+      50988     22478e7a682347434c35f7c7043c8afb wavs/gladtr_starv1.wav
+      117880    b75ba892d7f18ff6465cbd6d9ad6533b wavs/gov_palace.wav
+      86188     32eecfbba876515b6f12a58f1ee2fb36 wavs/granboy_exact1.wav
+      145490    fd61e8405c7e679474b71e4e27097e5a wavs/granboy_exact2.wav
+      129324    6861580ad647c091e97a4f1aa3cef2e5 wavs/granboy_exact3.wav
+      119278    5edd7ffeddf4f3a0202570b228060fd6 wavs/hippodrome.wav
+      46572     ecb1231fb6109cc1f418787587eec7d8 wavs/homeless_exact1.wav
+      44716     53178935ba14db4cf8107e19ea957fb8 wavs/homeless_exact2.wav
+      21970     9146ff8f2c9f75669948c57d69e5e9ae wavs/horse_mov.wav
+      59512     6b5c607157bbd1c528a122436c234062 wavs/house_good1.wav
+      72008     781e2a4df8a686d5442348ad53fcde0d wavs/house_good2.wav
+      151416    f168498e053eec8b5ff986c196a0f5c1 wavs/house_good3.wav
+      108288    ad130f5d4cd4575dfcb3d96a0bf0a590 wavs/house_good4.wav
+      83830     ee451dcad2a6ac1e58b79c7a0fd3ce9a wavs/house_mid1.wav
+      78710     2a6c073f147e3d32ee32a7b1a85f4c18 wavs/house_mid2.wav
+      86904     7f6675414659272bf4eaa5082c8f1a16 wavs/house_mid3.wav
+      107976    389b058ffedbd8d4562b990949195a08 wavs/house_mid4.wav
+      77944     ca69c50d19dd0e034be80246a55cf2c5 wavs/house_poor1.wav
+      77432     6c2f309ea948a583d3b0a2813d987cff wavs/house_poor2.wav
+      87032     caa1ff00e4baa6bf952b34f7097e249d wavs/house_poor3.wav
+      68856     9e30c6e25215dd662226670dd2787084 wavs/house_poor4.wav
+      68216     132fcb639e98db15eeddd62af66d688e wavs/house_posh1.wav
+      78072     79680aafa241ebda58ecb6d1a0e23df3 wavs/house_posh2.wav
+      85368     920d5d557c0f69e4286b84e943ab197a wavs/house_posh3.wav
+      91768     3267575ce46b904d245a2591e09e9f8f wavs/house_posh4.wav
+      69112     5dc9fee24b96de5bc11d22134253904b wavs/house_slum1.wav
+      84984     d997e79d475cfd5dee7e34f4727b8420 wavs/house_slum2.wav
+      132216    c706019093d33b2ed7b5431dee6c031b wavs/house_slum3.wav
+      94840     d4ae3cb457567a1501d6bc5bd3eb48e2 wavs/house_slum4.wav
+      83244     74d1e100b35d4fc89d0153d271e2f2a8 wavs/immigrant_exact1.wav
+      83756     92e1c51db4bfc6026a9cd82d7b295256 wavs/immigrant_exact2.wav
+      67500     8282c87bf63e3209b18675c36a05c4d2 wavs/immigrant_exact3.wav
+      72562     97b39022e313104bba28bf6c43dc5904 wavs/lionTr_exact1.wav
+      57516     4b00a0477332dae198a395874781150a wavs/lionTr_exact2.wav
+      106552    c224a0c8c84f390565fc1720bef3afb9 wavs/lionTr_exact3.wav
+      99548     b7b01636ed8582c51f6c701e1a266974 wavs/lionTr_great1.wav
+      87942     c83a1f4155a3ad25a2c20414b19f3829 wavs/lionTr_great2.wav
+      108764    96d784e7917ddd0374727d65e14503ae wavs/lionTr_needjob1.wav
+      224406    e3d1aff5b788a8b4356bbf8a91d6a736 wavs/lionTr_nofun1.wav
+      36908     891188d8c15f44d1a750a2bc53346260 wavs/lionTr_nojob1.wav
+      109170    cfcc34bd3905332339a9d5d348aba00f wavs/lionTr_relig1.wav
+      111660    3b820e4805583b3bfc9101dd7729e6d5 wavs/lionTr_starv1.wav
+      27512     2d88aabb547600fdd0b3ee396ce462d7 wavs/lion_attack.wav
+      908472    cfe85ff05c706cd0cbac73b94a7dabe7 wavs/lose_game.wav
+      53304     ad282f0479c7206a072b12bf2eb7babc wavs/lumber_mill.wav
+      123870    7e4e600e58487418492eeec653cd67f3 wavs/market_exact1.wav
+      45308     69509a15893149b68fc627a76c19ff29 wavs/market_exact2.wav
+      89828     cd0239642b59bd3ca4584281b790506f wavs/market_exact3.wav
+      57922     21acdc45574109abeba7709f27a911b5 wavs/market_great1.wav
+      78892     3526e8a132e48fefc6478b179314dbb2 wavs/market_great2.wav
+      86118     d370ba392ebd40bfc9305c6fc9f1caaa wavs/market_needjob1.wav
+      92796     02a8e87682cb004a8113319df8c1c997 wavs/market_nofun1.wav
+      122476    2f03128f48a6e3b0a18f509544adc97b wavs/market_nojob1.wav
+      105410    69922f770ee42d62e63b90bfe69ab87c wavs/market_relig1.wav
+      107068    8dc972874fb581d24c6d6db01b25e13f wavs/market_starv1.wav
+      65248     596eba13620d4c6900d75429d9ababbc wavs/meat_farm.wav
+      154156    e5b9e081d6b720a21a204eafc9a43e6a wavs/mission_exact4.wav
+      150316    f54001455d53656ccb8f64e539de4910 wavs/missionary_exact1.wav
+      152620    efe0dbfe92e426a2fc7bbc2c4b638c11 wavs/missionary_exact2.wav
+      121132    20af15253e15489e5ad4c8a3e9532600 wavs/missionary_exact3.wav
+      39224     409c713d62e159ad459a9e657a0fee62 wavs/oil_workshop.wav
+      63992     a86bb1b4e1899a8609fa64c9bbf580da wavs/olives_farm.wav
+      88876     9247d06cc0c7351515417b75476cb4f4 wavs/patric_great1.wav
+      113452    552f4d29a2a088f5471496024b3d2607 wavs/patric_great2.wav
+      98348     502628f8a6a7ec8d470f76ead9e09fa2 wavs/patric_needjob1.wav
+      107820    1fe1ba7eea8dbd48b0f2c1e6237dd0fe wavs/patric_nofun1.wav
+      116780    1d46d79dcff3d5e28143aa477d650171 wavs/patric_nojob1.wav
+      97930     f2a8d80183523ff681a64c169ba3e30d wavs/patric_relig1.wav
+      126548    c4349c0364741530e447a1c561bd339a wavs/patric_starv1.wav
+      70488     1e232c9a7cf857ed04d1919354172f32 wavs/pleb_great1.wav
+      49964     338f273d5cb199a82f651a2d79d30159 wavs/pleb_great2.wav
+      61100     e060b74330bc18164faae302bd5e44b6 wavs/pleb_needjob1.wav
+      119596    bdc089e9ea8f012a4872360b65c238c3 wavs/pleb_nofun1.wav
+      73004     537ba4d43643fb5c8dc9c15641614e97 wavs/pleb_nojob1.wav
+      57260     59a8af9b65ebbd430b017273eee84222 wavs/pleb_relig1.wav
+      71724     f991196dd81dfef633c905dc11b3b3f3 wavs/pleb_starv1.wav
+      100396    43b2328b8db6e1d1be0ff45b1ecca2ba wavs/pott_workshop.wav
+      70368     8ef66618fadd84a204af776f202655c9 wavs/pottery_workshop.wav
+      66958     f8c04f5ddda39e8c103a9e52a18c6237 wavs/priest_great1.wav
+      62530     0fba3f50c590859686b20ca3ccd472fe wavs/priest_great2.wav
+      92716     9d0a46f876ad496506c23f0c0ab03a47 wavs/priest_needjob1.wav
+      151736    eea586fec017da86ba14b01ecc493f89 wavs/priest_nofun1.wav
+      83092     202cca1ad274345db96f15918c155614 wavs/priest_nojob1.wav
+      113698    2fae03dce07be2f5b831e77ca394fed3 wavs/priest_relig1.wav
+      124156    4c04e8cc456e775ecec9847e95b1c17f wavs/priest_starv1.wav
+      39636     c825c29321982512ea708d2812945d3a wavs/pupils_great1.wav
+      57766     71550b4e1a4ae6c1e57686026cc3ea09 wavs/pupils_great2.wav
+      101700    73a4fb3dd34494b672a65b19be43d433 wavs/pupils_needjob1.wav
+      103926    4ef58f0fa1448e34081467b7df37e1b4 wavs/pupils_nofun1.wav
+      73132     b2bf3df4d81d5c28185efeda056cd695 wavs/pupils_nojob1.wav
+      95764     ecc512f4c518b2f6d24fe2fe8f5e7b31 wavs/pupils_relig1.wav
+      47558     6675ab36cae7a3996d3e56f6753da484 wavs/pupils_starv1.wav
+      66424     f51712867f2e7b3a674799db66dbde1f wavs/quake_explode.wav
+      137468    8354c2c46d2d69d33913803717004e56 wavs/quake_rumble.wav
+      38636     88235e46bf346cf3256cb8b05e8af22b wavs/rioter_exact1.wav
+      133676    859edf03b2108a6975ed4327a345bfb9 wavs/rioter_exact2.wav
+      92844     d913122d3630db048b7c2f492fa8a6b9 wavs/rioter_exact3.wav
+      24702     4ae31f4c3bd39211fcb6b07b79f667c2 wavs/sheep_baa.wav
+      30008     d96229f4a3bcd96f4169ce5bc35fbf0f wavs/sheep_die.wav
+      92896     9dfeb9e9cd09654970b5e866733896fe wavs/shipyard1.wav
+      66016     aa748d17e3941c5c1ff1b6654e9807fd wavs/shipyard2.wav
+      10376     45a2f3d0cb34e99636371e919315166e wavs/spear_attack.wav
+      11286     3f9a65a98a4f325b471a0fad997e6032 wavs/sword_light.wav
+      4718      e2a51089ae6235ac0b82e44221ddae8d wavs/sword_swing.wav
+      96542     8f734b1f6aad89951a3d83e265bafc57 wavs/taxman_exact1.wav
+      171364    3a2b7ba7f38f24e817c88863e5325ec0 wavs/taxman_exact2.wav
+      97608     13980c2c0a8186a972c2ae5478106764 wavs/taxman_exact3.wav
+      58924     71d0b4aff8ca34ae0cd99e0e748f778f wavs/taxman_great1.wav
+      109170    59d1c7eb78f2bed28b07966e672a2a00 wavs/taxman_great2.wav
+      65836     7fc7f8a0d6b9575cbcf19807b997825a wavs/taxman_needjob1.wav
+      143930    6f8e6109d63cdcfcbf986f750f42c2d5 wavs/taxman_nofun1.wav
+      86188     b82d7596a6998f7112c30ca713af61f2 wavs/taxman_nojob1.wav
+      106668    5d4bb7f2e3522aa97738d2b3270ef66a wavs/taxman_relig1.wav
+      112684    1c5400df32150925ce340446950d07d2 wavs/taxman_starv1.wav
+      52198     53d5c72195674bcfb06302bb9cab7a72 wavs/teach_great1.wav
+      73354     ab71581ee389c0f02f2b59b8b62efb22 wavs/teach_great2.wav
+      68268     aec5f5cd79952bf557e8de9510d4c80f wavs/teach_needjob1.wav
+      85654     e866ffd95c99fbea50b90d2f45c55b6c wavs/teach_nofun1.wav
+      108332    839bdda4e2eb91f6b586f60b76407fc5 wavs/teach_nojob1.wav
+      92050     2fca8abf6bad4d2b5dae4c08180db0f3 wavs/teach_relig1.wav
+      81452     ddc5061ba00759c8620aefcc52af6f23 wavs/teach_starv1.wav
+      81016     175774af40cfb699dcdb3cb52c4b7e74 wavs/temp_comm.wav
+      71392     f1f189da66a76e0c5fd569790b29b716 wavs/temp_farm.wav
+      67628     1d72ecdd78985c640b625df29dfecd08 wavs/temp_love.wav
+      68268     84ca7dfb97d78a6217e07f1879773030 wavs/temp_ship.wav
+      81016     33ff1d9e1b7c1fa4ce66b89675b05c7b wavs/temple_comm.wav
+      71288     82e75e4b853cb8c3cd5c081ed15d6c3e wavs/temple_farm.wav
+      68396     1633e6ada347ca7adc2c524d2582d4e2 wavs/temple_love.wav
+      72236     3faebcd82ecd558b2af4ff78d2c466cf wavs/temple_ship.wav
+      82168     777439d515b4f0d31106515fa288875a wavs/temple_war.wav
+      54132     c54c7a3d559b3ed34db49b0635e294fd wavs/unemploy_exact1.wav
+      80812     9cffe102221b66107795bcf6f6060a9d wavs/unemploy_exact2.wav
+      47188     b3dfb94f1306476a3f04e1da5794455c wavs/vigils_exact1.wav
+      99018     99bbf3ac8d59b2ce5441d573d2ec06e7 wavs/vigils_exact10.wav
+      58536     509bc74952b2d4bf9ce2da6d2cfa7fcf wavs/vigils_exact2.wav
+      46898     a631f262399eb4d105bc6f8e84ea2c45 wavs/vigils_exact3.wav
+      37542     a1efdb587bb9f9a9341bbe6507ed96e3 wavs/vigils_exact4.wav
+      61086     df3a2bfef5d5469eee1de7825dc80601 wavs/vigils_exact5.wav
+      75910     0a976fcfa625b6c00efe6dfb67a320af wavs/vigils_exact6.wav
+      48442     68cf33f70b41a8c880c1382a317050fb wavs/vigils_exact7.wav
+      48556     eeb7e8065e53d594fc3a5c9c353b7f2e wavs/vigils_exact8.wav
+      79488     237f5297b96a6bf532dfc71f326cf233 wavs/vigils_exact9.wav
+      50680     db75a4a9040e2ffbfa751ab0aa152f3f wavs/vigils_great1.wav
+      52426     73f7128c9d0326d13cbdd8d14ac9912d wavs/vigils_great2.wav
+      65656     a4e76bfb8465418c68c6251b34d83e7c wavs/vines_farm.wav
+      31566     ac1f6bd5221750ecc82cf45933eeff15 wavs/wallguard_exact1.wav
+      32764     0164835fae28c734228c99f3b6a4e35a wavs/wallguard_exact2.wav
+      47128     a9684da8a1e49f8f5057abe580aa4410 wavs/wallguard_exact3.wav
+      51170     0ccd69c4889085a39037a99d037da336 wavs/wallguard_exact4.wav
+      106180    50a53ea5400fbcc2f8fce3a48db18426 wavs/wallguard_exact5.wav
+      41044     d3196bf97afa049e6c355fef88ebd687 wavs/wallguard_great1.wav
+      135768    06dc8819202ef377a0d2b938055f0e2e wavs/wallguard_great2.wav
+      44780     ada936eb39151bd6de55fcda32f428f4 wavs/wallguard_needjob1.wav
+      109492    30ae9a06e83e6603dfa9b26d6476a13f wavs/wallguard_nofun1.wav
+      93412     10baa5ca393ee97b1e3664af84749809 wavs/wallguard_nojob1.wav
+      60738     6a64d6780e8ae1be6bac322ba9c97ea0 wavs/wallguard_relig1.wav
+      65068     a502751fc3aa68d476b433a0411b0cf1 wavs/wallguard_starv1.wav
+      46968     7db988ff24331d099a6e0beb6661dd4d wavs/warehouse.wav
+      115756    80c16b30670c9cebc6e1579f39603b07 wavs/warehouse1.wav
+      69880     77c137e4647215dfa5b28d420d153321 wavs/warehouse2.wav
+      46168     1d6a5024881069d600a0da4a97a3edd6 wavs/weap_workshop.wav
+      110456    170d4a5a116174da963cd182bbc0c11a wavs/weapons_workshop.wav
+      114296    eeeb1d3e1933e1e9439816356efc0f48 wavs/wheat_farm.wav
+      71288     88e9d6b0203e356d484cea1c379f27f0 wavs/wine_workshop.wav
+      20728     a0cde8406298d949bf839249e73c834b wavs/wolf_attack.wav
+      18488     70a0ce5517323450949fa06b61df23f8 wavs/wolf_attack2.wav
+      25656     558452f448054bcfc89e26019411b323 wavs/wolf_attack3.wav
+      29752     5ca66e44234e6f37218d3a8f3983606c wavs/wolf_attack4.wav
+      29816     6c9ddf5d0398ce67aabc56d7559c61dc wavs/wolf_attack5.wav
+      73184     718f0e9c9e7bd757f1a0a69eea9f855a wavs/wolf_howl.wav
+      17336     34c64924da9a4b5f12f6400b773f3403 wavs/zebra_die.wav
+
+  documentation:
+    doc: true
+    group_members: |
+      4748690   cdc9e0a542ccd11d86857dd76864ab88 Manual.pdf
+      37256     ccdcbd56e9209a6084d59fc054d651bc Readme.txt
+      681280    51078df57fa97d6f5317d4b60fba2de9 Reference_Card.pdf
+
+  licenses:
+    group_members: |
+      15869     fb7944f2e72addcbbc4ebbc79958b2f8 EULA.txt
+      7505      3ca819220a3269e314c601a2333501f7 GOG_EULA.txt
+    license: true
+
+  editor assets:
+    group_members: |
+      4147397   1710e643c7a75f5f8f3e09bec2e094a7 C3map.555
+      660680    59455aaca6685cd662deb8dd27ae7877 C3map.sg2
+      4234251   6c60f9fa9a018116b8724bf70dbb1cf2 C3map_North.555
+      4098046   05d2d8d88eb6ad5686871dc502e1d553 C3map_South.555
+      660680    496461656b983a2517f6ea501b0738a9 C3map_north.sg2
+      660680    44abf6f35f344bc41923f4e6defc45de C3map_south.sg2
+      513280    f0162be6d999fdcfebeb23747168d7e0 c32.emp
+      141966    49b1313637e0e232696b24b933bc37d9 c3_map.eng
+      328866    87b92e5100b9b8d5a1c67527daac02e7 c3_map_mm.eng
+      2884552   6cb51cfca254107f5b533c42f91e8c88 map_intro.smk
+      277020    7277b8d62c97dce4b3d2eb2bf9c9c273 map_panels.555
+
+  editor documentation:
+    doc: true
+    group_members: |
+      91996     7b6b339eb96d5a5c6712cc9d5f74c5dd ReadMemaped.doc
+      43807     b5685264864be844ec0fd1dd5e02fcb9 ReadmeMaped.txt
+
+sha1sums: |
+  f0ca0da768b465e92f4b6a1e008007ed380f18bb EULA.txt
+  2acb1ec04139af2cc39d4253ca557c9571a4d15c GOG_EULA.txt
+  27404d6f4d1ea21c4d5b6bdfaab8cdd5f391d33f 555/01b.555
+  58cf0f43843d0e987f1d443955402cd940e31fc8 555/01w.555
+  560652eca4e3991f82bed44faf8bc1f4624b0100 555/02W.555
+  0ff967d0ccd2aeb57e531716851a4b4dbce05a01 555/02b.555
+  1f9d84c7e7b1b0af5aa3298d4b6717537119b3fe 555/03b.555
+  894449e0a3839555d7f99482951fb20757a4cc25 555/03w.555
+  d4398d017917f130b1d5b613247d229c9a11b031 555/04B.555
+  3e5e7042e1a8107f6015fabc7dc5de2b5af034ff 555/04w.555
+  f8018393d84f42a07f475dfa9dfb948f3b00e885 555/05b.555
+  1d72dbb9bea4560a3ef17153e74d806526b2552e 555/05w.555
+  27404d6f4d1ea21c4d5b6bdfaab8cdd5f391d33f 555/06b.555
+  7c8c88a4d28528c49f3a6382285d3ba50725ce1e 555/06w.555
+  591f9adb8c7207a8ec734aca5e84f3df0d5c989d 555/07b.555
+  b475a7ff5cae6979f19ab2baa483aa1bd12510f1 555/07w.555
+  7f9af53314fa8b5673b8fa1cb98b620935e25d0f 555/08b.555
+  02b43d78aad04036367aa23023efcf4d9143bbd2 555/08w.555
+  a3aecefb77c5cd7426c04b4b53f47283c3ea4116 555/09b.555
+  c1ea05c2118fdae0b1a46fb0378a5de63bbf7637 555/09w.555
+  164004d5cfb89379c4263e51f17b5466cd4dbb88 555/0_fired.555
+  4973d683833a03cee5830fc82cf414b8d0717eed 555/10b.555
+  0920bf9f410586412756532c53f3ccbd30dce86e 555/10w.555
+  30f0ff491c59d9f5deb2c8f5982c13be20844797 555/11b.555
+  591f9adb8c7207a8ec734aca5e84f3df0d5c989d 555/11w.555
+  ec8cbc20483a9ca3de67697d297bc9be9d8f5b34 555/12b.555
+  53b0c589585d4d21172aad7e908a5feb78d3db67 555/12w.555
+  83baaace4ae42e2a6abcadbe1f5c942ff9e290f3 555/13b.555
+  4e448dd49017951aa7ee3d5e399263b1e62b038a 555/13w.555
+  27404d6f4d1ea21c4d5b6bdfaab8cdd5f391d33f 555/14b.555
+  4e9fcbc14e5823551ba78df442e2434d3740c707 555/14w.555
+  c4abbd8f647632ac4b4291518954c3ec32fbad3b 555/15b.555
+  7fabe584ab5f55c7b5ed72e5d84543ca87a01f0f 555/15w.555
+  6d6dd1b7051afcb5ceefafe5578749785bfc7f51 555/16b.555
+  30c81f326401142ae6316a12dcf95e3f3a10f09b 555/16w.555
+  b97258fabfb00916f4f66e652a5a4f1ada699309 555/17b.555
+  b475a7ff5cae6979f19ab2baa483aa1bd12510f1 555/17w.555
+  dbf2b1c4010eb271af8892bf02dfd3531aa81e9b 555/18b.555
+  eac568ab6e8c8fd28d798e1f8c9172e4edcf6245 555/18w.555
+  463a459d352db4641e2b1d5082855f2999156e0a 555/19b.555
+  6b6817fcd656a9c951139d63251930c40436ebe3 555/19w.555
+  184bd2eb48f7b463e09c56aba0bb65c0d6887cb8 555/20B.555
+  6b678391b7f71a99021cc18b3ce3f11521731155 555/20w.555
+  4cd850afb25877db152c316d34f9059bdeef5931 Briefing1a.555
+  86ce83ba21445058ecaf5551d5f4fd5d84a4f26d C3.555
+  cca6b36034fd92fd3b8184f086aed271c042b420 C3.sg2
+  04431bde847a2fa0e99b22f9fd25e48cb4556a63 C3_North.555
+  071e638f7cfe31e6a436d5938f2c69afdccb4a03 C3_North.sg2
+  cfe91c7b71465b2e095ff4ed6a1e6b6420b9fdc2 C3_mm.eng
+  d6e2c4a67fe10b8cacc70da446ae6176294731ff C3_south.sg2
+  8aad46e29f0b0be6bc7d037c0414ea0820a70954 C3title.555
+  c07fcad328e50b5f38b694f11a850a6aa7996ead Caesar3.ini
+  2b9a41593f383676af1e3d5f95d0c1cae116cbe0 Caesarea.map
+  d69f6ac0840b39b3dd2535347cdb027826c1db86 Carthago.map
+  00fa0cc5970117c510ca8c8142fc86835afa5e72 Corinthus.map
+  28297669c04cec4a51b54f50fdeb5b7a9a3c9c3b Cyrene.map
+  051ea73fe964ec97a368fc3c3c56bd76a9cc265a Demo1.555
+  4e4deb6400e70a2bf407079811f3162d4ac93318 Demo2.555
+  4da99747bcf70e58e3d342d4db3ab68eac0a64f0 Demo3.555
+  836abb1c5e01205170798fa87d2e69b4cd8e08e4 Etruscan.555
+  0059a05852e85545aab909ab9f54bd7c30c6646a Etruscan.sg2
+  a0b84011ee243605c7cb7269f05cae5126b2c9e7 Europe01.555
+  7e6834306d811abed47a1aa95473f0854c39e648 Europe02.555
+  7d8e72b9ccfc8d0fbed6a5e4554c0bcc6fc725f6 Gaul.555
+  f21559f60f8f22b81acecb81f69e96466180c3db Gaul.sg2
+  c6dbff87ead75871d2246f8b958bde12e309993c Greek.555
+  6cd7ad5b088405bd874711e18052321e8ffcb273 Greek.sg2
+  d07dce3d5179b73d949eb78d0f4bb0fcfcd90564 Hierosolyma.map
+  bea2270f2996296ea680f09fe174ecc2403af06a Lindum.map
+  632ce1de9656a6e46d2094e28adf59d35213c503 Load1.555
+  8be471a64f49934407c7f3a0b937667bbcc72018 Load2.555
+  ae70ad8912d0b5626269e8a30b8aed44ee5d844b Load3.555
+  852e1bc452ad9eb0228f2ab7cb8fd67f789fccd5 Load4.555
+  bc81cf22e037d1f921c069f79ae62b9cac90def6 Londinium.map
+  a385117ef009d132f37e78be24fe1661e6ec6f18 Lugdunum.map
+  d68b2737cb964fbf0d5cc250c71ce6580ebd1de2 Manual.pdf
+  b7c15740b3e959ac30fdf3da36db595c14e5e183 Mapback.555
+  10884f1c28c17509582a68b61da56e41c7ab888d Mediolanum.map
+  ae7dfc18fdc8b6a802f8ba1d5230498ef1eee9b0 North African.555
+  978c1fa071f6a2ecfe5c6cf31160991d9a7740d5 North African.sg2
+  9ff976d83de18bc21361a4797b30363c7a0097fb Persians.555
+  67b4a952c216adc0e4f61f9c18582905f5903ece Persians.sg2
+  857219cd575263e4f7b75f836aa3ccfb5719ac85 Phoenician.555
+  70297a7790ef8eb125a7adde01d2b22aff317405 Phoenician.sg2
+  88ce67c499c50d62334117b4a2a07b1426d107fd Picture0.555
+  2eed6c7fb51a506ca47cb1d54e45470cd92b1f71 Picture1.555
+  12f2252e9a1fa8145f83be2cd356297c077d1e02 Picture2.555
+  1b1ddb6093eebab97ba7e6a7550be78c598c6c9e Picture3.555
+  52d992fa9242cef4dc17df2275d5132ad1a41d73 Picture4.555
+  1ed2a04a01819b593f932898645b5f7a44d0cce8 Picture5.555
+  7ac155b4c84aa1a9d06c30db1cf8021832cb0bef Picture9.555
+  6c1e08227f1cb89a666b69eb0c4243a70b69fa72 Readme.txt
+  8ab7f862fe1a2fcb4482d41e68893e814b5c2369 Reference_Card.pdf
+  3048e7e9b010fd1bd03e7e960c73880927ac49b4 Senate.555
+  c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a Support.ico
+  95a03f58a02394ad2f31a7f374e2fc1351127ae0 Tarraco.map
+  ee7e96d700f0febec4682e45050b47d3768d6bc3 The_empire.555
+  717699c1fbbe3f2bed986f9a808a339d47b71001 Toletum.map
+  af1fdf3c34f99462893494ae257db8e192949d23 Valentia.map
+  dfd10f1f3a32d524f5137a03597de979e9afbe6e bigpeople.555
+  e46565ae768bfb0836d45f147a72ced5fa7e9ed2 c3.emp
+  aefd959ece6e0c278abdc9264c541fc07052eaff c3.eng
+  f46bf0562801cbca20ef2ad8bd6fd5d01102dcf5 c3.inf
+  acb5a552388ad9524383e36284fa971b1e1c0a04 c32.emp
+  0639dd81617f0598988a73ddf50357f3e9c5fce4 c3_South.555
+  1d4432c42862c769e144af38b225a51f725b25ab c3_model.txt
+  9b2bad2743c2accb4ab52cd9eb601b6f91e7cbab c3map.inf
+  20c4239a45b5eebc70775c1bfbe14d1e7d60f8c2 carthage.555
+  202a6340fdcb75381db2fe0e3dd3dd7d3a8f9d20 carthage.sg2
+  572c6e288dd312aff27731e3a849f26d2e3423a5 celts.555
+  0aca15c083e40dcfd3023071029edaa22ff70134 celts.sg2
+  662166e5dc2fdc02acc2ad8dfe9e3f0ef3046df0 ckit.555
+  a1122346dca62149fcd2e9437165affc367fb67e egyptians.555
+  e6f87d0b4d7e5d5c5c98b393336b574b98dd35f2 egyptians.sg2
+  d6ba9b6690bec807e77dd53468beac26b5db9304 goths.555
+  c1803da5d857ffc726371a08858ab6783834ab25 goths.sg2
+  8134bab80938d5bb543507e283cce770ac766320 gpl.ico
+  11853935d9bec8629c6214a63f3786d6480e97b1 language.inf
+  # Overridden by editor assets
+  #b671b42d8310a2ae5b8dd17d460477b6935429b4 map_panels.555
+  f14261ebc81cf28f173bafcec4003d9e79b5ae69 mission1.pak
+  556d9b8506729a4d15cad94e2de50591bf2b9534 panelwindows.555
+  7fee3255a5a244a4c55746b5b09aa43949133eee scoreb.555
+  8271dddb397e85f79c3987136723b75d7719d680 smk/1ST_GLAD.SMK
+  12d00a00aa4c8036492bfe29bb1651414e39b063 smk/1st_Chariot.smk
+  8ea78f9b428c7cf5ea31feba7b22e71893bbe20d smk/ARMY_WIN.SMK
+  9dd9799c8c1f15f120b136aa18944811ec11dc96 smk/Army_Lose.smk
+  cb67f9cfb7fb1ef019ea1953335297e9b80c3e0b smk/CREDITS.SMK
+  d860e26b381e176c50975c506993e1eaa03f37a1 smk/Emmigrate.smk
+  9da9dd2581829b0f25a1e4fb5eb2f2922a2cf4d4 smk/Emp_2nd_chance.smk
+  b48628052d12f294f5f932e2b713bb470ba09c7b smk/Emp_angry.smk
+  08d77145da2cfa0d84744b835e9eb4be0afdedbe smk/Emp_displeased.smk
+  2de2efbe3405fc58c9d6c5ff893c90f285499205 smk/Emp_send_army.smk
+  b2e55dddadd76e39253f354b42110cf4a5590e93 smk/Empire_Contract.smk
+  cdd9237490cbc9165040efb82b8442668a5a3f81 smk/Empire_Expand.smk
+  8aaffddebed97bb5eb7403b1dd6898dcc592fa6c smk/Festival2_chariot.smk
+  df506b764d1b370df4099ebd501d136c3fb7ce9c smk/Festival3_Glad.smk
+  5e72c9d8d9cd84309a16d12b085f5729c73079bd smk/GOD_MARS.SMK
+  0d2cd6be2aa8d0a8ed47bed0da04ea7d2f344cfa smk/Glad_revolt.smk
+  0c9bb173c47f55e74a61c3e9bf1f5d14275b44b0 smk/God_Ceres.smk
+  8de6242b74bad7d4a44d4822ea2e5eee82339ef2 smk/God_Mercury.smk
+  d231c79a8cada5437309351d0c055fb798196c15 smk/God_Neptune.smk
+  a74aa4271b1673f0405f2f6fb8ecf5acb9821188 smk/God_Venus.smk
+  61b0bc3c5a664bffebf22f69931ddda1280f3b06 smk/Logo.smk
+  e506d28603d7e1e9aeef222eb2d67ee87a24b219 smk/Lose_game.smk
+  65f4514755ad1e0734a8a7cd9d015d2e6c2727c0 smk/Mugging.smk
+  0b12f59d1ba31ae3e046f2e1f6e4718817b96f0c smk/Population1.smk
+  0797c6d837b57b0ceb3870a01823dac6dcbf8e03 smk/Population2.smk
+  0a4b68b10cb0a23bd678f59a420e9e6df4551450 smk/Population3.smk
+  4e27b7a9df9718a2c56ee64476e824ace5f073bb smk/QUAKE.SMK
+  5091f1944dfe4b80ce27f5730e984f345184589f smk/RIOT.SMK
+  0bad1e730b6f3413ec663e660defbfb79b313fe3 smk/SICK.SMK
+  3c7748985a0730091015cf45c9c6f661981fbb6e smk/SPY_ARMY.SMK
+  24a19cc943d1649c0c7d8021b14f588d497031eb smk/SPY_RIOT.SMK
+  1bbaeafb39eda56ef89a6b33512cdf05ebf131d1 smk/Spy_Barbarian.smk
+  87e10043df88ceb50cdf8a64624fd00d9d10059d smk/Urgent_message1.smk
+  ee638fee02b2c81cb6e8ed940af404441916b526 smk/Urgent_message2.smk
+  b36e5f460e86ab0166aa2954ca7779ba6cffb1f7 smk/Victory_Balcony.smk
+  8bbd95eb89851f73090fc15574c286fb3e208555 smk/Victory_Senate.smk
+  e4a26bc97c7806b889fa3072397736f7069efbde smk/WIN_GAME.SMK
+  4229bb41e61dd732dbc5aed257441ac3c3d6b2a2 smk/city_Fire.smk
+  82bfba8cf2da87f398cf54b5a3df4f61b0778ba1 smk/festival1_feast.smk
+  d373f113ccc43f6f59203f998853f8621aa638cb smk/intro.smk
+  f7043765ab31636491229ae775e88a8017eafdfb swat.ico
+  ac6ebf5ab592df47257085f60cf2c2c65e00fbc1 title.555
+  de11d580b65ddef47735cf259ab8208d191df1b8 wavs/01B.WAV
+  db18086e84827f3e0cbc81b6e2d3bebbb999f11a wavs/01W.WAV
+  43998d9a33f91556243c0557dffe200367e47471 wavs/02B.WAV
+  d41bce48b7573996cf2fe952f26f980ada1e01b9 wavs/02W.WAV
+  541aec3c0fd320b038f75b7f5bf1f3cdd5d448ad wavs/03B.WAV
+  2f833513248d4b3373e9dd3d33a00fd59636afee wavs/03W.WAV
+  f67950c66da5166073c4f1371c7532bc4ba9a243 wavs/04B.WAV
+  a7ccc891fb2c4fa38dfacf80b4f82def7cdb0f14 wavs/04W.WAV
+  a79194f6c532feaf499db648de9b55731657203d wavs/05B.WAV
+  025539abdc456416df7887aeb5e0d2abcee75ed9 wavs/05W.WAV
+  195b8a216fa6213886e1045defca66c8a6435309 wavs/06B.WAV
+  ffdf77e977a73bb9b3e9c71b36f5e24fd5dfbd48 wavs/06W.WAV
+  0adb47d4c230989b1fe1455d912d548151253d88 wavs/07B.WAV
+  b4ec66ecfb1ccdf7b77e80e175cffd39d3d3f645 wavs/07W.WAV
+  5c79b9c1ebda6ccfd3e2ceafcc4260e5c98f2974 wavs/08B.WAV
+  63b159db2717cd28ff8910e5ebc87725dfe79d32 wavs/08W.WAV
+  5a00e0db5e29eb97b836d5e222415bd5c673d250 wavs/09B.WAV
+  1f95c5720f5b47360ef13ddc4849540d0bf54f87 wavs/09W.WAV
+  0b0eb7a3f2afaf9f79f6cbee897c69cd4ac04d3a wavs/10B.WAV
+  277bf2a801c11e00898844155bbb4a0ce2181984 wavs/10W.WAV
+  a79bc73dcb0346094163395ac723f84e2922b597 wavs/11B.WAV
+  fd44bfc66ce93cafa2647e9a3de6720ec7d1be6a wavs/11W.WAV
+  5c9629a68e6a2e8b2559293af652d8dd7666da71 wavs/12B.WAV
+  d9af389c5d32a0c8b216879e0d415b79805e80e5 wavs/12W.WAV
+  d1b2c281e7a5db185d99dd6c620693417b698e74 wavs/13B.WAV
+  42624fd841af54b5fce3c579d70570c381d3606d wavs/13W.WAV
+  db06d5178a5e67458879747efa2ad4bf2e0874c2 wavs/14B.WAV
+  e3d28c207bde50b2b46603d2f045f4c2123f6705 wavs/14W.WAV
+  3018fb4d9ef88a3ac8bc51b8cda16750b781fdee wavs/15B.WAV
+  ec992b8f238d7dd9bee25d3940c78119b27a091d wavs/15W.WAV
+  43b6ee96f73a068047c73c0c0b02761dce3a91c1 wavs/16B.WAV
+  9cbcc002112e463ba50029304476887373f61409 wavs/16W.WAV
+  f4c112bd109a21627ac20420e064020fa02a9bc2 wavs/17B.WAV
+  ed6e975170ed12a9315270a57f9eb7feb3e282d0 wavs/17W.WAV
+  46236721870ccfc7a6895d811fac2e17e672a5bb wavs/18B.WAV
+  f486740e4eaf14b6f295a6b8b6f0f3952e2b1519 wavs/18W.WAV
+  096779da04b77d04f83cdee414c949bb2e054dd8 wavs/19B.WAV
+  060444d4005cc03d8b420b9d8e0c9d7b2de5de9e wavs/19W.WAV
+  a3346bdd20d0f49984181a96870e583121badf8f wavs/20B.WAV
+  00302386537f21b64d98d02b715419f2e11999cd wavs/20W.WAV
+  02367445b08aa47d30366a35139fd833bd1e5f14 wavs/ACADEMY.WAV
+  b4ed1922f6e7b75d204c48a0c875aa518f7b875b wavs/AQUADUCT.WAV
+  430fd689f77380152bbf810cafd17d60eb47e5fc wavs/ARROW.WAV
+  ca90054ef460edd9a09ff071647418d8f12b1cfe wavs/ART_PIT.WAV
+  9bed11ec13632505ddd0c0510c7a1cda02880934 wavs/AXE.WAV
+  156b91fb044a3155c2e8aca8adac76fac5953f24 wavs/Army_war_cry.wav
+  ab6162b3b365c5d5f0a06ab03e1cd16de8bf9a2c wavs/BALLISTA.WAV
+  8d828f89350d70e90f10b72a6cb914bf4ec8279d wavs/BARBER.WAV
+  f7e43046d5900b14f472dc2e5dbb53ff77ad95d9 wavs/BARRACKS.WAV
+  9b5b01e54a8e92883dbcd9674a45f73818716eea wavs/BATHS.WAV
+  7535efc70e9f753b270be89fc624cf0081504060 wavs/BUILD1.WAV
+  aa3a9e2459e696579819d30409848562ac8a8916 wavs/CAMEL1.WAV
+  ad40280fd126a74cae5daf9878bef3a7d69370bc wavs/CAMEL2.WAV
+  a9c9a59118702076f0fceb3161b1f25651cf0970 wavs/CHAR_PIT.WAV
+  1f030ab3ddc38aedaee61b168806cc1bcd69e925 wavs/CLAY.WAV
+  53c005d2b1eb1afb0210f8765fb84bee01fba8da wavs/CLAY_PIT.WAV
+  57350355718bd28610220ff450f822db2cd63e2f wavs/CLINIC.WAV
+  2c5659f7299c4d3d0934cef558e328c52212dd9e wavs/CLUB.WAV
+  bce3c886e2eefea23808d6872f233afa3199c88d wavs/COHORT.WAV
+  bce3c886e2eefea23808d6872f233afa3199c88d wavs/COHORT1.WAV
+  af24d07b4099f5bd33a66fec793e3608a960ffac wavs/COHORT2.WAV
+  9713f692d7d493386f5c5c98a75946be2edf5d60 wavs/COHORT3.WAV
+  c654cbcc58126d9a85ada3188f0464a8bb6d2f7a wavs/COHORT4.WAV
+  a72503e9e6ba8d7bc16ff0d55e670ce804c887f0 wavs/COHORT5.WAV
+  24ba91113dc2bc0b037150685be198ed13fdb51f wavs/COIN.WAV
+  c1bf90540f5a406fc9ba62c2b38d06edbeadf844 wavs/Combat_Long.wav
+  4ffa26f773005278d35fdb273cfa937fe0917ac8 wavs/Combat_Short.wav
+  7d21575fe77ebf51b36dc6e57373fe31586409c2 wavs/DIE1.WAV
+  88984d87cbaa60620308294ad1601fc20948dbef wavs/DIE10.WAV
+  28cc026bed17420bd944432f893fbc0e0d614c74 wavs/DIE11.WAV
+  7b405a9bebab89fec060d3cd0b4efb4e49b8c3be wavs/DIE2.WAV
+  ae8c3b0b3d266137a033c5837812595f9d0bd095 wavs/DIE3.WAV
+  ca6a06ae5bc7fc58e977db7f52a4ed97fac39fb3 wavs/DIE4.WAV
+  7f49d77c6126ba5abab2df206702d6c823233095 wavs/DIE5.WAV
+  e35c7442bda9afb92ba0de99da50e9d6d181a288 wavs/DIE6.WAV
+  edb03affc39b62052a0a5dabdfcee2235a13e1b3 wavs/DIE7.WAV
+  100bd2c507c53937a161965c36c92e93e1fa7bdc wavs/DIE8.WAV
+  222df71b850e457bb9b44f9dd40d78b1ccde9460 wavs/DIE9.WAV
+  10282e5971007f73742bc7e75b14e5ce7b916f2d wavs/DOCK.WAV
+  0666cf2271c4055d702b044db03a74658f6a17da wavs/DOCK1.WAV
+  8bc9d08cb820d71747c21d24fb85aaaa4cd347b3 wavs/DOCK2.WAV
+  615bca1820999ab795c9ac5c6ca3c4b8ddfa5a36 wavs/DRUMS.WAV
+  1892226fa4bb88f78770586c173432f2d86b8614 wavs/ELEPHANT.WAV
+  aa2a9e2072eb29209d9dd666cbd3441262c9c0d0 wavs/EXPLO1.WAV
+  f6f2d2e0ce1374cd34da81af4ad6b897dcc4236b wavs/EXPLOD1.WAV
+  dbba3c4bd3c756d407d20e9ec060cb0e63eb1337 wavs/Empty_land1.wav
+  8503367a6cd76d26a66036df6dfd8ffc045d01d2 wavs/Empty_land2.wav
+  ddf698694993c3a3b865d2760ca4c40f6ab753e1 wavs/Empty_land3.wav
+  2e5f323ba795068f56fffc2a74058c59f239524b wavs/Empty_land4.wav
+  9448cbcc19e33f417d8f7401be1b3b9b57c1576d wavs/FANFARE.WAV
+  004b59da8bd23ab9b7709e0ad65c1283fd7eb3a5 wavs/FANFARE2.WAV
+  c80787915d80af075f8efde75a2d579265458ae5 wavs/FORT.WAV
+  c80787915d80af075f8efde75a2d579265458ae5 wavs/FORT1.WAV
+  16536eceaccc67dd4f91152d9f6ca38781a606d3 wavs/FORT2.WAV
+  8d3b46d72c7023fd8f644f9db01f01ba86d7c63d wavs/FORT3.WAV
+  43e62a49897ffd989943627c7b88aeb6d4d2b237 wavs/FORT4.WAV
+  f09913dab1821cd21c706f0b9458d1f79294a574 wavs/FORUM.WAV
+  2d637391df4088fa128562f658972ebae099dc2f wavs/FOUNTAIN.WAV
+  76fe62caa0241fe8e5271eee3d6ab114d66d4443 wavs/Fire_splash.wav
+  c3377387896ce714e56d5577749b8f51f2635842 wavs/GARDENS1.WAV
+  e146569b9ba485a76a69ee25ca63ad17dbe99971 wavs/GARDENS2.WAV
+  0cf4250c0989a9408c1ba7c48c8dd11e3e8fb134 wavs/GARDENS3.WAV
+  c35703a42bdeba670864e26b7f692560a4827669 wavs/GARDENS4.WAV
+  5468e5a71f908ab09cd1461b14e10493b1debe43 wavs/GLAD_PIT.WAV
+  34fbd0b7565453d2b4ac5ac71fd911569fee250f wavs/GRANARY.WAV
+  651374863f097968da386f7011a76fcd86975590 wavs/GRANARY1.WAV
+  0d39c97e60540bcf3e777f4954176deda01a0fff wavs/GRANARY2.WAV
+  9c3a1407f4da60443c305cb4ac75759bd26a6f6c wavs/HORN1.WAV
+  47594bdc8e6de2909f0817ab68e6acb02257689d wavs/HORN2.WAV
+  4a4ab19df9e6e4b16ff2e7c0e7493d0d8ccf81ac wavs/HORN3.WAV
+  47594bdc8e6de2909f0817ab68e6acb02257689d wavs/HORN4.WAV
+  5ea7040ec54a05a095412e2e73ddd6e839f49f82 wavs/HORSE.WAV
+  73bb4e6d0d5cb26539c42f214a041638746e1007 wavs/HORSE2.WAV
+  cc67a47740014a81c28ce0b8b39b4739591a6df1 wavs/HOSPITAL.WAV
+  89934251c778fb6bd01b2b34129b14703e852fb7 wavs/HOUSING.WAV
+  9d9e8beaa61d77e1ee6c1b09be554ef0f215029f wavs/ICON1.WAV
+  27761bc96fa81f23162cd11925517003f2f24359 wavs/JAVELIN.WAV
+  617351cb64a6d31f84f7cd3360e2cc557855ced2 wavs/LIBRARY.WAV
+  fc9e3dae52dcc1f8df6a5e8d320ccdeb9fa61455 wavs/LION_DIE.WAV
+  7ea3f7a6a9237392a0d5a3814c7fe47c7e99f06a wavs/LION_PIT.WAV
+  21119aec5ae4d0285fefd0c5acc1a88817c8cca9 wavs/MARCHING.WAV
+  3db96e2f3adbb1143f7df2f228387912a9afcae6 wavs/MARKET.WAV
+  8ddbe42818a048ccce098cd5acae85e4e7ce27d0 wavs/MARKET1.WAV
+  d89effd5dd1c6960df26f3f45b42fdc4de278075 wavs/MARKET2.WAV
+  9c96a2d6ef6b1588cc61b7048a7cb5d619f33462 wavs/MARKET3.WAV
+  93892ed6b01e3c536bdfee20b50ab14e732fdbb3 wavs/MARKET4.WAV
+  cb7e618bc10873b82acae4d2b22f27a82695ece3 wavs/MIL_ACAD.WAV
+  826de0367332ec6e5b2dd95b48b5576b7945fa8a wavs/MINE.WAV
+  c754b351acb0790031cb01053b1532c1fbb951fa wavs/ORACLE.WAV
+  8f6eb87bfab1dffe6295e5a5d722b4ddb2fa9202 wavs/PALACE.WAV
+  94c6ec432bff30e92922852a392f54020ced4706 wavs/PANEL1.WAV
+  ebf454d9b419dd950214acbc3213f37bdbc61ca8 wavs/PANEL2.WAV
+  b6f6f62017a7fde83e6bcc6904837bcb98ee8e06 wavs/PANEL3.WAV
+  2aa220217e872f6897ce755b4412ca785a6ccf84 wavs/PARK.WAV
+  0b2ece8809f36cb3e21a49c6b011d241549834ce wavs/QUARRY.WAV
+  f110ca171f94028972b839c07b1d8e7cdbfb5bd0 wavs/RESEVOIR.WAV
+  d9bdca6f2cb4c206f7980fd405246650243c9424 wavs/RIVER.WAV
+  c9329529958c44f274aa09495a34852d1a086887 wavs/ROME1.WAV
+  55e8b5b895f2c4ada9bc8700be4da1f2c2f84274 wavs/ROME2.WAV
+  7f43b81945f6282ef96655e6aefabffdc7543c75 wavs/ROME3.WAV
+  9e551526bd61b3868f77d3f7876493d1ed8fdfa9 wavs/ROME4.WAV
+  95e748a6adcfbeef43aad41f1ff8e42ff54dd3ca wavs/ROME5.WAV
+  2d7f068d238e129c7302968bb065870b6d84835a wavs/RUIN.WAV
+  04bf80ca1c957ffe6f9327eafdde33a0b7588c61 wavs/SCHOOL.WAV
+  e3af19fdd031aaebf5a2265d0d238e6eb6637e10 wavs/SENATE.WAV
+  4e65f7ffe18924bcb375b92a225f3710357d321c wavs/SETUP.WAV
+  e5c136b29d7170e14edf47be5ebb4a7d8f22c1dd wavs/SHIPYARD.WAV
+  49beb01103ba43752a852e21b3466c0415a7e3ad wavs/STATUE.WAV
+  a7e225a3451ac41d1febf1c81a40456ce27c8471 wavs/SWORD.WAV
+  5bac10a582387be89593a335caadc50ba4093cf6 wavs/TEMP_WAR.WAV
+  b93ee48611f547897657ae97ec77add7545b3834 wavs/THEATRE.WAV
+  7407b27a7fba5d708b10144cb0ad08a27cbc5a6e wavs/TIMBER.WAV
+  6aceb518f472ebb665f98b85a56d6b95ed5c646e wavs/TOWER.WAV
+  6aceb518f472ebb665f98b85a56d6b95ed5c646e wavs/TOWER1.WAV
+  dd7e8e52e0317f3e54e85d551867bbd06339669e wavs/TOWER2.WAV
+  154e47eb9d666cb85f8df2bd8491c2dfc7653037 wavs/TOWER3.WAV
+  fcd3f7ba8e7933ecf68006f142b2b273d12430e7 wavs/TOWER4.WAV
+  93d570e7bb6de0a7337ceadeb9e10b83d8fdecc8 wavs/VEG_FARM.WAV
+  856fd5e2f326cbbef7cf5b7e38bc2bc701c9cc0a wavs/VIGILS_NEEDJOB1.wav
+  182c94021e5bce3409b9ce8f9b003d06faf444a0 wavs/VIGILS_NOFUN1.wav
+  6cbc7a16f7d1034ab513979cda8aac34ab76383e wavs/VIGILS_NOJOB1.wav
+  f9af8388cb37df49a7163aa9c0a7e4986507f238 wavs/VIGILS_STARV1.wav
+  e3396d23390a1bc0028a075778eb37c12245e32c wavs/VIGILS_relig1.wav
+  7c5d920a97ae1b268cad69375c0c9c29045444cb wavs/WELL.WAV
+  1c6e8903cd20cea703388cd4c51b946c45d478bf wavs/WHARF.WAV
+  4763890a85f41545569b35dfef931805671d9dec wavs/WHARF1.WAV
+  fd1c2fc9c094aca1f6f18a30ab12a1986376dade wavs/WHARF2.WAV
+  be4b83a4afccaad715df56fb4aad08a3c299a802 wavs/WHEAT.WAV
+  49afcd144245fd696c2a3e3b997b1bd8accbadc3 wavs/WOLF_DIE.WAV
+  acb9d53fc2b37c0c2f87516d0689434c84ca071c wavs/WinAssignment.wav
+  8d5886bbf22b22087b4959711d50ee83b4dcdfb2 wavs/actors_great1.wav
+  da311845998d93ddfd39f30c5581f9b6000a4bf0 wavs/actors_great2.wav
+  d32dac967db2190f520b1d3c3f3e6af334519801 wavs/actors_needjob1.wav
+  bb56417e3169da4559c226add3bd8bf66be3c9fa wavs/actors_nofun1.wav
+  0e2715e43dc648b8f0a229cd0b1260c9299b9a48 wavs/actors_nojob1.wav
+  57f68ad6ba168607450ac6d5d35a018147fab8c1 wavs/actors_relig1.wav
+  61a6be867dc1ef871250ae7061a16301f0283bc5 wavs/actors_starv1.wav
+  e708f0a10f08fe8ebd27c48473eef40fc78713ba wavs/ampitheatre.wav
+  b837341d8becb768dcf4f82b65cdd711bfb916fe wavs/arrow_hit.wav
+  f4203d515cdd14a780f82d85137a0cbba4c882a3 wavs/ballista_hit_ground.wav
+  682fd242ce0e1c2a8a977cb2d739556c6a26d87d wavs/ballista_hit_person.wav
+  4e94b4935e1021540ebb5d7e58fea7f745c2bf88 wavs/ballista_hit_person2.wav
+  697f6a046059132c489bc7694998dac3fc77c2cb wavs/barbarian_war_cry.wav
+  5f7c28085562f5093539155db1b3b4df53725b7f wavs/barber_great1.wav
+  68d0d06c26a3129fa72aaacc93c4f913d58f9870 wavs/barber_great2.wav
+  171cbd6482bed3b6b41122cd8fae1e48c19d326c wavs/barber_needjob1.wav
+  c87eb230f7f660f82a7809b4849c7b7cc1f38947 wavs/barber_nofun1.wav
+  2abfda51c820066dbba791126b924f80049d351d wavs/barber_nojob1.wav
+  12bf75cb04ec000a975df88cbc8dd30986baa82d wavs/barber_relig1.wav
+  3c106ce7f93329217602342cabb56f5518a7d978 wavs/barber_starv1.wav
+  d225089a8e2e547c7b4b8c032b7593d7239e5ab4 wavs/bather_great1.wav
+  c7c1a466dd00d19b9a8e79d17648ffaf70e9e9a7 wavs/bather_great2.wav
+  98e2494dbf065934c49cc58cef391aee4671dfd1 wavs/bather_needjob1.wav
+  50e97f77396c5bd33eef8a0af73ac1dd90e713c4 wavs/bather_nofun1.wav
+  a267197a8f80e47dc6db9eb07fb005057f284783 wavs/bather_nojob1.wav
+  1fdd3cf59cdda9ce23728cfea877330e6236fe7b wavs/bather_relig1.wav
+  d4a2569a83a791de8ba6714351b8426c11124737 wavs/bather_starv1.wav
+  be6408f2e58ce20bd51ff7603dd72a4073971812 wavs/boats_exact1.wav
+  3f0a9ca4edbb1e765656740f804ff5f7b0a00f39 wavs/boats_exact2.wav
+  05df5aa493448539549e424158ed06bba7bdd199 wavs/boats_exact3.wav
+  72b2ae5d1c2253726e510a697bf40e2d131ed4ba wavs/boats_exact4.wav
+  1aa4816fa204a5805a69b06b25df73487aa1ca97 wavs/boats_exact5.wav
+  dbd28309511eb9ddc579b63b2a0c2920ca29f8c6 wavs/burning_ruin.wav
+  8942df51a2d2dda115ff609651bc66a13b583843 wavs/charot_great1.wav
+  6a233ea3abce315e74b7a85f40c834db77130d70 wavs/charot_great2.wav
+  f09924251e434a98261723764482965b8fcaae96 wavs/charot_needjob1.wav
+  f1ccfeef985736cc4decfe98da4f4095a1b0a15f wavs/charot_nofun1.wav
+  1dc75a138de9a180edc02034fd63c43bc90404d0 wavs/charot_nojob1.wav
+  f68286ebd61d1697a65f5f7996dc4bd8e60e9838 wavs/charot_relig1.wav
+  7a4652b8d08f04fe4dd7a4b0f20f9fc460f8c291 wavs/charot_starv1.wav
+  6f45994fde36013983dab7940ae4a88209a06f49 wavs/colloseum.wav
+  4af609755d2e035ef2d272c0da964e4fdbe30252 wavs/crtpsh_exact1.wav
+  e94f65098e8adc1708c4ad828479b84b426277fa wavs/crtpsh_exact2.wav
+  2136d1045f6c11e99bb1f80ac10a519be9922429 wavs/crtpsh_exact3.wav
+  6a0d5ae2d516ada4dc9537d5fba98485c7a30e5d wavs/crtpsh_great1.wav
+  7c664f69177dada33c5e1a5d334a1c6f9ddcd130 wavs/crtpsh_great2.wav
+  34324fecf08f49a709ae4d14b090785b1457c14c wavs/crtpsh_needjob1.wav
+  75555dd2ac1f2661f5b9dda9b9c07e3721b0d645 wavs/crtpsh_nofun1.wav
+  26262bef1bee308b947cf3dc950c92196ca40d92 wavs/crtpsh_nojob1.wav
+  b62aa9b747e3f9917a05d443b32d30a729b5e9f4 wavs/crtpsh_relig1.wav
+  5ae84e021017e7d9c2895278844e1f370fd10388 wavs/crtpsh_starv1.wav
+  a32d6413741d2dc3987eed196cd3ad0cb73b38d7 wavs/doctor_great1.wav
+  e0e20647cd6f781aa6720f9480bb5438ca476c8b wavs/doctor_great2.wav
+  5f0d9e92a797cb3352e2959e7d112650923b50f1 wavs/doctor_needjob1.wav
+  3d061a46da9cd96ba8fa85ab226101564ac52de8 wavs/doctor_nofun1.wav
+  37c60f480f2902eb0e7969b2ed22c61e7ad9e1a7 wavs/doctor_nojob1.wav
+  11d062dffe5db74f591e3e1c0e3300fbf8039459 wavs/doctor_relig1.wav
+  3c9f1abf9aa88c211b84c2805e93437f4ca0fe4f wavs/doctor_starv1.wav
+  2e93e7c5a41e6b86ed62e12cdf1df2f5af5b1bee wavs/donkey_exact1.wav
+  4c410de585bbb18edda3765cb704f94f32fa6b6a wavs/donkey_exact2.wav
+  d2c6d7bcbe100a25bbc3efc5e4e618376d7bbdf1 wavs/donkey_exact3.wav
+  c5653f3789d9851e1ff363a1a3a62605367fbf2b wavs/donkey_exact4.wav
+  3daeb2fadcaa43485f859610e3c97c4c5d8f3c4b wavs/donkey_exact5.wav
+  39dde5c3a44bd10d788bd1fb6708c55be53321f7 wavs/elephant_die.wav
+  fe352169416a17112f8a2ed4481b12b9a4467209 wavs/elephant_hit.wav
+  69ddff6ca66f2929ab09992f36be07912a373b60 wavs/elephant_hit2.wav
+  ec10a5f29e59c0f0c0a6780a5ef56ac06a924889 wavs/emigrate_exact1.wav
+  bdcc60be6f85fc86ba4d32acab702f933f919ed3 wavs/emigrate_exact2.wav
+  7aa03b2fe7959af4949178ead3a792adeede2630 wavs/emigrate_exact3.wav
+  2bed14a09d93daa8891ecff92b762903754d9195 wavs/emigrate_exact4.wav
+  a5bdb87589dc9c13e8129fc570d93056ba4a82f0 wavs/empty_land.wav
+  a9ad690155a7a6539e7b14d7c36f10e6214de153 wavs/engine_exact1.wav
+  b8fa68523a99e577262c5e089a12b3ca88f8c742 wavs/engine_exact2.wav
+  970a3c2c77dc416fd2f6959f507690eb3c23bb3a wavs/engine_great1.wav
+  d1d4622fdc6161e37c94beb13b9d81b282a16977 wavs/engine_great2.wav
+  40678f93b3192d327cd826b2202f1290d9a4350b wavs/engine_needjob1.wav
+  ae2eda5a897e628438b1a2858a9a5d259997ae57 wavs/engine_nofun1.wav
+  4c2e263e0645504e093a78b4801a4eed5732360a wavs/engine_nojob1.wav
+  1bb5d73a19c5917ecb98d02c6d5bbe8d21685a5a wavs/engine_relig1.wav
+  b03a657ebe038d354d5c30534832adae7b076ce2 wavs/engine_starv1.wav
+  39164d0436395af466a15581e057232ad30f62ce wavs/fanfare_nu1.wav
+  d09ea92e41bbfd82b81f616b1d3d5be989db7c32 wavs/fanfare_nu2.wav
+  71b3d463c9ba0dd8bc50ae22e0388d7b99a6ef3f wavs/fanfare_nu3.wav
+  c37b066abd01870653def582ed324f51c1109f4a wavs/fanfare_nu4.wav
+  f04bcc73ba8cc0116470d193ab5bc63089d64f47 wavs/fanfare_nu5.wav
+  cd63ab7df9d3484180b27af260fba39ee1c3975c wavs/figs_farm.wav
+  4b12633b41b904331890cc638c6b843e470cefec wavs/formation_shield.wav
+  9212c6c7d9f8cd6cd7dcc91a6c57f199c9ca523c wavs/furn_workshop.wav
+  3e7d72b39817ce8a6f2fbc5a61199527b8a36650 wavs/furniture_workshop.wav
+  1e942cc7dc37c9d43c15f6edd49e8bf4e7ecad37 wavs/gladtr_exact1.wav
+  6c8c85b346e4b633b01a32cfdf5bd53ff781bb6a wavs/gladtr_great1.wav
+  7d4ddc60f99a2b024e5d4d915d69d04077ac9363 wavs/gladtr_great2.wav
+  8c12f47751a4457b277d72473e7fabde199b35a6 wavs/gladtr_needjob1.wav
+  38cba6b4b89608eea4dfdb404cb374327412d0bd wavs/gladtr_nofun1.wav
+  3d81343e6a45fa60b636832b186c3b99f7de0e34 wavs/gladtr_nojob1.wav
+  e67eeca6094ccc59d6206da2e2ee09a48c89d91d wavs/gladtr_relig1.wav
+  272ead4b40985c3f659f97be48ec2c8e5b73430f wavs/gladtr_starv1.wav
+  91477f4aa7ff4d2e107f4efa2e97a1526aecd46f wavs/gov_palace.wav
+  928f84d1ed5261e23c962bce5f88576e1ca88b98 wavs/granboy_exact1.wav
+  1ebefc0af911435287858e1ab3e22bd15e87e76a wavs/granboy_exact2.wav
+  f08444edc4b700529836e86f4e418d1def681de7 wavs/granboy_exact3.wav
+  abfc81160bdf96e199e39d10325c7fddc0b90d5b wavs/hippodrome.wav
+  1b7b1d54d7cb5c234598d3d9d7527c87d6d466e8 wavs/homeless_exact1.wav
+  b817563bb94e4bf497eb63fba2074e84bca553e2 wavs/homeless_exact2.wav
+  5c434348e8f9221114c260437dedb0ef8a2fb8d6 wavs/horse_mov.wav
+  bf988c4ea6e5fb4a9f209ad73d2b77d12042a45a wavs/house_good1.wav
+  4a6b18a2bcd55c1bd423f0e33770e7778edee71f wavs/house_good2.wav
+  3003edd8a00af0869e6fcc97511690ae59e0ce56 wavs/house_good3.wav
+  45e0d261169bad1867242525d0148f7f8e37b4c2 wavs/house_good4.wav
+  db3bd7d81abb706ec46ce5f88a89d79a7d28a1e2 wavs/house_mid1.wav
+  13c321989b80c783c148dc6a0088994d340ab16a wavs/house_mid2.wav
+  b7dcc8b5ba2b93836ac206cfe3017415f36a9678 wavs/house_mid3.wav
+  0de872b0cd1d0fe19274d807f39320eba0a6fcd9 wavs/house_mid4.wav
+  bd6a92ef925a0f26ffec2d38109561f9c45f1f13 wavs/house_poor1.wav
+  2b4c93f22cb3aaac99ce1f5d30ceba5acda9e042 wavs/house_poor2.wav
+  6f2ba0c5984b5cb7b8306a423360604023954ee7 wavs/house_poor3.wav
+  540a8fc1e7916faf3937318c59377a5f039d9554 wavs/house_poor4.wav
+  f1aa9388b89c25dfdd9feb122006da81aac13bb6 wavs/house_posh1.wav
+  fb744e4ea42beeaf61512cf9b8b0268bdb3f5487 wavs/house_posh2.wav
+  0a742bf61ed0c4a2f016f7f6f1c8057fc4893e97 wavs/house_posh3.wav
+  82d4458f99a0e285ab8263a7759387650ffad635 wavs/house_posh4.wav
+  6d969ed0ec439fedf433498a9ed519db3dcb4576 wavs/house_slum1.wav
+  61af5d6246c76276de9baff3f4cfcac9940ffc51 wavs/house_slum2.wav
+  5a28159fbda726be7578ea381904cfa2df4903e8 wavs/house_slum3.wav
+  6c763d6ecb09cc8c0c8f67eff0447ba69303eb16 wavs/house_slum4.wav
+  bc2a125d494262240b546f672f19b9630d0b3661 wavs/immigrant_exact1.wav
+  12f290026c28069662bc8dc5c03d505d7836a5c6 wavs/immigrant_exact2.wav
+  771b8eb4b09d27b7267d6bf49a48302db7497ece wavs/immigrant_exact3.wav
+  46d6ba1bed02e42d0dfb481bc24c63dd9df740d3 wavs/lionTr_exact1.wav
+  724ed9fe23ab3938804bf62de8f70a0311f1e6ca wavs/lionTr_exact2.wav
+  89cb01b5d43483a34992c9a0a610c286d2d4ed48 wavs/lionTr_exact3.wav
+  acabafd665be9bd9e512caf8475a785db96328a7 wavs/lionTr_great1.wav
+  99e890466242d8f415e1e90eb620cb6ee85adfbf wavs/lionTr_great2.wav
+  c9850caa6da6142dbe470addf3df097b2452fb64 wavs/lionTr_needjob1.wav
+  74c447a5c5ba942dbf9385dea77d32d7bc7dd7c6 wavs/lionTr_nofun1.wav
+  94f74d4e2c70077f5e916e5856dcb5814f456e7b wavs/lionTr_nojob1.wav
+  bcbaeda3d3650c021c9ec5891c501475970b07a3 wavs/lionTr_relig1.wav
+  2a6581e335115cb17cb39c82253f49eb2f580a85 wavs/lionTr_starv1.wav
+  2787f4060341bc38e0c0f27c18a34110f223bddc wavs/lion_attack.wav
+  f9fab3488d618a745f245d0a94263a0db77a3b09 wavs/lose_game.wav
+  2073f7852ac91d9e2c8811a45216108503b78ad6 wavs/lumber_mill.wav
+  101393b137ef44fbca70fd20a85779948930be42 wavs/market_exact1.wav
+  bf451036593f6121e5f6b1d14c15c009bed9f0bb wavs/market_exact2.wav
+  346f769d64697a0caaab8ff982b52956accdb5f3 wavs/market_exact3.wav
+  67a8773b4a3efa9e8d767b13bbd1b89d0b26ee03 wavs/market_great1.wav
+  8844f533e53b41041ac642e33e925b3161310090 wavs/market_great2.wav
+  8692c4c4d757f6d0fdf971ae4ffbe99f6cf2b3f6 wavs/market_needjob1.wav
+  5ae872a82e4c95f334c16a1ea230f109e438b374 wavs/market_nofun1.wav
+  6e81f5d57d544fdb237697da03c8d3c70e06bfd2 wavs/market_nojob1.wav
+  23603e5a311c5b074a13218d967172305cf0ff45 wavs/market_relig1.wav
+  aa6db5c12794971013c3e305bc496c7d64b18d39 wavs/market_starv1.wav
+  2e0f9ba69151c34795f4e7db9a59cc605c7b9df9 wavs/meat_farm.wav
+  ef92e4722171d9a52d9df1fe99c3ad95612e1124 wavs/mission_exact4.wav
+  5c37352e0250242106229f4a540b88ee7e3ce600 wavs/missionary_exact1.wav
+  b164b382ea0648e28f4b1c61d60f33f2ca2dbe6a wavs/missionary_exact2.wav
+  388aaafef1e6e4f73b44a63bce98afb3ac542ae1 wavs/missionary_exact3.wav
+  86f6771250aac4ef394e2d9cbb6179c78515240a wavs/oil_workshop.wav
+  3ce790814c80cda58af50d01cc14863c3f377264 wavs/olives_farm.wav
+  40cfb1933ef0c0882a30a0fa3edd2789b637f3b8 wavs/patric_great1.wav
+  03449178549dfddbb31766da37f58e55a5d89200 wavs/patric_great2.wav
+  1a3c173be5a339b33506f1084de2dfab30aff1bf wavs/patric_needjob1.wav
+  9ada049fe69eba2f40fc3ae24f2b70d3bb04467d wavs/patric_nofun1.wav
+  1e8ea4693c9b60c6a7a92fb6d99b92d9ebe91325 wavs/patric_nojob1.wav
+  2ca37e9b48b8a77058cc75b847db53736d4c9469 wavs/patric_relig1.wav
+  d0b90be2dbf2f1afd021bd86f42d7000f0599b30 wavs/patric_starv1.wav
+  9b1d100d5fece85f14aff70e84820d3b1b03455d wavs/pleb_great1.wav
+  ea807f1de41eb158c734b4842a98b8498b868742 wavs/pleb_great2.wav
+  0bc6b2b2da5e91169f1aedccb52b5075ad567c1f wavs/pleb_needjob1.wav
+  ea22fb64b342068d937040e912a41a123a2e83a4 wavs/pleb_nofun1.wav
+  b660044037ec9841ff50a5800418726b58de4d66 wavs/pleb_nojob1.wav
+  a22ddcc45d491338be2b118959f175e7469bf52a wavs/pleb_relig1.wav
+  a9c5cf1bf7990a427433ffc25924eb812390aa2f wavs/pleb_starv1.wav
+  adcccd70df94121cd47916308e0aa427f378a68c wavs/pott_workshop.wav
+  9c1f6c0dc53d11b00863612c56ad03fb71e54302 wavs/pottery_workshop.wav
+  0f1373ac2cd8d5afab56569e7c3574f4d7845b27 wavs/priest_great1.wav
+  46aab27aa604b3bbbfcd188f6510fd8de72204cf wavs/priest_great2.wav
+  fddae1875077fd559be256d8ff308a59d3a9c438 wavs/priest_needjob1.wav
+  7a406d41fc697387a0100306a54291ea68bb81a5 wavs/priest_nofun1.wav
+  04b3e81db702e759eae77a8eb56f8f60c8bbbc98 wavs/priest_nojob1.wav
+  a835e98ee4028b5957775df5247ba90588c1943e wavs/priest_relig1.wav
+  2cbe3c2b4cd892a27d7fdc08d3ed51d5e81de736 wavs/priest_starv1.wav
+  aa9ec0495bf50f1b60a48ac0a8199fe757aa9650 wavs/pupils_great1.wav
+  f1a942f7ca9bf3f783b0ab7cea1dd39b0e327e23 wavs/pupils_great2.wav
+  463b3bdffbb1b8b8583229022b2a269288e76bb6 wavs/pupils_needjob1.wav
+  77ff65da8b6f9109f31d1bed98c836550cbf134b wavs/pupils_nofun1.wav
+  06b3dc559619eac10dc34d28d8cf3ea65ba4c089 wavs/pupils_nojob1.wav
+  ebc74ba8d4612ea04712ba563c8d017cc5ba75ef wavs/pupils_relig1.wav
+  54542d5de8710b12b379254f2393f9f60f85412a wavs/pupils_starv1.wav
+  953d02488a6496255db2dd7a0d47b94351a08bd5 wavs/quake_explode.wav
+  2886d5ff0038c22fb68e99ad86727b4b739a9c24 wavs/quake_rumble.wav
+  14fccd2dbade217acc558eeac0abeb9a65b10705 wavs/rioter_exact1.wav
+  ce02d13e4db621c8839a003302d9224601d7e2c1 wavs/rioter_exact2.wav
+  ed4edb10f7ca3db6320b3b7f0b27fc7739547184 wavs/rioter_exact3.wav
+  2ad5520500f7327cd83371d9f9b5bb0a3acda0ea wavs/sheep_baa.wav
+  06a51e0f0534cb4edf5ddf9d1263700437934b7b wavs/sheep_die.wav
+  114fd71fd0413e200f23f0c8e75dccd298dc6497 wavs/shipyard1.wav
+  95602a605bfddb3c89a9ed67bb5f0d1c499758f4 wavs/shipyard2.wav
+  023933b417ec1241723247ad0e0b56085b0e3a70 wavs/spear_attack.wav
+  7fc81437cfd59bfcd65ba434bf41f46188e16dea wavs/sword_light.wav
+  949c8031c52a19517bc28cd649cba5c41bf12c2f wavs/sword_swing.wav
+  7ed8674c04dae6a85e6667673359d45c473fcf78 wavs/taxman_exact1.wav
+  83f943bdf494612b64b0657229d0b6ec7d71e39e wavs/taxman_exact2.wav
+  de46af24282d11ef30d63a3b2d83fdc56fd0dd7a wavs/taxman_exact3.wav
+  a3a538e62e6ca63da50856ab820986ce238e9830 wavs/taxman_great1.wav
+  63e4a64e4af7dca706630518fa295491e7d53bb5 wavs/taxman_great2.wav
+  608350e49aa2cbad74c196aefc1a9fc13877419c wavs/taxman_needjob1.wav
+  83b004ed550e7e00872a192e69ed5ab0114738f4 wavs/taxman_nofun1.wav
+  7f89210fc3b5a423908e5d43a3d6e9fab79b88a2 wavs/taxman_nojob1.wav
+  eb8c7333c90ba4bbede810c0d2a0b39360b2b1d1 wavs/taxman_relig1.wav
+  2fa90454e260e4165123fc46379e73a330a3783c wavs/taxman_starv1.wav
+  990ce1aa836e6a5e4e2b886e80811d350372a359 wavs/teach_great1.wav
+  a99664281aa5e78739a875c68b9f77bbcfc08cb5 wavs/teach_great2.wav
+  456d28a753a63a4ecb701c72d8adb2e5a1832de2 wavs/teach_needjob1.wav
+  1796957faede7ca789043dd0ab058a7c138a7145 wavs/teach_nofun1.wav
+  fbeed5b329b14b29b2d9c41d329bc56bde74bd34 wavs/teach_nojob1.wav
+  e68dd7faa9dccdc0b76ed589f0d869c92ab8679c wavs/teach_relig1.wav
+  e3008a1ea5990e423896ba4fae182c1b073b35da wavs/teach_starv1.wav
+  ace1718fd0c8ec0484fdbc7fad3eeb86b5b8a8a8 wavs/temp_comm.wav
+  dbb5cf13cebe893efe638598cf2aa7cfe2d4e295 wavs/temp_farm.wav
+  0010ed13eae0b8c1390478793b657bfb1aa4cbe9 wavs/temp_love.wav
+  90ffad13e3bca258b0de63d2a98f5a4cf6cfa489 wavs/temp_ship.wav
+  446c91880c3adef823130d1418bbc831cf2017ce wavs/temple_comm.wav
+  0ed86c443a5fd74ccf0a81c8b5d2e2fb0158bf93 wavs/temple_farm.wav
+  5869e96dbe0bdb971ef198b81a4a0fc103042e45 wavs/temple_love.wav
+  0b27d9eb01e47687c1af540f46151ab77fddfea7 wavs/temple_ship.wav
+  e40947e1939782c009cafb3a1264b594608d5370 wavs/temple_war.wav
+  4dec6b60755e3cc5e95b965fdbae9671645a53ee wavs/unemploy_exact1.wav
+  c51cc1ff047eb97cfdd7e631e462dbdeac22734c wavs/unemploy_exact2.wav
+  c82b1f2900fd7517e6a63948767f09612d7df7db wavs/vigils_exact1.wav
+  98b7bab5f3fbaf87de555ac97087867b239fdbd8 wavs/vigils_exact10.wav
+  ee29c2ae8ed6c979fd8a448a5395882f1b869696 wavs/vigils_exact2.wav
+  4b349ced2a04422f4504258b48f295efd5fca922 wavs/vigils_exact3.wav
+  13b343b3bb80f2a8e83b934dd6072e5373e552e1 wavs/vigils_exact4.wav
+  c5da9d48a4572bd909c7a34af79d84ed4eba394b wavs/vigils_exact5.wav
+  62111745e4b49aef7a495757dded6f2a7681e0f2 wavs/vigils_exact6.wav
+  3de1a0aa442e6b4a122673f3f4a810334c4b2b37 wavs/vigils_exact7.wav
+  891c8222c6f27c3dbcc9c7b4c31d6efd70a2acb9 wavs/vigils_exact8.wav
+  6cb99f950c4f14c9d74a984c8e2e7f7bdcea1667 wavs/vigils_exact9.wav
+  8865858dfc0bf18e6176fb97fae69a29997c7a51 wavs/vigils_great1.wav
+  836fa74f1f341f3dc9b9e51616ddc4b2172786f0 wavs/vigils_great2.wav
+  5f24d73672acfecaa0ad2aea52817c36d5c4e503 wavs/vines_farm.wav
+  5d04c59a25464c358593ae2149f85f6c9ab2b918 wavs/wallguard_exact1.wav
+  9d49ca4033a7453beee3180908f4e1ecce0c2356 wavs/wallguard_exact2.wav
+  d7f7a32145b42c625a64358f7e9fe59b085382f9 wavs/wallguard_exact3.wav
+  01fa315dbc658ee28a57abfb29657b643ddf720c wavs/wallguard_exact4.wav
+  9f245924fe41c5ef02e85d33ecb2a6755c7df4c9 wavs/wallguard_exact5.wav
+  45e1df1a38ecd89ba40b27c3e9b73aebfbe4729e wavs/wallguard_great1.wav
+  2ad6210f7567c5f83c3bfed819b3141661217334 wavs/wallguard_great2.wav
+  d054b6f19076532a10f9f79b1956875f2d519d30 wavs/wallguard_needjob1.wav
+  05d8135ab40ba2134060b0870f4b2085e83fd763 wavs/wallguard_nofun1.wav
+  9ceacec2fe4122382beab1947c1301e91c68f5a0 wavs/wallguard_nojob1.wav
+  c48de22c9c1bfdcc0f1ee14a33e1aa2b800b26f0 wavs/wallguard_relig1.wav
+  93c3e2d1195e5800c49c772a75d7db0c5ae51cfb wavs/wallguard_starv1.wav
+  39a8b311c4dbff32955662a7963b841442ab9e13 wavs/warehouse.wav
+  38baf4f3b397228813d1ddd37e7ebe9a2a390071 wavs/warehouse1.wav
+  ededd53eebf9ab6fc66cd590a189239e0f66b799 wavs/warehouse2.wav
+  2385f245364340d0abc4459f556161b226f8e9c3 wavs/weap_workshop.wav
+  0528e635e05579ecea296123f897402fecfbdc35 wavs/weapons_workshop.wav
+  6d9044ec30f9604e2814d8199b644e825a3a6bc0 wavs/wheat_farm.wav
+  dbfc9b01237d7fae2386157aaac9be766f0a81ca wavs/wine_workshop.wav
+  1413d55622a82c597244c91538ea973b60c387c2 wavs/wolf_attack.wav
+  a013121612c754628647a26e25384bbdba58ca02 wavs/wolf_attack2.wav
+  a9ea244f31dc486de1a97948a8b0e6d822f70a2d wavs/wolf_attack3.wav
+  a795401a538db84de186d012a0edbc7f703845d3 wavs/wolf_attack4.wav
+  56f0959e1e20017d530410bf8d86ddf8faf1a04a wavs/wolf_attack5.wav
+  2fed15f3342a67b1f8ae20a4d46f312e01f5e816 wavs/wolf_howl.wav
+  5a683cce97522c18d7b99bbd4b61eb0dda68eab4 wavs/zebra_die.wav
+  fe15b67f0343949ce15eb8d057654e9d968b803d C3map.555
+  66f446a076a86a9df2fc76441da3b7b33c04976c C3map.sg2
+  04559fa0917d32f195cbcc8ee1c30586b05153b3 C3map_North.555
+  8ceb7ed047c844e842558d2b647f9dfa5f750f68 C3map_South.555
+  e70aa48cf26aba2c588feb6b41ce847544edafdf C3map_north.sg2
+  b7d42ddebc7b723a7ac836926a5666d3f949e226 C3map_south.sg2
+  b534e36ea3e8a7e35af8d5c9aa88c28f9dacad05 ReadMemaped.doc
+  081a1a750b24f6a213d77f5ef631c02fb553b078 ReadmeMaped.txt
+  acb5a552388ad9524383e36284fa971b1e1c0a04 c32.emp
+  b8dbb989c85510aa5af3cea63bb7ea95701efd68 c3_map.eng
+  23f2c9ab056dd65c067511711687e345c875a46f c3_map_mm.eng
+  835f449f5e18ba4ad684f162e4bb9af7b320ba84 map_intro.smk
+  a2f2ae598ea3bb30886277e9cde05f153bbed06e map_panels.555
+
+sha256sums: |
+  3ba12ffabf853fe8ead34a648555d979608e2fcd4668e303741f4acd1723bf84 EULA.txt
+  17314b556b82b7b0378223324f53a94af343fe731ce93fc67ad750ff656cbcb7 GOG_EULA.txt
+  e1bda86ddf9c04b7891eef57530b4bd447ee0d9cc9629bd6fd26c229b3eeccca 555/01b.555
+  ae75993a42e4a76e3a7dbea8ebd1bd57808c0eaaf8552a4cac7a3d377f678ac7 555/01w.555
+  0b268b8ba33ca26c0d839b89b4a6a13c081680752fb8d128245860dd350c0699 555/02W.555
+  2e464dad889fa6e277edc123cdd394c23fb6d061c98033a434dc903441273060 555/02b.555
+  7ad67345e35e34ca10ada129d6759db3587cd85ed1fdd780279d4a71132378aa 555/03b.555
+  60d86b344b9bbd9439847a4f5dec98f4a8fa87e841e60cc3d0b6d24e0555acf0 555/03w.555
+  8e0c3bb24eb48e9f51fdf25ce860bd6ef09e7bb4ae15f6682b5bd92532115099 555/04B.555
+  427cf3356a29b9a8c94d9ce8d675af055db49d8820572758254649e188df82ae 555/04w.555
+  22fe0e3df44bb9cc3f5f86361f21fa8ef86ca2a5b8f00408d1ba2e786fdd82b6 555/05b.555
+  96014036b87018b0363242bc344b4ba2efa240a92ec5f0f1604c4660f07df2b6 555/05w.555
+  e1bda86ddf9c04b7891eef57530b4bd447ee0d9cc9629bd6fd26c229b3eeccca 555/06b.555
+  9ab292eb92ad4c077bd51af8c4e9a6af64bfffff22e2d33030019e3f7c6f3153 555/06w.555
+  468850b135626325d28101acb6af638040713278e643e6c9ab8d4036607f9d42 555/07b.555
+  b3c8a75ae1f80c70c5667fd3d655d785d69f6842eeb491344cf2638896bb5039 555/07w.555
+  d09039e33e6384d69bdd323e192945a44f4b8516044d267b1dd9f8990e39b853 555/08b.555
+  d531abb9610bb04f75793750fefee6f98c19dd3cd94e936af29d2de2926b2b87 555/08w.555
+  ac3fc7276946138d5d35ea08e88f41c188c8b0b6161c144103c61a76332ed6de 555/09b.555
+  882cf17d1d588950d8ea89f945c4849ac334dfbf6e183622e7439c9f8f71a241 555/09w.555
+  1e6e5df9ba220c2866246fe922dd33297071b674431dc8b55023440700b26f9c 555/0_fired.555
+  5874f30fa5db6b472787b881a6016ef2e5e882b93ecea267fc944ccb96646ba4 555/10b.555
+  4d08662c2d41bdd3fc10e3ae290eeb8ebabf64ce8c601d1bfbcaa58a7ff4d09d 555/10w.555
+  2fd2a870a31638697a25ec6ade6d8b534adf8a4c0ae6229a32f1cc77c7625833 555/11b.555
+  468850b135626325d28101acb6af638040713278e643e6c9ab8d4036607f9d42 555/11w.555
+  9bb94d0ce52d0e8134c41e92d4a8f5466143c603585cead42d64fe78348cdf86 555/12b.555
+  5096631ba56d3bab25a35b4f2e5bbfec4d516eb4406e6e164f4fdc3dd797fb80 555/12w.555
+  01e1ccd09e5f1f704ae27bd0cf42669258cc182c775c974f63e2da4aa69e20f7 555/13b.555
+  755ec8358530e8c7813a503fdb70c02dcba50c15c6f6eac740faa1f057b7d0f7 555/13w.555
+  e1bda86ddf9c04b7891eef57530b4bd447ee0d9cc9629bd6fd26c229b3eeccca 555/14b.555
+  cf06d0b27ca86d1f1b28b91044a5753618194f6c9614f4127b23c58a2e6f6c51 555/14w.555
+  599fe9606a241b830b31b0ef2bbbcd81e73e93c15a983334b395ab340f70edbb 555/15b.555
+  878cbb3d96ac424bbc5043b188192df561aa9571d82be7473e1b97ed14094f4d 555/15w.555
+  84a56a6ad4bcc2be3ec0e92f8d3df684a70676378807dc2970f923754e54d109 555/16b.555
+  a8dfa9ec69a739d1ab97a9859a474f41625c86e47c99fd1365ed1957ecac118d 555/16w.555
+  5a8f6328eab8f160db71925f1f98d3f01aa6a57f25407241480f1a1f3f7a7545 555/17b.555
+  b3c8a75ae1f80c70c5667fd3d655d785d69f6842eeb491344cf2638896bb5039 555/17w.555
+  eff4e6f770f9b208428736b162b0ba906efc48f615bde830f94593156616fae0 555/18b.555
+  75771981709cc21019fd166508bfef25f335dcaa58e3f4a82e1c277352cb702c 555/18w.555
+  4c4bab644dbb8f2708b34a52fb2257a457ee4c8cf8e853a936e3a9a04c08fc3c 555/19b.555
+  87b4aea846c2ab76163ce3e0ef0f70f9469c2a3f600df9446b7eee1627247d09 555/19w.555
+  cd23c35a3de1240ae801feb59772c21d3ba2c13759585925b340515c8a6b3837 555/20B.555
+  8fdf00962fb39c49248b23db88fe0f7e3376a8929b14fc326c3f983fb32648b4 555/20w.555
+  34d12211a17b420214f83a663b09986e53e5ac2ff18cf458577dbae58a20bef3 Briefing1a.555
+  7bc434694d9f423ba7f8c2f4152d21ada8c533013602873b3ea16eca9c9bc76a C3.555
+  709756f6ad3a50177bc44bbece7ebca9ade14dca27a76146126ac28f25542856 C3.sg2
+  4e271aa8297c6131d6fd6f1aa9e92efd07c9896ab83cf8ea84730de5a667b914 C3_North.555
+  7f147f2ae02ed9327efe2119a5baa9b66ffe6d45b90e13f8f9aa85320962ce53 C3_North.sg2
+  6c485bc206009c3e1d886e55f82de4274a76ef615098d425be41fbe20c7db74f C3_mm.eng
+  050b005cc84617d1aac5e84cc6fe03f526461920a81f536281a2a2f2286d49b9 C3_south.sg2
+  cfc70a81144a799e440d3751740cbd673f6099acaa4c5dfccf5570ed34e21931 C3title.555
+  33c3e08f5b94511652e1f75b086b4f9f4ef18599e551c979ebaa0f842555e0aa Caesar3.ini
+  a5ec0f085fcfb6ebd37f6d2374edb17bc7679a374adda2321defea3367f4af14 Caesarea.map
+  56ac520df77890aa40d2bae6f015e80d7a35921acdec848488c0c9ed58ecfb8e Carthago.map
+  5474a3fcb93f7d061246df2088de0f3b6ecd1abde3ff72a78200839fb278a872 Corinthus.map
+  90a6b2ad94d62c9ae880f409d2294c5f67a540e114b1955c57afe9d783fb6d7c Cyrene.map
+  1b9d9616b4ff4a9033c836002e5deb9b0cdda29fec57294d60a91a0a46ce8c0a Demo1.555
+  a074fab66d886ce636a590f446f0b355da45b15e17926c2bbef8d1d6b0692141 Demo2.555
+  08aaaac27dfbd7890ee8842b414bb75eaf855edddba0e383f4124906875637e4 Demo3.555
+  46bbb37534ccf3aede0723f577c2b8be3a0dd9dbf1510e2c646f7b026d65bccc Etruscan.555
+  500d9635378f751b6b5fae318ea9826062b5b487bdfcf135fbb44d6455273186 Etruscan.sg2
+  ea06c0832e154edc7a9fdf93174a4ceca082db79824713600199671b3d5f84ad Europe01.555
+  c08bcd0f4864805ac2356af575f07697a300c68c98c5d3d377a2b1387a54f3f0 Europe02.555
+  68e8891d9a57cb6eeab928317df539d4a29ffccab841dfcdf39ddbbfc1a40eed Gaul.555
+  fcf4a042049506f88e889648735612c0cf347201e846de9ad1d781c518be562a Gaul.sg2
+  bc7283de6f76a3e0ac462494a314c7e665f4967262c337f8c2f4c93db05f5de8 Greek.555
+  84ac1643d5d6403272d3979ba7261e530f9abad8a70f52e5127e738e21600210 Greek.sg2
+  6ecae26e5296fbc4f95de0c6a0eea73978e130581ec6e7b34a6a4d458823b3ec Hierosolyma.map
+  eb12ca204ede00cde7538dfc11ad2959b2a11d9ee4fb53a0b719571e3d3e298b Lindum.map
+  dc7e63dd10b59c3f1082b8cbc15a5f69fb531bfea284b79341310694ae2661f1 Load1.555
+  c94c0bfdbac0818af259deb385b27320d3f45f1f7ac85a52047a8387c388fded Load2.555
+  3dd3067e4c2f6050b4379b165924bb608643f5dc85a83f01f48df3608eb36540 Load3.555
+  61729a155649c1b613bac3be9daec09749e59c9a4adade443bcf9ba38277ac10 Load4.555
+  46782da72f18767648317cca3f42bd151ffc63f406638067a59caa7497f973d0 Londinium.map
+  561348d6d1dae68677b41b6162098270801ffebc0f12c8e8835bc017fe887852 Lugdunum.map
+  b09aa124a787f6b5ea64ccf3a30dc5fef270261d045fefc8769822792edf53bd Manual.pdf
+  a2f49c8731aacde34eb91dccdad6ea874e4f7f17572b642d095f1278891b469d Mapback.555
+  cd280c4a27c60be3dbacbab6583392c0816fcf73c5ba6bed2835d8baafdb4c24 Mediolanum.map
+  ad039e6cfc624c35907b706501abd9f431eb81f9217655b7b75e4c948792f4a3 North African.555
+  9cd507bc6474aa2626ce317b5b438afbe0e00e7c8248b53e77014da8d9cede6c North African.sg2
+  747dab7fa0850242d8b9b64d943e803a09aa4874166cb6b4c363eddf97c1f542 Persians.555
+  cd162108ce649e7fcbfd6eaab5e634e72b2f79fa9a1ef7d4b35ab9c5afc9603b Persians.sg2
+  18b802feb24c41a1629a565374e461df3b8176b85b00054792e494dd79d06537 Phoenician.555
+  ad4c47a55d879ffcc2a225db1fafa0fba5bbfc15bb27b582a720a44d92f5cb73 Phoenician.sg2
+  51d28e5f14512f050441e3808ff2c26ca9f70546f3bea6a57419282b76cdd5fd Picture0.555
+  6b9ed1b8cd3d1efa88dd6156c5ce7d9d52ef775bb276b180223a02a1ce522d50 Picture1.555
+  458cc5e426e9427efc145fd9649ba884b3d2ee5e58b09717aa633104477f80c0 Picture2.555
+  116755f8568f827fc352c29295454854850d3170c59b410e9a202d69df781e72 Picture3.555
+  e23a19096abd51c434904a92154b64e6f867a5f1ee2f51a74d8bce9e014adc84 Picture4.555
+  35fff953db31a22078c1b2b8b465f4e4189e9213bcb0fb567264a950ab3793b9 Picture5.555
+  cfed2362871b773f9516d761362a8f09d68c2126a0cd08374228c9225d87a75e Picture9.555
+  b2b658ec6f8aec523b21a09cb4f35f0c9d47e3cf3fbfc74fd026f89dba67b675 Readme.txt
+  049c0437631cf6b5a0f748a5fbf37c28e015111ec172d0fe5cafba619259089d Reference_Card.pdf
+  46132b30b0742fbf1053ee78376d4726bba29de87ae535358d5ed2afc671eb06 Senate.555
+  05fe749ef47d1ec862d6c55be78e66d1011226bf1f78409acf57cb79cec5eb20 Support.ico
+  7bd82bd25d373abc4a7396d72b74c9dba2d7ae8b160b3351ab82fefbde07e52e Tarraco.map
+  3e0202c04383b5352954682328341e40615748c1372436ac626a6a81cf512e3d The_empire.555
+  036220074ffe27398c6192db37065c233b4834925637f403da6f90dd0ac0d03b Toletum.map
+  db18a4afa5c115a1a7344e4516208429b1f22ece0b9e7af4d579d07890d3d8bb Valentia.map
+  68473b020092585ce83ced4b008988f735de0d71745b28a086add491f2949822 bigpeople.555
+  99dd66cd618633859d29eda555c140e3f1b17022e8e808a9bcf3e8f7886ad87b c3.emp
+  d533116ff5fe7d3cfb90f75ee7cb0a7d873209319ccd804434c08f483c9ecbef c3.eng
+  84186bcdf5eea861372a75807de1fd915170ccf4243eb7e3d53166daacf1ad91 c3.inf
+  65f55430ffac66db30c454a56c70570548cf9afe4d8d69ee31829ab911133d64 c32.emp
+  b7373b3493cf81cca7aa0d8c29590ba5a360c2ce9606f06f4e5295b39213f5a9 c3_South.555
+  12efb528939dc15e961880e45fc4e1be184c3211f0653d0cd9f13105232f242e c3_model.txt
+  90d77b47ff97f96ab85c554f9daf9e8efcc5b797dee53a8f5ab5b8c173f9ae8f c3map.inf
+  03148187b8f4505538dfc93b82c47909b0c1db05b2cb40ff9b0aef0861a0f355 carthage.555
+  260157ebf3478b74c26b7f2fa33498806a7098cb51e90acc91df57eb04ffeb0f carthage.sg2
+  a6ce1d9406a0a831433d274eb1d5d0364c906dc306ab962f3eb5a77080d19c47 celts.555
+  ed0aa2793dc362144af96250275c915b8c873785ece1be43f71ea164de3c774f celts.sg2
+  e8f14d3a6fec7ad02cf95aad9b8add6b853653fa762c9d962c000201f7a5e9cb ckit.555
+  8c6edb234c2bffc55f7e835b6f02b7f3943d56bdc18749fa6a00846cb236a847 egyptians.555
+  8736d014dd3390bf113087129f2cb0b107ca27131f75a9f41e3e69ffa06ae089 egyptians.sg2
+  bafe645dd7330820bc4d512b4469e15e4af22e27c6225e4c4905ad240a1d33c1 goths.555
+  8cdf6ffb01d5fb08ae32cd6b8b893773e01098c7c6bc27a8db77c763b4b98d39 goths.sg2
+  3642fd939026c86e24d5f6a7ae9c1245c2efba991b707e680e8d5b20cdb1977f gpl.ico
+  dbe0baf420d4c2baedfcb8e28dc1a6af88df789f6742f28d1b54271cee78e007 language.inf
+  # Overridden by editor assets
+  #b6fa1f46cc3c3994e898b731e7a42484630e516160ef59a719301b0853b2aaad map_panels.555
+  cd2eb56c4952ebb7720875107fd372829051fbbb402294f17964144e032463b6 mission1.pak
+  619f9663b0a87bbbbc0fa0f38e64a2d1d00bda807b4b35a2c752882ad0bfc510 panelwindows.555
+  84421bedf8ad8198051ff8ee0bfe1b23eaff01ca5d0966b8c8853a33554e3c3a scoreb.555
+  2535491360e5a57edfdfad9792f9fafcb6daf7bc5d46e210cc63c2869238928f smk/1ST_GLAD.SMK
+  9a7f90a52b8ae899de1c019deb3c645d27c8fd648ade121ef696557c246c6383 smk/1st_Chariot.smk
+  cffc8b3f204e5643e92c09bc578da23dbae4f957842704cd574bb822362a49e0 smk/ARMY_WIN.SMK
+  2a6daab0252ea5b2ff3960cc583b0e3e61bb6367b95d6b61f06c0a4ccb3fa0ce smk/Army_Lose.smk
+  8933abfe9135895b3f011fa075aff76c392ca55788e537264482610fae54ea99 smk/CREDITS.SMK
+  2041f692e9bd0cd4afc75837201c4436f71cbcc374495a3034c9d1cd7196d199 smk/Emmigrate.smk
+  9ec788141dc169a73b5c3cea4bfc2053ee8114deb493784d6a0771ded0c138a4 smk/Emp_2nd_chance.smk
+  e04670e45fe7cc75d4faefb3843811909b09a9d9ddffe0798f8090ca35402aa8 smk/Emp_angry.smk
+  fb30783a2aef75544279ba1cbaf8c86640f4251fa99723a3c771a47143a648e4 smk/Emp_displeased.smk
+  f23ce4b92d1bc97e07467d7c208bb749a057bfb204ea45c7bae508c2b0446a6a smk/Emp_send_army.smk
+  d8b7cbd10428f79bb292057c018c3c58db83bc6b02596b35cc9905bf85d34dcc smk/Empire_Contract.smk
+  59e7927c3ae94aa8057cf5b737bb96cdf088b0547aaafb2ac2b7e5a57b87af11 smk/Empire_Expand.smk
+  c6b4f683b4dd3ca016de7100cd05b0154f9002d89bf43888b62ec617e389de34 smk/Festival2_chariot.smk
+  50f5785b6d106d5ca453d02a094e8d1fc5ff61e44b4d2196a3f9835a3fbc2981 smk/Festival3_Glad.smk
+  73e37dbc52a474348b9300bcbc456177fa407857596ff4ac4bc668a632198367 smk/GOD_MARS.SMK
+  4c0fafbc13fd0a322c754bfdb7b351a29c8f1281e81fcf07c0c3f5d7b35a0b4b smk/Glad_revolt.smk
+  32bb500dece1693271ce6b9341586ae2ef5d0f56ea587d342c505a0935c29797 smk/God_Ceres.smk
+  b72b2d49e587180ef52688af7a1c42e51744e77cc2c01e4f91935945e4c554b5 smk/God_Mercury.smk
+  b7db7c6102d153f570661c2419d65b19be64cc680aae28bcc8803d0d32327e4b smk/God_Neptune.smk
+  8ab53d087ea85ad80bc090185fe70b5117613b21d157500962d3c1d8db1bd3d5 smk/God_Venus.smk
+  d90e8fb3dcaaf76664b68c4620354793ccf9c0886125d3f79d602b1474c7c9d5 smk/Logo.smk
+  e805cce108abc05c1c7346876972224c10b946e9d962d0501b210d7f57d4da10 smk/Lose_game.smk
+  80d37ca371f1de540b009458cda0b124431f7fffa792980444a42e14ebc57bd5 smk/Mugging.smk
+  cfaa22b46c9fea2b604528f4cdf3300553852ca27c4f756e29c0b93a59ee84e9 smk/Population1.smk
+  1625ee34350b70b59ad372b212b5c867e4eba06b4a07cf71126084c6716025a9 smk/Population2.smk
+  ef42a61ead2e95f1a9f1b2ae993a8222666db4a0663243431ff3de550c69cb39 smk/Population3.smk
+  1b0add9bdc0ccd53e0fd500ba86c8218db03358ae88015175f66ac7650422538 smk/QUAKE.SMK
+  6382ab1e4291bf30b498ab64a90762d8e63690eaf00c304b0beab86132843d53 smk/RIOT.SMK
+  21c3a3c80faf1a5ed98059202dc0359bddae5789437f32ccd0054996022db3ee smk/SICK.SMK
+  f2063f22be39d458392475a8911cf48464409916d26f0f2fab402207b9a2deeb smk/SPY_ARMY.SMK
+  dcded7beaf5e3ee6b49cc42183816d0fe86b89ca8697615f9151e7ec7dfcec09 smk/SPY_RIOT.SMK
+  0f709548b74cb5386f5583e259b2fd029301bb6d208711ad3ac4a04c9e807dda smk/Spy_Barbarian.smk
+  460ce2c11e8e2b6c197d1ecf0a3f3a3a92d5568bfbbe94619f8d119f974a9895 smk/Urgent_message1.smk
+  549a7bc5808e0b9dcb9893d42deb1d98c696cab3804b0544ae2a9b3a50cadb64 smk/Urgent_message2.smk
+  a0701892b27e1edb07a66721eba5f8b0c957e6e545658fa576fba7ee1382008b smk/Victory_Balcony.smk
+  efd26236cb171e6cb5572e81846b025d6e719700b72f0ee4a48da92f780f9640 smk/Victory_Senate.smk
+  00da539cd89f5eaa9c0631715b3a2851687e066cdcc5d2c095c99dbea7a899ad smk/WIN_GAME.SMK
+  e39d7f12e58b76876f5564e8e7ed29d5443e3e56f5ed9d30fcef5c01b0600905 smk/city_Fire.smk
+  97a8f52a7629b6315c3dd8ed6347b081efb4fe2b129ec79bf1e8eaa4e9616054 smk/festival1_feast.smk
+  a91a65b7e497f843877d8ef9a33e84089651a6ff855857148d1768b166f8dff1 smk/intro.smk
+  36b9613e9955fdb463baf50b4357431a151613f7ad54c7c5a1b3d0a8a9d3d9de swat.ico
+  5ff2a88f5935cbc376ec9807f57487daff1c9c40c0899769abb327931deea89b title.555
+  6ad6a3327b199726406f804978e0ce7a976f74787f23e2c42b9954e2be99ed03 wavs/01B.WAV
+  ec645608c822f95131bd4e4edb07f8f0a035052cabcb0a0cd07df20155c1eb3b wavs/01W.WAV
+  d5ac4fd2179b1d07f90516c755dedb42b16bee18dab7d979b442007807236e54 wavs/02B.WAV
+  8a36f8ba04368e72daf6fd6366a779de30eee5c891e10317ebba6954f158e34f wavs/02W.WAV
+  47a4b662dc92257745a70721aa1707a374d8d584e035b7939d6374c805c20d7f wavs/03B.WAV
+  72729215852385710a0f873275f9db8bab369ae1e3e0652b6f66cdcf835de6c0 wavs/03W.WAV
+  30e44fe0360a5f0919fea85841a3e9b641e8709817177cd680d6a8710f20b78f wavs/04B.WAV
+  ed82632389495f551ff4e5f8a18c495231bbfdda792fb7f27cd989bfddc2f6c4 wavs/04W.WAV
+  1183e619e423072367ab15bead32fe2b7120321e73c573bb0dec2788187d1e3b wavs/05B.WAV
+  0a71a2776d73fec8a97c38303aab418292983c7237ca1915e24b48e98503898d wavs/05W.WAV
+  d826cbe816b24aa334019c06efbc3ba4e850720b167f7f916031fa7cd55896fc wavs/06B.WAV
+  71ef09e7e149a8b2de86034550efb5d562f2e58a8c283029a5a9e92d6229bc0e wavs/06W.WAV
+  f8a90a32cae45470a1b1b8d9b81281d9e98ce40cc43abe53eb82588051e84661 wavs/07B.WAV
+  216be93f6a135dff7b4b91e0b7470da3789ad9c4e4a51f6bb4ecfe3a0bf9440b wavs/07W.WAV
+  f128bb50f4e252de0cad99569c10c6319b718a5a5a6f84dc6f8e05ed38292e08 wavs/08B.WAV
+  d735b4f0a829f582111418ff645c9768dc1cbc260e763eaec414342a207258ef wavs/08W.WAV
+  9d2c4800424e69538d41e2f3e8f12088998a845f25ff7700c51035b5218fb942 wavs/09B.WAV
+  a20bd00c2e4f29c7c223d6c69f6ddfdf694cfc8a70b16c8d05372f69ad1328a0 wavs/09W.WAV
+  043dd1733f42e605c1e9d9303ffcb2624e41b911eba2a175649b2d2178bf3451 wavs/10B.WAV
+  7d1981814c3d3c20c3260775a02149737f5cba427727666ba1447d7f185d7177 wavs/10W.WAV
+  f71895137b548f7e3ed77223a049cd72280cc59670b9b158e1f14f31a3404a13 wavs/11B.WAV
+  684f8ea46be1740439cfab3e70e3d1d70a43a4bfdd66773eccf5d2be391d2237 wavs/11W.WAV
+  0477113b491400e9155227ab94940e243bb8a040a1410db4d9b4ffc0e606b37d wavs/12B.WAV
+  b9084faeb188a3d5c60bbb4a9f7737025eef36dec54e7a0494377bb4fddbdf23 wavs/12W.WAV
+  854d2d24e6e52592b7a224bccf1982e62ec1ea44d5e1d5c012a7047563be6200 wavs/13B.WAV
+  7d1b2dc4c4e1e036f08c8fda5a085141606ffe48d3f8c57808f8f02cb69a33eb wavs/13W.WAV
+  e09954e6eca37e1d6e4bfbfdbd0c3a576b8c7fc836b78ed753fd2b7a6fad5c69 wavs/14B.WAV
+  2cf0a04a25cd8e6703865c3b61082e8f7729bcd8698a6f6611780989070fb4f8 wavs/14W.WAV
+  cca62ba921400fed279fc9475cf8c1234eb03e8e63816a7843aa558dc152cbda wavs/15B.WAV
+  aedfbef8a0ffcd6e59e86a48aeaea88c7f9b504aa3dbfa3bd7958ab227b94ccb wavs/15W.WAV
+  c23a76ec831ec2b00e8c9695074b4d4b02ce00eca6323ab683f31ff4a14c2e52 wavs/16B.WAV
+  7ae33d0cc0c0c9cb8a83f8219cbc38d81713311eed2d715696fc03221c326146 wavs/16W.WAV
+  adbd53cb07cf697fce465ff2ba7a5a7048994e5b14268505d87a4eee5fdf4438 wavs/17B.WAV
+  099322db5a5d8022ddd8db566f4e9bc0ebf61888e03360ea3b1dc55081848683 wavs/17W.WAV
+  4caa34eeb9c690a4a5cc3dae20ebf10902a82b0cc629356e796992e0e41dcfac wavs/18B.WAV
+  7058c5ec307e6e6cf016047a5091d0aa1619f2ca8dbdb4c25a0d40e7a21cea74 wavs/18W.WAV
+  6a167fc7bb5bc239cd63b88920f047a41413dc597a4d639f301bd739085ffc3d wavs/19B.WAV
+  a296e736349a108aa20ccde54090a11e861c32a68baa47196ae588e049d9851b wavs/19W.WAV
+  9b7320dd3ad9cd1633a32e15143c9b18b2e59143e572052592423d6dd49fb157 wavs/20B.WAV
+  209fa7b99be615c9b2369fb7b810ecb7daa6fc49adb7a535cf15c35ac43328d0 wavs/20W.WAV
+  0678a1e75bc2c86e494deb625cd8d55e3fe9e5030f4180e5c9f1c7dd5471e40d wavs/ACADEMY.WAV
+  0be0e0a16227ae9424a79af3b1894f90ea58d0513773fa8554e328210abf3f03 wavs/AQUADUCT.WAV
+  279112549b13fec33459f8d7bc389a72797c9c360bc72eb1e0c8bd49b86e9375 wavs/ARROW.WAV
+  57217f5b6c3ae15ce44641a3bdfc5e0d7ed314a6ac7d9fb4ea39a62e355fc728 wavs/ART_PIT.WAV
+  278047b94cb5ab1628dce1cbcc99cd4ccd981a75e100f8787a5d7f412dd6a0e4 wavs/AXE.WAV
+  f874cc308e421a7c9ea9a500adca6c07f9b957f2b23cbf26ef239ec3f61da863 wavs/Army_war_cry.wav
+  6ceedcf9cd1376ae30b0ff322663d435b76eb2e201b92161060be1d6b33c0398 wavs/BALLISTA.WAV
+  b9d6e49b8b574ef44b28d34903c3e5b126eafe8a771b59a9caf8a18bed47e727 wavs/BARBER.WAV
+  24f4d2f14fc72049886a81f65b3d36e11743e8d1523070d6b216fb100cbe6bad wavs/BARRACKS.WAV
+  30571805d82ade31233a17ecb7f3e4b532142b018bc717a7a2e4729a8fbcce64 wavs/BATHS.WAV
+  b0bbbcbe57e77189d7d0be77b5b9e3dcec9a7a0cd9a671ab9ec260ff0e71b603 wavs/BUILD1.WAV
+  2d8b79c9790656bb59b558b235c3ae623ce09903166709d6205876e2c55b07dd wavs/CAMEL1.WAV
+  1ae520f8a111c56ff09a313007288e5556eecf06711ed5872934190718ce94a7 wavs/CAMEL2.WAV
+  47db0b0473802eb91615918988f62aa70e6e15d0278439d3ff2c84a04d88fde8 wavs/CHAR_PIT.WAV
+  1cb92ac604caa6eab69fbe0604aac1e84b8d03873d3b1420255c59ab36f2dd09 wavs/CLAY.WAV
+  8b535b49795ae67f814b93580cf635089c6eaea5c95cf79bd31c41507a64c6d9 wavs/CLAY_PIT.WAV
+  27ced515a7892ff1fda5f67926f6ab9c5d42034c4f166146dba7799c64b51ed3 wavs/CLINIC.WAV
+  25bb1cf3e816976f523e3ee8b4f5f49794af9ff96d8ef95524a7719c2df89a99 wavs/CLUB.WAV
+  14f5cdec3c9ada4aa6dbb29670686610fbc2304cc65e0ef767be3cf5964419b8 wavs/COHORT.WAV
+  14f5cdec3c9ada4aa6dbb29670686610fbc2304cc65e0ef767be3cf5964419b8 wavs/COHORT1.WAV
+  1fc699e4b1cd4f1e35c714b693862f785a9ef05c8970f904f041e7e71f3c58b2 wavs/COHORT2.WAV
+  c3501fc63d2ea42dfd47536896704a011e54eca8155c84daedf03cd3e7431b19 wavs/COHORT3.WAV
+  b1b1c840932bf8df85cdae4fc7a4f8386d65d97d95c42b081704c9fd6ff5d7d0 wavs/COHORT4.WAV
+  a64b6c935a949113a28da2b311627328d097a3daa4aa33828d6c29190e745dee wavs/COHORT5.WAV
+  a5d146b4f6864a77828a5f6bd8a3effe8026627475d765a9c0a5e67843dbd1c8 wavs/COIN.WAV
+  efd21195fd07c03c83b0e307188fd98ddca063efbd46037946f7c47c56a59cca wavs/Combat_Long.wav
+  6472869bdb839aaa08d7d52628c2408a8607034614f5f21d4966c2a0caf86d3a wavs/Combat_Short.wav
+  a366c33e73dd5e576eaa41e83ee13c83937224313c68fd8ea29cfe854e22616d wavs/DIE1.WAV
+  788fa1d68ba6c38870f72c71acfe33cda23afafb9be831d91d98ea7b33b279b2 wavs/DIE10.WAV
+  7d77baac14beb8a0ba6ce17a8bde23afcd2c1c6405e40b76b24acab345cd5ca2 wavs/DIE11.WAV
+  8cbb0dc70d2ca592eb9d3216a8758ea73db0d829672df9a958fbb7455e6eea59 wavs/DIE2.WAV
+  914a6cb8f2b6ba5f73b2c13eec9570e642e85db020ce5143dd3d492b7353a42a wavs/DIE3.WAV
+  14abfb006db53b5f6254941e6192981f295fdd2ec1e9a83648b4f28d19f88d5d wavs/DIE4.WAV
+  5828f3bbcca6e5e60c9e5e6fb3f2fe9f3d6b7fe9a5aa3942cfd6b6c5665755c3 wavs/DIE5.WAV
+  802111557b4f9872304def785fbb30627e9a3ac2f5b345c534bc4a29084c60ad wavs/DIE6.WAV
+  a1463b357e4ebe9491fe13f7f4c7364d4e10dae86b54cc84651bcaa457fc3c03 wavs/DIE7.WAV
+  2ef639a94f3d73a3ec9650b7ac2699e67e46927405acd81e666846024bef6473 wavs/DIE8.WAV
+  2f9893c25136b9257b3a8c8e716e39272269eee5a8ffa72769e8fdd979ecadb4 wavs/DIE9.WAV
+  9776b690f210cb23fcde446334fa5f17a1b4f56478cc6a8373e82bafb7ae9e09 wavs/DOCK.WAV
+  efcee8fd433530b67d26301ae10a0748deac4791cbd01b26d086bf5c3aff1ade wavs/DOCK1.WAV
+  a4afa045d308cb969af7db57a0aeb16fe5b3259545dc7431299c44dc755225b2 wavs/DOCK2.WAV
+  4e398581d91ad4e2bbb83eeb8c7fcc1cc0f0cf3c7c040ed52a00b9c214f8cb9d wavs/DRUMS.WAV
+  e74323ce80ba3c25c39106f06598865003891751c3eeeb9cecde3359fa644e6c wavs/ELEPHANT.WAV
+  37aa44260c0baab402ab0f81529da7e1c05846d0bb11c3f6cd908e5e169a3e6b wavs/EXPLO1.WAV
+  d97d3cac68c690c0f70aa57222543e5b1044ecd78d84efaf40d9889e682dbd47 wavs/EXPLOD1.WAV
+  377c2ce9101b10616673384aa0e1129e2026857ebd5c854bffd1ee1eb4ccf94f wavs/Empty_land1.wav
+  0d2d12bfcda669d2a215afed3212e80cddb222db458e199eaa9d47c520d75b82 wavs/Empty_land2.wav
+  fb5fd526d1e656862c4f74020b1a9640a6e4773215d320e2a8921735e08890dd wavs/Empty_land3.wav
+  92dc05868bbed94212969b0badec7fa3b70cde6c97d0d96657d97943a4f1f2cf wavs/Empty_land4.wav
+  878dcc9fa2bf16abbfa62445ff41fc69117725415491c4cdc56d6a07a08b2327 wavs/FANFARE.WAV
+  5f86e902ee865db2aedb4e45e4e1cc118024236bcdc31e266685cfd3be75a511 wavs/FANFARE2.WAV
+  ec213530bb57b6f5dfced590f9effd691226e1ad260bc0e8e4b947ee8eacb8cc wavs/FORT.WAV
+  ec213530bb57b6f5dfced590f9effd691226e1ad260bc0e8e4b947ee8eacb8cc wavs/FORT1.WAV
+  3c6cf8ab6a630f2c4303b3516b6f461198f9a4b0095163ad7fa6329dedbd6171 wavs/FORT2.WAV
+  ea08c2ff0931ed2732040f4f038960acb1f99b3bf341cb27951986cbfe07a26c wavs/FORT3.WAV
+  ddacbe85f96009715b9797831451d07cb14be1d1ff8b4cb89a69d6ea1b43de56 wavs/FORT4.WAV
+  56ba5c12f9937b58e6081f31c38f16b96d426901fd87e46d02b306bad96525c6 wavs/FORUM.WAV
+  c3dd0b8af314dec1d7b0a0ee22d350ec3fdd2ece979474dd78ab0fb59a6a15ce wavs/FOUNTAIN.WAV
+  963eeae2c32f153fe8f33eeb9d5dfe01b2a979de024251c74d25c5fa28abd13a wavs/Fire_splash.wav
+  26d80d6bca1b2d30de311f75848ec97043dce841324aeec15667b91b218acd16 wavs/GARDENS1.WAV
+  5d6865570d9f5c3c2610fec52a4b36415f1a8266f14e5d8e133dc72c2f7f22cc wavs/GARDENS2.WAV
+  78b43b22018ab514c68b35b1d0c0e9723d8a4de86301048830b4fc287175e2b2 wavs/GARDENS3.WAV
+  83bd43417e63effff4678843df6ae115e5d8bfa17e5a5da6257fe59b9832aae7 wavs/GARDENS4.WAV
+  7e32ff10d34367d75c27326163f7ef6fbf49ceb495949dcfc061461035f66072 wavs/GLAD_PIT.WAV
+  d0c4944b3a3e1b8b4b70e48e748639abe88aa7bebe0ed85eaa1de994fbe1c161 wavs/GRANARY.WAV
+  8bc2c884f6c4f5bad79555890e7b4580c70fe8f2642feaca1ec18a4649875988 wavs/GRANARY1.WAV
+  df57abb112ab0de6aac6f12efddc5a10faeac41ee6ccf17f5f437358891b9846 wavs/GRANARY2.WAV
+  4574ba21864a089f97f50be8b368571611e432142cf1c17c5ed261e1ee6c4158 wavs/HORN1.WAV
+  416c3a0f7bf098c65cdc5d79d75045c6c1037670b7cf677c0330ca20de366083 wavs/HORN2.WAV
+  51164bfe298838ac2a82b95e68e9479e239c82cef2c71f8fd9c990c56d9a9298 wavs/HORN3.WAV
+  416c3a0f7bf098c65cdc5d79d75045c6c1037670b7cf677c0330ca20de366083 wavs/HORN4.WAV
+  8fdda1cc3dbd0a69a06d9700f13b8edf4b12c6fef1b66f7d00cb8fcc14617a2b wavs/HORSE.WAV
+  747deb3f716688ac8d83b0e88df00dfa0c0ca22d2d1df937496044285e0e35a5 wavs/HORSE2.WAV
+  bfd2c6866abcef142492c264e48ecfa327bc4208b31fa50b364e09ff29488ea4 wavs/HOSPITAL.WAV
+  6e8292cbbfae7d837665d0302fd2f7a939f46e723a95169862b7ba0f467abe7a wavs/HOUSING.WAV
+  224380ff4448546a2ad58e8dd72d36d0bd8f9d909aec621b5699d48823aa160f wavs/ICON1.WAV
+  95fad7cc7b670e907214735f95afdd13432f12c768fb48cdeb32420e2d433506 wavs/JAVELIN.WAV
+  6a2c0cb883fab7bf21e560e486caf4e976deddf228f5d6473ec8d4b39e94a9ac wavs/LIBRARY.WAV
+  8f276bcd559076b9a314a1fed58d9d8f7bffb39f10d1ef5a47b59aad3782fb9d wavs/LION_DIE.WAV
+  c7f49a8260c23bb96a2a79f6a4a72fc9df00aa87ee975b8a73512fa1b30acc7b wavs/LION_PIT.WAV
+  e3ab7b6d0f5cc98aef6b1f8c0d5e808f03aed76aa1c5e8306238705daf5953fa wavs/MARCHING.WAV
+  68671ab575f8608f6aa2f758333067561c3f7e09622a7f9618ed6e56a601bdfe wavs/MARKET.WAV
+  e0f281dca15c4b653c1dab10cbb31e0d5fc1bdbfa8ea38ebfd8865b1be2b2143 wavs/MARKET1.WAV
+  b1358885512ec60e8cc0f52ff21d34f7dd5476fbd70df43e357fe7754c000aa6 wavs/MARKET2.WAV
+  c7b45aeba4c5bae943909b944fb5332fe926d49261d580cb6fe17df32b370513 wavs/MARKET3.WAV
+  173f275ea37dd52978d901f20d3378d5d5b24afc72f3ed67c81e81581aee7ce3 wavs/MARKET4.WAV
+  a74eb82718d60616901a8fcbb38b00970de24ba59625042c8dff6407f249d62a wavs/MIL_ACAD.WAV
+  be56b7e34f9005dd1208d24c6c961395103f82832241a5971b577b200b04c7e9 wavs/MINE.WAV
+  6a289061b8e432348fda66f1df2cbb67b60451c40fd9f6a8f1ae95969d54856a wavs/ORACLE.WAV
+  fec149f91291490e91d4413f7916eaf3c3aece06e22c8923d025c85458ddf32d wavs/PALACE.WAV
+  e24668da4abe7bb9e7d7e969ad00196116375166a88a9eed84af4db203ea7ae2 wavs/PANEL1.WAV
+  b3f2a2ebf1eca97980619c75f2014ef3c699ca0244466c69335b4adda92d0e09 wavs/PANEL2.WAV
+  930b53cc76ed6fa79587ac8f81bf86de5448ea2a98ade907883ee2b1d486b71e wavs/PANEL3.WAV
+  1837aa0a64bf7494f8a209192f347f670eadc8020042e5b01ff967ec955ef590 wavs/PARK.WAV
+  b4d7868cfc022775d9145ab1ffd0f43d4fec16ca9f369523107feb7f7b707eff wavs/QUARRY.WAV
+  802cf0ad24bfc8047c4be25e8887e27fcebdb0d59c657c66132b55067cbc0a17 wavs/RESEVOIR.WAV
+  d601db1f5de50b9586a39c4b71aeff316c66bfa7335a9eff93071cb174eec719 wavs/RIVER.WAV
+  46d1ea8e36f21a44810fe921497828cc966fafd0786b9fcb22a13df2b1025b15 wavs/ROME1.WAV
+  42e862b197a722470ecd5bc4581a937dd0c386bab5e2a94e14de838dad561074 wavs/ROME2.WAV
+  baf5b383dc93b2b6a08d76f116fe3c6f6e6804632c800a406499193e85fba67a wavs/ROME3.WAV
+  567897116c0881eb8dc1a944e941e16f5668fc7d17f9f37bb9de1f1bdbc6b0bf wavs/ROME4.WAV
+  7f18bf37d450694c1c8769f19363c73fa4b9bf79347e548ce04a53ade6c261ff wavs/ROME5.WAV
+  2b99e9be49f2cb6b48a1df7a11aca3cdfb2328c28d635cdd7dc5cf9665fdfeaf wavs/RUIN.WAV
+  a0098c03b97cd1c8f02170b682c10d826a04e18c491c4024670659e10e15deb6 wavs/SCHOOL.WAV
+  f5ff2549b5d26a963c7c1d4cf2b7015f0dfa32233832482ddd8f3777f3fe7a48 wavs/SENATE.WAV
+  fa7397256b1d8df4a4f59aae364c29c2987957efc8b22b47c9b7640a9bd5c90a wavs/SETUP.WAV
+  1ebde35612b345cdcedafc36d7ef335fc22e9643341f227dfb8395b5dbda4d92 wavs/SHIPYARD.WAV
+  259193e1e99f17ad198897821529255cf22ec7fb18f372766ad70b717e7eeee5 wavs/STATUE.WAV
+  15cc7f92c8e1497baf60d45ed6995e78d8027859a7973da8d3acf11c241a2ca9 wavs/SWORD.WAV
+  cebb088326d88ea174b12cde46ae9736a193b46a43ea8e527a4611886ce6ef2b wavs/TEMP_WAR.WAV
+  9f1c51ce1fb87a2e3b8a8c11f4795a03ecde402676d88caa8567f792570c304d wavs/THEATRE.WAV
+  373ebb7e8ec13a6d6b93ad02b1642db02f285311032c04a635689b110ed79423 wavs/TIMBER.WAV
+  d325ae370abe2bfac43a8407f7e6128daf3dcfe6380763aaba1d7ad0ff75d20b wavs/TOWER.WAV
+  d325ae370abe2bfac43a8407f7e6128daf3dcfe6380763aaba1d7ad0ff75d20b wavs/TOWER1.WAV
+  5272818101bac8ee4edc4a98852a22ba27befb887f6b388d4247257aa3b26c24 wavs/TOWER2.WAV
+  014812760daa066ce2b08f411dc0bdb3870cfb0c1253e1a33bf7f0d7abbbb7af wavs/TOWER3.WAV
+  c0738496d17bf010d4b7617591730c2132391281d60e9f2abc5e4ea169158478 wavs/TOWER4.WAV
+  1c2119779d913d623c73b710984b0271e335b77945ef97916fab4d8dac951e6f wavs/VEG_FARM.WAV
+  9d73f6ca5c30e9f539ca44160f83d8704c85188e568ed7d469b578988a7304b0 wavs/VIGILS_NEEDJOB1.wav
+  45795026db24002de884158d6902bd0ce2fcc9f933cef2280efb4526511a3fcc wavs/VIGILS_NOFUN1.wav
+  aff5ca750577923206cefccede2e9896325a0e47816d4b8a5eea0f80937ac52c wavs/VIGILS_NOJOB1.wav
+  b15c9cd400fd7870d381e7ff4247cd25322ff6c24da62819179c842edc022e8e wavs/VIGILS_STARV1.wav
+  065eeef75ec69f5a390bf5b527e8c09bbad1160c5c56b1b1cf147148382d66b6 wavs/VIGILS_relig1.wav
+  a3037a8a121f3355635ba710faf3ad42f1d5ff33155e90165b312ad214f6e7eb wavs/WELL.WAV
+  3a49e29773e7bddb2b30bd8e4c4d54b01178b749f0708acf06682c0dfbbf5aa2 wavs/WHARF.WAV
+  4cbe4e2c46a767a47fa34264305a45e3ecf326e1c573b9fc3179ea675087bdeb wavs/WHARF1.WAV
+  ac63adf5be7e6645359dba4dd90e75fc284196a52991519945ae855dcbfb477a wavs/WHARF2.WAV
+  94c82775c1f8b3a26e82cfe1dfce07992e9586322cd7f3a5369287202143c309 wavs/WHEAT.WAV
+  f49ccdb8551209fd474f77f58e2ca594b5ed40c82d1c1da08c8e56d691f3b151 wavs/WOLF_DIE.WAV
+  ce099ccdccaab5f923db5dba1fef42d0ec7cbb016537f58aa0463cc8df0342db wavs/WinAssignment.wav
+  6849074d1caf211ee8dab8034562a9e5e9b60de16c115de4f1c447f9a67b9621 wavs/actors_great1.wav
+  72b68ed6910d60ba2c27072d66eb9d1d4afeac2ec7f70a0cb210f9ecdf21246d wavs/actors_great2.wav
+  0f7c80f00e0d043c4178465977d792e8ce42e99eac1a8f4b71837708328c59a3 wavs/actors_needjob1.wav
+  f4dcfdf584d91cbcbdafdcbabbe24a61d5e9603ae6d5cd5b01525940cfc42b7d wavs/actors_nofun1.wav
+  15631dbd3b13209e15f1b62847212c80409769b2305b2113db7a6730303fae95 wavs/actors_nojob1.wav
+  f5836b401ee8915502f9e14a8e208c1ef0adc58395f46b81e79dcc1e94872ca1 wavs/actors_relig1.wav
+  108cfbf62ac03bccd0f16937b92dccaf064a9f6f3706bf177719231702616716 wavs/actors_starv1.wav
+  8497dc7c0e5ec32222195dbe57c98b597fdff61285cb77b7131926349513c6ea wavs/ampitheatre.wav
+  3ff9cc2627f3ad0b535ccf04b21ee84816abdf028394fd1bcc6c994e3227ee5e wavs/arrow_hit.wav
+  7b5a98a0063c43ba1443222651a372e13641220f5d3804488b43b4cf3c29002a wavs/ballista_hit_ground.wav
+  f426e70c16008a521389ee9628c9c5c66b54f847cbc59c877b0acfc445b42bdc wavs/ballista_hit_person.wav
+  5a29e4d0b1aeb32caf318acc5942c70fb153be39917f8f99d7516dbd9273f575 wavs/ballista_hit_person2.wav
+  7a66f8f8b580c48eb929b71143a51287fda615ebf9e04033fbe320e637a24701 wavs/barbarian_war_cry.wav
+  60c8f9fad408188e009ec2fa09057af979a61663974ce0acbac7077ff6539b0d wavs/barber_great1.wav
+  2c0ce02bc0132b06f654b957fe82b7fe88659c82734c52c18d547e907afde409 wavs/barber_great2.wav
+  f1d5fcb1c7ad23cc62f46f31548e95365748e3dc75009b7dc60f1d6d8cfe156b wavs/barber_needjob1.wav
+  5df0ad94037f826b8b289f1616c553cde3ad87ed707bf668ae75944949df6ab9 wavs/barber_nofun1.wav
+  2ec782b7c2195abadc579b268c2367c18b65e15082ce9a36ecf2de02e6a21cfe wavs/barber_nojob1.wav
+  0fa8d57a2617b0ec99363f7b3f09aaf4e21f2304ba6cf990daca20c73bfe3ac1 wavs/barber_relig1.wav
+  4d586823af78df771bd5a445f955800b1fdb127f858ab3d0c4b38ff3f9098894 wavs/barber_starv1.wav
+  01a24dcd74f5f5f1c4a0990cc166f85b1a6d6976c5b0d07138fbd454554a3ca6 wavs/bather_great1.wav
+  22c5630cf24c1a1c53297d8069b361c9a705af6f55e6e16a40ad439ae5720630 wavs/bather_great2.wav
+  703e6384a12dea2eeb44761580e49eb574e8d9ecb89e7d1c3c34e7098f2b1715 wavs/bather_needjob1.wav
+  30cd6efb1665f4f8ea175191007b2e038d35fdd3a1ea6cb490028c60037b416a wavs/bather_nofun1.wav
+  8636ef7d5a3499407ab04c70c02ed76bebf048f1e898dcfac8247d04865508e2 wavs/bather_nojob1.wav
+  154598e21094cfaba3d26fae888763450fe7d43b38198848f2765012c02f18e8 wavs/bather_relig1.wav
+  df0e2c6edace87b4cf0b609282be4e075ac8b9430dd36f3aa121efbd7d804cb0 wavs/bather_starv1.wav
+  d63f91157229073e870e9328a5ea542bf9ed8b00c630c9b2bd1a2570a0d42754 wavs/boats_exact1.wav
+  42d1af4d1da0d7e8551693e7b07af0bcf1fa1dbb9393a420cc89f9dc61616463 wavs/boats_exact2.wav
+  936a5f2e883e315275dec4e6bba0aeff62f0bd036e2e489f561a733298e2a239 wavs/boats_exact3.wav
+  38c9650620c201a7ee65da658a873bbf69fde291dd824d4b5043dada0c9b151f wavs/boats_exact4.wav
+  6ccd1f4eb113cbaf3aabfc347df0ad9348342571ec73390b11edb7ff2a983340 wavs/boats_exact5.wav
+  f6e24bad360f2414d2d604fe92cfcc5f63307fd71205681b4d4e95574ac8ed02 wavs/burning_ruin.wav
+  d5f8d1a9b39a6b8077def4bb3421a909e2127aa0806ebd6c2acdfee49a8cd00d wavs/charot_great1.wav
+  ac013b145633e3545eab115d2ca0cde70ea161c6f2ad8924787a0d5c90c66b06 wavs/charot_great2.wav
+  1aff1eb8c4449767ee1d67a4bcb35be00f205ff692bacc04504252d6cedce994 wavs/charot_needjob1.wav
+  96db7a674511b3bf25b69917ec79cb5c84237781bc29d350215af1c3d813aab8 wavs/charot_nofun1.wav
+  8006b10fb04bf8d81741ee24cbef5a5a4472cce52d026bef265dabc3f563fbbd wavs/charot_nojob1.wav
+  c4806787d4b034f818c8785b0d285424ffe07ced8729141e5c1cc6e1da04bb52 wavs/charot_relig1.wav
+  656c68a9cfe6ca5282e72e23214fdc723f4cd979b41875796b91ee80c03c0691 wavs/charot_starv1.wav
+  9bb7598c494f5d45ac4dab3dce9e1031a7ed7f28152f96c49fe8865753f82248 wavs/colloseum.wav
+  22aafe9b7987ffd2c94763c4bcc034c8f9178365aad37d3bb2c58a8aa41db82a wavs/crtpsh_exact1.wav
+  eacd2b606bad830b88af4efe263b941ff936ddabd783861e0c8ff6f86967fa60 wavs/crtpsh_exact2.wav
+  deea9538cbf0f54615d7136e9438701d4e6d2636bfe0ea3813a06522a406f901 wavs/crtpsh_exact3.wav
+  9b16055a0ff20b9c320edd5aabf22f76d5290b6d947de96b0c2531d01c2b4b1b wavs/crtpsh_great1.wav
+  8c0501ed421663a2ae6beeaa0217b690f268305ae5b6c0a66cd35e327654f47e wavs/crtpsh_great2.wav
+  bcc7460d3c55bf16e5c523348a8d990953efb780b0d2eae4d30046a798ef349e wavs/crtpsh_needjob1.wav
+  1db7a3538093d191ebb7cb199797bf28cea58bd8925c4be2557887acc1fd269f wavs/crtpsh_nofun1.wav
+  0ef86bf1d525d5f915da93e5a6cb258d2aa4335ce5b2dc931d5f333001e2383a wavs/crtpsh_nojob1.wav
+  7db3623bec13ce11acfbf8784032a76b42f876ad79998ca8b3cbee44f0b22646 wavs/crtpsh_relig1.wav
+  d7f696f80adb3507c29df4b4cbdf918444250238efd958c088674216497671c6 wavs/crtpsh_starv1.wav
+  f15e862d9e745b0cb9755b38c9a6c9d38f1d8f70b9ce543ec70ecb178f022eeb wavs/doctor_great1.wav
+  a448d6c34eb2d57ef6dc2d7945841b61565c18fb1737b645681284a845b3f650 wavs/doctor_great2.wav
+  e5f5d9aa3781550e57d7e6f5c379827cac75355473f287be2b5215a066bedef9 wavs/doctor_needjob1.wav
+  2585533bb472818c99017ada7150f617d17b059af4106cf2b848b99ada7382e0 wavs/doctor_nofun1.wav
+  a50c6d680b4dfae14ebae3d8db602e81bba394aaf1ddb7c0b6599438186a32a3 wavs/doctor_nojob1.wav
+  649bd2e139518d7d19a1e7b86d49d6d2c45856dcfc78bd3bc8c5d5f1cf14c4dc wavs/doctor_relig1.wav
+  ba9b1d76f856edbf11a1a699a64fae9811c1ca579032a2465aab020922369108 wavs/doctor_starv1.wav
+  969cb0c21122c5f8292cbf18047575948c05c9cf6dd14ab84e97351157810cd3 wavs/donkey_exact1.wav
+  1281118828737fef60e7add146e890884d4d426c74c0d5346fff827dbaca86d3 wavs/donkey_exact2.wav
+  0ebcbc4b00dec8f4effe1117a377d797cfa28ffe33df83da4d5a7ec2c55b8207 wavs/donkey_exact3.wav
+  18948758abf56531528acd739fc03709b2de3fb3e340dd21b22cda2b1af9b9fc wavs/donkey_exact4.wav
+  60c0ef7a42c96c52d0191680a7f84fb8c15eeadd7c97a37335be56a4d774cb62 wavs/donkey_exact5.wav
+  a481d9fa4ad6e9fd09c98598e78a6f0954ad371303b5d7b25b4e99077c8712a1 wavs/elephant_die.wav
+  b16cac6624a24b2b374ea136e1cd4fd5422712cadb89e63fc06c1c93ebdaafc3 wavs/elephant_hit.wav
+  af3a2138d38a4dbbd6945f5aa6b4f68f9056c5407628f04afc04263787d41563 wavs/elephant_hit2.wav
+  a3e95749ce435d83fb852bd92f8cede0fab02ba72f7491d80eec06c57a100a63 wavs/emigrate_exact1.wav
+  90bbce1081d549673b11c2b2683d36c150b59e7cca7ed839f0f59b35fdce8658 wavs/emigrate_exact2.wav
+  c2f1d8aa0919db5738ab809d254118d153650cae959e51e98f06e27c9c928e5e wavs/emigrate_exact3.wav
+  14b54df75e4452cd4ca70a484f241964df9433402f0ce6c246114341d06a283a wavs/emigrate_exact4.wav
+  669d1460119a02d37a424944a98e21b2854ab4eccc662c1a10732da61d97511f wavs/empty_land.wav
+  1934abe505d2e179b531ec4a76ac43bc7ea58f3ae0f40966d82d233f799b80fa wavs/engine_exact1.wav
+  6f10704e89b41138aa8bd60f5bb8223e6eeb81e7c13f89777e94d174f8bb2196 wavs/engine_exact2.wav
+  156e6c1e449caaccc4bf3c1838bea71d295818455f98148e93ce18a13671bae6 wavs/engine_great1.wav
+  a9c0142a950fc8bdbe87b5f1e99688142992bca68dde0d22dd96e021f7cf4526 wavs/engine_great2.wav
+  ff8a7a5affe6157564b1f1e342fae6859132fee6a2ed9b91137f36a45e9de49c wavs/engine_needjob1.wav
+  0d3c42191b4981ae3cf116b28809e7ae1e65a2e9e0e18a33d388200d6a0d3aa2 wavs/engine_nofun1.wav
+  4175f3501e6e95b72a4add8a85c09d01d3036e08b3ad59691d314ed6af7ac161 wavs/engine_nojob1.wav
+  7521eafbdab558e2fa5bc15b5b441570bd4480ebcc1a195d85f89cfd8ce1a1cd wavs/engine_relig1.wav
+  6eafdf600dff167179d31b45b336b3ea44d894c3e82712971311143948d6857b wavs/engine_starv1.wav
+  da20e446ec7dc69cbc8075fc804b33e0dd8513223ab489b8cd9dbd94ef8d6f1e wavs/fanfare_nu1.wav
+  7aade0debed1362680d92a44c41cb2aaf95ceac90acd4dd02ec2cbe0403f22aa wavs/fanfare_nu2.wav
+  30fee7e999e3179c642369db710f94af39fc1fa01bf2e9917fc7efa19d42f41f wavs/fanfare_nu3.wav
+  22919c82f87c5f8c2dbaa8a829560845fa27d3d51cea515c4ddc1ba631169e0c wavs/fanfare_nu4.wav
+  06fa3d15d2a44ba8f29017eb7579b427644cd9176e919787ef8cdfb68cbc7db7 wavs/fanfare_nu5.wav
+  5aae3415c832aeaa69879e1be392326d898ab4b7b8ce296d22defa38cbceb470 wavs/figs_farm.wav
+  d12382281cd1a48981d803e94336936b8f9713df8efdf10a76828f0e69247620 wavs/formation_shield.wav
+  b7e67d3d2673d458c7c511a378fc3257481672a89cd50efeb8bb24f2238e56b5 wavs/furn_workshop.wav
+  70d4c397993b6ba65e5d0f5d29024e116121b7c92c47e21bebdbc4f87aa80820 wavs/furniture_workshop.wav
+  540b7e6255c74cc3578be8f5384e56b2bece635ea16087e3080b216746605b1e wavs/gladtr_exact1.wav
+  5fe68c6fe7f2ecb0a385ce553cf8e07ff4b712b30b02a63f46d89f6a89d435dc wavs/gladtr_great1.wav
+  36d3638bfa88ba5a0b3dca0b9318b90d27dbf6dea1e12f1a4a06b489a2e11b10 wavs/gladtr_great2.wav
+  1efe1ea7d975b115b535bad65f8a5c1f5ee23ea8e5fc7f398c6ed3b7729af429 wavs/gladtr_needjob1.wav
+  e7391e06db47292aa8fed9556c7c00d61ef217c3ecb608dceba2facce3b3b8ce wavs/gladtr_nofun1.wav
+  565d9673bbad419c6cd57c334a116184133c2c5e229462e0f9db58a31f747629 wavs/gladtr_nojob1.wav
+  a9e0a6889fff4cfc2bfb058e2b1e7f2bb3ff47db6a8226fe64ee507102b05a9b wavs/gladtr_relig1.wav
+  c4bd3ef4cde5882335bd0f75eaa4957c2ab565a95e5e2cf2c5ad1768ea0ae457 wavs/gladtr_starv1.wav
+  aa4189b524a148480e0e642df2e658fe676122418cff7e5e896c4cc94a91a310 wavs/gov_palace.wav
+  4d829a47993716eea6b84726585d281172d213ab65af24becd47da5c5da247ec wavs/granboy_exact1.wav
+  fb5445349666868c96909a1927d69760ea5ed92bc9a53690e3322c4fb0012dbe wavs/granboy_exact2.wav
+  b30fb126ec677d05796da7b37d3f0627d66648d5174aefeca7b097de99c8b455 wavs/granboy_exact3.wav
+  84016c2b30319124974073c4b85437a753d0cf8fd9a044df0bc087f97fe7d675 wavs/hippodrome.wav
+  86e1a23d59412ea1425d02cc1a55051b49c4cd5d539f6e0ec2a3ebafc54d4480 wavs/homeless_exact1.wav
+  abfd568e46ee75533bf105ffe5e36fe17d7a6e677202c7cfb99c15339300c4be wavs/homeless_exact2.wav
+  fa808fbe4ad6491cbf22d3d327cfe6541e35769a41ca6f3e8da9749586d23d8b wavs/horse_mov.wav
+  0e9728c64b518d11b22bed85600c2fe986ca65ca1e0c439dd58684b1a31a37c1 wavs/house_good1.wav
+  2f81e5c056767308ccac5a9755adf379e0996e6e772b2e1340d3c74cb0486946 wavs/house_good2.wav
+  72e126999c5dab2310e4ee0cf7fefb3fa31939c98e9a63960a9667f8fbbb59fb wavs/house_good3.wav
+  10b56eebbf4d49aa656b4b647e82fcca0d08ec8676bab7f3f59329dae9998387 wavs/house_good4.wav
+  14cde7cfdecb8bd0fda3650554420b84198249aae60f26e2f049850443683aab wavs/house_mid1.wav
+  869d1f9380ec3fe72d5508fadf470d52aed352d43aa11299808baf233a7eaff7 wavs/house_mid2.wav
+  9061a3eb22d13800791cfe15bf45bd6d52fb2207346c2d8deb751a90ff8d88da wavs/house_mid3.wav
+  21ebe68c04508927dda3e82b5b51b824f194e8fe919b689e6c488c592611b0fd wavs/house_mid4.wav
+  831f63ed1e475f6e91b14dae0ced5504a7ea52ccdf620fa6545c786cfd5fb2b1 wavs/house_poor1.wav
+  9f81fab9fb5bc3503efd1769f651244488596256ddbc149859fa7b0a92dc9447 wavs/house_poor2.wav
+  65bf48903058dc6a3f260f84e2a4a5d8ddb3c1fbc267bec3c3ef7798b6141842 wavs/house_poor3.wav
+  8cc09b0292bfe07c9a499a1cf47678d4a6986e011d3413515b8dc6418acd1186 wavs/house_poor4.wav
+  6b861ffa79b5c15dcbf401f09a7ab9e2c87745e33a2dc2884be6ce9f3cb1e8e8 wavs/house_posh1.wav
+  7c103d05200cc62d17c96b5847722f096ab029e76da880a9e0055071355b56b5 wavs/house_posh2.wav
+  a87ffa313b9f314a61f53ecd19895878987b50963524a21430dd4c62457f335c wavs/house_posh3.wav
+  85d1498cb991009eab025459b9804f9608b93647a36f4b09e2e20ff87ddd051d wavs/house_posh4.wav
+  65a7c8a86405ac85f4665b3ceda032c77f1f636986b3ec5c48c0fb69b15efb4d wavs/house_slum1.wav
+  ac4475e75aba251fa193fa44037a54f859ae438e6b21c496dde29215f91b5f10 wavs/house_slum2.wav
+  c9f04316cb18e842ea07ddad629019cbee6b603dc91ba82d24e3ad6c70ad7b53 wavs/house_slum3.wav
+  cea8f87e4d5bf34a76d31ff4539184b8912868603d0ef15d874e4f5de4bdc700 wavs/house_slum4.wav
+  33b4f3aa5c976314073782828986711f392e08fb0249f5628eaac2ff8ee891cc wavs/immigrant_exact1.wav
+  b147168b6272208a1c1362f2a8f9b3a2187b2010d1fba7433162eece55082a46 wavs/immigrant_exact2.wav
+  f1f642e07126edd0132ae8e4a23f90865bcc85c63a8d1dfab9b93b987c99968d wavs/immigrant_exact3.wav
+  55090775391b6d5d12c3a7990886310a23e7201f312316e2f7014d4c2ee982ad wavs/lionTr_exact1.wav
+  d357c561eb8f100e2a945135c084b4a9a985b43ffdb3aed63545f619980b432d wavs/lionTr_exact2.wav
+  d521fae60a242b0dc5cfb5c26fc4cd018722a26934b8a8e6478d17fa3d6f2114 wavs/lionTr_exact3.wav
+  a9cb38bd8142b8022267f9bc900193ecb419efd6116587da5323488f68c60409 wavs/lionTr_great1.wav
+  198d2aa3078e223021c32d2a2f9c892bb67845ea9df5b8ef008166ff25148b53 wavs/lionTr_great2.wav
+  43f14fe4e5a98525625f4db3c0ca3992e82d1a685592fe1e8a2b3408ff479426 wavs/lionTr_needjob1.wav
+  9a59040a252881dbd5f759e165f5827a5abe658e33ab7f04f1e2168b34f97787 wavs/lionTr_nofun1.wav
+  da759e7b8f5bc76f7a69d466ac4ded031d4d107ce98cbeae37e9437a18186e22 wavs/lionTr_nojob1.wav
+  60c829cbc42f3807313de0489e7a7ecd348cac90ec6e0c5440b24650702af74d wavs/lionTr_relig1.wav
+  1b7847bcea469bc9e8ca061e5db0a8e9e928a8e51fe88d2d181e0295ee6dfedc wavs/lionTr_starv1.wav
+  c54a467313b041200a8971ef760e09760fa2cc9d95763a877b8d44d67efdb253 wavs/lion_attack.wav
+  d63bd6adb53de4567913a7817c8a0dd18eb8de96b2dba636d6e9e982ef58f26a wavs/lose_game.wav
+  188ffd58a35d6a4a2699ab73e35d4bd6dd5eb240b613c253287526708de9a454 wavs/lumber_mill.wav
+  0f8f18882ba3c09a75fa24f15837e0bc987abb00d787acb292ffa063f5769776 wavs/market_exact1.wav
+  1735a4916499241b39c2aa0465ed122c117931d8d32dda0e978e72320ce02c1a wavs/market_exact2.wav
+  1e7d10cf5d0f5e5cd00b0022494a3c4b03352c5b70ee47ed3f6ad98525717c12 wavs/market_exact3.wav
+  072892ceaf64477e0abfa88b71288dfc73efe7ba68295d4e0696c0f84a6a56b0 wavs/market_great1.wav
+  988ae7f47a71c274d3ef3e698cbde1a1d27fe5d736e579d2ca52edcd70e0585b wavs/market_great2.wav
+  baf9beeef4453e6eddaa3fcf8fdf265cf041969683f192008804d5345973c8ed wavs/market_needjob1.wav
+  5cb1a944519ee2bd8ec29bfd9e64b57ce87cc983ec8eff8cf9b44f4ae76442ea wavs/market_nofun1.wav
+  a64bb3b50309172c18626823eaa6b1409e5665fab5a3e952ae222639e5d9f53a wavs/market_nojob1.wav
+  a234d9f76ce590fb953faa8debfedb852b7d90e29053f6871e39c0e06fbc6377 wavs/market_relig1.wav
+  02cba2049c6401a0b7d215124d32ee0ac4a85c8524ddf42b1bef3a21fc6d2962 wavs/market_starv1.wav
+  946d76324def9e4520212fd466cf194fe33b9d28e84fa1e489142cfa08fcbe5f wavs/meat_farm.wav
+  d10c34bd46dab881ded4f1738c4bb8621c1a648a33954e54bf89f2c6819fc20e wavs/mission_exact4.wav
+  20c822529e0058bc471a4312870f7aeb33daefb5b8a21e633a680e91a30ddd32 wavs/missionary_exact1.wav
+  eb61a46ac19c21ce72429dcfd4e6f4e91d88c6e61bcf9edce2249c7c9b2b12e9 wavs/missionary_exact2.wav
+  27d0049174d5d7d884dc42d2c3712b11bbcace16cc81cd942515a91c27f2352a wavs/missionary_exact3.wav
+  2a1c0fe3e4987f74ce8154c737935cff2437f6eae26dfa05c4080f93cf722e2b wavs/oil_workshop.wav
+  9737454d47a949ef6b17019397901e723ff416111624938bbc88f89c48d80410 wavs/olives_farm.wav
+  a97454bbde2bf591a189c780d6c85bf327c66979fe8429c4fe79d035541eaa7f wavs/patric_great1.wav
+  ee3c586f61f6726f758faac43abb43915ca5d52c1af3899911eb67cb6730ee46 wavs/patric_great2.wav
+  c9502d4f23634c8aeb30bf7c52cceef32e350519c84675a2118287f3410b884f wavs/patric_needjob1.wav
+  8e7c1c30e5291f78665941cb8473ad681fd74d9268c5fded59466acbbe3b7b9b wavs/patric_nofun1.wav
+  5b1bbb9b8d0e64b2ff9e179dc2c6690c29da19631f2f6028f9f2957ef1e686cc wavs/patric_nojob1.wav
+  f350806724aa9570b441b76ce241c9bf561f05db3b28e7fc74354e7c9cc8ea0c wavs/patric_relig1.wav
+  5f872199e722826eae27000f639633c489e9bf2c9c2d8a1ccebb53d5bcddd793 wavs/patric_starv1.wav
+  5d16f0f2d1cb59d3192975d3adcfe05f771091bf41fc0721fa621f080a5c6a96 wavs/pleb_great1.wav
+  d3040862df65e1e97c1bea0c5cfc03a70ee8062c93e9f8a42cbd5c35136ae558 wavs/pleb_great2.wav
+  bc7a8c0e5ec8845a68a8286f95ed3989179c0e22b29d64b7d194a0aaa8d671c5 wavs/pleb_needjob1.wav
+  762804e0d73ba9058624e21b0dd3593b8820dc1a6527a1c53c206a4b3662bec5 wavs/pleb_nofun1.wav
+  5de1467a1cec0d7ae8fbe38f1356315ae332f685f56368d3e278696d8a403593 wavs/pleb_nojob1.wav
+  fdfe59cf5846cafd74c69cea8aacc5dcb03158b95ed79a102d15cfa3212746ad wavs/pleb_relig1.wav
+  aa9b326bd4a97c1f69fb5476608f54ad728fb85e65ad210d03e8bd4b4de7b466 wavs/pleb_starv1.wav
+  5bb0cf32d16ab75b67ee5ef5d1eeee5964b06c3d273aef7f20e8306d1e8ba4d3 wavs/pott_workshop.wav
+  01d7c45d14c86c9ba47201e1b8a525fac4150c87c7ee171e6006e7a2a8bae453 wavs/pottery_workshop.wav
+  eda94bf43df3ce6df58536f697b2004ca9a0834d1552797bb09504286d357b03 wavs/priest_great1.wav
+  e0f8faf8261b518781db1d64270f9c67e65f63dee18ceae71670897407bc9f42 wavs/priest_great2.wav
+  fe2360ef5c982750bb27ac13a3dd98d98e23efcdf33c1fc321462c98df8c56b8 wavs/priest_needjob1.wav
+  33962fc2047322ee9ece5c7efe79603264111b0cf3c0caa8891569b3db1e314d wavs/priest_nofun1.wav
+  fc45da0e4ab8792669d5a485dfe82dfd24af1204cbfcf4c964734e953aa9f330 wavs/priest_nojob1.wav
+  f824104db3b1cbf043a303d1207fb37b26e13f9a4bc1507e89317640bc2e61c4 wavs/priest_relig1.wav
+  50e56ea4a0b773df7c904e3633273a64d77280a1d9a8db03d99ac0fcfa8357b3 wavs/priest_starv1.wav
+  37cbf8ce20d328e80a39a4426d6c07996fc0b2eb9f61c180131c3ee35b8e3aac wavs/pupils_great1.wav
+  6668353c327a8ccf66cffdf6222718781ba8b36e5075c2290181319be6010b13 wavs/pupils_great2.wav
+  85ebf4ec88f0f3c202f8e8e9a0c5eca6eec0187e4acfbdb2c9ca10b1f69f1b51 wavs/pupils_needjob1.wav
+  8eb93d76f8495acb8d6769c274fd184c5800a62e9a852931d9161bbe2c9eaa94 wavs/pupils_nofun1.wav
+  5750441f8116a92f8db5b1b0330e997abd45b5b6e69e2221f41e9c2a22ce6824 wavs/pupils_nojob1.wav
+  fdc3b8f0aa1d34093d69c88f34cf665fdfdce407072c71f9e51370555c4c1624 wavs/pupils_relig1.wav
+  9a4f3b6caf268b7805e1cd494d216a5a7f21134376a6b01e0ee3eda075d5dc71 wavs/pupils_starv1.wav
+  e510f2264038cce172ffd9068e0abb456f27f33c517352eb2892be004231af98 wavs/quake_explode.wav
+  6b68131a6e6c2bd4aa0a583966497924ec20311b7919802efa0c9a241a502a2a wavs/quake_rumble.wav
+  1a02330f26329514ec4672be55e865324460afcdc4c07bd17ec47015a3cc9312 wavs/rioter_exact1.wav
+  def789a571d7a03a05dad701f5bb00821665a148f5f69694247056bab84bb07f wavs/rioter_exact2.wav
+  d519fc7f03afbc8e79b1f43500ff98ec47b98324890508cfc7717ccd6dfba108 wavs/rioter_exact3.wav
+  62f7b3afb78c7c7a855657978d6bfdbc11ea58cdc3a927f54cc52a4b8ea770ad wavs/sheep_baa.wav
+  a82100661b75328f21fa1124e5e585dbc13a8655c831e3c5329218768ad6f568 wavs/sheep_die.wav
+  a059f0e2adb75cef26a85808be29bc42c1fa341525a13d78c58cbbce8fb08dad wavs/shipyard1.wav
+  e3008ecbb3925103a03d664402ffbc8a95e56b6e95076edd0c58132261818b7c wavs/shipyard2.wav
+  97d26eee8d8c79d55a77e4b5ebd0d234bb6826344f2fac42cc00b6f2730d5899 wavs/spear_attack.wav
+  26b633e0708e9faef638426271dec6cd66d2f1d5ac261b727972ecc4efbb2837 wavs/sword_light.wav
+  3426eee7dbfc50e2fc9f6f785cb6aaab5682be56d0e4dc7b742d6541fce5e7f6 wavs/sword_swing.wav
+  728086940140d0677dfba3bded4b58251fb4cdfe6191e5b61dc2cd338e71a87f wavs/taxman_exact1.wav
+  69e8a961e4f8593ed901a2279707eb52dbb5e935ec63c5c956f78c714e4d9997 wavs/taxman_exact2.wav
+  9941b798b7a1e6d38cd268f91b960cafd54aebd1595d8975a98d96e352b1f677 wavs/taxman_exact3.wav
+  cdb90769fda4fcb7bf7e2d50e3f05fcaeb48bbc411ea79f112a2b60bc31de1ee wavs/taxman_great1.wav
+  3306c5abdf78a50a56ded9113446953c0e1ca6f5dab5fdb1e6c6afbfc922a8f8 wavs/taxman_great2.wav
+  d54cb13eae6cc538f26d3f732a79eefcbdb635f1350ce7eb85813191c78cf3b9 wavs/taxman_needjob1.wav
+  3f1e8cbaf107da5c2f93a373b7145ddaf233c7f9a41cad545af3cd124d3e3864 wavs/taxman_nofun1.wav
+  5a497b34ecfd27a47336a8c35fc259c965599d1d3a4aa5540214190b6131dc28 wavs/taxman_nojob1.wav
+  2f5278005bee2c5fe08868bce5aefe5cc91dde28ae145af2e19909c1c588ba74 wavs/taxman_relig1.wav
+  5d41d863e65f74cd3a94413d8ac364a923e4456a4d96bde51bbc5be72da16ee9 wavs/taxman_starv1.wav
+  faa91f16825012f852fcb26770e324a86e5e9409a03495c61d2d09123306a240 wavs/teach_great1.wav
+  1bec82527245975c154078a5eda87d7cc4e4c755d8ba7d7761967c411218d040 wavs/teach_great2.wav
+  841967fb7627919dc04a121ddaa71c03ab1bb289a398898edd3c1512109932d7 wavs/teach_needjob1.wav
+  f203a7a3d09e4840641320dbf3207f0dedc662a2e9a1e4b9cd79c60a11f3a4cb wavs/teach_nofun1.wav
+  899f3036e0a5ff1a7dba1a36ee1e9b7237fe0fd6982136ca423ad3804580fec1 wavs/teach_nojob1.wav
+  8fb4a2e86fc02ae7f33878f7b9e774552600f81f53197aff2706c5114f6e852f wavs/teach_relig1.wav
+  a636bcab8ee1fee22c6b5556d3670dc80d28da95d70bbb280cef3d65fd7d66e1 wavs/teach_starv1.wav
+  d666eadc92f097b7eafb4dfd1633e0b6f7ca5a731f6fd119b64a530d07d1a021 wavs/temp_comm.wav
+  f88232655b092ce7ec811b47db5d26aef9614cf673dd0394ef1c71adbcf190e4 wavs/temp_farm.wav
+  b4eb497eefb8ee79241392ea5c3699887b76d87b0ca7a3b4f683098bf7bdbb3f wavs/temp_love.wav
+  78329d50841e0abcf2889478419786c909c3cbb4b4ac26a05187263f35095a0c wavs/temp_ship.wav
+  e6f59ea25ea5a11ee9a4035a0e802599bd0dbaa5054cc0a17d680e8f1f175363 wavs/temple_comm.wav
+  ce55ee6c0dd2cbb83b0e69ef3789dd09f1cdeeba1a29e1ced903390013b1b5dc wavs/temple_farm.wav
+  446411477b29c29f7ebbfbf0c7f69196e6e5211f356cf8c20a2f9b61f9f0ddc9 wavs/temple_love.wav
+  c8085255e27920eebb4598eec477a2236b8416c563e02efc56b7c2b89955095f wavs/temple_ship.wav
+  1764498012f90ac5b38a90bf2f10b2e49d5913a0d6235d053159ee364d0ec606 wavs/temple_war.wav
+  b04c8fcc5c71cfb2a1217b7034e682dbfe9296dc1e44ba672277cb41ec5127c1 wavs/unemploy_exact1.wav
+  28db4e5037892513a24e03d699670cec7695e9791e9b60d55c22aa4bdf78763a wavs/unemploy_exact2.wav
+  5e9903fa1a4fa5b8da8029af76cc67722f862d38f4ac29f325d37880daf07f24 wavs/vigils_exact1.wav
+  d3a11196d9601038ad1ffdd7171bc30266fcb9f95efad23056070f39cabe1b56 wavs/vigils_exact10.wav
+  5e8fca483ff01e1b23e824bed5e4d3379470410fe220b9c78449930949ee8c3b wavs/vigils_exact2.wav
+  f8f93e79355e6153105afacb3d33f190a570e88ed276c81e676850593f41b51f wavs/vigils_exact3.wav
+  581b9d1f4d99fd1c509df1b210de101b8ce80d8cb9e077e622d801858e6a4e5d wavs/vigils_exact4.wav
+  1dd5db839f5f5a27c7545d6ec16bdcfa34679938ba441e6fd6218d4a5c5abc71 wavs/vigils_exact5.wav
+  caa7fae98bbae9ea824487b5a1b181dbcfe31448911bd42331f642447ff95a18 wavs/vigils_exact6.wav
+  9c728af805d679cb98bb06f66f340f205cced8545e27c84bd215d1f0fb91ce5a wavs/vigils_exact7.wav
+  408a38ec46465440ad5271a90aea635b73def6aacb93860255f9cd47daf6ed7a wavs/vigils_exact8.wav
+  a61c948c3260f936c496787c981fdb81c8d99df4022e705d9e998b3f80b9f885 wavs/vigils_exact9.wav
+  68a96fbcba8b50129bbd91cc218cfff78df8a5486115e1ff06205c5d48d3c986 wavs/vigils_great1.wav
+  0866c66566775b1ce4dde1f1e79e97b3e84f50aa2243296423c450a797c5b6b3 wavs/vigils_great2.wav
+  20f7851dfcc5079660bf69e5f90db05f67fb5e98557ec0ccdc484cde774ebdc9 wavs/vines_farm.wav
+  877feb0f2221e46f14c0248d9ac76226c941902c2b984942d00aa3a18a2f7300 wavs/wallguard_exact1.wav
+  7d75bd399951a29612e7537d0561b14ca45b7cab98e707a43398532dfebf5d9b wavs/wallguard_exact2.wav
+  a8cc50252ad2cafd5a89af743d546c70b2192ee2271f692436fde33e90b185ab wavs/wallguard_exact3.wav
+  2beba15655674a2c3585b2d4b5b41fdf224283adbf0531728a43a03514e3b3f2 wavs/wallguard_exact4.wav
+  fa8ee62a305d59772a826a91991cabee3430e05510d7dd5d631666c8304eb763 wavs/wallguard_exact5.wav
+  8e17fa7e982624dd82fa0511339f4c02339cb501cfcc93a3a22f128d4800bbee wavs/wallguard_great1.wav
+  eb4536bae4d37957f011051452bdc9f7db02424b508ddb5d258285a12720405e wavs/wallguard_great2.wav
+  50b68a6739c29d2371f712294aca982b3d57ff05adca987d8938f25bcee5faad wavs/wallguard_needjob1.wav
+  c3284474bd248bb00f7607dee313c36987b1e862f82d84c90e16ea8479a44069 wavs/wallguard_nofun1.wav
+  9d03872ae8506f1750b7c7ada3d48e6b91231ab8caf3aacc94645e263e214edf wavs/wallguard_nojob1.wav
+  0c4c53faca1e837bc0c587c28378a88edee0b46a7f631fa531817a8dd69d8698 wavs/wallguard_relig1.wav
+  dacdd9bf985e36a74eed055ea06ec0ce26cc5abdc1afe05ce6d0b28ce96ed9f4 wavs/wallguard_starv1.wav
+  54902d3a996af32d52f819ef7e2d27bb97309b91c63c45b5fb92a33e5faa7498 wavs/warehouse.wav
+  d7306c29dc55532dc1f7967bc7be25d9609933457ba091fd3a18d616aaede093 wavs/warehouse1.wav
+  d0840434b38f72003f73a512c45a53017f7144e1fdbffbb0f70b038325afed85 wavs/warehouse2.wav
+  be03a1cbd6d204142f02b77842197c4f9ba8f82b8bc980162fdadced292639a8 wavs/weap_workshop.wav
+  40d6acd247d3c9ef3d790821358ec3e3accef27071b539d4fbad803db47517d3 wavs/weapons_workshop.wav
+  d34dc03e181dd162b2d9a429e219b4fa6a31d1111e3f29bacd9b2f86189faa20 wavs/wheat_farm.wav
+  25afebee20827d1c294bbfd5469856bcbb66c79acfc22ec561d7f0d07360038f wavs/wine_workshop.wav
+  1b0f4aefa960f09745eef4bf5b5cfc13c981c5f70dd2cc7cf963eac4bb4470d6 wavs/wolf_attack.wav
+  03afc5fb08fa87f4cbaa2f483f743cc36ecae7a3a7aed209d161322078a4748a wavs/wolf_attack2.wav
+  2b1e8d6cc52d6887bc117108616ccacb2392277bb8c2562d687773f032a1f088 wavs/wolf_attack3.wav
+  00c3c14fd4973cf32ce77bf95636832aa69a8fa3a45503c44c2255b9f153fa3d wavs/wolf_attack4.wav
+  83f4f9e931719b118316542fa01144c35f3a75b3415947ebd0b69e984fac80ed wavs/wolf_attack5.wav
+  15e02163b89af6373cfd28c79aa77e7c484e30bce4f1b011afb9dcf452d87921 wavs/wolf_howl.wav
+  fa83c63529d09e690f9d2475eaf175d155caf039d24f3bad0193ac93197751b3 wavs/zebra_die.wav
+  e188a5791b26a14af867c6cc73330ef23303b322184545e993caae8d61435a3c C3map.555
+  bdb526fb61d49a30e9c67cf29f80aefe4ac1a0b90c327354a3d60097534092b6 C3map.sg2
+  f895d022b7f32781d1c6791827fdfd51fe427e684bb95474e87f9806b6ccfe68 C3map_North.555
+  bf4cd3ff3cc61b3215dc664f13bffd794bac5cf1782c66f2b654830139f1a52c C3map_South.555
+  79ecbee71ab076f19f6111af5159bee7dbfda6d9dd4a573d56d9ba45b6b93ceb C3map_north.sg2
+  d542c6b25403b9713650a207b360a595ed5af5d66a83b44e63eb113c77cbc181 C3map_south.sg2
+  0c9bde7a5bb9e15089c5fd1c44f7e8f5d76f624839a68d58c88a4ceb6afb163c ReadMemaped.doc
+  30ca713aba4101ea008f96da8e869226fa9a0b405d9322a172a062344e79772a ReadmeMaped.txt
+  65f55430ffac66db30c454a56c70570548cf9afe4d8d69ee31829ab911133d64 c32.emp
+  908f8810cf990997731a608a2a11ac432221b28293e37314eab2975823badfdd c3_map.eng
+  96379ca9c1dfa7a6794cc4901d9751d74c4331489eb34820c88687eef69452c9 c3_map_mm.eng
+  451bcc4b45023378a8c3d2920fc0e30cf4e3628879c303758350141d25449157 map_intro.smk
+  9c2b6c0e031cb6ca94c9443b00aa9d8102dae1d9aedd17d1f5fc650293745ff8 map_panels.555
+
+...

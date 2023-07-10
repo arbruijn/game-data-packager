@@ -27,6 +27,7 @@ supported_games = [
   'brokensword2',
   'bureaucracy',
   'camelot',
+  'caesar3',
   'catabyss',
   'chex',
   'chivalry',
