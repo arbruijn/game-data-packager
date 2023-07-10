@@ -10,6 +10,8 @@ gog:
 packages:
   caesar3-en-data:
     lang: en
+    steam:
+      id: 517790
     install:
       - assets common
       - assets english
