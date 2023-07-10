@@ -14,10 +14,13 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - Goldenwake: Add support for latest GOG release
     - Last Crusade: Add support for latest GOG release
     - Longest Journey: Add support for latest GOG release
+    - Myst: Add support for latest GOG release
+    - Myst3: Add support for latest GOG release
     - Resonance: Add support for latest GOG release
+    - Riven: Add support for latest GOG release
     - Sam and Max: Add support for latest GOG release
     - Shivah: support both "Classic" and "Kosher" editions,
-              update for scummvm >=2.7.0 [Vincent Pelletier]
+              update for scummvm >=2.7.0
     - Wolf3d: Add support for latest GOG release
   * Bug fixes:
     - Brokensword1: Fix compatibility with scummvm >=2.7.0
