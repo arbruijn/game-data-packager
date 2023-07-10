@@ -8,6 +8,7 @@
 import hashlib
 import io
 import yaml
+from typing import Any, Optional
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -30,16 +31,21 @@ class ProgressCallback:
         pass
 
 class HashedFile:
-    def __init__(self, name):
-        self.name = name
-        self._md5 = None
-        self._sha1 = None
-        self._sha256 = None
-        self._size = None
-        self.skip_hash_matching = False
+    def __init__(self, name:str) -> None:
+        self.name:str = name
+        self._md5:Optional[str] = None
+        self._sha1:Optional[str] = None
+        self._sha256:Optional[str] = None
+        self._size:Optional[int] = None
+        self.skip_hash_matching:bool = False
 
     @classmethod
-    def from_file(cls, name, f, write_to=None, size=None, progress=None):
+    def from_file(cls,
+                  name:str,
+                  f:str,
+                  write_to=None,
+                  size:Optional[int]=None,
+                  progress=None):
         return cls.from_concatenated_files(name, [f], write_to, size, progress)
 
     @classmethod
@@ -172,28 +178,28 @@ class HashedFile:
         self._sha256 = value
 
 class WantedFile(HashedFile):
-    def __init__(self, name):
+    def __init__(self, name:str) -> None:
         super(WantedFile, self).__init__(name)
         self.alternatives = []
-        self.architecture = 'all'
-        self.doc = False
+        self.architecture:str = 'all'
+        self.doc:bool = False
         self._distinctive_name = None
-        self.distinctive_size = False
+        self.distinctive_size:bool = False
         self._download = None
-        self.executable = False
-        self.filename = name.split('?')[0]
-        self.ignorable = False
-        self.install_as = self.filename
-        self._install_to = None
-        self.license = False
+        self.executable:bool = False
+        self.filename:str = name.split('?')[0]
+        self.ignorable:bool = False
+        self.install_as:str = self.filename
+        self._install_to:Optional[str] = None
+        self.license:bool = False
         self._look_for = None
         self._provides = set()
         self.provides_files = set()
-        self._size = None
+        self._size:Optional[int] = None
         self.unpack = None
         self.unsuitable = None
 
-    def apply_group_attributes(self, attributes):
+    def apply_group_attributes(self, attributes) -> None:
         for k, v in attributes.items():
             assert hasattr(self, k)
             setattr(self, k, v)
@@ -363,13 +369,13 @@ class WantedFile(HashedFile):
         return ret
 
 class PackageRelation:
-    def __init__(self, rel):
+    def __init__(self, rel) -> None:
         assert isinstance(rel, str) or isinstance(rel, dict)
         assert ',' not in rel
 
         self.package = None
-        self.version = None
-        self.version_operator = None
+        self.version:Optional[str] = None
+        self.version_operator:Optional[str] = None
         self.alternatives = []
         self.contextual = {}
 
@@ -514,7 +520,7 @@ class FileGroup:
         return ret
 
 class Package(object):
-    def __init__(self, name, data):
+    def __init__(self, name:str, data) -> None:
         # The name of the binary package
         self.name = name
 
@@ -524,13 +530,13 @@ class Package(object):
         # Names of relative packages
         self.demo_for = set()
         self._better_versions = set()
-        self.expansion_for = None
+        self.expansion_for:Optional[str] = None
         self.multi_arch = None
         # use this for games with demo_for/better_version/provides
-        self.mutually_exclusive = False
+        self.mutually_exclusive:bool = False
         # expansion for a package outside of this yaml file;
         # may be another GDP package or a package not made by GDP
-        self.expansion_for_ext = None
+        self.expansion_for_ext:Optional[str] = None
 
         self.relations = dict(
             breaks=[],
@@ -544,30 +550,30 @@ class Package(object):
         )
 
         # The optional marketing name of this version
-        self.longname = None
+        self.longname:Optional[str] = None
 
         # This word is used to build package description
         # 'data' / 'music' / 'documentation' / 'PWAD' / 'IWAD' / 'binaries'
-        self.data_type = 'data'
+        self.data_type:str = 'data'
 
         # if not None, override the description completely
-        self.long_description = None
+        self.long_description:Optional[str] = None
 
         # extra blurb of text added to .deb long description
-        self.description = None
+        self.description:Optional[str] = None
 
         # first line of .deb description, or None to construct one from
         # longname
-        self.short_description = None
+        self.short_description:Optional[str] = None
 
         # This optional value will overide the game global copyright
-        self.copyright = None
+        self.copyright:Optional[str] = None
 
         # A blurb of text that is used to build debian/copyright
-        self.copyright_notice = None
+        self.copyright_notice:Optional[str] = None
 
         # Languages, list of ISO-639 codes
-        self.langs = ['en']
+        self.langs:list[str] = ['en']
 
         # Where we install files.
         # For instance, if this is 'usr/share/games/quake3' and we have
@@ -582,7 +588,7 @@ class Package(object):
         self.install_to = self.default_install_to
 
         # If true, this package is allowed to be empty
-        self.empty = False
+        self.empty:bool = False
 
         # symlink => real file (the opposite way round that debhelper does it,
         # because the links must be unique but the real files are not
@@ -593,13 +599,13 @@ class Package(object):
         self.steam = {}
         self.gog = {}
         self.origin = {}
-        self.url_misc = None
+        self.url_misc:Optional[str] = None
 
         # overide the game engine when needed
-        self.engine = None
+        self.engine:Optional[str] = None
 
         # expansion's dedicated Wiki page, appended to GameData.wikibase
-        self.wiki = None
+        self.wiki:Optional[str] = None
 
         # format- and distribution-specific overrides
         self.specifics = {}
@@ -624,29 +630,29 @@ class Package(object):
         self.version = GAME_PACKAGE_VERSION
 
         # CD audio stuff from YAML
-        self.rip_cd = {}
+        self.rip_cd:dict[str, Any] = {}
 
         # possible override for disks: tag at top level
         # e.g.: Feeble Files had 2-CD releases too
-        self.disks = None
+        self.disks:Optional[int] = None
 
         # Debian architecture(s)
-        self.architecture = 'all'
+        self.architecture:str = 'all'
 
         # Component (archive area): main, contrib, non-free, local
         # We use "local" to mean "not distributable"; the others correspond
         # to components in the Debian archive
-        self.component = 'local'
-        self.section = 'games'
+        self.component:str = 'local'
+        self.section:str = 'games'
 
         # show output of external tools?
-        self.verbose = False
+        self.verbose:bool = False
 
         # archives actually used to built a package
-        self.used_sources = set()
+        self.used_sources:set[str] = set()
 
         # Lintian overrides
-        self._lintian_overrides = set()
+        self._lintian_overrides:set[str] = set()
 
         for k in (
                 'aliases',
