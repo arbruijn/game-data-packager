@@ -11,7 +11,7 @@ packages:
     lang: en
     install:
       - assets common
-      #- assets english
+      - assets english
       - patch english
       - editor assets
       - Rome1.mp3
@@ -59,7 +59,7 @@ files:
       format: innoextract
     provides:
       - assets common
-      #- assets english
+      - assets english
       - documentation
       - licenses
 
@@ -183,6 +183,26 @@ groups:
     group_members: |
       277020    e8ce4053da68322ae9654a5d3c236a00 map_panels.555?v1.0
 
+  assets english:
+    group_members: |
+      4682500   ce5815a342454b02e5708c4965c04efc smk/CREDITS.SMK
+      3488508   d31840b53fc0f65f03db1e817897e4f3 smk/Emp_2nd_chance.smk
+      885076    37c988d221280afa052f3934ec469680 smk/Emp_angry.smk
+      2354396   8dd5ca6be3ad6b562ada5ad9eba7c355 smk/Emp_displeased.smk
+      1112348   bc5ad53f589e200501db7c3afbccd219 smk/Emp_send_army.smk
+      60526420  9c4faf464441571b580020568d729805 smk/intro.smk
+      785608    b51e79509bcbaed557ffc7f609d0c941 smk/Logo.smk
+
+  assets french:
+    group_members: |
+      5304204   3fc0996eb8c10bad27265e170e45e7fa smk/CREDITS.SMK?fr
+      3503684   f5ee855b44eea929b756803fc7f6bd5b smk/Emp_2nd_chance.smk?fr
+      890496    80ce8024b88371d3acc67b8c9da0227d smk/Emp_angry.smk?fr
+      2356428   947657b683d164790361c3c7574f2fe4 smk/Emp_displeased.smk?fr
+      1124980   90dfa5699b09573a10e341198547c284 smk/Emp_send_army.smk?fr
+      60007168  9c95bb4370d0ae5fe39e15678b66097f smk/intro.smk?fr
+      1216988   ebdd5a4ae6873b419636d101aa3c2f6d smk/Logo.smk?fr
+
   assets common:
     group_members: |
       1572864   4802121396efe026d239598f42bf6f36 555/01b.555
@@ -303,12 +323,7 @@ groups:
       11588728  cca4d6db861e317ee8f89c8b4d9bde84 smk/1st_Chariot.smk
       3221072   75a3c2287bdf48d88012bd5af867f288 smk/ARMY_WIN.SMK
       3358284   09ebe3c7a5a6a18bad54d37cc3056df7 smk/Army_Lose.smk
-      4682500   ce5815a342454b02e5708c4965c04efc smk/CREDITS.SMK
       4244104   8468f4038eada93c0a1f1ae37df10270 smk/Emmigrate.smk
-      3488508   d31840b53fc0f65f03db1e817897e4f3 smk/Emp_2nd_chance.smk
-      885076    37c988d221280afa052f3934ec469680 smk/Emp_angry.smk
-      2354396   8dd5ca6be3ad6b562ada5ad9eba7c355 smk/Emp_displeased.smk
-      1112348   bc5ad53f589e200501db7c3afbccd219 smk/Emp_send_army.smk
       2922808   45a57e6bc93f2e8053779156c110c208 smk/Empire_Contract.smk
       4234692   f38917601290216574c63b9fadeb9a3c smk/Empire_Expand.smk
       4033456   18933c7578c59e599483b9ded45e4ca8 smk/Festival2_chariot.smk
@@ -319,7 +334,6 @@ groups:
       2387436   b5447248fabd786a6f381b5a57c73db7 smk/God_Mercury.smk
       6524820   b414c880521f6448d00b84bb2a5661e4 smk/God_Neptune.smk
       4125124   89156bd575f346046c882fd83162b71c smk/God_Venus.smk
-      785608    b51e79509bcbaed557ffc7f609d0c941 smk/Logo.smk
       9808008   b49aa7677ce7256708a9b19867baf5ef smk/Lose_game.smk
       2366528   3a491dc523232ab67f64fab6eb479999 smk/Mugging.smk
       4163264   040dd95a45e6bf8298c2e4305be89a6f smk/Population1.smk
@@ -338,7 +352,6 @@ groups:
       14089568  a070dbf4fe2127746f5777f554fb81bf smk/WIN_GAME.SMK
       2060060   9b6f74c5eac922b3da4c95e8a9e28e02 smk/city_Fire.smk
       3679700   fcd89fff275ae6e5c0ceb4ace6a33912 smk/festival1_feast.smk
-      60526420  9c4faf464441571b580020568d729805 smk/intro.smk
       766       cdd269ad6632f5846b4b105efba01832 swat.ico
       614400    8cc7f14bd74558c19f39b53603be1e20 title.555
       831608    f24b39cf89a18aae2f6634383594a49e wavs/01B.WAV
@@ -945,11 +958,16 @@ sha1sums: |
   8ea78f9b428c7cf5ea31feba7b22e71893bbe20d smk/ARMY_WIN.SMK
   9dd9799c8c1f15f120b136aa18944811ec11dc96 smk/Army_Lose.smk
   cb67f9cfb7fb1ef019ea1953335297e9b80c3e0b smk/CREDITS.SMK
+  8030ef1828d97ba0607b08782e09a69e238d440b smk/CREDITS.SMK?fr
   d860e26b381e176c50975c506993e1eaa03f37a1 smk/Emmigrate.smk
   9da9dd2581829b0f25a1e4fb5eb2f2922a2cf4d4 smk/Emp_2nd_chance.smk
+  41a60cca09613a7b159850f315a7954a34a1aff2 smk/Emp_2nd_chance.smk?fr
   b48628052d12f294f5f932e2b713bb470ba09c7b smk/Emp_angry.smk
+  3bb4bf4c0e8e1305a2de7538cd480598dc8c0a84 smk/Emp_angry.smk?fr
   08d77145da2cfa0d84744b835e9eb4be0afdedbe smk/Emp_displeased.smk
+  642af2cb6f5d605af7c34393479ce816a5ef3a14 smk/Emp_displeased.smk?fr
   2de2efbe3405fc58c9d6c5ff893c90f285499205 smk/Emp_send_army.smk
+  6b9e5782701fd24c82177b13c70347625a6308d3 smk/Emp_send_army.smk?fr
   b2e55dddadd76e39253f354b42110cf4a5590e93 smk/Empire_Contract.smk
   cdd9237490cbc9165040efb82b8442668a5a3f81 smk/Empire_Expand.smk
   8aaffddebed97bb5eb7403b1dd6898dcc592fa6c smk/Festival2_chariot.smk
@@ -961,6 +979,7 @@ sha1sums: |
   d231c79a8cada5437309351d0c055fb798196c15 smk/God_Neptune.smk
   a74aa4271b1673f0405f2f6fb8ecf5acb9821188 smk/God_Venus.smk
   61b0bc3c5a664bffebf22f69931ddda1280f3b06 smk/Logo.smk
+  866cb22ba6df2af803316b1de30fb957272478e0 smk/Logo.smk?fr
   e506d28603d7e1e9aeef222eb2d67ee87a24b219 smk/Lose_game.smk
   65f4514755ad1e0734a8a7cd9d015d2e6c2727c0 smk/Mugging.smk
   0b12f59d1ba31ae3e046f2e1f6e4718817b96f0c smk/Population1.smk
@@ -980,6 +999,7 @@ sha1sums: |
   4229bb41e61dd732dbc5aed257441ac3c3d6b2a2 smk/city_Fire.smk
   82bfba8cf2da87f398cf54b5a3df4f61b0778ba1 smk/festival1_feast.smk
   d373f113ccc43f6f59203f998853f8621aa638cb smk/intro.smk
+  d8bd172d3429ba748114ac07f0e181e91a592bc1 smk/intro.smk?fr
   ac6ebf5ab592df47257085f60cf2c2c65e00fbc1 title.555
   de11d580b65ddef47735cf259ab8208d191df1b8 wavs/01B.WAV
   db18086e84827f3e0cbc81b6e2d3bebbb999f11a wavs/01W.WAV
@@ -1559,11 +1579,16 @@ sha256sums: |
   cffc8b3f204e5643e92c09bc578da23dbae4f957842704cd574bb822362a49e0 smk/ARMY_WIN.SMK
   2a6daab0252ea5b2ff3960cc583b0e3e61bb6367b95d6b61f06c0a4ccb3fa0ce smk/Army_Lose.smk
   8933abfe9135895b3f011fa075aff76c392ca55788e537264482610fae54ea99 smk/CREDITS.SMK
+  126370e505660c3dc95c2a54d6e461aea30ec2e12e9285ea8598f861290e181a smk/CREDITS.SMK?fr
   2041f692e9bd0cd4afc75837201c4436f71cbcc374495a3034c9d1cd7196d199 smk/Emmigrate.smk
   9ec788141dc169a73b5c3cea4bfc2053ee8114deb493784d6a0771ded0c138a4 smk/Emp_2nd_chance.smk
+  e3eab742ea64a1b9caa65ee42ef79584cab896a233392494c0abeac310ba243a smk/Emp_2nd_chance.smk?fr
   e04670e45fe7cc75d4faefb3843811909b09a9d9ddffe0798f8090ca35402aa8 smk/Emp_angry.smk
+  add9689f103e0a94b70062b3824aef891327d4e97261e81abbdf9ad5bdaa96b3 smk/Emp_angry.smk?fr
   fb30783a2aef75544279ba1cbaf8c86640f4251fa99723a3c771a47143a648e4 smk/Emp_displeased.smk
+  96dac91b503abd9495d0645329bc9a248435aa065bad3ca5a2ba13a6afddba29 smk/Emp_displeased.smk?fr
   f23ce4b92d1bc97e07467d7c208bb749a057bfb204ea45c7bae508c2b0446a6a smk/Emp_send_army.smk
+  2011c4744ba8c119a8d6ef203f5475ea026aa9f377e846bdbc27ff1d2c12c7c4 smk/Emp_send_army.smk?fr
   d8b7cbd10428f79bb292057c018c3c58db83bc6b02596b35cc9905bf85d34dcc smk/Empire_Contract.smk
   59e7927c3ae94aa8057cf5b737bb96cdf088b0547aaafb2ac2b7e5a57b87af11 smk/Empire_Expand.smk
   c6b4f683b4dd3ca016de7100cd05b0154f9002d89bf43888b62ec617e389de34 smk/Festival2_chariot.smk
@@ -1575,6 +1600,7 @@ sha256sums: |
   b7db7c6102d153f570661c2419d65b19be64cc680aae28bcc8803d0d32327e4b smk/God_Neptune.smk
   8ab53d087ea85ad80bc090185fe70b5117613b21d157500962d3c1d8db1bd3d5 smk/God_Venus.smk
   d90e8fb3dcaaf76664b68c4620354793ccf9c0886125d3f79d602b1474c7c9d5 smk/Logo.smk
+  945d54d9846b3f31034f0490f231b9220ca9226985f4ad0debdba9007bca3109 smk/Logo.smk?fr
   e805cce108abc05c1c7346876972224c10b946e9d962d0501b210d7f57d4da10 smk/Lose_game.smk
   80d37ca371f1de540b009458cda0b124431f7fffa792980444a42e14ebc57bd5 smk/Mugging.smk
   cfaa22b46c9fea2b604528f4cdf3300553852ca27c4f756e29c0b93a59ee84e9 smk/Population1.smk
@@ -1594,6 +1620,7 @@ sha256sums: |
   e39d7f12e58b76876f5564e8e7ed29d5443e3e56f5ed9d30fcef5c01b0600905 smk/city_Fire.smk
   97a8f52a7629b6315c3dd8ed6347b081efb4fe2b129ec79bf1e8eaa4e9616054 smk/festival1_feast.smk
   a91a65b7e497f843877d8ef9a33e84089651a6ff855857148d1768b166f8dff1 smk/intro.smk
+  579040bee6852472bae998d595b5e42a67a32c4bfbe40aca8f362d2df67bda09 smk/intro.smk?fr
   5ff2a88f5935cbc376ec9807f57487daff1c9c40c0899769abb327931deea89b title.555
   6ad6a3327b199726406f804978e0ce7a976f74787f23e2c42b9954e2be99ed03 wavs/01B.WAV
   ec645608c822f95131bd4e4edb07f8f0a035052cabcb0a0cd07df20155c1eb3b wavs/01W.WAV
