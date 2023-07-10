@@ -10,7 +10,9 @@ packages:
   caesar3-en-data:
     lang: en
     install:
-      - assets
+      - assets common
+      #- assets english
+      - patch english
       - editor assets
       - Rome1.mp3
       - Rome2.mp3
@@ -30,6 +32,7 @@ packages:
     install:
       - assets common
       - assets french
+      - patch french
     doc:
       - documentation french
 
@@ -55,9 +58,24 @@ files:
     unpack:
       format: innoextract
     provides:
-      - assets
+      - assets common
+      #- assets english
       - documentation
       - licenses
+
+  caesar3_update_english.zip:
+    size: 692573
+    md5: 5e3c3e74242e9b997afe36d39a4c236f
+    sha1: 292b86232020263149bf2aad5547568870cf317f
+    sha256: 49b57fee62af74561c5c1b6fb126a56599697543ee8c1de02e1143c8a54b87d6
+    download: https://github.com/bvschaik/julius-support/releases/download/patches/caesar3_update_english.zip
+    unpack:
+        format: zip
+    provides:
+      - c3.eng
+      - c32.emp
+      - c3.emp
+      - c3_mm.eng
 
   caesar3_map_editor_english.zip:
     size: 9700027
@@ -70,6 +88,43 @@ files:
     provides:
       - editor assets
       - editor documentation
+
+  caesar3_update_french.zip:
+    size: 738754
+    md5: ff63c0a4204b1c79bbed1e4445c7d392
+    sha1: 91e79b07bfaf2718ffe4bd88932b0ee5c820716b
+    download: https://github.com/bvschaik/julius-support/releases/download/patches/caesar3_update_french.zip
+    unpack:
+      format: zip
+    provides:
+    - c3.emp
+    - c32.emp
+    - c3.eng?fr
+    - c3_mm.eng?fr
+
+  caesar3_map_editor_french.zip:
+    size: 9715054
+    md5: 3222a71e5b24ab96944c4c82790bf1c2
+    sha1: 82a9d086feb19d4b33f488f15598019c8396227f
+    sha256: 93cde7b17b267df7bbb7277eeb67540a93ed0fb2bf46451b9d6b49aadcbf438c
+    download: https://github.com/bvschaik/julius-support/releases/download/editor/caesar3_map_editor_french.zip
+    unpack:
+      format: zip
+    provides:
+      - readmemaped.doc?fr
+      - readmemaped.txt?fr
+      - c3_map.eng?fr
+      - c3_map_mm.eng?fr
+
+      - C3map.555
+      - C3map.sg2
+      - C3map_North.555
+      - C3map_South.555
+      - C3map_north.sg2
+      - C3map_south.sg2
+      - c32.emp
+      - map_intro.smk
+      - map_panels.555
 
   Rome1.mp3:
     size: 5807605
@@ -112,7 +167,23 @@ files:
     install_as: mp3/Rome5.mp3
 
 groups:
-  assets:
+  patch english:
+    group_members: |
+      141672    f0c8233723bf889d1a9b3a34c7ba142a c3.eng
+      294728    613663a0485d368175c51c90cde1ff00 c3_mm.eng
+
+  patch french:
+    group_members: |
+      158084    9ea1eb44cce98d91ea4167ad0133643f c3.eng?fr
+      347025    b5d27932fe2fa3b464b710508667b289 c3_mm.eng?fr
+      158534    c1d4a06f7884e36925122629cb25f0c5 c3_map.eng?fr
+      387748    3df3ca661f835c8011106caf56636dc2 c3_map_mm.eng?fr
+
+  assets v1.0:
+    group_members: |
+      277020    e8ce4053da68322ae9654a5d3c236a00 map_panels.555?v1.0
+
+  assets common:
     group_members: |
       1572864   4802121396efe026d239598f42bf6f36 555/01b.555
       1572864   b7cc2ddd891365c48597e016c6441f65 555/01w.555
@@ -160,7 +231,6 @@ groups:
       660680    3bbd7b848abe2e8181ca9bab5a3a4d79 C3.sg2
       12040882  51066f0c7b0e116a53fe7e9747957099 C3_North.555
       660680    a85a721d24dfe9375793f818ba4c1f63 C3_North.sg2
-      294728    613663a0485d368175c51c90cde1ff00 C3_mm.eng
       660680    236dbb1cba047f2952a956bae44dc9f7 C3_south.sg2
       614400    59cb653b6db17ec221f1e371d6e79b3c C3title.555
       33        348f30a2a10c11684aa2849b54ff9a26 Caesar3.ini
@@ -210,7 +280,6 @@ groups:
       211692    57d5accbe93188160083b729963a7210 Valentia.map
       547250    81f6ab25f56b0c80e793a50b09b56e54 bigpeople.555
       513280    86731adaba0515e22fc81f562b995057 c3.emp
-      141672    f0c8233723bf889d1a9b3a34c7ba142a c3.eng
       560       0173bc6ba7c934b095d7dffdc7317a0e c3.inf
       513280    f0162be6d999fdcfebeb23747168d7e0 c32.emp
       11904724  b5e958163ce60d7a817e0f8ff377561e c3_South.555
@@ -227,8 +296,6 @@ groups:
       660680    ea91bd3d296936cc314a53f1a0edefc9 goths.sg2
       7398      f36fe65c04efc26524215b614d50136d gpl.ico
       64        944c9e1fb38aaa53338260e16d521f83 language.inf
-      # Overridden by editor assets
-      #277020    e8ce4053da68322ae9654a5d3c236a00 map_panels.555
       1614017   906fb26223ab224c4a4569b388d14fec mission1.pak
       1100642   1e2feb4770f416a9eb95da8d62e7fbf2 panelwindows.555
       1572864   a4bf16edade59d0213333dc2d08274de scoreb.555
@@ -801,10 +868,10 @@ sha1sums: |
   cca6b36034fd92fd3b8184f086aed271c042b420 C3.sg2
   04431bde847a2fa0e99b22f9fd25e48cb4556a63 C3_North.555
   071e638f7cfe31e6a436d5938f2c69afdccb4a03 C3_North.sg2
-  cfe91c7b71465b2e095ff4ed6a1e6b6420b9fdc2 C3_mm.eng
+  cfe91c7b71465b2e095ff4ed6a1e6b6420b9fdc2 c3_mm.eng
+  8f47a356b529184eb80f337a91d05884e28e0967 c3_mm.eng?fr
   d6e2c4a67fe10b8cacc70da446ae6176294731ff C3_south.sg2
   8aad46e29f0b0be6bc7d037c0414ea0820a70954 C3title.555
-  c07fcad328e50b5f38b694f11a850a6aa7996ead Caesar3.ini
   2b9a41593f383676af1e3d5f95d0c1cae116cbe0 Caesarea.map
   d69f6ac0840b39b3dd2535347cdb027826c1db86 Carthago.map
   00fa0cc5970117c510ca8c8142fc86835afa5e72 Corinthus.map
@@ -848,7 +915,6 @@ sha1sums: |
   c4fd88267028013bdad89d17187d242a5f47451f readme.txt?fr
   8ab7f862fe1a2fcb4482d41e68893e814b5c2369 reference_card.pdf
   3048e7e9b010fd1bd03e7e960c73880927ac49b4 Senate.555
-  c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a Support.ico
   95a03f58a02394ad2f31a7f374e2fc1351127ae0 Tarraco.map
   ee7e96d700f0febec4682e45050b47d3768d6bc3 The_empire.555
   717699c1fbbe3f2bed986f9a808a339d47b71001 Toletum.map
@@ -856,11 +922,10 @@ sha1sums: |
   dfd10f1f3a32d524f5137a03597de979e9afbe6e bigpeople.555
   e46565ae768bfb0836d45f147a72ced5fa7e9ed2 c3.emp
   aefd959ece6e0c278abdc9264c541fc07052eaff c3.eng
-  f46bf0562801cbca20ef2ad8bd6fd5d01102dcf5 c3.inf
+  56ed5567fe9a5beed9245e177afad63945f9bfe4 c3.eng?fr
   acb5a552388ad9524383e36284fa971b1e1c0a04 c32.emp
   0639dd81617f0598988a73ddf50357f3e9c5fce4 c3_South.555
   1d4432c42862c769e144af38b225a51f725b25ab c3_model.txt
-  9b2bad2743c2accb4ab52cd9eb601b6f91e7cbab c3map.inf
   20c4239a45b5eebc70775c1bfbe14d1e7d60f8c2 carthage.555
   202a6340fdcb75381db2fe0e3dd3dd7d3a8f9d20 carthage.sg2
   572c6e288dd312aff27731e3a849f26d2e3423a5 celts.555
@@ -870,10 +935,8 @@ sha1sums: |
   e6f87d0b4d7e5d5c5c98b393336b574b98dd35f2 egyptians.sg2
   d6ba9b6690bec807e77dd53468beac26b5db9304 goths.555
   c1803da5d857ffc726371a08858ab6783834ab25 goths.sg2
-  8134bab80938d5bb543507e283cce770ac766320 gpl.ico
-  11853935d9bec8629c6214a63f3786d6480e97b1 language.inf
   # Overridden by editor assets
-  #b671b42d8310a2ae5b8dd17d460477b6935429b4 map_panels.555
+  b671b42d8310a2ae5b8dd17d460477b6935429b4 map_panels.555?v1.0
   f14261ebc81cf28f173bafcec4003d9e79b5ae69 mission1.pak
   556d9b8506729a4d15cad94e2de50591bf2b9534 panelwindows.555
   7fee3255a5a244a4c55746b5b09aa43949133eee scoreb.555
@@ -917,7 +980,6 @@ sha1sums: |
   4229bb41e61dd732dbc5aed257441ac3c3d6b2a2 smk/city_Fire.smk
   82bfba8cf2da87f398cf54b5a3df4f61b0778ba1 smk/festival1_feast.smk
   d373f113ccc43f6f59203f998853f8621aa638cb smk/intro.smk
-  f7043765ab31636491229ae775e88a8017eafdfb swat.ico
   ac6ebf5ab592df47257085f60cf2c2c65e00fbc1 title.555
   de11d580b65ddef47735cf259ab8208d191df1b8 wavs/01B.WAV
   db18086e84827f3e0cbc81b6e2d3bebbb999f11a wavs/01W.WAV
@@ -1366,9 +1428,10 @@ sha1sums: |
   081a1a750b24f6a213d77f5ef631c02fb553b078 readmemaped.txt
   eccedaa50154d527447be59f0eec3f2b2209f18e readmemaped.doc?fr
   36fbb3656d33e9a4b09091d716cd51e59757536c readmemaped.txt?fr
-  acb5a552388ad9524383e36284fa971b1e1c0a04 c32.emp
   b8dbb989c85510aa5af3cea63bb7ea95701efd68 c3_map.eng
+  a24645b0d96e443e395b91f2b58c2ee61317cd00 c3_map.eng?fr
   23f2c9ab056dd65c067511711687e345c875a46f c3_map_mm.eng
+  758526b7f9423fb458910ee490c004ace781a394 c3_map_mm.eng?fr
   835f449f5e18ba4ad684f162e4bb9af7b320ba84 map_intro.smk
   a2f2ae598ea3bb30886277e9cde05f153bbed06e map_panels.555
 
@@ -1421,10 +1484,10 @@ sha256sums: |
   709756f6ad3a50177bc44bbece7ebca9ade14dca27a76146126ac28f25542856 C3.sg2
   4e271aa8297c6131d6fd6f1aa9e92efd07c9896ab83cf8ea84730de5a667b914 C3_North.555
   7f147f2ae02ed9327efe2119a5baa9b66ffe6d45b90e13f8f9aa85320962ce53 C3_North.sg2
-  6c485bc206009c3e1d886e55f82de4274a76ef615098d425be41fbe20c7db74f C3_mm.eng
+  6c485bc206009c3e1d886e55f82de4274a76ef615098d425be41fbe20c7db74f c3_mm.eng
+  b83fc6306f8b76f68956a73adbd228a961b1b00912ff95bc5bb768495841ff7a c3_mm.eng?fr
   050b005cc84617d1aac5e84cc6fe03f526461920a81f536281a2a2f2286d49b9 C3_south.sg2
   cfc70a81144a799e440d3751740cbd673f6099acaa4c5dfccf5570ed34e21931 C3title.555
-  33c3e08f5b94511652e1f75b086b4f9f4ef18599e551c979ebaa0f842555e0aa Caesar3.ini
   a5ec0f085fcfb6ebd37f6d2374edb17bc7679a374adda2321defea3367f4af14 Caesarea.map
   56ac520df77890aa40d2bae6f015e80d7a35921acdec848488c0c9ed58ecfb8e Carthago.map
   5474a3fcb93f7d061246df2088de0f3b6ecd1abde3ff72a78200839fb278a872 Corinthus.map
@@ -1467,7 +1530,6 @@ sha256sums: |
   b2b658ec6f8aec523b21a09cb4f35f0c9d47e3cf3fbfc74fd026f89dba67b675 readme.txt
   049c0437631cf6b5a0f748a5fbf37c28e015111ec172d0fe5cafba619259089d reference_card.pdf
   46132b30b0742fbf1053ee78376d4726bba29de87ae535358d5ed2afc671eb06 Senate.555
-  05fe749ef47d1ec862d6c55be78e66d1011226bf1f78409acf57cb79cec5eb20 Support.ico
   7bd82bd25d373abc4a7396d72b74c9dba2d7ae8b160b3351ab82fefbde07e52e Tarraco.map
   3e0202c04383b5352954682328341e40615748c1372436ac626a6a81cf512e3d The_empire.555
   036220074ffe27398c6192db37065c233b4834925637f403da6f90dd0ac0d03b Toletum.map
@@ -1475,11 +1537,9 @@ sha256sums: |
   68473b020092585ce83ced4b008988f735de0d71745b28a086add491f2949822 bigpeople.555
   99dd66cd618633859d29eda555c140e3f1b17022e8e808a9bcf3e8f7886ad87b c3.emp
   d533116ff5fe7d3cfb90f75ee7cb0a7d873209319ccd804434c08f483c9ecbef c3.eng
-  84186bcdf5eea861372a75807de1fd915170ccf4243eb7e3d53166daacf1ad91 c3.inf
   65f55430ffac66db30c454a56c70570548cf9afe4d8d69ee31829ab911133d64 c32.emp
   b7373b3493cf81cca7aa0d8c29590ba5a360c2ce9606f06f4e5295b39213f5a9 c3_South.555
   12efb528939dc15e961880e45fc4e1be184c3211f0653d0cd9f13105232f242e c3_model.txt
-  90d77b47ff97f96ab85c554f9daf9e8efcc5b797dee53a8f5ab5b8c173f9ae8f c3map.inf
   03148187b8f4505538dfc93b82c47909b0c1db05b2cb40ff9b0aef0861a0f355 carthage.555
   260157ebf3478b74c26b7f2fa33498806a7098cb51e90acc91df57eb04ffeb0f carthage.sg2
   a6ce1d9406a0a831433d274eb1d5d0364c906dc306ab962f3eb5a77080d19c47 celts.555
@@ -1489,10 +1549,8 @@ sha256sums: |
   8736d014dd3390bf113087129f2cb0b107ca27131f75a9f41e3e69ffa06ae089 egyptians.sg2
   bafe645dd7330820bc4d512b4469e15e4af22e27c6225e4c4905ad240a1d33c1 goths.555
   8cdf6ffb01d5fb08ae32cd6b8b893773e01098c7c6bc27a8db77c763b4b98d39 goths.sg2
-  3642fd939026c86e24d5f6a7ae9c1245c2efba991b707e680e8d5b20cdb1977f gpl.ico
-  dbe0baf420d4c2baedfcb8e28dc1a6af88df789f6742f28d1b54271cee78e007 language.inf
   # Overridden by editor assets
-  #b6fa1f46cc3c3994e898b731e7a42484630e516160ef59a719301b0853b2aaad map_panels.555
+  b6fa1f46cc3c3994e898b731e7a42484630e516160ef59a719301b0853b2aaad map_panels.555?v1.0
   cd2eb56c4952ebb7720875107fd372829051fbbb402294f17964144e032463b6 mission1.pak
   619f9663b0a87bbbbc0fa0f38e64a2d1d00bda807b4b35a2c752882ad0bfc510 panelwindows.555
   84421bedf8ad8198051ff8ee0bfe1b23eaff01ca5d0966b8c8853a33554e3c3a scoreb.555
@@ -1536,7 +1594,6 @@ sha256sums: |
   e39d7f12e58b76876f5564e8e7ed29d5443e3e56f5ed9d30fcef5c01b0600905 smk/city_Fire.smk
   97a8f52a7629b6315c3dd8ed6347b081efb4fe2b129ec79bf1e8eaa4e9616054 smk/festival1_feast.smk
   a91a65b7e497f843877d8ef9a33e84089651a6ff855857148d1768b166f8dff1 smk/intro.smk
-  36b9613e9955fdb463baf50b4357431a151613f7ad54c7c5a1b3d0a8a9d3d9de swat.ico
   5ff2a88f5935cbc376ec9807f57487daff1c9c40c0899769abb327931deea89b title.555
   6ad6a3327b199726406f804978e0ce7a976f74787f23e2c42b9954e2be99ed03 wavs/01B.WAV
   ec645608c822f95131bd4e4edb07f8f0a035052cabcb0a0cd07df20155c1eb3b wavs/01W.WAV
@@ -1983,9 +2040,10 @@ sha256sums: |
   d542c6b25403b9713650a207b360a595ed5af5d66a83b44e63eb113c77cbc181 C3map_south.sg2
   0c9bde7a5bb9e15089c5fd1c44f7e8f5d76f624839a68d58c88a4ceb6afb163c readmemaped.doc
   30ca713aba4101ea008f96da8e869226fa9a0b405d9322a172a062344e79772a readmemaped.txt
-  65f55430ffac66db30c454a56c70570548cf9afe4d8d69ee31829ab911133d64 c32.emp
   908f8810cf990997731a608a2a11ac432221b28293e37314eab2975823badfdd c3_map.eng
+  f78002299c79f04d3177095a2442a1df0c0cf450e14d392e3fde83da4a7ec4fd c3_map.eng?fr
   96379ca9c1dfa7a6794cc4901d9751d74c4331489eb34820c88687eef69452c9 c3_map_mm.eng
+  e51835b17efb0cbaed29dbcf610e2c404b81e46af09cf6eec94b2bb8eeebd935 c3_map_mm.eng?fr
   451bcc4b45023378a8c3d2920fc0e30cf4e3628879c303758350141d25449157 map_intro.smk
   9c2b6c0e031cb6ca94c9443b00aa9d8102dae1d9aedd17d1f5fc650293745ff8 map_panels.555
 
