@@ -24,7 +24,29 @@ packages:
       - licenses
     version: '1.0.1.0'
 
+  caesar3-fr-data:
+    DISABLED: WIP, we should realy get a English v1.0.0 before doing this
+    lang: fr
+    install:
+      - assets common
+      - assets french
+    doc:
+      - documentation french
+
 files:
+  #data1.cab: info for v1.0.0.0 is currently missing
+
+  data1.cab?fr:
+    size: 55482263
+    md5: ec655785f372d663c3747d5fea1b0589
+    sha1: 1e8aa0b8430782a8f7bf7a91b9f5925d9adb9790
+    sha256: 294de6151c157c32a7d38accdf84b7d427c313a5c660ee94472e1511aed8629b
+    unpack:
+      format: unshield
+    provides:
+      - documentation french
+
+
   setup_caesar3_2.0.0.9.exe:
     size: 383262208
     md5: 2ee16fab54493e1c2a69122fd2e56635
@@ -693,9 +715,16 @@ groups:
   documentation:
     doc: true
     group_members: |
-      4748690   cdc9e0a542ccd11d86857dd76864ab88 Manual.pdf
-      37256     ccdcbd56e9209a6084d59fc054d651bc Readme.txt
-      681280    51078df57fa97d6f5317d4b60fba2de9 Reference_Card.pdf
+      4748690   cdc9e0a542ccd11d86857dd76864ab88 manual.pdf
+      37256     ccdcbd56e9209a6084d59fc054d651bc readme.txt
+      681280    51078df57fa97d6f5317d4b60fba2de9 reference_card.pdf
+
+  documentation french:
+    doc: true
+    group_members: |
+      42265     b18a12ba518402cba556b994f15d75df readme.txt?fr
+      102890    ce5685133c1e1b70cef909f588f4aae6 readmemaped.doc?fr
+      48039     4dadf3fca38343dffaa74615328e8d83 readmemaped.txt?fr
 
   licenses:
     group_members: |
@@ -720,8 +749,8 @@ groups:
   editor documentation:
     doc: true
     group_members: |
-      91996     7b6b339eb96d5a5c6712cc9d5f74c5dd ReadMemaped.doc
-      43807     b5685264864be844ec0fd1dd5e02fcb9 ReadmeMaped.txt
+      91996     7b6b339eb96d5a5c6712cc9d5f74c5dd readmemaped.doc
+      43807     b5685264864be844ec0fd1dd5e02fcb9 readmemaped.txt
 
 sha1sums: |
   f0ca0da768b465e92f4b6a1e008007ed380f18bb EULA.txt
@@ -799,7 +828,7 @@ sha1sums: |
   852e1bc452ad9eb0228f2ab7cb8fd67f789fccd5 Load4.555
   bc81cf22e037d1f921c069f79ae62b9cac90def6 Londinium.map
   a385117ef009d132f37e78be24fe1661e6ec6f18 Lugdunum.map
-  d68b2737cb964fbf0d5cc250c71ce6580ebd1de2 Manual.pdf
+  d68b2737cb964fbf0d5cc250c71ce6580ebd1de2 manual.pdf
   b7c15740b3e959ac30fdf3da36db595c14e5e183 Mapback.555
   10884f1c28c17509582a68b61da56e41c7ab888d Mediolanum.map
   ae7dfc18fdc8b6a802f8ba1d5230498ef1eee9b0 North African.555
@@ -815,8 +844,9 @@ sha1sums: |
   52d992fa9242cef4dc17df2275d5132ad1a41d73 Picture4.555
   1ed2a04a01819b593f932898645b5f7a44d0cce8 Picture5.555
   7ac155b4c84aa1a9d06c30db1cf8021832cb0bef Picture9.555
-  6c1e08227f1cb89a666b69eb0c4243a70b69fa72 Readme.txt
-  8ab7f862fe1a2fcb4482d41e68893e814b5c2369 Reference_Card.pdf
+  6c1e08227f1cb89a666b69eb0c4243a70b69fa72 readme.txt
+  c4fd88267028013bdad89d17187d242a5f47451f readme.txt?fr
+  8ab7f862fe1a2fcb4482d41e68893e814b5c2369 reference_card.pdf
   3048e7e9b010fd1bd03e7e960c73880927ac49b4 Senate.555
   c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a Support.ico
   95a03f58a02394ad2f31a7f374e2fc1351127ae0 Tarraco.map
@@ -1332,8 +1362,10 @@ sha1sums: |
   8ceb7ed047c844e842558d2b647f9dfa5f750f68 C3map_South.555
   e70aa48cf26aba2c588feb6b41ce847544edafdf C3map_north.sg2
   b7d42ddebc7b723a7ac836926a5666d3f949e226 C3map_south.sg2
-  b534e36ea3e8a7e35af8d5c9aa88c28f9dacad05 ReadMemaped.doc
-  081a1a750b24f6a213d77f5ef631c02fb553b078 ReadmeMaped.txt
+  b534e36ea3e8a7e35af8d5c9aa88c28f9dacad05 readmemaped.doc
+  081a1a750b24f6a213d77f5ef631c02fb553b078 readmemaped.txt
+  eccedaa50154d527447be59f0eec3f2b2209f18e readmemaped.doc?fr
+  36fbb3656d33e9a4b09091d716cd51e59757536c readmemaped.txt?fr
   acb5a552388ad9524383e36284fa971b1e1c0a04 c32.emp
   b8dbb989c85510aa5af3cea63bb7ea95701efd68 c3_map.eng
   23f2c9ab056dd65c067511711687e345c875a46f c3_map_mm.eng
@@ -1416,7 +1448,7 @@ sha256sums: |
   61729a155649c1b613bac3be9daec09749e59c9a4adade443bcf9ba38277ac10 Load4.555
   46782da72f18767648317cca3f42bd151ffc63f406638067a59caa7497f973d0 Londinium.map
   561348d6d1dae68677b41b6162098270801ffebc0f12c8e8835bc017fe887852 Lugdunum.map
-  b09aa124a787f6b5ea64ccf3a30dc5fef270261d045fefc8769822792edf53bd Manual.pdf
+  b09aa124a787f6b5ea64ccf3a30dc5fef270261d045fefc8769822792edf53bd manual.pdf
   a2f49c8731aacde34eb91dccdad6ea874e4f7f17572b642d095f1278891b469d Mapback.555
   cd280c4a27c60be3dbacbab6583392c0816fcf73c5ba6bed2835d8baafdb4c24 Mediolanum.map
   ad039e6cfc624c35907b706501abd9f431eb81f9217655b7b75e4c948792f4a3 North African.555
@@ -1432,8 +1464,8 @@ sha256sums: |
   e23a19096abd51c434904a92154b64e6f867a5f1ee2f51a74d8bce9e014adc84 Picture4.555
   35fff953db31a22078c1b2b8b465f4e4189e9213bcb0fb567264a950ab3793b9 Picture5.555
   cfed2362871b773f9516d761362a8f09d68c2126a0cd08374228c9225d87a75e Picture9.555
-  b2b658ec6f8aec523b21a09cb4f35f0c9d47e3cf3fbfc74fd026f89dba67b675 Readme.txt
-  049c0437631cf6b5a0f748a5fbf37c28e015111ec172d0fe5cafba619259089d Reference_Card.pdf
+  b2b658ec6f8aec523b21a09cb4f35f0c9d47e3cf3fbfc74fd026f89dba67b675 readme.txt
+  049c0437631cf6b5a0f748a5fbf37c28e015111ec172d0fe5cafba619259089d reference_card.pdf
   46132b30b0742fbf1053ee78376d4726bba29de87ae535358d5ed2afc671eb06 Senate.555
   05fe749ef47d1ec862d6c55be78e66d1011226bf1f78409acf57cb79cec5eb20 Support.ico
   7bd82bd25d373abc4a7396d72b74c9dba2d7ae8b160b3351ab82fefbde07e52e Tarraco.map
@@ -1949,8 +1981,8 @@ sha256sums: |
   bf4cd3ff3cc61b3215dc664f13bffd794bac5cf1782c66f2b654830139f1a52c C3map_South.555
   79ecbee71ab076f19f6111af5159bee7dbfda6d9dd4a573d56d9ba45b6b93ceb C3map_north.sg2
   d542c6b25403b9713650a207b360a595ed5af5d66a83b44e63eb113c77cbc181 C3map_south.sg2
-  0c9bde7a5bb9e15089c5fd1c44f7e8f5d76f624839a68d58c88a4ceb6afb163c ReadMemaped.doc
-  30ca713aba4101ea008f96da8e869226fa9a0b405d9322a172a062344e79772a ReadmeMaped.txt
+  0c9bde7a5bb9e15089c5fd1c44f7e8f5d76f624839a68d58c88a4ceb6afb163c readmemaped.doc
+  30ca713aba4101ea008f96da8e869226fa9a0b405d9322a172a062344e79772a readmemaped.txt
   65f55430ffac66db30c454a56c70570548cf9afe4d8d69ee31829ab911133d64 c32.emp
   908f8810cf990997731a608a2a11ac432221b28293e37314eab2975823badfdd c3_map.eng
   96379ca9c1dfa7a6794cc4901d9751d74c4331489eb34820c88687eef69452c9 c3_map_mm.eng
