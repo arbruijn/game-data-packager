@@ -1,6 +1,7 @@
 game-data-packager (76) UNRELEASED; urgency=medium
 
   * New games:
+    - Caesar III (Closes: #806989) [Vincent Pelletier]
     - Ion Fury (Closes: #1040059) [Konstantin Korshunov]
     - Redneck Rampage (Closes: #787236) [adetiste]
   * New versions:
