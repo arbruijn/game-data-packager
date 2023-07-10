@@ -15,8 +15,6 @@ packages:
     longname: Myst Masterpiece Edition
     copyright: "\u00a9 2000 Brøderbund"
     gameid: myst
-    gog:
-      url: myst_masterpiece_edition
     steam:
       id: 63660
       path: "common/Myst Masterpiece"
@@ -46,6 +44,8 @@ packages:
     longname: Myst Masterpiece Edition - 25th Anniversary
     copyright: "\u00a9 1993-2018 Brøderbund"
     langs: [en,de,es,fr,pl]
+    gog:
+      url: myst_masterpiece_edition
     install:
     - assets common
     - assets english
