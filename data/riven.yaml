@@ -37,6 +37,8 @@ packages:
     - dvd licenses
 
   riven-25th-data:
+    gog:
+      url: riven_the_sequel_to_myst
     provides: riven-data
     mutually_exclusive: True
     longname: "Riven: the Sequel to Myst - 25th Anniversary Edition"
@@ -57,8 +59,6 @@ files:
     other_parts:
       setup_riven_-_the_sequel_to_myst_1.2_svm_no_launcher_(55114)-1.bin
       setup_riven_-_the_sequel_to_myst_1.2_svm_no_launcher_(55114)-2.bin
-    gog:
-      url: riven_the_sequel_to_myst
     provides:
     - common assets
     - dvd gog assets

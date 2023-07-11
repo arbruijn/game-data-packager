@@ -5,8 +5,6 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: geminirue
 wiki: Gemini_Rue
-gog:
-  url: gemini_rue
 
 packages:
   gemini-rue-data:
@@ -21,6 +19,8 @@ packages:
       - End User License Agreement.txt?gog
 
   gemini-rue-2.3-data:
+    gog:
+      url: gemini_rue
     install:
       - assets v2.3
       - German.tra

@@ -5,9 +5,6 @@ copyright: "\u00a9 2006 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: The_Blackwell_Legacy
-gog:
-  url: blackwell_bundle
-  game: episode_1_the_blackwell_legacy
 
 packages:
   blackwell1-data:
@@ -33,6 +30,9 @@ packages:
     version: '1.7'
 
   blackwell1-2.4a-data:
+    gog:
+      url: blackwell_bundle
+      game: episode_1_the_blackwell_legacy
     longname: The Blackwell Legacy v2.4a
     install:
       - assets v2.4a

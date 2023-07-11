@@ -5,8 +5,6 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: ags:resonance
 wiki: Resonance
-gog:
-  url: resonance
 
 packages:
   # TODO: ScummVM 2.5.0 does not seem to recognize this Linux version yet [1].
@@ -37,6 +35,8 @@ packages:
       - gog_eula.txt
 
   resonance-2.3-data:
+    gog:
+      url: resonance
     install:
       - assets v2.3
     doc:
