@@ -159,6 +159,20 @@ files:
     - hintbook.pdf
     - manual.pdf?de
 
+  sam_and_max_hit_the_road_de_gog_2_20100.sh:
+    size: 298553991
+    md5: caa2ed93b2ca6befcda3346473cc90df
+    sha1: 1e42c06c55e2483af28a0e4d99441be3198231cf
+    sha256: da078707205b1634f9ed71303b1d46c9085907f6d7671780e05f84f5f1d6fa88
+    unpack:
+      format: zip
+    provides:
+    - monster.sou?de
+    - samnmax.000?de
+    - samnmax.001?de
+    - hintbook.pdf
+    - manual.pdf?de
+
   ###########
   # SPANISH #
   ###########
@@ -179,6 +193,20 @@ files:
   setup_sam_and_max_hit_the_road_spanish_2.0.0.7.exe:
     unpack:
       format: innoextract
+    provides:
+    - monster.sou
+    - samnmax.000?es
+    - samnmax.001?es
+    - hintbook.pdf
+    - manual.pdf?es
+
+  sam_and_max_hit_the_road_es_gog_2_20100.sh:
+    size: 258752236
+    md5: 415d0ebfa90486e09f181f6dc9e4f2eb
+    sha1: 95ad0e6f0f7de6d344a845a46ca764d793dfac32
+    sha256: 53dac54523e5c49faf0491597ae0c9320171678e254315f4d4ae1dc8a6e739e5
+    unpack:
+      format: zip
     provides:
     - monster.sou
     - samnmax.000?es
@@ -213,6 +241,20 @@ files:
     - hintbook.pdf
     - manual.pdf?fr
 
+  sam_and_max_hit_the_road_fr_gog_2_20100.sh:
+    size: 207603173
+    md5: 52b35282832b477c7f1bb06688ba3b95
+    sha1: b47dd5314d2c2df8c768ff2e066bc61da220a6b2
+    sha256: 32c0ba7d3ce4ad68c2aec7665c73e8bb8c5911a54075673a2f38482060f96cd0
+    unpack:
+      format: zip
+    provides:
+    - monster.sog?fr
+    - samnmax.000?fr
+    - samnmax.001?fr
+    - hintbook.pdf
+    - manual.pdf?fr
+
   ###########
   # ITALIAN #
   ###########
@@ -230,6 +272,20 @@ files:
   setup_sam_and_max_hit_the_road_italian_2.0.0.7.exe:
     unpack:
       format: innoextract
+    provides:
+    - monster.sou?it
+    - samnmax.000?it
+    - samnmax.001?it
+    - hintbook.pdf
+    - manual.pdf?gog
+
+  sam_and_max_hit_the_road_it_gog_2_20100.sh:
+    size: 285902140
+    md5: 356482b72c1a3b7ea5751af63871fb48
+    sha1: 5afaf8358b68f01773efc34f654a3a1f999b55cd
+    sha256: 27219ee991608311ac60c565e8886592c0ff52eff683407d17522bdca536dfd8
+    unpack:
+      format: zip
     provides:
     - monster.sou?it
     - samnmax.000?it
