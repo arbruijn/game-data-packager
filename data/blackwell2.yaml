@@ -5,9 +5,6 @@ copyright: "\u00a9 2007 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: Blackwell_Unbound
-gog:
-  url: blackwell_bundle
-  game: episode_2_blackwell_unbound
 
 packages:
   blackwell2-data:
@@ -31,6 +28,9 @@ packages:
       - gog_eula.txt
 
   blackwell2-2.4-data:
+    gog:
+      url: blackwell_bundle
+      game: episode_2_blackwell_unbound
     install:
       - assets v2.4
     license:

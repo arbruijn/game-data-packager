@@ -5,8 +5,6 @@ copyright: "\u00a9 2014 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: The_Blackwell_Epiphany
-gog:
-  url: the_blackwell_epiphany
 
 packages:
   blackwell5-data:
@@ -38,6 +36,8 @@ files:
 
   # GOG.com installer (Windows)
   setup_blackwell_epiphany_2.3(a)_(53726).exe:
+    gog:
+      url: the_blackwell_epiphany
     size: 644146400
     md5: 1ed7f19483c49dd7eb9e58f856a2f7c4
     sha1: a055c29089ee741f57bea222e771078dda50a318

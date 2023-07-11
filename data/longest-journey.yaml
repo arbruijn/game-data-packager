@@ -5,13 +5,13 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: stark:tlj
 wiki: The_Longest_Journey
-gog:
-  url: the_longest_journey
 try_repack_from:
   - /usr/share/games/longest-journey
 
 packages:
   longest-journey-en-data:
+    gog:
+      url: the_longest_journey
     provides: longest-journey-data
     replaces: longest-journey-data
     doc:

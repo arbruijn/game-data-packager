@@ -4,8 +4,6 @@ copyright: "\u00a9 2014 Wadjet Eye Games / Grundislav Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: A_Golden_Wake
-gog:
-  url: a_golden_wake
 
 packages:
   goldenwake-data:
@@ -18,6 +16,8 @@ packages:
       - End User License Agreement.txt?gog
 
   goldenwake-gog5-data:
+    gog:
+      url: a_golden_wake
     install:
       - assets gog-5
     license:

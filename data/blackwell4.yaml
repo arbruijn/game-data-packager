@@ -5,9 +5,6 @@ copyright: "\u00a9 2011 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: The_Blackwell_Deception
-gog:
-  url: blackwell_bundle
-  game: episode_4_blackwell_deception
 
 packages:
   blackwell4-data:
@@ -29,6 +26,9 @@ packages:
       - gog_eula.txt
 
   blackwell4-2.3a-data:
+    gog:
+      url: blackwell_bundle
+      game: episode_4_blackwell_deception
     install:
       - assets v2.3a
     license:

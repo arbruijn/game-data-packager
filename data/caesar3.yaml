@@ -4,12 +4,12 @@ franchise: Caesar
 copyright: "\u00a9 1998 Activision Publishing Inc."
 engine: julius | augustus
 genre: Strategy
-gog:
-  url: caesar_3
 
 packages:
   caesar3-en-data:
     lang: en
+    gog:
+      url: caesar_3
     steam:
       id: 517790
     install:

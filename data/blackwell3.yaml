@@ -5,9 +5,6 @@ copyright: "\u00a9 2009 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 wiki: The_Blackwell_Convergence
-gog:
-  url: blackwell_bundle
-  game: episode_3_blackwell_convergence
 
 packages:
   blackwell3-data:
@@ -29,6 +26,9 @@ packages:
       - gog_eula.txt
 
   blackwell3-2.3-data:
+    gog:
+      url: blackwell_bundle
+      game: episode_3_blackwell_convergence
     install:
       - assets v2.3
     license:
