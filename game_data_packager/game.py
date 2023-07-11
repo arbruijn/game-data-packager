@@ -16,6 +16,7 @@ import random
 import re
 import sys
 import zipfile
+from typing import Any, Optional, Union
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -29,75 +30,75 @@ logger = logging.getLogger(__name__)
 MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
 class GameData(object):
-    def __init__(self, shortname, data):
+    def __init__(self, shortname:str, data) -> None:
         # The name of the game for command-line purposes, e.g. quake3
         self.shortname = shortname
 
         # Other command-line names for this game
-        self.aliases = set()
+        self.aliases:set[str] = set()
 
         # The formal name of the game, e.g. Quake III Arena
-        self.longname = shortname.title()
+        self.longname:str = shortname.title()
 
         # Engine's wiki base URL, provided by engine plugin
-        self.wikibase = ''
+        self.wikibase:str = ''
         # Game page on engine's wiki
-        self.wiki = None
+        self.wiki:Optional[str] = None
 
         # Wikipedia page, linked from per-engine wikis
-        self.wikipedia = None
+        self.wikipedia:Optional[str] = None
 
         # The franchise this game belongs to.
         # this is used to loosely ties various .yaml files
-        self.franchise = None
+        self.franchise:Optional[str] = None
 
         # The one-line copyright notice used to build debian/copyright
-        self.copyright = None
+        self.copyright:Optional[str] = None
 
         # A blurb of text that is used to build debian/copyright
-        self.copyright_notice = None
+        self.copyright_notice:Optional[str] = None
 
         # Tag fanmade games so they don't screw up year * size regression
-        self.fanmade = False
+        self.fanmade:bool = False
 
         # The game engine used to run the game (package name)
-        self.engine = None
+        self.engine:Optional[str] = None
 
         # Game translations known to exists, but missing in 'packages:'
         # list of ISO-639 codes
-        self.missing_langs = []
+        self.missing_langs:list[str] = []
 
         # The game genre, as seen in existing .desktop files or
         # https://en.wikipedia.org/wiki/List_of_video_game_genres
-        self.genre = None
+        self.genre:Optional[str] = None
 
         # binary package name => Package
-        self.packages = {}
+        self.packages:dict[str,Package] = {}
 
         # Subset of packages.values() with nonempty rip_cd
         self.rip_cd_packages = set()
 
         # Number of CD the full game was sold on
-        self.disks = None
+        self.disks:Optional[int] = None
 
-        self.help_text = ''
+        self.help_text:str = ''
 
         # Extra directories where we might find game files
-        self.try_repack_from = []
+        self.try_repack_from:list[str] = []
 
         # If non-empty, the game requires binary executables which are only
         # available for the given architectures (typically i386)
-        self.binary_executables = ''
+        self.binary_executables:str = ''
 
         # online stores metadata
-        self.steam = {}
-        self.gog = {}
+        self.steam:dict[str, Any] = {}
+        self.gog:dict[str, Any] = {}
         self.origin = {}
 
         # full url of online game shops
-        self.url_steam = None
-        self.url_gog = None
-        self.url_misc = None
+        self.url_steam:Optional[str] = None
+        self.url_gog:Optional[str] = None
+        self.url_misc:Optional[str] = None
 
         self.data = data
 
@@ -108,10 +109,10 @@ class GameData(object):
         # False: -Znone
         # str: -Zstr (gzip, xz or none)
         # list: arbitrary options (e.g. -z9 -Zgz -Sfixed)
-        self.compression = True
+        self.compression:Union[bool,str,list[str]] = True
 
         # YAML filename to use, overriding normal search path
-        self.yaml_file = None
+        self.yaml_file:Optional[str] = None
 
         for k in ('longname', 'copyright', 'compression', 'help_text', 'disks', 'fanmade',
                   'engine', 'genre', 'missing_langs', 'franchise', 'wiki', 'wikibase',
@@ -142,7 +143,7 @@ class GameData(object):
 
         # Map from WantedFile name to instance.
         # { 'baseq3/pak1.pk3': WantedFile instance }
-        self.files = {}
+        self.files:dict[str, WantedFile] = {}
 
         # Map from FileGroup name to instance.
         self.groups = {}
@@ -150,23 +151,23 @@ class GameData(object):
         # Map from WantedFile name to a set of names of WantedFile instances
         # from which the file named in the key can be extracted or generated.
         # { 'baseq3/pak1.pk3': set(['linuxq3apoint-1.32b-3.x86.run']) }
-        self.providers = {}
+        self.providers:dict[str,set[str]] = {}
 
         # Map from WantedFile look_for name to a set of names of WantedFile
         # instances which might be it
         # { 'doom2.wad': set(['doom2.wad_1.9', 'doom2.wad_bfg', ...]) }
-        self.known_filenames = {}
+        self.known_filenames:dict[str,set[str]] = {}
 
         # Map from WantedFile size to a set of names of WantedFile
         # instances which might be it
         # { 14604584: set(['doom2.wad_1.9']) }
-        self.known_sizes = {}
+        self.known_sizes:dict[str,set[str]] = {}
 
         # Maps from md5, sha1, sha256 to a set of names of WantedFile instances
         # { '25e1459...': set(['doom2.wad_1.9']) }
-        self.known_md5s = {}
-        self.known_sha1s = {}
-        self.known_sha256s = {}
+        self.known_md5s:dict[str,set[str]] = {}
+        self.known_sha1s:dict[str,set[str]] = {}
+        self.known_sha256s:dict[str,set[str]] = {}
 
         self._populate_files(self.data.get('files'))
 
@@ -262,14 +263,14 @@ class GameData(object):
         if gog_url and not gog_removed:
             self.url_gog = 'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return '<%s.%s %r>' % (
             __name__,
             self.__class__.__name__,
             self.shortname,
         )
 
-    def edit_help_text(self):
+    def edit_help_text(self) -> str:
         help_text = ''
 
         if len(self.packages) > 1 or self.disks:
@@ -1222,7 +1223,11 @@ def load_games(game='*', datadir=DATADIR, use_vfs=True):
 
     return games
 
-def load_game(progress, filename, content, name=None, yaml_file=None):
+def load_game(progress:bool,
+              filename:str,
+              content:str,
+              name:Optional[str]=None,
+              yaml_file:Optional[str]=None):
         if progress:
             animation = ['.','-','*','#']
             modulo = int(load_game.counter) % len(animation)

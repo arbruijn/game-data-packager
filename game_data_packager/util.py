@@ -14,7 +14,9 @@ import stat
 import subprocess
 import sys
 import yaml
+from typing import Type, Union
 
+SafeLoader:Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
 try:
     from yaml import CSafeLoader as SafeLoader
 except ImportError:
@@ -97,11 +99,11 @@ def copy_with_substitutions(from_, to, **kwargs):
         to.write(line)
 
 
-def prefered_langs():
+def prefered_langs() -> list[str]:
     if prefered_langs.langs is not None:
         return prefered_langs.langs
 
-    lang_raw = []
+    lang_raw:list[str] = []
     if 'LANGUAGE' in os.environ:
         lang_raw = os.getenv('LANGUAGE').split(':')
     if 'LANG' in os.environ:
@@ -125,7 +127,7 @@ def prefered_langs():
 prefered_langs.langs = None
 
 
-def lang_score(lang):
+def lang_score(lang:str) -> int:
     langs = prefered_langs()
 
     if lang in langs:
@@ -138,14 +140,14 @@ def lang_score(lang):
     return 0
 
 
-def ascii_safe(string, force=False):
+def ascii_safe(string:str, force:bool=False) -> str:
     if sys.stdout.encoding != 'UTF-8' or force:
         string = string.translate(str.maketrans('àäçčéèêëîïíôöōłñù§┏┛',
                                                 'aacceeeeiiiooolnu***'))
     return string
 
 
-def run_as_root(argv, gain_root=''):
+def run_as_root(argv:list[str], gain_root:str='') -> None:
     if not gain_root and which('pkexec') is not None:
         # Use pkexec if possible. It has desktop integration, and will
         # prompt for the user's password if they are administratively
@@ -203,19 +205,19 @@ def run_as_root(argv, gain_root=''):
         subprocess.call([gain_root] + list(argv))
 
 
-def check_call(command, *args, **kwargs):
+def check_call(command:list[str], *args, **kwargs) -> None:
     """Like subprocess.check_call, but log what we will do first."""
     logger.debug('%r', command)
-    return subprocess.check_call(command, *args, **kwargs)
+    subprocess.check_call(command, *args, **kwargs)
 
 
-def check_output(command, *args, **kwargs):
+def check_output(command:list[str], *args, **kwargs):
     """Like subprocess.check_output, but log what we will do first."""
     logger.debug('%r', command)
     return subprocess.check_output(command, *args, **kwargs)
 
 
-def recursive_utime(directory, orig_time):
+def recursive_utime(directory:int, orig_time):
     """Recursively set the access and modification times of everything
     in directory to orig_time.
 

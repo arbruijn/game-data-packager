@@ -10,7 +10,7 @@ import importlib
 import os
 import string
 import typing
-
+from typing import Optional
 
 from ..data import (Package)
 
@@ -36,7 +36,7 @@ class PerPackageState(object):
         # Installed files that will end up in DEBIAN/md5sums for
         # .deb packaging, e.g.
         # { 'usr/share/games/quake3-data/baseq3/pak0.pk3': '1197ca...' }
-        self.md5sums: typing.Dict[str, str] = {}
+        self.md5sums: dict[str, str] = {}
 
         # Component for package, possibly modified: if the license
         # for a freely redistributable game is missing, we demote it from
@@ -60,7 +60,7 @@ class PackagingSystem(metaclass=ABCMeta):
     INSTALL_CMD = None
 
     # Generic tools needed to build packages
-    BUILD_DEP = {}
+    BUILD_DEP:dict[str,str] = {}
 
     # Exceptions to our normal heuristic for mapping a tool to a package:
     # the executable tool 'unzip' is in the unzip package, etc.
@@ -69,7 +69,7 @@ class PackagingSystem(metaclass=ABCMeta):
     #
     # 'NotImplemented' means that this dependency is not packaged by
     # the distro.
-    PACKAGE_MAP = {}
+    PACKAGE_MAP:dict[str,str] = {}
 
     # Exceptions to our normal heuristic for mapping an abstract package name
     # to a package:
@@ -77,7 +77,7 @@ class PackagingSystem(metaclass=ABCMeta):
     # - the library 'libfoo.so.0' is in a package that Provides libfoo.so.0
     #   (suitable for RPM)
     # - anything else is in the obvious package name
-    RENAME_PACKAGES = {}
+    RENAME_PACKAGES:dict[str,str] = {}
 
     # Map from Debian architecture name to packaging system's architecture
     # name.
@@ -86,18 +86,18 @@ class PackagingSystem(metaclass=ABCMeta):
     # - differentiates 'any' from 'all'
     # - is the most tested
     # Architectures not found in this map are assumed to match 1:1.
-    ARCH_DECODE = dict()
+    ARCH_DECODE:dict[str,str] = dict()
 
     # Map from packaging system's architecture name to Debian
     # architecture name.
     # Architectures not found in this map are assumed to match 1:1.
-    ARCH_ENCODE = dict()
+    ARCH_ENCODE:dict[str,str] = dict()
 
-    def __init__(self, architecture=None):
+    def __init__(self, architecture:Optional[str]=None) -> None:
         # Always a dpkg architecture
-        self._architecture = self.ARCH_ENCODE.get(architecture, architecture)
+        self._architecture:str = self.ARCH_ENCODE.get(architecture, architecture)
         # Always a set of dpkg architectures
-        self._foreign_architectures = set()
+        self._foreign_architectures:set[str] = set()
         # contexts to use when evaluating format- or distro-specific
         # dependencies, in order by preference
         self._contexts = ('generic',)
@@ -105,7 +105,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def derives_from(self, context):
         return context in self._contexts
 
-    def read_architecture(self):
+    def read_architecture(self) -> None:
         arch = os.uname()[4]
         self._architecture = { 'armv7l': 'armhf',
                                'armhfp': 'armhf',
@@ -114,7 +114,7 @@ class PackagingSystem(metaclass=ABCMeta):
                                'x86_64': 'amd64',
                              }.get(arch, arch)
 
-    def get_architecture(self, archs=''):
+    def get_architecture(self, archs:str='') -> str:
         '''
         Return the dpkg architecture most suitable for archs, which is
         a whitespace-separated string containing dpkg architectures.
@@ -137,11 +137,11 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return self._architecture
 
-    def is_installed(self, package):
+    def is_installed(self, package:str) -> bool:
         """Return boolean: is a package with the given name installed?"""
         return (self.current_version(package) is not None)
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         """Return boolean: is a package with the given name available
         to apt or equivalent?
         """
@@ -169,8 +169,8 @@ class PackagingSystem(metaclass=ABCMeta):
     @abstractmethod
     def install_packages(
         self,
-        packages: typing.List[str],
-        method: typing.Optional[str] = None,
+        packages: list[str],
+        method: Optional[str] = None,
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:

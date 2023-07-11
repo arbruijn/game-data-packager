@@ -593,11 +593,11 @@ class Package(object):
         # symlink => real file (the opposite way round that debhelper does it,
         # because the links must be unique but the real files are not
         # necessarily)
-        self.symlinks = {}
+        self.symlinks:dict[str,str] = {}
 
         # online stores metadata
-        self.steam = {}
-        self.gog = {}
+        self.steam:dict[str, Any] = {}
+        self.gog:dict[str, Any] = {}
         self.origin = {}
         self.url_misc:Optional[str] = None
 
