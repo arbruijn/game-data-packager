@@ -26,6 +26,13 @@ packages:
     license:
       - gog_eula.txt
 
+  primordia-3.0a-data:
+    langs: [en,de,es,fr,hu,it,tr]
+    install:
+      - assets 3.0a
+    license:
+      - End User License Agreement.txt?gog-3.0a
+
 files:
   # GOG.com installer (Linux)
   gog_primordia_2.0.0.2.sh:
@@ -49,6 +56,17 @@ files:
     unpack:
       format: innoextract
 
+  primordia_3_0a_65125.sh:
+    size: 1154876252
+    md5: 5b096e36b814c16c0ce067046e194c94
+    sha1: e5b70d7a99098f194ddbc1e5aa835b3ec436b501
+    sha256: 8eafd39bf3d22ae9d3ee6f4a8e01af6d11a28d6519763edee2b9060b613b103b
+    provides:
+      - assets 3.0a
+      - End User License Agreement.txt?gog-3.0a
+    unpack:
+      format: zip
+
 groups:
   archives:
     group_members: |
@@ -64,10 +82,24 @@ groups:
       973495830 8cbd4bdd3e7afd5b1ab0b3f7a40a0570 primordia.exe
       514431674 d0b284b93e95760f9475468381666ab1 speech.vox
 
+  assets 3.0a:
+    group_members: |
+      8229      69616242cc570e836c52ad1148ae16bc ENGV.tmp?gog-3.0a
+      674706    c61f5c9651e7f55e60f49756e610ab51 French.tra?gog-3.0a
+      711849    cd70125c2d40a0299c91947a39bfc88f German.tra?gog-3.0a
+      672115    3234a7558dc1892e1f0ff316ebf735f6 Hungarian.tra?gog-3.0a
+      737220    68df05d06219430fc44ffdad96dc3ab5 Italian.tra?gog-3.0a
+      679748    53f7f5005f237e6f2a880d1de609e54b Spanish.tra?gog-3.0a
+      674492    bcadbcd29137853b8bce3e21612d9285 Turkish.tra?gog-3.0a
+      434       03f8acc5ef0f258cfc0a2349dde56810 acsetup.cfg?gog-3.0a
+      2862079   b83308ee7da13d5e2b8a4426e948a2c1 audio.vox?gog-3.0a
+      514549137 5835723fb7bb66b780838d452f5125aa speech.vox?gog-3.0a
+      981119316 20e95b8ec1b7e44be48f7dea49f12676 Primordia.exe?gog-3.0a
   licenses:
     group_members: |
       57623     9e2bc6ba2b64ba85769f47251a56a434 End User License Agreement.txt?gog
       1876      28f903deb4770d00e359a107e19f8cc7 gog_eula.txt
+      57620     9f1ac0fafec89e43aa2e714a54e990be End User License Agreement.txt?gog-3.0a
     license: true
 
 sha1sums: |
@@ -81,6 +113,18 @@ sha1sums: |
   5c80913177d77f34dbea5dc7f099a1641667cbf2 primordia.exe
   b1f631d1e2d782174233dacc529355f36945d1bf setup_primordia_2.1.0.10.exe
   3094090061780f67c1405188e9a733e5caf6b211 speech.vox
+  f0dcfd2116c05bc8fcc58d4bf8933ca76827c6fd ENGV.tmp?gog-3.0a
+  c22faa29de0223eb631365d33fcc7fce0f2afb52 End User License Agreement.txt?gog-3.0a
+  0ad116bb05c2e6b81666168d4c84b7699f2df499 French.tra?gog-3.0a
+  f5d4eb4a4f519fb0d0bc9886f1fcf5d9784d6ef8 German.tra?gog-3.0a
+  5c3c1c4e4664f5b736997461c2c18b0c8b0421c4 Hungarian.tra?gog-3.0a
+  8ceec307a14e7b116b9e44604e574b324a0144fe Italian.tra?gog-3.0a
+  648e9d032976247b214007c76021e5b14f1a50a3 Primordia.exe?gog-3.0a
+  78940c7cd5bb10a1215fde39d3a89e24fbe0a4f4 Spanish.tra?gog-3.0a
+  31863078638cd2ecb6afe16f438053fb1231bce0 Turkish.tra?gog-3.0a
+  c381fd3026e9abcb9e06a373d551ba1a504d2ec1 acsetup.cfg?gog-3.0a
+  10bf57d12101170b0e89b565fe9f1a3a2b42fa77 audio.vox?gog-3.0a
+  26bfd13ba27304049ee55a3f3aefdc4d54ad6ea7 speech.vox?gog-3.0a
 
 sha256sums: |
   90eedb85dfac87cffb2d8eb76542442a1b059bc4ba0a13add3f365755a77b2d2 acsetup.cfg?linux
@@ -93,5 +137,17 @@ sha256sums: |
   288d047f62fa52a9fbfa5e60ef025dcc8ba04bc3a20238992b499293c247082c primordia.exe
   22e5fbba49e53b539978e76faae5eb7b8aabbdaed50a7ca6c0fdfac9908d5b5e setup_primordia_2.1.0.10.exe
   ad30bb1eb36298018e6fa7d169c5349fecc6c1ba9e73bb004e66d51ec8e684e6 speech.vox
+  bd7d33f6d6ff02a1876fd00a2b37531fd91aa37da2d6fb3ad45392b4a464f0d3 ENGV.tmp?gog-3.0a
+  4a025fd0dafe1d7b28b303c5504d0d59a1512efdcd99930cbb7078f2340f39e4 End User License Agreement.txt?gog-3.0a
+  4475fdab06a58bf82baf45145829f490993391e8010a8773d7043662beaad2b3 French.tra?gog-3.0a
+  dc2fca7a8b4803d83f1f22303ee0e2b3a1e804d1e07abb87b9a409cef6fb050e German.tra?gog-3.0a
+  5e3584c0cba33ff4713d18c9c99c3b62c4e7bf85daf93f720a210afc421c4df8 Hungarian.tra?gog-3.0a
+  b410e38564de30fc3f01684bffc184556b853e658811f3b936ddeeb290bc5a20 Italian.tra?gog-3.0a
+  dee1f22b4b7577f61601251195394c3ccd16db7d6137632b4e3ef26c884cf967 Primordia.exe?gog-3.0a
+  0ec2bdff0f18364892b4f71028b021d35990bf2ed1cf88bdf0c7ade7243df1fa Spanish.tra?gog-3.0a
+  e64a8f0cf41cef0eb8bdd10af02165df146eea9a73459e7b4cfb92845443c30e Turkish.tra?gog-3.0a
+  a63abb37bd3c91155768c6e86e9f68e50850b345e3b664ca99a84b06d0d1679e acsetup.cfg?gog-3.0a
+  149ef2aca3c33b12e6fe85264647c0187fba2d0442de09e01e75f73c06f73d8c audio.vox?gog-3.0a
+  6c2c72efd271600d13ed00fd564d4308e2d74f51d6273cec7eb25cfc019c049e speech.vox?gog-3.0a
 
 ...
