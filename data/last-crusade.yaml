@@ -5,8 +5,6 @@ copyright: "\u00a9 1989 LucasArts Entertainment Company"
 plugin: scummvm_common
 gameid: indy3
 wiki: Indiana_Jones_and_the_Last_Crusade
-gog:
-  url: indiana_jones_and_the_last_crusade
 missing_langs: [es,fr,it]
 
 packages:
