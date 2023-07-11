@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import subprocess
+from typing import Optional
 
 from .packaging import (get_native_packaging_system)
 from .util import (ascii_safe,
@@ -18,7 +19,7 @@ from .util import (ascii_safe,
 logger = logging.getLogger(__name__)
 
 class Gog:
-    available = None
+    available:Optional[list[str]] = None
 
     def owned_games(self):
         if self.available is not None:
@@ -44,10 +45,10 @@ class Gog:
 
         return self.available
 
-    def is_native(self, wanted):
+    def is_native(self, wanted:str) -> bool:
         cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')
         if not os.path.isfile(cache):
-            return
+            return False
 
         data = json.load(open(cache, encoding='utf-8'))
         for game in data['games']:
@@ -56,9 +57,9 @@ class Gog:
             for installer in game['installers']:
                 if installer['platform'] == 4:
                     return True
-            return False
+        return False
 
-    def get_id_from_archive(self, archive):
+    def get_id_from_archive(self, archive:str) -> Optional[str]:
         cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')
         if not os.path.isfile(cache):
             return None
@@ -70,8 +71,9 @@ class Gog:
             for installer in game['installers']:
                 if installer['path'].endswith(archive):
                     return game['gamename']
+        return None
 
-    def verify_checksum(self, archive, size, md5):
+    def verify_checksum(self, archive:str, size:int, md5:str) -> bool:
         basename = os.path.basename(archive)
         extension = os.path.splitext(basename)[1]
         if not (basename.startswith('gog_') and extension == '.sh'
@@ -104,7 +106,7 @@ class Gog:
 
 GOG = Gog()
 
-def run_gog_meta_mode(parsed, games):
+def run_gog_meta_mode(parsed, games) -> None:
     packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")

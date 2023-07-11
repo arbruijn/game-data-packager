@@ -10,6 +10,7 @@ import os
 import tempfile
 import xml.etree.ElementTree
 import urllib.request
+from typing import Optional
 
 from .build import (BinaryExecutablesNotAllowed,
         DownloadsFailed,
@@ -22,7 +23,7 @@ from .util import (AGENT,
 
 logger = logging.getLogger(__name__)
 
-def parse_acf(path):
+def parse_acf(path:str):
     for manifest in glob.glob(path + '/*.acf'):
         with open(manifest) as data:
             # the .acf files are not really JSON files
@@ -45,7 +46,7 @@ def parse_acf(path):
                 acf_struct['name'] = acf_struct['installdir']
             yield acf_struct
 
-def owned_steam_games(steam_id=None):
+def owned_steam_games(steam_id:Optional[str]=None) -> list[tuple[int,str]]:
     if steam_id is None:
         steam_id = get_steam_id()
     if owned_steam_games.STEAM_GAMES is not None:
@@ -72,7 +73,7 @@ def owned_steam_games(steam_id=None):
 
 owned_steam_games.STEAM_GAMES = None
 
-def get_steam_id():
+def get_steam_id() -> Optional[str]:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
     if not os.path.isfile(path):
         return None
@@ -81,8 +82,9 @@ def get_steam_id():
             line = line.strip('\t\n "')
             if line not in ('users', '{'):
                 return line
+    return None
 
-def get_steam_account():
+def get_steam_account() -> Optional[str]:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
     if not os.path.isfile(path):
         return None
@@ -90,8 +92,9 @@ def get_steam_account():
         for line in data.readlines():
             if 'AccountName' in line:
                 return line.split('"')[-2]
+    return None
 
-def run_steam_meta_mode(args, games):
+def run_steam_meta_mode(args, games) -> None:
     logger.info('Visit our community page: https://steamcommunity.com/groups/debian_gdp#curation')
     owned = set()
     if args.download:
