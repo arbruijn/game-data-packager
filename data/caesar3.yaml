@@ -296,18 +296,15 @@ groups:
       1523660   539716ff15e7b99c00f97dd403bd84ea Picture5.555
       806400    76da820f95d09eb5b08068252ecd50a7 Picture9.555
       1572864   921c4d108679391eb340acd9a97221ac Senate.555
-      62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico
       211692    7304c74dbb0ead4ad3e3de8a1a0b0977 Tarraco.map
       4000000   fb4942a60d372c4a45ce1fb8b5b36bc2 The_empire.555
       211692    fa457546eeae3f20c18a6a8f987192a5 Toletum.map
       211692    57d5accbe93188160083b729963a7210 Valentia.map
       547250    81f6ab25f56b0c80e793a50b09b56e54 bigpeople.555
       513280    86731adaba0515e22fc81f562b995057 c3.emp
-      560       0173bc6ba7c934b095d7dffdc7317a0e c3.inf
       513280    f0162be6d999fdcfebeb23747168d7e0 c32.emp
       11904724  b5e958163ce60d7a817e0f8ff377561e c3_South.555
       9375      0e2ef9aa3d299d31363c930bfbcca14d c3_model.txt
-      48        c92a4b3a273359e383a8ca38d2fdc9d2 c3map.inf
       863775    165f701b104491c43b4d7edec65200dd carthage.555
       660680    f3c314f5131a21fc573c48aff854fdd7 carthage.sg2
       877042    9ef22d66813e856809f47bff1a72f86f celts.555
@@ -317,8 +314,6 @@ groups:
       660680    af6d911e312fd03635038bedcf561bb7 egyptians.sg2
       677199    287b783c575b8f7376150c996a06c43a goths.555
       660680    ea91bd3d296936cc314a53f1a0edefc9 goths.sg2
-      7398      f36fe65c04efc26524215b614d50136d gpl.ico
-      64        944c9e1fb38aaa53338260e16d521f83 language.inf
       1614017   906fb26223ab224c4a4569b388d14fec mission1.pak
       1100642   1e2feb4770f416a9eb95da8d62e7fbf2 panelwindows.555
       1572864   a4bf16edade59d0213333dc2d08274de scoreb.555
@@ -355,7 +350,6 @@ groups:
       14089568  a070dbf4fe2127746f5777f554fb81bf smk/WIN_GAME.SMK
       2060060   9b6f74c5eac922b3da4c95e8a9e28e02 smk/city_Fire.smk
       3679700   fcd89fff275ae6e5c0ceb4ace6a33912 smk/festival1_feast.smk
-      766       cdd269ad6632f5846b4b105efba01832 swat.ico
       614400    8cc7f14bd74558c19f39b53603be1e20 title.555
       831608    f24b39cf89a18aae2f6634383594a49e wavs/01B.WAV
       391288    96f8c2d24fe894f0ea60b3dccfb59e78 wavs/01W.WAV
