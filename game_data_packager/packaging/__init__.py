@@ -56,11 +56,11 @@ class PackagingSystem(metaclass=ABCMeta):
     DOCDIR = '$datadir/doc'
     LICENSEDIR = '$datadir/doc'
     PREFIX = '/usr'
-    CHECK_CMD = None
-    INSTALL_CMD = None
+    CHECK_CMD:Optional[str] = None
+    INSTALL_CMD:Optional[list[str]] = None
 
     # Generic tools needed to build packages
-    BUILD_DEP:dict[str,str] = {}
+    BUILD_DEP:set[str] = set()
 
     # Exceptions to our normal heuristic for mapping a tool to a package:
     # the executable tool 'unzip' is in the unzip package, etc.
@@ -69,7 +69,7 @@ class PackagingSystem(metaclass=ABCMeta):
     #
     # 'NotImplemented' means that this dependency is not packaged by
     # the distro.
-    PACKAGE_MAP:dict[str,str] = {}
+    PACKAGE_MAP:dict[str,Optional[str]] = {}
 
     # Exceptions to our normal heuristic for mapping an abstract package name
     # to a package:
@@ -95,12 +95,12 @@ class PackagingSystem(metaclass=ABCMeta):
 
     def __init__(self, architecture:Optional[str]=None) -> None:
         # Always a dpkg architecture
-        self._architecture:str = self.ARCH_ENCODE.get(architecture, architecture)
+        self._architecture:Optional[str] = self.ARCH_ENCODE.get(architecture, architecture)
         # Always a set of dpkg architectures
         self._foreign_architectures:set[str] = set()
         # contexts to use when evaluating format- or distro-specific
         # dependencies, in order by preference
-        self._contexts = ('generic',)
+        self._contexts:tuple[str, ...] = ('generic',)
 
     def derives_from(self, context):
         return context in self._contexts
