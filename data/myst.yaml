@@ -365,6 +365,7 @@ groups:
       136060    3270b812d46a52e38c33ee3abced23da mechan_german.dat
       134658    25d7c6c6eb6f9f70bf05f5c6992fd69b mechan_polish.dat
       44656     ffc2ae436d1746d7a797621226871aae mechan_spanish.dat
+      284830    c2a333747eda5d14af50fd0b7c643d8b menu.dat
       6549364   a558052446d366c74a89759ab7d6b28c myst_french.dat
       6652814   eb7355338b585e5a50bba2208ccb42d3 myst_german.dat
       6723446   d902f7c234952bf8b3802bb296ae74c9 myst_polish.dat
@@ -874,6 +875,7 @@ sha1sums: |
   e3649fa15e8e4a036d956026c1ed6b0ac2fb6475 mechan_german.dat
   5f18cc08f28f8892fb5af7c130ef09802ae94571 mechan_polish.dat
   86cd9f7b2c4911ccfd735b5436e7f088e4338473 mechan_spanish.dat
+  13e029588a806d14fa46f5b3ba051e7d8c70ebec menu.dat
   4c610e4bfe481b45ca0c5b3c71a13ff457b806b4 myst_french.dat
   cb7bc73fd5085782fb8df133eb18ebf17c0d0e89 myst_german.dat
   bb093b7f64a598fc84330b49c3b17649bd6e055d myst_polish.dat
@@ -1277,6 +1279,7 @@ sha256sums: |
   22bafbc37ba3c5498203d8e121c08169df334ef0f0c80cd67869fdd52378675d mechan_german.dat
   d2aaf09d5127ab8f3011a3c359bb7df92a58333064aa0d8b9aacaba91151937d mechan_polish.dat
   3399174bea160d2082c2194f8c4b1c5115f1a0aa66f048a0b2fe58c41cfa8f1a mechan_spanish.dat
+  7bc6ef8de3199650b8c59eed35752ff1381c83fc26368a63f7c828a079c8de90 menu.dat
   4193eccc8e51a83ff46e6cde9c3753d73dbbd1f4bfefb7cfd0481d81faf04b5e myst_french.dat
   e9033d614ffcfa85e16ed64f4289123a055be88ca0037fdeb6a8edccb253ad2d myst_german.dat
   e94c76aa24bed4a1b0e199fa549f3e4aa97f0ba273673c27c057b65bc7b68ae1 myst_polish.dat
