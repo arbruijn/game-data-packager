@@ -196,7 +196,7 @@ files:
       format: zip
     provides:
     - atlantis.000?fr
-    - atlantis.001?fr
+    - atlantis.001?fr_gog
     - hintbook.pdf
     - manual.pdf
 
@@ -205,7 +205,7 @@ files:
       format: innoextract
     provides:
     - atlantis.000?fr
-    - atlantis.001?fr
+    - atlantis.001?fr_gog
     - hintbook.pdf
     - manual.pdf
 
@@ -276,7 +276,7 @@ files:
       format: zip
     provides:
     - atlantis.000?fr
-    - atlantis.001?fr
+    - atlantis.001?fr_gog
     - hintbook.pdf
     - manual.pdf
 
@@ -292,6 +292,11 @@ files:
     - atlantis.001?it
     - hintbook.pdf
     - manual.pdf
+
+  atlantis.001?fr:
+    alternatives:
+      - atlantis.001?fr_cd
+      - atlantis.001?fr_gog
 
 size_and_md5: |
   12035     182344899c2e2998fca0bebcd82aa81a atlantis.000
@@ -315,7 +320,8 @@ size_and_md5: |
   9677678   e5266f7e26fbeafd06a60a84ced2480c atlantis.001?es_floppy
 
   12030     edfdb24a499d92c59f824c52987c0eec atlantis.000?fr
-  9705940   e248f5de0b31a34377e9a0871a61a057 atlantis.001?fr
+  9705940   972446ded5d265f2aa2b2cda412499e5 atlantis.001?fr_cd
+  9705940   e248f5de0b31a34377e9a0871a61a057 atlantis.001?fr_gog
 
   12030     8f3758ff98c9c5d78e5d635222cad026 atlantis.000?it
   9705021   99d4e5dc2231b4bf8b1c89126c30c8bb atlantis.001?it
@@ -354,7 +360,8 @@ sha1sums: |
   b091997605908bdfb3e084e4f3c92a6b6f59d48e  atlantis.001?es_floppy
 
   5581b5c4a6e1db1b593cc80564832f7baa539991  atlantis.000?fr
-  ccf8cdae42e0a0d0fb64ffe31d675c80066dcf7d  atlantis.001?fr
+  51101e01f2a4e8f115ab5e559d11bc189f62959e  atlantis.001?fr_cd
+  ccf8cdae42e0a0d0fb64ffe31d675c80066dcf7d  atlantis.001?fr_gog
 
   2f5707b7ecd85cb9dd029f83b9aba7d5952438fd  atlantis.000?it
   63c77e697fae9df5684b8879ebdc2b6ab26e02e9  atlantis.001?it
@@ -390,7 +397,8 @@ sha256sums: |
   ee30779fe93d0096d3334654835ed0aa7fd7c7f605b92859a50243ffafa9b8d1 atlantis.000?es_floppy
   ecb3e9b819b82e901e1f53d5f692c14922fd78456a938e1f6e70f2fce0d4273a atlantis.001?es_floppy
   30b7711ba7651407bb120a15c9321c50364e2717bce0c5fbe6fa1fae187e1685 atlantis.000?fr
-  367d438c6c62a4acd4e876490557048e0d66b9fe55c13d301a3c5234e46edeb9 atlantis.001?fr
+  765e486cd09a0bc01b25a7ba8263775f1204f7085a5506399029ec5cf228b0b4 atlantis.001?fr_cd
+  367d438c6c62a4acd4e876490557048e0d66b9fe55c13d301a3c5234e46edeb9 atlantis.001?fr_gog
   87e2e583d730f41f78af493232f4abdc0bc73bba4663f15f72736f72e21be792 atlantis.000?it
   62bb2a159fae107a5d4b9dc32355839fae00f1741103ff6d363a9833657ba49a atlantis.001?it
 
