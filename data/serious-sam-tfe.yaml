@@ -12,25 +12,14 @@ steam:
   path: common/Serious Sam Classic The First Encounter
 
 packages:
-  serious-engine-data:
-    longname: Serious Sam, both Encounters
-    short_description: game data shared by SeriousSam-TFE and SeriousSam-TSE
-    install:
-    - SE1_10.gro
-
   serious-sam-tfe-data:
     longname: Serious Sam - The First Encounter
-    depends:
-      - serious-engine-data
     install:
     - ssam-tfe-data
     optional:
     - goggame-1207658876.ico
     license:
     - ssam-tfe-license
-    symlinks:
-      $assets/serious-sam-tfe/SE1_10.gro:
-        $assets/serious-engine/SE1_10.gro
 
 files:
   setup_serious_sam_the_first_encounter_1.05_(21759).exe:
@@ -40,14 +29,9 @@ files:
     - ssam-tfe-data
     - ssam-tfe-license
 
-  SE1_10.gro:
-    download:
-      https://github.com/Croteam-official/Serious-Engine/raw/master/SE1_10.gro
-
 groups:
     archives: |
       325692152 0ca4db228b9655791c4aeb5466fadda5 setup_serious_sam_the_first_encounter_1.05_(21759).exe
-       86568558 06fcea2c836258638d3d4a70e312880c SE1_10.gro
     misc: |
       97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
     ssam-tfe-license: |
@@ -184,7 +168,6 @@ groups:
 
 sha1sums: |
   d2ec8b613d1f8bedd39162bc2e92f180bcf5ff92 setup_serious_sam_the_first_encounter_1.05_(21759).exe
-  ea03830fe9f0014b8fed9c5141c5f498c9579ea4 SE1_10.gro
   f2949b9020f41f9fce8f2da83d1ea0cb55e0f27a 1_00_ExtraTools.gro
   9d17d5b0e63e084ad77ce8c9e94cd2b3c4308bfd 1_00_music.gro
   c6be2d243d562a7559de06db7f66a268fea066d2 1_00c.gro
@@ -317,7 +300,6 @@ sha1sums: |
   58e2a5664e7a240d34a929a8397d5cae14163eec goggame-1207658876.ico
 sha256sums: |
   5598a3c37a1a1e1de1b63b126988f52cd028161fd6dc7a8312295e266358a295 setup_serious_sam_the_first_encounter_1.05_(21759).exe
-  f76c3cfb9892b05d4f255ea00e6fd9dceb1b87ce06ffd289c950ef9ad7d70ae8 SE1_10.gro
   53a5ac4aef529409688d07c9a3a5a1d61152008089628d375e3e45b73d9c4d8c 1_00_ExtraTools.gro
   7e1f37434175f53dc39361eb81ba26c2ecc9e495c76ed86a4685acdcb4b4116c 1_00_music.gro
   a7b6b62f80b1719ee7fbed0eba7db142c2a0ea36d77ce4ab77f69a99abb89422 1_00c.gro

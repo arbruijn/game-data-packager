@@ -12,25 +12,14 @@ steam:
   path: common/Serious Sam Classic The Second Encounter
 
 packages:
-  serious-engine-data:
-    longname: Serious Sam, both Encounters
-    short_description: game data shared by SeriousSam-TFE and SeriousSam-TSE
-    install:
-    - SE1_10.gro
-
   serious-sam-tse-data:
     longname: Serious Sam - The Second Encounter
-    depends:
-      - serious-engine-data
     install:
     - ssam-tse-data
     optional:
     - goggame-1207658877.ico
     license:
     - ssam-tse-license
-    symlinks:
-      $assets/serious-sam-tse/SE1_10.gro:
-        $assets/serious-engine/SE1_10.gro
 
 files:
   setup_serious_sam_the_second_encounter_1.07_(21759).exe:
@@ -40,14 +29,9 @@ files:
     - ssam-tse-data
     - ssam-tse-license
 
-  SE1_10.gro:
-    download:
-      https://github.com/Croteam-official/Serious-Engine/raw/master/SE1_10.gro
-
 groups:
     archives: |
       477157280 673ed13ceb18586dea6bfabb36bc285e setup_serious_sam_the_second_encounter_1.07_(21759).exe
-       86568558 06fcea2c836258638d3d4a70e312880c SE1_10.gro
     misc: |
       104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
     ssam-tse-license: |
@@ -163,7 +147,6 @@ groups:
 
 sha1sums: |
   a19972e95b011ced0c358a193279d9ed23b1ae7b setup_serious_sam_the_second_encounter_1.07_(21759).exe
-  ea03830fe9f0014b8fed9c5141c5f498c9579ea4 SE1_10.gro
   3e80e6726ac6f85a01a075e01803c3f423357619 1_04_patch.gro
   e0879a328a1ab85722cd74e937bfdf8e766b3194 1_07_tools.gro
   98f63a5c4492e9eee0846b9a186d15aa796820b6 SE1_00.gro
@@ -276,7 +259,6 @@ sha1sums: |
 
 sha256sums: |
   44ec77e866aece7c1a07a809138ea8ee594eda2e8c249e5a9f8eab6be079b867 setup_serious_sam_the_second_encounter_1.07_(21759).exe
-  f76c3cfb9892b05d4f255ea00e6fd9dceb1b87ce06ffd289c950ef9ad7d70ae8 SE1_10.gro
   dcc071443c4b9b09a85f973d410b918e53b71f61a3e2e2320a9b1b9405c570aa 1_04_patch.gro
   10cb425d46476e770ed890a975857880973837fd49d6741dc9da6419029c1c06 1_07_tools.gro
   066fc63647381dafd338965b6411806633249801cdae8e81385baf4f7fd3affc SE1_00.gro
