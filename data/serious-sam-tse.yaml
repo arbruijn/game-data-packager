@@ -4,7 +4,7 @@ franchise: Serious Sam
 copyright: "\u00a9 2002 Croteam"
 genre: First-person shooter
 engine: serious-engine
-plugin: serious_sam
+plugin: gog_icon
 gog:
   url: serious_sam_the_second_encounter
 steam:
@@ -19,7 +19,7 @@ packages:
     optional:
     - goggame-1207658877.ico
     license:
-    - ssam-tse-license
+    - license.txt
 
 files:
   setup_serious_sam_the_second_encounter_1.07_(21759).exe:
@@ -27,14 +27,14 @@ files:
       format: innoextract
     provides:
     - ssam-tse-data
-    - ssam-tse-license
+    - license.txt
+    - goggame-1207658877.ico
 
 groups:
     archives: |
       477157280 673ed13ceb18586dea6bfabb36bc285e setup_serious_sam_the_second_encounter_1.07_(21759).exe
     misc: |
       104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
-    ssam-tse-license: |
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tse-data: |
       23553     cdaa918f2c1c8aa51a35b2b37679cc19 1_04_patch.gro

@@ -4,7 +4,7 @@ franchise: Serious Sam
 copyright: "\u00a9 2001 Croteam"
 genre: First-person shooter
 engine: serious-engine
-plugin: serious_sam
+plugin: gog_icon
 gog:
   url: serious_sam_the_first_encounter
 steam:
@@ -19,7 +19,7 @@ packages:
     optional:
     - goggame-1207658876.ico
     license:
-    - ssam-tfe-license
+    - license.txt
 
 files:
   setup_serious_sam_the_first_encounter_1.05_(21759).exe:
@@ -27,14 +27,14 @@ files:
       format: innoextract
     provides:
     - ssam-tfe-data
-    - ssam-tfe-license
+    - license.txt
+    - goggame-1207658876.ico
 
 groups:
     archives: |
       325692152 0ca4db228b9655791c4aeb5466fadda5 setup_serious_sam_the_first_encounter_1.05_(21759).exe
     misc: |
       97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
-    ssam-tfe-license: |
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tfe-data: |
       1199329   89e0ca1917bbae95489c16855d2fba26 1_00_ExtraTools.gro
