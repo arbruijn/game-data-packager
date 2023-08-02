@@ -183,20 +183,23 @@ class DoomTask(PackagingTask):
                     except KeyError:
                         continue
                 if lump_obj is not None:
-                    im = lump_obj.to_Image()
-                    w, h = im.size
-                    # maintain the proper 1.2:1 pixel aspect ratio
-                    im = im.resize((5 * w, 6 * h), Image.NEAREST)
-                    canvas = (256, 256)
-                    im.thumbnail(canvas, Image.Resampling.LANCZOS)
-                    w, h = im.size
-                    icon = Image.new('RGBA', canvas)
-                    offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
-                    icon.paste(im, offset)
-                    pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
-                        'x'.join([str(x) for x in canvas]), 'apps')
-                    mkdir_p(pixdir)
-                    icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
+                    try:
+                        im = lump_obj.to_Image()
+                        w, h = im.size
+                        # maintain the proper 1.2:1 pixel aspect ratio
+                        im = im.resize((5 * w, 6 * h), Image.NEAREST)
+                        canvas = (256, 256)
+                        im.thumbnail(canvas, Image.Resampling.LANCZOS)
+                        w, h = im.size
+                        icon = Image.new('RGBA', canvas)
+                        offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
+                        icon.paste(im, offset)
+                        pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
+                            'x'.join([str(x) for x in canvas]), 'apps')
+                        mkdir_p(pixdir)
+                        icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
+                    except Exception as e:
+                        logger.error('Failed to generate icon: %s' % e)
             else:
                 logger.warning(
                     'Unable to load omgifol and PIL modules. '
