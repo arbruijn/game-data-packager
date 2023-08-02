@@ -107,6 +107,51 @@ class DoomPackage(Package):
                 main_wad['args'] % 'deadbeef'
 
 class DoomTask(PackagingTask):
+    def extract_icon(self,
+                     destdir:str,
+                     package,
+                     main_wad:str,
+                     desktop_file:str) -> None:
+        if not have_omg:
+            logger.warning(
+                'Unable to load omgifol and PIL modules. '
+                'No icons will get extracted from WAD files.'
+            )
+            return
+
+        try:
+            wad_file = os.path.join(destdir,
+                self.packaging.substitute(package.install_to, package.name).strip('/'),
+                main_wad)
+            wad_obj = WAD(wad_file)
+            lump_obj = None
+            for lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
+                try:
+                    lump_obj = wad_obj.graphics[lump]
+                    break
+                except KeyError:
+                    continue
+            else:
+                return
+
+            im = lump_obj.to_Image()
+            w, h = im.size
+            # maintain the proper 1.2:1 pixel aspect ratio
+            im = im.resize((5 * w, 6 * h), Image.NEAREST)
+            canvas = (256, 256)
+            im.thumbnail(canvas, Image.Resampling.LANCZOS)
+            w, h = im.size
+            icon = Image.new('RGBA', canvas)
+            offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
+            icon.paste(im, offset)
+            pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
+                'x'.join([str(x) for x in canvas]), 'apps')
+            mkdir_p(pixdir)
+            icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
+        except Exception as e:
+            logger.error('Failed to generate icon: %s' % e)
+
+
     def fill_extra_files(self, per_package_state):
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
@@ -170,41 +215,7 @@ class DoomTask(PackagingTask):
             install_to = self.packaging.substitute(package.install_to,
                     package.name)
 
-            if have_omg:
-                wad_file = os.path.join(destdir,
-                    self.packaging.substitute(package.install_to, package.name).strip('/'),
-                    main_wad)
-                wad_obj = WAD(wad_file)
-                lump_obj = None
-                for lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
-                    try:
-                        lump_obj = wad_obj.graphics[lump]
-                        break
-                    except KeyError:
-                        continue
-                if lump_obj is not None:
-                    try:
-                        im = lump_obj.to_Image()
-                        w, h = im.size
-                        # maintain the proper 1.2:1 pixel aspect ratio
-                        im = im.resize((5 * w, 6 * h), Image.NEAREST)
-                        canvas = (256, 256)
-                        im.thumbnail(canvas, Image.Resampling.LANCZOS)
-                        w, h = im.size
-                        icon = Image.new('RGBA', canvas)
-                        offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
-                        icon.paste(im, offset)
-                        pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
-                            'x'.join([str(x) for x in canvas]), 'apps')
-                        mkdir_p(pixdir)
-                        icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
-                    except Exception as e:
-                        logger.error('Failed to generate icon: %s' % e)
-            else:
-                logger.warning(
-                    'Unable to load omgifol and PIL modules. '
-                    'No icons will get extracted from WAD files.'
-                )
+            self.extract_icon(destdir, package, main_wad, desktop_file)
 
             if 'args' in quirks:
                 pwad = os.path.join('/', install_to, main_wad)
