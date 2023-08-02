@@ -188,7 +188,7 @@ class DoomTask(PackagingTask):
                     # maintain the proper 1.2:1 pixel aspect ratio
                     im = im.resize((5 * w, 6 * h), Image.NEAREST)
                     canvas = (256, 256)
-                    im.thumbnail(canvas, Image.ANTIALIAS)
+                    im.thumbnail(canvas, Image.Resampling.LANCZOS)
                     w, h = im.size
                     icon = Image.new('RGBA', canvas)
                     offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
