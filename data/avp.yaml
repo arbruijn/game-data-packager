@@ -1,0 +1,973 @@
+---
+longname: Aliens versus Predator
+copyright: "\u00a9 2000 Rebellion"
+genre: First-person shooter
+engine: aliens-versus-predator
+plugin: gog_icon
+gog:
+  url: aliens_versus_predator_classic_2000
+
+packages:
+  aliens-versus-predator-en-data:
+    provides: aliens-versus-predator-data
+    mutually_exclusive: True
+    install_to: $assets/aliens-versus-predator
+    install:
+    - common-data
+    - eng-data
+    optional:
+    - goggame-1207665883.ico
+    - cd tracks.txt
+    - FMVs
+
+  aliens-versus-predator-de-data:
+    provides: aliens-versus-predator-data
+    mutually_exclusive: True
+    install_to: $assets/aliens-versus-predator
+    lang: de
+    install:
+    - common-data
+    - ger-data
+    optional:
+    - goggame-1207665883.ico
+    - cd tracks.txt
+    - FMVs
+
+  aliens-versus-predator-es-data:
+    provides: aliens-versus-predator-data
+    mutually_exclusive: True
+    install_to: $assets/aliens-versus-predator
+    lang: es
+    install:
+    - common-data
+    - spa-data
+    optional:
+    - goggame-1207665883.ico
+    - cd tracks.txt
+    - FMVs
+
+  aliens-versus-predator-fr-data:
+    provides: aliens-versus-predator-data
+    mutually_exclusive: True
+    install_to: $assets/aliens-versus-predator
+    lang: fr
+    install:
+    - common-data
+    - fra-data
+    optional:
+    - goggame-1207665883.ico
+    - cd tracks.txt
+    - FMVs
+
+  aliens-versus-predator-nl-data:
+    provides: aliens-versus-predator-data
+    mutually_exclusive: True
+    install_to: $assets/aliens-versus-predator
+    lang: nl
+    install:
+    - common-data
+    - dut-data
+    optional:
+    - goggame-1207665883.ico
+    - cd tracks.txt
+    - FMVs
+
+files:
+  setup_avp_classic_20160330_(2149).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - common-data
+    - eng-data
+    - dut-data
+    - fra-data
+    - ger-data
+    - spa-data
+    - FMVs
+    - goggame-1207665883.ico
+    - cd tracks.txt
+
+groups:
+    archives: |
+      495713336 d3b9cd1052bc2214d68ddf9afb01f933 setup_avp_classic_20160330_(2149).exe
+    misc: |
+      84312     c35894166f53e842fc134fc73957df97 goggame-1207665883.ico
+      2001      04b812c0f3a2bf64442a572e45f75273 cd tracks.txt
+    eng-data: |
+      5225      82d7e85db490f0f5746f4c375be9d15d credits.txt
+      79768     10564fea944ef6680191ecc89a4616d5 language.txt
+    dut-data: |
+      5510      c228c49ea46c296005f8c7aa0d77df14 credits.txt?dut
+      41884     50f53924bca84f63a1a17833646fb9d5 language.txt?dut
+    fra-data: |
+      5554      d230223fdd95d2f9cf0257182a60cfac credits.txt?fra
+      40056     a137e8d89f0b15eae80b34355639a1c8 language.txt?fra
+    ger-data: |
+      5426      91900e476971a50d27d5d4fe0c7cc973 credits.txt?ger
+      41624     f7d84d947493383e2bc318fe94ff8c28 language.txt?ger
+    spa-data: |
+      5405      d0ff6c41565c43ce7118e04cc2e511bf credits.txt?spa
+      40096     76833878a5bc0dc4b928f9fe6a1ac58e language.txt?spa
+    FMVs: |
+      7120460   41b68d8cd2b1cff67815a683c08e045e FMVs/01 Marine Music 1.bik
+      10199148  f653dece54ef748f1337da8efdc94656 FMVs/02 Colony.bik
+      7293684   f957ac7f37ccbf9124f9b7bb3375fa6e FMVs/03 Invasion.bik
+      11248840  288c1379550e75a672721967067d6ed5 FMVs/04 Orbital.bik
+      9450308   4c3851ff9010f861499090289fba30c2 FMVs/05 Tyrargo.bik
+      8112708   f65d6c0566f6d2b758ec4eb467616271 FMVs/06 Waterfall.bik
+      9414984   4c324e45ee5611cc1dd04486c2b06380 FMVs/07 Area 52.bik
+      9969744   42fef5054ce3ca21a4da6da0a65a9dd1 FMVs/08 Vaults.bik
+      7654872   38e5e14365943ad548210254c34988be FMVs/09 Fury 161.bik
+      7902604   9fe1b5496078281cba44106da227e4be FMVs/10 Caverns.bik
+      10276672  28f0ab5224a0b02791f9dfa1414f7b2a FMVs/11 Ferarco.bik
+      6203564   40ec0760cba276c3be8402e4412232b8 FMVs/12 Temple.bik
+      9414096   70e7b0dc8c2689624fe2de44c72ae68c FMVs/13 Gateway.bik
+      7490688   57bf27d9dbe62a4e24d280ae1e00c827 FMVs/14 Escape.bik
+      8067296   e64cba577252cb127e79eba81f3599b0 FMVs/15 Earthbound.bik
+      5568016   42a20b829a25ea9e8989768f122ad4b4 FMVs/AlienIntro.bik
+      5970272   1ca21b87a0ef0543f49afa765cbfd885 FMVs/AlienOutro.bik
+      9158612   a58981cd16fdee74005c5e0fa0c11e47 FMVs/IntroSound.smk
+      4511444   00aa752c1fdb0adeeb5f4e3fad29e09f FMVs/MarineIntro.bik
+      6212832   60d1a31bfb1905e41e8905dccaf3fadb FMVs/MarineOutro.bik
+      1834040   0a501a3836cd1fa4a60a039604a756e3 FMVs/Menubackground.bik
+      2963444   986682c7ac5d2358d73ffabe3986ea99 FMVs/Message154.smk
+      3473580   753b91d69f79fcfb2d56bad9da4464dc FMVs/Message158.smk
+      3908428   34c6d412d67e81422ee5d2e92f063635 FMVs/PredatorIntro.bik
+      3794564   68b525dadf1b9312807365dc0d4eca80 FMVs/PredatorOutro.bik
+      2040596   eec9102af437d8563d8a5eb01e4bbbb8 FMVs/logos.bik
+      1272392   4ba3fe6bf001454ba45e0affa99ad4f6 FMVs/message100.smk
+      1336636   592d6c440bfe612972e011efa8de46fe FMVs/message101.smk
+      1779504   c90538b3bbcb945ab7492260d6279dbc FMVs/message103.smk
+      1051604   29d23c8345be9a93f93090a374b9ad0d FMVs/message106.smk
+      1645128   c2f7b9e5549a8d07c677f4f5f18bee83 FMVs/message108.smk
+      1024416   8aa68d4c8e29bdd41932fc2ac3c41182 FMVs/message114.smk
+      1805856   a60fe401a504864f63d5ecaf1a258f07 FMVs/message120.smk
+      713548    55ddda5c5e5ceb03947949b85462fb47 FMVs/message121.smk
+      2189576   03364a235cd8114d3fb2871b6bc15f16 FMVs/message140.smk
+      2115428   c1dcf0a23c61c20ac0132d92b42ccc47 FMVs/message141.smk
+      2546208   1cba0b766539f3e4d76e169b7bc9575e FMVs/message142.smk
+      2049332   42ca330164802472d6b984896c099f7f FMVs/message144.smk
+      1558312   64ff0955c863a5ffab1d7ed855c7c3f3 FMVs/message145.smk
+      1401692   974772ce71a35ee0678b9d1c80f1f9ba FMVs/message167.smk
+      960884    cbbe24ec2b0a9772efd794c6cc19de1b FMVs/message168.smk
+      2628656   0603c84bd4adad0923371247ccc0f669 FMVs/message170.smk
+      1038940   92af60a5b3fc4de35d78dd5cc850e042 FMVs/message201.smk
+      1031128   1da610dc34f241a79084663589e69181 FMVs/message205.smk
+      1582756   a99481ea30f668dd40fffd8a27778264 FMVs/message211.smk
+      2864428   4a14e9c5d993cfcd9868c15fdd99ee8e FMVs/message213.smk
+      798364    c09c8d4c6858515b518e9c996acb6c2b FMVs/message214.smk
+      818572    591c0c4c756da9710832d690b91cf27b FMVs/message237.smk
+      713556    fe1633e014345c477ba54f4145a86d61 FMVs/message238.smk
+      820340    a91bf6584ed03a9f3e2989fef36925b7 FMVs/message239.smk
+      1013232   25699b23f6dab6e137721acbb1144bb7 FMVs/message25.smk
+      1014108   15908696ae459ca66dd1e1c44fd14757 FMVs/message254.smk
+      898140    c8c1c7e3864acff7d8fbead361c8b0bb FMVs/message257.smk
+      1426312   214e1e80dc73aaca90eaaa4a3f7eab0b FMVs/message261.smk
+      1012848   a5cdffd9f59519cee7f04f1a53dea720 FMVs/message27.smk
+      515784    d5484840cfae001be9de20d33f6a6a03 FMVs/message28.smk
+      945868    203eb0b75d497d54168fffeed218cfc9 FMVs/message298.smk
+      1247008   8d2b87064c7eb8238ccc856037d1b283 FMVs/message299.smk
+      617708    8394339098ba219480e41db30099d90d FMVs/message347.smk
+      630664    3e05b05194e58dc47548e2cb2acab4c0 FMVs/message348.smk
+      637616    28ab3013cd1e414d5450ed10d4f5f939 FMVs/message349.smk
+      928060    316a31e189a3d5e6b55e0bcf17469be1 FMVs/message35.smk
+      886012    c393912220c363eb9b53688475108318 FMVs/message36.smk
+      629216    31346dc1d4ae3bfe69353c4402c64116 FMVs/message37.smk
+      3144512   0f48c992cfcc24fb9ac7de452414949b FMVs/message385.smk
+      1512060   d35dee4b7f867c20f3076f1aee7422b1 FMVs/message386.smk
+      1347308   8ad6caf3df95a8c7015c27ac1ae691db FMVs/message387.smk
+      909168    16841f2bd067c4cf18bef6835fe79389 FMVs/message388.smk
+      1070888   15ff8302057e49ed879e02fc603fbf0a FMVs/message414.smk
+      834820    39ae089b7178be1454bf890f48238fe8 FMVs/message415.smk
+      438172    c06248e57322829dedcdc266e2ecce76 FMVs/message416.smk
+      2042400   d210767defa5672128f9876e6733ead9 FMVs/message47.smk
+      2374672   3f93cf51ad3627ce85edf19dc1d9f7d2 FMVs/message50.smk
+      1600680   7aa16480f3f5a7ae63919625e00bc459 FMVs/message55.smk
+      946444    ef9456b4bc87e4db042b0be5fe32a1bb FMVs/message64.smk
+      1050984   c78bfa34518052c2377fd83734ec93d7 FMVs/message67.smk
+      2057720   6eec968907b1defb82ea8d9227381090 FMVs/message69.smk
+    common-data: |
+      97184     4267d305ad3f18e6683f86b4eb755665 avp_huds/alien.rif
+      118060    ff6b892af4665c81082e24a43903e987 avp_huds/alien_hud.rif
+      4932      fe9a1f4e5caab35e38aabdbbb445aabc avp_huds/disk.rif
+      79908     4f8ad8e9a4c43e2216ad2bc0dbe29ea5 avp_huds/dropship.rif
+      1902200   5d06ea82a096558d70069c8a48830ec0 avp_huds/hnpc_civvie.rif
+      313836    92ab2760ff7abf2a4fdb691c8cfb8222 avp_huds/hnpc_xenoborg.rif
+      701260    1867c90c8f3101eaea42294b8da70f2d avp_huds/hnpcalien.rif
+      193100    b12d7b171ffb4c8699416543010663d0 avp_huds/hnpchugger.rif
+      2630360   a220b5822b58b6c8f9a6d26a4774289e avp_huds/hnpcmarine.rif
+      780976    85ae382e13c7f438d32bb971f21dedf0 avp_huds/hnpcpred_alien.rif
+      2019432   31ab741eba3fbc9c72a801bc68901847 avp_huds/hnpcpredator.rif
+      556756    4221affbcd0a132a87fc1ed3528f9abb avp_huds/hnpcpretorian.rif
+      114916    906b7ad1522ee507f3ae635db174bd2e avp_huds/marine.rif
+      785864    709e70ece003374fba61640dcb73ed9f avp_huds/marwep.rif
+      4236      bf5313faefed4f5ee5876bf811b3e16d avp_huds/mdisk.rif
+      140912    0f47112c36bdcc7ce2d36d9f65ae264b avp_huds/multip.rif
+      41056     514f1a7248db2315081c36e40a5cf041 avp_huds/pred ship fury.rif
+      184232    5c50c6a1b9b651c5b9bdf66fa1b2f955 avp_huds/pred ship ob.rif
+      357344    2207090cd22a96afec84ed01ef72ea05 avp_huds/pred_hud.rif
+      99012     735c0f33db055322ebf95363acc69119 avp_huds/predator.rif
+      542400    1800cd24226db14b36549b06175fb6e5 avp_huds/queen.rif
+      7820      16d2efb5095fec300dd60698ff445fb2 avp_huds/sentry.rif
+      14408     c09dbf413ea107bccce9b3b917a5d800 avp_huds/tongue.rif
+      495216    1a4fdffafb4678b8d0ca2537cc4ae689 avp_rifs/als-dm.rif
+      568548    8777d7f7bbfe7a87cc37e9b766be8bba avp_rifs/als-dm-coop.rif
+      2201056   b52af8fa3ec154a83ca8fbe71fa9a59d avp_rifs/area52.rif
+      376732    a054573e82728d0656eea4757f1077d3 avp_rifs/base.rif
+      240996    107a3fb48ebdb000ae652f4a6d0a9c72 avp_rifs/battle.rif
+      1534840   b94444bbc581d8aaf398ad07fdc425d3 avp_rifs/breakout.rif
+      971280    18d9dc2d979a99c410ddbd4ddf785b78 avp_rifs/breakout_p.rif
+      1203500   b761218c32e4f210aee42b7d40acde2c avp_rifs/caverns.rif
+      778864    3bf4871492c958c1915615b292390181 avp_rifs/caverns_a.rif
+      488572    fe6e7cb73750f18f0bfee097b229b6a4 avp_rifs/co-op_meat_factory.rif
+      418688    2dc68e92a8cf2c47a47dd8ff827e5abd avp_rifs/colony_c.rif
+      610736    b954a582c4976cbab95859d31fd210f7 avp_rifs/compound.rif
+      610556    02c770a1e88533d7156fac9cbaa7f624 avp_rifs/compoundcoop.rif
+      1485812   aa1a029da32eeffd3e30bb1291e6ad5d avp_rifs/derelict.rif
+      1424152   917cb15d9ffe404630544b0e41444316 avp_rifs/derelict_a.rif
+      843584    e102b1def6220aff18e57b0b9f6f6731 avp_rifs/e3demo.rif
+      639016    6720212a41d0c7e51b7e3c03fbc32e84 avp_rifs/e3demosp.rif
+      679064    ec7b75ca1730c8db5f239900c7c41fa3 avp_rifs/elevator.rif
+      688712    28403b2be75c24744aa3d0c3c3422fd7 avp_rifs/elevator_co-op.rif
+      1445664   e0919deb6a55778f65ff9b2ef0068944 avp_rifs/escape.rif
+      1493980   9e1fb4bcb05f2c640a95ba0ad494233b avp_rifs/escape_p.rif
+      1867520   a3d7902cdf78253d742818153241248c avp_rifs/fall.rif
+      1954156   d7af5d070fedb847ded66206c475546e avp_rifs/fall_m.rif
+      1375168   09c0510003892184d760b278c1da9476 avp_rifs/furyall.rif
+      1100128   4b9bb88e60a115136bcf66c4a56be2cb avp_rifs/furyall_a.rif
+      1429976   38865339152458110bee6c0e87b5d509 avp_rifs/genshd1.rif
+      890196    773c69733b063cff7da53d53e8de443a avp_rifs/hadleyshope.rif
+      887708    d95a1981e3ea6187160ae6c5ca6dffe8 avp_rifs/hadleyshope_coop.rif
+      347400    46f27e38c2f1e39f5b8af85d25f97d21 avp_rifs/hangar.rif
+      422540    aff965e71897a2efa2919096559a1f29 avp_rifs/hive.rif
+      431484    861a90530bb903bbd4daa1b25c484bed avp_rifs/hive_c.rif
+      1988464   2355ae72ef68960d881a2df1f7cdfbb5 avp_rifs/invasion.rif
+      2154900   e57cd3ba63064229b2b11a2f83014089 avp_rifs/invasion_a.rif
+      1960284   13372362090e5e52d40fae53bcb221a0 avp_rifs/invasion_p.rif
+      926640    a2942f0c76ca13ff05e72e059f4e8511 avp_rifs/jockey.rif
+      1008868   eb1064bdbfff5befba0148bd9136f263 avp_rifs/jockeycoop.rif
+      556736    55d8ff72d70c9d416509df7c5eca7ba6 avp_rifs/kens-co-op.rif
+      616416    283b3b88adfa848b8d6bfbb21bd50013 avp_rifs/lab14.rif
+      600144    7a391b85893f457c833643ce65970742 avp_rifs/lab14coop.rif
+      581344    2bb1a602ae00ff843f8cd671a3412b5b avp_rifs/leadworks.rif
+      584312    896bf46cd67a7c2a68f99ae5824c43ea avp_rifs/leadworks_coop.rif
+      1078048   ae6ff47adeb2fc7969591bc2e278ce93 avp_rifs/lockdown4.rif
+      504752    90078c255d306961836b7bf3a6ce026e avp_rifs/meat_factory.rif
+      1858376   b6c20145b51e9abc46939b1ea55aa986 avp_rifs/nost03.rif
+      2247540   2cc94c22cb23cd02c708a4c076ec324a avp_rifs/nost03_m.rif
+      623200    ee84b908593ebf05558b074a87611645 avp_rifs/nostromo.rif
+      653136    af556b4a5cf6c66695bdb07e6823d984 avp_rifs/nostromo_coop.rif
+      1463964   33fcb7fd8879c1a3af030830eb3540a3 avp_rifs/odobenus.rif
+      942484    8d70b915a2e0c276481dfda1c265f9f0 avp_rifs/office.rif
+      853900    620ea0cc73f516ed8adecbdff6f789ed avp_rifs/subway.rif
+      696696    63e4ef8b8f1a93b1c461b34350c8d217 avp_rifs/subwaycoop.rif
+      1247872   fe44c96e2f3a031f3a4374da4df445a5 avp_rifs/stat101.rif
+      1341740   205089ea581f03cc56d251ca31fc2df8 avp_rifs/stat101_m.rif
+      867456    ff47b9db187211920994f1dcd5ed5599 avp_rifs/statue.rif
+      1867316   d401b6f78170161623893d97ff59b53a avp_rifs/sulaco.rif
+      1788520   c4fd18fd7e27b734318c2a2e5e4475c3 avp_rifs/sulaco_a.rif
+      1878588   4d794c520a0ffbc597514d1b9eaf4593 avp_rifs/sulaco_p.rif
+      2424472   1302a03fb0dba9b45c76e55ea89683fe avp_rifs/temple.rif
+      2304820   b7a024ffd6f2b50b93338ba84996093d avp_rifs/temple_m.rif
+      2288936   8e4fe32448e5dbb9b0b571d126b81fba avp_rifs/temple_p.rif
+      275728    a5ceca52bd19098daa02fe8138ed29a4 avp_rifs/trapped.rif
+      2646784   ef7d4e3fd13fc5b4294e58033d582c65 avp_rifs/vaults.rif
+      2247304   ac4b4bdae7f6dd2e8e4a2be9e38a0092 avp_rifs/vaults_m.rif
+      6834      663211754e9f742cc66dd7b67d99d9ea fastfile/alienSound.dat
+      2933674   6c3818f03a987b99e28713289eb84556 fastfile/common.ffl
+      3819      8011119b8456329457f0872037b22243 fastfile/ffinfo.txt
+      7372      aa69bb3181234fabb025ea50c036a311 fastfile/marsound.dat
+      727       4fef41f3367e6b2325703f0d6bbbe578 fastfile/predSound.dat
+      422       25dc700a67228db461cadb914efee05e fastfile/queenSound.dat
+      609592    2142e48b243d71ed93c92f54d7b8a605 fastfile/snd10.ffl
+      964664    7d6efc94c1eac7cab969ab2cf4a8f0f8 fastfile/snd11.ffl
+      908692    993d75ed2eaa92db171437de90d0d021 fastfile/snd12.ffl
+      687248    27bd66d194e811d7a004e1143aff9cee fastfile/snd13.ffl
+      1125408   7c0694d9ac8d7fff5a71bf268f296610 fastfile/snd14.ffl
+      481816    d4e717f36d3244b67fc44375ca747eed fastfile/snd15.ffl
+      177288    9fecdd75362782f8cd695a9cbb716509 fastfile/snd16.ffl
+      1175264   1e3c73765ab4bf012f7a0c8835536d68 fastfile/snd17.ffl
+      446140    a36a92af0c981896496d2b1e2fa16d69 fastfile/snd18.ffl
+      239404    2cba77b90216cf238e8e67431c0c2509 fastfile/snd19.ffl
+      202796    6447697cc0bf026ceac07e58c8e6acb0 fastfile/snd2.ffl
+      1081532   5712e0d0f8d6dca2ecf12e154c2f3668 fastfile/snd20.ffl
+      354144    8648a5360ef375ab812fb5f1aa98deaa fastfile/snd21.ffl
+      603132    625d35cf9eabb987172ecd01385de5a8 fastfile/snd22.ffl
+      504124    e17a0b0135e47a3f0284f01b46e54ba4 fastfile/snd23.ffl
+      973016    f083983ecb863bdfd414c76a6dd0cc4c fastfile/snd24.ffl
+      1785244   9d342e0e05cf34d62ad19d92a336aa94 fastfile/snd25.ffl
+      1061264   b298641d60b39dfe1f20a331c8def4f4 fastfile/snd26.ffl
+      95868     fa5521d0c54c256931a6dfa1007b226d fastfile/snd27.ffl
+      1405596   4175b3f72363d0e90a84c8f87b098160 fastfile/snd28.ffl
+      894768    4814847b1ce58b97c510712089a96088 fastfile/snd29.ffl
+      753132    88f6cb4ebca040a39e33671b60eaeb95 fastfile/snd3.ffl
+      230656    417e358abaf2600c8c893bb7c83e6bfa fastfile/snd30.ffl
+      438836    53020a87d8e31c9c352411b6ef3d3327 fastfile/snd31.ffl
+      153252    4cb3a5e71ea6e75aa7dac3da93a47c0d fastfile/snd32.ffl
+      760052    82bfe46770fc10f2bb766bc833de5d8a fastfile/snd33.ffl
+      219044    2e0ceccebd393007c649f95972ae1217 fastfile/snd34.ffl
+      458844    f94bac7b5f8d412683282608bbacf87f fastfile/snd35.ffl
+      447808    60c6f42caba59a668b556fcd82c09110 fastfile/snd36.ffl
+      417664    5923b35cc4c85b4b00c683db2a967009 fastfile/snd37.ffl
+      336516    9707d7ec21860d27926b8ca1fea32511 fastfile/snd38.ffl
+      266692    6bab76db16787a6adb575f62482ec47a fastfile/snd39.ffl
+      305524    97a113d56b355912b32e05c69e0d10bf fastfile/snd4.ffl
+      572672    38234404a17fb33c44ad6f76e6bb4992 fastfile/snd40.ffl
+      135016    f1126f5b21b17b2f708a1cf7cf774e32 fastfile/snd41.ffl
+      724984    69205ccd483d62668f6d0c9f15024bc0 fastfile/snd42.ffl
+      66036     e35b56f2bd2172a6e17a1c251488f40e fastfile/snd43.ffl
+      336052    f76dfefe3a2b7ca675e71abcb8ee8771 fastfile/snd44.ffl
+      2586488   db700d990dcedb5a90dd33fedc443b6d fastfile/snd45.ffl
+      156284    c2f499f4b98c65c2c9307eb4d225503c fastfile/snd46.ffl
+      256432    a7d893d38d6b5532693124c3192ca199 fastfile/snd47.ffl
+      210136    30ee9a7447ea82744b35a32709e3433f fastfile/snd48.ffl
+      274184    0580d2915e8ef3c4bef5f6c59de94fbb fastfile/snd49.ffl
+      851628    e0dea9b8de9e1303ebd137d6a792c4d0 fastfile/snd5.ffl
+      166684    e13f9db8c08c8f055efc19945a078359 fastfile/snd50.ffl
+      198980    2d8b4e528d2d784c374ad5d17424708c fastfile/snd51.ffl
+      917924    5eb1c874e57349b79255f07786d77519 fastfile/snd6.ffl
+      60120     7abbdcd4cb9ec878eeec279ffce8eaa0 fastfile/snd7.ffl
+      459460    1ea6f5460788946c6eb5e117f31bd085 fastfile/snd8.ffl
+      1383848   7abc7189c778e2627a6d2288067be00b fastfile/snd9.ffl
+      375580    d9ecc8666917d167fc0f151287d3546a fastfile/tex1.ffl
+      553596    519858b7d238a587a85652192ec2468d fastfile/tex10.ffl
+      569572    c49461369e40c098ecb706ce7ae59495 fastfile/tex11.ffl
+      519940    117311a6e1c96fa8e6834071ec10c2c6 fastfile/tex12.ffl
+      378872    b8d2ce2970349d1e03c80a691f00b4c2 fastfile/tex13.ffl
+      532292    c67da430a9d2949dabbfecc8efac5d33 fastfile/tex14.ffl
+      501348    b4c10dfec3c73002ce2b0a38666fc171 fastfile/tex15.ffl
+      361560    0411c98c2db4c8bd9d67925b4924dbb3 fastfile/tex16.ffl
+      255040    2a1de9941e80dcdd6d252575189f26a8 fastfile/tex17.ffl
+      688240    15fbbc0ce657e597b960349930d2c2c8 fastfile/tex18.ffl
+      344512    4881d6cc9ee0adcd50b3392bab88523a fastfile/tex19.ffl
+      102136    655c23f494879ea826b6dadcd2669d1d fastfile/tex2.ffl
+      242320    7602a80deb49813c96e7e9c6804ba27d fastfile/tex20.ffl
+      17000     e4eb4c0f3269939a8d9c6cca413e95f0 fastfile/tex21.ffl
+      492692    ae0caf7209f457312c5333338cc7021c fastfile/tex22.ffl
+      242784    058930e377fa413fb5dcd2018d2ddee7 fastfile/tex23.ffl
+      1490984   a611dbc06035aefd1e38b6eaac80fab9 fastfile/tex24.ffl
+      550072    196b5eca90fcf921d18697ceec96565a fastfile/tex25.ffl
+      305700    b5bd750e210e7c82bc4c7010401df70a fastfile/tex26.ffl
+      327228    85cb0b4a083be8f87ab04fa76dbc6478 fastfile/tex27.ffl
+      513432    ec1949224ea3a2c104c9908d89c5f8f1 fastfile/tex28.ffl
+      533956    45abffc0107966677adfdd89cba9e18e fastfile/tex29.ffl
+      473452    feee0e06c91c88ca0f96aeaf1a724301 fastfile/tex3.ffl
+      516908    61d983086a4e5ad2e1d1685cb9b47aa2 fastfile/tex30.ffl
+      121116    80ecacc0282f6d917befd8328ee60272 fastfile/tex31.ffl
+      509568    21d2777d86e6a6ce0fb3f12c74cc978f fastfile/tex32.ffl
+      62356     5490df39f625c7d2f2d837645bc91822 fastfile/tex33.ffl
+      84460     c14eb4ce768a7cae4e474016320e09da fastfile/tex34.ffl
+      118356    28074571a4fc9804e612244775d6aefc fastfile/tex35.ffl
+      100028    788fadfef9603d1ba3ccb8c74f5ddaf9 fastfile/tex36.ffl
+      1249444   53fa29efc83880c9e56f26ab727b1c6e fastfile/tex37.ffl
+      250172    58c6103dd399bab9fd1554aa848916aa fastfile/tex38.ffl
+      224932    91cb7a34c64620c74cd2c3dcb8f02bb6 fastfile/tex39.ffl
+      515416    b0e9dbca444b38ddd5570ee94847071a fastfile/tex4.ffl
+      254076    77a28d333b39b33f08d87a5963b17aa9 fastfile/tex40.ffl
+      260148    778644485c113c023a638ab70789983d fastfile/tex41.ffl
+      260236    83b442ff98786f2cb033462dc2ef56f7 fastfile/tex42.ffl
+      289564    9fe624873f73f55a7af95ea6ecc804f6 fastfile/tex43.ffl
+      255764    188cca218e1dc4f43ebacbf7ee1cce47 fastfile/tex44.ffl
+      189180    8994489ef0c9fb825663ae603149c94b fastfile/tex45.ffl
+      268820    7b8a28452f37f9630b47c1d13cfa48d5 fastfile/tex46.ffl
+      190748    bd1a5f16278e8c204d653521726aee18 fastfile/tex47.ffl
+      309456    6456a8731e32824759a09860a0edf76a fastfile/tex48.ffl
+      86456     dbcb3bfeaaf85212b2ad27528f3697a2 fastfile/tex49.ffl
+      259444    77de24b3fd5d2904806d2adefe398d1e fastfile/tex5.ffl
+      66756     c396dd292505f01b264c398dd64bec16 fastfile/tex50.ffl
+      34596     655d729709ade2c7d10afeef349a441d fastfile/tex51.ffl
+      81772     7a6644197c44767ef920ee880f5b9631 fastfile/tex52.ffl
+      86540     7db4a4a3643eea4ad03b5b7532a0da28 fastfile/tex53.ffl
+      34600     1cafa7df826f33138eb535c249681106 fastfile/tex54.ffl
+      121048    ee6473804edb88692ac8d1e34782228d fastfile/tex55.ffl
+      17308     6a5504d9dc663a96ea6fc81426f827b5 fastfile/tex56.ffl
+      86480     a76b1a4f582e57933f9107f25fab43ed fastfile/tex57.ffl
+      17316     e9c4c5f233a71a39432765f084cd4c26 fastfile/tex58.ffl
+      484344    ffad911262fe7e8e6744e288aa3e62d9 fastfile/tex6.ffl
+      495972    a1ee192c4a44d5bdb6dc1fe290c9fa77 fastfile/tex7.ffl
+      155392    69c927deb5448b63a9c11186e8c29d3b fastfile/tex8.ffl
+      336332    156b6dcdc3b92a9d6c0cfdfbc2421b10 fastfile/tex9.ffl
+
+sha1sums: |
+  6a4001aa7c4c3198ec7d560f51995435af3a9a19 setup_avp_classic_20160330_(2149).exe
+  ef0e7a89cd27ab1661b768f3c990577778863b47 goggame-1207665883.ico
+  862aa7e2efe5eb09d495b1e5a21556d71b6f9e45 cd tracks.txt
+  5ef7617d480308dc17d80d519558b660f079ea19 credits.txt
+  460ef986225202a5dc83535e6052095b78eea83d credits.txt?dut
+  8dee5a17b2675fb969c1e8ca9fe29bf297138789 credits.txt?fra
+  bdd46e73f1579a029082edec0fe3437bd78ad950 credits.txt?ger
+  22b6c029a702de7026ab47120d6cb51f8328a774 credits.txt?spa
+  964d33ebade3dc77af7395216047de141350e0e4 language.txt
+  e723ad6cd35cd563ba8db0d580bd21fda9a469f6 language.txt?dut
+  577c0942bb75c0f52e8cd5def864dfdc37e84cae language.txt?fra
+  79d3c7ca533522475d90bb3ee736276758a6bf49 language.txt?ger
+  e3c2703cb2a8cc031e89dffda0cd3cca75540094 language.txt?spa
+  1eb39f268326782192775ec9d60ddb2a43daae3f FMVs/01 Marine Music 1.bik
+  669b31d6e94e07afe1888d473be25e4152f61ce0 FMVs/02 Colony.bik
+  a6060469463f27ba7ec136e911761daffb7861fb FMVs/03 Invasion.bik
+  1fe021aed9c0ddc575ac7865ca50b1cf2e151297 FMVs/04 Orbital.bik
+  703a63bde37a715c3fe172ed2eeca5e8fb9d2af0 FMVs/05 Tyrargo.bik
+  d9b88e4f70e2f0954e0ad227c6ebd196d1e35fb8 FMVs/06 Waterfall.bik
+  58c52e1433928b199faac06a8d93adc5e8dc9b57 FMVs/07 Area 52.bik
+  3f0c1a2d342cf043aa3eb319dda212e5ddb554d0 FMVs/08 Vaults.bik
+  ee706c63b5e40e19e0313dbb48069a63530595d6 FMVs/09 Fury 161.bik
+  0b3fd506f59d88a6738025f7b68d7a2a3b6a6d2f FMVs/10 Caverns.bik
+  cff41c7246eda6ce36e0f4b90088beecc5dc9061 FMVs/11 Ferarco.bik
+  96374ae8b70b421fbc830d8d0ef008b05dad98f6 FMVs/12 Temple.bik
+  faf07dc324beeff9e0f4ecd1e79369e4ec2c7fa6 FMVs/13 Gateway.bik
+  5968160ef403ce19ae8e171d90e9ad5c5032de35 FMVs/14 Escape.bik
+  57dd4829a6cd02c3159545edede0269c879f0b87 FMVs/15 Earthbound.bik
+  0728d8590013edfa28a00fcc20645233be2eebe1 FMVs/AlienIntro.bik
+  ebb1d092ff1a6db7f297b6f7d19971a3e34e09df FMVs/AlienOutro.bik
+  9cd3a3cbae7e6724e183a21d05a8770d0f870c34 FMVs/IntroSound.smk
+  cdf3cf07b914c0521cbbc57698b4c3810c0943ee FMVs/MarineIntro.bik
+  abcb321219bbd9c6f5ccd00a12793c53429d7411 FMVs/MarineOutro.bik
+  b217ecc8d91c45ca1a1dc9043f6b673336a50125 FMVs/Menubackground.bik
+  e8dc3fd655f3a396279fefcd82a55ad689f83928 FMVs/Message154.smk
+  f2d69e44ed341719bca02a9680ac615ab1e59107 FMVs/Message158.smk
+  07a335c9a5cee4145ef5977917ba93d4711cda93 FMVs/PredatorIntro.bik
+  55a4d6913b27c0fbf073d32c435763a59c7235ae FMVs/PredatorOutro.bik
+  7bf4b2ea8adb731593cf2feeba6eec76fc33eb21 FMVs/logos.bik
+  83ed9cc2267a10db806b5b05ea1f68e72ca38270 FMVs/message100.smk
+  0bf70e469370a118acec53f229e148d18b12f957 FMVs/message101.smk
+  67c9aa6a28595ec279f39a339a98c515b219f5a6 FMVs/message103.smk
+  77aa9072de4c1e7b6564867c906c2de78b2be4ec FMVs/message106.smk
+  de8939e446a5d7ea510e38930d4c827a1543ad71 FMVs/message108.smk
+  b7ce240ca99a17ff2da90c41cc7994cbf3349461 FMVs/message114.smk
+  a15304f824c5418327926ae00053f7f2560b058c FMVs/message120.smk
+  29d81d32e73e47d87b7e68949667377a1f38023f FMVs/message121.smk
+  e9f143cd738cd0e27b387a5e3a6a7a89157ad430 FMVs/message140.smk
+  17114219a6830019e8445e5b2af716a07c44555f FMVs/message141.smk
+  ecec50fe2557c023422eab25774e6cb4ecf3db81 FMVs/message142.smk
+  c494988f2492cc2710a3c57ad1bc2f3d5f73bd36 FMVs/message144.smk
+  122777a0e5fae7d83e47d31bca93e0d5098db2b9 FMVs/message145.smk
+  ff0c52844699658490f8cfbfd1dc298fb2b8c184 FMVs/message167.smk
+  4f1468c475fb760350812320099f45399404e95a FMVs/message168.smk
+  79d68a0774684ba6f87d6df24c929fcb10b909dc FMVs/message170.smk
+  041e833700475acfbba62ba2c8c5fd2b42fd18db FMVs/message201.smk
+  5284586ddd441d0bcd0f32ce03f601ae3c6b1bfb FMVs/message205.smk
+  2ca811acbd586f4e919ffd422c1b72df40ec6ebb FMVs/message211.smk
+  f5130381a4bf79e087484d6be4e7f4fd5cae0b6e FMVs/message213.smk
+  b1ebb137e9142811448efcfeaeed5240c999e14c FMVs/message214.smk
+  c697147fc23617b7f885c8e87d696349c90fb0f3 FMVs/message237.smk
+  91202b9f7d8c3794a0fde94112e03bb823f68599 FMVs/message238.smk
+  4c45cdddab31a04a0015ccf566e5951fe6415e7d FMVs/message239.smk
+  464d023cca5ae7b35a0b063878b2726fad3c3a5b FMVs/message25.smk
+  2808a6ab345c6e7bb934e91b68a1309aac290d02 FMVs/message254.smk
+  da29fbee7d04549a3192d29c0e562cfd8d4b5d2b FMVs/message257.smk
+  7c4299c53dd4e472184b7e3df6458ea45357ca6b FMVs/message261.smk
+  8adb65ff0354f45a64eec929aac3d16ae839b989 FMVs/message27.smk
+  52f5c38591b7668504e37ab31ac3d64e00e97500 FMVs/message28.smk
+  3c465fa20f95525c7fdc780c58d8bf94faa5d098 FMVs/message298.smk
+  6900a0f42fd448e669e6088d1de64a7d983aad36 FMVs/message299.smk
+  4df3ad25804455a270dc63ba4d67a6a3763aaf12 FMVs/message347.smk
+  2d5b06bc238bd1b025c3f9609e1b0bbfad8d5c57 FMVs/message348.smk
+  f490ff72253143b3f1895baeac764b9f899345de FMVs/message349.smk
+  4c04ddeaeb146f764cd2cf12eff8adc8178a65f9 FMVs/message35.smk
+  a178a2852c76055116d98069d29b157ea0ffb9b5 FMVs/message36.smk
+  bf714a91b542519a0c4aaf4af854060b64530f67 FMVs/message37.smk
+  4028673c6011bf4871e85fc1369315fbfbc4e128 FMVs/message385.smk
+  716417f30cf04cf9b45d07da7072f934ff59b6e4 FMVs/message386.smk
+  c95fce76b6a7ab1c16d72ad76935c800e98ba49d FMVs/message387.smk
+  3ae01c2c33c000c4602f62fe6461598c0bc45706 FMVs/message388.smk
+  c6cf70446ebd7dbed75d45093dc3fa862b16b951 FMVs/message414.smk
+  991ff92821623a63810b5dac116809a599b1b079 FMVs/message415.smk
+  041c870a14a3c4e8c6bd7acec5a199c4a50c9688 FMVs/message416.smk
+  c645c319482ec91181ab92d62b9357b497e73f0c FMVs/message47.smk
+  112d40aeda1ba802bb3db894818ab9e6768dcb0f FMVs/message50.smk
+  3aff8e7c2e9c097998b4982ef229ba9895dc0e3e FMVs/message55.smk
+  73da5ca31140f65b9d75c432812e4b42ce0ff5c1 FMVs/message64.smk
+  4ef2f471ade3ada5ecf8d3c93ee6a291e777524b FMVs/message67.smk
+  fcd039182bc26e6794ba7936dce14a779792af28 FMVs/message69.smk
+  5d41ae0b8fc6f77cb6549273367c6ae38dca99d6 avp_huds/alien.rif
+  60b84e5cfc4d65c9884e4a92be801c447e4036b6 avp_huds/alien_hud.rif
+  2131ac78bbd1cd7eb3017de5011c74db01421cf4 avp_huds/disk.rif
+  4defe3751fbfad3e8d0bf7fdf64aed71ef466a40 avp_huds/dropship.rif
+  e8ea26660e522d15265a64fb4302189a88fd20e3 avp_huds/hnpc_civvie.rif
+  38af23449ab2381738c099f32530f3ce2938cbe7 avp_huds/hnpc_xenoborg.rif
+  608f48baabc3d9c9f041b0e3394eda8588db6710 avp_huds/hnpcalien.rif
+  eb7aee9e8090305cb139148cf113af77dd3bb479 avp_huds/hnpchugger.rif
+  9068b37b8b81abe373569437d89343b5a651e088 avp_huds/hnpcmarine.rif
+  2090411e7b63d91d375b50d0eef8820c362c9959 avp_huds/hnpcpred_alien.rif
+  94a4b1ef330a578129b592c7932752b9a570410a avp_huds/hnpcpredator.rif
+  bcf660556c408e7c8a11ed56a84fb3a55454d037 avp_huds/hnpcpretorian.rif
+  215edc647b4eec7ba4adfbb73fb798ca8ffde0ae avp_huds/marine.rif
+  17b4e90d37f9c80540dacebd04d8e19b5d042311 avp_huds/marwep.rif
+  3a7d453737466bbfc61f1f3331d3064f448cf1f9 avp_huds/mdisk.rif
+  ad3034358567a664a347762df56a2a4b966feabc avp_huds/multip.rif
+  c8c6afeb63217af15376acd1af883aa0bfdc831f avp_huds/pred ship fury.rif
+  452172c0f687343e36bf85f3af275e6c1f6af86a avp_huds/pred ship ob.rif
+  3d7b7f89dcfa432bd14a18713c7b9305b8ff1bc9 avp_huds/pred_hud.rif
+  dcdb1345d1ca3198838960d19f035504c62ae629 avp_huds/predator.rif
+  733d7d5db124a0a7f3618e59baba7c42b3c7b225 avp_huds/queen.rif
+  2492eb69f6b8b5b610c693dba106c42f3ff8b4d6 avp_huds/sentry.rif
+  228605e197898c3a365b21c0dc2cbfda66df7480 avp_huds/tongue.rif
+  1fa403eecbab0129ca54c95bd00c93288ee00713 avp_rifs/als-dm.rif
+  5624ca0a7ad0386a87a603e9fb695b1276658f74 avp_rifs/als-dm-coop.rif
+  e2b08020bd91dd62c24ab672e417df33dd6a796b avp_rifs/area52.rif
+  35dd50e6cd8c6618b46e3374d949ec1a9529c1bb avp_rifs/base.rif
+  9e5309bb0f6a0076b15eac600ee545096247be2c avp_rifs/battle.rif
+  7043d6251ed65cf53568704203d214e628e66abb avp_rifs/breakout.rif
+  178e1ae6bf67b5db542526e025cab665db44f6db avp_rifs/breakout_p.rif
+  7a9b5f51ceda14617e813fb63b6a24523d10feaa avp_rifs/caverns.rif
+  fd149f9cd78d4937987d27991473029ae6a9f9aa avp_rifs/caverns_a.rif
+  252e135ba00239f1e75145ae0bbf05b4dc231684 avp_rifs/co-op_meat_factory.rif
+  25cb18513da241880104d1560bad9822d9be2818 avp_rifs/colony_c.rif
+  bab6b288efae2190b023dbca44d44fd42201311c avp_rifs/compound.rif
+  d22b51d17168ba0358afcffc18367bf3c893187c avp_rifs/compoundcoop.rif
+  4a7e57489db6b12ac28434e380f84b6f930d743b avp_rifs/derelict.rif
+  6448390db7967e688ad7fcb3269e5d2126c634fc avp_rifs/derelict_a.rif
+  b9f921f813099857aa942d0ec739b0ae1805e6ca avp_rifs/e3demo.rif
+  dd78b48eadcc2ed1842fed0058cf80253490766d avp_rifs/e3demosp.rif
+  7561d94ea033d48d6d5c9c21c2ebcbe13a3ce1a0 avp_rifs/elevator.rif
+  6b565bb1c1f881ac347ae80de0cbcea0485dde94 avp_rifs/elevator_co-op.rif
+  a49a1ff637b6852144deb35424ef3f27f602c68d avp_rifs/escape.rif
+  b0e6ff25ae3dfe18de39a9227a1a3bbfd473f649 avp_rifs/escape_p.rif
+  e0230da42208a38305410bfcac8af4831ba35a32 avp_rifs/fall.rif
+  8dac8bb715b91f13769a50174ffcbc3269188754 avp_rifs/fall_m.rif
+  4831f97937e1b6454e48a3ceb8cd59fb7ddf1799 avp_rifs/furyall.rif
+  192e76b54e69dd80e9f362a8666c9f27dc7c63e0 avp_rifs/furyall_a.rif
+  5264cb1f4a114bcb4046aca24d4bddb0751b339a avp_rifs/genshd1.rif
+  be10c9c6c521ded478f8b5fc1396e4859f34af3d avp_rifs/hadleyshope.rif
+  7885e5b72853d05b4d7968e1301de42da5b274c4 avp_rifs/hadleyshope_coop.rif
+  71adcdb594577863409b41b14bb00a7cab697bbe avp_rifs/hangar.rif
+  7d731f7e3b65285a185978cdaf5f91c3b36b30a3 avp_rifs/hive.rif
+  9e3e1aae198a14037f440df567cded2446b753e5 avp_rifs/hive_c.rif
+  c8eb83541085ba7510d22b2ae9f1082907867f1e avp_rifs/invasion.rif
+  c0938cdf4689d61f87f658fb8bc358c2484d9be3 avp_rifs/invasion_a.rif
+  3e8833ec6d3b73cf4d76d46e3ff4afa411cf01aa avp_rifs/invasion_p.rif
+  24adc6a576cc6bfd8c060421c200d82ad81b0865 avp_rifs/jockey.rif
+  d9fe9b546eb336d6d1a5428488eed7427ce14d84 avp_rifs/jockeycoop.rif
+  df73eb6ae8d91e642d6cefcf88213f4b00a04ae7 avp_rifs/kens-co-op.rif
+  24c96a92b5cb1705cc966c42956646da54fc0bb5 avp_rifs/lab14.rif
+  aeb10922118813c441288555c2a8ef1acb78adc0 avp_rifs/lab14coop.rif
+  f7a2ddc4e4b68b1bf1dbad42a1b44c70c510ed89 avp_rifs/leadworks.rif
+  bd72a4e263b1783da1b622bdbfa16113721e45fe avp_rifs/leadworks_coop.rif
+  995250aa561fb65953c6e60410200b655f92b37a avp_rifs/lockdown4.rif
+  e6738569d0386fecd5bbb0fb51279e6a0db76403 avp_rifs/meat_factory.rif
+  e2de418502c240a7fb1bbdb760b6eadf8e5c5b0a avp_rifs/nost03.rif
+  3d4fe2d82016cad83a5d6bd2e4608a6287ba2a6e avp_rifs/nost03_m.rif
+  3242082fb32b0870a1548bb138ff24c18c0ef1dd avp_rifs/nostromo.rif
+  c61dbc9e2527d54a7a8cc90c8b58fd84df0ea195 avp_rifs/nostromo_coop.rif
+  980732a354d951dd6c72ff5604861758077c7f09 avp_rifs/odobenus.rif
+  fa735c611caf2c34ae72541bd78be042b012fcd5 avp_rifs/office.rif
+  2c6d14d4a196b576b70ea45cea54ff504354e36d avp_rifs/subway.rif
+  352c164251063cae6df55b95ff99c23af361bd6b avp_rifs/subwaycoop.rif
+  5228f2d6261a89cd9b59d05a20b68c019f96ca33 avp_rifs/stat101.rif
+  dbfd07ff950a8f9af86c3b77f217629df8f5e6b3 avp_rifs/stat101_m.rif
+  fd7e21f8b31f659b119c4c99279de1489ac920d0 avp_rifs/statue.rif
+  b9782ca10e4b79a7695f0ff14987c1fb386ef15f avp_rifs/sulaco.rif
+  940bfc04961dff7675431ed82cf745255c6ad247 avp_rifs/sulaco_a.rif
+  28722bb7863c7c61e97efba7704c90eb4c1099ea avp_rifs/sulaco_p.rif
+  975848e1bec305eced2e493a76159957ac696326 avp_rifs/temple.rif
+  9d31d11edb75c31bf2f1be8c5233751fd939c0a5 avp_rifs/temple_m.rif
+  615c22752ac1e0e7a4971a2659eeb5fccc620fd5 avp_rifs/temple_p.rif
+  f5d0173a7abc3b487c754db16c39f6ed70e2617d avp_rifs/trapped.rif
+  b5d9175f6c714b01e9dc92665cd010bbfa61da09 avp_rifs/vaults.rif
+  8b36de1d900a791327ae0148b5c0057434b5d209 avp_rifs/vaults_m.rif
+  47100b33c851980a9e212bc726b05ba5bd73d13f fastfile/alienSound.dat
+  5748a3d51aa7e1aaabf3b9418a99943df554603b fastfile/common.ffl
+  f82b958ecdad97af509b6d8f1ed5f5900386f739 fastfile/ffinfo.txt
+  24b91a349898f2e3cadd3f50f4b2b5b461a05db7 fastfile/marsound.dat
+  f311a744e3b915f9e554c2e9ba2e8b72bf83547d fastfile/predSound.dat
+  baa2cb72601081c1de36396c1ecf41c85f275c45 fastfile/queenSound.dat
+  2731b820c81f30767eb973c70f63ae4de50b8b44 fastfile/snd10.ffl
+  f7d8d9b7df457b13c5fca3d0ea9ec6b48cfa146e fastfile/snd11.ffl
+  4066a9bf53f23b67f5b4b7bdc409b79d877ea9b5 fastfile/snd12.ffl
+  8b63b69dde9e6f996c8fc93ead32f8c79a288dae fastfile/snd13.ffl
+  62365b687c02e034757418a53692379ae1351aae fastfile/snd14.ffl
+  cfbb157f717d7c08c58256489132ed4d181c27b4 fastfile/snd15.ffl
+  71513b2bb48f607a5e8a9c9eb62d18416c5274e7 fastfile/snd16.ffl
+  23e6d615dca29e12f5ef38a8350e446f7d4e1689 fastfile/snd17.ffl
+  7918e91e85919aa9b94c6b61379aa7caa8b87cf9 fastfile/snd18.ffl
+  def60820db5c04f2bce07d4a550ecbb984ed10e6 fastfile/snd19.ffl
+  e884b9f269dbb3fce2668ff02180efd5adf8c191 fastfile/snd2.ffl
+  f5c854028fa6a063ec51446a0755d7b703143989 fastfile/snd20.ffl
+  0c994ad75991242d181bcbdb7943f80fc78832b9 fastfile/snd21.ffl
+  d13c18c915cdd01de585d26fd19caf2bafa79714 fastfile/snd22.ffl
+  4e1d5f134826f1cb35390f837978173c4aa1742c fastfile/snd23.ffl
+  aa3f3d2882103af1c94c7545ff64fbf1987f539a fastfile/snd24.ffl
+  2fafbd514e7768fdab922b46972aa9dc975d8e50 fastfile/snd25.ffl
+  27e8ffaac047797923d382b9bd251f5f61105eca fastfile/snd26.ffl
+  1eb459501e929d6748052c8120b83288083bf3ae fastfile/snd27.ffl
+  df1e50a5a062a65d427a0d47ffec8315a4e81e5c fastfile/snd28.ffl
+  505e2854546ae9eb0fb0dd31e13dd82768038967 fastfile/snd29.ffl
+  daaf93fdbb8503bbe049d6bc16e103dd2c14ad96 fastfile/snd3.ffl
+  024bbbfb387d5efb9e5fe8ec308299fbea012893 fastfile/snd30.ffl
+  7f6e7d3a5e3fafd2a48147a86ede5513eba1e4dc fastfile/snd31.ffl
+  e38747f567d7753312ff6bcd2c140ab1c698b1ba fastfile/snd32.ffl
+  23e575eec27ca6e62ed7b4aeb33769cfb68b9e20 fastfile/snd33.ffl
+  f868356b4efd1606872ba8b5870eb9732e74ba9b fastfile/snd34.ffl
+  257a56c320c81b9233a4ffcca683a9ac67d4c968 fastfile/snd35.ffl
+  dd6ee5ea2ccb3f8a94ece638456c1dbc337be548 fastfile/snd36.ffl
+  3eac4c851c71c972ef89887def9278a76f95b79f fastfile/snd37.ffl
+  2dd25c4a4ebc60d4e4eec1010fcc4ccf6657889c fastfile/snd38.ffl
+  ecce5553fab2414b6fb903d85de8b9fecfa3b2a2 fastfile/snd39.ffl
+  3db6d628c3557edd94cb442e27b5c17788fefb96 fastfile/snd4.ffl
+  978871ba92c880ef6febff04b78af669e7065a19 fastfile/snd40.ffl
+  685fade22f1bd941c64e6f47501040f578d4b094 fastfile/snd41.ffl
+  20254551da2007e47e52980f1696130a0597a5f9 fastfile/snd42.ffl
+  7fe22cb53c813689613ed4a495760ca15270b8b1 fastfile/snd43.ffl
+  ddc8fdf6551ce4fcb3b7d80dd46a4bf6a97a54c5 fastfile/snd44.ffl
+  eac9144d848466b0c391558bb8b28498d300acff fastfile/snd45.ffl
+  0be18bf2b3f8561fdbf564917e319773bf25ed9f fastfile/snd46.ffl
+  ebafc1cf8c90a195b2312bb04e780daa6435056d fastfile/snd47.ffl
+  0283e01fe8a3e444c60b4142349f5b2c9fb4f7d8 fastfile/snd48.ffl
+  66392b821f1be7cdfdb633dce3ec778bf19f6a27 fastfile/snd49.ffl
+  0def75196a02e33a03348b203565fb649b661469 fastfile/snd5.ffl
+  ff7d80d5215a0475cbf770d6bf02b9f2da117fdf fastfile/snd50.ffl
+  7cfabeb746bc0eeef606397585be0c468a3fadc1 fastfile/snd51.ffl
+  edbe3a547d47c0f50f3522c002e1479398773593 fastfile/snd6.ffl
+  2931495e32988cee8b2548bdaf15f84ec6addee8 fastfile/snd7.ffl
+  0e4e2f1cc32de0d6292cbee47030e27069bedd9d fastfile/snd8.ffl
+  a903cf99701b8af44b7e931973a80c14ed4393f0 fastfile/snd9.ffl
+  73bca65815af8559e0ee810c793d9bd14c2dd382 fastfile/tex1.ffl
+  c36b1c352f60c5e5d24fe4aa1dc69eb571c3e6cf fastfile/tex10.ffl
+  b902d2bd5a1462417aab0bb394e49ffe3e7d03d7 fastfile/tex11.ffl
+  f298308fc4dcd220cbf11a6f248269b6abf1d374 fastfile/tex12.ffl
+  23e2e973c895a8cb69572f9759cbc3ee190ff65f fastfile/tex13.ffl
+  6bd10e04043b4425770e372a008ded41dc898ff7 fastfile/tex14.ffl
+  3f43272fcf1fcabf1e86d1fe1df45cbaad789d91 fastfile/tex15.ffl
+  0f98a23429f782503d2b50c04ba53bb959638f32 fastfile/tex16.ffl
+  98d2eb45405b13d4149ba37558432d129f5b51b2 fastfile/tex17.ffl
+  90a54bdfe6d3311e57f070111c66b80f2667052f fastfile/tex18.ffl
+  a0ccbe6815104310359eedda5993ed5e83c29731 fastfile/tex19.ffl
+  f721769e223a32e2395f59f0bbef97224b4fdc9f fastfile/tex2.ffl
+  a90e66cd9351f0abf23c0c327eda0fe9396d3dfe fastfile/tex20.ffl
+  5361dc5ed971493ac72ae4853f97777df3e78376 fastfile/tex21.ffl
+  aa61cbffb30be8063d63a104b13a231e9fc547ef fastfile/tex22.ffl
+  8bd9c773953fa42234fd87c8756805eb0c17948b fastfile/tex23.ffl
+  bbf9fa0af98db9dbd785c490d7f4c310d6d2ca64 fastfile/tex24.ffl
+  c02f221ce8872a6ac3630d0cd742dd7cde8de00e fastfile/tex25.ffl
+  9943a5e96852b4404fc9a26d14b65b4f0c7fe8ff fastfile/tex26.ffl
+  41cbc7a8afdb2805752aeb56574e0b918b14dce7 fastfile/tex27.ffl
+  912fe45cad883be46f49e6995c536beadb3b205a fastfile/tex28.ffl
+  cd63cbaccd7212e0bc00efc6d05c1d819c744dc2 fastfile/tex29.ffl
+  a96dc6797cf5c6fd10abfa12d47a97b20a6c714c fastfile/tex3.ffl
+  0e0f7db89a876e2251508740560ccab38afaa6f1 fastfile/tex30.ffl
+  eb66210a27880ebc7a5695c6836661af751469c0 fastfile/tex31.ffl
+  d1cea178d023aec10826cbea5c1664a2cd51e51e fastfile/tex32.ffl
+  5d3dcdedd76e465d2b8968fa996e7e80c6e768ae fastfile/tex33.ffl
+  bb72b8f78a3219974c7c67ba42a7bd3ae9daa30b fastfile/tex34.ffl
+  ae3f69c34fcca2a2eb40db2e6e51db19ddae72fe fastfile/tex35.ffl
+  1b63e4bfa142dc47194193ac4072ffe2dae12cc7 fastfile/tex36.ffl
+  5ba166c546a52a73e61819d1f1a6b5cef4326f97 fastfile/tex37.ffl
+  161635af4cf7f96ef4b6a8943ff7f889da77b6fc fastfile/tex38.ffl
+  0e58b136ef5b58ed1ffa88bcea38fc658862c9a2 fastfile/tex39.ffl
+  487f1d3e3538d9fa22afb6bb52a0f1a1e6480350 fastfile/tex4.ffl
+  316133fd0d64ce434d48e99a168e32b3e4be4f6b fastfile/tex40.ffl
+  858fcb0169f72f8a7c0da6687e521ba879963071 fastfile/tex41.ffl
+  dfee8cbbdabf376dda91ac8a59ad5f4a5c034f77 fastfile/tex42.ffl
+  7c6137f274ccb6599b6641e57fd00e7b07cdb553 fastfile/tex43.ffl
+  1eeb718a98d59c37103b8727bd9e35775595987a fastfile/tex44.ffl
+  9d5d492d887fb5b075dc27237d3a50f0f3e1af2a fastfile/tex45.ffl
+  80db97836ee1a4781ffa55e87ccd0e41b5c44344 fastfile/tex46.ffl
+  4b4f0da067a418aa25d6559c8c6e61a24df4b448 fastfile/tex47.ffl
+  f30a64205ffb6df619b2a91eb14d6f3ceb3c3a58 fastfile/tex48.ffl
+  9a834b716d84689c880f58c35d0f5533d31892f7 fastfile/tex49.ffl
+  870cd6530b694f7b1916fe50ca180244197e2041 fastfile/tex5.ffl
+  1cad81db2e408317b4aaebed1d89c56fe8aba6e3 fastfile/tex50.ffl
+  e9916a8b4d68323faeda5a16d470a4c519dc6915 fastfile/tex51.ffl
+  2d971d897ebbabd20c5dbc8c92cfe7f569839203 fastfile/tex52.ffl
+  bd272cda1cef003ce1837bd4f7a1ae76cadfd93c fastfile/tex53.ffl
+  a1e378873c8f8e309d85c3e3d1e9851b9c9292d0 fastfile/tex54.ffl
+  6cabc79b2c3ae2a8bd44b4d7a4ed117463a3b7bb fastfile/tex55.ffl
+  0c613d452d3e4dbd4278e9e673503e7d0b657650 fastfile/tex56.ffl
+  aa073db9293745b12575d7b308712f75a0974ff9 fastfile/tex57.ffl
+  e0a56e64a556d2a0d54acad403cf87d1ff15eaaf fastfile/tex58.ffl
+  f4f9e023778a54b7521beb178b2a062cb010c285 fastfile/tex6.ffl
+  7f3c228162bdd97b5e6f6a88d432330450396ef9 fastfile/tex7.ffl
+  53abb5d2d963fd6c56e35f7866eaeadc2ecc509c fastfile/tex8.ffl
+  9fdba7bd868dc364509f43f6b4fd205959c16e8a fastfile/tex9.ffl
+sha256sums: |
+  4cd5abb84eded762baae46ac4c3e65fe5ca59a906315096aef9f895aaa7aeaec setup_avp_classic_20160330_(2149).exe
+  7eec4fe25b167557126d88034ff491ef8a934c675672ac53f5bd36fc0a07df0c goggame-1207665883.ico
+  df316c96dc9cae79c7dca91f6ce5adf667b495b08cccd94a7fba1b0e1f25a6e1 cd tracks.txt
+  42a638d0fb0dbf1af4c1080f11c87024fce3f2b5be90760af3b75b6e05732f82 language.txt
+  b8f7ca71beaae8eedae7ec45359c17c411bd71e59cb654c816ff85c25fb26d58 credits.txt
+  7db024c5bc055a85cc340edb7d16db221beb0b16a3e6807bd0ad7cc621e0f99c credits.txt?dut
+  875d453fbb8aa2531de0a55e6466407da47c91db1fccca4948f24b93e0fcaba5 credits.txt?fra
+  8135dfeed47d818c6225252f1b4776894a5e4f9d4aa29e71ae17ca29a1c3c0fa credits.txt?ger
+  93b6edeb6b4154ac59d7dd0e4cb3a919066f3a5cf1fd26bf874290b3777c82bd credits.txt?spa
+  aefb41ac2d575dc7192d3038c9c85c40fa0dc97495d9fbf76f515b905234fdbb language.txt?dut
+  950e087dbebfd8165e557b46552d0ec81d3b426bcccece6504637a3007ebc4cc language.txt?fra
+  be17c0f2278789075153ee1655ea60ead924eaae56e83f77e8417809a72af13e language.txt?ger
+  9524498d458438e7699e8d9a86130fa620eaa6f30134f3cc1435f15567efc1b1 language.txt?spa
+  4cbb52d27af16e47b463a6015feeea67f3c40403aff6dcc1ae44a1e668130b79 FMVs/01 Marine Music 1.bik
+  47a41a6f43dd3af0a35240c098248e451fa24525632ed485994ebf5dd41f0021 FMVs/02 Colony.bik
+  2c6be5ffdff22a8c10f26d531cb7a6951488d0be5de273137f02f41bba4c0dd0 FMVs/03 Invasion.bik
+  05333aacec3a23853f0159b10c1a04d522f7977ce4541921da355667dfeaaf3e FMVs/04 Orbital.bik
+  234e45440a24061b6afc8f75ca02911f5b7b734b0e05fc81034db98582b857de FMVs/05 Tyrargo.bik
+  a0b55dbd58dfc010db48b1471f840a946c7f7a8ea868cbc4fcc7b4ec89bc8516 FMVs/06 Waterfall.bik
+  2e502acd8c96db725c129ae15d21bcc5cbbe9ababdbaa2fec3d0f6c922101eb6 FMVs/07 Area 52.bik
+  17319c8bc820ba3fb48658e3057152caac493abbd46976713b42f551c548c19a FMVs/08 Vaults.bik
+  c03b1e02516eddbbdda91050663713fd7500359c8445fa59ef890d3ffd99d9dd FMVs/09 Fury 161.bik
+  0f956ad715d589a15a8a9583a3fc042dc0eac2323c1368a0421ee1306834f6f7 FMVs/10 Caverns.bik
+  587ec698c9c95d716a2e8a5511ac1adbade2c7bde0b83be17f2f1dfb7b47573d FMVs/11 Ferarco.bik
+  239c37dcf23678782e7fbbb4579a317d4765d2e4af535c56ddf59c7b9a21c0fc FMVs/12 Temple.bik
+  c2f902783a6316a37256913c0c21d883da57530221256fedc26951efc47b72db FMVs/13 Gateway.bik
+  e6f1a5ac2dffa683c8165f94f02966aeeea628d0e556773ce5ccde08b33b34fa FMVs/14 Escape.bik
+  a4f31797a80ab7233e484d5c8b41d2f6c030ffbbc4cbec158f880610e6d694d2 FMVs/15 Earthbound.bik
+  1cbbec4fae07abdfd25c2671101c26c8f35c94000ca02cc314957017567df0a9 FMVs/AlienIntro.bik
+  48d24c5dfca6025200d860b0f0ef2f3ca161badc5c108803e50ddd936c54229a FMVs/AlienOutro.bik
+  30593e809b9b7f37db75ccf43f9d44c8461781c085ad4865c9b3c218658210bb FMVs/IntroSound.smk
+  ffeacfa6a1882b375df8e9b6693afe7e75cc1a9242ed88892785c96d6e0d0277 FMVs/MarineIntro.bik
+  eaabc12d7ceb2dc9f8a885ecc984b1f81826cacb3ae16398369f715ccdf54eee FMVs/MarineOutro.bik
+  c709303db9e9b54f42891d5a8b98810b1aeaa708319d82840bcec95f8370bf9a FMVs/Menubackground.bik
+  82aaf33f31a22f413511a14fc368b04db8938f4f579342caf67f303cee21bedc FMVs/Message154.smk
+  216274011a26b982ff9a7ff440615bf3d1b9d99f22b99f84b0adf1ed3f4e47d7 FMVs/Message158.smk
+  9369acb9685df764b34ca3ae952407be6722f3a4ff9c339e8f025c1484f90c9c FMVs/PredatorIntro.bik
+  e771f1712b1453d48b28d88c1624eb753123a88e4fa6b126044f76a4f4c1f159 FMVs/PredatorOutro.bik
+  66d4c49486110ed4047f263af1fc6c9a1751f956645fc5efb82cbef5efd058a3 FMVs/logos.bik
+  43ec38ea658dcef0e0ed136c8f9d0d2667806615381c1c0c0279cac7b82af8b2 FMVs/message100.smk
+  8846fbd310f59709abd99d5b48f474fc2b7aa784a136bd4c94cc7ae79cb93945 FMVs/message101.smk
+  9e556655acc67843b3dd5de79399507c714acd39d51f55f3f1b783253fa9c7cd FMVs/message103.smk
+  686d20e93dd3ff22dacb6da7f0decb684698a6b9649fdb8afd3104cc356adfe9 FMVs/message106.smk
+  8e8de4719c3619b7f221f0db592b15347e60fdfc245d2806a756df84d3d91cd5 FMVs/message108.smk
+  78a9b0ea7677428dd6a527b52b1965d80b95ea3a1de499757eb34fb69a3e9672 FMVs/message114.smk
+  3886974437bf68f6d2a4fb4837e0decc3ac365555a08212a90f5fd50343fe995 FMVs/message120.smk
+  ddaf86f3fdb73dae753acbb9274c8f969bdf4411c8d8260bcf379ba919f99f59 FMVs/message121.smk
+  d1595c0ca24f739542d505c376d3d3c4150b926ae0e75fe017e84ef7d9221c29 FMVs/message140.smk
+  5e710fe76e25e9a1145fc3cb1a51ab07e7b9a991021243c5e059b5cb50fcf396 FMVs/message141.smk
+  5858b18e69dbc40f384b7a18dedfd87da34abf6519af11d94f2ed8df52e6dfdb FMVs/message142.smk
+  8174a25e16b2c0c075ad8db1f708312ec29824790db18843d2a1afbd94d07e8b FMVs/message144.smk
+  c6d037873de02b98122302921915341a407ef486c1d970154f97a9e75d2bbeba FMVs/message145.smk
+  3a08c28be7fad6f241bb3cc694dd2047ae88737bc57949a3f34c37cb3011d240 FMVs/message167.smk
+  8c8fb0940a7883ebd32e92a4e5a0d488a60866dbf098219487dc114612e8e389 FMVs/message168.smk
+  94fe0c9b3fb7f437670de43dfba53b6425814e44e87b527dc9bcc50455d941fd FMVs/message170.smk
+  6a0b3735a4e8cd694c6d3ee4b53841ca19edd595a867be6d594a9ab091657fc3 FMVs/message201.smk
+  45e441c7249d584b03d1573cfbbf42b56d39f0e2517e98cff9058dbb11ba1599 FMVs/message205.smk
+  abcc1ebc9b440729897bdcaccdd21c6ffa2eb8b29f42362bf383af598c8ef9f4 FMVs/message211.smk
+  cc69e2a9608f78fde0dd075b9a8db070acea84740f78271430fc4a6f7497bd54 FMVs/message213.smk
+  5e31791e5ac288f86db3066e5a0aba47db1364d644d1aaed9a8b6f675c4b66bb FMVs/message214.smk
+  3c1658850cc0b99b05312f41528249bfe9a62e4363f3a9bb03bfde2abac60798 FMVs/message237.smk
+  f9270857dc1c5c6e5a69640cd03c30fa40cea1f44c2850787c9a44f3d5c1e817 FMVs/message238.smk
+  836ce2481ef738fdba64a496245ca4ae62a7ffdc1f15c99a8d24ce6d0cc1f1c3 FMVs/message239.smk
+  160316c298b94723210cd0614039f6c3991fcd4048ba018f884074cf27495a55 FMVs/message25.smk
+  d122797f0aa728f606ab3c19c09b922bf6a34aea4695664db3a6dadc5f6040cd FMVs/message254.smk
+  1e3a339f20d90b02ce0e54cc99779ea4a5890dc83e487043ffda72ba0b939dad FMVs/message257.smk
+  e64441960870262bf1cb748257edda097d77075ef85337e44aafcf273f959b29 FMVs/message261.smk
+  790b7773311936776f72e1c364dc86f49c14014d8e445c74f1128fb97c83f41b FMVs/message27.smk
+  f8fe08884251612072676fc84a95fc76afa5365c30dbab16678146824b9c25ef FMVs/message28.smk
+  d59aabf067e2b5fdd5d912412a66ce4e383f04f5da63f404ac0545920cbe9e8d FMVs/message298.smk
+  06772a93f7c36f4514332673d1269a17aa1f89603933083a97f51523d683f1b6 FMVs/message299.smk
+  cd052968374b7790c6c4d1aa84969e86ecd5e6573372bea14df8e0afbd694c5e FMVs/message347.smk
+  5087af5b4ddaac939ef696ed5d0c54637e91bda78ae7ec0622f2e57f141c6282 FMVs/message348.smk
+  56bb846487c688c7697b1b467875d71ba0b153a7ad7f414778514904242b35c4 FMVs/message349.smk
+  6cb9f94096499a4118658b5378049f891fffebc07aa156d46d839e251fc95660 FMVs/message35.smk
+  4627e26b9f0b17f7ebcd24f117ec7d7cfc015b4174a93e6bb2bc4b765f9f9c6a FMVs/message36.smk
+  454d72b0eda6be428a752b52a9fba27eac10319372fd270c9156001e3c7bfeaf FMVs/message37.smk
+  598020edff2a2dfc4f440eb93a88d4535b42a958f7db2fde14a3fe86dc75fe0c FMVs/message385.smk
+  fea71076e71d61bd493af6f0a499b786e1f7ddfb9bdfdc26572cd0ac0448d270 FMVs/message386.smk
+  87994f7aa4677ef0e026250a03880456ba0f50f10d08ef2833ed639912fc161f FMVs/message387.smk
+  1c289ceb62e818f12c48f3ed87db319e01b4a05aa60e1445d0a1bcb8c1a66da5 FMVs/message388.smk
+  c8b3a56c71b9bede0e2881a3d92bc671befca4ea2cb55b3dc847c10ced0ec055 FMVs/message414.smk
+  56439122507b79ec8e5698237b9e6c429bba47e1e531c327d8b355e5a88bc843 FMVs/message415.smk
+  7570b74a71d6ea3a3e562fe65b4ca4290f3406064ee6706e87d97b5cc212e25c FMVs/message416.smk
+  30d09f092490a9781635c6c8b164822d4719753a72706d5419dfd996547b6802 FMVs/message47.smk
+  6218ee68d0cc1339f99b6782164d963372d5e25a975682e71256a71ae44015c8 FMVs/message50.smk
+  8340b4f044779c97cea15f69ca14d3e146eb8536cbbe37e93df06580a1d2bbd6 FMVs/message55.smk
+  1ab51279ee603ab9397d793ed0da0d527fcae8dc3fc8701109e4903890585a59 FMVs/message64.smk
+  4d8540401f3661c42828a401bf2ee45c1fee1e80f611fc76028391ae63e2fa61 FMVs/message67.smk
+  e23bae9fabbf4e996c4e08d2fef24e57ba2f7b2c8e4f4e2a9cc4d8395aa63d3c FMVs/message69.smk
+  7b86730facf8f06340a84b1b849dc16fd908f57248af03d40ee021ab9b042c5f avp_huds/alien.rif
+  528993283dc4e78a3e50c63ff4c6886c94247694ef0a10c63333cdccba2b0dee avp_huds/alien_hud.rif
+  ad3307bae4b4a7fdc33f9e8df56e20154bf9691f60913e6187e2f198d33f774f avp_huds/disk.rif
+  fdc539c81b4cc75ff0faea910ea192dc750b2b818708ca5efb63f39ff03db0b8 avp_huds/dropship.rif
+  88c0652cc121744cf10eb35243010df415112b88c177fb0955e49aa5af5447bb avp_huds/hnpc_civvie.rif
+  40bb07af3ac909060ba68aff87fc38c3121e116ff1e868057565535632dde35e avp_huds/hnpc_xenoborg.rif
+  60e9e0f9a898aeaee217a5462846c732a040a002444445add516f6b1645ac4f8 avp_huds/hnpcalien.rif
+  528df35bcfc5827710399588a20eaf14aeedada734debd54dbc8ee41464ede88 avp_huds/hnpchugger.rif
+  ccef5877df8f73423598bb79329b0c03b3fcbc23f2a06a07bd99eeb408c6617c avp_huds/hnpcmarine.rif
+  20e20cda9c824805a97d38d8ea43213a2ef7be782e384003f8840d3844d094d8 avp_huds/hnpcpred_alien.rif
+  2c0a6bebb23358f89a33beebc3d12a3b7c30d44e92ecfc871fc9cc34d037549f avp_huds/hnpcpredator.rif
+  b6389d30ad78eac72640246a156e6ca6ed222ad548cdffc2c84bb3a8d1126755 avp_huds/hnpcpretorian.rif
+  0bf1ed248c340d3384c47e0b92aaa30eea8fbb875c09832d444bf777d52c91a5 avp_huds/marine.rif
+  8de4bc9d6c9ca35f3260d042c5befaac341781f421dbf76f55833d64126a0f4e avp_huds/marwep.rif
+  a369eb9068b6822c5070808bf10f306deceac0974b60dc544f24ae62a2a2644e avp_huds/mdisk.rif
+  fbc87bb1f2fd355e421b136e513bd4b91463adb5f62f21fcf686d59bdacfe5e4 avp_huds/multip.rif
+  fbc77b953dcb53bee46391ae53c337a83fd3ee44c114c743c50996034f7fbff9 avp_huds/pred ship fury.rif
+  1812fc69ea6cc5f3df1308f7e714ad87cbd3322bc603ef6d3f06042c484365c1 avp_huds/pred ship ob.rif
+  efa17f5661ae172d0c5728564c323de1f69e0958c5d03e592f314586fddf6548 avp_huds/pred_hud.rif
+  d001fe275289c29b25bcef0d5871bbdd84ccd239ea9d900a65ae28318f1d236b avp_huds/predator.rif
+  00fc3cef0cada3d59a28e661c4136953a2b12aef45ea253d4b8a75dff48ca6dc avp_huds/queen.rif
+  e9c19f94cdb8953d1f177cf7eb8a1a3a322df36725c6cb94ff12542884d1c95a avp_huds/sentry.rif
+  9bd0027b6a8479b33d8a5db2fef4de4a6927281d309ef8bb792532c2040db568 avp_huds/tongue.rif
+  93d78444fa1fa904847fe37ddd467f9451072ba6f1011517851fe795e8fe0640 avp_rifs/als-dm.rif
+  86c72a0cf3fd994530adae98abf8086d2ad36a1c390bb8e4318cac2dd86d5a00 avp_rifs/als-dm-coop.rif
+  160fe765bcb32d0b296de8650b96f13b61f11126a8a359ac4b82df9046bcbfcc avp_rifs/area52.rif
+  772247586af67f32e2e709064a2aae5a698af1c7f1cc269f4ce09d0631620913 avp_rifs/base.rif
+  9feca2421cff447a3317e005583a4a381dd4b9a3c7268173355574c08f19724d avp_rifs/battle.rif
+  74c9522d0e47919e52f862db41f6c72bdc5c8e45a4c775f83dc9047cb6643f6b avp_rifs/breakout.rif
+  42ab04e04ec108d0781e88ad4913b05086d9ba58a7701bad4ff9261a53a6864c avp_rifs/breakout_p.rif
+  627cac0592b6b9bb92196df0ba25b988ac64f7862e92b68dcfa86deabc2bc86b avp_rifs/caverns.rif
+  6ae033df19f5d9298222396e1bc1a0448daada879a559003497c1afe0f04c174 avp_rifs/caverns_a.rif
+  a5256b9ac709fb18f6374ba991bb18e077b7fc31c0e1f5ffff368c1106357376 avp_rifs/co-op_meat_factory.rif
+  f1919cadbf7217bd54c58ca9634cca6220e313c67a1cdc3b91018a80096b313b avp_rifs/colony_c.rif
+  c80df7dc9245e3579d3f43f80b82267dd8ab82bf1c9acf07a3cd4116f9cf7efc avp_rifs/compound.rif
+  1fdc7b3b9156a66b17a7d74b6e90f43f473eeb03b500e4a761c5b5b3b6341fa9 avp_rifs/compoundcoop.rif
+  c4866febe73d3f54f1b8ff135220dcf20340a8fab7d302473b2ef279fab72b00 avp_rifs/derelict.rif
+  4d51bcd7666aa92657daed4e9b8abca942fae1a30bd91ed832b2c2524d6dde96 avp_rifs/derelict_a.rif
+  a2b0a34d6ab111960a52ee7ebca021d4b10ddd3883ca71df18c5957b87b3f4dd avp_rifs/e3demo.rif
+  34ec8cc12ec3091aef03d3daeaf3ec10b0ed02b7a14887bcec3a4abd278ea4df avp_rifs/e3demosp.rif
+  e02ad0bde0ac2c4bf41bcd8600717bcc299c9530334316b07cac68e46e59c76b avp_rifs/elevator.rif
+  925e08ce06106605eae050d3ccfc2c206ddad9b9f4c1cefac7aac39a50d6b365 avp_rifs/elevator_co-op.rif
+  7713aaed9fd915fe6c3fa5d8e9d60567f0887a96131afaf001d946bc18056107 avp_rifs/escape.rif
+  9c8328b2c9ae8a6e9e3eb6a579fce623a3c210a2f9ecc76a03d8710d495bba10 avp_rifs/escape_p.rif
+  f9221c185898b14cf56cd60a297426fa4530005d9240f9fb28fa0ca93b9c76c6 avp_rifs/fall.rif
+  be7daf4f9a88af3302ed6c68148ae823513d2102edbbce27af35dd588937faea avp_rifs/fall_m.rif
+  952077850fc3bafd223bc7039252a6fa95281cd57a1d05204cdc65071401155b avp_rifs/furyall.rif
+  5b571fa949342c36ea5bbad55a38afcd7128250398dc5f1061e87e87161a1c10 avp_rifs/furyall_a.rif
+  19f00eae1125a541f1e52b8246656775bfb525f3f0ba5c63d70fbf277a7ed9a2 avp_rifs/genshd1.rif
+  4a2e0b56139172d9eca62a2ab6e428c7090a09ebb65ad6e2f7054f355ddb1971 avp_rifs/hadleyshope.rif
+  12f05ba91deca5ebd825ee48fd8e9dedbb4eaa2c10230dcc548952206cdfaf07 avp_rifs/hadleyshope_coop.rif
+  1e217e5708d3e9658db974e2344ec5d65c58dd765081e28fa483078b9d170284 avp_rifs/hangar.rif
+  bd1401266f7079bec27cc88b6c6ac22bfd1b4e878ab9090b8d81ce73906be79c avp_rifs/hive.rif
+  71e95aa9c8e845d5e36030c00e8e502b2170f29f67f14e445e56382ed61b05d1 avp_rifs/hive_c.rif
+  8d0a4050a213e45d62503d87ec5566d7cbe7ab523eab5b1d7edcc1ea6ad27749 avp_rifs/invasion.rif
+  ee6081d312ac473981b7e25ee67acea21b6dc8da4fefe38c4ed383bb85e6a3a4 avp_rifs/invasion_a.rif
+  71655c415ac8884c575c1c1aa3f9aaaa0dcce409e3457d0a9f78c18073465c67 avp_rifs/invasion_p.rif
+  6b76ca51d574b936a5e06388039de9fc0dd7bd15a464914d8650da3958c76145 avp_rifs/jockey.rif
+  8de5002b4ee6f9791be1185d3565ba07ef095d9d2e728a805d0b629cb412ae12 avp_rifs/jockeycoop.rif
+  f238f3ec76dd9080a6058d6b7c99a5a30b55715bde71cc01e35e08148ecb2d87 avp_rifs/kens-co-op.rif
+  f5903fbd729783736013220afc396c8d7e4a22351841e90f09c2247cb1d4cfdd avp_rifs/lab14.rif
+  948c575c7942388c53f515a1cdc848f21b4b7d096a1f193e3c21f59957389de4 avp_rifs/lab14coop.rif
+  634cc76315e3b5190cc31c44992ad28b9dfda87f20aa2a92412a8d1f3e050db5 avp_rifs/leadworks.rif
+  3aa71807d22ccdab8a81d812ca9b4734371ed882d6dc536b9087b1d618f6fc6f avp_rifs/leadworks_coop.rif
+  4f62d4b66ca42b69cdf6582a7ffaaf2ab62d27fcfddab9376cc1d73940fb1ddf avp_rifs/lockdown4.rif
+  f9c30642946a38d104cf8050e02a725d1979a8f884a091aa4bd76471888ad95a avp_rifs/meat_factory.rif
+  6608dcf87b17c9d1196c2696bacb76e8c9966f620d56bf2a4d8a8d30dc19b726 avp_rifs/nost03.rif
+  046e15094bfb60ac34b0bc516edb51cc1697cc2bf1a82194ee3d839044e91e82 avp_rifs/nost03_m.rif
+  094dba0cd14333aed71279610294bf692af9611d59afabb9b27be9ad7b3fcc8c avp_rifs/nostromo.rif
+  e1aef393eacf13d4fe907357e4ee2138e799eafd54cfb343ed177050c3d7dcec avp_rifs/nostromo_coop.rif
+  d0f6d00a64adfa03371d6b3a3c8b882fff603604262693ffbaedb941429649b0 avp_rifs/odobenus.rif
+  9e2788c9738c8c078ec8ac433725f7f2d67512581ea5fab5f23de9b84ecf1c05 avp_rifs/office.rif
+  a71f91c0e56e743c6f009861f6912c61e9ba61d3b09a2092cf1c177a8258a585 avp_rifs/subway.rif
+  1eda00e511a4203bd4cdb5bfe2e52bed8b0993a8726562feb20bfbdf49177dd3 avp_rifs/subwaycoop.rif
+  fcfaa2dc440f68aac83d29e61de871841cef770bee717308feb1ee89d020be21 avp_rifs/stat101.rif
+  ae1e0db42b7860b77e52a803e4d0067ca68f029020faed5c460f86563e174b91 avp_rifs/stat101_m.rif
+  e1e3c17da36e53ce70ab8f829b64cbadd852a21c762428c16a874a0b34fddc32 avp_rifs/statue.rif
+  07c2c8a9c0bdd75425f05303d7e9c4c03cf5a30d4466b27364dc2dddb6f17698 avp_rifs/sulaco.rif
+  7457a9837839001ebb7ac57ec45a86a703b810150fe3b12329647e955fcab778 avp_rifs/sulaco_a.rif
+  25aee45191b97b27999396874a77ec5df9532658f672c233ee8052ae930816e9 avp_rifs/sulaco_p.rif
+  26d83405dc1c0c23763455689180b43156ac185fd8513bba09be5c751e5b92e1 avp_rifs/temple.rif
+  098c4777dce2721b6f33635dd297a603fd9770445c184360e73faacb01449a21 avp_rifs/temple_m.rif
+  cb9b9a3cd66ebf2830db85725683e59a7d83a83d8bcd06aa63e7b200e2b852d0 avp_rifs/temple_p.rif
+  a14ad26ecf2df2ad80137611ec3ea39af4e1214909e4386700f0ab8ef9024a62 avp_rifs/trapped.rif
+  7f89336d7b1ddd4b9e57fafad8b300e271db4e2e8a9ad84f0f4b214d4fc3711b avp_rifs/vaults.rif
+  153353cf1c2ba2ea48b7386e29b8cafc5529c2ffabd116439698c607ec8f7c81 avp_rifs/vaults_m.rif
+  3e98533d180b055b1d4f66be5153a1521b6e1f7d4ce3421bcfaad5e4ff72893e fastfile/alienSound.dat
+  57aad2e309c024ff92c0d06f59c14437ffdc12a4d075d3c61ee351a6d48fe449 fastfile/common.ffl
+  3fefbf8fc7a481afaae3aadad69b0b8db236b58b2b144781717fcfffca7e6d18 fastfile/ffinfo.txt
+  a0babe98d04d86ec50e61bf4063569b5c24975b90bb304c15dff033498cd7e81 fastfile/marsound.dat
+  e335ca562f3ee89eed5752a3e9c57193205667f744b8f98572aa8684cca61783 fastfile/predSound.dat
+  1daa7b942edc974b2c48c4258d8ed6a78c644448fdeddf6d0f51517a6710c74d fastfile/queenSound.dat
+  d95d086280e5d72a2f7a85d365e096967a789c43537b27370727b857682144d7 fastfile/snd10.ffl
+  92083ab4bc29c1150b9b89f8d5e692b31c57cff6aad1f01f266a6c9ff1bbdfd9 fastfile/snd11.ffl
+  c2fde92ebdb6b4f200ed0fc9a7d0ad2d25f7f31b94a3b3cae8dff5ac294e9956 fastfile/snd12.ffl
+  72ee46d892950cacd470b84043006fa82f876d33ae6cd5338afa6016332b5296 fastfile/snd13.ffl
+  47ac307489b7107ee0e7cf20592fdfb03806a570870129185589bd6c9638a121 fastfile/snd14.ffl
+  83a225a859d8f7db5784ca5a05a78de96de65282083abfe4311a7e07de220aa8 fastfile/snd15.ffl
+  5c75a47ab9c70fcd59f0ff695c013c26cce8a66fc1d28b3ee00805741278718b fastfile/snd16.ffl
+  ea4b42ccc96af3c18b1d77e9eca69929269ab50e39651a24fc08dc6ced3aa54b fastfile/snd17.ffl
+  10ca7b2c2f4d1e775a2772075362738e015fdc2ae3fc235b144b9e3dea3f7e6a fastfile/snd18.ffl
+  f033a045adb63b0b0b54b701dbf96e66c8a110e143d4eb278212a0d6a87fe48b fastfile/snd19.ffl
+  886c163fdca2cc787a97d56919fe68a46f2ba8b9900679d16d5a03bd1d9692bc fastfile/snd2.ffl
+  c59e357e2677831c7bc4e3530164311bd3da784a775875c3dca33d4be77b1494 fastfile/snd20.ffl
+  6dec888983668d3a9dabf368b64d5b3feb8cae3ed21310299dd27365264d798a fastfile/snd21.ffl
+  9fcfcdb00ea54afd5e96d5a4a9016a97a884e56409615e5b47496c847850fdf5 fastfile/snd22.ffl
+  c8b40afe2a3fb8fb409cae266b2f9c94a878747338ee2311b4068d516f3027d3 fastfile/snd23.ffl
+  6e82698d99c647430e9c27830f79833b84bfd55cac8477fb3aa79ebe689cc43d fastfile/snd24.ffl
+  310821c2f8912175ca9682b5dbb9d1b7d01b8115e6260edf87d77a252c5e52cc fastfile/snd25.ffl
+  77f219cb7f80cf6b20322ebef6d9c22781cf33668eafa6be4633d9243200bc0c fastfile/snd26.ffl
+  3bb0983acd3f9b775dc4971489c408431d98e4848c6f69de1466d1e87810c147 fastfile/snd27.ffl
+  56ca775a5121047d1a67c89caac1d604ec4d268e326c3db0d1512572a5bb1963 fastfile/snd28.ffl
+  c64beb47c13b3b63fa2a3120ec58b6ad220d6a0141c1fc3a6f118d0262e5736c fastfile/snd29.ffl
+  b567e121f15ee88072cea38488157fe2094e23802792139246cb00b129a888e3 fastfile/snd3.ffl
+  0ecdf405ba84c64c46695980641590b1150dad1972a1ba9a30acd48211975208 fastfile/snd30.ffl
+  9a52baea22fc67b71701b79a6103b2eaaf8ec8892c2b27bac5c98798658e429d fastfile/snd31.ffl
+  0a7637507f7b8113d853ec316eaf5e213c8922ce6e64ada7c786731cb4ce6b73 fastfile/snd32.ffl
+  d8bfdf39c12b56d63463c0ab25dddc1cfcaae5d4adf35d53a26359c46394c70d fastfile/snd33.ffl
+  6e5a5d140fa914bc02278187c4659f5b9c7dee0006cbe230a139d08aeab974e2 fastfile/snd34.ffl
+  eccbcad827bde83ad1b6f5e859c31a18e3dc80f0536973f6c797c3b2d83e3bd7 fastfile/snd35.ffl
+  15dbebb92114f8d054ccf84191d1910e20844f7698201b083b43f9480d389e59 fastfile/snd36.ffl
+  dbb6e4422ed7cef1e0a5de9cf4252feaba9ee42e2dbe92d9b204af66f79c9ffe fastfile/snd37.ffl
+  8cf1a90b2082a077e39b3e74c2a015c6b8b58fd8703792016e5aaeac07951d02 fastfile/snd38.ffl
+  24177d580a2aedd7cef73c0023fde744ca10d8b8e4c325d13637bc48776943eb fastfile/snd39.ffl
+  a390e04aef5e1b8be17e1800b69d7c8f320a5c179d561834b1ec5d320f7226a7 fastfile/snd4.ffl
+  aa90e6b242ea29f6a522c3e4e1eb3d4c8821a23b40f49557df2b4f7f7ac1a85c fastfile/snd40.ffl
+  1d04652e31aa7ff5b81343e2fdbabc9b972a530fdb66c5fdf36c121557053e5a fastfile/snd41.ffl
+  1c779689bad068e03edb1a06bee5087e915d11ac07b51667b99ee9644019196c fastfile/snd42.ffl
+  e36b05184cf7d6f6720b7557290f001c7e5caa6485622be590a99d4fb640a323 fastfile/snd43.ffl
+  b3f6f55a510847459fd0766f471cc1242d4174d34193323deca1f9e799e4f737 fastfile/snd44.ffl
+  e1bf8791716c595eee3831ed87eddfc792ac41008fafc785cb83deff34e35692 fastfile/snd45.ffl
+  a1d69f011ed2e3395717a3ea3b8f86abb33794de77cabcf25301f5895a24b501 fastfile/snd46.ffl
+  6685bf874c0add5557848973d0ce1edd215c9d7491ad2c23d0b8c28e27c188d7 fastfile/snd47.ffl
+  38f0df646fdb67976ed5427ac5e57d90f1209c77d73a2b3621af568a1509b9fc fastfile/snd48.ffl
+  2db076bec819d506c65030ec7e322f21dac23f34a40376fbcda2746cc639e9a9 fastfile/snd49.ffl
+  6e5de6a68032f3c3e9d45c51448a24aabd72a868c76b604dc8aea9e040e359d3 fastfile/snd5.ffl
+  b8e912a73ed4868a513b25136629283ab17ad1adcf5f0afab3226a51d2ee2b6a fastfile/snd50.ffl
+  adbeeccf73a4a4648f64ebb1e678bb1dffac2076f79cf7d30a62a603aa6b2373 fastfile/snd51.ffl
+  6884131b229a0b846eb63ef875428f5335cc3fcb8e8217d614c99054eb136f37 fastfile/snd6.ffl
+  fdbea7b30cb3e62cf4f2552bf0c77f5edb2e85f5acd8c2bed23c096ab0a18309 fastfile/snd7.ffl
+  7a1ae25db914b4bddde45cbb7f9aba0288ad1a3d694238664fd6804446d23dbe fastfile/snd8.ffl
+  2468d46e2b9c14025709a476fec2c38b93188476264016f3bd3ccc7e012a8135 fastfile/snd9.ffl
+  d5848f7244a8b5c7b2745ee2d4fd9beb2643c7bcf3fb5b8e066631b8cdb878e6 fastfile/tex1.ffl
+  e700de624c9416e7634eb3483c4ed09e9f709ef5eaca710166f563dcf40cf331 fastfile/tex10.ffl
+  5078c60fb1fec409dd00ec2883238cd2242f7d7799759bbf751900aa42786704 fastfile/tex11.ffl
+  dba6e19b82629b506430d94b3d3103752f3880689f0c7208328b3a599efd293f fastfile/tex12.ffl
+  b0d6e8afaccc5480bad89fc18d70f6121fc9be4568794be4a8e3a67eff16784b fastfile/tex13.ffl
+  a99cd3ba23ae47d3e0d9edfb437f31d919dc2682af0048115d8cb997693353ed fastfile/tex14.ffl
+  dd60acf48e1f22610a6039a77b16d0e8d0444089dbe6255af62754bb022fa2ac fastfile/tex15.ffl
+  5fd57b98b15b3ab25a7a422ef6b690ea19f4b970f10bc4fcd3171d2a51fb8a61 fastfile/tex16.ffl
+  288ef9db3a5af1f1e9f963d61ba9ed5847991bd8915dffc4ecdddeae338d5ca1 fastfile/tex17.ffl
+  5c1f124274beed74300f6257c215bf95a946de09ae6f4a29317d280308f8c7c7 fastfile/tex18.ffl
+  a856fcc52c705ce3ed3131e569c46dee36fc39c226cba022d5681f04dc15d38c fastfile/tex19.ffl
+  a201be508476f671e278c8bc3855442891f0be7db53c432152c9d7ff948b92d6 fastfile/tex2.ffl
+  239be063121a0723f9d22dda53218fd8b82eb09eed21e8203ef87a1fdca3ce11 fastfile/tex20.ffl
+  1b4154d53e76f7b2470c07788394ac21d537fb515d0097c31031549d3dc957cb fastfile/tex21.ffl
+  9fcc39c69b8c5762c5fcb09beb89bed745e4b044f155967eaede4241dc267e1f fastfile/tex22.ffl
+  e745bb18efce128d95c74399efcd0d9c6b43835558fff8e0e2ba45d1c172e30e fastfile/tex23.ffl
+  23325d51f5f23f3c38b4bbfae4abc97a46dbf719e937e23b0282778f103554fa fastfile/tex24.ffl
+  345f20c75f4c7ab031d53ebf3da100c86a51b6a4747cdb8d70cc8ef449e5a596 fastfile/tex25.ffl
+  b961a885353c0472bdde7538dfff3fa59d422aa1c36cb55c377f66c32c56ce71 fastfile/tex26.ffl
+  89ced87008a938328189337718e47a447128ad82b2b6c47abcf5bd30f4c938ab fastfile/tex27.ffl
+  36cf3677df921f749f9bc79d36b443fcca4ee68c19e52c1844ea54600e201b9a fastfile/tex28.ffl
+  0e6733750522f08163b0741073451d51accde4ec94f828a07ab33571ad8e8b0f fastfile/tex29.ffl
+  f574e0c97a6c46cb6d2a15b4e0b63fa16bac5927e3443d18751b8fba15a3dbf2 fastfile/tex3.ffl
+  fa189e4d0235924d4eab8a2c45cce3a49afc21e2041b8203a84596678716730e fastfile/tex30.ffl
+  baa3923ec655ba1fd218a121dba0a2e174894edf01fd9501e2c25558129113cb fastfile/tex31.ffl
+  61c95dd239a60dfe8ad8d59f7304a9966204bbd4ecc519f0cab02aa0a3788a61 fastfile/tex32.ffl
+  0e91692fc41281098136ea59c62193f6de927ec8c2f9d59cfd0a26193a7d1098 fastfile/tex33.ffl
+  ae49865cb287370300558bec4a02ca37a7f48d398c65ccaf7e13c0f6aabc8c09 fastfile/tex34.ffl
+  e3414fa30603b890aeafb6f62ddb12d3222800be4483a8cafdc8ea3303220cac fastfile/tex35.ffl
+  caf78b636e3672f0995b4a6290c918fd3674050e4ae1e825e2a72c2793fcb95e fastfile/tex36.ffl
+  919bd1549de6b219230606c6e333605d6d4e13efd3538b0071d5cef2a9668321 fastfile/tex37.ffl
+  f256b6149c85b1c4fb012db16b0672671485b4e2809a50f5a4d430bfe8dadf87 fastfile/tex38.ffl
+  5f43e4fb0b36fed3649209f76f540f7651b1b41ba04e882a48dd486f5a9c3b3a fastfile/tex39.ffl
+  4b7ea2ef21df2b6438435faf5a143644c70f63d263d79ee829a618a4373dc48d fastfile/tex4.ffl
+  7f5d8474c2f234fc5d302bdd55701140e1b5306a00fd81ef4458d013a7f781ba fastfile/tex40.ffl
+  bce9cdae51c4615e0cdb100e327aaa6c8bd365a05fce4719604c5a7b7f42c236 fastfile/tex41.ffl
+  87428b67d4931e500dda94a26a53c1162b3deff867db6ec6fbcc0be38cf43a6d fastfile/tex42.ffl
+  996147f65135aa50e46806eb496fe77bd624f7db600da2e3387692c21be17b70 fastfile/tex43.ffl
+  d2784119c7b527a3f5d43c048a1e0d51e49c47279f02f4d73e10266f99acc69c fastfile/tex44.ffl
+  a1eded3a40104bc20061ee50e17906d0c743248ebbca2fd01eadb76e57cebc05 fastfile/tex45.ffl
+  b3de5d2b64385347e155b3e660f004a80b157c96a4c56293024571c7fcbffcfc fastfile/tex46.ffl
+  12ee823dc0f36e9f96e4bd998c5c0e33b0eec3838753eb5f379d3dcdc078b478 fastfile/tex47.ffl
+  57226f8e058deb1ca8cc6f68ff5b537aa6e0d2617d28aa8ec588cd7d73e6682f fastfile/tex48.ffl
+  e91b484dd0e1900716803c9514f47be17ccb6a6865a63f1cdec85505ba3fed96 fastfile/tex49.ffl
+  c6d75be4acc3b90c12b6fda98b4a83f041bd86a4e516fc09616b996d7e05ed89 fastfile/tex5.ffl
+  30795cb961156f369f594ce203da88f40dc6d80422621312748bc83e4a870d62 fastfile/tex50.ffl
+  b6ac5ed4306ca5c581b379c54bf2bab68b5948c19d9b6a3f3c1c5b4f6a8529ac fastfile/tex51.ffl
+  f6d8fb49bdfd6aef63c3266d95e91677711523abfc3d741d863f62f373ace876 fastfile/tex52.ffl
+  971ded5a1d59e778294eda1b8fe45c44f99b818b11ba56b8843a3382232de23b fastfile/tex53.ffl
+  8d047555742d360d794712a7ca5617ded6bb3489993ba4abd47014bf02ebcade fastfile/tex54.ffl
+  a7b3d152e1b8ad43bf27a213f8e298a4d234e73fec347b615b79fe4dadebcc04 fastfile/tex55.ffl
+  2ea9758d7b6ae73bbbd500e8b122ec98d9333218ec961cbec7f3901486afbebb fastfile/tex56.ffl
+  50ea40d41836d4ea4cbfbd70f603c86d811010949a1bb02989509dd7853cbf92 fastfile/tex57.ffl
+  e391f2b9df4611961c836b3b5a97a4d5cf0a7cf064f74145b255e5f2ff62cd4b fastfile/tex58.ffl
+  936cf69be7f0fe06f4066193064274717da37036e9d6d67c7352f30613aaaf7e fastfile/tex6.ffl
+  fd4ef2244a881e252b41bbbb4162330d1431a28e98b5a80fc8bd9eea60b04d9f fastfile/tex7.ffl
+  57f7fee7b8e80888982f2b23b04b1f22ee37ea2e1244d8aa2f2962e1e5e5c79e fastfile/tex8.ffl
+  3986339e2e3dadf47573b9ca16a0ade332476081b266f520e4f92e9e508a990d fastfile/tex9.ffl
+...

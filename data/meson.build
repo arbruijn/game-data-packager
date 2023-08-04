@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: FSFAP
 
 supported_games = [
+  'avp',
   'amazon',
   'amfv',
   'arthur',

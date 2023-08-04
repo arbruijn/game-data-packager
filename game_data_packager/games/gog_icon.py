@@ -18,22 +18,25 @@ try:
 except ImportError:
     have_pil = False
 
-class SeriousSamGameData(GameData):
+class GOGGamesData(GameData):
     def construct_task(self, **kwargs):
-        return SeriousSamTask(self, **kwargs)
+        return GOGGamesIconTask(self, **kwargs)
 
-class SeriousSamTask(PackagingTask):
+class GOGGamesIconTask(PackagingTask):
     def fill_extra_files(self, per_package_state):
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
 
-        if self.game.shortname == 'serious-sam-tfe':
-            input_ico_filename = 'goggame-1207658876.ico'
-        elif self.game.shortname == 'serious-sam-tse':
-            input_ico_filename = 'goggame-1207658877.ico'
-        else:
-            raise AssertionError('Method should not be called for this package')
+        match self.game.shortname:
+            case 'avp':
+                input_ico_filename = 'goggame-1207665883.ico'
+            case 'serious-sam-tfe':
+                input_ico_filename = 'goggame-1207658876.ico'
+            case 'serious-sam-tse':
+                input_ico_filename = 'goggame-1207658877.ico'
+            case _:
+                raise AssertionError('Method should not be called for this package')
 
         ico_file = os.path.join(destdir,
                 self.packaging.substitute(package.install_to, package.name).strip('/'),
@@ -55,4 +58,4 @@ class SeriousSamTask(PackagingTask):
             with TemporaryUmask(0o022):
                 img.save(png_file, sizes=(256, 256))
 
-GAME_DATA_SUBCLASS = SeriousSamGameData
+GAME_DATA_SUBCLASS = GOGGamesData
