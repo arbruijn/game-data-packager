@@ -1,0 +1,19 @@
+---
+required_files:
+  - avp_huds/alien.rif
+  - avp_rifs/temple.rif
+  - fastfile/ffinfo.txt
+base_directories:
+  - $assets/aliens-versus-predator
+dot_directory: ~/.avp
+working_directory: ~/.avp
+argv: ["$prefix/lib/aliens-versus-predator/avp", "--datapath", "$assets/aliens-versus-predator"]
+languages:
+  arg: --lang
+  choices: ['en', 'nl', 'fr', 'de', 'es']
+  checks:
+      nl: language.nl.txt
+      fr: language.fr.txt
+      de: language.de.txt
+      es: language.es.txt
+

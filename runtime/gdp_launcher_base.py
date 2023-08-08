@@ -80,6 +80,34 @@ def force_list(x):
         return list(x)
 
 
+# Keep in sync with game_data_packager/util.py
+def prefered_langs() -> list[str]:
+    if prefered_langs.langs is not None:
+        return prefered_langs.langs
+
+    lang_raw:list[str] = []
+    if 'LANGUAGE' in os.environ:
+        lang_raw = os.getenv('LANGUAGE').split(':')
+    if 'LANG' in os.environ:
+        lang_raw.append(os.getenv('LANG'))
+    lang_raw.append('en')
+
+    prefered_langs.langs = []
+    for lang in lang_raw:
+        lang = lang.split('.')[0]
+        if not lang or lang == 'C':
+            continue
+        if lang in ('en_US', 'en_GB', 'pt_BR'):
+            prefered_langs.langs.append(lang)
+        lang = lang[0:2]
+        if lang not in prefered_langs.langs:
+            prefered_langs.langs.append(lang)
+
+    return prefered_langs.langs
+
+prefered_langs.langs = None
+
+
 class Launcher:
     def __init__(self, argv=None):
         name = os.path.basename(sys.argv[0])
@@ -194,6 +222,21 @@ class Launcher:
 
         self.argv = force_list(self.data.get('argv', []))
         extra_argv_quiet = force_list(self.data.get('extra_argv_quiet', []))
+
+        self.languages:list[str] = []
+        if 'languages' in self.data:
+            for lang in self.data.get("languages").get('choices'):
+                lang_to_add = False
+                if lang in self.data.get("languages").get('checks'):
+                    f = self.data.get("languages").get('checks').get(lang)
+                    for p in self.base_directories:
+                        if os.path.exists(os.path.join(p, f)):
+                            lang_to_add = True
+                else:
+                    lang_to_add = True
+
+                if lang_to_add:
+                    self.languages.append(lang)
 
         self.exit_status = 1
 
@@ -325,6 +368,9 @@ class Launcher:
             sys.exit(self.exit_status)
             raise AssertionError('not reached')
 
+        if len(self.languages) > 1:
+            self.select_language()
+
         try:
             self.exec_game()
         except:
@@ -336,6 +382,10 @@ class Launcher:
     def flush(self):
         for f in (sys.stdout, sys.stderr):
             f.flush()
+
+    def select_language(self):
+        # don't do anything, we have no GUI
+        pass
 
     def run_confirm_binary_only(self):
         # don't do anything, we have no GUI

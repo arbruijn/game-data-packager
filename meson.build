@@ -208,6 +208,7 @@ foreach game : [
 endforeach
 
 foreach exe : [
+  'aliens-versus-predator',
   'etqw',
   'etqw-dedicated',
   'openjk',
