@@ -8,10 +8,7 @@ gog:
   url: aliens_versus_predator_classic_2000
 
 packages:
-  aliens-versus-predator-en-data:
-    provides: aliens-versus-predator-data
-    mutually_exclusive: True
-    install_to: $assets/aliens-versus-predator
+  aliens-versus-predator-data:
     install:
     - common-data
     - eng-data
@@ -19,58 +16,10 @@ packages:
     - goggame-1207665883.ico
     - cd tracks.txt
     - FMVs
-
-  aliens-versus-predator-de-data:
-    provides: aliens-versus-predator-data
-    mutually_exclusive: True
-    install_to: $assets/aliens-versus-predator
-    lang: de
-    install:
-    - common-data
-    - ger-data
-    optional:
-    - goggame-1207665883.ico
-    - cd tracks.txt
-    - FMVs
-
-  aliens-versus-predator-es-data:
-    provides: aliens-versus-predator-data
-    mutually_exclusive: True
-    install_to: $assets/aliens-versus-predator
-    lang: es
-    install:
-    - common-data
-    - spa-data
-    optional:
-    - goggame-1207665883.ico
-    - cd tracks.txt
-    - FMVs
-
-  aliens-versus-predator-fr-data:
-    provides: aliens-versus-predator-data
-    mutually_exclusive: True
-    install_to: $assets/aliens-versus-predator
-    lang: fr
-    install:
-    - common-data
-    - fra-data
-    optional:
-    - goggame-1207665883.ico
-    - cd tracks.txt
-    - FMVs
-
-  aliens-versus-predator-nl-data:
-    provides: aliens-versus-predator-data
-    mutually_exclusive: True
-    install_to: $assets/aliens-versus-predator
-    lang: nl
-    install:
-    - common-data
     - dut-data
-    optional:
-    - goggame-1207665883.ico
-    - cd tracks.txt
-    - FMVs
+    - fra-data
+    - ger-data
+    - spa-data
 
 files:
   setup_avp_classic_20160330_(2149).exe:
@@ -86,6 +35,47 @@ files:
     - FMVs
     - goggame-1207665883.ico
     - cd tracks.txt
+
+  credits.txt?dut:
+    install_as: credits.nl.txt
+    look_for:
+    - credits.txt
+    - credits.nl.txt
+  credits.txt?fra:
+    install_as: credits.fr.txt
+    look_for:
+    - credits.txt
+    - credits.fr.txt
+  credits.txt?ger:
+    install_as: credits.de.txt
+    look_for:
+    - credits.txt
+    - credits.de.txt
+  credits.txt?spa:
+    install_as: credits.es.txt
+    look_for:
+    - credits.txt
+    - credits.es.txt
+  language.txt?dut:
+    install_as: language.nl.txt
+    look_for:
+    - language.txt
+    - language.nl.txt
+  language.txt?fra:
+    install_as: language.fr.txt
+    look_for:
+    - language.txt
+    - language.fr.txt
+  language.txt?ger:
+    install_as: language.de.txt
+    look_for:
+    - language.txt
+    - language.de.txt
+  language.txt?spa:
+    install_as: language.es.txt
+    look_for:
+    - language.txt
+    - language.es.txt
 
 groups:
     archives: |
