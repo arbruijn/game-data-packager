@@ -39,7 +39,7 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - dig: Tag as being available from GOG [Vincent Pelletier]
     - tools/stats.py: Add support for "section: doc" packages
       [Vincent Pelletier]
-    - add typing annotatins to Python code [adetiste]
+    - add typing annotations to Python code [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
 
