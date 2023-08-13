@@ -107,7 +107,7 @@ class DebPackaging(PackagingSystem):
             try:
                 proc = subprocess.Popen(['dpkg-query', '--show',
                             '--showformat', '${Package}\\n'],
-                        universal_newlines=True,
+                        text=True,
                         close_fds=True,
                         stdout=subprocess.PIPE)
             except FileNotFoundError:
@@ -126,7 +126,7 @@ class DebPackaging(PackagingSystem):
         if self.__available is None:
             try:
                 proc = subprocess.Popen(['apt-cache', 'pkgnames'],
-                        universal_newlines=True,
+                        text=True,
                         close_fds=True,
                         stdout=subprocess.PIPE)
             except FileNotFoundError:
@@ -147,7 +147,7 @@ class DebPackaging(PackagingSystem):
         # but that should never happen
         try:
             return check_output(['dpkg-query', '--show',
-              '--showformat', '${Version}', package], universal_newlines=True)
+              '--showformat', '${Version}', package], text=True)
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
@@ -156,7 +156,7 @@ class DebPackaging(PackagingSystem):
     def available_version(self, package):
         try:
             current_ver = check_output(['apt-cache', 'madison', package],
-                                        universal_newlines=True)
+                                        text=True)
         except FileNotFoundError:
             return None
         current_ver = current_ver.splitlines()[0]

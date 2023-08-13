@@ -54,7 +54,7 @@ class RpmPackaging(PackagingSystem):
     def current_version(self, package):
         try:
             return check_output(['rpm', '-q',
-              '--qf', '%{VERSION}', package], universal_newlines=True)
+              '--qf', '%{VERSION}', package], text=True)
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
@@ -325,7 +325,7 @@ class DnfPackaging(RpmPackaging):
         if self.available is None:
             try:
                 proc = subprocess.Popen(['dnf', 'list'],
-                        universal_newlines=True,
+                        text=True,
                         stderr=subprocess.DEVNULL,
                         stdout=subprocess.PIPE)
             except FileNotFoundError:
@@ -341,7 +341,7 @@ class DnfPackaging(RpmPackaging):
     def available_version(self, package):
         try:
             proc = subprocess.Popen(['dnf', 'list', package],
-                                     universal_newlines=True,
+                                     text=True,
                                      stderr=subprocess.DEVNULL,
                                      stdout=subprocess.PIPE)
         except FileNotFoundError:
@@ -372,7 +372,7 @@ class ZypperPackaging(RpmPackaging):
     def is_available(self, package:str) -> bool:
         try:
             proc = subprocess.Popen(['zypper', 'info', package],
-                    universal_newlines=True,
+                    text=True,
                     stdout=subprocess.PIPE,
                     env={'LANG':'C'})
         except FileNotFoundError:
@@ -385,7 +385,7 @@ class ZypperPackaging(RpmPackaging):
     def available_version(self, package):
         try:
             proc = subprocess.Popen(['zypper', 'info', package],
-                    universal_newlines=True,
+                    text=True,
                     stdout=subprocess.PIPE,
                     env={'LANG':'C'})
         except FileNotFoundError:

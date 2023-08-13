@@ -63,7 +63,7 @@ class ArchPackaging(PackagingSystem):
         try:
             return check_output(['pacman', '-Q', package],
                                 stderr=subprocess.DEVNULL,
-                                universal_newlines=True).split()[1]
+                                text=True).split()[1]
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
@@ -80,7 +80,7 @@ class ArchPackaging(PackagingSystem):
     def available_version(self, package):
         try:
             remote_info = check_output(['pacman', '-Si', package],
-                                       universal_newlines=True,
+                                       text=True,
                                        env={'LANG':'C'})
             for line in remote_info.splitlines():
                 k, _, v = line.split(maxsplit=2)

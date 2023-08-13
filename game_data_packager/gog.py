@@ -38,7 +38,7 @@ class Gog:
                 list = check_output(['lgogdownloader', '--list'],
                         stdin=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
-                        universal_newlines=True)
+                        text=True)
                 self.available = list.splitlines()
             except subprocess.CalledProcessError:
                 pass

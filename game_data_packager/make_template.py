@@ -845,7 +845,7 @@ def do_one_exec(pgm,lower):
     with subprocess.Popen(['strace', '-e', 'open',
                            '-s', '100'] + pgm,
            stderr=subprocess.PIPE, stdout=subprocess.DEVNULL,
-           universal_newlines=True) as proc:
+           text=True) as proc:
         used = set()
         missing = set()
         while proc.poll() == None:
@@ -905,7 +905,7 @@ def do_flacsums(destdir, lower):
         if ext == '.wav':
             md5 = check_output([tool, '-i', filename, '-f', 'md5', '-'],
                      stderr=subprocess.DEVNULL,
-                     universal_newlines=True)
+                     text=True)
             md5 = md5.rstrip().split('=')[1]
             assert file not in md5s or md5s[file] == md5, \
                    "got differents md5's for %s.wav|flac" % file
@@ -915,7 +915,7 @@ def do_flacsums(destdir, lower):
             fla_or_flac = '.flac'
         if ext in ('.fla','.flac'):
             md5 = check_output(['metaflac', '--show-md5sum', filename],
-                     universal_newlines=True)
+                     text=True)
             md5 = md5.rstrip()
             assert file not in md5s or md5s[file] == md5, \
                    "got differents md5's for %s.wav|flac" % file
