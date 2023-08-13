@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import subprocess
+from typing import Optional, Union
 
 from . import (SimpleUnpackable)
 
@@ -13,7 +14,10 @@ class InnoSetup(SimpleUnpackable):
     """Object representing an InnoSetup installer.
     """
 
-    def __init__(self, path, verbose=False, language=None):
+    def __init__(self,
+                 path:Union[str,bytes],
+                 verbose:bool=False,
+                 language:Optional[str]=None) -> None:
         """Constructor.
 
         path may be a string or bytes object.
@@ -30,12 +34,12 @@ class InnoSetup(SimpleUnpackable):
 
     def extractall(
         self,
-        path,
-        members=None,
+        path:str,
+        members:Optional[list[str]]=None,
         *,
-        capture_output=False,
+        capture_output:bool=False,
         rename_collisions=False
-    ):
+    ) -> Optional[str]:
         argv = [
             'innoextract',
             '-T', 'local',
@@ -63,12 +67,13 @@ class InnoSetup(SimpleUnpackable):
             return subprocess.check_output(
                 argv,
                 stderr=subprocess.DEVNULL,
-                universal_newlines=True,
+                text=True,
             )
         else:
             subprocess.check_call(argv)
+            return None # mypy
 
-    def printdir(self):
+    def printdir(self) -> None:
         subprocess.check_call([
             'innoextract',
             '--default-language', (self.language or 'english'),
@@ -78,7 +83,7 @@ class InnoSetup(SimpleUnpackable):
         ])
 
     @property
-    def format(self):
+    def format(self) -> str:
         return 'innoextract'
 
 
