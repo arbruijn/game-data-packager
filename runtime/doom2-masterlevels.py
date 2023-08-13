@@ -9,8 +9,9 @@
 import os
 import stat
 import subprocess
+from typing import Optional
 
-def which(exe):
+def which(exe:str) -> Optional[str]:
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
         try:
             abspath = os.path.join(path, exe)
@@ -106,9 +107,9 @@ levels = {
     'vesperas.wad': ( 9, 'Vesperas: 7th Canto of Inferno'         , 'MAP09:_Vesperas_(Master_Levels)'),
     'virgil.wad':   ( 3, "Virgil's Lead: 3rd Canto of Inferno"    , "MAP03:_Virgil%27s_Lead_(Master_Levels)"),
 }
-description = dict()
+description:dict[str,str] = dict()
 
-alternatives = []
+alternatives:list[str] = []
 if os.path.islink('/etc/alternatives/doom'):
     # on Debian
     alternatives=[os.readlink('/etc/alternatives/doom')]
@@ -126,15 +127,15 @@ else:
             alternatives.append(alternative)
 
 class Launcher(Gtk.Application):
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
         self.connect('activate', self.on_activate)
 
-        self.game = None
-        self.warp = None
-        self.difficulty = None
-        self.engine = None
-        self.win = None
+        self.game:Optional[str] = None
+        self.warp:Optional[int] = None
+        self.difficulty:Optional[int] = None
+        self.engine:Optional[list[str]] = None
+        self.win:Optional[Gtk.ApplicationWindow] = None
 
     def on_activate(self, app):
         self.win = Gtk.ApplicationWindow(application=self)
@@ -151,6 +152,7 @@ class Launcher(Gtk.Application):
             md.set_modal(self.win)
             md.connect("response", warning_callback)
             md.show()
+
         for level in levels.keys():
             level = os.path.splitext(level)[0]
             fullpath = DIR + '/%s.wad' % level
@@ -173,7 +175,7 @@ class Launcher(Gtk.Application):
 
         self.setup_ui()
 
-    def setup_ui(self):
+    def setup_ui(self) -> None:
         grid = Gtk.Grid()
         grid.set_row_spacing(5)
         grid.set_column_spacing(5)
@@ -183,7 +185,8 @@ class Launcher(Gtk.Application):
         games = Gtk.ListStore(str, int)
         for wad in sorted(levels.keys()):
             game = os.path.splitext(wad)[0]
-            games.append([game, levels[wad][0] ])
+            warp = levels[wad][0]
+            games.append([game, warp])
 
         treeview = Gtk.TreeView(model=games)
         grid.attach(treeview, 0, 0, 1, 8)
@@ -308,7 +311,7 @@ class Launcher(Gtk.Application):
         grid.attach(button_quit, 2, 6, 1, 1)
         button_quit.connect("clicked", lambda _: self.win.close())
 
-    def tooltip_query(self, treeview, x, y, mode, tooltip):
+    def tooltip_query(self, treeview, x, y, mode, tooltip) -> bool:
         path = treeview.get_path_at_pos(x, y - 30) # FIXME
         if path:
             treepath, column = path[:2]
@@ -316,11 +319,12 @@ class Launcher(Gtk.Application):
             iter = model.get_iter(treepath)
             game, warp = model[iter]
             wad = game + '.wad'
-            if game == 'teeth' and warp == 32: wad += '*'
+            if game == 'teeth' and warp == 32:
+                wad += '*'
             tooltip.set_text(levels[wad][1])
         return True
 
-    def select_game(self, treeview):
+    def select_game(self, treeview) -> None:
         self.button_exec.set_sensitive(True)
         (model, pathlist) = treeview.get_selection().get_selected_rows()
         for path in pathlist:
@@ -334,10 +338,10 @@ class Launcher(Gtk.Application):
             self.doomwiki.set_uri(url)
             self.doomwiki.set_label(url)
 
-    def select_difficulty(self, radio):
+    def select_difficulty(self, radio) -> None:
         self.difficulty = int(radio.get_label()[0])
 
-    def select_engine(self, radio):
+    def select_engine(self, radio) -> None:
         self.engine = [radio.get_label().split(' ')[0]]
         if self.engine == ['/usr/games/doomsday']:
             self.engine.append('-game')
@@ -346,19 +350,19 @@ class Launcher(Gtk.Application):
             self.engine.append('-iwad')
             self.engine.append('/usr/share/doom/doom2.wad')
 
-    def run_game(self, event):
+    def run_game(self, event) -> None:
         subprocess.call(self.engine +
             ['-file', '%s/%s.wad' % (DIR, self.game),
             '-warp', '%d' % self.warp,
             '-skill', '%d' % self.difficulty])
 
-    def chocolate_setup(self, event):
+    def chocolate_setup(self, event) -> None:
         subprocess.call(['chocolate-doom-setup'])
 
-    def crispy_setup(self, event):
+    def crispy_setup(self, event) -> None:
         subprocess.call(['crispy-setup'])
 
-    def woof_setup(self, event):
+    def woof_setup(self, event) -> None:
         subprocess.call(['woof-setup'])
 
 if __name__ == "__main__":
