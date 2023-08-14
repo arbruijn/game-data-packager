@@ -109,6 +109,7 @@ class PackagingSystem(metaclass=ABCMeta):
         arch = os.uname()[4]
         self._architecture = { 'armv7l': 'armhf',
                                'armhfp': 'armhf',
+                               'aarch64': 'arm64',
                                'i586': 'i386',
                                'i686': 'i386',
                                'x86_64': 'amd64',
