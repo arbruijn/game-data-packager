@@ -10,7 +10,7 @@ import sys
 
 from game_data_packager.util import load_yaml
 
-def main(f, out):
+def main(f:str, out:str) -> None:
     data = load_yaml(open(f, encoding='utf-8'))
     with open(out + '.tmp', 'w', encoding='utf-8') as fd:
         json.dump(data, fd, sort_keys=True)

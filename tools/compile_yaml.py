@@ -16,7 +16,7 @@ srcdir = os.path.dirname(
     )
 )
 
-def main(f, out):
+def main(f:str, out:str) -> None:
     with open(f, encoding='utf-8') as fd:
         data = load_yaml(fd)
     game = os.path.basename(f)[5:].split('.')[0]

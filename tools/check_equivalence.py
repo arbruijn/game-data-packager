@@ -19,15 +19,20 @@ if 'GDP_UNINSTALLED' not in os.environ:
 from game_data_packager.game import (load_games, load_game)
 from game_data_packager.util import ascii_safe
 
-def dump(serialized):
+def dump(serialized) -> str:
     return json.dumps(serialized, sort_keys=True, indent=2)
 
-def yaml_dump(serialized):
+def yaml_dump(serialized) -> str:
     return yaml.dump(serialized, default_flow_style=False)
 
 def compare(
-        to_data, to_json, label,
-        expected_data, expected_json, expected_label):
+        to_data,
+        to_json,
+        label:str,
+        expected_data,
+        expected_json,
+        expected_label:str
+    ) -> bool:
     if to_json == expected_json:
         return True
 

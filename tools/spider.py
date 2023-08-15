@@ -33,8 +33,8 @@ with open(CSV, 'r', encoding='utf8') as f:
         shortname, url = line.split(';', 1)
         urls[shortname] = url
 
-def is_wikipedia(href):
-    return href and "wikipedia" in href
+def is_wikipedia(href:str) -> bool:
+    return bool(href) and "wikipedia" in href
 
 for shortname, game in load_games(game=todo).items():
     if not game.wiki:

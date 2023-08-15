@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-def main(source, layer, output):
+def main(source:str, layer:str, output:str) -> None:
     with tempfile.TemporaryDirectory() as temp:
         subprocess.run(
             [

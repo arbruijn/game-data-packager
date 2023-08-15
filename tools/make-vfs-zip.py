@@ -9,7 +9,7 @@ import subprocess
 import sys
 from contextlib import suppress
 
-def main(zipfile, *inputs):
+def main(zipfile:str, *inputs:str) -> None:
     os.environ['TZ'] = 'UTC'
 
     if 'SOURCE_DATE_EPOCH' in os.environ:

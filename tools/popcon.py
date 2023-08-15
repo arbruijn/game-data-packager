@@ -9,7 +9,7 @@ import gzip
 import os
 import sys
 
-scope = set()
+scope:set[str] = set()
 with open(
     os.path.join(os.environ.get('GDP_BUILDDIR', 'out'), 'bash_completion'),
     'r',
@@ -28,9 +28,10 @@ scope.add('rtcw-data')
 scope.add('doom-wad-shareware')
 
 scope.add('game-data-packager')
+scope.add('game-data-packager-runtime')
 
-def process(scope, distro):
-    result = dict()
+def process(scope:set[str], distro:str) -> dict[str,int]:
+    result:dict[str,int] = dict()
     if len(sys.argv) == 2:
         popcon = '/var/cache/popcon/' + distro + '_' + sys.argv[1] + '.gz'
     else:
@@ -42,8 +43,8 @@ def process(scope, distro):
         if not line or line[0] in ('#','-'):
             continue
         try:
-            package, score = line.split()[1:3]
-            score = int(score)
+            package, _score = line.split()[1:3]
+            score = int(_score)
             if package in scope:
                 #print("%30s %d" % (package, score))
                 result[package] = score
@@ -53,20 +54,24 @@ def process(scope, distro):
 
     return result
 
-debian = process(scope, 'debian')
+debian:dict[str,int] = process(scope, 'debian')
 
-games = []
+class Game:
+    name:str
+    score:int
+
+    def __init__(self, name:str, score:int) -> None:
+        self.name = name
+        self.score = score
+
+games:list[Game] = []
 for key in scope:
-     games.append({
-                   'name': key,
-                   'debian': debian.get(key, 0),
-                  })
+     game = Game(key, debian.get(key, 0))
+     games.append(game)
 
-games = sorted(games, key=lambda k: (-k['debian'], k['name']))
+games = sorted(games, key=lambda k: (-k.score, k.name))
 
-print ('Package                                             Debian   Ubuntu')
-print ('-------------------------------------------------------------------')
+print ('Package                                             Debian')
+print ('------------------------------------------------------------')
 for package in games:
-    print('%49s %8d %8d' % (package['name'],
-                            package['debian'],
-                            0))
+    print('%49s %8d' % (package.name, package.score))

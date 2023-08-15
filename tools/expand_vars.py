@@ -9,7 +9,7 @@ import sys
 
 from game_data_packager.packaging import (get_native_packaging_system)
 
-def main(f, out):
+def main(f:str, out:str) -> None:
     data = open(f, encoding='utf-8').read()
     data = get_native_packaging_system().substitute(data,
             'unknown-package-name')
