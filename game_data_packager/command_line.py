@@ -67,7 +67,7 @@ class TerminalProgress(ProgressCallback):
     def __exit__(self, et=None, ev=None, tb=None):
         self()
 
-def run_command_line():
+def run_command_line() -> None:
     logger.debug('Arguments: %r', sys.argv)
 
     # Don't set any defaults on these base parsers, because that interferes

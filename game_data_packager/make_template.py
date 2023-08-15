@@ -13,6 +13,7 @@ import tarfile
 import tempfile
 import glob
 import zipfile
+from typing import Iter
 
 import yaml
 try:
@@ -37,7 +38,7 @@ from .util import (
 logging.basicConfig()
 logger = logging.getLogger(__name__)
 
-def guess_lang(string):
+def guess_lang(string:str):
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
     if path.split('-')[-1] in ('de', 'en', 'es', 'fr', 'it', 'ja', 'pl', 'ru'):
@@ -64,7 +65,7 @@ def is_probably_optional(file):
         return True
     return False
 
-def is_license(file):
+def is_license(file:str) -> bool:
     file = file.split('?')[0]
     name, ext = os.path.splitext(file.lower())
     if ext not in ('.doc', '.htm', '.html', '.pdf', '.txt', ''):
@@ -74,7 +75,7 @@ def is_license(file):
             return True
     return False
 
-def iter_path_components(filename):
+def iter_path_components(filename:str) -> Iter[str]:
     dirname, basename = os.path.split(filename)
 
     if dirname == filename:

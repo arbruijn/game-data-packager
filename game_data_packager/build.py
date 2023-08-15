@@ -7,6 +7,7 @@
 
 from collections import defaultdict
 from enum import Enum
+from typing import Iter, Optional
 import logging
 import os
 import shutil
@@ -47,7 +48,7 @@ class FillResult(Enum):
     DEACTIVATED = 5
 
     @property
-    def is_possible(self):
+    def is_possible(self) -> bool:
         return self in (
             FillResult.COMPLETE, FillResult.DOWNLOAD_NEEDED
         )
@@ -109,7 +110,7 @@ class DownloadNotAllowed(Exception):
 class CDRipFailed(Exception):
     pass
 
-def iter_fat_mounts(folder):
+def iter_fat_mounts(folder:str) -> Iter[str]:
     with open('/proc/mounts', 'r', encoding='utf8') as mounts:
         for line in mounts.readlines():
             mount, vfstype = line.split(' ')[1:3]
@@ -211,7 +212,7 @@ class PackagingTask(object):
 
         return self.__builder_packaging
 
-    def get_workdir(self):
+    def get_workdir(self) -> str:
         if self.__workdir is None:
             self.__workdir = tempfile.mkdtemp(prefix='gdptmp.')
             self._cleanup_dirs.add(self.__workdir)
@@ -2208,7 +2209,7 @@ class PackagingTask(object):
 
         return packages
 
-    def locate_steam_icon(self, package):
+    def locate_steam_icon(self, package) -> Optional[str]:
         id = package.steam.get('id') or self.game.steam.get('id')
         if not id:
             return
@@ -2340,7 +2341,7 @@ class PackagingTask(object):
                  return
         return
 
-    def check_unpacker(self, wanted, log_as_warning):
+    def check_unpacker(self, wanted, log_as_warning) -> bool:
         if not wanted.unpack:
             return True
 
@@ -2395,7 +2396,7 @@ class PackagingTask(object):
                 '%s %s', ' '.join(self.builder_packaging.INSTALL_CMD),
                 ' '.join(sorted(packages)))
 
-    def __ensure_hashes(self, hashes, path, size):
+    def __ensure_hashes(self, hashes, path:str, size:int):
         if hashes is not None:
             return hashes
 
