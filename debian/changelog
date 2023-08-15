@@ -7,7 +7,7 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - Redneck Rampage (Closes: #787236) [adetiste]
   * New versions:
     - Duke Nukem (1): add Registered Episodes 2&3 [adetiste]
-    - Atlantis: add an alternative French version [Sébasitne Noel]
+    - Atlantis: add an alternative French version [Sébastien Noel]
     [Vincent Pelletier]:
     - Atlantis: Add support for latest GOG release
     - Blackwell{1..5}: Update to current GOG.com versions
