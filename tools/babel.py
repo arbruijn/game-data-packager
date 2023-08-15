@@ -20,66 +20,71 @@ SHOPS=[('url_steam', 'Steam', 'https://steamcommunity.com/groups/debian_gdp#cura
        ('url_gog', 'GOG.com', None),
        ('url_misc', 'Misc.', None)]
 
-games = []
-genres:dict[str,int] = dict()
-langs = dict()
-langs['total'] = 0
+def load_stats():
+    games = []
+    genres:dict[str,int] = dict()
+    langs = dict()
+    langs['total'] = 0
 
-for name, game in load_games().items():
-    stats:dict[str,Union[int,str]] = dict()
-    for package in game.packages.values():
-        langs['total'] += 1
-        if package.demo_for:
-            stats['demos'] = stats.get('demos', 0) + 1
-        else:
-            langs[package.lang] = langs.get(package.lang, 0) + 1
-            stats[package.lang] = stats.get(package.lang, 0) + 1
-
-    # free-as-in-beer
-    fullfree = True
-    somefree = False
-    year:Optional[int]
-    if game.copyright:
-        year = int(game.copyright[2:6])
-    else:
-        year = None
-    for package in game.packages.values():
-        if not year:
-            year = int(package.copyright[2:6])
-        elif package.copyright:
-            year = min(year, int(package.copyright[2:6]))
-        if not package.demo_for:
-            for m_lang in package.langs:
-                if m_lang not in stats:
-                    stats[m_lang] = '*'
-        with game.construct_task() as task:
-            if task.fill_gaps(package=package,
-                     log=False) is FillResult.IMPOSSIBLE:
-                if not package.better_versions:
-                    fullfree = False
+    for name, game in load_games().items():
+        stats:dict[str,Union[int,str]] = dict()
+        for package in game.packages.values():
+            langs['total'] += 1
+            if package.demo_for:
+                stats['demos'] = stats.get('demos', 0) + 1
             else:
-                 somefree = True
-    genre = game.genre or 'Unknown'
-    genres[genre] = genres.get(genre, 0) + 1
-    stats['genre'] = genre
-    if game.franchise:
-        stats['sort_key'] = game.franchise.lower() + ' ' + '%d' % year + game.shortname
-    else:
-        stats['sort_key'] = game.shortname
-    stats['shortname'] = name
-    stats['longname'] = game.longname
-    stats['url_wiki'] = game.wikibase + (game.wiki or '')
-    stats['total'] = len(game.packages)
-    stats['missing_langs'] = game.missing_langs
-    stats['fullfree'] = fullfree
-    stats['somefree'] = somefree
-    stats['url_wikipedia'] = game.wikipedia
-    for shop, _, _ in SHOPS:
-        stats[shop] = getattr(game, shop, None)
-    for l in game.missing_langs:
-        if l not in langs:
-            langs[l] = 0
-    games.append(stats)
+                langs[package.lang] = langs.get(package.lang, 0) + 1
+                stats[package.lang] = stats.get(package.lang, 0) + 1
+
+        # free-as-in-beer
+        fullfree = True
+        somefree = False
+        year:Optional[int]
+        if game.copyright:
+            year = int(game.copyright[2:6])
+        else:
+            year = None
+        for package in game.packages.values():
+            if not year:
+                year = int(package.copyright[2:6])
+            elif package.copyright:
+                year = min(year, int(package.copyright[2:6]))
+            if not package.demo_for:
+                for m_lang in package.langs:
+                    if m_lang not in stats:
+                        stats[m_lang] = '*'
+            with game.construct_task() as task:
+                if task.fill_gaps(package=package,
+                         log=False) is FillResult.IMPOSSIBLE:
+                    if not package.better_versions:
+                        fullfree = False
+                else:
+                    somefree = True
+        genre = game.genre or 'Unknown'
+        genres[genre] = genres.get(genre, 0) + 1
+        stats['genre'] = genre
+        if game.franchise:
+           stats['sort_key'] = game.franchise.lower() + ' ' + '%d' % year + game.shortname
+        else:
+            stats['sort_key'] = game.shortname
+        stats['shortname'] = name
+        stats['longname'] = game.longname
+        stats['url_wiki'] = game.wikibase + (game.wiki or '')
+        stats['total'] = len(game.packages)
+        stats['missing_langs'] = game.missing_langs
+        stats['fullfree'] = fullfree
+        stats['somefree'] = somefree
+        stats['url_wikipedia'] = game.wikipedia
+        for shop, _, _ in SHOPS:
+            stats[shop] = getattr(game, shop, None)
+        for l in game.missing_langs:
+            if l not in langs:
+                langs[l] = 0
+        games.append(stats)
+
+    return (games, genres, langs)
+
+games, genres, langs = load_stats()
 
 # add missing games from list
 with open('debian/TODO', 'r', encoding='utf8') as missing:
