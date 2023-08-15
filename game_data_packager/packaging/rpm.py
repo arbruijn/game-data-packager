@@ -99,7 +99,7 @@ class RpmPackaging(PackagingSystem):
                                 ' using rpm instead') % method)
             run_as_root(['rpm', '-U'] + list(rpms), gain_root)
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr:'PackageRelation') -> str:
         assert not pr.contextual
         assert not pr.alternatives
 

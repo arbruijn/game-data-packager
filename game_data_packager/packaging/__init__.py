@@ -16,8 +16,9 @@ from ..data import (Package)
 
 
 if typing.TYPE_CHECKING:
-    from ..data import (PackageRelation)
     from ..game import (GameData)
+    from ..data import (PackageRelation)
+
 
 class RecursiveExpansionMap(dict):
     def __getitem__(self, k):
@@ -213,7 +214,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def _get_pkglicensedir(self, package:str) -> str:
         return '/'.join((self.LICENSEDIR, package))
 
-    def format_relations(self, relations:list[PackageRelation]) -> Iterator[str]:
+    def format_relations(self, relations:list['PackageRelation']) -> Iterator[str]:
         """Yield a native dependency representation for this packaging system
         for each gdp.data.PackagingRelation in relations.
         """
@@ -229,7 +230,7 @@ class PackagingSystem(metaclass=ABCMeta):
                 yield self.format_relation(pr)
 
     @abstractmethod
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr:'PackageRelation') -> str:
         """Return a native dependency representation for this packaging system
         and the given gdp.data.PackagingRelation. It is guaranteed
         that pr.contextual is empty.
@@ -425,7 +426,7 @@ class NoPackaging(PackagingSystem):
     ) -> None:
         pass
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr:'PackageRelation') -> str:
         assert not pr.contextual
         assert not pr.alternatives
 

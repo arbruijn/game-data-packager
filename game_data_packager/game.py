@@ -1160,7 +1160,11 @@ class GameData(object):
             return
         return gog.get('game') or gog.get('url')
 
-def load_games(game='*', datadir=DATADIR, use_vfs=True):
+def load_games(
+        game:str='*',
+        datadir:str=DATADIR,
+        use_vfs:bool=True
+    ) -> dict[str,GameData]:
     progress = (game == '*' and sys.stderr.isatty() and
             not logger.isEnabledFor(logging.DEBUG))
     games = {}
@@ -1227,7 +1231,8 @@ def load_game(progress:bool,
               filename:str,
               content:str,
               name:Optional[str]=None,
-              yaml_file:Optional[str]=None):
+              yaml_file:Optional[str]=None
+        ) -> GameData:
         if progress:
             animation = ['.','-','*','#']
             modulo = int(load_game.counter) % len(animation)

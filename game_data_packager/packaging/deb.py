@@ -216,7 +216,7 @@ class DebPackaging(PackagingSystem):
 
         return p
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr:'PackageRelation') -> str:
         assert not pr.contextual
 
         if pr.alternatives:
