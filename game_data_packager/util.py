@@ -100,6 +100,7 @@ def copy_with_substitutions(from_:str, to, **kwargs) -> None:
         to.write(line)
 
 
+# Keep in sync with runtime/gdp_launcher_base.py
 def prefered_langs() -> list[str]:
     if prefered_langs.langs is not None:
         return prefered_langs.langs

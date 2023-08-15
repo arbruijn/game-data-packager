@@ -6,9 +6,11 @@
 # Copyright © 2015-2016 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+import enum
 import fnmatch
 import logging
 import os
+import sys
 import traceback
 from contextlib import suppress
 
@@ -22,6 +24,7 @@ from gi.repository import Gtk
 from gdp_launcher_base import (
         Launcher,
         RUNTIME_BUILT,
+        prefered_langs,
         )
 
 logger = logging.getLogger('game-data-packager.launcher')
@@ -30,6 +33,19 @@ if os.environ.get('GDP_DEBUG'):
     logger.setLevel(logging.DEBUG)
 else:
     logger.setLevel(logging.INFO)
+
+
+class LanguageCodes(enum.StrEnum):
+    cz = 'Czech'
+    de = "German"
+    en = 'English'
+    es = 'Spanish'
+    fr = 'French'
+    it = 'Italian'
+    nl = 'Dutch'
+    pl = 'Polish'
+    ru = 'Russian'
+
 
 class IniEditor:
     def __init__(self, edits):
@@ -259,6 +275,80 @@ class FullLauncher(Launcher):
 
         super().exec_game()
 
+    def select_language(self) -> None:
+        selected_language = None
+        default_language = None
+        start_game:bool = False
+
+        for lang in prefered_langs():
+            if lang in self.languages:
+                default_language = lang
+                break
+
+        def toggle_lang_button(button:Gtk.Widget, data:str) -> None:
+            nonlocal selected_language
+            selected_language = data
+
+        def click_play_button(button:Gtk.Widget, window:Gtk.Window) -> None:
+            nonlocal start_game
+            start_game = True
+            window.close()
+
+        window = Gtk.Window()
+        window.set_default_size(400, 200)
+        window.set_title(self.name)
+        window.set_icon_name(self.icon_name)
+
+        grid = Gtk.Grid(column_spacing=6, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+
+        image = Gtk.Image.new_from_icon_name(self.icon_name)
+        image.set_pixel_size(128)
+        image.set_valign(Gtk.Align.START)
+        grid.attach(image, 0, 0, 1, 10)
+
+        subgrid = Gtk.Grid(row_spacing=6)
+
+        langlabel = Gtk.Label(label="Choose your language:")
+        langlabel.set_hexpand(True)
+        subgrid.attach(langlabel, 0, 0, 1, 1)
+
+        lang = self.languages[0]
+        langradio = Gtk.CheckButton(label=getattr(LanguageCodes, lang))
+        langradio.connect('toggled', toggle_lang_button, lang)
+        if lang == default_language:
+            langradio.set_active(True)
+        subgrid.attach(langradio, 0, 1, 1, 1)
+
+        i = 2
+        for lang in self.languages[1:]:
+            radiobutton = Gtk.CheckButton(label=getattr(LanguageCodes, lang))
+            radiobutton.set_group(langradio)
+            radiobutton.connect('toggled', toggle_lang_button, lang)
+            if lang == default_language:
+                radiobutton.set_active(True)
+            subgrid.attach(radiobutton, 0, i, 1 , 1)
+            i += 1
+        play_button = Gtk.Button.new_with_label('Play')
+        play_button.connect('clicked', click_play_button, window)
+        subgrid.attach(play_button, 0, i, 1, 1)
+
+        grid.attach(subgrid, 1, 0, 1, 1)
+
+        window.set_child(grid)
+        window.present()
+        play_button.grab_focus()
+
+        context = GLib.MainContext.default()
+        while len(Gtk.Window.get_toplevels()) > 1:
+            context.iteration(True)
+
+        if not start_game:
+            # Closing the window without clicking on "Play"
+            sys.exit(0)
+
+        self.argv.append(self.data.get("languages").get('arg'))
+        self.argv.append(selected_language)
+
     def write_confirm_binary_only_stamp(self):
         open(self.warning_stamp, 'a').close()
 
@@ -338,7 +428,7 @@ class FullLauncher(Launcher):
     def show_error(self, message):
         self.text_view.get_buffer().set_text(message)
         self.ok_button.set_sensitive(False)
-        self.check_box.hide()
+        self.check_box.set_visible(False)
         self.window.present()
 
     def run_confirm_binary_only(self):
