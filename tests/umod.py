@@ -50,8 +50,8 @@ File=(Src=Help\\Hello.txt,Size=%d)\r
 \r
 ''' % (len(MANIFEST_INT), len(HELLO_TXT))).encode('ascii')
 
-def get_sample_umod():
-    def sized_string(b):
+def get_sample_umod() -> bytes:
+    def sized_string(b:bytes) -> bytes:
         return bytes([len(b) + 1]) + b + b'\0'
 
     ret = []
@@ -83,10 +83,10 @@ def get_sample_umod():
 SAMPLE_UMOD = get_sample_umod()
 
 class UmodTestCase(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.umod = Umod(io.BytesIO(SAMPLE_UMOD))
 
-    def test_basics(self):
+    def test_basics(self) -> None:
         self.assertEqual(self.umod.product, 'ExampleMod')
         self.assertEqual(self.umod.version, '100')
         self.assertEqual(sorted(self.umod.requirements.keys()),
@@ -108,7 +108,7 @@ class UmodTestCase(unittest.TestCase):
             self.assertEqual(hello.read(5), HELLO_TXT[:5])
             self.assertEqual(hello.read(), HELLO_TXT[5:])
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         del self.umod
 
 if __name__ == '__main__':

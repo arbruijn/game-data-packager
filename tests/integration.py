@@ -7,7 +7,6 @@
 import os
 import subprocess
 import sys
-import typing
 import unittest
 from tempfile import (TemporaryDirectory)
 
@@ -21,10 +20,14 @@ from game_data_packager.util import (run_as_root)
 from game_data_packager.version import (FORMAT, GAME_PACKAGE_VERSION)
 
 class IntegrationTestCase(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         pass
 
-    def test_scummvm(self, install=False, method='', gain_root=''):
+    def test_scummvm(self,
+                     install:bool=False,
+                     method:str='',
+                     gain_root:str=''
+        ) -> None:
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             os.mkdir(os.path.join(tmp, 'in'))
             os.mkdir(os.path.join(tmp, 'out'))
@@ -280,7 +283,7 @@ class IntegrationTestCase(unittest.TestCase):
 
                 output = completed.stdout
                 assert output is not None
-                installed: typing.Dict[str, str] = {}
+                installed:dict[str, str] = {}
 
                 for line in output.splitlines():
                     name, version = line.split('\t')
@@ -304,7 +307,7 @@ class IntegrationTestCase(unittest.TestCase):
                         env=env,
                     )
 
-    def test_install_defaults(self):
+    def test_install_defaults(self) -> None:
         if FORMAT != 'deb':
             self.skipTest('not a .deb based OS')
 
@@ -313,7 +316,7 @@ class IntegrationTestCase(unittest.TestCase):
 
         self.test_scummvm(install=True)
 
-    def test_install_sudo(self):
+    def test_install_sudo(self) -> None:
         if FORMAT != 'deb':
             self.skipTest('not a .deb based OS')
 
@@ -322,7 +325,7 @@ class IntegrationTestCase(unittest.TestCase):
 
         self.test_scummvm(install=True, gain_root='sudo', method='apt')
 
-    def test_install_pkexec(self):
+    def test_install_pkexec(self) -> None:
         if FORMAT != 'deb':
             self.skipTest('not a .deb based OS')
 
@@ -331,7 +334,7 @@ class IntegrationTestCase(unittest.TestCase):
 
         self.test_scummvm(install=True, gain_root='pkexec', method='dpkg')
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         pass
 
 if __name__ == '__main__':

@@ -30,7 +30,7 @@ class DownloadSharewareTestCase(unittest.TestCase):
     - are not too big
     '''
 
-    def setUp(self):
+    def setUp(self) -> None:
         if 'GDP_MIRROR' in os.environ:
             self.downloads = None
             if os.environ['GDP_MIRROR'] == 'none':
@@ -48,7 +48,7 @@ class DownloadSharewareTestCase(unittest.TestCase):
 
             os.environ['GDP_MIRROR'] = 'file://' + self.downloads
 
-    def _test_one(self, game, files):
+    def _test_one(self, game:str, files:list[str]) -> None:
         if self.downloads is not None:
             for filename in files:
                 if not os.path.exists(os.path.join(self.downloads, filename)):
@@ -77,19 +77,19 @@ class DownloadSharewareTestCase(unittest.TestCase):
                 for f in 'arch deb rpm'.split():
                     subprocess.check_call(argv + ['--target-format', f])
 
-    def test_heretic(self):
+    def test_heretic(self) -> None:
         self._test_one('heretic', 'htic_v12.zip'.split())
 
-    def test_rott(self):
+    def test_rott(self) -> None:
         self._test_one('rott', '1rott13.zip'.split())
 
-    def test_spear(self):
+    def test_spear(self) -> None:
         self._test_one('spear-of-destiny', 'sodemo.zip destiny.zip'.split())
 
-    def test_wolf3d(self):
+    def test_wolf3d(self) -> None:
         self._test_one('wolf3d', '1wolf14.zip'.split())
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         pass
 
 if __name__ == '__main__':

@@ -19,11 +19,11 @@ from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
 
 class ZeroReader:
-    def __init__(self, total):
+    def __init__(self, total:int) -> None:
         self.done = 0
         self.total = total
 
-    def read(self, max_bytes):
+    def read(self, max_bytes:int) -> bytes:
         ret = min(max_bytes, self.total - self.done)
         self.total -= ret
         return b'\x00' * ret
@@ -31,7 +31,7 @@ class ZeroReader:
 SIZE = 30 * 1024 * 1024
 
 class HashedFileTestCase(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         hasher = hashlib.new('md5')
         hasher.update(b'hello')
         self.HELLO_MD5 = hasher.hexdigest()
@@ -50,7 +50,7 @@ class HashedFileTestCase(unittest.TestCase):
         hasher.update(b', world!')
         self.HELLO_WORLD_SHA256 = hasher.hexdigest()
 
-    def test_attrs(self):
+    def test_attrs(self) -> None:
         hf = HashedFile('hello.txt')
         self.assertIs(hf.have_hashes, False)
 
@@ -69,7 +69,7 @@ class HashedFileTestCase(unittest.TestCase):
         self.assertIs(hf.have_hashes, True)
         self.assertEqual(hf.sha256, self.HELLO_SHA256)
 
-    def test_matches(self):
+    def test_matches(self) -> None:
         first = HashedFile('hello.txt')
         first.md5 = self.HELLO_MD5
 
@@ -91,7 +91,7 @@ class HashedFileTestCase(unittest.TestCase):
         self.assertIs(first.matches(second), False)
         self.assertIs(second.matches(first), False)
 
-    def test_progress(self):
+    def test_progress(self) -> None:
         print('', file=sys.stderr)
         HashedFile.from_file('progress.bin', ZeroReader(SIZE),
                 size=SIZE,
@@ -122,7 +122,7 @@ class HashedFileTestCase(unittest.TestCase):
         HashedFile.from_concatenated_files('concatenated.bin',
                 [ZeroReader(SIZE), ZeroReader(SIZE)])
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         pass
 
 if __name__ == '__main__':

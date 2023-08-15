@@ -7,6 +7,7 @@
 import os
 import sys
 import unittest
+from typing import Union
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -18,13 +19,13 @@ from game_data_packager.data import (PackageRelation)
 from game_data_packager.packaging.deb import (DebPackaging)
 
 class DebTestCase(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         pass
 
-    def test_rename_package(self):
+    def test_rename_package(self) -> None:
         dp = DebPackaging()
 
-        def t(in_, out):
+        def t(in_:str, out:str) -> None:
             self.assertEqual(dp.rename_package(in_), out)
 
         # generic
@@ -40,10 +41,12 @@ class DebTestCase(unittest.TestCase):
         t('libgcc_s.so.1', 'libgcc1')
         t('libjpeg.so.62', 'libjpeg62-turbo | libjpeg62')
 
-    def test_relation(self):
+    def test_relation(self) -> None:
         dp = DebPackaging()
 
-        def t(in_, out):
+        def t(in_:list[Union[str,dict[str,str]]],
+              out:list[str]
+        ) -> None:
             self.assertEqual(
                     sorted(dp.format_relations(map(PackageRelation, in_))),
                     out)
@@ -58,7 +61,7 @@ class DebTestCase(unittest.TestCase):
         t([dict(rpm='bar', generic='baz')], ['baz'])
         t([dict(rpm='bar')], [])
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         pass
 
 if __name__ == '__main__':

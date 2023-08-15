@@ -7,6 +7,7 @@
 import os
 import sys
 import unittest
+from typing import Union
 
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
@@ -18,14 +19,16 @@ from game_data_packager.data import (PackageRelation)
 from game_data_packager.packaging.rpm import (RpmPackaging)
 
 class RpmTestCase(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         pass
 
-    def test_relation(self):
+    def test_relation(self) -> None:
         # a random distribution that we don't actually support
         rp = RpmPackaging('caldera')
 
-        def t(in_, out):
+        def t(in_:list[Union[str,dict[str,str]]],
+              out:list[str]
+        ) -> None:
             self.assertEqual(
                     sorted(rp.format_relations(map(PackageRelation, in_))),
                     out)
@@ -44,7 +47,7 @@ class RpmTestCase(unittest.TestCase):
             rp.format_relation(
                     PackageRelation('libopenal.so.1 | bundled-openal'))
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         pass
 
 if __name__ == '__main__':

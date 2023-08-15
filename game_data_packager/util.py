@@ -84,7 +84,7 @@ def which(exe:str) -> Optional[str]:
     return None
 
 
-def human_size(size):
+def human_size(size:int) -> str:
     # 0.0 KiB up to 1024.0 KiB
     if size < MEBIBYTE:
         return '%.1f KiB' % (size / KIBIBYTE)
