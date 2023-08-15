@@ -14,7 +14,7 @@ import stat
 import subprocess
 import sys
 import yaml
-from typing import Type, Union
+from typing import Optional, Type, Union
 
 SafeLoader:Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
 try:
@@ -43,15 +43,16 @@ class TemporaryUmask(object):
         with TemporaryUmask(0o022):
             os.makedirs('usr/share/misc')
     """
+    saved_mask:Optional[int]
 
-    def __init__(self, desired_mask):
+    def __init__(self, desired_mask:int) -> None:
         self.desired_mask = desired_mask
         self.saved_mask = None
 
-    def __enter__(self):
+    def __enter__(self) -> None:
         self.saved_mask = os.umask(self.desired_mask)
 
-    def __exit__(self, et, ev, tb):
+    def __exit__(self, et, ev, tb) -> None:
         os.umask(self.saved_mask)
 
 
@@ -59,18 +60,18 @@ def load_yaml(stream):
     return yaml.load(stream, Loader=SafeLoader)
 
 
-def mkdir_p(path):
+def mkdir_p(path:str) -> None:
     if not os.path.isdir(path):
         with TemporaryUmask(0o022):
             os.makedirs(path)
 
 
-def rm_rf(path):
+def rm_rf(path:str) -> None:
     if os.path.exists(path):
         shutil.rmtree(path)
 
 
-def which(exe):
+def which(exe:str) -> Optional[str]:
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
         try:
             abspath = os.path.join(path, exe)
@@ -92,7 +93,7 @@ def human_size(size):
     return '%.1f MiB' % (size / (MEBIBYTE))
 
 
-def copy_with_substitutions(from_, to, **kwargs):
+def copy_with_substitutions(from_:str, to, **kwargs) -> None:
     for line in from_:
         for k, v in kwargs.items():
             line = line.replace(k, v)
@@ -115,7 +116,7 @@ def prefered_langs() -> list[str]:
         lang = lang.split('.')[0]
         if not lang or lang == 'C':
             continue
-        if lang in ('en_US', 'en_GB', 'pt_BR'):
+        if lang not in prefered_langs.langs:
             prefered_langs.langs.append(lang)
         lang = lang[0:2]
         if lang not in prefered_langs.langs:
@@ -217,7 +218,9 @@ def check_output(command:list[str], *args, **kwargs):
     return subprocess.check_output(command, *args, **kwargs)
 
 
-def recursive_utime(directory:int, orig_time):
+def recursive_utime(directory:str,
+                    orig_time:Union[float,[tuple[float,float]]]
+    ) -> None:
     """Recursively set the access and modification times of everything
     in directory to orig_time.
 
@@ -232,7 +235,7 @@ def recursive_utime(directory:int, orig_time):
             os.utime(full, orig_time)
 
 
-def normalize_permissions(directory):
+def normalize_permissions(directory:str) -> None:
     for dirpath, dirnames, filenames in os.walk(directory):
         for fn in filenames + dirnames:
             full = os.path.join(dirpath, fn)
