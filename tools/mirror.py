@@ -33,7 +33,6 @@ class Archive:
     sha1:str
     download:str
 
-archives:list[Archive] = []
 
 os.environ.pop('GDP_MIRROR', None)
 
@@ -43,39 +42,44 @@ args = parser.parse_args()
 
 print('loading game definitions...')
 
-for gamename, game in load_games().items():
-    game.load_file_data()
-    for filename, file in game.files.items():
-        if file.unsuitable:
-            # quake2-rogue-2.00.tar.xz could have been tagged this way
-            archive = os.path.join(args.destination, filename)
-            if os.path.isfile(archive):
-                print('Obsolete archive: %s (%s)' % (archive, file.unsuitable))
-            continue
-        elif not file.download:
-            continue
+def load_archives() -> list[Archive]:
+    archives:list[Archive] = []
 
-        url = Downloader.choose_mirror(file)[0]
-        if '?' not in url:
-            destname = os.path.basename(url)
-        elif '?' not in filename:
-            destname = filename
-        elif url.endswith('?download'):
-            destname = os.path.basename(url)
-            destname = destname[0:len(destname)-len('?download')]
-        else:
-            print("Can't compute filename for %s = %s" % (filename, url))
-            # bothersome hexen2demo_nov1997-linux-i586.tgz
-            continue
-        archive= Archive()
-        archive.filename = filename
-        archive.name = destname
-        archive.size = file.size
-        archive.md5 = file.md5
-        archive.sha1 = file.sha1
-        archive.download = url
-        archives.append(archive)
+    for gamename, game in load_games().items():
+        game.load_file_data()
+        for filename, file in game.files.items():
+            if file.unsuitable:
+                # quake2-rogue-2.00.tar.xz could have been tagged this way
+                archive = os.path.join(args.destination, filename)
+                if os.path.isfile(archive):
+                    print('Obsolete archive: %s (%s)' % (archive, file.unsuitable))
+                continue
+            elif not file.download:
+                continue
 
+            url = Downloader.choose_mirror(file)[0]
+            if '?' not in url:
+                destname = os.path.basename(url)
+            elif '?' not in filename:
+                destname = filename
+            elif url.endswith('?download'):
+                destname = os.path.basename(url)
+                destname = destname[0:len(destname)-len('?download')]
+            else:
+                print("Can't compute filename for %s = %s" % (filename, url))
+                # bothersome hexen2demo_nov1997-linux-i586.tgz
+                continue
+            archive = Archive()
+            archive.filename = filename
+            archive.name = destname
+            archive.size = file.size
+            archive.md5 = file.md5
+            archive.sha1 = file.sha1
+            archive.download = url
+            archives.append(archive)
+    return archives
+
+archives = load_archives()
 archives = sorted(archives, key=lambda k: (k.size))
 
 seen:set[str] = set()
@@ -113,7 +117,7 @@ for a in archives:
    else:
        print('checking %s ...' % archive)
        hf = HashedFile.from_file(archive, open(archive, 'rb'),
-            size=a['size'], progress=TerminalProgress())
+            size=a.size, progress=TerminalProgress())
 
    if os.path.getsize(archive) == 0:
        exit("%s is empty !!!" % archive)
