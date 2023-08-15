@@ -25,7 +25,15 @@ from game_data_packager.download import (Downloader)
 from game_data_packager.game import (load_games)
 from game_data_packager.util import (AGENT)
 
-archives = []
+class Archive:
+    filename:str
+    name:str
+    size:int
+    md5:str
+    sha1:str
+    download:str
+
+archives:list[Archive] = []
 
 os.environ.pop('GDP_MIRROR', None)
 
@@ -59,49 +67,48 @@ for gamename, game in load_games().items():
             print("Can't compute filename for %s = %s" % (filename, url))
             # bothersome hexen2demo_nov1997-linux-i586.tgz
             continue
-        archives.append({
-             'filename': filename,
-             'name': destname,
-             'size': file.size,
-             'md5': file.md5,
-             'sha1': file.sha1,
-             'download': url,
-             })
+        archive= Archive()
+        archive.filename = filename
+        archive.name = destname
+        archive.size = file.size
+        archive.md5 = file.md5
+        archive.sha1 = file.sha1
+        archive.download = url
+        archives.append(archive)
 
-archives = sorted(archives, key=lambda k: (k['size']))
+archives = sorted(archives, key=lambda k: (k.size))
 
-seen = set()
+seen:set[str] = set()
 
 for a in archives:
    # always prefer the smallest version of a file (e.g.: tnt31fix.zip)
-   if a['name'] in seen:
+   if a.name in seen:
        continue
-   seen.add(a['name'])
+   seen.add(a.name)
 
-   archive = os.path.join(args.destination, a['name'])
+   archive = os.path.join(args.destination, a.name)
 
    if not os.path.isfile(archive):
        statvfs = os.statvfs(args.destination)
        freespace = statvfs.f_frsize * statvfs.f_bavail
-       if a['size'] > freespace - KEEP_FREE_SPACE:
-           print('out of space, can not download %s' % a['name'])
+       if a.size > freespace - KEEP_FREE_SPACE:
+           print('out of space, can not download %s' % a.name)
            continue
 
        try:
-           rf = urllib.request.urlopen(urllib.request.Request(a['download'],
+           rf = urllib.request.urlopen(urllib.request.Request(a.download,
                    headers={'User-Agent': AGENT}))
        except urllib.error.HTTPError as e:
-           print(e, a['name'], a['download'])
+           print(e, a.name, a.download)
            continue
 
        if rf is None:
            continue
 
-       wf = open(archive, 'wb')
-       hf = HashedFile.from_file(a['download'], rf, wf, size=a['size'],
+       with open(archive, 'wb') as wf:
+           hf = HashedFile.from_file(a.download, rf, wf, size=a.size,
                progress=TerminalProgress(info='downloading %s as %s' %
-                  (a['download'], a['name'])))
-       wf.close()
+                  (a.download, a.name)))
        rf.close()
    else:
        print('checking %s ...' % archive)
@@ -110,9 +117,9 @@ for a in archives:
 
    if os.path.getsize(archive) == 0:
        exit("%s is empty !!!" % archive)
-   if os.path.getsize(archive) != a['size']:
+   if os.path.getsize(archive) != a.size:
        exit("%s has the wrong size !!!" % archive)
-   if a['md5'] and a['md5'] != hf.md5:
+   if a.md5 and a.md5 != hf.md5:
        exit("md5 doesn't match for %s !!!" % archive)
-   if a['sha1'] and a['sha1'] != hf.sha1:
+   if a.sha1 and a.sha1 != hf.sha1:
        exit("sha1 doesn't match for %s !!!" % archive)

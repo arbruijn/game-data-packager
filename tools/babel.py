@@ -11,6 +11,7 @@
 # Online at https://game-data-packager.debian.net/available.html
 
 import os
+from typing import Optional, Union
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
@@ -20,12 +21,12 @@ SHOPS=[('url_steam', 'Steam', 'https://steamcommunity.com/groups/debian_gdp#cura
        ('url_misc', 'Misc.', None)]
 
 games = []
-genres = dict()
+genres:dict[str,int] = dict()
 langs = dict()
 langs['total'] = 0
 
 for name, game in load_games().items():
-    stats = dict()
+    stats:dict[str,Union[int,str]] = dict()
     for package in game.packages.values():
         langs['total'] += 1
         if package.demo_for:
@@ -37,6 +38,7 @@ for name, game in load_games().items():
     # free-as-in-beer
     fullfree = True
     somefree = False
+    year:Optional[int]
     if game.copyright:
         year = int(game.copyright[2:6])
     else:

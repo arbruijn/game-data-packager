@@ -45,7 +45,7 @@ print('# Reading data from ScummVM wiki...')
 
 soup = BeautifulSoup(open("scummvm.html"), "html.parser")
 
-downloads = dict()
+downloads:dict[str,dict[str,str]] = dict()
 for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
     print('## ' +table.find_previous('span').text)
     for row in table.find_all('tr'):
@@ -70,7 +70,9 @@ for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
 
             m = re.search(r'http://store.steampowered.com/app/(.*?)$', url)
             if m:
-                downloads[game]['steam'] = int(m.group(1))
+                game_id = m.group(1)
+                int(game_id)
+                downloads[game]['steam'] = m.group(1)
                 continue
 
             print(game, url)

@@ -15,11 +15,11 @@ from debian.debian_support import Version
 from game_data_packager.game import load_games
 from game_data_packager.gog import GOG
 
-yaml_files = {}
+yaml_files:dict[str,str] = {}
 owned_files = []
 owned_games = GOG.owned_games()
 
-def decode_filename(archive):
+def decode_filename(archive:str) -> tuple[str,str,str]:
     game = archive[len('setup_')::]
     game = game.rsplit('_', 1)[0].strip()
     version = archive.split('_')[-1][:-4:]
