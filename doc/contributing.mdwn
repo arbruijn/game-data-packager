@@ -1,0 +1,14 @@
+# Contributing
+
+## baseline
+
+the oldest Python3 supported should be
+the one in the "stable" distribution,
+
+(? and Ubuntu LTS ?)
+
+## Interresting new Python3 features:
+
+### Typing Annotations
+
+3.11: https://realpython.com/python-type-self/
