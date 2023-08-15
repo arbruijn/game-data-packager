@@ -16,6 +16,7 @@ import shutil
 import string
 import sys
 import traceback
+from typing import Optional, Union
 
 from gdp_launcher_version import GAME_PACKAGE_VERSION
 
@@ -65,7 +66,7 @@ else:
                 line = line.strip("'")
             DISTRO = line
 
-def expand(path, **kwargs):
+def expand(path:Optional[str], **kwargs:dict[str,str]) -> Optional[str]:
     if path is None:
         return None
 
@@ -73,7 +74,7 @@ def expand(path, **kwargs):
         **kwargs))
 
 
-def force_list(x):
+def force_list(x:Union[str,list[str],set[str]]) -> list[str]:
     if isinstance(x, str):
         return x.split()
     else:
@@ -109,7 +110,7 @@ prefered_langs.langs = None
 
 
 class Launcher:
-    def __init__(self, argv=None):
+    def __init__(self, argv=None) -> None:
         name = os.path.basename(sys.argv[0])
 
         if name.endswith('.py'):
@@ -309,17 +310,20 @@ class Launcher:
 
         logger.debug('Arguments: %r', self.argv)
 
-    def set_id(self):
+    def set_id(self) -> None:
         pass
 
-    def expand(self, path, **kwargs):
+    def expand(self, path:str, **kwargs:dict[str,str]) -> str:
         expand_tokens = {}
         expand_tokens.update(self.expand_tokens)
         expand_tokens.update(kwargs)
         return expand(path, **expand_tokens)
 
-    def check_required_files(self, base_directories, required_files,
-            warn=True):
+    def check_required_files(self,
+            base_directories,
+            required_files,
+            warn:bool=True
+        ) -> bool:
         for f in required_files:
             f = self.expand(f)
             logger.debug('looking for %s', f)
@@ -335,10 +339,10 @@ class Launcher:
         else:
             return True
 
-    def run_error(self, message):
+    def run_error(self, message:str) -> None:
         logger.error(message)
 
-    def main(self):
+    def main(self) -> None:
         if self.engines:
             for e in self.engines:
                 e = self.expand(e)
@@ -379,21 +383,21 @@ class Launcher:
         else:
             raise AssertionError('exec_game should never return')
 
-    def flush(self):
+    def flush(self) -> None:
         for f in (sys.stdout, sys.stderr):
             f.flush()
 
-    def select_language(self):
+    def select_language(self) -> None:
         # don't do anything, we have no GUI
         pass
 
-    def run_confirm_binary_only(self):
+    def run_confirm_binary_only(self) -> None:
         # don't do anything, we have no GUI
         self.run_error('Not running binary-only game without '
                 '--allow-binary-only')
         sys.exit(1)
 
-    def exec_game(self, _unused=None):
+    def exec_game(self, _unused=None) -> None:
         self.exit_status = 69   # EX_UNAVAILABLE
 
         # Copy before linking, so that the copies will suppress symlink
@@ -535,7 +539,7 @@ class Launcher:
 
         raise AssertionError('os.execve should never return')
 
-    def load_text(self, filename, placeholder):
+    def load_text(self, filename:str, placeholder:str) -> str:
         for f in ('%s.%s' % (self.id, filename),
                 '%s.%s' % (self.game, filename),
                 filename):

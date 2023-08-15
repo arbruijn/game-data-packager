@@ -13,6 +13,7 @@ import os
 import sys
 import traceback
 from contextlib import suppress
+from typing import Optional, TextIO
 
 import gi
 
@@ -48,14 +49,14 @@ class LanguageCodes(enum.StrEnum):
 
 
 class IniEditor:
-    def __init__(self, edits):
-        self.lines = []
+    def __init__(self, edits) -> None:
+        self.lines:list[str] = []
         self.edits = edits
-        self.__section = None
-        self.__section_lines = []
-        self.__sections = set()
+        self.__section:Optional[str] = None
+        self.__section_lines:list[str] = []
+        self.__sections:set[str] = set()
 
-    def load(self, reader):
+    def load(self, reader) -> None:
         # Simple INI parser. Not using ConfigParser because Unreal
         # uses duplicate keys within sections, and we want to preserve
         # comments, blank lines etc.
@@ -80,7 +81,7 @@ class IniEditor:
                 self.__section_lines = ['[%s]' % edit['section']]
                 self.__end_section()
 
-    def __end_section(self):
+    def __end_section(self) -> None:
         self.__sections.add(self.__section)
 
         for edit in self.edits:
@@ -133,12 +134,12 @@ class IniEditor:
         self.__section_lines = []
         self.__section = None
 
-    def save(self, writer):
+    def save(self, writer:TextIO) -> None:
         for line in self.lines:
             print(line, file=writer)
 
 class FullLauncher(Launcher):
-    def set_id(self):
+    def set_id(self) -> None:
         self.keyfile = GLib.KeyFile()
         desktop = os.path.join(RUNTIME_BUILT, self.id + '.desktop')
         if os.path.exists(desktop):
@@ -173,7 +174,7 @@ class FullLauncher(Launcher):
 
             self.id = override_id
 
-    def exec_game(self, _unused=None):
+    def exec_game(self, _unused=None) -> None:
         if self.id == 'ut99':
             dest = os.path.join(self.dot_directory, 'System64')
 
@@ -349,10 +350,10 @@ class FullLauncher(Launcher):
         self.argv.append(self.data.get("languages").get('arg'))
         self.argv.append(selected_language)
 
-    def write_confirm_binary_only_stamp(self):
+    def write_confirm_binary_only_stamp(self) -> None:
         open(self.warning_stamp, 'a').close()
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
 
         # Migrate old directories to new, e.g. ~/.loki/ut -> ~/.utpg
@@ -418,20 +419,20 @@ class FullLauncher(Launcher):
 
         self.grid.attach(subgrid, 0, 2, 2, 1)
 
-    def run_error(self, message):
+    def run_error(self, message:str) -> None:
         self.show_error(message)
 
         context = GLib.MainContext.default()
         while len(Gtk.Window.get_toplevels()) > 0:
             context.iteration(True)
 
-    def show_error(self, message):
+    def show_error(self, message:str) -> None:
         self.text_view.get_buffer().set_text(message)
         self.ok_button.set_sensitive(False)
         self.check_box.set_visible(False)
         self.window.present()
 
-    def run_confirm_binary_only(self):
+    def run_confirm_binary_only(self) -> None:
         self.text_view.get_buffer().set_text(
                 self.load_text('confirm-binary-only.txt',
                     'Binary-only game, we cannot fix bugs or security '
@@ -446,7 +447,7 @@ class FullLauncher(Launcher):
         while len(Gtk.Window.get_toplevels()) > 0:
             context.iteration(True)
 
-    def __confirm_binary_only_cb(self):
+    def __confirm_binary_only_cb(self) -> None:
         try:
             self.write_confirm_binary_only_stamp()
             self.exec_game()
