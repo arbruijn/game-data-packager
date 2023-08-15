@@ -219,7 +219,7 @@ def check_output(command:list[str], *args, **kwargs):
 
 
 def recursive_utime(directory:str,
-                    orig_time:Union[float,[tuple[float,float]]]
+                    orig_time:Union[float,tuple[float,float]]
     ) -> None:
     """Recursively set the access and modification times of everything
     in directory to orig_time.
