@@ -86,12 +86,12 @@ class HashedFile:
         return self
 
     @property
-    def have_hashes(self):
+    def have_hashes(self) -> bool:
         return ((self.md5 is not None) or
                 (self.sha1 is not None) or
                 (self.sha256 is not None))
 
-    def matches(self, other):
+    def matches(self, other:HashedFile) -> bool:
         matched = False
 
         if self.skip_hash_matching or other.skip_hash_matching:
@@ -144,34 +144,34 @@ class HashedFile:
         return True
 
     @property
-    def size(self):
+    def size(self) -> int:
         return self._size
 
     @property
-    def md5(self):
+    def md5(self) -> str:
         return self._md5
     @md5.setter
-    def md5(self, value):
+    def md5(self, value:str) -> None:
         if self._md5 is not None and value != self._md5:
             raise AssertionError('trying to set md5 of "%s" to both %s '
                     + 'and %s', self.name, self._md5, value)
         self._md5 = value
 
     @property
-    def sha1(self):
+    def sha1(self) -> str:
         return self._sha1
     @sha1.setter
-    def sha1(self, value):
+    def sha1(self, value:str) -> None:
         if self._sha1 is not None and value != self._sha1:
             raise AssertionError('trying to set sha1 of "%s" to both %s '
                     + 'and %s', self.name, self._sha1, value)
         self._sha1 = value
 
     @property
-    def sha256(self):
+    def sha256(self) -> str:
         return self._sha256
     @sha256.setter
-    def sha256(self, value):
+    def sha256(self, value:str) -> None:
         if self._sha256 is not None and value != self._sha256:
             raise AssertionError('trying to set sha256 of "%s" to both %s '
                     + 'and %s', self.name, self._sha256, value)
@@ -262,10 +262,10 @@ class WantedFile(HashedFile):
         self._look_for = set(x.lower() for x in value)
 
     @property
-    def size(self):
+    def size(self) -> int:
         return self._size
     @size.setter
-    def size(self, value):
+    def size(self, value:int) -> None:
         if self._size is not None and value != self._size:
             raise AssertionError('trying to set size of "%s" to both %d '
                     + 'and %d', self.name, self._size, value)
@@ -416,7 +416,7 @@ class PackageRelation:
 
         return str(self)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.contextual:
             ret = []
             for context, specific in self.contextual.items():
@@ -433,7 +433,7 @@ class PackageRelation:
         return '%s (%s %s)' % (self.package, self.version_operator,
                 self.version)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return 'PackageRelation(' + repr(self.to_data()) + ')'
 
 class YamlLiteral(str):
@@ -456,7 +456,7 @@ class FileGroup:
         'unsuitable',
     )
 
-    def __init__(self, name):
+    def __init__(self, name) -> None:
         self.name = name
         self.group_members = set()
 
