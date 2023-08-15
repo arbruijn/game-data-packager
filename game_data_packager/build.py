@@ -7,7 +7,7 @@
 
 from collections import defaultdict
 from enum import Enum
-from typing import Iter, Optional
+from typing import Iterator, Optional
 import logging
 import os
 import shutil
@@ -110,7 +110,7 @@ class DownloadNotAllowed(Exception):
 class CDRipFailed(Exception):
     pass
 
-def iter_fat_mounts(folder:str) -> Iter[str]:
+def iter_fat_mounts(folder:str) -> Iterator[str]:
     with open('/proc/mounts', 'r', encoding='utf8') as mounts:
         for line in mounts.readlines():
             mount, vfstype = line.split(' ')[1:3]

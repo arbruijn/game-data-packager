@@ -10,7 +10,7 @@ import importlib
 import os
 import string
 import typing
-from typing import Iter, Optional
+from typing import Iterator, Optional
 
 from ..data import (Package)
 
@@ -213,7 +213,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def _get_pkglicensedir(self, package:str) -> str:
         return '/'.join((self.LICENSEDIR, package))
 
-    def format_relations(self, relations:list[PackageRelation]) -> Iter[str]:
+    def format_relations(self, relations:list[PackageRelation]) -> Iterator[str]:
         """Yield a native dependency representation for this packaging system
         for each gdp.data.PackagingRelation in relations.
         """

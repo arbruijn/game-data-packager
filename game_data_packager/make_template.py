@@ -13,7 +13,7 @@ import tarfile
 import tempfile
 import glob
 import zipfile
-from typing import Iter
+from typing import Iterator
 
 import yaml
 try:
@@ -75,7 +75,7 @@ def is_license(file:str) -> bool:
             return True
     return False
 
-def iter_path_components(filename:str) -> Iter[str]:
+def iter_path_components(filename:str) -> Iterator[str]:
     dirname, basename = os.path.split(filename)
 
     if dirname == filename:
