@@ -29,7 +29,7 @@ class InnoSetup(SimpleUnpackable):
     def __enter__(self):
         return self
 
-    def __exit__(self, _et, _ev, _tb):
+    def __exit__(self, _et, _ev, _tb) -> None:
         pass
 
     def extractall(

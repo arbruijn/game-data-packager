@@ -6,6 +6,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 from abc import (ABCMeta, abstractmethod)
+from typing import BinaryIO, Optional
 import errno
 import os
 import shlex
@@ -21,12 +22,12 @@ class UnpackableEntry(metaclass=ABCMeta):
     """
     @property
     @abstractmethod
-    def is_directory(self):
+    def is_directory(self) -> bool:
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def is_regular_file(self):
+    def is_regular_file(self) -> bool:
         """True if the entry is a regular file. False if it is a
         directory, symlink, or some special thing like an instruction
         to patch some other file.
@@ -34,38 +35,38 @@ class UnpackableEntry(metaclass=ABCMeta):
         raise NotImplementedError
 
     @property
-    def is_extractable(self):
+    def is_extractable(self) -> bool:
         """True if the entry is something that we can extract.
 
         The default implementation is that we can extract regular files.
         """
         return self.is_regular_file
 
-    def get_symbolic_link_target(self):
+    def get_symbolic_link_target(self) -> Optional[str]:
         """Target of the symbolic link, or None if this is not a
         symbolic link.
         """
         return None
 
     @property
-    def mtime(self):
+    def mtime(self) -> Optional[float]:
         """The last-modification time, or None if unspecified."""
         return None
 
     @property
     @abstractmethod
-    def name(self):
+    def name(self) -> str:
         """The absolute or relative filename, with Unix path separators."""
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def size(self):
+    def size(self) -> int:
         """The size in bytes."""
         raise NotImplementedError
 
     @property
-    def type_indicator(self):
+    def type_indicator(self) -> str:
         """One or more ASCII symbols indicating the file type."""
         if self.is_directory:
             ret = 'd'
@@ -91,20 +92,23 @@ class SimpleUnpackable(metaclass=ABCMeta):
 
     @property
     @abstractmethod
-    def format(self):
+    def format(self) -> str:
         """Return the YAML "format" entry for this file.
         """
         raise NotImplementedError
 
     @abstractmethod
-    def extractall(self, path, members=None):
+    def extractall(self,
+                   path,
+                   members=None
+        ) -> Optional[str]:
         """Extract all or most members of this archive to path.
         members is merely a hint: extracting more members than desired
         is allowed.
         """
         raise NotImplementedError
 
-    def seekable(self):
+    def seekable(self) -> bool:
         """Return True if the unpacker is able to seek.
         """
         return False
@@ -126,7 +130,7 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
         """
         raise NotImplementedError
 
-    def extract(self, member, path=None):
+    def extract(self, member, path=None) -> None:
         """Extract the given member from the archive into the given
         directory.
         """
@@ -166,13 +170,16 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
             with open(dest, 'xb') as writer:
                 shutil.copyfileobj(reader, writer)
 
-    def extractall(self, path, members=None):
+    def extractall(self,
+                   path,
+                   members=None
+        ) -> None:
         for entry in self:
             if entry.is_extractable:
                 if members is None or entry.name in members:
                     self.extract(entry, path)
 
-    def printdir(self):
+    def printdir(self) -> None:
         for entry in self:
             if entry.size is None:
                 size = '?' * 9
@@ -189,7 +196,7 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
                 entry.type_indicator, size, mtime,
                 shlex.quote(entry.name)))
 
-    def seekable(self):
+    def seekable(self) -> bool:
         """Return True if the unpacker is able to seek.
         """
         return False
@@ -198,21 +205,21 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
 class WrapperUnpacker(StreamUnpackable):
     """Base class for a StreamUnpackable that wraps a TarFile-like object."""
 
-    def __init__(self):
-        self._impl = None
+    def __init__(self) -> None:
+        self._impl:Optional[BinaryIO] = None
 
     @abstractmethod
     def _wrap_entry(self, entry):
         raise NotImplementedError
 
     @abstractmethod
-    def _is_entry(self, entry):
+    def _is_entry(self, entry) -> bool:
         raise NotImplementedError
 
     def __enter__(self):
         return self
 
-    def __exit__(self, ex_type, ex_value, ex_traceback):
+    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
         if self._impl is not None:
             self._impl.close()
             self._impl = None
@@ -229,37 +236,37 @@ class WrapperUnpacker(StreamUnpackable):
 class TarEntry(UnpackableEntry):
     __slots__ = 'impl'
 
-    def __init__(self, impl):
+    def __init__(self, impl) -> None:
         self.impl = impl
 
     @property
-    def is_directory(self):
+    def is_directory(self) -> bool:
         return self.impl.isdir()
 
     @property
-    def is_regular_file(self):
+    def is_regular_file(self) -> bool:
         return self.impl.isfile()
 
     @property
-    def mtime(self):
+    def mtime(self) -> float:
         return self.impl.mtime
 
     @property
-    def name(self):
+    def name(self) -> str:
         return self.impl.name
 
     @property
-    def size(self):
+    def size(self) -> int:
         return self.impl.size
 
-    def get_symbolic_link_target(self):
+    def get_symbolic_link_target(self) -> Optional[str]:
         if self.impl.issym():
             return self.impl.linkname
         else:
             return None
 
     @property
-    def type_indicator(self):
+    def type_indicator(self) -> str:
         """One or more ASCII symbols indicating the file type."""
         if self.impl.isdir():
             ret = 'd'
@@ -279,7 +286,7 @@ class TarEntry(UnpackableEntry):
 
 
 class DpkgDebUnpacker(WrapperUnpacker):
-    def __init__(self, path):
+    def __init__(self, path:str) -> None:
         self._path = path
         self._fsys_process = None
 
@@ -293,7 +300,7 @@ class DpkgDebUnpacker(WrapperUnpacker):
         ).__enter__()
         return self
 
-    def __exit__(self, ex_type, ex_value, ex_traceback):
+    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
         if self._impl is not None:
             self._impl.__exit__(ex_type, ex_value, ex_traceback)
             self._impl = None
@@ -303,14 +310,14 @@ class DpkgDebUnpacker(WrapperUnpacker):
             self._fsys_process = None
 
     @property
-    def format(self):
+    def format(self) -> str:
         return 'deb'
 
     def open(self, entry):
         assert isinstance(entry, TarEntry)
         return self._impl.extractfile(entry.impl)
 
-    def _is_entry(self, entry):
+    def _is_entry(self, entry) -> bool:
         return isinstance(entry, TarEntry)
 
     def _wrap_entry(self, entry):
@@ -318,7 +325,12 @@ class DpkgDebUnpacker(WrapperUnpacker):
 
 
 class TarUnpacker(WrapperUnpacker):
-    def __init__(self, name, reader=None, compression='*', skip=0):
+    def __init__(self,
+                 name,
+                 reader=None,
+                 compression='*',
+                 skip=0
+        ) -> None:
         super(TarUnpacker, self).__init__()
         self.skip = skip
         self.compression = compression
@@ -334,14 +346,14 @@ class TarUnpacker(WrapperUnpacker):
             name, mode='r|' + compression, fileobj=reader)
 
     @property
-    def format(self):
+    def format(self) -> str:
         return 'tar.' + self.compression
 
     def open(self, entry):
         assert isinstance(entry, TarEntry)
         return self._impl.extractfile(entry.impl)
 
-    def _is_entry(self, entry):
+    def _is_entry(self, entry) -> bool:
         return isinstance(entry, TarEntry)
 
     def _wrap_entry(self, entry):
@@ -351,32 +363,32 @@ class TarUnpacker(WrapperUnpacker):
 class ZipEntry(UnpackableEntry):
     __slots__ = 'impl'
 
-    def __init__(self, impl):
+    def __init__(self, impl) -> None:
         self.impl = impl
 
     @property
-    def is_directory(self):
+    def is_directory(self) -> bool:
         return self.name.endswith('/')
 
     @property
-    def is_regular_file(self):
+    def is_regular_file(self) -> bool:
         return not self.name.endswith('/')
 
     @property
-    def mtime(self):
+    def mtime(self) -> float:
         return time.mktime(self.impl.date_time + (0, 0, -1))
 
     @property
-    def name(self):
+    def name(self) -> str:
         return self.impl.filename
 
     @property
-    def size(self):
+    def size(self) -> int:
         return self.impl.file_size
 
 
 class ZipUnpacker(WrapperUnpacker):
-    def __init__(self, file_or_name):
+    def __init__(self, file_or_name) -> None:
         super(ZipUnpacker, self).__init__()
         if hasattr(file_or_name, 'seekable') and not file_or_name.seekable():
             self.__seekable = False
@@ -390,15 +402,15 @@ class ZipUnpacker(WrapperUnpacker):
         for entry in self._impl.infolist():
             yield ZipEntry(entry)
 
-    def _is_entry(self, entry):
+    def _is_entry(self, entry) -> bool:
         return isinstance(entry, ZipEntry)
 
     def _wrap_entry(self, entry):
         return ZipEntry(self)
 
     @property
-    def format(self):
+    def format(self) -> str:
         return 'zip'
 
-    def seekable(self):
+    def seekable(self) -> bool:
         return self.__seekable

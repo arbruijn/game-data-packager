@@ -106,32 +106,32 @@ class UmodEntry(UnpackableEntry):
         self.toc_flags = toc_flags
         self.manifest_flags = manifest_flags
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return '<%s "%s" size=%d offset=%d toc_flags=%d manifest_flags=%d>' % (
             self.__class__.__name__, self.name, self.size, self.offset,
             self.toc_flags, self.manifest_flags)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return repr(self)
 
     @property
-    def is_directory(self):
+    def is_directory(self) -> bool:
         return False
 
     @property
-    def is_regular_file(self):
+    def is_regular_file(self) -> bool:
         return True
 
     @property
-    def name(self):
+    def name(self) -> str:
         return self._name
 
     @property
-    def size(self):
+    def size(self) -> int:
         return self._size
 
     @property
-    def type_indicator(self):
+    def type_indicator(self) -> str:
         if self.toc_flags or self.manifest_flags:
             if self.toc_flags == self.manifest_flags:
                 return '-%d' % self.toc_flags
@@ -151,11 +151,11 @@ class UmodEditEntry(UmodEntry):
     """An instruction to edit a file by merging in content from the umod."""
 
     @property
-    def is_regular_file(self):
+    def is_regular_file(self) -> bool:
         return False
 
     @property
-    def type_indicator(self):
+    def type_indicator(self) -> str:
         return 'e' + super(UmodEditEntry, self).type_indicator[1:]
 
 
@@ -261,7 +261,7 @@ class UmodRequirement(UmodSection):
     def _consume_line(self,
                       umod,
                       k:str,
-                      v
+                      v:str
         ) -> None:
         if k == 'Product':
             self.product = v
@@ -334,7 +334,7 @@ class Umod(StreamUnpackable):
     The API of this class is similar to tarfile.TarFile and zipfile.ZipFile.
     """
 
-    def __init__(self, path_or_file, mode='r'):
+    def __init__(self, path_or_file, mode:str='r') -> None:
         """Constructor.
 
         path_or_file may be a string or bytes object, a file descriptor,
@@ -345,7 +345,7 @@ class Umod(StreamUnpackable):
 
         self.product = None
         self.version = None
-        self.sections = []
+        self.sections:list[Union[UmodRequirement,UmodGroup]] = []
         self.requirements = {}
         self.groups = {}
         self.entries = {}
@@ -396,10 +396,10 @@ class Umod(StreamUnpackable):
                 self.requirements[v] = section
                 expected_sections[v] = section
             elif k == 'Group':
-                section = UmodGroup(v)
-                self.sections.append(section)
-                self.groups[v] = section
-                expected_sections[v] = section
+                section_ = UmodGroup(v)
+                self.sections.append(section_)
+                self.groups[v] = section_
+                expected_sections[v] = section_
             elif k in ('Archive',
                        'CdAutoPlay',
                        'Exe',
@@ -449,7 +449,7 @@ class Umod(StreamUnpackable):
     def __enter__(self):
         return self
 
-    def __exit__(self, _et, _ev, _tb):
+    def __exit__(self, _et, _ev, _tb) -> None:
         if self.__close_file:
             self.reader.close()
 
@@ -471,16 +471,16 @@ class Umod(StreamUnpackable):
     def infolist(self):
         return [x for x in self]
 
-    def namelist(self):
+    def namelist(self) -> list[str]:
         return [x.name for x in self]
 
     def __iter__(self):
         for name in self.entry_order:
             yield self.entries[name]
 
-    def __read_compact_index(self):
+    def __read_compact_index(self) -> int:
         # http://wiki.beyondunreal.com/Legacy:Package_File_Format/Data_Details
-        byte = self.reader.read(1)[0]
+        byte:int = self.reader.read(1)[0]
         negative = bool(byte & 0x80)
         more = bool(byte & 0x40)
         value = byte & 0x3f
@@ -506,14 +506,14 @@ class Umod(StreamUnpackable):
         return value
 
     @property
-    def format(self):
+    def format(self) -> str:
         return 'umod'
 
-    def seekable(self):
+    def seekable(self) -> bool:
         # umods are always seekable
         return True
 
-    def printdir(self):
+    def printdir(self) -> None:
         print('# Product:', self.product)
         print('# Version:', self.version)
         print('# Requires:')
@@ -531,7 +531,7 @@ class Umod(StreamUnpackable):
         super(Umod, self).printdir()
 
 
-def is_umod(path_or_file):
+def is_umod(path_or_file) -> bool:
     try:
         _open(path_or_file)
         return True
