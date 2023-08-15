@@ -20,7 +20,7 @@ system-installed `game-data-packager` command, for example:
 
     $ out/run-gdp-uninstalled -d ~/tmp/gdp -n zork
 
-Further calls to `meson compile -C _build` will only process modified
+Further calls to `meson compile -C out` will only process modified
 new game description data in `data/`.
 
 The `out/run-tool-uninstalled` command can be used to run ancillary
