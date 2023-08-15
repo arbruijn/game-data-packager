@@ -17,7 +17,7 @@ KEEP_FREE_SPACE = 250 * 1024 * 1024
 
 import argparse
 import os
-import urllib
+import urllib.request
 
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
