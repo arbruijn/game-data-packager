@@ -31,11 +31,6 @@ override_dh_auto_build:
 		-- \
 		$(NULL)
 
-override_dh_auto_install:
-	dh_auto_install \
-		-- \
-		$(NULL)
-
 override_dh_auto_clean:
 	dh_auto_clean
 	@if [ "`echo *.deb`" != "*.deb" ]; then \
