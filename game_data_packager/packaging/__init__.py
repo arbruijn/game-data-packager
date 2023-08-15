@@ -10,14 +10,14 @@ import importlib
 import os
 import string
 import typing
-from typing import Optional
+from typing import Iter, Optional
 
 from ..data import (Package)
 
 
 if typing.TYPE_CHECKING:
+    from ..data import (PackageRelation)
     from ..game import (GameData)
-
 
 class RecursiveExpansionMap(dict):
     def __getitem__(self, k):
@@ -102,7 +102,7 @@ class PackagingSystem(metaclass=ABCMeta):
         # dependencies, in order by preference
         self._contexts:tuple[str, ...] = ('generic',)
 
-    def derives_from(self, context):
+    def derives_from(self, context) -> bool:
         return context in self._contexts
 
     def read_architecture(self) -> None:
@@ -178,7 +178,7 @@ class PackagingSystem(metaclass=ABCMeta):
         """Install one or more packages (a list of filenames)."""
         raise NotImplementedError
 
-    def substitute(self, template, package, **kwargs):
+    def substitute(self, template, package:str, **kwargs) -> str:
         if isinstance(template, dict):
             for c in self._contexts:
                 if c in template:
@@ -207,13 +207,13 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return template
 
-    def _get_pkgdocdir(self, package):
+    def _get_pkgdocdir(self, package:str) -> str:
         return '/'.join((self.DOCDIR, package))
 
-    def _get_pkglicensedir(self, package):
+    def _get_pkglicensedir(self, package:str) -> str:
         return '/'.join((self.LICENSEDIR, package))
 
-    def format_relations(self, relations):
+    def format_relations(self, relations:list[PackageRelation]) -> Iter[str]:
         """Yield a native dependency representation for this packaging system
         for each gdp.data.PackagingRelation in relations.
         """
@@ -229,14 +229,14 @@ class PackagingSystem(metaclass=ABCMeta):
                 yield self.format_relation(pr)
 
     @abstractmethod
-    def format_relation(self, pr):
+    def format_relation(self, pr:PackageRelation) -> str:
         """Return a native dependency representation for this packaging system
         and the given gdp.data.PackagingRelation. It is guaranteed
         that pr.contextual is empty.
         """
         raise NotImplementedError
 
-    def rename_package(self, dependency):
+    def rename_package(self, dependency:str) -> str:
         """Given an abstract package name, return the corresponding
         package name in this packaging system.
 
@@ -245,13 +245,13 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         return self.RENAME_PACKAGES.get(dependency, dependency)
 
-    def package_for_tool(self, tool):
+    def package_for_tool(self, tool:str) -> str:
         """Given an executable name, return the corresponding
         package name in this packaging system.
         """
         return self.PACKAGE_MAP.get(tool, tool)
 
-    def tool_for_package(self, package):
+    def tool_for_package(self, package:str) -> str:
         """Given a package name, return the corresponding
         main/unique executable in this packaging system.
         """
@@ -260,10 +260,14 @@ class PackagingSystem(metaclass=ABCMeta):
                 return k
         return package
 
-    def merge_relations(self, package, rel):
+    def merge_relations(self, package, rel:str) -> set[str]:
         return set(self.format_relations(package.relations[rel]))
 
-    def generate_description(self, game, package, component=None):
+    def generate_description(self,
+            game,
+            package,
+            component:Optional[str]=None
+        ) -> tuple[str,str]:
         longname = package.longname or game.longname
         if component is None:
             component = package.component
@@ -348,7 +352,7 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return (short_desc, long_desc)
 
-    def get_effective_architecture(self, package):
+    def get_effective_architecture(self, package) -> str:
         '''
         Return an architecture in this packaging system's representation.
         '''
@@ -393,22 +397,22 @@ class NoPackaging(PackagingSystem):
     A stub PackagingSystem used while checking consistency.
     """
 
-    def __init__(self, architecture=None):
+    def __init__(self, architecture=None) -> None:
         super(NoPackaging, self).__init__(architecture=architecture)
         self._contexts = ('generic',)
 
-    def current_version(self, package):
+    def current_version(self, package) -> Optional[str]:
         return None
 
-    def available_version(self, package):
+    def available_version(self, package:str) -> Optional[str]:
         return None
 
     def install_packages(
         self,
         packages,
-        method=None,
-        gain_root='su',
-        force=False,
+        method:Optional[str]=None,
+        gain_root:str='su',
+        force:bool=False,
     ):
         pass
 
@@ -416,12 +420,12 @@ class NoPackaging(PackagingSystem):
         self,
         per_package_state,
         game,
-        destination,
-        compress=True,
-    ):
+        destination:str,
+        compress:bool=True,
+    ) -> None:
         pass
 
-    def format_relation(self, pr):
+    def format_relation(self, pr:PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 

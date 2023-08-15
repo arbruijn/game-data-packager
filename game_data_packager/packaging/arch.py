@@ -9,6 +9,7 @@ import logging
 import os
 import subprocess
 import time
+from typing import Optional
 
 from . import (PackagingSystem)
 from ..util import (
@@ -41,17 +42,17 @@ class ArchPackaging(PackagingSystem):
         'i686': 'i386',
     }
 
-    def __init__(self, architecture=None):
+    def __init__(self, architecture:Optional[str]=None) -> None:
         super(ArchPackaging, self).__init__(architecture=architecture)
         self._contexts = ('arch', 'generic')
 
-    def read_architecture(self):
+    def read_architecture(self) -> None:
         super(ArchPackaging, self).read_architecture()
         # https://wiki.archlinux.org/index.php/Multilib
         if self._architecture == 'amd64' and os.path.exists('/usr/lib32/libc.so'):
             self._foreign_architectures = set(['i386'])
 
-    def is_installed(self, package):
+    def is_installed(self, package:str) -> bool:
         try:
             return subprocess.call(['pacman', '-Q', package],
                                     stdout=subprocess.DEVNULL,
@@ -59,7 +60,7 @@ class ArchPackaging(PackagingSystem):
         except FileNotFoundError:
             return False
 
-    def current_version(self, package):
+    def current_version(self, package:str) -> Optional[str]:
         try:
             return check_output(['pacman', '-Q', package],
                                 stderr=subprocess.DEVNULL,
@@ -69,7 +70,7 @@ class ArchPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def is_available(self, package):
+    def is_available(self, package:str) -> bool:
         try:
             return subprocess.call(['pacman', '-Si', package],
                                     stdout=subprocess.DEVNULL,
@@ -77,7 +78,7 @@ class ArchPackaging(PackagingSystem):
         except FileNotFoundError:
             return False
 
-    def available_version(self, package):
+    def available_version(self, package:str) -> Optional[str]:
         try:
             remote_info = check_output(['pacman', '-Si', package],
                                        text=True,
@@ -95,13 +96,13 @@ class ArchPackaging(PackagingSystem):
     def install_packages(
         self,
         packages,
-        method=None,
-        gain_root='su',
-        force=False,
+        method:Optional[str]=None,
+        gain_root:str='su',
+        force:bool=False,
     ):
         run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
-    def format_relation(self, pr):
+    def format_relation(self, pr) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 
@@ -121,7 +122,13 @@ class ArchPackaging(PackagingSystem):
 
         return self.rename_package(pr.package)
 
-    def __fill_dest_dir_arch(self, game, package, destdir, compress, arch):
+    def __fill_dest_dir_arch(self,
+            game,
+            package,
+            destdir:str,
+            compress:bool,
+            arch:str
+        ) -> None:
         PKGINFO = os.path.join(destdir, '.PKGINFO')
         short_desc, _ = self.generate_description(game, package)
         size = check_output(['du','-bs','.'], cwd=destdir)
@@ -164,9 +171,9 @@ class ArchPackaging(PackagingSystem):
         self,
         per_package_state,
         game,
-        destination,
-        compress=True,
-    ):
+        destination:str,
+        compress:bool=True,
+    ) -> str:
         package = per_package_state.package
         destdir = per_package_state.destdir
         arch = self.get_effective_architecture(package)
@@ -211,5 +218,8 @@ class ArchPackaging(PackagingSystem):
         rm_rf(destdir)
         return outfile
 
-def get_packaging_system(distro=None, architecture=None):
+def get_packaging_system(
+        distro:Optional[str]=None,
+        architecture:Optional[str]=None
+    ) -> ArchPackaging:
     return ArchPackaging(architecture=architecture)

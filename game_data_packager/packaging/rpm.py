@@ -9,6 +9,10 @@ import logging
 import os
 import subprocess
 import time
+from typing import Optional, Union, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ..data import PackageRelation
 
 from . import (PackagingSystem)
 from ..util import (
@@ -35,7 +39,10 @@ class RpmPackaging(PackagingSystem):
         'x86_64': 'amd64',
     }
 
-    def __init__(self, distro=None, architecture=None):
+    def __init__(self,
+            distro:Optional[str]=None,
+            architecture:Optional[str]=None
+        ) -> None:
         super(RpmPackaging, self).__init__(architecture=architecture)
         self.distro = distro
         if distro is None or distro == 'generic':
@@ -71,10 +78,10 @@ class RpmPackaging(PackagingSystem):
     def install_packages(
         self,
         rpms,
-        method=None,
-        gain_root='su',
-        force=False,
-    ):
+        method:Optional[str]=None,
+        gain_root:str='su',
+        force:bool=False,
+    ) -> None:
         """Install one or more packages (a list of filenames)."""
 
         if not method:
@@ -92,7 +99,7 @@ class RpmPackaging(PackagingSystem):
                                 ' using rpm instead') % method)
             run_as_root(['rpm', '-U'] + list(rpms), gain_root)
 
-    def format_relation(self, pr):
+    def format_relation(self, pr:PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 
@@ -108,8 +115,15 @@ class RpmPackaging(PackagingSystem):
 
         return self.rename_package(pr.package)
 
-    def __fill_dest_dir_rpm(self, game, package, workdir, destdir, compress,
-            architecture, release):
+    def __fill_dest_dir_rpm(self,
+            game,
+            package,
+            workdir:str,
+            destdir:str,
+            compress:bool,
+            architecture:str,
+            release:str
+        ) -> str:
         specfile = os.path.join(workdir, '%s.spec' % package.name)
         short_desc, long_desc = self.generate_description(game, package)
         short_desc = short_desc[0].upper() + short_desc[1:]
@@ -239,8 +253,8 @@ class RpmPackaging(PackagingSystem):
         self,
         per_package_state,
         game,
-        destination,
-        compress=True,
+        destination:str,
+        compress:bool=True,
     ):
         destdir = per_package_state.destdir
         package = per_package_state.package
@@ -312,11 +326,14 @@ class DnfPackaging(RpmPackaging):
                   'xdelta3': 'xdelta',
                   }
 
-    def __init__(self, distro='fedora', architecture=None):
+    def __init__(self,
+                 distro:str='fedora',
+                 architecture:Optional[str]=None
+        ) -> None:
         super(DnfPackaging, self).__init__(distro, architecture)
         self.available = None
 
-    def read_architecture(self):
+    def read_architecture(self) -> None:
         super(DnfPackaging, self).read_architecture()
         if self._architecture == 'amd64':
             self._foreign_architectures = set(['i386'])
@@ -338,7 +355,7 @@ class DnfPackaging(RpmPackaging):
 
         return package in self.available
 
-    def available_version(self, package):
+    def available_version(self, package:str) -> Optional[list[str]]:
         try:
             proc = subprocess.Popen(['dnf', 'list', package],
                                      text=True,
@@ -351,7 +368,11 @@ class DnfPackaging(RpmPackaging):
             pass
         return line.split()[1]
 
-    def install_packages(self, rpms, method='dnf', gain_root='su'):
+    def install_packages(self,
+                         rpms,
+                         method:str='dnf',
+                         gain_root:str='su'
+        ) -> None:
         super(DnfPackaging, self).install_packages(rpms, method=method,
                 gain_root=gain_root)
 
@@ -382,7 +403,7 @@ class ZypperPackaging(RpmPackaging):
                 return True
         return False
 
-    def available_version(self, package):
+    def available_version(self, package:str) -> Optional[list[str]]:
         try:
             proc = subprocess.Popen(['zypper', 'info', package],
                     text=True,
@@ -394,7 +415,11 @@ class ZypperPackaging(RpmPackaging):
             if line.startswith('Version:'):
                 return line.split(':', maxsplit=1)[1]
 
-    def install_packages(self, rpms, method='zypper', gain_root='su'):
+    def install_packages(self,
+                         rpms,
+                         method:str='zypper',
+                         gain_root:str='su'
+        ) -> None:
         super(ZypperPackaging, self).install_packages(rpms, method=method,
                 gain_root=gain_root)
 
@@ -409,7 +434,10 @@ class UrpmiPackaging(RpmPackaging):
                   'unrar-nonfree': 'unrar',
                   }
 
-    def __init__(self, distro='mageia', architecture=None):
+    def __init__(self,
+                 distro:str='mageia',
+                 architecture:Optional[str]=None
+        ) -> None:
         super(UrpmiPackaging, self).__init__(distro, architecture)
 
     def is_available(self, package:str) -> bool:
@@ -420,7 +448,7 @@ class UrpmiPackaging(RpmPackaging):
         except FileNotFoundError:
             return False
 
-    def available_version(self, package):
+    def available_version(self, package:str) -> Optional[str]:
         try:
             line = check_output(['urpmq', '-r', package]).decode('ascii')
             return line.split('-')[-2]
@@ -429,7 +457,9 @@ class UrpmiPackaging(RpmPackaging):
         except subprocess.CalledProcessError:
             return None
 
-def get_packaging_system(distro=None, architecture=None):
+def get_packaging_system(distro:Optional[str]=None,
+                         architecture:Optional[str]=None
+    ) -> Union[UrpmiPackaging,DnfPackaging,ZypperPackaging,RpmPackaging]:
     if distro is None:
         distro = _get_distro()
 
@@ -442,7 +472,7 @@ def get_packaging_system(distro=None, architecture=None):
 
     return RpmPackaging(distro, architecture)
 
-def _get_distro():
+def _get_distro() -> str:
     if os.path.isfile('/etc/mageia-release'):
         return 'mageia'
 

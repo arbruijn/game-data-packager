@@ -10,7 +10,10 @@ import os
 import stat
 import subprocess
 import typing
+from typing import Optional
 
+if typing.TYPE_CHECKING:
+    from ..data import PackageRelation
 
 try:
     from debian.deb822 import Deb822
@@ -64,13 +67,13 @@ class DebPackaging(PackagingSystem):
             'libz.so.1': 'zlib1g',
     }
 
-    def __init__(self, architecture=None):
+    def __init__(self, architecture:Optional[str]=None) -> None:
         super(DebPackaging, self).__init__(architecture=architecture)
         self.__installed = None
         self.__available = None
         self._contexts = ('deb', 'generic')
 
-    def read_architecture(self):
+    def read_architecture(self) -> None:
         self._architecture = check_output(['dpkg',
                 '--print-architecture']).strip().decode('ascii')
         self._foreign_architectures = set(check_output(['dpkg',
@@ -141,7 +144,7 @@ class DebPackaging(PackagingSystem):
 
         return package in self.__available
 
-    def current_version(self, package):
+    def current_version(self, package:str) -> Optional[str]:
         # 'dpkg-query: no packages found matching $package'
         # will leak on stderr if called with an unknown package,
         # but that should never happen
@@ -153,7 +156,7 @@ class DebPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def available_version(self, package):
+    def available_version(self, package) -> Optional[str]:
         try:
             current_ver = check_output(['apt-cache', 'madison', package],
                                         text=True)
@@ -166,10 +169,10 @@ class DebPackaging(PackagingSystem):
     def install_packages(
         self,
         debs,
-        method='apt',
-        gain_root='su',
-        force=False,
-    ):
+        method:str='apt',
+        gain_root:str='su',
+        force:bool=False,
+    ) -> None:
         if not method:
             method = 'apt'
         elif method and method not in (
@@ -195,7 +198,7 @@ class DebPackaging(PackagingSystem):
             # gdebi-gtk etc.
             subprocess.call([method] + list(debs))
 
-    def rename_package(self, p):
+    def rename_package(self, p:str) -> str:
         mapped = super(DebPackaging, self).rename_package(p)
 
         if mapped != p:
@@ -213,7 +216,7 @@ class DebPackaging(PackagingSystem):
 
         return p
 
-    def format_relation(self, pr):
+    def format_relation(self, pr:PackageRelation) -> str:
         assert not pr.contextual
 
         if pr.alternatives:
@@ -227,7 +230,12 @@ class DebPackaging(PackagingSystem):
 
         return self.rename_package(pr.package)
 
-    def __generate_control(self, game, package, destdir, component):
+    def __generate_control(self,
+            game,
+            package,
+            destdir:str,
+            component:str
+        ) -> Deb822:
         if Deb822 is None:
             raise FileNotFoundError('Cannot generate .deb packages without '
                     'python3-debian')
