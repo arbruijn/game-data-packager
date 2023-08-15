@@ -9,7 +9,7 @@ import logging
 import os
 import struct
 import re
-from typing import Any, Optional, Union
+from typing import Optional, Union
 
 from . import (StreamUnpackable, UnpackableEntry)
 
