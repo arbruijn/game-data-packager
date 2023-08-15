@@ -97,7 +97,7 @@ def prefered_langs() -> list[str]:
         lang = lang.split('.')[0]
         if not lang or lang == 'C':
             continue
-        if lang in ('en_US', 'en_GB', 'pt_BR'):
+        if lang not in prefered_langs.langs:
             prefered_langs.langs.append(lang)
         lang = lang[0:2]
         if lang not in prefered_langs.langs:
