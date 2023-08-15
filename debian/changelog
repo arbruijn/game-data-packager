@@ -26,7 +26,7 @@ game-data-packager (76) UNRELEASED; urgency=medium
         also add de,es,fr, it translations.
     - Shivah: support both "Classic" and "Kosher" editions,
               update for scummvm >=2.7.0
-    - Wolf3d: Add support for latest GOG release
+    - Wolf3d: Add support for latest GOG release (Closes: #1045356)
   * Bug fixes:
     - Brokensword1: Fix compatibility with scummvm >=2.7.0
       [Vincent Pelletier]
