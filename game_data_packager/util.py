@@ -107,9 +107,9 @@ def prefered_langs() -> list[str]:
 
     lang_raw:list[str] = []
     if 'LANGUAGE' in os.environ:
-        lang_raw = os.getenv('LANGUAGE').split(':')
+        lang_raw = os.environ['LANGUAGE'].split(':')
     if 'LANG' in os.environ:
-        lang_raw.append(os.getenv('LANG'))
+        lang_raw.append(os.environ['LANG'])
     lang_raw.append('en')
 
     prefered_langs.langs = []

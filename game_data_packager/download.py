@@ -27,8 +27,9 @@ class OutOfSpace(Exception):
 
 
 class Downloader:
+    download_failed:set[str]
 
-    def __init__(self, progress_factory=None):
+    def __init__(self, progress_factory=None) -> None:
         self.download_failed = set()
 
         if progress_factory is None:
@@ -37,7 +38,7 @@ class Downloader:
             self.progress_factory = progress_factory
 
     @staticmethod
-    def choose_mirror(wanted):
+    def choose_mirror(wanted) -> list[str]:
         mirrors = []
         mirror = os.environ.get('GDP_MIRROR')
         if mirror:
@@ -91,7 +92,10 @@ class Downloader:
             return []
         return mirrors
 
-    def download(self, wanted, dest):
+    def download(self,
+        wanted,
+        dest:str
+    ) -> tuple[str, HashedFile]:
         logger.debug('trying to download %s...', wanted.name)
         statvfs = os.statvfs(dest)
         if wanted.size > statvfs.f_frsize * statvfs.f_bavail:
@@ -157,11 +161,11 @@ if __name__ == '__main__':
 
     from .game import (load_games)
 
-    game = sys.argv[1]
+    game_ = sys.argv[1]
     filename = sys.argv[2]
     dest = sys.argv[3]
 
-    games = load_games(game=game)
+    games = load_games(game=game_)
     game = games[game]
     game.load_file_data()
     wanted = game.files[filename]

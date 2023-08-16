@@ -12,6 +12,7 @@ import sys
 import textwrap
 import time
 import zipfile
+from typing import Optional
 
 from .config import (read_config)
 from .data import (ProgressCallback)
@@ -24,7 +25,7 @@ from .version import (FORMAT, DISTRO, GAME_PACKAGE_VERSION)
 logger = logging.getLogger(__name__)
 
 class TerminalProgress(ProgressCallback):
-    def __init__(self, interval=0.2, info=None):
+    def __init__(self, interval:float=0.2, info:Optional[str]=None) -> None:
         """Constructor.
 
         Progress will update at most once per @interval seconds, unless we
@@ -35,7 +36,11 @@ class TerminalProgress(ProgressCallback):
         self.ts = time.time()
         self.info = info
 
-    def __call__(self, done=None, total=None, checkpoint=False):
+    def __call__(self,
+        done:Optional[int]=None,
+        total:Optional[int]=None,
+        checkpoint:bool=False
+    ) -> None:
         ts = time.time()
 
         if done is None or (ts < self.ts + self.interval and not checkpoint):
@@ -64,7 +69,7 @@ class TerminalProgress(ProgressCallback):
     def __enter__(self):
         return self
 
-    def __exit__(self, et=None, ev=None, tb=None):
+    def __exit__(self, et=None, ev=None, tb=None) -> None:
         self()
 
 def run_command_line() -> None:

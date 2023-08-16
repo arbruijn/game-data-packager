@@ -2341,7 +2341,7 @@ class PackagingTask(object):
                  return
         return
 
-    def check_unpacker(self, wanted, log_as_warning) -> bool:
+    def check_unpacker(self, wanted, log_as_warning:bool) -> bool:
         if not wanted.unpack:
             return True
 
@@ -2380,9 +2380,9 @@ class PackagingTask(object):
         self.unpack_tried.add(wanted.name)
         return False
 
-    def log_missing_tools(self):
+    def log_missing_tools(self) -> None:
         if not self.missing_tools:
-            return False
+            return
 
         packages = set()
 

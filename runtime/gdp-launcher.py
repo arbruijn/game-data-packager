@@ -174,7 +174,7 @@ class FullLauncher(Launcher):
 
             self.id = override_id
 
-    def exec_game(self, _unused=None) -> None:
+    def exec_game(self, _unused:None=None) -> None:
         if self.id == 'ut99':
             dest = os.path.join(self.dot_directory, 'System64')
 

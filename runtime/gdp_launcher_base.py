@@ -65,6 +65,7 @@ else:
             elif line.startswith("'"):
                 line = line.strip("'")
             DISTRO = line
+    os_release.close()
 
 def expand(path:Optional[str], **kwargs:dict[str,str]) -> Optional[str]:
     if path is None:
@@ -88,9 +89,9 @@ def prefered_langs() -> list[str]:
 
     lang_raw:list[str] = []
     if 'LANGUAGE' in os.environ:
-        lang_raw = os.getenv('LANGUAGE').split(':')
+        lang_raw = os.environ['LANGUAGE'].split(':')
     if 'LANG' in os.environ:
-        lang_raw.append(os.getenv('LANG'))
+        lang_raw.append(os.environ['LANG'])
     lang_raw.append('en')
 
     prefered_langs.langs = []
@@ -110,6 +111,8 @@ prefered_langs.langs = None
 
 
 class Launcher:
+    warning_stamp:Optional[str]
+
     def __init__(self, argv=None) -> None:
         name = os.path.basename(sys.argv[0])
 
@@ -320,8 +323,8 @@ class Launcher:
         return expand(path, **expand_tokens)
 
     def check_required_files(self,
-            base_directories,
-            required_files,
+            base_directories:list[str],
+            required_files:list[str],
             warn:bool=True
         ) -> bool:
         for f in required_files:
@@ -397,7 +400,7 @@ class Launcher:
                 '--allow-binary-only')
         sys.exit(1)
 
-    def exec_game(self, _unused=None) -> None:
+    def exec_game(self, _unused:None=None) -> None:
         self.exit_status = 69   # EX_UNAVAILABLE
 
         # Copy before linking, so that the copies will suppress symlink

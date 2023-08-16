@@ -7,6 +7,9 @@ the one in the "stable" distribution,
 
 (? and Ubuntu LTS ?)
 
+Debian Bookworm: 3.11
+Ubuntu 22.04: 3.10
+
 ## Interresting new Python3 features:
 
 ### Typing Annotations
