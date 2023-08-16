@@ -13,7 +13,7 @@ import tarfile
 import tempfile
 import glob
 import zipfile
-from typing import Iterator
+from typing import Iterator, Optional
 
 import yaml
 try:
@@ -38,7 +38,7 @@ from .util import (
 logging.basicConfig()
 logger = logging.getLogger(__name__)
 
-def guess_lang(string:str):
+def guess_lang(string:str) -> str:
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
     if path.split('-')[-1] in ('de', 'en', 'es', 'fr', 'it', 'ja', 'pl', 'ru'):
@@ -58,7 +58,7 @@ def guess_lang(string:str):
             if lang in arg:
                 return 'en'
 
-def is_probably_optional(file):
+def is_probably_optional(file:str) -> bool:
     file = file.split('?')[0]
     name, ext = os.path.splitext(file.lower())
     if ext in ('cfg', 'cmd', 'com', 'drv', 'ico', 'ini'):
@@ -88,7 +88,7 @@ def iter_path_components(filename:str) -> Iterator[str]:
     if basename:
         yield basename
 
-def is_doc(file):
+def is_doc(file:str) -> bool:
     file = file.split('?')[0]
 
     for dirname in iter_path_components(file):
@@ -107,7 +107,7 @@ def is_doc(file):
 
     return False
 
-def is_dosbox(file, opened=None):
+def is_dosbox(file:str, opened=None) -> bool:
     '''check if DOSBox assests are just dropped in games assets directory'''
     basename = os.path.basename(file)
     if basename in ('dosbox.conf',  'dosbox.exe',
@@ -142,14 +142,14 @@ def is_runtime(path):
     return False
 
 class Template:
-    def __init__(self, game, strip_paths=()):
+    def __init__(self, game, strip_paths=()) -> None:
         self.game = game
         self.plugin = None
         self.strip_paths = strip_paths
         self.has_dosbox = False
         self.preexisting_files = set(self.game.files.keys())
 
-    def new_group(self, stem):
+    def new_group(self, stem:str):
         i = 0
         name = stem
 
@@ -159,14 +159,19 @@ class Template:
 
         return self.game.ensure_group(name)
 
-    def is_scummvm(self,path):
+    def is_scummvm(self, path:str) -> bool:
         dir_l = path.lower()
         if dir_l.endswith('/scummvm') or '/scummvm/' in dir_l:
             self.plugin = 'scummvm_common'
             return True
         return False
 
-    def add_archive(self, path, lower=False, reader=None, unpack=True):
+    def add_archive(self,
+        path:str,
+        lower:bool=False,
+        reader=None,
+        unpack:bool=True
+    ):
         out_name = os.path.basename(path)
 
         if lower:
@@ -176,7 +181,7 @@ class Template:
         self.game.ensure_group('archives').group_members.add(result.name)
         return result
 
-    def add_unpacker(self, path, result, unpacker):
+    def add_unpacker(self, path:str, result, unpacker) -> None:
         if result.unpack is None:
             result.unpack = dict(format=unpacker.format)
 
@@ -321,8 +326,15 @@ class Template:
                     else:
                         package.install.add(name)
 
-    def add_file(self, path, out_name=None, opened=None, size=None,
-            lang=None, parent_unpacker=None, unpack=False):
+    def add_file(self,
+        path:str,
+        out_name:Optional[str]=None,
+        opened=None,
+        size:Optional[int]=None,
+        lang:Optional[str]=None,
+        parent_unpacker=None,
+        unpack:bool=False
+    ):
         ignorable = False
 
         if out_name is None:
@@ -528,8 +540,13 @@ class Template:
             stem='files listed in ' + os.path.basename(template),
             package=package)
 
-    def add_one_dir(self, destdir, lower=False, game=None, lang=None,
-            group_stem=None):
+    def add_one_dir(self,
+        destdir:str,
+        lower:bool=False,
+        game:Optional[str]=None,
+        lang:Optional[str]=None,
+        group_stem:Optional[str]=None
+    ) -> None:
         basename = os.path.basename(os.path.abspath(destdir))
 
         if group_stem is None:
@@ -618,7 +635,7 @@ class Template:
 
         self.reconcile_groups(contents, group_stem, package)
 
-    def add_one_gog_sh(self,archive):
+    def add_one_gog_sh(self, archive:str) -> None:
         self.add_archive(archive, unpack=True)
 
         with zipfile.ZipFile(archive, 'r') as zf:
@@ -629,7 +646,7 @@ class Template:
                         if line.startswith('id = '):
                             self.game.gog['path'] = '"%s"' % line.split('"')[1]
 
-    def add_one_innoextract(self,exe,lower):
+    def add_one_innoextract(self, exe:str, lower:bool) -> None:
         game = self.game.gog['game'] = GOG.get_id_from_archive(exe)
         if not game:
             game = os.path.basename(exe)
@@ -659,7 +676,7 @@ class Template:
         result.unpack = dict(format='innoextract')
         result.provides = set()
 
-    def add_one_deb(self,deb,lower):
+    def add_one_deb(self, deb:str, lower:bool) -> None:
         if not ON_DEBIAN or not which('dpkg-deb'):
             exit('.deb analysis is only implemented on Debian.')
 
@@ -841,7 +858,7 @@ class Template:
 
         print('\n...')
 
-def do_one_exec(pgm,lower):
+def do_one_exec(pgm:str, lower:bool) -> None:
     print('running:', pgm)
     with subprocess.Popen(['strace', '-e', 'open',
                            '-s', '100'] + pgm,
@@ -888,23 +905,21 @@ def do_one_exec(pgm,lower):
             for file in sorted(unused):
                 print("    - %s" % file)
 
-def do_flacsums(destdir, lower):
-    if which('ffmpeg'): tool = 'ffmpeg'
-    elif which('avconv'): tool = 'avconv'
-    else:
-        exit('Install either ffmpeg or avconv')
+def do_flacsums(destdir:str, lower:bool) -> None:
+    if not which('ffmpeg'):
+        exit('Install ffmpeg')
     if not which('metaflac'):
         exit('Install metaflac')
 
     fla_or_flac = '.fla'
-    md5s = dict()
+    md5s:dict[str,str] = dict()
     done_wav = 0
     done_flac = 0
     for filename in glob.glob(os.path.join(destdir, '*')):
         file = os.path.basename(filename).lower()
         file, ext = os.path.splitext(file)
         if ext == '.wav':
-            md5 = check_output([tool, '-i', filename, '-f', 'md5', '-'],
+            md5 = check_output(['ffmepg', '-i', filename, '-f', 'md5', '-'],
                      stderr=subprocess.DEVNULL,
                      text=True)
             md5 = md5.rstrip().split('=')[1]
@@ -932,7 +947,7 @@ def do_flacsums(destdir, lower):
 
     print("\n#processed %i .wav and %i .fla[c] files" % (done_wav, done_flac))
 
-def main(args, games):
+def main(args, games) -> None:
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1
     if args.execute:
         do_one_exec(args.args,args.lower)
