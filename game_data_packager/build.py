@@ -7,7 +7,7 @@
 
 from collections import defaultdict
 from enum import Enum
-from typing import Iterator, Optional
+from typing import BinaryIO, Iterator, Optional
 import logging
 import os
 import shutil
@@ -137,7 +137,7 @@ class PackagingTask(object):
         self.__builder_packaging = builder_packaging
 
         # A temporary directory.
-        self.__workdir = None
+        self.__workdir:Optional[str] = None
 
         # Clean up these directories on exit.
         self._cleanup_dirs = set()
@@ -279,7 +279,11 @@ class PackagingTask(object):
 
         self._log_not_any_of(path, size, hashes, found, candidates)
 
-    def consider_file(self, path, really_should_match_something, trusted=False):
+    def consider_file(self,
+            path:str,
+            really_should_match_something,
+            trusted:bool=False
+        ) -> None:
         if not os.path.exists(path):
             # dangling symlink
             return
@@ -401,7 +405,13 @@ class PackagingTask(object):
                            reader=fsys_process.stdout, compression='') as tar:
                         self.consider_stream(path, tar)
 
-    def _log_not_any_of(self, path, size, hashes, why, candidates):
+    def _log_not_any_of(self,
+            path:str,
+            size,
+            hashes,
+            why:str,
+            candidates
+        ) -> None:
         message = ('found %s but it is not one of the expected ' +
                 'versions:\n' +
                 '    file:   %s\n' +
@@ -431,7 +441,7 @@ class PackagingTask(object):
 
         logger.warning(message, *args)
 
-    def consider_file_or_dir(self, path, provider=None):
+    def consider_file_or_dir(self, path:str, provider=None) -> None:
         st = os.stat(path)
 
         if provider is None:
@@ -461,8 +471,13 @@ class PackagingTask(object):
                 logger.error('%s should have provided %s but did not',
                         self.found[provider.name], missing)
 
-    def fill_gaps(self, package, download=False, log=True, recheck=False,
-            requested=False):
+    def fill_gaps(self,
+            package,
+            download:bool=False,
+            log:bool=True,
+            recheck:bool=False,
+            requested:bool=False
+        ) -> FillResult:
         """Return a FillResult.
         """
         assert package is not None
@@ -686,7 +701,11 @@ class PackagingTask(object):
         logger.debug('%s: %s', package.name, result)
         return result
 
-    def consider_stream(self, name, unpacker, provider=None):
+    def consider_stream(self,
+            name,
+            unpacker,
+            provider=None
+        ) -> None:
         if provider is None:
             try_to_unpack = self.game.files
             should_provide = set()
@@ -766,7 +785,11 @@ class PackagingTask(object):
                 logger.error('%s should have provided %s but did not',
                         name, missing)
 
-    def cat_files(self, package, provider, wanted):
+    def cat_files(self,
+            package,
+            provider,
+            wanted
+        ) -> None:
         other_parts = provider.unpack['other_parts']
         for p in other_parts:
             self.fill_gap(package, self.game.files[p], download=False, log=True)
@@ -779,7 +802,7 @@ class PackagingTask(object):
                     wanted.name)
             mkdir_p(os.path.dirname(path))
             with open(path, 'wb') as writer:
-                def open_files():
+                def open_files() -> Iterator[BinaryIO]:
                     yield open(self.found[provider.name], 'rb')
                     for p in other_parts:
                         yield open(self.found[p], 'rb')
@@ -793,7 +816,13 @@ class PackagingTask(object):
             os.utime(path, (orig_time, orig_time))
             self.use_file(wanted.name, (wanted,), path, hasher)
 
-    def fill_gap(self, package, wanted, download=False, log=True, recheck=False):
+    def fill_gap(self,
+            package,
+            wanted,
+            download:bool=False,
+            log:bool=True,
+            recheck:bool=False
+        ) -> FillResult:
         """Try to unpack, download or otherwise obtain wanted.
 
         If download is true, we may attempt to download wanted or a
@@ -1233,7 +1262,7 @@ class PackagingTask(object):
 
         return self.file_status[wanted.name]
 
-    def check_complete(self, package, log=False):
+    def check_complete(self, package, log:bool=False) -> bool:
         # Got everything?
         complete = True
         for wanted in package.install_files:
@@ -1560,7 +1589,7 @@ class PackagingTask(object):
                              'aborting' % engine)
                 raise SystemExit(1)
 
-    def look_for_engine(self, engine):
+    def look_for_engine(self, engine:str) -> FillResult:
         if '(' in engine:
             engine, ver = engine.split(maxsplit=1)
             ver = ver.strip('(>=) ')
@@ -1586,11 +1615,15 @@ class PackagingTask(object):
         else:
             return FillResult.UPGRADE_NEEDED
 
-    def iter_extra_paths(self, packages):
-        return []
+    def iter_extra_paths(self, packages) -> Iterator[str]:
+        yield from ()
 
-    def look_for_files(self, paths=(), search=True, packages=None,
-            binary_executables=False):
+    def look_for_files(self,
+            paths=(),
+            search:bool=True,
+            packages=None,
+            binary_executables:bool=False
+        ) -> None:
         paths = list(paths)
 
         if self.game.binary_executables:
@@ -1671,7 +1704,7 @@ class PackagingTask(object):
             logger.debug('%s...', arg)
             self.consider_file_or_dir(arg)
 
-    def run_command_line(self, args):
+    def run_command_line(self, args) -> None:
         if logging.getLogger().isEnabledFor(logging.DEBUG):
             logger.debug('package description:\n%s',
                     yaml.dump(self.game.to_data(expand=False)))
@@ -1868,7 +1901,11 @@ class PackagingTask(object):
                     package.name)
             raise CDRipFailed()
 
-    def _add_cd_track(self, package, number, filename):
+    def _add_cd_track(self,
+           package,
+           number:int,
+           filename:str
+        ) -> None:
         install_as = package.rip_cd['filename_format'] % number
         self.cd_tracks.setdefault(package.name, {})[install_as] = filename
 
@@ -1882,9 +1919,15 @@ class PackagingTask(object):
                 other = self.game.packages[other_name]
                 self._add_cd_track(other, their_number, filename)
 
-    def prepare_packages(self, packages=None, build_demos=False, download=True,
-            search=True, log_immediately=True, everything=False,
-            requested_packages=()):
+    def prepare_packages(self,
+            packages=None,
+            build_demos:bool=False,
+            download:bool=True,
+            search:bool=True,
+            log_immediately:bool=True,
+            everything:bool=False,
+            requested_packages:tuple[str]=()
+        ):
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2170,7 +2213,11 @@ class PackagingTask(object):
         logger.debug('packages ready for building: %r', set(p.name for p in ready))
         return ready
 
-    def build_packages(self, ready, destination, compress):
+    def build_packages(self,
+            ready,
+            destination:str,
+            compress
+        ):
         packages = set()
 
         for package in ready:
@@ -2221,7 +2268,7 @@ class PackagingTask(object):
                 return icon
         return
 
-    def iter_gog_paths(self, packages=None):
+    def iter_gog_paths(self, packages=None) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2257,7 +2304,7 @@ class PackagingTask(object):
             except OSError:
                 continue
 
-    def iter_steam_paths(self, packages=None):
+    def iter_steam_paths(self, packages=None) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2302,7 +2349,7 @@ class PackagingTask(object):
                                 self.game.shortname, path)
                         yield os.path.realpath(path)
 
-    def iter_origin_paths(self, packages=None):
+    def iter_origin_paths(self, packages=None) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 

@@ -16,7 +16,7 @@ import random
 import re
 import sys
 import zipfile
-from typing import Any, Optional, Union
+from typing import Any, Iterator, Optional, Union
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -605,7 +605,7 @@ class GameData(object):
 
         return self.groups[name]
 
-    def _ensure_file(self, name):
+    def _ensure_file(self, name:str) -> WantedFile:
         assert name not in self.groups, (self.shortname, name)
 
         if name not in self.files:
@@ -1125,7 +1125,11 @@ class GameData(object):
             for member_name in group.group_members:
                 assert member_name in self.files or member_name in self.groups
 
-    def iter_expand_groups(self, grouped, *, include_groups=False):
+    def iter_expand_groups(self,
+            grouped:set[str],
+            *,
+            include_groups:bool=False
+        ) -> Iterator[Union[WantedFile, FileGroup]]:
         """Given a set of strings that are either filenames or groups,
         yield the WantedFile instances for those names or the members of
         those groups, recursively.
@@ -1145,19 +1149,19 @@ class GameData(object):
             else:
                 yield self._ensure_file(filename)
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> PackagingTask:
         self.load_file_data()
         return PackagingTask(self, **kwargs)
 
-    def construct_package(self, binary, data):
+    def construct_package(self, binary, data) -> Package:
         return Package(binary, data)
 
-    def gog_download_name(self, package):
+    def gog_download_name(self, package:Package) -> Optional[str]:
         if package.gog == False:
-            return
+            return None
         gog = package.gog or self.gog
         if 'removed' in gog:
-            return
+            return None
         return gog.get('game') or gog.get('url')
 
 def load_games(

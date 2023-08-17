@@ -166,7 +166,7 @@ if __name__ == '__main__':
     dest = sys.argv[3]
 
     games = load_games(game=game_)
-    game = games[game]
+    game = games[game_]
     game.load_file_data()
     wanted = game.files[filename]
 
