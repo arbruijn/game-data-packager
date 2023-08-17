@@ -9,7 +9,7 @@
 import os
 import stat
 import subprocess
-from typing import Optional
+from typing import Any, Optional
 
 def which(exe:str) -> Optional[str]:
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
@@ -127,29 +127,33 @@ else:
             alternatives.append(alternative)
 
 class Launcher(Gtk.Application):
-    def __init__(self, **kwargs) -> None:
+    def __init__(self, **kwargs:Any) -> None:
         super().__init__(**kwargs)
         self.connect('activate', self.on_activate)
 
-        self.game:Optional[str] = None
-        self.warp:Optional[int] = None
-        self.difficulty:Optional[int] = None
-        self.engine:Optional[list[str]] = None
-        self.win:Optional[Gtk.ApplicationWindow] = None
+        self.game:str = ''
+        self.warp:int = 0
+        self.difficulty:int = 3
+        self.engine:list[str] = []
+        self.win:Gtk.ApplicationWindow
 
-    def on_activate(self, app):
+    def on_activate(self, app:'Launcher') -> None:
         self.win = Gtk.ApplicationWindow(application=self)
         self.win.set_title("Doom 2 Master Levels")
         self.win.set_default_size(1020, 650)
         self.win.present()
 
+        def warning_callback(self:Gtk.MessageDialog, data:int) -> None:
+            exit(message)
+
         if len(alternatives) == 0:
             message = 'No DOOM engine found!\n' + requirements
-            def warning_callback(self, data):
-                exit(message)
-            md = Gtk.MessageDialog(title = 'Warning', message_type=Gtk.MessageType.WARNING, buttons=Gtk.ButtonsType.CLOSE, text = message)
+            md = Gtk.MessageDialog(title = 'Warning',
+                                   message_type = Gtk.MessageType.WARNING,
+                                   buttons = Gtk.ButtonsType.CLOSE,
+                                   text = message)
             md.set_transient_for(self.win)
-            md.set_modal(self.win)
+            md.set_modal(True)
             md.connect("response", warning_callback)
             md.show()
 
@@ -159,11 +163,12 @@ class Launcher(Gtk.Application):
             if not os.path.isfile(fullpath):
                 print('\n')
                 message = fullpath + " is missing !\n" + requirements
-                def warning_callback(self, data):
-                    exit(message)
-                md = Gtk.MessageDialog(title = 'Warning', message_type=Gtk.MessageType.WARNING, buttons=Gtk.ButtonsType.CLOSE, text = message)
+                md = Gtk.MessageDialog(title = 'Warning',
+                                       message_type = Gtk.MessageType.WARNING,
+                                       buttons = Gtk.ButtonsType.CLOSE,
+                                       text = message)
                 md.set_transient_for(self.win)
-                md.set_modal(self.win)
+                md.set_modal(True)
                 md.connect("response", warning_callback)
                 md.show()
             txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
@@ -191,13 +196,13 @@ class Launcher(Gtk.Application):
         treeview = Gtk.TreeView(model=games)
         grid.attach(treeview, 0, 0, 1, 8)
 
-        treeviewcolumn = Gtk.TreeViewColumn("Wad")
+        treeviewcolumn = Gtk.TreeViewColumn(title="Wad")
         treeview.append_column(treeviewcolumn)
         cellrenderertext = Gtk.CellRendererText()
         treeviewcolumn.pack_start(cellrenderertext, True)
         treeviewcolumn.add_attribute(cellrenderertext, "text", 0)
 
-        treeviewcolumn = Gtk.TreeViewColumn("Map")
+        treeviewcolumn = Gtk.TreeViewColumn(title="Map")
         treeview.append_column(treeviewcolumn)
         cellrenderertext = Gtk.CellRendererText()
         treeviewcolumn.pack_start(cellrenderertext, True)
@@ -311,7 +316,13 @@ class Launcher(Gtk.Application):
         grid.attach(button_quit, 2, 6, 1, 1)
         button_quit.connect("clicked", lambda _: self.win.close())
 
-    def tooltip_query(self, treeview, x, y, mode, tooltip) -> bool:
+    def tooltip_query(self,
+            treeview:Gtk.TreeView,
+            x:int,
+            y:int,
+            mode:bool,
+            tooltip:Gtk.Tooltip
+        ) -> bool:
         path = treeview.get_path_at_pos(x, y - 30) # FIXME
         if path:
             treepath, column = path[:2]
@@ -324,7 +335,7 @@ class Launcher(Gtk.Application):
             tooltip.set_text(levels[wad][1])
         return True
 
-    def select_game(self, treeview) -> None:
+    def select_game(self, treeview:Gtk.TreeView) -> None:
         self.button_exec.set_sensitive(True)
         (model, pathlist) = treeview.get_selection().get_selected_rows()
         for path in pathlist:
@@ -338,11 +349,11 @@ class Launcher(Gtk.Application):
             self.doomwiki.set_uri(url)
             self.doomwiki.set_label(url)
 
-    def select_difficulty(self, radio) -> None:
-        self.difficulty = int(radio.get_label()[0])
+    def select_difficulty(self, radio:Gtk.CheckButton) -> None:
+        self.difficulty = int(str(radio.get_label())[0])
 
-    def select_engine(self, radio) -> None:
-        self.engine = [radio.get_label().split(' ')[0]]
+    def select_engine(self, radio:Gtk.CheckButton) -> None:
+        self.engine = [str(radio.get_label()).split(' ')[0]]
         if self.engine == ['/usr/games/doomsday']:
             self.engine.append('-game')
             self.engine.append('doom2')
@@ -350,21 +361,21 @@ class Launcher(Gtk.Application):
             self.engine.append('-iwad')
             self.engine.append('/usr/share/doom/doom2.wad')
 
-    def run_game(self, event) -> None:
+    def run_game(self, button:Gtk.Button) -> None:
         subprocess.call(self.engine +
             ['-file', '%s/%s.wad' % (DIR, self.game),
             '-warp', '%d' % self.warp,
             '-skill', '%d' % self.difficulty])
 
-    def chocolate_setup(self, event) -> None:
+    def chocolate_setup(self, button:Gtk.Button) -> None:
         subprocess.call(['chocolate-doom-setup'])
 
-    def crispy_setup(self, event) -> None:
+    def crispy_setup(self, button:Gtk.Button) -> None:
         subprocess.call(['crispy-setup'])
 
-    def woof_setup(self, event) -> None:
+    def woof_setup(self, button:Gtk.Button) -> None:
         subprocess.call(['woof-setup'])
 
 if __name__ == "__main__":
     launcher = Launcher(application_id="net.debian.game_data_packager.doom2_masterlevels")
-    launcher.run()
+    launcher.run(None)
