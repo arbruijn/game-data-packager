@@ -74,7 +74,7 @@ files:
     look_for: [req21fix.wad,req21_competn.wad]
 
   av_new.zip:
-    download: http://doomedsda.us/lmps/84/av_new.zip
+    download: https://dsdarchive.com/files/wads/doom2/385/av_new.zip
     unpack:
       format: zip
     provides:
@@ -83,7 +83,7 @@ files:
     - av.txt
 
   class_ep.zip:
-    download: http://doomedsda.us/lmps/316/class_ep.zip
+    download: https://dsdarchive.com/files/wads/doom/696/class_ep.zip
     unpack:
       format: zip
     provides:
@@ -91,7 +91,7 @@ files:
     - class_ep.txt
 
   hr.zip:
-    download: http://doomedsda.us/lmps/585/hr.zip
+    download: https://dsdarchive.com/files/wads/doom2/3234/hr.zip
     unpack:
       format: zip
     provides:
@@ -100,7 +100,7 @@ files:
     - hr.txt
 
   hr2final.zip:
-    download: http://doomedsda.us/lmps/586/hr2final.zip
+    download: https://dsdarchive.com/files/wads/doom2/1625/hr2final.zip
     unpack:
       format: zip
     provides:
@@ -108,7 +108,7 @@ files:
     - hr2final.wad
 
   mm2.zip:
-    download: http://doomedsda.us/lmps/675/mm2.zip
+    download: https://dsdarchive.com/files/wads/doom2/4112/mm2.zip
     unpack:
       format: zip
     provides:
@@ -123,8 +123,8 @@ files:
     provides:
     - mm2info.wad
 
-  mm_allup.zip:
-    download: http://doomedsda.us/lmps/674/mm_allup.zip
+  mm.zip:
+    download: https://dsdarchive.com/files/wads/doom2/2034/mm.zip
     unpack:
       format: zip
     provides:
@@ -143,7 +143,7 @@ files:
     - mm11fix.txt
 
   requiem.zip:
-    download: http://doomedsda.us/lmps/765/requiem.zip
+    download: https://dsdarchive.com/files/wads/doom2/3232/requiem.zip
     unpack:
       format: zip
     provides:
@@ -154,7 +154,7 @@ files:
     - req21.txt
 
   scythe.zip:
-    download: http://doomedsda.us/lmps/789/scythe.zip
+    download: https://dsdarchive.com/files/wads/doom2/3231/scythe.zip
     unpack:
       format: zip
     provides:
@@ -199,9 +199,9 @@ groups:
     865847    a371abfc6c948e088cc653f26c54eb66  class_ep.zip
     2167267   207a853266f3f32e0d57b9d03aad891d  hr.zip
     2405339   300e248dcd1eb23ea2fef3e58fc4d459  hr2final.zip
-    2788343   7092a6a40dcad2aeb647783b939aba08  mm_allup.zip
+    2788343   7092a6a40dcad2aeb647783b939aba08  mm.zip
     65968     7d6f1015c2ed11d920f3f7ae35239ba1  mm11fix.zip
-    4243405   1bacb1013e2eae3c54fff4de97b90115  mm2.zip
+    4588209   5e5156eb2692db4e357d10858ea421af  mm2.zip
     375117    4c6313dc4b16db3c4feb0f80dcbffc22  mm2info.zip
     4187990   52df3782b73b326a8be480448bf56a45  requiem.zip
     1890738   532abfd760e9af5e72a0f5d3a8ba0de1  scythe.zip
@@ -225,7 +225,7 @@ sha1sums: |
   b0f01f03847b22d046aea2c2367be95b30998627  hr2final.wad
   53a744f5e3f3e0e9b5ee1bf22dfc60f74aee0e42  hr2final.txt
 
-  6059195ff4d3c9060860328eae638263ad429674  mm_allup.zip
+  6059195ff4d3c9060860328eae638263ad429674  mm.zip
   c576525bf15c6ea2b1b189feb4f016f66be936be  mm11fix.zip
   e4be45898b99f4b987110d2db9f5a3284d82dde2  mm.wad
   6f1dc08b411302392503eda9c91f26b14e6f66f3  mm11fix.wad
@@ -233,7 +233,7 @@ sha1sums: |
   81114aef64af753f89bc078f680676d4ff0f79d7  mm.txt
   68c2d9825d5ad141f5a166ba3dba5a53ac1b6fcc  mm11fix.txt
 
-  3fbf1dfb7f1c37c61095f96a4ee50273406990d5  mm2.zip
+  f0fc79f4f2a494b3ec165d30ecedded71bf06d88  mm2.zip
   ebbe578b6c39a2a3e472c8b70dff31ae5b6f09c7  mm2info.zip
   9a234626593dce411275f1d0cec87d448bcaf77c  mm2.wad
   4a03f1d79019b84f68749dcd485b01708f345fc1  mm2info.wad
