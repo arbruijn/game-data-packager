@@ -63,7 +63,7 @@ by a windows Steam instance running through Wine.
 try:
     import gi
     gi.require_version('Gtk', '4.0')
-    from gi.repository import GObject, Gio, Gtk
+    from gi.repository import GObject, Gio, Gtk, Gdk
 except (ImportError,ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
     if which('zenity'):
@@ -203,9 +203,14 @@ class Launcher(Gtk.Application):
         grid.set_column_spacing(5)
         self.win.set_child(grid)
 
+        css_provider = Gtk.CssProvider()
+        css_provider.load_from_data("label.smaller { margin-top: -5pt; margin-bottom: -2pt; } ", -1)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
         # level list
         def f_bind_setup(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
             label = Gtk.Inscription()
+            label.add_css_class("smaller")
             item.set_child(label)
 
         def f_bind_col1(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
