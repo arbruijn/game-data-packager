@@ -63,7 +63,7 @@ by a windows Steam instance running through Wine.
 try:
     import gi
     gi.require_version('Gtk', '4.0')
-    from gi.repository import Gtk
+    from gi.repository import GObject, Gio, Gtk, Gdk
 except (ImportError,ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
     if which('zenity'):
@@ -107,7 +107,6 @@ levels = {
     'vesperas.wad': ( 9, 'Vesperas: 7th Canto of Inferno'         , 'MAP09:_Vesperas_(Master_Levels)'),
     'virgil.wad':   ( 3, "Virgil's Lead: 3rd Canto of Inferno"    , "MAP03:_Virgil%27s_Lead_(Master_Levels)"),
 }
-description:dict[str,str] = dict()
 
 alternatives:list[str] = []
 if os.path.islink('/etc/alternatives/doom'):
@@ -126,6 +125,17 @@ else:
         if which(alternative):
             alternatives.append(alternative)
 
+
+class MasterLevel(GObject.GObject):
+    def __init__(self, game:str, warp:int, longname:str, url:str, description:str):
+        super().__init__()
+        self.game = game
+        self.warp = warp
+        self.longname = longname
+        self.url = url
+        self.description = description
+
+
 class Launcher(Gtk.Application):
     def __init__(self, **kwargs:Any) -> None:
         super().__init__(**kwargs)
@@ -136,6 +146,7 @@ class Launcher(Gtk.Application):
         self.difficulty:int = 3
         self.engine:list[str] = []
         self.win:Gtk.ApplicationWindow
+        self.games:Gio.ListStore
 
     def on_activate(self, app:'Launcher') -> None:
         self.win = Gtk.ApplicationWindow(application=self)
@@ -157,8 +168,12 @@ class Launcher(Gtk.Application):
             md.connect("response", warning_callback)
             md.show()
 
-        for level in levels.keys():
-            level = os.path.splitext(level)[0]
+        self.games = Gio.ListStore.new(MasterLevel)
+        for k in sorted(levels.keys()):
+            warp = levels[k][0]
+            longname = levels[k][1]
+            url = levels[k][2]
+            level = os.path.splitext(k)[0]
             fullpath = DIR + '/%s.wad' % level
             if not os.path.isfile(fullpath):
                 print('\n')
@@ -174,9 +189,11 @@ class Launcher(Gtk.Application):
             txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
             try:
                  with open(txt, 'r', encoding='latin1') as f:
-                     description[level] = f.read()
+                     description = f.read()
             except (PermissionError, FileNotFoundError):
-                description[level] = "failed to read " + txt
+                description = "failed to read " + txt
+
+            self.games.append(MasterLevel(level, warp, longname, url, description))
 
         self.setup_ui()
 
@@ -186,31 +203,46 @@ class Launcher(Gtk.Application):
         grid.set_column_spacing(5)
         self.win.set_child(grid)
 
+        css_provider = Gtk.CssProvider()
+        css_provider.load_from_data("label.smaller { margin-top: -5pt; margin-bottom: -2pt; } ", -1)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
         # level list
-        games = Gtk.ListStore(str, int)
-        for wad in sorted(levels.keys()):
-            game = os.path.splitext(wad)[0]
-            warp = levels[wad][0]
-            games.append([game, warp])
+        def f_bind_setup(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+            label = Gtk.Inscription()
+            label.add_css_class("smaller")
+            item.set_child(label)
 
-        treeview = Gtk.TreeView(model=games)
-        grid.attach(treeview, 0, 0, 1, 8)
+        def f_bind_col1(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+            text = item.get_item().game
+            tooltip = item.get_item().longname
+            label = item.get_child()
+            label.set_text(text)
+            label.set_tooltip_text(tooltip)
 
-        treeviewcolumn = Gtk.TreeViewColumn(title="Wad")
-        treeview.append_column(treeviewcolumn)
-        cellrenderertext = Gtk.CellRendererText()
-        treeviewcolumn.pack_start(cellrenderertext, True)
-        treeviewcolumn.add_attribute(cellrenderertext, "text", 0)
+        def f_bind_col2(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+            text = str(item.get_item().warp)
+            tooltip = item.get_item().longname
+            label = item.get_child()
+            label.set_text(text)
+            label.set_tooltip_text(tooltip)
 
-        treeviewcolumn = Gtk.TreeViewColumn(title="Map")
-        treeview.append_column(treeviewcolumn)
-        cellrenderertext = Gtk.CellRendererText()
-        treeviewcolumn.pack_start(cellrenderertext, True)
-        treeviewcolumn.add_attribute(cellrenderertext, "text", 1)
 
-        treeview.connect("query-tooltip", self.tooltip_query)
-        treeview.set_tooltip_column(0)
-        treeview.connect("cursor-changed", self.select_game)
+        selection = Gtk.SingleSelection.new(self.games)
+        selection.connect("selection-changed", self.select_game)
+        columnview = Gtk.ColumnView.new(selection)
+        col1factory = Gtk.SignalListItemFactory()
+        col2factory = Gtk.SignalListItemFactory()
+        col1factory.connect("setup", f_bind_setup)
+        col2factory.connect("setup", f_bind_setup)
+        col1factory.connect("bind", f_bind_col1)
+        col2factory.connect("bind", f_bind_col2)
+        col1 = Gtk.ColumnViewColumn.new("Wad", col1factory);
+        col1.set_fixed_width(80)
+        col2 = Gtk.ColumnViewColumn.new("Map", col2factory);
+        columnview.append_column(col1);
+        columnview.append_column(col2);
+        grid.attach(columnview, 0, 0, 1, 8)
 
         # header
         label = Gtk.Label()
@@ -316,32 +348,13 @@ class Launcher(Gtk.Application):
         grid.attach(button_quit, 2, 6, 1, 1)
         button_quit.connect("clicked", lambda _: self.win.close())
 
-    def tooltip_query(self,
-            treeview:Gtk.TreeView,
-            x:int,
-            y:int,
-            mode:bool,
-            tooltip:Gtk.Tooltip
-        ) -> bool:
-        path = treeview.get_path_at_pos(x, y - 30) # FIXME
-        if path:
-            treepath, column = path[:2]
-            model = treeview.get_model()
-            iter = model.get_iter(treepath)
-            game, warp = model[iter]
-            wad = game + '.wad'
-            if game == 'teeth' and warp == 32:
-                wad += '*'
-            tooltip.set_text(levels[wad][1])
-        return True
-
-    def select_game(self, treeview:Gtk.TreeView) -> None:
-        self.button_exec.set_sensitive(True)
-        (model, pathlist) = treeview.get_selection().get_selected_rows()
-        for path in pathlist:
-            tree_iter = model.get_iter(path)
-            self.game, self.warp = model[tree_iter]
-            self.textbuffer.set_text(description[self.game])
+    def select_game(self, selection:Gtk.SingleSelection, position: int, n_items:int) -> None:
+        selected_item = selection.get_selected_item()
+        if selected_item is not None:
+            self.button_exec.set_sensitive(True)
+            self.game = selected_item.game
+            self.warp = selected_item.warp
+            self.textbuffer.set_text(selected_item.description)
             wad = self.game + '.wad'
             if self.game == 'teeth' and self.warp == 32:
                 wad += '*'
