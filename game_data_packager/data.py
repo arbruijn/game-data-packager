@@ -8,7 +8,7 @@
 import hashlib
 import io
 import yaml
-from typing import Any, Optional
+from typing import Any, BinaryIO, Optional
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -42,15 +42,19 @@ class HashedFile:
     @classmethod
     def from_file(cls,
                   name:str,
-                  f:str,
-                  write_to=None,
+                  f:BinaryIO,
+                  write_to:Optional[BinaryIO]=None,
                   size:Optional[int]=None,
-                  progress=None):
+                  progress:Optional[ProgressCallback]=None):
         return cls.from_concatenated_files(name, [f], write_to, size, progress)
 
     @classmethod
-    def from_concatenated_files(cls, name, fs, write_to=None, size=None,
-            progress=None):
+    def from_concatenated_files(cls,
+            name:str,
+            fs:list[BinaryIO],
+            write_to:Optional[BinaryIO]=None,
+            size:Optional[int]=None,
+            progress:Optional[ProgressCallback]=None):
         md5 = hashlib.new('md5')
         sha1 = hashlib.new('sha1')
         sha256 = hashlib.new('sha256')
@@ -211,14 +215,14 @@ class WantedFile(HashedFile):
             return self._distinctive_name
         return not self.license
     @distinctive_name.setter
-    def distinctive_name(self, value):
+    def distinctive_name(self, value) -> None:
         self._distinctive_name = value
 
     @property
     def download(self):
         return self._download
     @download.setter
-    def download(self, value):
+    def download(self, value) -> None:
         if isinstance(value, dict):
             for mirror_list, details in value.items():
                 for k in details:
@@ -237,7 +241,7 @@ class WantedFile(HashedFile):
         self._download = value
 
     @property
-    def install_to(self):
+    def install_to(self) -> Optional[str]:
         if self._install_to is not None:
             return self._install_to
         if self.doc:
@@ -246,18 +250,18 @@ class WantedFile(HashedFile):
             return '$pkglicensedir'
         return None
     @install_to.setter
-    def install_to(self, value):
+    def install_to(self, value:str) -> None:
         self._install_to = value
 
     @property
-    def look_for(self):
+    def look_for(self) -> set[str]:
         if self.alternatives:
             return set([])
         if self._look_for is not None:
             return self._look_for
         return set([self.filename.lower(), self.install_as.lower()])
     @look_for.setter
-    def look_for(self, value):
+    def look_for(self, value) -> None:
         if isinstance(value, str):
             value = (value,)
         self._look_for = set(x.lower() for x in value)
@@ -276,11 +280,13 @@ class WantedFile(HashedFile):
     def provides(self):
         return self._provides
     @provides.setter
-    def provides(self, value):
+    def provides(self, value) -> None:
         self._provides = set(value)
 
-    def to_data(self, expand=True):
-        ret = {}
+    def to_data(self,
+            expand:bool=True
+        ) -> dict[str,Any]:
+        ret:dict[str,Any] = {}
 
         if expand:
             ret['name'] = self.name
@@ -403,7 +409,7 @@ class PackageRelation:
 
                 assert self.package.strip() == self.package, repr(self.package)
 
-    def to_data(self):
+    def to_data(self) -> str:
         if self.contextual:
             data = {}
 
@@ -457,7 +463,7 @@ class FileGroup:
         'unsuitable',
     )
 
-    def __init__(self, name) -> None:
+    def __init__(self, name:str) -> None:
         self.name = name
         self.group_members = set()
 
@@ -465,7 +471,7 @@ class FileGroup:
         for attr in self.RECURSIVELY_APPLIED:
             setattr(self, attr, None)
 
-    def apply_group_attributes(self, other):
+    def apply_group_attributes(self, other) -> None:
         assert isinstance(other, WantedFile) or isinstance(other, FileGroup)
 
         for attr in self.RECURSIVELY_APPLIED:
@@ -475,8 +481,12 @@ class FileGroup:
             if value is not None:
                 setattr(other, attr, value)
 
-    def to_data(self, expand=True, files=None, include_ignorable=False):
-        ret = {}
+    def to_data(self,
+            expand:bool=True,
+            files=None,
+            include_ignorable:bool=False
+        ) -> dict[str,Any]:
+        ret:dict[str,Any] = {}
 
         for attr in self.RECURSIVELY_APPLIED:
             value = getattr(self, attr)
@@ -526,11 +536,11 @@ class Package(object):
         self.name = name
 
         # Other names for this binary package
-        self._aliases = set()
+        self._aliases:set[str] = set()
 
         # Names of relative packages
-        self.demo_for = set()
-        self._better_versions = set()
+        self.demo_for:set[str] = set()
+        self._better_versions:set[str] = set()
         self.expansion_for:Optional[str] = None
         self.multi_arch = None
         # use this for games with demo_for/better_version/provides
@@ -586,7 +596,7 @@ class Package(object):
         else:
             self.default_install_to = '$assets/' + name
 
-        self.install_to = self.default_install_to
+        self.install_to:str = self.default_install_to
 
         # If true, this package is allowed to be empty
         self.empty:bool = False
@@ -835,53 +845,53 @@ class Package(object):
         elif self.section == 'doc':
             self.data_type = 'documentation'
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return '<%s %r>' % (self.__class__.__name__, self.name)
 
     @property
-    def aliases(self):
+    def aliases(self) -> set[str]:
         return self._aliases
     @aliases.setter
-    def aliases(self, value):
+    def aliases(self, value) -> None:
         self._aliases = set(value)
 
     @property
-    def lintian_overrides(self):
+    def lintian_overrides(self) -> set[str]:
         return self._lintian_overrides
     @lintian_overrides.setter
-    def lintian_overrides(self, value):
+    def lintian_overrides(self, value) -> None:
         self._lintian_overrides = set(value)
 
     @property
-    def install(self):
+    def install(self) -> set[str]:
         return self._install
     @install.setter
-    def install(self, value):
+    def install(self, value) -> None:
         self._install = set(value)
 
     @property
-    def only_file(self):
+    def only_file(self) -> Optional[str]:
         if len(self._install) == 1:
             return list(self._install)[0]
         else:
             return None
 
     @property
-    def optional(self):
+    def optional(self) -> set[str]:
         return self._optional
     @optional.setter
-    def optional(self, value):
+    def optional(self, value) -> None:
         self._optional = set(value)
 
     @property
-    def better_versions(self):
+    def better_versions(self) -> set[str]:
         return self._better_versions
     @better_versions.setter
-    def better_versions(self, value):
+    def better_versions(self, value) -> None:
         self._better_versions = set(value)
 
     @property
-    def type(self):
+    def type(self) -> str:
         """type of package: full, demo, expansion or doc
 
         full packages include quake-registered, quake2-full-data, quake3-data
@@ -901,16 +911,20 @@ class Package(object):
         return 'full'
 
     @property
-    def lang(self):
+    def lang(self) -> str:
         return self.langs[0]
 
     @lang.setter
-    def lang(self, value):
+    def lang(self, value:str) -> None:
         assert type(value) is str
         self.langs = [value]
 
-    def to_data(self, expand=True, files=None, groups=None):
-        ret = {}
+    def to_data(self,
+            expand:bool=True,
+            files:Optional[dict[str,str]]=None,
+            groups:Optional[dict[str,str]]=None
+        ) -> dict[str,Any]:
+        ret:dict[str,Any] = {}
 
         if expand:
             ret['name'] = self.name
