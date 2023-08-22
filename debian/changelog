@@ -42,6 +42,8 @@ game-data-packager (76) UNRELEASED; urgency=medium
       [Vincent Pelletier]
     - add typing annotations to Python code [adetiste]
     - make_template: remove avconv/ffmpeg hybridation [adetiste]
+    - doom2-masterlevels: replace deprecated Gtk.TreeView by Gtk.ColumnView
+      (Closes: #1043600) [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
 
