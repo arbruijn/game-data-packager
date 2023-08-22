@@ -35,11 +35,13 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - check_gog: Tolerate (skip) installer-less games
       [Vincent Pelletier]
     - doom_common: fix compat with python3-pil 10.0 [Sébastien Noel]
+    - Compet-N Doom: adjust for new DSDA download locations [fabian]
   * Internal changes:
     - dig: Tag as being available from GOG [Vincent Pelletier]
     - tools/stats.py: Add support for "section: doc" packages
       [Vincent Pelletier]
     - add typing annotations to Python code [adetiste]
+    - make_template: remove avconv/ffmpeg hybridation [adetiste]
 
  -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
 
