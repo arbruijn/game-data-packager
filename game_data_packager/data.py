@@ -8,14 +8,14 @@
 import hashlib
 import io
 import yaml
-from typing import Any, BinaryIO, Optional
+from typing import Any, BinaryIO, Optional, Union
 
 from .version import (GAME_PACKAGE_VERSION)
 
 class ProgressCallback:
     """API for a progress report."""
 
-    def __call__(self, done, total=None, checkpoint=False):
+    def __call__(self, done, total=None, checkpoint=False) -> None:
         """Update progress: we have done @done bytes out of @total
         (None if unknown).
 
@@ -27,7 +27,7 @@ class ProgressCallback:
     def __enter__(self):
         return self
 
-    def __exit__(self, et=None, ev=None, tb=None):
+    def __exit__(self, et=None, ev=None, tb=None) -> None:
         pass
 
 class HashedFile:
@@ -45,7 +45,8 @@ class HashedFile:
                   f:BinaryIO,
                   write_to:Optional[BinaryIO]=None,
                   size:Optional[int]=None,
-                  progress:Optional[ProgressCallback]=None):
+                  progress:Optional[ProgressCallback]=None
+        ) -> 'HashedFile':
         return cls.from_concatenated_files(name, [f], write_to, size, progress)
 
     @classmethod
@@ -54,7 +55,8 @@ class HashedFile:
             fs:list[BinaryIO],
             write_to:Optional[BinaryIO]=None,
             size:Optional[int]=None,
-            progress:Optional[ProgressCallback]=None):
+            progress:Optional[ProgressCallback]=None
+        ) -> 'HashedFile':
         md5 = hashlib.new('md5')
         sha1 = hashlib.new('sha1')
         sha256 = hashlib.new('sha256')
@@ -96,7 +98,7 @@ class HashedFile:
                 (self.sha256 is not None))
 
     # https://realpython.com/python-type-self/
-    def matches(self, other) -> bool:
+    def matches(self, other:'HashedFile') -> bool:
         matched = False
 
         if self.skip_hash_matching or other.skip_hash_matching:
@@ -185,44 +187,44 @@ class HashedFile:
 class WantedFile(HashedFile):
     def __init__(self, name:str) -> None:
         super(WantedFile, self).__init__(name)
-        self.alternatives = []
+        self.alternatives:list[str] = []
         self.architecture:str = 'all'
         self.doc:bool = False
-        self._distinctive_name = None
+        self._distinctive_name:Optional[bool] = None
         self.distinctive_size:bool = False
-        self._download = None
+        self._download:Union[None,str,dict[str,str]] = None
         self.executable:bool = False
         self.filename:str = name.split('?')[0]
         self.ignorable:bool = False
         self.install_as:str = self.filename
         self._install_to:Optional[str] = None
         self.license:bool = False
-        self._look_for = None
-        self._provides = set()
-        self.provides_files = set()
+        self._look_for:Optional[set[str]] = None
+        self._provides:set[str] = set()
+        self.provides_files:set['WantedFile'] = set()
         self._size:Optional[int] = None
         self.unpack = None
         self.unsuitable = None
 
-    def apply_group_attributes(self, attributes) -> None:
+    def apply_group_attributes(self, attributes:dict[str,Any]) -> None:
         for k, v in attributes.items():
             assert hasattr(self, k)
             setattr(self, k, v)
 
     @property
-    def distinctive_name(self):
+    def distinctive_name(self) -> bool:
         if self._distinctive_name is not None:
             return self._distinctive_name
         return not self.license
     @distinctive_name.setter
-    def distinctive_name(self, value) -> None:
+    def distinctive_name(self, value:bool) -> None:
         self._distinctive_name = value
 
     @property
-    def download(self):
+    def download(self) -> Union[None,str,dict[str,str]]:
         return self._download
     @download.setter
-    def download(self, value) -> None:
+    def download(self, value:Union[None,str,dict[str,str]]) -> None:
         if isinstance(value, dict):
             for mirror_list, details in value.items():
                 for k in details:
@@ -261,7 +263,7 @@ class WantedFile(HashedFile):
             return self._look_for
         return set([self.filename.lower(), self.install_as.lower()])
     @look_for.setter
-    def look_for(self, value) -> None:
+    def look_for(self, value:Union[str,tuple[str]]) -> None:
         if isinstance(value, str):
             value = (value,)
         self._look_for = set(x.lower() for x in value)
@@ -277,10 +279,10 @@ class WantedFile(HashedFile):
         self._size = int(value)
 
     @property
-    def provides(self):
+    def provides(self) -> set[str]:
         return self._provides
     @provides.setter
-    def provides(self, value) -> None:
+    def provides(self, value:Union[list[str],set[str],tuple[str,...]]) -> None:
         self._provides = set(value)
 
     def to_data(self,
@@ -383,8 +385,8 @@ class PackageRelation:
         self.package = None
         self.version:Optional[str] = None
         self.version_operator:Optional[str] = None
-        self.alternatives = []
-        self.contextual = {}
+        self.alternatives:list['PackageRelation'] = []
+        self.contextual:dict[str,'PackageRelation'] = {}
 
         if isinstance(rel, dict):
             for context, specific in rel.items():
@@ -409,7 +411,7 @@ class PackageRelation:
 
                 assert self.package.strip() == self.package, repr(self.package)
 
-    def to_data(self) -> str:
+    def to_data(self) -> Union[str,dict[str,str]]:
         if self.contextual:
             data = {}
 
@@ -445,7 +447,7 @@ class PackageRelation:
 
 class YamlLiteral(str):
     @classmethod
-    def to_yaml(cls, dumper, data):
+    def to_yaml(cls, dumper, data:Any) -> str:
         return dumper.represent_scalar(
             'tag:yaml.org,2002:str', data, style='|')
 

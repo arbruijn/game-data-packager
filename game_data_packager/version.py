@@ -15,13 +15,13 @@ srcdir = os.path.dirname(
     )
 )
 
-with open(os.path.join(srcdir, 'debian', 'changelog'), encoding='utf-8') as cl:
+with open(os.path.join(srcdir, 'debian', 'changelog'), encoding='utf-8') as fd:
     try:
         from debian.changelog import Changelog
     except ImportError:
-        GAME_PACKAGE_VERSION = cl.readline().split('(', 1)[1].split(')', 1)[0]
+        GAME_PACKAGE_VERSION = fd.readline().split('(', 1)[1].split(')', 1)[0]
     else:
-        cl = Changelog(cl, strict=False)
+        cl = Changelog(fd, strict=False)
         GAME_PACKAGE_VERSION = str(cl.full_version)
 
 GAME_PACKAGE_RELEASE = ''
