@@ -9,6 +9,7 @@ import configparser
 import logging
 import os
 import subprocess
+from typing import Iterator
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
@@ -17,11 +18,11 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
-def install_data(from_, to):
+def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 class ScummvmGameData(GameData):
-    def __init__(self, shortname, data):
+    def __init__(self, shortname, data) -> None:
         super(ScummvmGameData, self).__init__(shortname, data)
 
         self.wikibase = 'http://wiki.scummvm.org/index.php/'
@@ -39,15 +40,15 @@ class ScummvmGameData(GameData):
         if self.genre is None:
             self.genre = 'Adventure'
 
-    def _populate_package(self, package, d):
+    def _populate_package(self, package, d) -> None:
         super(ScummvmGameData, self)._populate_package(package, d)
         package.gameid = d.get('gameid')
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'ScummvmTask':
         return ScummvmTask(self, **kwargs)
 
 class ScummvmTask(PackagingTask):
-    def iter_extra_paths(self, packages):
+    def iter_extra_paths(self, packages) -> Iterator[str]:
         super(ScummvmTask, self).iter_extra_paths(packages)
 
         gameids = set()

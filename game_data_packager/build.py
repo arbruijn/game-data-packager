@@ -126,7 +126,11 @@ def iter_fat_mounts(folder:str) -> Iterator[str]:
                     yield path
 
 class PackagingTask(object):
-    def __init__(self, game, packaging=None, builder_packaging=None):
+    def __init__(self,
+        game,
+        packaging=None,
+        builder_packaging=None
+    ) -> None:
         # A GameData object.
         self.game = game
 
@@ -184,13 +188,13 @@ class PackagingTask(object):
         # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
         self.package_architectures = {}
 
-    def __del__(self):
+    def __del__(self) -> None:
         self.__exit__(None, None, None)
 
     def __enter__(self):
         return self
 
-    def __exit__(self, _et, _ev, _tb):
+    def __exit__(self, _et, _ev, _tb) -> None:
         for d in self._cleanup_dirs:
             shutil.rmtree(d, onerror=lambda func, path, ei:
                 logger.warning('error removing "%s":' % path, exc_info=ei))
@@ -218,7 +222,12 @@ class PackagingTask(object):
             self._cleanup_dirs.add(self.__workdir)
         return self.__workdir
 
-    def use_file(self, found, candidates, path, hashes=None):
+    def use_file(self,
+        found,
+        candidates,
+        path:str,
+        hashes=None
+    ) -> bool:
         logger.debug('found %s at %s', found, path)
         size = os.stat(path).st_size
 

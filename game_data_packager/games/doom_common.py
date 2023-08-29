@@ -25,7 +25,7 @@ try:
 except ImportError:
     have_omg = False
 
-def install_data(from_, to):
+def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 class DoomGameData(GameData):
@@ -53,7 +53,7 @@ class DoomGameData(GameData):
     Darkplaces).
     """
 
-    def __init__(self, shortname, data):
+    def __init__(self, shortname:str, data) -> None:
         super(DoomGameData, self).__init__(shortname, data)
 
         self.wikibase = 'http://doomwiki.org/wiki/'
@@ -73,14 +73,14 @@ class DoomGameData(GameData):
                 if 'args' not in main_wad and package.expansion_for:
                     assert self.packages[package.expansion_for].only_file
 
-    def construct_package(self, binary, data):
+    def construct_package(self, binary, data) -> 'DoomPackage':
         return DoomPackage(binary, data)
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'DoomTask':
         return DoomTask(self, **kwargs)
 
 class DoomPackage(Package):
-    def __init__(self, binary, data):
+    def __init__(self, binary, data) -> None:
         super(DoomPackage, self).__init__(binary, data)
 
         assert 'install_to' not in data, self.name
@@ -152,7 +152,7 @@ class DoomTask(PackagingTask):
             logger.error('Failed to generate icon: %s' % e)
 
 
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

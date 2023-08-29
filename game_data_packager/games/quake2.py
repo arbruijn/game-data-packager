@@ -16,17 +16,17 @@ from ..game import (GameData)
 logger = logging.getLogger(__name__)
 
 class Quake2GameData(GameData):
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'Quake2Task':
         return Quake2Task(self, **kwargs)
 
 class Quake2Task(PackagingTask):
     def fill_gaps(
         self,
         package,
-        download=False,
-        log=True,
-        recheck=False,
-        requested=False,
+        download:bool=False,
+        log:bool=True,
+        recheck:bool=False,
+        requested:bool=False,
     ):
         if package.name in (
             'quake2-reckoning-data',
@@ -46,7 +46,7 @@ class Quake2Task(PackagingTask):
             requested=requested,
         )
 
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

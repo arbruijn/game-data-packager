@@ -18,7 +18,7 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
-def install_data(from_, to):
+def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 class EcwolfGameData(GameData):
@@ -29,21 +29,21 @@ class EcwolfGameData(GameData):
     default to Wolfenstein3D
     """
 
-    def __init__(self, shortname, data):
+    def __init__(self, shortname:str, data) -> None:
         super(EcwolfGameData, self).__init__(shortname, data)
         if self.engine is None:
             self.engine = 'ecwolf'
         if self.genre is None:
             self.genre = 'First-person shooter'
 
-    def construct_package(self, binary, data):
+    def construct_package(self, binary, data) -> 'EcwolfPackage':
         return EcwolfPackage(binary, data)
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'EcwolfTask':
         return EcwolfTask(self, **kwargs)
 
 class EcwolfPackage(Package):
-    def __init__(self, binary, data):
+    def __init__(self, binary, data:dict[str,str]) -> None:
         super(EcwolfPackage, self).__init__(binary, data)
 
         if 'quirks' in data:
@@ -52,7 +52,7 @@ class EcwolfPackage(Package):
             self.quirks = ''
 
 class EcwolfTask(PackagingTask):
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

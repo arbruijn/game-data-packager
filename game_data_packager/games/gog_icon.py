@@ -19,11 +19,11 @@ except ImportError:
     have_pil = False
 
 class GOGGamesData(GameData):
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'GOGGamesIconTask':
         return GOGGamesIconTask(self, **kwargs)
 
 class GOGGamesIconTask(PackagingTask):
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

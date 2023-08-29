@@ -8,15 +8,23 @@ import logging
 import os
 import shutil
 import subprocess
+from typing import TYPE_CHECKING, Any
 
 from ..build import (PackagingTask, NoPackagesPossible)
 from ..game import (GameData)
 from ..util import (mkdir_p, which)
 
+if TYPE_CHECKING:
+    import argparse
+
 logger = logging.getLogger(__name__)
 
 class LGeneralGameData(GameData):
-    def add_parser(self, parsers, base_parser):
+    def add_parser(self,
+            parsers:'argparse._SubParsersAction',
+            base_parser:'argparse.ArgumentParser',
+            **kwargs:dict[str,Any]
+        ) -> 'argparse.ArgumentParser':
         parser = super(LGeneralGameData, self).add_parser(parsers, base_parser)
         parser.add_argument('-f', dest='download', action='store_false',
                 help='Require pg-data.tar.gz on the command line')
@@ -25,13 +33,18 @@ class LGeneralGameData(GameData):
                     'if necessary)')
         return parser
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'LGeneralTask':
         return LGeneralTask(self, **kwargs)
 
 class LGeneralTask(PackagingTask):
     def prepare_packages(
-        self, packages=None, build_demos=False, download=True,
-        search=True, log_immediately=True, everything=False,
+        self,
+        packages=None,
+        build_demos:bool=False,
+        download:bool=True,
+        search:bool=True,
+        log_immediately:bool=True,
+        everything:bool=False,
         requested_packages=()
     ):
         # don't bother even trying if it isn't going to work
@@ -58,7 +71,7 @@ class LGeneralTask(PackagingTask):
         assert self.game.packages['lgeneral-data-nonfree'] in ready
         return ready
 
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

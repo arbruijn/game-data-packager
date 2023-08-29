@@ -14,7 +14,7 @@ from ..util import (TemporaryUmask, mkdir_p)
 logger = logging.getLogger(__name__)
 
 class UnrealTask(PackagingTask):
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
@@ -30,7 +30,7 @@ class UnrealTask(PackagingTask):
             with TemporaryUmask(0o022):
                 self.__add_manifest(package, destdir)
 
-    def __add_manifest(self, package, destdir):
+    def __add_manifest(self, package, destdir:str) -> None:
         # A real Manifest.ini is much larger than this, but this is
         # enough to identify the version.
 
@@ -74,7 +74,11 @@ class UnrealTask(PackagingTask):
             for line in lines:
                 writer.write(line + '\r\n')
 
-    def __convert_logo(self, destdir, package, logo_name):
+    def __convert_logo(self,
+            destdir:str,
+            package,
+            logo_name:str
+        ) -> None:
         source_logo = os.path.join(destdir,
                 self.packaging.substitute(package.install_to, package.name).strip('/'),
                 logo_name)
@@ -105,7 +109,7 @@ class UnrealTask(PackagingTask):
                 'png', [], [])
 
 class UnrealGameData(GameData):
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'UnrealTask':
         return UnrealTask(self, **kwargs)
 
 GAME_DATA_SUBCLASS = UnrealGameData

@@ -7,9 +7,12 @@
 # this is just a proof-of-concept,
 # please don't start packaging 10.000 DOS games
 
+from __future__ import annotations
+
 import configparser
 import logging
 import os
+from typing import Any
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -25,18 +28,18 @@ class DosboxGameData(GameData):
     provided by src:game-data-packager.
     """
 
-    def __init__(self, shortname, data):
+    def __init__(self, shortname:str, data) -> None:
         super(DosboxGameData, self).__init__(shortname, data)
         self.binary_executables = 'all'
 
-    def construct_package(self, binary, data):
+    def construct_package(self, binary, data) -> DosboxPackage:
         return DosboxPackage(binary, data)
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> DosboxTask:
         return DosboxTask(self, **kwargs)
 
 class DosboxPackage(Package):
-    def __init__(self, binary, data):
+    def __init__(self, binary, data:dict[str,Any]) -> None:
         super(DosboxPackage, self).__init__(binary, data)
 
         assert 'install_to' not in data
@@ -57,7 +60,7 @@ class DosboxPackage(Package):
         assert self.main_exe
 
 class DosboxTask(PackagingTask):
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

@@ -21,7 +21,7 @@ from ..util import (TemporaryUmask,
 logger = logging.getLogger(__name__)
 
 class ZCodeGameData(GameData):
-    def __init__(self, shortname, data):
+    def __init__(self, shortname:str, data) -> None:
         super(ZCodeGameData, self).__init__(shortname, data)
 
         if self.engine is None:
@@ -30,14 +30,14 @@ class ZCodeGameData(GameData):
         if self.genre is None:
             self.genre = 'Adventure'
 
-    def construct_package(self, binary, data):
+    def construct_package(self, binary, data) -> 'ZCodePackage':
         return ZCodePackage(binary, data)
 
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'ZCodeTask':
         return ZCodeTask(self, **kwargs)
 
 class ZCodePackage(Package):
-    def __init__(self, binary, data):
+    def __init__(self, binary, data) -> None:
         super(ZCodePackage, self).__init__(binary, data)
 
         self.z_file = None
@@ -49,7 +49,7 @@ class ZCodePackage(Package):
         assert self.z_file
 
 class ZCodeTask(PackagingTask):
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir

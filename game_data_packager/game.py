@@ -16,7 +16,7 @@ import random
 import re
 import sys
 import zipfile
-from typing import Any, Iterator, Optional, Union
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -24,6 +24,9 @@ from .packaging import (NoPackaging)
 from .paths import (DATADIR)
 from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
+
+if TYPE_CHECKING:
+    import argparse
 
 logger = logging.getLogger(__name__)
 
@@ -596,7 +599,7 @@ class GameData(object):
                 if k in data:
                     setattr(f, k, data[k])
 
-    def ensure_group(self, name):
+    def ensure_group(self, name:str) -> 'FileGroup':
         assert name not in self.files, (self.shortname, name)
 
         if name not in self.groups:
@@ -614,7 +617,11 @@ class GameData(object):
 
         return self.files[name]
 
-    def add_parser(self, parsers, base_parser, **kwargs):
+    def add_parser(self,
+            parsers:'argparse._SubParsersAction',
+            base_parser:'argparse.ArgumentParser',
+            **kwargs
+        ) -> 'argparse.ArgumentParser':
         aliases = self.aliases
 
         longname = ascii_safe(self.longname)

@@ -6,10 +6,14 @@
 
 import logging
 import os
+from typing import TYPE_CHECKING, Any
 
 from ..build import (PackagingTask)
 from ..game import GameData
 from ..util import TemporaryUmask, mkdir_p
+
+if TYPE_CHECKING:
+    import argparse
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +24,7 @@ class QuakeTask(PackagingTask):
     not to be a shell script.
     """
 
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
@@ -44,10 +48,14 @@ class QuakeTask(PackagingTask):
             os.chmod(path, 0o755)
 
 class QuakeGameData(GameData):
-    def construct_task(self, **kwargs):
+    def construct_task(self, **kwargs) -> 'QuakeTask':
         return QuakeTask(self, **kwargs)
 
-    def add_parser(self, parsers, base_parser):
+    def add_parser(self,
+        parsers:'argparse._SubParsersAction',
+        base_parser:'argparse.ArgumentParser',
+        **kwargs:dict[str,Any]
+    ) -> 'argparse.ArgumentParser':
         parser = super(QuakeGameData, self).add_parser(parsers, base_parser,
                 conflict_handler='resolve')
         parser.add_argument('-m', dest='packages', action='append_const',
