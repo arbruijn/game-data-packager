@@ -52,7 +52,7 @@ class TemporaryUmask(object):
     def __enter__(self) -> None:
         self.saved_mask = os.umask(self.desired_mask)
 
-    def __exit__(self, et, ev, tb) -> None:
+    def __exit__(self, et=None, ev=None, tb=None) -> None:
         os.umask(self.saved_mask)
 
 
