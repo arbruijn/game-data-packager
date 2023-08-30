@@ -3,7 +3,7 @@ franchise: "Catacomb 3D"
 longname: "The Catacomb: Abyss"
 copyright: "\u00a9 1992 Softdisk"
 engine: reflectionhle
-genre: FPS
+genre: First-person shooter
 
 packages:
   catacomb-abyss-data:
