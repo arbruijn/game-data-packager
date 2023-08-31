@@ -26,8 +26,9 @@ class Game:
     todo:bool = False
     total:int = 0
     demos:int = 0
-    langs:dict[str,Union[int,str]] # '*'
-    missing_langs:list[str]
+    langs:dict[str,int]
+    missing_langs:set[str]
+    multi_langs:set[str]
     genre:str = 'Unknown'
     year:Optional[int] = None
     franchise:Optional[str] = None
@@ -48,7 +49,8 @@ class Game:
             if 'a' <= char <= 'z' or '0' <= char <= '9':
                self.shortname += char
         self.langs = dict()
-        self.missing_langs = []
+        self.missing_langs = set()
+        self.multi_langs = set()
 
     def __repr__(self) -> str:
         return '<%s:%s>' % (self.genre, self.shortname)
@@ -80,9 +82,12 @@ def load_stats() -> list[Game]:
         g.genre = game.genre or 'Unkown'
         g.franchise = game.franchise
         g.longname = game.longname
-        g.missing_langs = game.missing_langs
+        g.missing_langs = set(game.missing_langs)
         g.url_wikipedia = game.wikipedia
         g.url_wiki = game.wikibase + (game.wiki or '')
+        g.url_steam = game.url_steam
+        g.url_gog = game.url_gog
+        g.url_misc = game.url_misc
 
         if game.copyright:
             g.year = int(game.copyright[2:6])
@@ -101,9 +106,7 @@ def load_stats() -> list[Game]:
                 g.demos += 1
             else:
                 g.langs[package.lang] = g.langs.get(package.lang, 0) + 1
-                #for m_lang in package.langs:
-                #    if m_lang not in g.langs:
-                #        g.langs[m_lang] = '*'
+                g.multi_langs.update(set(package.langs))
 
             with game.construct_task() as task:
                 if task.fill_gaps(package=package,
@@ -113,76 +116,67 @@ def load_stats() -> list[Game]:
                 else:
                     g.somefree = True
 
-        for l in g.missing_langs:
-            if l not in g.langs:
-                g.langs[l] = 0
-
-        for shop, _, _ in SHOPS:
-            setattr(g, shop, getattr(game, shop, None))
-
         games.append(g)
 
     return games
 
 games = load_stats()
 
+# add missing games from list
+def load_todo() -> list[Game]:
+    games:list[Game] = list()
+
+    with open('debian/TODO', 'r', encoding='utf8') as missing:
+        for line in missing:
+            if line[0:2] == '##':
+                break
+
+        genre = 'Unknown'
+        for line in missing:
+            line = line.strip()
+            if line[0:1] == '#':
+                genre = line[1:len(line)].strip()
+                continue
+            elif line == '':
+                continue
+
+            if '#' in line:
+                longname, bug = line.split('#')
+                if ' ' in bug:
+                    bug, remainder = bug.split(maxsplit=1)
+                else:
+                    remainder = ''
+                shortname = longname
+                longname = ('%s <a href="https://bugs.debian.org/'
+                                   'cgi-bin/bugreport.cgi?bug=%s">#%s</a> %s'
+                                    % (longname, bug, bug, remainder))
+            elif 'http://' in line or 'https://' in line:
+                shortname = line
+                longname = line # TODO
+            else:
+                shortname = line
+                longname = line
+
+            g = Game(shortname)
+            g.todo = True
+            g.fullfree = False
+            g.genre = genre
+            g.longname = longname
+
+            games.append(g)
+    return games
+
+games += load_todo()
 
 # compute totals
-genres:dict[str,int] = dict()
 langs:dict[str,int] = dict()
-langs['total'] = 0
+genres:dict[str,int] = dict()
 for game in games:
     genres[game.genre] = genres.get(game.genre, 0) + 1
-    langs['total'] += game.total
     for lang, count in game.langs.items():
-        if count == '*': # ???
-           count = 1
-           lang = 'en'
-        langs[lang] = langs.get(lang, 0) + 1
+        langs[lang] = langs.get(lang, 0) + count
 
-# add missing games from list
-with open('debian/TODO', 'r', encoding='utf8') as missing:
-    for line in missing:
-        if line[0:2] == '##':
-            break
-
-    genre = 'Unknown'
-    for line in missing:
-        line = line.strip()
-        if line[0:1] == '#':
-            genre = line[1:len(line)].strip()
-            continue
-        elif line == '':
-            continue
-
-        genres[genre] = genres.get(genre, 0) + 1
-
-        if '#' in line:
-            longname, bug = line.split('#')
-            if ' ' in bug:
-                bug, remainder = bug.split(maxsplit=1)
-            else:
-                remainder = ''
-            shortname = longname
-            longname = ('%s <a href="https://bugs.debian.org/'
-                               'cgi-bin/bugreport.cgi?bug=%s">#%s</a> %s'
-                               % (longname, bug, bug, remainder))
-        elif 'http://' in line or 'https://' in line:
-            shortname = line
-            longname = line # TODO
-        else:
-            shortname = line
-            longname = line
-
-        g = Game(shortname)
-        g.todo = True
-        g.fullfree = False
-        g.genre = genre
-        g.longname = longname
-
-        games.append(g)
-
-games = sorted(games)
+games.sort()
 
 output = os.path.join(os.environ.get('GDP_BUILDDIR', 'out'), 'available.html')
 
@@ -199,7 +193,7 @@ html.write('''<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "ht
 
 l = sorted(langs.keys())
 for lang in l:
-    if lang in ('total', 'en'):
+    if lang == 'en':
         continue
     html.write('  #check-%s:checked ~ * .%s' % (lang, lang))
     if lang != l[-1]:
@@ -224,7 +218,7 @@ for more general information.
 
 langs_order = [k for k, v in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))]
 for lang in langs_order:
-    if lang in ('total', 'en'):
+    if lang == 'en':
         continue
     html.write('<!--label for=check-%s-->%s<!--/label--><input id=check-%s type=checkbox>&nbsp;&nbsp;' % (lang, lang, lang))
 
@@ -233,6 +227,7 @@ html.write('''<table border=1 cellspacing=0>
 <td colspan=2>&nbsp</td>
 <td>WP</td>
 <td>yaml</td>
+<td><b>Total</b></td>
 '''
 )
 for lang in langs_order:
@@ -247,16 +242,18 @@ html.write('</tr>')
 
 # BODY
 last_genre = None
+total = 0
 demos = 0
 wikipedia = set()
 for game in games:
+    total += game.total
     html.write('<tr>\n')
     genre = game.genre
     if genre != last_genre:
         html.write('<td rowspan=%i>%s</td>\n' % (genres[genre], genre))
         last_genre = genre
-    highlight = [l for l in langs_order if l not in ('total', 'en') and l in game.langs]
-    highlight += game.missing_langs
+    highlight = [l for l in langs_order if l != 'en' and l in game.langs]
+    highlight += list(game.missing_langs)
     if highlight:
         css = ' class="%s"' % ' '.join(highlight)
     else:
@@ -279,20 +276,22 @@ for game in games:
 
     if game.todo:
         html.write('<td>&nbsp;</td>')
+        html.write('  <td bgcolor="orange">!</td>\n')
     else:
         html.write('<td><a href="https://salsa.debian.org/games-team/game-data-packager/tree/master/data/%s.yaml">'
                    '⌨</a></td>' % game.shortname)
+        html.write('  <td bgcolor="lightgreen">%s</td>\n' % game.total)
 
     for lang in langs_order:
-        count = game.langs.get(lang, None)
-        if lang in ('total', 'en') and count == None:
-            html.write('  <td bgcolor="orange">!</td>\n')
-        elif lang in ('total', 'en') or count == '*':
+        count = game.langs.get(lang, 0)
+        if count and lang == 'en':
             html.write('  <td bgcolor="lightgreen">%s</td>\n' % count)
-        elif lang in game.missing_langs:
-            html.write('  <td bgcolor="orange">!</td>\n')
         elif count:
             html.write('  <td bgcolor="green">%s</td>\n' % count)
+        elif lang in game.multi_langs:
+            html.write('  <td bgcolor="lightgreen">*</td>\n')
+        elif lang in game.missing_langs:
+            html.write('  <td bgcolor="orange">!</td>\n')
         else:
             html.write('  <td>&nbsp;</td>\n')
 
@@ -306,8 +305,7 @@ for game in games:
             html.write('  <td align=center><b>X</b></td>\n')
         else:
             html.write('  <td>&nbsp;</td>\n')
-        for url2, _, _ in SHOPS:
-            u:Optional[str] = getattr(game, url2, None)
+        for u in (game.url_steam, game.url_gog, game.url_misc):
             if u:
                 html.write('  <td align=center%s><a href="%s"><b>X</b></a></td>\n' % (css, u))
             else:
@@ -316,6 +314,7 @@ for game in games:
 
 # TOTAL
 html.write('<tr><td colspan=4><b>Total</b></td>\n')
+html.write('  <td><b>%i</b></td>\n' % total)
 for lang in langs_order:
     html.write('  <td><b>%i</b></td>\n' % langs[lang])
 
