@@ -5,6 +5,8 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 from collections import defaultdict
 from enum import Enum
 from typing import BinaryIO, Iterator, Optional
@@ -53,7 +55,7 @@ class FillResult(Enum):
             FillResult.COMPLETE, FillResult.DOWNLOAD_NEEDED
         )
 
-    def __and__(self, other):
+    def __and__(self, other:FillResult) -> FillResult:
         if other is FillResult.UNDETERMINED:
             return self
 
@@ -74,7 +76,7 @@ class FillResult(Enum):
 
         return FillResult.COMPLETE
 
-    def __or__(self, other):
+    def __or__(self, other:FillResult) -> FillResult:
         if other is FillResult.UNDETERMINED:
             return self
 
@@ -144,39 +146,39 @@ class PackagingTask(object):
         self.__workdir:Optional[str] = None
 
         # Clean up these directories on exit.
-        self._cleanup_dirs = set()
+        self._cleanup_dirs:set[str] = set()
 
         # Map from WantedFile name to whether we can get it.
         # file_status[x] is COMPLETE if and only if either
         # found[x] exists, or x has alternative y and found[y] exists.
-        self.file_status = defaultdict(lambda: FillResult.UNDETERMINED)
+        self.file_status:dict[str,FillResult] = defaultdict(lambda: FillResult.UNDETERMINED)
 
         # Map from WantedFile name to the absolute or relative path of
         # a matching file on disk.
         # { 'baseq3/pak1.pk3': '/usr/share/games/quake3/baseq3/pak1.pk3' }
-        self.found = {}
+        self.found:dict[str,str] = {}
 
         # Map from Package name to whether we can do it
-        self.package_status = defaultdict(lambda: FillResult.UNDETERMINED)
+        self.package_status:dict[str,FillResult] = defaultdict(lambda: FillResult.UNDETERMINED)
 
         # Set of executables we wanted but don't have
-        self.missing_tools = set()
+        self.missing_tools:set[str] = set()
 
         # Set of filenames we couldn't unpack, or already unpacked
-        self.unpack_tried = set()
+        self.unpack_tried:set[str] = set()
 
         # Block device from which to rip audio
-        self.cd_device = None
+        self.cd_device:Optional[str] = None
 
         # Found CD tracks
         # e.g. { 'quake-music': { 'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg' } }
         self.cd_tracks = {}
 
         # If true, be more verbose
-        self.verbose = False
+        self.verbose:bool = False
 
         # None or an existing directory in which to save downloaded files.
-        self.save_downloads = None
+        self.save_downloads:Optional[str] = None
 
         # Factory for a progress report (or None).
         self.progress_factory = lambda info=None: None
@@ -186,7 +188,7 @@ class PackagingTask(object):
 
         # Map from package that is not Architecture: all to dpkg architecture
         # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
-        self.package_architectures = {}
+        self.package_architectures:dict[str,str] = {}
 
     def __del__(self) -> None:
         self.__exit__(None, None, None)
@@ -416,7 +418,7 @@ class PackagingTask(object):
 
     def _log_not_any_of(self,
             path:str,
-            size,
+            size:int,
             hashes,
             why:str,
             candidates

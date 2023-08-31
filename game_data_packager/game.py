@@ -5,6 +5,8 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import argparse
 import glob
 import importlib
@@ -16,7 +18,7 @@ import random
 import re
 import sys
 import zipfile
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
+from typing import Any, Iterator, Optional, Union
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -24,9 +26,6 @@ from .packaging import (NoPackaging)
 from .paths import (DATADIR)
 from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
-
-if TYPE_CHECKING:
-    import argparse
 
 logger = logging.getLogger(__name__)
 
@@ -618,10 +617,10 @@ class GameData(object):
         return self.files[name]
 
     def add_parser(self,
-            parsers:'argparse._SubParsersAction',
-            base_parser:'argparse.ArgumentParser',
+            parsers:argparse._SubParsersAction,
+            base_parser:argparse.ArgumentParser,
             **kwargs
-        ) -> 'argparse.ArgumentParser':
+        ) -> argparse.ArgumentParser:
         aliases = self.aliases
 
         longname = ascii_safe(self.longname)
@@ -641,7 +640,7 @@ class GameData(object):
         self.argument_parser = parser
         return parser
 
-    def _add_hash(self, line, alg):
+    def _add_hash(self, line:str, alg:str): # -> Optional[HashedFile?]:
         """Parse one line from md5sums-style data."""
 
         stripped = line.strip()

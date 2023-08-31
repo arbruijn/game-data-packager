@@ -99,7 +99,7 @@ class ArchPackaging(PackagingSystem):
         method:Optional[str]=None,
         gain_root:str='su',
         force:bool=False,
-    ):
+    ) -> None:
         run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
     def format_relation(self, pr) -> str:

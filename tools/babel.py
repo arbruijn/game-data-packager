@@ -13,7 +13,7 @@
 from __future__ import annotations
 
 import os
-from typing import Optional, Union
+from typing import Optional
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
