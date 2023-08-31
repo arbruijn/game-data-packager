@@ -372,7 +372,7 @@ class DebPackaging(PackagingSystem):
 
     def __fill_dest_dir_deb(
         self,
-        game: 'GameData',
+        game: GameData,
         per_package_state: PerPackageState,
     ) -> None:
         component = per_package_state.component

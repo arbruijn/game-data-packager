@@ -368,7 +368,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def build_package(
         self,
         per_package_state: PerPackageState,
-        game: 'GameData',
+        game: GameData,
         destination,
         compress=True,
     ) -> str:
