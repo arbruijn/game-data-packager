@@ -5,6 +5,8 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
 import stat
@@ -216,7 +218,7 @@ class DebPackaging(PackagingSystem):
 
         return p
 
-    def format_relation(self, pr:'PackageRelation') -> str:
+    def format_relation(self, pr:PackageRelation) -> str:
         assert not pr.contextual
 
         if pr.alternatives:

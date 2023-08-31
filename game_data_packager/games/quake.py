@@ -4,6 +4,8 @@
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
 from typing import TYPE_CHECKING, Any
@@ -52,8 +54,8 @@ class QuakeGameData(GameData):
         return QuakeTask(self, **kwargs)
 
     def add_parser(self,
-        parsers:'argparse._SubParsersAction',
-        base_parser:'argparse.ArgumentParser',
+        parsers:argparse._SubParsersAction,
+        base_parser:argparse.ArgumentParser,
         **kwargs:dict[str,Any]
     ) -> 'argparse.ArgumentParser':
         parser = super(QuakeGameData, self).add_parser(parsers, base_parser,

@@ -5,6 +5,8 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 from abc import (ABCMeta, abstractmethod)
 import importlib
 import os
@@ -230,7 +232,7 @@ class PackagingSystem(metaclass=ABCMeta):
                 yield self.format_relation(pr)
 
     @abstractmethod
-    def format_relation(self, pr:'PackageRelation') -> str:
+    def format_relation(self, pr:PackageRelation) -> str:
         """Return a native dependency representation for this packaging system
         and the given gdp.data.PackagingRelation. It is guaranteed
         that pr.contextual is empty.
@@ -426,7 +428,7 @@ class NoPackaging(PackagingSystem):
     ) -> None:
         pass
 
-    def format_relation(self, pr:'PackageRelation') -> str:
+    def format_relation(self, pr:PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 

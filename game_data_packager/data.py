@@ -109,7 +109,7 @@ class HashedFile:
                 (self.sha256 is not None))
 
     # https://realpython.com/python-type-self/
-    def matches(self, other:'HashedFile') -> bool:
+    def matches(self, other:HashedFile) -> bool:
         matched = False
 
         if self.skip_hash_matching or other.skip_hash_matching:
