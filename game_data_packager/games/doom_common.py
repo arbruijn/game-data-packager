@@ -208,7 +208,7 @@ class DoomTask(PackagingTask):
             entry = desktop['Desktop Entry']
             entry['Name'] = package.longname or self.game.longname
             if 'name' in quirks:
-                entry['Name'] += ' - ' + quirks['name']
+                entry['Name'] = quirks['name']
             entry['GenericName'] = self.game.genre + ' game'
             entry['TryExec'] = program
 
