@@ -36,6 +36,8 @@ game-data-packager (76) UNRELEASED; urgency=medium
       [Vincent Pelletier]
     - doom_common: fix compat with python3-pil 10.0 [Sébastien Noel]
     - Compet-N Doom: adjust for new DSDA download locations [fabian]
+    - compet-n: usability: do not prepend "Doom: Compet-N"
+      in desktop files (Closes: #1049997) [adetiste]
   * Internal changes:
     - dig: Tag as being available from GOG [Vincent Pelletier]
     - tools/stats.py: Add support for "section: doc" packages
@@ -43,7 +45,7 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - add typing annotations to Python code [adetiste]
     - make_template: remove avconv/ffmpeg hybridation [adetiste]
     - doom2-masterlevels: replace deprecated Gtk.TreeView by Gtk.ColumnView
-      (Closes: #1043600) [Sébastien Noel]
+      (Closes: #1043600), silence a warning with Gtk 4.12 [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
 
