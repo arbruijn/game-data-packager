@@ -15,17 +15,18 @@ if TYPE_CHECKING:
     from .umod import Umod
 
 
-def get_makeself_offset(archive:str,
-                        reader:Optional[BinaryIO]=None
-    ) -> int:
+def get_makeself_offset(
+    archive: str,
+    reader: Optional[BinaryIO] = None,
+) -> int:
     """Sniff Makeself archives, returning the offset to the embedded
     tar file, or 0 if not a makeself archive.
 
     http://megastep.org/makeself/
     """
-    skip:int = 0
-    line_number:int = 0
-    trailer:Optional[bytes] = None
+    skip: int = 0
+    line_number: int = 0
+    trailer: Optional[bytes] = None
 
     SHEBANG = bytes('/bin/sh', 'ascii')
     HEADER_V1 = bytes('# This script was generated using Makeself 1.', 'ascii')
@@ -55,9 +56,10 @@ def get_makeself_offset(archive:str,
     return 0
 
 
-def automatic_unpacker(archive:str,
-                       reader:Optional[BinaryIO]=None
-    ) -> Union[TarUnpacker, Umod, ZipUnpacker, None]:
+def automatic_unpacker(
+    archive: str,
+    reader: Optional[BinaryIO] = None,
+) -> Union[TarUnpacker, Umod, ZipUnpacker, None]:
     if reader is None:
         is_plain_file = True
         reader = open(archive, 'rb')

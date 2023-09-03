@@ -22,13 +22,13 @@ MAX_LINE_LENGTH = 1024
 class UmodSection(object):
     """Base class for [Sections] in a umod's manifest."""
 
-    def __init__(self, name:str) -> None:
+    def __init__(self, name: str) -> None:
         # The name of the section, e.g. UTRequirement
         self.name = name
         # Sequence of UmodEntry
-        self.entries:list[UmodFileEntry] = []
+        self.entries: list[UmodFileEntry] = []
         # Stuff we didn't parse
-        self.unparsed:list[tuple[str,str]] = []
+        self.unparsed: list[tuple[str, str]] = []
 
 
 class UmodEntryFile(io.BufferedIOBase):
@@ -37,26 +37,32 @@ class UmodEntryFile(io.BufferedIOBase):
     Each Umod can currently have at most one UmodEntryFile open at a time.
     """
 
-    def __init__(self,
-                 umod,
-                 entry,
-                 offset:int,
-                 length:int
-        ) -> None:
+    def __init__(
+        self,
+        umod,
+        entry,
+        offset: int,
+        length: int,
+    ) -> None:
         assert isinstance(umod.reader, io.BufferedIOBase)
         self.__umod = umod
         self.entry = entry
         self.__offset = offset
-        self.__position:Optional[int] = 0
+        self.__position: Optional[int] = 0
         self.__length = length
 
-    def read(self,
-             size:Optional[int]=-1
-        ) -> bytes:
+    def read(
+        self,
+        size: Optional[int] = -1,
+    ) -> bytes:
         if self.__position is None:
             raise OSError('File closed')
 
-        if size is None or size < 0 or size > (self.__length - self.__position):
+        if (
+            size is None
+            or size < 0
+            or size > (self.__length - self.__position)
+        ):
             size = self.__length - self.__position
 
         if size <= 0:
@@ -67,7 +73,10 @@ class UmodEntryFile(io.BufferedIOBase):
 
         return ret
 
-    def read1(self, size:Optional[int]=-1) -> bytes:
+    def read1(
+        self,
+        size: Optional[int] = -1,
+    ) -> bytes:
         """read1() is the same as read() for this class."""
         return self.read(size)
 
@@ -93,13 +102,14 @@ class UmodEntryFile(io.BufferedIOBase):
 class UmodEntry(UnpackableEntry):
     """Base class for files and edit instructions in a umod."""
 
-    def __init__(self,
-                 name:str,
-                 size:int,
-                 offset:int,
-                 toc_flags,
-                 manifest_flags
-        ) -> None:
+    def __init__(
+        self,
+        name: str,
+        size: int,
+        offset: int,
+        toc_flags,
+        manifest_flags,
+    ) -> None:
         self._name = name.replace('\\', '/')
         self._size = size
         self.offset = offset
@@ -182,15 +192,16 @@ class UmodGroup(UmodSection):
     """A group of files and edit instructions.
     """
 
-    def __init__(self, name:str) -> None:
+    def __init__(self, name: str) -> None:
         super(UmodGroup, self).__init__(name)
         self.entries = []
 
-    def _consume_line(self,
-                      umod,
-                      k:str,
-                      v
-        )-> None:
+    def _consume_line(
+        self,
+        umod,
+        k: str,
+        v
+    ) -> None:
         if k == 'File':
             m = _FILE_RE.match(v)
 
@@ -258,11 +269,12 @@ class UmodRequirement(UmodSection):
         self.product = None
         self.version = None
 
-    def _consume_line(self,
-                      umod,
-                      k:str,
-                      v:str
-        ) -> None:
+    def _consume_line(
+        self,
+        umod,
+        k: str,
+        v: str,
+    ) -> None:
         if k == 'Product':
             self.product = v
         elif k == 'Version':
@@ -283,7 +295,7 @@ class NotUmod(ValueError):
     pass
 
 
-def _open(path_or_file:Union[str, bytes, int, io.BufferedReader]):
+def _open(path_or_file: Union[str, bytes, int, io.BufferedReader]):
     if isinstance(path_or_file, (str, bytes, int)):
         close_file = True
         name = str(path_or_file)
@@ -334,7 +346,7 @@ class Umod(StreamUnpackable):
     The API of this class is similar to tarfile.TarFile and zipfile.ZipFile.
     """
 
-    def __init__(self, path_or_file, mode:str='r') -> None:
+    def __init__(self, path_or_file, mode: str = 'r') -> None:
         """Constructor.
 
         path_or_file may be a string or bytes object, a file descriptor,
@@ -345,7 +357,7 @@ class Umod(StreamUnpackable):
 
         self.product = None
         self.version = None
-        self.sections:list[Union[UmodRequirement,UmodGroup]] = []
+        self.sections: list[Union[UmodRequirement, UmodGroup]] = []
         self.requirements = {}
         self.groups = {}
         self.entries = {}
@@ -465,7 +477,7 @@ class Umod(StreamUnpackable):
         self.reader.seek(entry.offset)
         return UmodEntryFile(self, entry, entry.offset, entry.size)
 
-    def getinfo(self, name:str):
+    def getinfo(self, name: str):
         return self.entries[name]
 
     def infolist(self):
@@ -480,7 +492,7 @@ class Umod(StreamUnpackable):
 
     def __read_compact_index(self) -> int:
         # http://wiki.beyondunreal.com/Legacy:Package_File_Format/Data_Details
-        byte:int = self.reader.read(1)[0]
+        byte: int = self.reader.read(1)[0]
         negative = bool(byte & 0x80)
         more = bool(byte & 0x40)
         value = byte & 0x3f

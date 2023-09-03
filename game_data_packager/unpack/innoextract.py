@@ -14,10 +14,12 @@ class InnoSetup(SimpleUnpackable):
     """Object representing an InnoSetup installer.
     """
 
-    def __init__(self,
-                 path:Union[str,bytes],
-                 verbose:bool=False,
-                 language:Optional[str]=None) -> None:
+    def __init__(
+        self,
+        path: Union[str, bytes],
+        verbose: bool = False,
+        language: Optional[str] = None,
+    ) -> None:
         """Constructor.
 
         path may be a string or bytes object.
@@ -34,11 +36,11 @@ class InnoSetup(SimpleUnpackable):
 
     def extractall(
         self,
-        path:str,
-        members:Optional[list[str]]=None,
+        path: str,
+        members: Optional[list[str]] = None,
         *,
-        capture_output:bool=False,
-        rename_collisions=False
+        capture_output: bool = False,
+        rename_collisions: bool = False,
     ) -> Optional[str]:
         argv = [
             'innoextract',
@@ -71,7 +73,7 @@ class InnoSetup(SimpleUnpackable):
             )
         else:
             subprocess.check_call(argv)
-            return None # mypy
+            return None     # mypy
 
     def printdir(self) -> None:
         subprocess.check_call([

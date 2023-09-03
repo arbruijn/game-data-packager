@@ -98,10 +98,11 @@ class SimpleUnpackable(metaclass=ABCMeta):
         raise NotImplementedError
 
     @abstractmethod
-    def extractall(self,
-                   path,
-                   members=None
-        ) -> Optional[str]:
+    def extractall(
+        self,
+        path,
+        members=None,
+    ) -> Optional[str]:
         """Extract all or most members of this archive to path.
         members is merely a hint: extracting more members than desired
         is allowed.
@@ -172,10 +173,11 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
             with open(dest, 'xb') as writer:
                 shutil.copyfileobj(reader, writer)
 
-    def extractall(self,
-                   path,
-                   members=None
-        ) -> None:
+    def extractall(
+        self,
+        path,
+        members=None,
+    ) -> None:
         for entry in self:
             if entry.is_extractable:
                 if members is None or entry.name in members:
@@ -210,7 +212,7 @@ class WrapperUnpacker(StreamUnpackable):
     def __init__(self) -> None:
         # TODO: It must support open(), close() and iteration, but we don't
         # currently check that
-        self._impl:Optional[Any] = None
+        self._impl: Optional[Any] = None
 
     @abstractmethod
     def _wrap_entry(self, entry):
@@ -290,7 +292,7 @@ class TarEntry(UnpackableEntry):
 
 
 class DpkgDebUnpacker(WrapperUnpacker):
-    def __init__(self, path:str) -> None:
+    def __init__(self, path: str) -> None:
         self._path = path
         self._fsys_process = None
 
@@ -329,12 +331,13 @@ class DpkgDebUnpacker(WrapperUnpacker):
 
 
 class TarUnpacker(WrapperUnpacker):
-    def __init__(self,
-                 name,
-                 reader=None,
-                 compression='*',
-                 skip=0
-        ) -> None:
+    def __init__(
+        self,
+        name,
+        reader=None,
+        compression='*',
+        skip=0,
+    ) -> None:
         super(TarUnpacker, self).__init__()
         self.skip = skip
         self.compression = compression
