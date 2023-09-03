@@ -33,75 +33,75 @@ MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
 
 class GameData(object):
-    def __init__(self, shortname:str, data) -> None:
+    def __init__(self, shortname: str, data) -> None:
         # The name of the game for command-line purposes, e.g. quake3
         self.shortname = shortname
 
         # Other command-line names for this game
-        self.aliases:set[str] = set()
+        self.aliases: set[str] = set()
 
         # The formal name of the game, e.g. Quake III Arena
-        self.longname:str = shortname.title()
+        self.longname: str = shortname.title()
 
         # Engine's wiki base URL, provided by engine plugin
-        self.wikibase:str = ''
+        self.wikibase: str = ''
         # Game page on engine's wiki
-        self.wiki:Optional[str] = None
+        self.wiki: Optional[str] = None
 
         # Wikipedia page, linked from per-engine wikis
-        self.wikipedia:Optional[str] = None
+        self.wikipedia: Optional[str] = None
 
         # The franchise this game belongs to.
         # this is used to loosely ties various .yaml files
-        self.franchise:Optional[str] = None
+        self.franchise: Optional[str] = None
 
         # The one-line copyright notice used to build debian/copyright
-        self.copyright:Optional[str] = None
+        self.copyright: Optional[str] = None
 
         # A blurb of text that is used to build debian/copyright
-        self.copyright_notice:Optional[str] = None
+        self.copyright_notice: Optional[str] = None
 
         # Tag fanmade games so they don't screw up year * size regression
-        self.fanmade:bool = False
+        self.fanmade: bool = False
 
         # The game engine used to run the game (package name)
-        self.engine:Optional[str] = None
+        self.engine: Optional[str] = None
 
         # Game translations known to exists, but missing in 'packages:'
         # list of ISO-639 codes
-        self.missing_langs:list[str] = []
+        self.missing_langs: list[str] = []
 
         # The game genre, as seen in existing .desktop files or
         # https://en.wikipedia.org/wiki/List_of_video_game_genres
-        self.genre:Optional[str] = None
+        self.genre: Optional[str] = None
 
         # binary package name => Package
-        self.packages:dict[str,Package] = {}
+        self.packages: dict[str, Package] = {}
 
         # Subset of packages.values() with nonempty rip_cd
         self.rip_cd_packages = set()
 
         # Number of CD the full game was sold on
-        self.disks:Optional[int] = None
+        self.disks: Optional[int] = None
 
-        self.help_text:str = ''
+        self.help_text: str = ''
 
         # Extra directories where we might find game files
-        self.try_repack_from:list[str] = []
+        self.try_repack_from: list[str] = []
 
         # If non-empty, the game requires binary executables which are only
         # available for the given architectures (typically i386)
-        self.binary_executables:str = ''
+        self.binary_executables: str = ''
 
         # online stores metadata
-        self.steam:dict[str, Any] = {}
-        self.gog:dict[str, Any] = {}
+        self.steam: dict[str, Any] = {}
+        self.gog: dict[str, Any] = {}
         self.origin = {}
 
         # full url of online game shops
-        self.url_steam:Optional[str] = None
-        self.url_gog:Optional[str] = None
-        self.url_misc:Optional[str] = None
+        self.url_steam: Optional[str] = None
+        self.url_gog: Optional[str] = None
+        self.url_misc: Optional[str] = None
 
         self.data = data
 
@@ -112,15 +112,32 @@ class GameData(object):
         # False: -Znone
         # str: -Zstr (gzip, xz or none)
         # list: arbitrary options (e.g. -z9 -Zgz -Sfixed)
-        self.compression:Union[bool,str,list[str]] = True
+        self.compression: Union[bool, str, list[str]] = True
 
         # YAML filename to use, overriding normal search path
-        self.yaml_file:Optional[str] = None
+        self.yaml_file: Optional[str] = None
 
-        for k in ('longname', 'copyright', 'compression', 'help_text', 'disks', 'fanmade',
-                  'engine', 'genre', 'missing_langs', 'franchise', 'wiki', 'wikibase',
-                  'steam', 'gog', 'origin', 'url_misc', 'wikipedia',
-                  'binary_executables', 'copyright_notice'):
+        for k in (
+            'binary_executables',
+            'compression',
+            'copyright',
+            'copyright_notice',
+            'disks',
+            'engine',
+            'fanmade',
+            'franchise',
+            'genre',
+            'gog',
+            'help_text',
+            'longname',
+            'missing_langs',
+            'origin',
+            'steam',
+            'url_misc',
+            'wiki',
+            'wikibase',
+            'wikipedia',
+        ):
             if k in self.data:
                 setattr(self, k, self.data[k])
 
@@ -146,7 +163,7 @@ class GameData(object):
 
         # Map from WantedFile name to instance.
         # { 'baseq3/pak1.pk3': WantedFile instance }
-        self.files:dict[str, WantedFile] = {}
+        self.files: dict[str, WantedFile] = {}
 
         # Map from FileGroup name to instance.
         self.groups = {}
@@ -154,23 +171,23 @@ class GameData(object):
         # Map from WantedFile name to a set of names of WantedFile instances
         # from which the file named in the key can be extracted or generated.
         # { 'baseq3/pak1.pk3': set(['linuxq3apoint-1.32b-3.x86.run']) }
-        self.providers:dict[str,set[str]] = {}
+        self.providers: dict[str, set[str]] = {}
 
         # Map from WantedFile look_for name to a set of names of WantedFile
         # instances which might be it
         # { 'doom2.wad': set(['doom2.wad_1.9', 'doom2.wad_bfg', ...]) }
-        self.known_filenames:dict[str,set[str]] = {}
+        self.known_filenames: dict[str, set[str]] = {}
 
         # Map from WantedFile size to a set of names of WantedFile
         # instances which might be it
         # { 14604584: set(['doom2.wad_1.9']) }
-        self.known_sizes:dict[str,set[str]] = {}
+        self.known_sizes: dict[str, set[str]] = {}
 
         # Maps from md5, sha1, sha256 to a set of names of WantedFile instances
         # { '25e1459...': set(['doom2.wad_1.9']) }
-        self.known_md5s:dict[str,set[str]] = {}
-        self.known_sha1s:dict[str,set[str]] = {}
-        self.known_sha256s:dict[str,set[str]] = {}
+        self.known_md5s: dict[str, set[str]] = {}
+        self.known_sha1s: dict[str, set[str]] = {}
+        self.known_sha256s: dict[str, set[str]] = {}
 
         self._populate_files(self.data.get('files'))
 
@@ -212,7 +229,9 @@ class GameData(object):
                 elif isinstance(group_data, (str, list)):
                     members = group_data
                 else:
-                    raise AssertionError('group %r should be dict, str or list' % group_name)
+                    raise AssertionError(
+                        'group %r should be dict, str or list' % group_name,
+                    )
 
                 if isinstance(members, str):
                     for line in members.splitlines():
@@ -235,7 +254,9 @@ class GameData(object):
                         group.group_members.add(f.name)
                         group.apply_group_attributes(f)
                 else:
-                    raise AssertionError('group %r members should be str or list' % group_name)
+                    raise AssertionError(
+                        'group %r members should be str or list' % group_name,
+                    )
 
         if 'size_and_md5' in self.data:
             for line in self.data['size_and_md5'].splitlines():
@@ -249,7 +270,7 @@ class GameData(object):
         # compute webshop URL's
         gog_url = self.gog.get('url')
         gog_removed = self.gog.get('removed')
-        gog_pp = '22d200f8670dbdb3e253a90eee5098477c95c23d' # ScummVM
+        gog_pp = '22d200f8670dbdb3e253a90eee5098477c95c23d'     # ScummVM
         steam_id = {self.steam.get('id')}
         for p in sorted(self.packages.keys(), reverse=True):
             package = self.packages[p]
@@ -262,9 +283,13 @@ class GameData(object):
                 self.url_misc = package.url_misc
         steam_id.discard(None)
         if steam_id:
-            self.url_steam = 'http://store.steampowered.com/app/%s/' % min(steam_id)
+            self.url_steam = (
+                'http://store.steampowered.com/app/%s/' % min(steam_id)
+            )
         if gog_url and not gog_removed:
-            self.url_gog = 'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
+            self.url_gog = (
+                'https://www.gog.com/game/' + gog_url + '?pp=' + gog_pp
+            )
 
     def __repr__(self) -> str:
         return '<%s.%s %r>' % (
@@ -286,15 +311,21 @@ class GameData(object):
                 if disks > 1:
                     has_multi_cd = True
                     longname += ' (%dCD)' % disks
-                game_type = { 'demo' : 1,
-                              'full' : 2,
-                              'expansion' : 3 }.get(package.type, 4)
-                help.append({ 'type' : game_type,
-                              'year' : package.copyright or self.copyright,
-                              'name' : package.name,
-                              'longname': longname})
-            for h in sorted(help, key=lambda k: (k['type'], k['year'][2:6], k['name'])):
-                help_text += "  %-40s %s\n" % (h['name'],h['longname'])
+                game_type = {
+                    'demo': 1,
+                    'full': 2,
+                    'expansion': 3,
+                }.get(package.type, 4)
+                help.append({
+                    'type': game_type,
+                    'year': package.copyright or self.copyright,
+                    'name': package.name,
+                    'longname': longname,
+                })
+            for h in sorted(
+                help, key=lambda k: (k['type'], k['year'][2:6], k['name']),
+            ):
+                help_text += "  %-40s %s\n" % (h['name'], h['longname'])
             if has_multi_cd and self.shortname != 'zork-inquisitor':
                 help_text += "\nWARNING: for multi-cd games, you'll first need to ensure that all the data\n"
                 help_text += "         is accessible simultaneously, e.g. copy data from CD1 to CD3 in /tmp/cd{1-3}\n"
@@ -318,10 +349,13 @@ class GameData(object):
         # advertise where to buy games
         # if it's not already in the help_text
         www = list()
-        if self.url_steam and '://store.steampowered.com/' not in self.help_text:
-                www.append(self.url_steam)
+        if (
+            self.url_steam
+            and '://store.steampowered.com/' not in self.help_text
+        ):
+            www.append(self.url_steam)
         if self.url_gog and '://www.gog.com/' not in self.help_text:
-                www.append(self.url_gog)
+            www.append(self.url_gog)
         if self.url_misc:
             www.append(self.url_misc)
         if www:
@@ -524,18 +558,24 @@ class GameData(object):
         size_min = 0
         size_max = 0
         for file in package.install_files:
-           if file.alternatives:
-               # 'or 0' is a workaround for the files without known size
-               size_min += min(set(self.files[a].size or 0 for a in file.alternatives))
-               size_max += max(set(self.files[a].size or 0 for a in file.alternatives))
-           elif file.size:
-               size_min += file.size
-               size_max += file.size
+            if file.alternatives:
+                # 'or 0' is a workaround for the files without known size
+                size_min += min(
+                    set(self.files[a].size or 0 for a in file.alternatives)
+                )
+                size_max += max(
+                    set(self.files[a].size or 0 for a in file.alternatives)
+                )
+            elif file.size:
+                size_min += file.size
+                size_max += file.size
         for file in package.optional_files:
-           if file.alternatives:
-               size_max += max(set(self.files[a].size for a in file.alternatives))
-           elif file.size:
-               size_max += file.size
+            if file.alternatives:
+                size_max += max(
+                    set(self.files[a].size for a in file.alternatives)
+                )
+            elif file.size:
+                size_max += file.size
         return (size_min, size_max)
 
     def _populate_package(self, package, d):
@@ -551,7 +591,9 @@ class GameData(object):
         if 'demo_for' in d:
             if not package.longname:
                 if package.lang != 'en':
-                    package.longname = self.longname + ' (demo %s)' % package.lang
+                    package.longname = (
+                        self.longname + ' (demo %s)' % package.lang
+                    )
                 else:
                     package.longname = self.longname + ' (demo)'
         else:
@@ -561,7 +603,11 @@ class GameData(object):
                 package.longname = self.longname + ' (%s)' % package.lang
 
         if package.mutually_exclusive:
-            assert package.demo_for or package.better_versions or package.relations['provides']
+            assert (
+                package.demo_for
+                or package.better_versions
+                or package.relations['provides']
+            )
 
     def _populate_files(self, d, **kwargs):
         if d is None:
@@ -599,7 +645,7 @@ class GameData(object):
                 if k in data:
                     setattr(f, k, data[k])
 
-    def ensure_group(self, name:str) -> 'FileGroup':
+    def ensure_group(self, name: str) -> 'FileGroup':
         assert name not in self.files, (self.shortname, name)
 
         if name not in self.groups:
@@ -608,7 +654,7 @@ class GameData(object):
 
         return self.groups[name]
 
-    def _ensure_file(self, name:str) -> WantedFile:
+    def _ensure_file(self, name: str) -> WantedFile:
         assert name not in self.groups, (self.shortname, name)
 
         if name not in self.files:
@@ -617,31 +663,40 @@ class GameData(object):
 
         return self.files[name]
 
-    def add_parser(self,
-            parsers:argparse._SubParsersAction,
-            base_parser:argparse.ArgumentParser,
-            **kwargs
-        ) -> argparse.ArgumentParser:
+    def add_parser(
+        self,
+        parsers: argparse._SubParsersAction,
+        base_parser: argparse.ArgumentParser,
+        **kwargs
+    ) -> argparse.ArgumentParser:
         aliases = self.aliases
 
         longname = ascii_safe(self.longname)
 
-        parser = parsers.add_parser(self.shortname,
-                help=longname, aliases=aliases,
-                description='Package data files for %s.' % longname,
-                epilog=ascii_safe(self.edit_help_text()),
-                formatter_class=argparse.RawDescriptionHelpFormatter,
-                parents=(base_parser,),
-                **kwargs)
+        parser = parsers.add_parser(
+            self.shortname,
+            help=longname, aliases=aliases,
+            description='Package data files for %s.' % longname,
+            epilog=ascii_safe(self.edit_help_text()),
+            formatter_class=argparse.RawDescriptionHelpFormatter,
+            parents=(base_parser,),
+            **kwargs,
+        )
 
-        parser.add_argument('paths', nargs='*',
-                metavar='DIRECTORY|FILE',
-                help='Files to use in constructing the .deb')
+        parser.add_argument(
+            'paths', nargs='*',
+            metavar='DIRECTORY|FILE',
+            help='Files to use in constructing the .deb',
+        )
 
         self.argument_parser = parser
         return parser
 
-    def _add_hash(self, line:str, alg:str): # -> Optional[HashedFile?]:
+    def _add_hash(
+        self,
+        line: str,
+        alg: str,
+    ):  # -> Optional[HashedFile?]:
         """Parse one line from md5sums-style data."""
 
         stripped = line.strip()
@@ -663,11 +718,10 @@ class GameData(object):
 
         if filename in self.groups:
             assert size in (None, '_'), \
-                    "%s group %s should not have size" % (
-                            self.shortname, filename)
+                "%s group %s should not have size" % (self.shortname, filename)
             assert hexdigest in (None, '_'), \
-                    "%s group %s should not have hexdigest" % (
-                            self.shortname, filename)
+                "%s group %s should not have hexdigest" \
+                % (self.shortname, filename)
             return self.groups[filename]
 
         f = self._ensure_file(filename)
@@ -720,10 +774,12 @@ class GameData(object):
                 current_group.apply_group_attributes(f)
                 current_group.group_members.add(f.name)
 
-    def load_file_data(self,
-            check=('GDP_UNINSTALLED' in os.environ),
-            datadir=DATADIR,
-            use_vfs=True):
+    def load_file_data(
+        self,
+        check=('GDP_UNINSTALLED' in os.environ),
+        datadir=DATADIR,
+        use_vfs=True,
+    ):
         if self.loaded_file_data:
             return
 
@@ -800,7 +856,9 @@ class GameData(object):
                 filename = '%s.groups' % self.shortname
                 if filename in files:
                     logger.debug('... %s/%s', zip, filename)
-                    stream = io.TextIOWrapper(zf.open(filename), encoding='utf-8')
+                    stream = io.TextIOWrapper(
+                        zf.open(filename), encoding='utf-8',
+                    )
                     self._populate_groups(stream)
 
                 filename = '%s.files' % self.shortname
@@ -811,8 +869,10 @@ class GameData(object):
                     self._populate_files(data)
 
                 for alg in ('sha1', 'sha256', 'size_and_md5'):
-                    filename = '%s.%s%s' % (self.shortname, alg,
-                            '' if alg == 'size_and_md5' else 'sums')
+                    filename = '%s.%s%s' % (
+                        self.shortname, alg,
+                        '' if alg == 'size_and_md5' else 'sums',
+                    )
                     if filename in files:
                         logger.debug('... %s/%s', zip, filename)
                         rawdata = zf.open(filename).read().decode('utf-8')
@@ -837,9 +897,12 @@ class GameData(object):
                 self._populate_files(data)
 
             for alg in ('sha1', 'sha256', 'size_and_md5'):
-                filename = os.path.join(vfs, '%s.%s%s' %
-                        (self.shortname, alg,
-                            '' if alg == 'size_and_md5' else 'sums'))
+                filename = os.path.join(
+                    vfs, '%s.%s%s' % (
+                        self.shortname, alg,
+                        '' if alg == 'size_and_md5' else 'sums'
+                    )
+                )
                 if os.path.isfile(filename):
                     logger.debug('... %s', filename)
                     with open(filename) as f:
@@ -863,9 +926,15 @@ class GameData(object):
                 assert hasattr(f, 'license')
                 f.license = True
 
-            package.install_files = set(self.iter_expand_groups(package.install))
-            package.optional_files = set(self.iter_expand_groups(package.optional))
-            package.activated_by_files = set(self.iter_expand_groups(package.activated_by))
+            package.install_files = set(
+                self.iter_expand_groups(package.install)
+            )
+            package.optional_files = set(
+                self.iter_expand_groups(package.optional)
+            )
+            package.activated_by_files = set(
+                self.iter_expand_groups(package.activated_by)
+            )
 
         # iter_expand_groups could change the contents of self.files
         for filename, f in list(self.files.items()):
@@ -874,7 +943,9 @@ class GameData(object):
         for filename, f in self.files.items():
             for provided in f.provides_files:
                 if not provided.ignorable:
-                    self.providers.setdefault(provided.name, set()).add(filename)
+                    self.providers.setdefault(
+                        provided.name, set()
+                    ).add(filename)
 
             if f.alternatives or f.ignorable:
                 continue
@@ -910,9 +981,10 @@ class GameData(object):
                 continue
             all_lf = set()
             for f in self.known_md5s[file]:
-                assert not all_lf.intersection(self.files[f].look_for),(
-                       'duplicate file description in %s: %s' %
-                       (self.shortname, ', '.join(self.known_md5s[file])) )
+                assert not all_lf.intersection(self.files[f].look_for), (
+                   'duplicate file description in %s: %s'
+                   % (self.shortname, ', '.join(self.known_md5s[file]))
+                )
                 all_lf |= self.files[f].look_for
 
         # consistency check
@@ -953,9 +1025,14 @@ class GameData(object):
                         if provider is not None:
                             break
                     else:
-                        raise Exception('%s: %s: virtual package %s not found' %
-                                (self.shortname, package.name,
-                                    package.expansion_for))
+                        raise Exception(
+                            '%s: %s: virtual package %s not found'
+                            % (
+                                self.shortname,
+                                package.name,
+                                package.expansion_for,
+                            )
+                        )
 
             if package.better_versions:
                 for v in package.better_versions:
@@ -968,7 +1045,8 @@ class GameData(object):
             # check for missing 'version:'
             for file in package.install_files:
                 if self.files[file.name].filename == 'version':
-                    assert package.version != GAME_PACKAGE_VERSION, package.name
+                    assert package.version != GAME_PACKAGE_VERSION, \
+                        package.name
 
             might_install = {}
             packages_might_install[package.name] = might_install
@@ -991,8 +1069,9 @@ class GameData(object):
                     )
 
                 install_as = wanted.install_as
-                install_to = no_packaging.substitute(package.install_to,
-                        package.name)
+                install_to = no_packaging.substitute(
+                    package.install_to, package.name,
+                )
 
                 if wanted.alternatives and install_as == '$alternative':
                     batch = [self.files[alt] for alt in wanted.alternatives]
@@ -1014,11 +1093,13 @@ class GameData(object):
                                 install_to=install_to)
 
                     if install_as == '$alternative':
-                        install_to = os.path.join(install_to.strip('/'),
-                                installable.install_as)
+                        install_to = os.path.join(
+                            install_to.strip('/'), installable.install_as,
+                        )
                     else:
-                        install_to = os.path.join(install_to.strip('/'),
-                                install_as)
+                        install_to = os.path.join(
+                            install_to.strip('/'), install_as,
+                        )
 
                     if install_to in might_install:
                         raise AssertionError(
@@ -1100,15 +1181,17 @@ class GameData(object):
                     assert f.alternatives == [], (filename, f.name)
                 if wanted.unpack['format'] == 'cat':
                     assert len(wanted.provides) == 1, filename
-                    assert isinstance(wanted.unpack['other_parts'],
-                            list), filename
+                    assert isinstance(wanted.unpack['other_parts'], list), \
+                        filename
                     for other_part in wanted.unpack['other_parts']:
                         assert other_part in self.files, (filename, other_part)
                 elif wanted.unpack['format'] in ('xdelta', 'xdelta3'):
                     assert len(wanted.provides) == 1, filename
                     assert len(wanted.unpack['other_parts']) == 1, filename
-                    assert isinstance(wanted.unpack['other_parts'][0], str), filename
-                    assert wanted.unpack['other_parts'][0] in self.files, filename
+                    assert isinstance(wanted.unpack['other_parts'][0], str), \
+                        filename
+                    assert wanted.unpack['other_parts'][0] in self.files, \
+                        filename
 
             if wanted.alternatives:
                 for alt_name in wanted.alternatives:
@@ -1132,11 +1215,12 @@ class GameData(object):
             for member_name in group.group_members:
                 assert member_name in self.files or member_name in self.groups
 
-    def iter_expand_groups(self,
-            grouped:set[str],
-            *,
-            include_groups:bool=False
-        ) -> Iterator[Union[WantedFile, FileGroup]]:
+    def iter_expand_groups(
+        self,
+        grouped: set[str],
+        *,
+        include_groups: bool = False,
+    ) -> Iterator[Union[WantedFile, FileGroup]]:
         """Given a set of strings that are either filenames or groups,
         yield the WantedFile instances for those names or the members of
         those groups, recursively.
@@ -1163,7 +1247,7 @@ class GameData(object):
     def construct_package(self, binary, data) -> Package:
         return Package(binary, data)
 
-    def gog_download_name(self, package:Package) -> Optional[str]:
+    def gog_download_name(self, package: Package) -> Optional[str]:
         if package.gog == False:
             return None
         gog = package.gog or self.gog
@@ -1173,12 +1257,14 @@ class GameData(object):
 
 
 def load_games(
-        game:str='*',
-        datadir:str=DATADIR,
-        use_vfs:bool=True
-    ) -> dict[str,GameData]:
-    progress = (game == '*' and sys.stderr.isatty() and
-            not logger.isEnabledFor(logging.DEBUG))
+    game: str = '*',
+    datadir: str = DATADIR,
+    use_vfs: bool = True,
+) -> dict[str, GameData]:
+    progress = (
+        game == '*' and sys.stderr.isatty()
+        and not logger.isEnabledFor(logging.DEBUG)
+    )
     games = {}
 
     for yamlfile in glob.glob(os.path.join(datadir, game + '.yaml')):
@@ -1235,57 +1321,65 @@ def load_games(
             games[name] = load_game(progress, jsonfile, jsondata)
 
     if progress:
-        print('\r%s\r' % (' ' * (len(games) // 4 + 1)), end='', flush=True, file=sys.stderr)
+        print(
+            '\r%s\r' % (' ' * (len(games) // 4 + 1)),
+            end='',
+            flush=True,
+            file=sys.stderr,
+        )
 
     return games
 
 
-def load_game(progress:bool,
-              filename:str,
-              content:str,
-              name:Optional[str]=None,
-              yaml_file:Optional[str]=None
-        ) -> GameData:
-        if progress:
-            animation = ['.','-','*','#']
-            modulo = int(load_game.counter) % len(animation)
-            if modulo > 0:
-                print('\b', end='', flush=True, file=sys.stderr)
-            print(animation[modulo], end='', flush=True, file=sys.stderr)
-            load_game.counter += 1
+def load_game(
+    progress: bool,
+    filename: str,
+    content: str,
+    name: Optional[str] = None,
+    yaml_file: Optional[str] = None,
+) -> GameData:
+    if progress:
+        animation = ['.', '-', '*', '#']
+        modulo = int(load_game.counter) % len(animation)
+        if modulo > 0:
+            print('\b', end='', flush=True, file=sys.stderr)
+        print(animation[modulo], end='', flush=True, file=sys.stderr)
+        load_game.counter += 1
+
+    try:
+        if name is None:
+            name = os.path.basename(filename)
+            name = name[:len(name) - 5]
+
+        if yaml_file is not None:
+            data = load_yaml(open(yaml_file, encoding='utf-8'))
+        elif filename.endswith('.yaml'):
+            data = load_yaml(content)
+        else:
+            data = json.loads(content)
+
+        plugin = data.get('plugin', name)
+        plugin = plugin.replace('-', '_')
+
         try:
-            if name is None:
-                name = os.path.basename(filename)
-                name = name[:len(name) - 5]
+            plugin = importlib.import_module(
+                'game_data_packager.games.%s' % plugin,
+            )
+            game_data_constructor = plugin.GAME_DATA_SUBCLASS
+        except (ImportError, AttributeError) as e:
+            logger.debug('No special code for %s: %s', name, e)
+            assert 'game_data_packager.games' in e.msg, e
+            game_data_constructor = GameData
 
-            if yaml_file is not None:
-                data = load_yaml(open(yaml_file, encoding='utf-8'))
-            elif filename.endswith('.yaml'):
-                data = load_yaml(content)
-            else:
-                data = json.loads(content)
+        game = game_data_constructor(name, data)
 
-            plugin = data.get('plugin', name)
-            plugin = plugin.replace('-', '_')
+        if yaml_file is not None:
+            game.yaml_file = yaml_file
 
-            try:
-                plugin = importlib.import_module('game_data_packager.games.%s' %
-                        plugin)
-                game_data_constructor = plugin.GAME_DATA_SUBCLASS
-            except (ImportError, AttributeError) as e:
-                logger.debug('No special code for %s: %s', name, e)
-                assert 'game_data_packager.games' in e.msg, e
-                game_data_constructor = GameData
+        return game
+    except:
+        print('Error loading %s:\n' % filename)
+        raise
 
-            game = game_data_constructor(name, data)
-
-            if yaml_file is not None:
-                game.yaml_file = yaml_file
-
-            return game
-        except:
-            print('Error loading %s:\n' % filename)
-            raise
 
 load_game.counter = 0
-
