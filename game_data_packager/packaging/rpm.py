@@ -11,7 +11,7 @@ import logging
 import os
 import subprocess
 import time
-from typing import Optional, Union, TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ..data import PackageRelation

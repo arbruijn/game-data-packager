@@ -7,7 +7,7 @@
 
 import tarfile
 import zipfile
-from typing import BinaryIO, Optional, Union, TYPE_CHECKING
+from typing import BinaryIO, Optional
 
 from . import (StreamUnpackable, TarUnpacker, ZipUnpacker)
 

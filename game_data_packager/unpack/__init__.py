@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 from abc import (ABCMeta, abstractmethod)
-from typing import (Any, BinaryIO, Optional)
+from typing import (Any, Optional)
 import errno
 import os
 import shlex
