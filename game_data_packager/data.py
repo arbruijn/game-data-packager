@@ -11,7 +11,7 @@ import hashlib
 import io
 import yaml
 from types import TracebackType
-from typing import Any, BinaryIO, Optional, Union
+from typing import (Any, BinaryIO, Iterable, Optional, Union)
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -299,7 +299,7 @@ class WantedFile(HashedFile):
         return set([self.filename.lower(), self.install_as.lower()])
 
     @look_for.setter
-    def look_for(self, value: Union[str, tuple[str]]) -> None:
+    def look_for(self, value: Union[str, Iterable[str]]) -> None:
         if isinstance(value, str):
             value = (value,)
         self._look_for = set(x.lower() for x in value)
@@ -324,7 +324,7 @@ class WantedFile(HashedFile):
     @provides.setter
     def provides(
         self,
-        value: Union[list[str], set[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._provides = set(value)
 
@@ -914,7 +914,7 @@ class Package(object):
     @aliases.setter
     def aliases(
         self,
-        value: Union[set[str], list[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._aliases = set(value)
 
@@ -925,7 +925,7 @@ class Package(object):
     @lintian_overrides.setter
     def lintian_overrides(
         self,
-        value: Union[set[str], list[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._lintian_overrides = set(value)
 
@@ -936,7 +936,7 @@ class Package(object):
     @install.setter
     def install(
         self,
-        value: Union[set[str], list[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._install = set(value)
 
@@ -954,7 +954,7 @@ class Package(object):
     @optional.setter
     def optional(
         self,
-        value: Union[set[str], list[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._optional = set(value)
 
@@ -965,7 +965,7 @@ class Package(object):
     @better_versions.setter
     def better_versions(
         self,
-        value: Union[set[str], list[str], tuple[str, ...]],
+        value: Iterable[str],
     ) -> None:
         self._better_versions = set(value)
 
