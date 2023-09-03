@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 import typing
-from typing import Iterator, Optional
+from typing import Iterator, Optional, Sequence
 
 from ..data import (Package)
 
@@ -105,7 +105,7 @@ class PackagingSystem(metaclass=ABCMeta):
         self._foreign_architectures: set[str] = set()
         # contexts to use when evaluating format- or distro-specific
         # dependencies, in order by preference
-        self._contexts: tuple[str, ...] = ('generic',)
+        self._contexts: Sequence[str] = ('generic',)
 
     def derives_from(self, context) -> bool:
         return context in self._contexts
