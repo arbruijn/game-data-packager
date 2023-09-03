@@ -26,7 +26,11 @@ logger = logging.getLogger(__name__)
 
 
 class TerminalProgress(ProgressCallback):
-    def __init__(self, interval:float=0.2, info:Optional[str]=None) -> None:
+    def __init__(
+        self,
+        interval: float = 0.2,
+        info: Optional[str] = None,
+    ) -> None:
         """Constructor.
 
         Progress will update at most once per @interval seconds, unless we
@@ -37,10 +41,11 @@ class TerminalProgress(ProgressCallback):
         self.ts = time.time()
         self.info = info
 
-    def __call__(self,
-        done:Optional[int]=None,
-        total:Optional[int]=None,
-        checkpoint:bool=False
+    def __call__(
+        self,
+        done: Optional[int] = None,
+        total: Optional[int] = None,
+        checkpoint: bool = False
     ) -> None:
         ts = time.time()
 
@@ -56,9 +61,11 @@ class TerminalProgress(ProgressCallback):
         elif total is None or total == 0:
             s = human_size(done)
         else:
-            s = '%.0f%% %s/%s' % (100 * done / total,
-                    human_size(done),
-                    human_size(total))
+            s = '%.0f%% %s/%s' % (
+                100 * done / total,
+                human_size(done),
+                human_size(total),
+            )
 
         self.ts = ts
 
@@ -73,56 +80,77 @@ class TerminalProgress(ProgressCallback):
     def __exit__(self, et=None, ev=None, tb=None) -> None:
         self()
 
+
 def run_command_line() -> None:
     logger.debug('Arguments: %r', sys.argv)
 
     # Don't set any defaults on these base parsers, because that interferes
     # with the ability to recognise the same argument either before or
     # after the game name. Set them on the Namespace instead.
-    base_parser = argparse.ArgumentParser(prog='game-data-packager',
-            description='Package game files.',
-            add_help=False,
-            argument_default=argparse.SUPPRESS)
+    base_parser = argparse.ArgumentParser(
+        prog='game-data-packager',
+        description='Package game files.',
+        add_help=False,
+        argument_default=argparse.SUPPRESS,
+    )
 
     class VersionAction(argparse.Action):
         def __call__(self, parser, namespace, values, option_string=None):
             print(GAME_PACKAGE_VERSION)
             exit(0)
 
-    base_parser.add_argument('--version', action=VersionAction, nargs=0,
-            help='display version and exit')
+    base_parser.add_argument(
+        '--version', action=VersionAction, nargs=0,
+        help='display version and exit',
+    )
 
     group = base_parser.add_mutually_exclusive_group()
-    group.add_argument('--verbose', action='store_true',
-            help='show output from external tools')
-    group.add_argument('--no-verbose', action='store_false',
-            dest='verbose', help='hide output from external '
-             'tools (default)')
+    group.add_argument(
+        '--verbose', action='store_true',
+        help='show output from external tools',
+    )
+    group.add_argument(
+        '--no-verbose', action='store_false',
+        dest='verbose',
+        help='hide output from external tools (default)',
+    )
 
     class DebugAction(argparse.Action):
         def __call__(self, parser, namespace, values, option_string=None):
             logging.getLogger().setLevel(logging.DEBUG)
 
-    base_parser.add_argument('--debug', action=DebugAction, nargs=0,
-            help='show debug messages')
+    base_parser.add_argument(
+        '--debug', action=DebugAction, nargs=0,
+        help='show debug messages',
+    )
 
-    game_parser = argparse.ArgumentParser(prog='game-data-packager',
-            description='Package game files.',
-            add_help=False,
-            argument_default=argparse.SUPPRESS,
-            parents=(base_parser,))
+    game_parser = argparse.ArgumentParser(
+        prog='game-data-packager',
+        description='Package game files.',
+        add_help=False,
+        argument_default=argparse.SUPPRESS,
+        parents=(base_parser,),
+    )
 
-    game_parser.add_argument('--everything', action='store_true',
-            help='Download all possible expansions')
-    game_parser.add_argument('--package', '-p', action='append',
-            dest='packages', metavar='PACKAGE',
-            help='Produce this data package (may be repeated)')
+    game_parser.add_argument(
+        '--everything', action='store_true',
+        help='Download all possible expansions',
+    )
+    game_parser.add_argument(
+        '--package', '-p', action='append',
+        dest='packages', metavar='PACKAGE',
+        help='Produce this data package (may be repeated)',
+    )
 
-    game_parser.add_argument('--target-format',
-            help='Produce packages for this packaging system',
-            choices='arch deb rpm'.split())
-    game_parser.add_argument('--target-distro',
-            help='Produce packages suitable for this distro')
+    game_parser.add_argument(
+        '--target-format',
+        choices='arch deb rpm'.split(),
+        help='Produce packages for this packaging system',
+    )
+    game_parser.add_argument(
+        '--target-distro',
+        help='Produce packages suitable for this distro',
+    )
     game_parser.add_argument(
         '--target-architecture',
         help=(
@@ -131,24 +159,33 @@ def run_command_line() -> None:
         ),
     )
 
-    game_parser.add_argument('--install-method', metavar='METHOD',
-            dest='install_method',
-            help='Use METHOD (apt, dpkg, gdebi, gdebi-gtk, gdebi-kde) ' +
-                'to install packages')
+    game_parser.add_argument(
+        '--install-method', metavar='METHOD',
+        dest='install_method',
+        help=(
+            'Use METHOD (apt, dpkg, gdebi, gdebi-gtk, gdebi-kde) '
+            'to install packages'
+        ),
+    )
 
-    game_parser.add_argument('--gain-root-command', metavar='METHOD',
-            dest='gain_root_command',
-            help='Use METHOD (su, sudo, pkexec) to gain root if needed')
+    game_parser.add_argument(
+        '--gain-root-command', metavar='METHOD',
+        dest='gain_root_command',
+        help='Use METHOD (su, sudo, pkexec) to gain root if needed',
+    )
 
     # This is about ability to audit, not freeness. We don't have an
     # option to restrict g-d-p to dealing with Free Software, because
     # that would rule out the vast majority of its packages: if a game's
     # data is Free Software, we could put it in main or contrib and not need
     # g-d-p at all.
-    game_parser.add_argument('--binary-executables', action='store_true',
-            help='allow installation of executable code that was not built ' +
-                'from public source code')
-
+    game_parser.add_argument(
+        '--binary-executables', action='store_true',
+        help=(
+            'allow installation of executable code that was not built '
+            'from public source code'
+        ),
+    )
     game_parser.add_argument(
         '--demo', action='store_true',
         help=(
@@ -159,46 +196,67 @@ def run_command_line() -> None:
 
     # Misc options
     group = game_parser.add_mutually_exclusive_group()
-    group.add_argument('-i', '--install', action='store_true',
-            help='install the generated package')
-    group.add_argument('--force-install', action='store_true',
-            help='install the generated package without prompting')
-    group.add_argument('-n', '--no-install', action='store_false',
-            dest='install',
-            help='do not install the generated package (requires -d, default)')
+    group.add_argument(
+        '-i', '--install', action='store_true',
+        help='install the generated package',
+    )
+    group.add_argument(
+        '--force-install', action='store_true',
+        help='install the generated package without prompting',
+    )
+    group.add_argument(
+        '-n', '--no-install', action='store_false',
+        dest='install',
+        help='do not install the generated package (requires -d, default)',
+    )
 
-    game_parser.add_argument('-d', '--destination', metavar='OUTDIR',
-            help='write the generated .%s(s) to OUTDIR' % FORMAT)
-
-    group = game_parser.add_mutually_exclusive_group()
-    group.add_argument('-z', '--compress', action='store_true',
-            help='compress generated .%s (default if -d is used)' % FORMAT)
-    group.add_argument('--no-compress', action='store_false',
-            dest='compress',
-            help='do not compress generated .%s (default without -d)' % FORMAT)
-
-    group = game_parser.add_mutually_exclusive_group()
-    group.add_argument('--download', action='store_true',
-            help='automatically download necessary files if possible ' +
-                '(default)')
-    group.add_argument('--no-download', action='store_false',
-            dest='download', help='do not download anything')
-    game_parser.add_argument('--save-downloads', metavar='DIR',
-            help='save downloaded files to DIR, and look for files there')
+    game_parser.add_argument(
+        '-d', '--destination', metavar='OUTDIR',
+        help='write the generated .%s(s) to OUTDIR' % FORMAT,
+    )
 
     group = game_parser.add_mutually_exclusive_group()
-    group.add_argument('--search', action='store_true',
-        help='look for installed files in Steam and other likely places ' +
-            '(default)')
-    group.add_argument('--no-search', action='store_false',
-        dest='search',
-        help='only look in paths provided on the command line')
+    group.add_argument(
+        '-z', '--compress', action='store_true',
+        help='compress generated .%s (default if -d is used)' % FORMAT,
+    )
+    group.add_argument(
+        '--no-compress', action='store_false', dest='compress',
+        help='do not compress generated .%s (default without -d)' % FORMAT,
+    )
+
+    group = game_parser.add_mutually_exclusive_group()
+    group.add_argument(
+        '--download', action='store_true',
+        help='automatically download necessary files if possible (default)',
+    )
+    group.add_argument(
+        '--no-download', action='store_false', dest='download',
+        help='do not download anything',
+    )
+    game_parser.add_argument(
+        '--save-downloads', metavar='DIR',
+        help='save downloaded files to DIR, and look for files there',
+    )
+
+    group = game_parser.add_mutually_exclusive_group()
+    group.add_argument(
+        '--search', action='store_true',
+        help=(
+            'look for installed files in Steam and other likely places '
+            '(default)'
+        ),
+    )
+    group.add_argument(
+        '--no-search', action='store_false', dest='search',
+        help='only look in paths provided on the command line',
+    )
 
     class DumbParser(argparse.ArgumentParser):
         def error(self, message):
             pass
 
-    dumb_parser = DumbParser(parents=(game_parser,),add_help=False)
+    dumb_parser = DumbParser(parents=(game_parser,), add_help=False)
     dumb_parser.add_argument('game', type=str, nargs='?')
     dumb_parser.add_argument('paths', type=str, nargs='*')
     dumb_parser.add_argument('-h', '--help', action='store_true', dest='h')
@@ -222,23 +280,32 @@ def run_command_line() -> None:
             else:
                 games = load_games()
 
-    parser = argparse.ArgumentParser(prog='game-data-packager',
-            description='Package game files.', parents=(game_parser,),
-            epilog='Run "game-data-packager GAME --help" to see ' +
-                'game-specific arguments.')
+    parser = argparse.ArgumentParser(
+        prog='game-data-packager',
+        description='Package game files.', parents=(game_parser,),
+        epilog=(
+            'Run "game-data-packager GAME --help" to see game-specific '
+            'arguments.'
+        ),
+    )
 
-    game_parsers = parser.add_subparsers(dest='shortname',
-            title='supported games', metavar='GAME')
+    game_parsers = parser.add_subparsers(
+        dest='shortname',
+        title='supported games',
+        metavar='GAME',
+    )
 
     for g in sorted(games.keys()):
         games[g].add_parser(game_parsers, game_parser)
 
     # GOG meta-mode
-    gog_parser = game_parsers.add_parser('gog',
+    gog_parser = game_parsers.add_parser(
+        'gog',
         help='Package all your GOG.com games at once',
         description='Automatically package all your GOG.com games',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        parents=(game_parser,))
+        parents=(game_parser,),
+    )
     group = gog_parser.add_mutually_exclusive_group()
     group.add_argument('--all', action='store_true', default=False,
                        help='show all GOG.com games')
@@ -246,18 +313,21 @@ def run_command_line() -> None:
                        help='show all new GOG.com games')
 
     # Steam meta-mode
-    steam_parser = game_parsers.add_parser('steam',
+    steam_parser = game_parsers.add_parser(
+        'steam',
         help='Package all Steam games at once',
         description='Automatically package all your Steam games',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        parents=(game_parser,))
+        parents=(game_parser,),
+    )
     group = steam_parser.add_mutually_exclusive_group()
     group.add_argument('--all', action='store_true', default=False,
                        help='package all Steam games')
     group.add_argument('--new', action='store_true', default=False,
                        help='package all new Steam games')
 
-    mt_parser = game_parsers.add_parser('make-template',
+    mt_parser = game_parsers.add_parser(
+        'make-template',
         help='Capture details of a new game or update an existing one',
         description=textwrap.dedent('''\
         This command collects details of game files in a directory or archive,
@@ -266,7 +336,8 @@ def run_command_line() -> None:
         as a bug with 'wishlist' severity.\
         '''),
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        parents=(base_parser,))
+        parents=(base_parser,),
+    )
     mt_parser.add_argument('args', nargs='*', metavar='DEB|DIRECTORY|FILE')
     mt_parser.add_argument(
         '--strip-path', action='append', dest='strip_paths', default=[],
@@ -318,12 +389,16 @@ def run_command_line() -> None:
         logger.debug('obeying VERBOSE=yes in configuration')
         parsed.verbose = True
     if config['install_method']:
-        logger.debug('obeying INSTALL_METHOD=%r in configuration',
-                config['install_method'])
+        logger.debug(
+            'obeying INSTALL_METHOD=%r in configuration',
+            config['install_method'],
+        )
         parsed.install_method = config['install_method']
     if config['gain_root_command']:
-        logger.debug('obeying GAIN_ROOT_COMMAND=%r in configuration',
-                config['gain_root_command'])
+        logger.debug(
+            'obeying GAIN_ROOT_COMMAND=%r in configuration',
+            config['gain_root_command'],
+        )
         parsed.gain_root_command = config['gain_root_command']
 
     parser.parse_args(namespace=parsed)
@@ -391,6 +466,7 @@ def run_command_line() -> None:
             task.progress_factory = TerminalProgress
 
         task.run_command_line(parsed)
+
 
 if __name__ == '__main__':
     run_command_line()
