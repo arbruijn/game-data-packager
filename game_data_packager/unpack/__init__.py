@@ -130,12 +130,14 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
         """
         raise NotImplementedError
 
-    def extract(self, member, path=None) -> None:
+    def extract(self, member: str | UnpackableEntry, path=None) -> None:
         """Extract the given member from the archive into the given
         directory.
         """
 
-        if isinstance(member, (str, bytes)):
+        assert not isinstance(member, bytes), member
+
+        if isinstance(member, str):
             filename = member
         else:
             filename = member.name
