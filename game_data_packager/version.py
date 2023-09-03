@@ -33,7 +33,7 @@ if os.path.isfile('/etc/os-release'):
             if '=' not in line:
                 continue
             key, value = line.strip().split('=', 1)
-            details[key]=value.strip('"')
+            details[key] = value.strip('"')
 
 if os.path.isfile('/etc/debian_version'):
     FORMAT = 'deb'
@@ -77,5 +77,10 @@ if __name__ == '__main__':
         DISTRO = args.distro
 
     print('# Generated file, do not edit')
-    for const in ('DISTRO', 'FORMAT', 'GAME_PACKAGE_VERSION', 'GAME_PACKAGE_RELEASE'):
+    for const in (
+        'DISTRO',
+        'FORMAT',
+        'GAME_PACKAGE_VERSION',
+        'GAME_PACKAGE_RELEASE',
+    ):
         print('%s = %r' % (const, eval(const)))
