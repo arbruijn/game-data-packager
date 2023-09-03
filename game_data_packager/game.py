@@ -79,7 +79,7 @@ class GameData(object):
         self.packages: dict[str, Package] = {}
 
         # Subset of packages.values() with nonempty rip_cd
-        self.rip_cd_packages = set()
+        self.rip_cd_packages:set[Package] = set()
 
         # Number of CD the full game was sold on
         self.disks: Optional[int] = None
@@ -96,7 +96,7 @@ class GameData(object):
         # online stores metadata
         self.steam: dict[str, Any] = {}
         self.gog: dict[str, Any] = {}
-        self.origin = {}
+        self.origin: dict[str, Any] = {}
 
         # full url of online game shops
         self.url_steam: Optional[str] = None
@@ -166,7 +166,7 @@ class GameData(object):
         self.files: dict[str, WantedFile] = {}
 
         # Map from FileGroup name to instance.
-        self.groups = {}
+        self.groups: dict[str, FileGroup] = {}
 
         # Map from WantedFile name to a set of names of WantedFile instances
         # from which the file named in the key can be extracted or generated.
@@ -675,7 +675,8 @@ class GameData(object):
 
         parser = parsers.add_parser(
             self.shortname,
-            help=longname, aliases=aliases,
+            help=longname,
+            aliases=sorted(aliases),
             description='Package data files for %s.' % longname,
             epilog=ascii_safe(self.edit_help_text()),
             formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -1330,6 +1331,7 @@ def load_games(
 
     return games
 
+__load_game_counter = 0
 
 def load_game(
     progress: bool,
@@ -1338,13 +1340,14 @@ def load_game(
     name: Optional[str] = None,
     yaml_file: Optional[str] = None,
 ) -> GameData:
+    global __load_game_counter
     if progress:
         animation = ['.', '-', '*', '#']
-        modulo = int(load_game.counter) % len(animation)
+        modulo = int(__load_game_counter) % len(animation)
         if modulo > 0:
             print('\b', end='', flush=True, file=sys.stderr)
         print(animation[modulo], end='', flush=True, file=sys.stderr)
-        load_game.counter += 1
+        __load_game_counter += 1
 
     try:
         if name is None:
@@ -1380,6 +1383,3 @@ def load_game(
     except:
         print('Error loading %s:\n' % filename)
         raise
-
-
-load_game.counter = 0
