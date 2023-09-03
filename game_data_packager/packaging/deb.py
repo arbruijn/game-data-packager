@@ -22,8 +22,8 @@ try:
     from debian.debian_support import Version
 except ImportError:
     # make check
-    Deb822 = None
-    Version = None
+    Deb822 = None       # type: ignore
+    Version = None      # type: ignore
 
 from . import (PackagingSystem, PerPackageState)
 from ..data import (HashedFile)
@@ -72,8 +72,8 @@ class DebPackaging(PackagingSystem):
 
     def __init__(self, architecture:Optional[str]=None) -> None:
         super(DebPackaging, self).__init__(architecture=architecture)
-        self.__installed = None
-        self.__available = None
+        self.__installed: Optional[set[str]] = None
+        self.__available: Optional[set[str]] = None
         self._contexts = ('deb', 'generic')
 
     def read_architecture(self) -> None:
@@ -109,7 +109,9 @@ class DebPackaging(PackagingSystem):
         if os.path.isdir(os.path.join('/usr/share/doc', package)):
             return True
 
-        if self.__installed is None:
+        cache = self.__installed
+
+        if cache is None:
             try:
                 proc = subprocess.Popen(['dpkg-query', '--show',
                             '--showformat', '${Package}\\n'],
@@ -120,16 +122,20 @@ class DebPackaging(PackagingSystem):
                 return False
 
             cache = set()
-            for line in proc.stdout:
+            stdout = proc.stdout
+            assert stdout is not None
+            for line in stdout:
                 cache.add(line.rstrip())
             self.__installed = cache
-            proc.stdout.close()
+            stdout.close()
             proc.wait()
 
-        return package in self.__installed
+        return package in cache
 
     def is_available(self, package:str) -> bool:
-        if self.__available is None:
+        cache = self.__available
+
+        if cache is None:
             try:
                 proc = subprocess.Popen(['apt-cache', 'pkgnames'],
                         text=True,
@@ -139,13 +145,15 @@ class DebPackaging(PackagingSystem):
                 return False
 
             cache = set()
-            for line in proc.stdout:
+            stdout = proc.stdout
+            assert stdout is not None
+            for line in stdout:
                 cache.add(line.rstrip())
             self.__available = cache
-            proc.stdout.close()
+            stdout.close()
             proc.wait()
 
-        return package in self.__available
+        return package in cache
 
     def current_version(self, package:str) -> Optional[str]:
         # 'dpkg-query: no packages found matching $package'
@@ -172,16 +180,16 @@ class DebPackaging(PackagingSystem):
     def install_packages(
         self,
         debs,
-        method:str='apt',
-        gain_root:str='su',
-        force:bool=False,
+        method: Optional[str] = 'apt',
+        gain_root: str = 'su',
+        force: bool = False,
     ) -> None:
-        if not method:
+        if method is None:
             method = 'apt'
-        elif method and method not in (
-                'apt', 'dpkg',
-                'gdebi', 'gdebi-gtk', 'gdebi-kde',
-                ):
+        elif method not in (
+            'apt', 'dpkg',
+            'gdebi', 'gdebi-gtk', 'gdebi-kde',
+        ):
             logger.warning(('Unknown installation method %r, using apt ' +
                 'instead') % method)
             method = 'apt'
@@ -201,7 +209,7 @@ class DebPackaging(PackagingSystem):
             # gdebi-gtk etc.
             subprocess.call([method] + list(debs))
 
-    def rename_package(self, p:str) -> str:
+    def rename_package(self, p: str) -> str:
         mapped = super(DebPackaging, self).rename_package(p)
 
         if mapped != p:
@@ -219,19 +227,23 @@ class DebPackaging(PackagingSystem):
 
         return p
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
 
         if pr.alternatives:
             return ' | '.join([self.format_relation(p)
                 for p in pr.alternatives])
 
+        package = pr.package
+        assert package is not None
+
         if pr.version is not None:
             # foo (>= 1.0)
-            return '%s (%s %s)' % (self.rename_package(pr.package),
-                    pr.version_operator, pr.version)
+            return '%s (%s %s)' % (
+                self.rename_package(package), pr.version_operator, pr.version,
+            )
 
-        return self.rename_package(pr.package)
+        return self.rename_package(package)
 
     def __generate_control(self,
             game,
@@ -341,8 +353,8 @@ class DebPackaging(PackagingSystem):
                 if package.name == other_package.expansion_for:
                     dep['suggests'].add(other_package.name)
                 else:
-                    for p in package.relations['provides']:
-                        if p.package == other_package.expansion_for:
+                    for rel in package.relations['provides']:
+                        if rel.package == other_package.expansion_for:
                             dep['suggests'].add(other_package.name)
 
             if other_package.mutually_exclusive:
@@ -419,7 +431,9 @@ class DebPackaging(PackagingSystem):
                 if file not in md5sums:
                     with open(full, 'rb') as opened:
                         hf = HashedFile.from_file(full, opened)
-                        md5sums[file] = hf.md5
+                        md5 = hf.md5
+                        assert md5 is not None
+                        md5sums[file] = md5
 
         debdir = os.path.join(destdir, 'DEBIAN')
         mkdir_p(debdir)
