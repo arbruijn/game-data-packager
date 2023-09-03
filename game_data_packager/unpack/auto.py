@@ -9,10 +9,7 @@ import tarfile
 import zipfile
 from typing import BinaryIO, Optional, Union, TYPE_CHECKING
 
-from . import (TarUnpacker, ZipUnpacker)
-
-if TYPE_CHECKING:
-    from .umod import Umod
+from . import (StreamUnpackable, TarUnpacker, ZipUnpacker)
 
 
 def get_makeself_offset(
@@ -59,7 +56,7 @@ def get_makeself_offset(
 def automatic_unpacker(
     archive: str,
     reader: Optional[BinaryIO] = None,
-) -> Union[TarUnpacker, Umod, ZipUnpacker, None]:
+) -> Optional[StreamUnpackable]:
     if reader is None:
         is_plain_file = True
         reader = open(archive, 'rb')
