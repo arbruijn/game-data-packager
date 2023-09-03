@@ -70,41 +70,52 @@ class DebPackaging(PackagingSystem):
             'libz.so.1': 'zlib1g',
     }
 
-    def __init__(self, architecture:Optional[str]=None) -> None:
+    def __init__(self, architecture: Optional[str] = None) -> None:
         super(DebPackaging, self).__init__(architecture=architecture)
         self.__installed: Optional[set[str]] = None
         self.__available: Optional[set[str]] = None
         self._contexts = ('deb', 'generic')
 
     def read_architecture(self) -> None:
-        self._architecture = check_output(['dpkg',
-                '--print-architecture']).strip().decode('ascii')
-        self._foreign_architectures = set(check_output(['dpkg',
-                '--print-foreign-architectures']
-                    ).strip().decode('ascii').split())
+        self._architecture = check_output(
+            ['dpkg', '--print-architecture']
+        ).strip().decode('ascii')
+        self._foreign_architectures = set(
+            check_output(
+                ['dpkg', '--print-foreign-architectures']
+            ).strip().decode('ascii').split()
+        )
 
-    def is_installed(self, package:str) -> bool:
+    def is_installed(self, package: str) -> bool:
         # FIXME: this shouldn't be hard-coded
         if package == 'doom-engine':
-            return (self.is_installed('chocolate-doom')
-                 or self.is_installed('crispy-doom')
-                 or self.is_installed('prboom-plus')
-                 or self.is_installed('dsda-doom')
-                 or self.is_installed('doomsday'))
+            return (
+                self.is_installed('chocolate-doom')
+                or self.is_installed('crispy-doom')
+                or self.is_installed('prboom-plus')
+                or self.is_installed('dsda-doom')
+                or self.is_installed('doomsday')
+            )
         if package == 'boom-engine':
-            return (self.is_installed('prboom-plus')
-                 or self.is_installed('dsda-doom')
-                 or self.is_installed('doomsday'))
+            return (
+                self.is_installed('prboom-plus')
+                or self.is_installed('dsda-doom')
+                or self.is_installed('doomsday')
+            )
         if package == 'heretic-engine':
-            return (self.is_installed('chocolate-doom')
-                 or self.is_installed('crispy-doom')
-                 or self.is_installed('dsda-doom')
-                 or self.is_installed('doomsday'))
+            return (
+                self.is_installed('chocolate-doom')
+                or self.is_installed('crispy-doom')
+                or self.is_installed('dsda-doom')
+                or self.is_installed('doomsday')
+            )
         if package == 'hexen-engine':
-            return (self.is_installed('chocolate-hexen')
-                 or self.is_installed('crispy-doom')
-                 or self.is_installed('dsda-doom')
-                 or self.is_installed('doomsday'))
+            return (
+                self.is_installed('chocolate-hexen')
+                or self.is_installed('crispy-doom')
+                or self.is_installed('dsda-doom')
+                or self.is_installed('doomsday')
+            )
 
         if os.path.isdir(os.path.join('/usr/share/doc', package)):
             return True
@@ -113,11 +124,12 @@ class DebPackaging(PackagingSystem):
 
         if cache is None:
             try:
-                proc = subprocess.Popen(['dpkg-query', '--show',
-                            '--showformat', '${Package}\\n'],
-                        text=True,
-                        close_fds=True,
-                        stdout=subprocess.PIPE)
+                proc = subprocess.Popen(
+                    ['dpkg-query', '--show', '--showformat', '${Package}\\n'],
+                    text=True,
+                    close_fds=True,
+                    stdout=subprocess.PIPE,
+                )
             except FileNotFoundError:
                 return False
 
@@ -132,15 +144,17 @@ class DebPackaging(PackagingSystem):
 
         return package in cache
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         cache = self.__available
 
         if cache is None:
             try:
-                proc = subprocess.Popen(['apt-cache', 'pkgnames'],
-                        text=True,
-                        close_fds=True,
-                        stdout=subprocess.PIPE)
+                proc = subprocess.Popen(
+                    ['apt-cache', 'pkgnames'],
+                    text=True,
+                    close_fds=True,
+                    stdout=subprocess.PIPE,
+                )
             except FileNotFoundError:
                 return False
 
@@ -155,13 +169,17 @@ class DebPackaging(PackagingSystem):
 
         return package in cache
 
-    def current_version(self, package:str) -> Optional[str]:
+    def current_version(self, package: str) -> Optional[str]:
         # 'dpkg-query: no packages found matching $package'
         # will leak on stderr if called with an unknown package,
         # but that should never happen
         try:
-            return check_output(['dpkg-query', '--show',
-              '--showformat', '${Version}', package], text=True)
+            return check_output(
+                [
+                    'dpkg-query', '--show', '--showformat', '${Version}',
+                    package,
+                ],
+                text=True)
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
@@ -169,8 +187,9 @@ class DebPackaging(PackagingSystem):
 
     def available_version(self, package) -> Optional[str]:
         try:
-            current_ver = check_output(['apt-cache', 'madison', package],
-                                        text=True)
+            current_ver = check_output(
+                ['apt-cache', 'madison', package], text=True,
+            )
         except FileNotFoundError:
             return None
         current_ver = current_ver.splitlines()[0]
@@ -190,8 +209,10 @@ class DebPackaging(PackagingSystem):
             'apt', 'dpkg',
             'gdebi', 'gdebi-gtk', 'gdebi-kde',
         ):
-            logger.warning(('Unknown installation method %r, using apt ' +
-                'instead') % method)
+            logger.warning(
+                'Unknown installation method %r, using apt instead',
+                method,
+            )
             method = 'apt'
 
         if method == 'apt':
@@ -231,8 +252,9 @@ class DebPackaging(PackagingSystem):
         assert not pr.contextual
 
         if pr.alternatives:
-            return ' | '.join([self.format_relation(p)
-                for p in pr.alternatives])
+            return ' | '.join(
+                [self.format_relation(p) for p in pr.alternatives]
+            )
 
         package = pr.package
         assert package is not None
@@ -245,21 +267,24 @@ class DebPackaging(PackagingSystem):
 
         return self.rename_package(package)
 
-    def __generate_control(self,
-            game,
-            package,
-            destdir:str,
-            component:str
-        ) -> Deb822:
+    def __generate_control(
+        self,
+        game,
+        package,
+        destdir: str,
+        component: str,
+    ) -> Deb822:
         if Deb822 is None:
-            raise FileNotFoundError('Cannot generate .deb packages without '
-                    'python3-debian')
+            raise FileNotFoundError(
+                'Cannot generate .deb packages without python3-debian',
+            )
 
         control = Deb822()
         control['Package'] = package.name
         control['Version'] = package.version
         control['Priority'] = 'optional'
-        control['Maintainer'] = 'Debian Games Team <pkg-games-devel@lists.alioth.debian.org>'
+        control['Maintainer'] = \
+            'Debian Games Team <pkg-games-devel@lists.alioth.debian.org>'
 
         installed_size = 0
         # algorithm from https://bugs.debian.org/650077 designed to be
@@ -378,8 +403,9 @@ class DebPackaging(PackagingSystem):
 
         if 'Description' not in control:
             short_desc, long_desc = self.generate_description(game, package)
-            control['Description'] = (short_desc + '\n ' +
-                '\n '.join([(line or '.') for line in long_desc]))
+            control['Description'] = (
+                short_desc + '\n '
+                + '\n '.join([(line or '.') for line in long_desc]))
 
         return control
 
@@ -411,8 +437,8 @@ class DebPackaging(PackagingSystem):
                 os.path.join(lintiandir, package.name),
                 'a',
                 encoding='utf-8'
-            ) as l:
-                l.write('%s: %s\n' % (package.name, o))
+            ) as writer:
+                writer.write('%s: %s\n' % (package.name, o))
 
         # same output as in dh_md5sums
         if md5sums is None:
@@ -457,8 +483,9 @@ class DebPackaging(PackagingSystem):
         compress=True,
     ):
         if Version is None:
-            raise FileNotFoundError('Cannot generate .deb packages without '
-                    'python3-debian')
+            raise FileNotFoundError(
+                'Cannot generate .deb packages without python3-debian',
+            )
 
         destdir = per_package_state.destdir
         package = per_package_state.package
