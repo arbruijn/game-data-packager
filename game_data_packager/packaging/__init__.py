@@ -59,11 +59,11 @@ class PackagingSystem(metaclass=ABCMeta):
     DOCDIR = '$datadir/doc'
     LICENSEDIR = '$datadir/doc'
     PREFIX = '/usr'
-    CHECK_CMD:Optional[str] = None
-    INSTALL_CMD:Optional[list[str]] = None
+    CHECK_CMD: Optional[str] = None
+    INSTALL_CMD: Optional[list[str]] = None
 
     # Generic tools needed to build packages
-    BUILD_DEP:set[str] = set()
+    BUILD_DEP: set[str] = set()
 
     # Exceptions to our normal heuristic for mapping a tool to a package:
     # the executable tool 'unzip' is in the unzip package, etc.
@@ -72,7 +72,7 @@ class PackagingSystem(metaclass=ABCMeta):
     #
     # 'NotImplemented' means that this dependency is not packaged by
     # the distro.
-    PACKAGE_MAP:dict[str,Optional[str]] = {}
+    PACKAGE_MAP: dict[str, Optional[str]] = {}
 
     # Exceptions to our normal heuristic for mapping an abstract package name
     # to a package:
@@ -80,7 +80,7 @@ class PackagingSystem(metaclass=ABCMeta):
     # - the library 'libfoo.so.0' is in a package that Provides libfoo.so.0
     #   (suitable for RPM)
     # - anything else is in the obvious package name
-    RENAME_PACKAGES:dict[str,str] = {}
+    RENAME_PACKAGES: dict[str, str] = {}
 
     # Map from Debian architecture name to packaging system's architecture
     # name.
@@ -89,36 +89,39 @@ class PackagingSystem(metaclass=ABCMeta):
     # - differentiates 'any' from 'all'
     # - is the most tested
     # Architectures not found in this map are assumed to match 1:1.
-    ARCH_DECODE:dict[str,str] = dict()
+    ARCH_DECODE: dict[str, str] = dict()
 
     # Map from packaging system's architecture name to Debian
     # architecture name.
     # Architectures not found in this map are assumed to match 1:1.
-    ARCH_ENCODE:dict[str,str] = dict()
+    ARCH_ENCODE: dict[str, str] = dict()
 
-    def __init__(self, architecture:Optional[str]=None) -> None:
+    def __init__(self, architecture: Optional[str] = None) -> None:
         # Always a dpkg architecture
-        self._architecture:Optional[str] = self.ARCH_ENCODE.get(architecture, architecture)
+        self._architecture: Optional[str] = self.ARCH_ENCODE.get(
+            architecture, architecture,
+        )
         # Always a set of dpkg architectures
-        self._foreign_architectures:set[str] = set()
+        self._foreign_architectures: set[str] = set()
         # contexts to use when evaluating format- or distro-specific
         # dependencies, in order by preference
-        self._contexts:tuple[str, ...] = ('generic',)
+        self._contexts: tuple[str, ...] = ('generic',)
 
     def derives_from(self, context) -> bool:
         return context in self._contexts
 
     def read_architecture(self) -> None:
         arch = os.uname()[4]
-        self._architecture = { 'armv7l': 'armhf',
-                               'armhfp': 'armhf',
-                               'aarch64': 'arm64',
-                               'i586': 'i386',
-                               'i686': 'i386',
-                               'x86_64': 'amd64',
-                             }.get(arch, arch)
+        self._architecture = {
+            'armv7l': 'armhf',
+            'armhfp': 'armhf',
+            'aarch64': 'arm64',
+            'i586': 'i386',
+            'i686': 'i386',
+            'x86_64': 'amd64',
+        }.get(arch, arch)
 
-    def get_architecture(self, archs:str='') -> str:
+    def get_architecture(self, archs: str = '') -> str:
         '''
         Return the dpkg architecture most suitable for archs, which is
         a whitespace-separated string containing dpkg architectures.
@@ -141,11 +144,11 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return self._architecture
 
-    def is_installed(self, package:str) -> bool:
+    def is_installed(self, package: str) -> bool:
         """Return boolean: is a package with the given name installed?"""
         return (self.current_version(package) is not None)
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         """Return boolean: is a package with the given name available
         to apt or equivalent?
         """
@@ -181,7 +184,7 @@ class PackagingSystem(metaclass=ABCMeta):
         """Install one or more packages (a list of filenames)."""
         raise NotImplementedError
 
-    def substitute(self, template, package:str, **kwargs) -> str:
+    def substitute(self, template, package: str, **kwargs) -> str:
         if isinstance(template, dict):
             for c in self._contexts:
                 if c in template:
@@ -210,13 +213,16 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return template
 
-    def _get_pkgdocdir(self, package:str) -> str:
+    def _get_pkgdocdir(self, package: str) -> str:
         return '/'.join((self.DOCDIR, package))
 
-    def _get_pkglicensedir(self, package:str) -> str:
+    def _get_pkglicensedir(self, package: str) -> str:
         return '/'.join((self.LICENSEDIR, package))
 
-    def format_relations(self, relations:list['PackageRelation']) -> Iterator[str]:
+    def format_relations(
+        self,
+        relations: list['PackageRelation'],
+    ) -> Iterator[str]:
         """Yield a native dependency representation for this packaging system
         for each gdp.data.PackagingRelation in relations.
         """
@@ -232,14 +238,14 @@ class PackagingSystem(metaclass=ABCMeta):
                 yield self.format_relation(pr)
 
     @abstractmethod
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr: PackageRelation) -> str:
         """Return a native dependency representation for this packaging system
         and the given gdp.data.PackagingRelation. It is guaranteed
         that pr.contextual is empty.
         """
         raise NotImplementedError
 
-    def rename_package(self, dependency:str) -> str:
+    def rename_package(self, dependency: str) -> str:
         """Given an abstract package name, return the corresponding
         package name in this packaging system.
 
@@ -248,29 +254,31 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         return self.RENAME_PACKAGES.get(dependency, dependency)
 
-    def package_for_tool(self, tool:str) -> str:
+    def package_for_tool(self, tool: str) -> str:
         """Given an executable name, return the corresponding
         package name in this packaging system.
         """
         return self.PACKAGE_MAP.get(tool, tool)
 
-    def tool_for_package(self, package:str) -> str:
+    def tool_for_package(self, package: str) -> str:
         """Given a package name, return the corresponding
         main/unique executable in this packaging system.
         """
-        for k,v in self.PACKAGE_MAP.items():
+        for k, v in self.PACKAGE_MAP.items():
             if v == package:
                 return k
         return package
 
-    def merge_relations(self, package, rel:str) -> set[str]:
+    def merge_relations(self, package, rel: str) -> set[str]:
         return set(self.format_relations(package.relations[rel]))
 
-    def generate_description(self,
-            game,
-            package,
-            component:Optional[str]=None
-        ) -> tuple[str,str]:
+    def generate_description(
+        self,
+        game,
+        package,
+        component: Optional[str] = None
+    ) -> tuple[str, str]:
+
         longname = package.longname or game.longname
         if component is None:
             component = package.component
@@ -290,13 +298,17 @@ class PackagingSystem(metaclass=ABCMeta):
 
         if component == 'local':
             long_desc.append(
-                'It contains proprietary game data and must not be redistributed.')
+                'It contains proprietary game data and must not be '
+                'redistributed.'
+            )
         elif component == 'non-free':
             long_desc.append(
                 'It contains proprietary game data that may be redistributed')
             long_desc.append('only under some conditions.')
         else:
-            long_desc.append('It contains free game data and may be redistributed.')
+            long_desc.append(
+                'It contains free game data and may be redistributed.'
+            )
 
         long_desc.append('')
 
@@ -407,15 +419,15 @@ class NoPackaging(PackagingSystem):
     def current_version(self, package) -> Optional[str]:
         return None
 
-    def available_version(self, package:str) -> Optional[str]:
+    def available_version(self, package: str) -> Optional[str]:
         return None
 
     def install_packages(
         self,
         packages,
-        method:Optional[str]=None,
-        gain_root:str='su',
-        force:bool=False,
+        method: Optional[str] = None,
+        gain_root: str = 'su',
+        force: bool = False,
     ):
         pass
 
@@ -423,12 +435,12 @@ class NoPackaging(PackagingSystem):
         self,
         per_package_state,
         game,
-        destination:str,
-        compress:bool=True,
+        destination: str,
+        compress: bool = True,
     ) -> None:
         pass
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 
