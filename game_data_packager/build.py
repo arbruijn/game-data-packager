@@ -2391,7 +2391,7 @@ class PackagingTask(object):
                             package=package,
                             requested=(
                                 everything
-                                or package in requested_packages,
+                                or package in requested_packages
                             ),
                             log=True,
                         ) not in (
@@ -2578,7 +2578,7 @@ class PackagingTask(object):
                         package, log=True, download=True,
                         requested=(
                             everything
-                            or package in requested_packages,
+                            or package in requested_packages
                         ),
                         recheck=True
                     ) not in (
@@ -2703,7 +2703,7 @@ class PackagingTask(object):
     def locate_steam_icon(self, package) -> Optional[str]:
         id = package.steam.get('id') or self.game.steam.get('id')
         if not id:
-            return
+            return None
         for res in (128, 96, 64, 32):
             icon = '~/.local/share/icons/hicolor/%dx%d/apps/steam_icon_%d.png'
             icon = os.path.expanduser(icon % (res, res, id))
@@ -2713,7 +2713,7 @@ class PackagingTask(object):
                     icon,
                 )
                 return icon
-        return
+        return None
 
     def iter_gog_paths(self, packages=None) -> Iterator[str]:
         if packages is None:
