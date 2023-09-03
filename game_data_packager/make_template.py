@@ -919,7 +919,7 @@ def do_flacsums(destdir:str, lower:bool) -> None:
         file = os.path.basename(filename).lower()
         file, ext = os.path.splitext(file)
         if ext == '.wav':
-            md5 = check_output(['ffmepg', '-i', filename, '-f', 'md5', '-'],
+            md5 = check_output(['ffmpeg', '-i', filename, '-f', 'md5', '-'],
                      stderr=subprocess.DEVNULL,
                      text=True)
             md5 = md5.rstrip().split('=')[1]
