@@ -82,32 +82,35 @@ def force_list(x:Union[str,list[str],set[str]]) -> list[str]:
         return list(x)
 
 
+__cached_prefered_langs: Optional[list[str]] = None
+
+
 # Keep in sync with game_data_packager/util.py
 def prefered_langs() -> list[str]:
-    if prefered_langs.langs is not None:
-        return prefered_langs.langs
+    global __cached_prefered_langs
 
-    lang_raw:list[str] = []
+    if __cached_prefered_langs is not None:
+        return __cached_prefered_langs
+
+    lang_raw: list[str] = []
     if 'LANGUAGE' in os.environ:
         lang_raw = os.environ['LANGUAGE'].split(':')
     if 'LANG' in os.environ:
         lang_raw.append(os.environ['LANG'])
     lang_raw.append('en')
 
-    prefered_langs.langs = []
+    __cached_prefered_langs = []
     for lang in lang_raw:
         lang = lang.split('.')[0]
         if not lang or lang == 'C':
             continue
-        if lang not in prefered_langs.langs:
-            prefered_langs.langs.append(lang)
+        if lang not in __cached_prefered_langs:
+            __cached_prefered_langs.append(lang)
         lang = lang[0:2]
-        if lang not in prefered_langs.langs:
-            prefered_langs.langs.append(lang)
+        if lang not in __cached_prefered_langs:
+            __cached_prefered_langs.append(lang)
 
-    return prefered_langs.langs
-
-prefered_langs.langs = None
+    return __cached_prefered_langs
 
 
 class Launcher:

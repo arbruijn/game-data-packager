@@ -60,7 +60,10 @@ class TemporaryUmask(object):
         self.saved_mask = os.umask(self.desired_mask)
 
     def __exit__(self, et=None, ev=None, tb=None) -> None:
-        os.umask(self.saved_mask)
+        saved_mask = self.saved_mask
+
+        if saved_mask is not None:
+            os.umask(saved_mask)
 
 
 def load_yaml(stream):
@@ -107,10 +110,15 @@ def copy_with_substitutions(from_: str, to, **kwargs) -> None:
         to.write(line)
 
 
+__cached_prefered_langs: Optional[list[str]] = None
+
+
 # Keep in sync with runtime/gdp_launcher_base.py
 def prefered_langs() -> list[str]:
-    if prefered_langs.langs is not None:
-        return prefered_langs.langs
+    global __cached_prefered_langs
+
+    if __cached_prefered_langs is not None:
+        return __cached_prefered_langs
 
     lang_raw: list[str] = []
     if 'LANGUAGE' in os.environ:
@@ -119,21 +127,18 @@ def prefered_langs() -> list[str]:
         lang_raw.append(os.environ['LANG'])
     lang_raw.append('en')
 
-    prefered_langs.langs = []
+    __cached_prefered_langs = []
     for lang in lang_raw:
         lang = lang.split('.')[0]
         if not lang or lang == 'C':
             continue
-        if lang not in prefered_langs.langs:
-            prefered_langs.langs.append(lang)
+        if lang not in __cached_prefered_langs:
+            __cached_prefered_langs.append(lang)
         lang = lang[0:2]
-        if lang not in prefered_langs.langs:
-            prefered_langs.langs.append(lang)
+        if lang not in __cached_prefered_langs:
+            __cached_prefered_langs.append(lang)
 
-    return prefered_langs.langs
-
-
-prefered_langs.langs = None
+    return __cached_prefered_langs
 
 
 def lang_score(lang: str) -> int:
