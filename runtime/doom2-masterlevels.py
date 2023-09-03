@@ -11,7 +11,8 @@ import stat
 import subprocess
 from typing import Any, Optional
 
-def which(exe:str) -> Optional[str]:
+
+def which(exe: str) -> Optional[str]:
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
         try:
             abspath = os.path.join(path, exe)
@@ -23,6 +24,7 @@ def which(exe:str) -> Optional[str]:
 
     return None
 
+
 CACODEMON = '/usr/share/pixmaps/doom2-masterlevels.png'
 
 if os.path.isdir('/usr/share/doom'):
@@ -31,13 +33,16 @@ else:
     DIR = '/usr/share/games/doom'
 
 if os.path.isfile('/etc/redhat-release'):
-    depedencies = 'gtk4, python3-gobject-base and gobject-introspection\n  (already pulled-in by this .rpm)'
+    depedencies = (
+        'gtk4, python3-gobject-base and gobject-introspection\n'
+        '(already pulled-in by this .rpm)'
+    )
     command = 'dnf install prboom-plus'
 else:
     depedencies = 'python3-gi and gir1.2-gtk-4.0'
     command = 'apt-get install doom-engine python3-gi gir1.2-gtk-4.0'
 
-requirements='''
+requirements = '''
 --------------------------------------------------------
 
 You need those to make use this launcher:
@@ -64,14 +69,22 @@ try:
     import gi
     gi.require_version('Gtk', '4.0')
     from gi.repository import GObject, Gio, Gtk, Gdk
-except (ImportError,ValueError):
+except (ImportError, ValueError):
     message = 'Python3 Gtk+ libraries not found!\n' + requirements
     if which('zenity'):
-       subprocess.call(['zenity', '--error', '--title=Doom 2 Master Levels', '--text', message])
+        subprocess.call([
+            'zenity', '--error', '--title=Doom 2 Master Levels', '--text',
+            message,
+        ])
     elif which('yad'):
-       subprocess.call(['yad', '--error', '--title=Doom 2 Master Levels', '--text', message])
+        subprocess.call([
+            'yad', '--error', '--title=Doom 2 Master Levels', '--text',
+            message,
+        ])
     elif which('kdialog'):
-        subprocess.call(['kdialog', '--error', message, '--title=Doom 2 Master Levels'])
+        subprocess.call([
+            'kdialog', '--error', message, '--title=Doom 2 Master Levels',
+        ])
     elif which('xmessage'):
         subprocess.call(['xmessage', '-center', message])
     exit(message)
@@ -108,13 +121,15 @@ levels = {
     'virgil.wad':   ( 3, "Virgil's Lead: 3rd Canto of Inferno"    , "MAP03:_Virgil%27s_Lead_(Master_Levels)"),
 }
 
-alternatives:list[str] = []
+alternatives: list[str] = []
 if os.path.islink('/etc/alternatives/doom'):
     # on Debian
-    alternatives=[os.readlink('/etc/alternatives/doom')]
+    alternatives = [os.readlink('/etc/alternatives/doom')]
 
-    proc = subprocess.check_output(['update-alternatives', '--list', 'doom'],
-                                     universal_newlines=True)
+    proc = subprocess.check_output(
+        ['update-alternatives', '--list', 'doom'],
+        universal_newlines=True,
+    )
     for alternative in proc.splitlines():
         if alternative not in alternatives:
             alternatives.append(alternative)
@@ -127,7 +142,14 @@ else:
 
 
 class MasterLevel(GObject.GObject):
-    def __init__(self, game:str, warp:int, longname:str, url:str, description:str):
+    def __init__(
+        self,
+        game: str,
+        warp: int,
+        longname: str,
+        url: str,
+        description: str,
+    ):
         super().__init__()
         self.game = game
         self.warp = warp
@@ -137,32 +159,32 @@ class MasterLevel(GObject.GObject):
 
 
 class Launcher(Gtk.Application):
-    def __init__(self, **kwargs:Any) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self.connect('activate', self.on_activate)
 
-        self.game:str = ''
-        self.warp:int = 0
-        self.difficulty:int = 3
-        self.engine:list[str] = []
-        self.win:Gtk.ApplicationWindow
-        self.games:Gio.ListStore
+        self.game: str = ''
+        self.warp: int = 0
+        self.difficulty: int = 3
+        self.engine: list[str] = []
+        self.win: Gtk.ApplicationWindow
+        self.games: Gio.ListStore
 
-    def on_activate(self, app:'Launcher') -> None:
+    def on_activate(self, app: 'Launcher') -> None:
         self.win = Gtk.ApplicationWindow(application=self)
         self.win.set_title("Doom 2 Master Levels")
         self.win.set_default_size(1020, 650)
         self.win.present()
 
-        def warning_callback(self:Gtk.MessageDialog, data:int) -> None:
+        def warning_callback(self: Gtk.MessageDialog, data: int) -> None:
             exit(message)
 
         if len(alternatives) == 0:
             message = 'No DOOM engine found!\n' + requirements
-            md = Gtk.MessageDialog(title = 'Warning',
-                                   message_type = Gtk.MessageType.WARNING,
-                                   buttons = Gtk.ButtonsType.CLOSE,
-                                   text = message)
+            md = Gtk.MessageDialog(title='Warning',
+                                   message_type=Gtk.MessageType.WARNING,
+                                   buttons=Gtk.ButtonsType.CLOSE,
+                                   text=message)
             md.set_transient_for(self.win)
             md.set_modal(True)
             md.connect("response", warning_callback)
@@ -178,22 +200,24 @@ class Launcher(Gtk.Application):
             if not os.path.isfile(fullpath):
                 print('\n')
                 message = fullpath + " is missing !\n" + requirements
-                md = Gtk.MessageDialog(title = 'Warning',
-                                       message_type = Gtk.MessageType.WARNING,
-                                       buttons = Gtk.ButtonsType.CLOSE,
-                                       text = message)
+                md = Gtk.MessageDialog(title='Warning',
+                                       message_type=Gtk.MessageType.WARNING,
+                                       buttons=Gtk.ButtonsType.CLOSE,
+                                       text=message)
                 md.set_transient_for(self.win)
                 md.set_modal(True)
                 md.connect("response", warning_callback)
                 md.show()
             txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
             try:
-                 with open(txt, 'r', encoding='latin1') as f:
-                     description = f.read()
+                with open(txt, 'r', encoding='latin1') as f:
+                    description = f.read()
             except (PermissionError, FileNotFoundError):
                 description = "failed to read " + txt
 
-            self.games.append(MasterLevel(level, warp, longname, url, description))
+            self.games.append(
+                MasterLevel(level, warp, longname, url, description),
+            )
 
         self.setup_ui()
 
@@ -205,31 +229,47 @@ class Launcher(Gtk.Application):
 
         css_provider = Gtk.CssProvider()
         if Gtk.get_minor_version() < 12:
-            css_provider.load_from_data("label.smaller_row { margin-top: -5pt; margin-bottom: -2pt; }", -1)
+            css_provider.load_from_data(
+                "label.smaller_row { margin-top: -5pt; margin-bottom: -2pt; }",
+                -1,
+            )
         else:
-            css_provider.load_from_string("label.smaller_row { margin-top: -5pt; margin-bottom: -2pt; }")
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            css_provider.load_from_string(
+                "label.smaller_row { margin-top: -5pt; margin-bottom: -2pt; }",
+            )
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(), css_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
 
         # level list
-        def f_bind_setup(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+        def f_bind_setup(
+            fact: Gtk.SignalListItemFactory,
+            item: Gtk.ListItem,
+        ) -> None:
             label = Gtk.Inscription()
             label.add_css_class("smaller_row")
             item.set_child(label)
 
-        def f_bind_col1(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+        def f_bind_col1(
+            fact: Gtk.SignalListItemFactory,
+            item: Gtk.ListItem,
+        ) -> None:
             text = item.get_item().game
             tooltip = item.get_item().longname
             label = item.get_child()
             label.set_text(text)
             label.set_tooltip_text(tooltip)
 
-        def f_bind_col2(fact:Gtk.SignalListItemFactory, item:Gtk.ListItem) -> None:
+        def f_bind_col2(
+            fact: Gtk.SignalListItemFactory,
+            item: Gtk.ListItem,
+        ) -> None:
             text = str(item.get_item().warp)
             tooltip = item.get_item().longname
             label = item.get_child()
             label.set_text(text)
             label.set_tooltip_text(tooltip)
-
 
         selection = Gtk.SingleSelection.new(self.games)
         selection.connect("selection-changed", self.select_game)
@@ -240,11 +280,11 @@ class Launcher(Gtk.Application):
         col2factory.connect("setup", f_bind_setup)
         col1factory.connect("bind", f_bind_col1)
         col2factory.connect("bind", f_bind_col2)
-        col1 = Gtk.ColumnViewColumn.new("Wad", col1factory);
+        col1 = Gtk.ColumnViewColumn.new("Wad", col1factory)
         col1.set_fixed_width(80)
-        col2 = Gtk.ColumnViewColumn.new("Map", col2factory);
-        columnview.append_column(col1);
-        columnview.append_column(col2);
+        col2 = Gtk.ColumnViewColumn.new("Map", col2factory)
+        columnview.append_column(col1)
+        columnview.append_column(col2)
         grid.attach(columnview, 0, 0, 1, 8)
 
         # header
@@ -259,11 +299,15 @@ class Launcher(Gtk.Application):
 
         # description
         scrolledwindow = Gtk.ScrolledWindow()
-        scrolledwindow.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        scrolledwindow.set_policy(
+            Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC,
+        )
         grid.attach(scrolledwindow, 1, 1, 2, 1)
 
         self.textbuffer = Gtk.TextBuffer()
-        self.textbuffer.set_text('Please select a map from the list on the left')
+        self.textbuffer.set_text(
+            'Please select a map from the list on the left',
+        )
 
         textview = Gtk.TextView(buffer=self.textbuffer)
         textview.set_vexpand(True)
@@ -272,8 +316,10 @@ class Launcher(Gtk.Application):
         textview.set_monospace(True)
         scrolledwindow.set_child(textview)
 
-        self.doomwiki = Gtk.LinkButton(uri="https://doomwiki.org/wiki/Master_Levels_for_Doom_II",
-                                  label="https://doomwiki.org/wiki/Master_Levels_for_Doom_II")
+        self.doomwiki = Gtk.LinkButton(
+            uri="https://doomwiki.org/wiki/Master_Levels_for_Doom_II",
+            label="https://doomwiki.org/wiki/Master_Levels_for_Doom_II",
+        )
         grid.attach(self.doomwiki, 1, 2, 2, 1)
 
         # difficulty
@@ -292,7 +338,7 @@ class Launcher(Gtk.Application):
             radiobutton.set_group(diffradio)
             radiobutton.connect('toggled', self.select_difficulty)
             if diff[0] == '3':
-               radiobutton.set_active(True)
+                radiobutton.set_active(True)
             diffgrid.attach(radiobutton, 0, int(diff[0]), 1, 1)
         grid.attach(diffgrid, 1, 4, 1, 1)
 
@@ -319,25 +365,37 @@ class Launcher(Gtk.Application):
                 self.select_engine(radiobutton)
 
             # TODO: factorize these 3 stanzas & the 3 methods
-            if os.path.basename(alternative) == 'chocolate-doom' and which('chocolate-doom-setup'):
+            if (
+                os.path.basename(alternative) == 'chocolate-doom'
+                and which('chocolate-doom-setup')
+            ):
                 self.button_conf = Gtk.Button(label="Configure")
-                radiogrid.attach(self.button_conf,1, i, 1, 1)
+                radiogrid.attach(self.button_conf, 1, i, 1, 1)
                 self.button_conf.connect("clicked", self.chocolate_setup)
 
-            if os.path.basename(alternative) == 'crispy-doom' and which('crispy-setup'):
+            if (
+                os.path.basename(alternative) == 'crispy-doom'
+                and which('crispy-setup')
+            ):
                 self.button_conf = Gtk.Button(label="Configure")
-                radiogrid.attach(self.button_conf,1, i, 1, 1)
+                radiogrid.attach(self.button_conf, 1, i, 1, 1)
                 self.button_conf.connect("clicked", self.crispy_setup)
 
-            if os.path.basename(alternative) == 'woof' and which('woof-setup'):
+            if (
+                os.path.basename(alternative) == 'woof'
+                and which('woof-setup')
+            ):
                 self.button_conf = Gtk.Button(label="Configure")
-                radiogrid.attach(self.button_conf,1, i, 1, 1)
+                radiogrid.attach(self.button_conf, 1, i, 1, 1)
                 self.button_conf.connect("clicked", self.woof_setup)
 
             i += 1
 
         if i > 1 and os.path.isfile('/etc/debian_version'):
-            radiogrid.set_tooltip_text('Default can be changed with "update-alternatives --config doom"')
+            radiogrid.set_tooltip_text(
+                'Default can be changed with '
+                '"update-alternatives --config doom"'
+            )
 
         grid.attach(radiogrid, 2, 4, 1, 1)
 
@@ -351,7 +409,12 @@ class Launcher(Gtk.Application):
         grid.attach(button_quit, 2, 6, 1, 1)
         button_quit.connect("clicked", lambda _: self.win.close())
 
-    def select_game(self, selection:Gtk.SingleSelection, position: int, n_items:int) -> None:
+    def select_game(
+        self,
+        selection: Gtk.SingleSelection,
+        position: int,
+        n_items: int,
+    ) -> None:
         selected_item = selection.get_selected_item()
         if selected_item is not None:
             self.button_exec.set_sensitive(True)
@@ -365,10 +428,10 @@ class Launcher(Gtk.Application):
             self.doomwiki.set_uri(url)
             self.doomwiki.set_label(url)
 
-    def select_difficulty(self, radio:Gtk.CheckButton) -> None:
+    def select_difficulty(self, radio: Gtk.CheckButton) -> None:
         self.difficulty = int(str(radio.get_label())[0])
 
-    def select_engine(self, radio:Gtk.CheckButton) -> None:
+    def select_engine(self, radio: Gtk.CheckButton) -> None:
         self.engine = [str(radio.get_label()).split(' ')[0]]
         if self.engine == ['/usr/games/doomsday']:
             self.engine.append('-game')
@@ -377,21 +440,27 @@ class Launcher(Gtk.Application):
             self.engine.append('-iwad')
             self.engine.append('/usr/share/doom/doom2.wad')
 
-    def run_game(self, button:Gtk.Button) -> None:
-        subprocess.call(self.engine +
-            ['-file', '%s/%s.wad' % (DIR, self.game),
-            '-warp', '%d' % self.warp,
-            '-skill', '%d' % self.difficulty])
+    def run_game(self, button: Gtk.Button) -> None:
+        subprocess.call(
+            self.engine + [
+                '-file', '%s/%s.wad' % (DIR, self.game),
+                '-warp', '%d' % self.warp,
+                '-skill', '%d' % self.difficulty,
+            ],
+        )
 
-    def chocolate_setup(self, button:Gtk.Button) -> None:
+    def chocolate_setup(self, button: Gtk.Button) -> None:
         subprocess.call(['chocolate-doom-setup'])
 
-    def crispy_setup(self, button:Gtk.Button) -> None:
+    def crispy_setup(self, button: Gtk.Button) -> None:
         subprocess.call(['crispy-setup'])
 
-    def woof_setup(self, button:Gtk.Button) -> None:
+    def woof_setup(self, button: Gtk.Button) -> None:
         subprocess.call(['woof-setup'])
 
+
 if __name__ == "__main__":
-    launcher = Launcher(application_id="net.debian.game_data_packager.doom2_masterlevels")
+    launcher = Launcher(
+        application_id="net.debian.game_data_packager.doom2_masterlevels",
+    )
     launcher.run(None)

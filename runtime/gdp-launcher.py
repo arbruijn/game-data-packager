@@ -50,11 +50,11 @@ class LanguageCodes(enum.StrEnum):
 
 class IniEditor:
     def __init__(self, edits) -> None:
-        self.lines:list[str] = []
+        self.lines: list[str] = []
         self.edits = edits
-        self.__section:Optional[str] = None
-        self.__section_lines:list[str] = []
-        self.__sections:set[str] = set()
+        self.__section: Optional[str] = None
+        self.__section_lines: list[str] = []
+        self.__sections: set[str] = set()
 
     def load(self, reader) -> None:
         # Simple INI parser. Not using ConfigParser because Unreal
@@ -93,22 +93,27 @@ class IniEditor:
 
             for k, v in sorted(edit.get('replace_key', {}).items()):
                 logger.debug('replacing %s with %s', k, v)
-                self.__section_lines = [l for l in self.__section_lines
-                        if not l.startswith(k + '=')]
+                self.__section_lines = [
+                    line for line in self.__section_lines
+                    if not line.startswith(k + '=')
+                ]
                 extra_lines.append('%s=%s' % (k, v))
 
             for pattern in sorted(edit.get('delete_matched', [])):
                 logger.debug('deleting lines matching %s', pattern)
-                self.__section_lines = [l for l in self.__section_lines
-                        if not fnmatch.fnmatchcase(l, pattern)]
+                self.__section_lines = [
+                    line for line in self.__section_lines
+                    if not fnmatch.fnmatchcase(line, pattern)
+                ]
 
             for pattern in edit.get('comment_out_matched', []):
                 logger.debug('commenting out lines matching %s', pattern)
                 for i in range(len(self.__section_lines)):
                     if fnmatch.fnmatchcase(self.__section_lines[i], pattern):
                         self.__section_lines[i] = ';' + self.__section_lines[i]
-                        self.__section_lines.insert(i, '; ' +
-                                edit['comment_out_reason'])
+                        self.__section_lines.insert(
+                            i, '; ' + edit['comment_out_reason'],
+                        )
 
             for append in edit.get('append_unique', []):
                 logger.debug('appending unique line %s', append)
@@ -134,9 +139,10 @@ class IniEditor:
         self.__section_lines = []
         self.__section = None
 
-    def save(self, writer:TextIO) -> None:
+    def save(self, writer: TextIO) -> None:
         for line in self.lines:
             print(line, file=writer)
+
 
 class FullLauncher(Launcher):
     def set_id(self) -> None:
@@ -149,20 +155,26 @@ class FullLauncher(Launcher):
                     'applications/%s.desktop' % self.id,
                     GLib.KeyFileFlags.NONE)
 
-        self.name = self.keyfile.get_string(GLib.KEY_FILE_DESKTOP_GROUP,
-            GLib.KEY_FILE_DESKTOP_KEY_NAME)
+        self.name = self.keyfile.get_string(
+            GLib.KEY_FILE_DESKTOP_GROUP,
+            GLib.KEY_FILE_DESKTOP_KEY_NAME,
+        )
         logger.debug('Name: %s', self.name)
         GLib.set_application_name(self.name)
 
-        self.icon_name = self.keyfile.get_string(GLib.KEY_FILE_DESKTOP_GROUP,
-            GLib.KEY_FILE_DESKTOP_KEY_ICON)
+        self.icon_name = self.keyfile.get_string(
+            GLib.KEY_FILE_DESKTOP_GROUP,
+            GLib.KEY_FILE_DESKTOP_KEY_ICON,
+        )
         logger.debug('Icon: %s', self.icon_name)
 
         self.expansion_name = self.args.expansion
 
         try:
-            override_id = self.keyfile.get_string(GLib.KEY_FILE_DESKTOP_GROUP,
-                'X-GameDataPackager-ExpansionFor')
+            override_id = self.keyfile.get_string(
+                GLib.KEY_FILE_DESKTOP_GROUP,
+                'X-GameDataPackager-ExpansionFor',
+            )
         except GLib.Error:
             pass
         else:
@@ -170,11 +182,13 @@ class FullLauncher(Launcher):
                 self.expansion_name = self.id
 
             if self.expansion_name.startswith(override_id + '-'):
-                self.expansion_name = self.expansion_name[len(override_id) + 1:]
+                self.expansion_name = self.expansion_name[
+                    len(override_id) + 1:
+                ]
 
             self.id = override_id
 
-    def exec_game(self, _unused:None=None) -> None:
+    def exec_game(self, _unused=None) -> None:
         if self.id == 'ut99':
             dest = os.path.join(self.dot_directory, 'System64')
 
@@ -270,8 +284,10 @@ class FullLauncher(Launcher):
                 logger.info('Creating directory: %s', d)
                 os.makedirs(d, exist_ok=True)
 
-            with open(target, 'w', encoding=encoding,
-                    newline=details.get('newline', '\n')) as writer:
+            with open(
+                target, 'w', encoding=encoding,
+                newline=details.get('newline', '\n')
+            ) as writer:
                 editor.save(writer)
 
         super().exec_game()
@@ -279,18 +295,18 @@ class FullLauncher(Launcher):
     def select_language(self) -> None:
         selected_language = None
         default_language = None
-        start_game:bool = False
+        start_game: bool = False
 
         for lang in prefered_langs():
             if lang in self.languages:
                 default_language = lang
                 break
 
-        def toggle_lang_button(button:Gtk.Widget, data:str) -> None:
+        def toggle_lang_button(button: Gtk.Widget, data: str) -> None:
             nonlocal selected_language
             selected_language = data
 
-        def click_play_button(button:Gtk.Widget, window:Gtk.Window) -> None:
+        def click_play_button(button: Gtk.Widget, window: Gtk.Window) -> None:
             nonlocal start_game
             start_game = True
             window.close()
@@ -300,7 +316,13 @@ class FullLauncher(Launcher):
         window.set_title(self.name)
         window.set_icon_name(self.icon_name)
 
-        grid = Gtk.Grid(column_spacing=6, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+        grid = Gtk.Grid(
+            column_spacing=6,
+            margin_top=12,
+            margin_bottom=12,
+            margin_start=12,
+            margin_end=12,
+        )
 
         image = Gtk.Image.new_from_icon_name(self.icon_name)
         image.set_pixel_size(128)
@@ -327,7 +349,7 @@ class FullLauncher(Launcher):
             radiobutton.connect('toggled', toggle_lang_button, lang)
             if lang == default_language:
                 radiobutton.set_active(True)
-            subgrid.attach(radiobutton, 0, i, 1 , 1)
+            subgrid.attach(radiobutton, 0, i, 1, 1)
             i += 1
         play_button = Gtk.Button.new_with_label('Play')
         play_button.connect('clicked', click_play_button, window)
@@ -383,8 +405,14 @@ class FullLauncher(Launcher):
         self.window.set_title(self.name)
         self.window.set_icon_name(self.icon_name)
 
-        self.grid = Gtk.Grid(row_spacing=6, column_spacing=6,
-                margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+        self.grid = Gtk.Grid(
+            row_spacing=6,
+            column_spacing=6,
+            margin_top=12,
+            margin_bottom=12,
+            margin_start=12,
+            margin_end=12,
+        )
         self.window.set_child(self.grid)
 
         image = Gtk.Image.new_from_icon_name(self.icon_name)
@@ -392,9 +420,15 @@ class FullLauncher(Launcher):
         image.set_valign(Gtk.Align.START)
         self.grid.attach(image, 0, 0, 1, 1)
 
-        self.text_view = Gtk.TextView(editable=False, cursor_visible=False,
-            hexpand=True, vexpand=True, wrap_mode=Gtk.WrapMode.WORD,
-            left_margin=6, right_margin=6)
+        self.text_view = Gtk.TextView(
+            editable=False,
+            cursor_visible=False,
+            hexpand=True,
+            vexpand=True,
+            wrap_mode=Gtk.WrapMode.WORD,
+            left_margin=6,
+            right_margin=6,
+        )
         try:
             self.text_view.set_bottom_margin(6)
             self.text_view.set_top_margin(6)
@@ -402,8 +436,11 @@ class FullLauncher(Launcher):
             logger.warn('You are using an old version of pygobject')
         self.grid.attach(self.text_view, 1, 0, 1, 1)
 
-        subgrid = Gtk.Grid(column_spacing=6, column_homogeneous=True,
-                halign=Gtk.Align.END)
+        subgrid = Gtk.Grid(
+            column_spacing=6,
+            column_homogeneous=True,
+            halign=Gtk.Align.END,
+        )
 
         cancel_button = Gtk.Button.new_with_label('Cancel')
         cancel_button.connect('clicked', lambda _: self.window.close())
@@ -419,14 +456,14 @@ class FullLauncher(Launcher):
 
         self.grid.attach(subgrid, 0, 2, 2, 1)
 
-    def run_error(self, message:str) -> None:
+    def run_error(self, message: str) -> None:
         self.show_error(message)
 
         context = GLib.MainContext.default()
         while len(Gtk.Window.get_toplevels()) > 0:
             context.iteration(True)
 
-    def show_error(self, message:str) -> None:
+    def show_error(self, message: str) -> None:
         self.text_view.get_buffer().set_text(message)
         self.ok_button.set_sensitive(False)
         self.check_box.set_visible(False)
@@ -434,13 +471,20 @@ class FullLauncher(Launcher):
 
     def run_confirm_binary_only(self) -> None:
         self.text_view.get_buffer().set_text(
-                self.load_text('confirm-binary-only.txt',
-                    'Binary-only game, we cannot fix bugs or security '
-                    'vulnerabilities!'))
-        self.check_box.bind_property('active', self.ok_button, 'sensitive',
-                GObject.BindingFlags.SYNC_CREATE)
-        self.ok_button.connect('clicked',
-                lambda _: self.__confirm_binary_only_cb())
+            self.load_text(
+                'confirm-binary-only.txt',
+                'Binary-only game, we cannot fix bugs or security '
+                'vulnerabilities!'
+            )
+        )
+        self.check_box.bind_property(
+            'active', self.ok_button, 'sensitive',
+            GObject.BindingFlags.SYNC_CREATE,
+        )
+        self.ok_button.connect(
+            'clicked',
+            lambda _: self.__confirm_binary_only_cb(),
+        )
         self.window.present()
 
         context = GLib.MainContext.default()
@@ -453,6 +497,7 @@ class FullLauncher(Launcher):
             self.exec_game()
         except:
             self.show_error(traceback.format_exc())
+
 
 if __name__ == '__main__':
     logging.basicConfig()

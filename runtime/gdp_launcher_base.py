@@ -67,15 +67,17 @@ else:
             DISTRO = line
     os_release.close()
 
-def expand(path:Optional[str], **kwargs:dict[str,str]) -> Optional[str]:
+
+def expand(path: Optional[str], **kwargs: dict[str, str]) -> Optional[str]:
     if path is None:
         return None
 
-    return os.path.expanduser(string.Template(path).substitute(os.environ,
-        **kwargs))
+    return os.path.expanduser(
+        string.Template(path).substitute(os.environ, **kwargs)
+    )
 
 
-def force_list(x:Union[str,list[str],set[str]]) -> list[str]:
+def force_list(x: Union[str, list[str], set[str]]) -> list[str]:
     if isinstance(x, str):
         return x.split()
     else:
@@ -114,7 +116,7 @@ def prefered_langs() -> list[str]:
 
 
 class Launcher:
-    warning_stamp:Optional[str]
+    warning_stamp: Optional[str]
 
     def __init__(self, argv=None) -> None:
         name = os.path.basename(sys.argv[0])
@@ -125,29 +127,50 @@ class Launcher:
         parser = argparse.ArgumentParser(
                 description="game-data-packager's game launcher",
                 allow_abbrev=False)
-        parser.add_argument('--id', default=name,
-                help='identity of launched game (default: from argv[0])')
-        parser.add_argument('--demo', default=False, action='store_true',
-                help='run a demo version even if the full version is available')
-        parser.add_argument('--engine', default=None,
-                help='use the specified game engine, if supported')
-        parser.add_argument('--expansion', default=None,
-                help='expansion to launch')
-        parser.add_argument('--smp', default=False, action='store_true',
-                help='use a multi-threaded game engine, if supported')
-        parser.add_argument('--print-backtrace', default=False,
-                action='store_true', help='print backtrace on crash')
-        parser.add_argument('--debugger', default=None,
-                help='run engine under a debugger')
-        parser.add_argument('--quiet', '-q', default=False, action='store_true',
-                help='silence console logging')
-        parser.add_argument('--allow-binary-only', default=False,
-                action='store_true',
-                help='Allow running binary-only games')
-        parser.add_argument('--version', action='version',
-                version='game-data-packager launcher ' + GAME_PACKAGE_VERSION)
-        parser.add_argument('arguments', nargs=argparse.REMAINDER,
-                help='arguments for the launched game')
+        parser.add_argument(
+            '--id', default=name,
+            help='identity of launched game (default: from argv[0])',
+        )
+        parser.add_argument(
+            '--demo', default=False, action='store_true',
+            help='run a demo version even if the full version is available',
+        )
+        parser.add_argument(
+            '--engine', default=None,
+            help='use the specified game engine, if supported',
+        )
+        parser.add_argument(
+            '--expansion', default=None,
+            help='expansion to launch',
+        )
+        parser.add_argument(
+            '--smp', default=False, action='store_true',
+            help='use a multi-threaded game engine, if supported',
+        )
+        parser.add_argument(
+            '--print-backtrace', default=False, action='store_true',
+            help='print backtrace on crash',
+        )
+        parser.add_argument(
+            '--debugger', default=None,
+            help='run engine under a debugger',
+        )
+        parser.add_argument(
+            '--quiet', '-q', default=False, action='store_true',
+            help='silence console logging',
+        )
+        parser.add_argument(
+            '--allow-binary-only', default=False, action='store_true',
+            help='Allow running binary-only games',
+        )
+        parser.add_argument(
+            '--version', action='version',
+            version='game-data-packager launcher ' + GAME_PACKAGE_VERSION,
+        )
+        parser.add_argument(
+            'arguments', nargs=argparse.REMAINDER,
+            help='arguments for the launched game',
+        )
         self.args, rest = parser.parse_known_args(argv)
         self.args.arguments.extend(rest)
 
@@ -161,8 +184,12 @@ class Launcher:
 
         self.set_id()
 
-        self.data = json.load(open('%s/launch-%s.json' % (RUNTIME_BUILT,
-            self.id), encoding='utf-8'))
+        self.data = json.load(
+            open(
+                '%s/launch-%s.json' % (RUNTIME_BUILT, self.id),
+                encoding='utf-8',
+            ),
+        )
 
         self.game = self.data.get('game', self.id)
         self.package = self.data.get('package', self.id)
@@ -182,8 +209,12 @@ class Launcher:
             else:
                 self.expand_tokens['UT99System'] = 'System'
 
-        self.dot_directory = self.expand(self.data.get('dot_directory',
-                    '${XDG_DATA_HOME}/' + self.id))
+        self.dot_directory = self.expand(
+            self.data.get(
+                'dot_directory',
+                '${XDG_DATA_HOME}/' + self.id,
+            )
+        )
         logger.debug('Dot directory: %s', self.dot_directory)
 
         self.old_dot_directories = []
@@ -206,17 +237,21 @@ class Launcher:
             if 'smp_engine' in self.data:
                 self.engines.insert(0, self.data['smp_engine'])
             else:
-                raise SystemExit('This game does not have a separate '
-                        'SMP/threaded engine')
+                raise SystemExit(
+                    'This game does not have a separate SMP/threaded engine',
+                )
 
         if self.engines and self.args.engine is not None:
             self.engines.insert(0, self.args.engine)
 
         self.engine = None
 
-        self.base_directories = list(map(self.expand,
-                        self.data.get('base_directories',
-                            ['/usr/lib/' + self.id])))
+        self.base_directories = list(
+            map(
+                self.expand,
+                self.data.get('base_directories', ['/usr/lib/' + self.id]),
+            ),
+        )
         logger.debug('Base directories: %r', self.base_directories)
 
         self.library_path = self.data.get('library_path', [])
@@ -230,7 +265,7 @@ class Launcher:
         self.argv = force_list(self.data.get('argv', []))
         extra_argv_quiet = force_list(self.data.get('extra_argv_quiet', []))
 
-        self.languages:list[str] = []
+        self.languages: list[str] = []
         if 'languages' in self.data:
             for lang in self.data.get("languages").get('choices'):
                 lang_to_add = False
@@ -250,11 +285,15 @@ class Launcher:
         if self.binary_only:
             assert self.dot_directory is not None
             if self.id in ('quake4', 'etqw'):
-                self.warning_stamp = os.path.join(self.dot_directory,
-                        'confirmed-binary-only')
+                self.warning_stamp = os.path.join(
+                    self.dot_directory,
+                    'confirmed-binary-only',
+                )
             else:
-                self.warning_stamp = os.path.join(self.dot_directory,
-                        'confirmed-binary-only.stamp')
+                self.warning_stamp = os.path.join(
+                    self.dot_directory,
+                    'confirmed-binary-only.stamp',
+                )
         else:
             self.warning_stamp = None
 
@@ -265,16 +304,24 @@ class Launcher:
             logger.debug('Searching: %s' % p)
 
         # sanity check: game engines often don't cope well with missing data
-        self.have_all_data = self.check_required_files(self.base_directories,
-            self.required_files)
+        self.have_all_data = self.check_required_files(
+            self.base_directories,
+            self.required_files,
+        )
 
         if (self.args.demo or not self.have_all_data) and 'demo' in self.data:
-            demo_directories = list(map(self.expand,
-                            self.data['demo'].get('base_directories',
-                                self.data['base_directories'])))
-            if self.check_required_files(demo_directories,
-                    self.data['demo'].get('required_files',
-                        self.required_files)):
+            demo_directories = list(
+                map(
+                    self.expand,
+                    self.data['demo'].get(
+                        'base_directories', self.data['base_directories']
+                    )
+                )
+            )
+            if self.check_required_files(
+                demo_directories,
+                self.data['demo'].get('required_files', self.required_files)
+            ):
                 self.have_all_data = True
                 self.base_directories = demo_directories
 
@@ -290,8 +337,10 @@ class Launcher:
                     )
                 ) + self.base_directories
 
-                if self.check_required_files(base_directories,
-                        force_list(data.get('extra_required_files', []))):
+                if self.check_required_files(
+                    base_directories,
+                    force_list(data.get('extra_required_files', [])),
+                ):
                     self.symlink_into_dot_directory = (
                             self.symlink_into_dot_directory +
                             data.get('symlink_into_dot_directory', []))
@@ -305,8 +354,9 @@ class Launcher:
 
                     extra_required_files = force_list(
                             data.get('extra_required_files', []))
-                    self.required_files = (self.required_files +
-                            extra_required_files)
+                    self.required_files = (
+                        self.required_files + extra_required_files
+                    )
 
                     self.base_directories = base_directories
                     break
@@ -319,17 +369,18 @@ class Launcher:
     def set_id(self) -> None:
         pass
 
-    def expand(self, path:str, **kwargs:dict[str,str]) -> str:
+    def expand(self, path: str, **kwargs: dict[str, str]) -> str:
         expand_tokens = {}
         expand_tokens.update(self.expand_tokens)
         expand_tokens.update(kwargs)
         return expand(path, **expand_tokens)
 
-    def check_required_files(self,
-            base_directories:list[str],
-            required_files:list[str],
-            warn:bool=True
-        ) -> bool:
+    def check_required_files(
+        self,
+        base_directories: list[str],
+        required_files: list[str],
+        warn: bool = True
+    ) -> bool:
         for f in required_files:
             f = self.expand(f)
             logger.debug('looking for %s', f)
@@ -345,7 +396,7 @@ class Launcher:
         else:
             return True
 
-    def run_error(self, message:str) -> None:
+    def run_error(self, message: str) -> None:
         logger.error(message)
 
     def main(self) -> None:
@@ -357,10 +408,14 @@ class Launcher:
                     break
             else:
                 self.run_error(
-                        self.load_text('missing-engine.txt',
-                            '\n'.join(
-                                ['Game engine missing, tried:'] +
-                            [self.expand(e) for e in self.engines])))
+                    self.load_text(
+                        'missing-engine.txt',
+                        '\n'.join(
+                            ['Game engine missing, tried:']
+                            + [self.expand(e) for e in self.engines]
+                        )
+                    )
+                )
                 sys.exit(72)    # EX_OSFILE
 
         if self.dot_directory is not None:
@@ -399,11 +454,12 @@ class Launcher:
 
     def run_confirm_binary_only(self) -> None:
         # don't do anything, we have no GUI
-        self.run_error('Not running binary-only game without '
-                '--allow-binary-only')
+        self.run_error(
+            'Not running binary-only game without --allow-binary-only',
+        )
         sys.exit(1)
 
-    def exec_game(self, _unused:None=None) -> None:
+    def exec_game(self, _unused=None) -> None:
         self.exit_status = 69   # EX_UNAVAILABLE
 
         # Copy before linking, so that the copies will suppress symlink
@@ -415,8 +471,10 @@ class Launcher:
             for base in self.base_directories:
                 for f in glob.glob(os.path.join(base, pattern)):
                     assert f.startswith(base + '/')
-                    target = os.path.join(self.dot_directory,
-                            f[len(base) + 1:])
+                    target = os.path.join(
+                        self.dot_directory,
+                        f[len(base) + 1:],
+                    )
                     d = os.path.dirname(target)
 
                     if os.path.exists(target):
@@ -434,18 +492,25 @@ class Launcher:
             subdir = self.expand(subdir)
             assert self.dot_directory is not None
             dot_subdir = os.path.join(self.dot_directory, subdir)
-            logger.debug('symlinking ${each base directory}/%s/** as %s/**',
-                    subdir, dot_subdir)
+            logger.debug(
+                'symlinking ${each base directory}/%s/** as %s/**',
+                subdir, dot_subdir,
+            )
             # prune dangling symbolic links
             if os.path.exists(dot_subdir):
-                logger.debug('checking %r for dangling symlinks',
-                        dot_subdir)
+                logger.debug(
+                    'checking %r for dangling symlinks',
+                    dot_subdir,
+                )
                 for dirpath, dirnames, filenames in os.walk(dot_subdir):
-                    logger.debug('walking: %r %r %r', dirpath, dirnames,
-                            filenames)
+                    logger.debug(
+                        'walking: %r %r %r', dirpath, dirnames, filenames,
+                    )
                     for filename in filenames:
-                        logger.debug('checking whether %r is a dangling '
-                                'symlink', filename)
+                        logger.debug(
+                            'checking whether %r is a dangling symlink',
+                            filename,
+                        )
                         f = os.path.join(dirpath, filename)
 
                     if not os.path.exists(f):
@@ -457,18 +522,22 @@ class Launcher:
                 base_subdir = os.path.join(base, subdir)
                 logger.debug('Searching for files to link in %s', base_subdir)
                 for dirpath, dirnames, filenames in os.walk(base_subdir):
-                    logger.debug('walking: %r %r %r', dirpath, dirnames,
-                            filenames)
+                    logger.debug(
+                        'walking: %r %r %r', dirpath, dirnames, filenames,
+                    )
                     for filename in filenames:
-                        logger.debug('ensuring that %s is symlinked in',
-                                filename)
+                        logger.debug(
+                            'ensuring that %s is symlinked in', filename,
+                        )
 
                         f = os.path.join(dirpath, filename)
                         logger.debug('%s', f)
                         assert f.startswith(base_subdir + '/')
 
-                        target = os.path.join(dot_subdir,
-                                f[len(base_subdir) + 1:])
+                        target = os.path.join(
+                            dot_subdir,
+                            f[len(base_subdir) + 1:],
+                        )
                         d = os.path.dirname(target)
 
                         if os.path.exists(target):
@@ -504,8 +573,10 @@ class Launcher:
         else:
             base_directory = None
 
-        self.argv = [self.expand(a, base_directory=base_directory)
-                for a in self.argv]
+        self.argv = [
+            self.expand(a, base_directory=base_directory)
+            for a in self.argv
+        ]
 
         if self.engine is not None:
             self.argv.insert(0, self.engine)
@@ -520,9 +591,11 @@ class Launcher:
         environ['LD_LIBRARY_PATH'] = ':'.join(library_path)
 
         if self.args.print_backtrace:
-            self.argv[:0] = ['gdb', '-return-child-result', '-batch',
-                    '-ex', 'run', '-ex', 'thread apply all bt full',
-                    '-ex', 'kill', '-ex', 'quit', '--args']
+            self.argv[:0] = [
+                'gdb', '-return-child-result', '-batch',
+                '-ex', 'run', '-ex', 'thread apply all bt full',
+                '-ex', 'kill', '-ex', 'quit', '--args',
+            ]
         elif self.args.debugger:
             self.argv[:0] = shlex.split(self.args.debugger)
 
@@ -545,10 +618,12 @@ class Launcher:
 
         raise AssertionError('os.execve should never return')
 
-    def load_text(self, filename:str, placeholder:str) -> str:
-        for f in ('%s.%s' % (self.id, filename),
-                '%s.%s' % (self.game, filename),
-                filename):
+    def load_text(self, filename: str, placeholder: str) -> str:
+        for f in (
+            '%s.%s' % (self.id, filename),
+            '%s.%s' % (self.game, filename),
+            filename,
+        ):
             try:
                 path = os.path.join(RUNTIME_SOURCE, f)
                 text = open(path).read()
@@ -568,6 +643,7 @@ class Launcher:
                 return text
         else:
             return placeholder
+
 
 if __name__ == '__main__':
     logging.basicConfig()

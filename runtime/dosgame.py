@@ -14,7 +14,7 @@ import subprocess
 game = os.path.basename(sys.argv[0])
 
 srcroot = '/usr/share/games/dosbox/'
-srcdir  = os.path.join(srcroot, game)
+srcdir = os.path.join(srcroot, game)
 inf = os.path.join(srcdir, 'dosgame.inf')
 
 if game == 'dosgame':
@@ -28,7 +28,7 @@ for section in config.sections():
     # this .inf file could also include
     # other sections that would be
     # copied as-is into dosbox.cfg
-    assert(section == "Dos Game")
+    assert section == "Dos Game"
     dir = config[section]['Dir']
     exe = config[section]['Exe']
 
