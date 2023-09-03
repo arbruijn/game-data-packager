@@ -17,7 +17,7 @@ Build-Depends:
  dh-sequence-python3,
  imagemagick,
  inkscape (>= 1.0~),
- meson (>= 0.56.0),
+ meson (>= 0.61.0),
  pyflakes3,
  python3:any,
  python3-debian,
