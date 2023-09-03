@@ -16,17 +16,17 @@ COMMENT = re.compile(r'#.*')
 OPTION = re.compile('^([A-Z_]+)=(["\']?)(.*)\\2$')
 
 
-def read_config() -> dict[str,Union[bool,str]]:
+def read_config() -> dict[str, Union[bool, str]]:
     """The world's simplest shell script parser.
     """
 
-    config:dict[str,Union[bool,str]] = {
-            'install': False,
-            'preserve': True,
-            'verbose': False,
-            'install_method': '',
-            'gain_root_command': '',
-            }
+    config: dict[str, Union[bool, str]] = {
+        'install': False,
+        'preserve': True,
+        'verbose': False,
+        'install_method': '',
+        'gain_root_command': '',
+    }
 
     try:
         with open(CONFIG, encoding='utf-8') as conffile:
@@ -49,14 +49,20 @@ def read_config() -> dict[str,Union[bool,str]]:
                         elif k in ('install_method', 'gain_root_command'):
                             config[k] = v
                         else:
-                            logger.warning('%s:%d: unknown option value: %s=%r',
-                                    CONFIG, lineno, k, v)
+                            logger.warning(
+                                '%s:%d: unknown option value: %s=%r',
+                                CONFIG, lineno, k, v,
+                            )
                     else:
-                        logger.warning('%s:%d: unknown option: %s',
-                                CONFIG, lineno, k)
+                        logger.warning(
+                            '%s:%d: unknown option: %s',
+                            CONFIG, lineno, k,
+                        )
                 else:
-                    logger.warning('%s:%d: could not parse line: %r',
-                        CONFIG, lineno, line)
+                    logger.warning(
+                        '%s:%d: could not parse line: %r',
+                        CONFIG, lineno, line,
+                    )
     except OSError:
         pass
 
