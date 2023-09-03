@@ -35,6 +35,7 @@ configure_file(
 )
 
 foreach t : [
+  'pycodestyle',
   'pyflakes',
   'reuse',
 ]
