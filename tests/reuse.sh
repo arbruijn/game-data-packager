@@ -18,6 +18,9 @@ fi
 
 if reuse lint >&2; then
     echo "ok 1 - REUSE-compliant"
+elif [ -n "${LINT_WARNINGS_ARE_ERRORS-}" ]; then
+    echo "not ok 1 - not REUSE-compliant"
+    exit 1
 else
     echo "not ok 1 # TODO not REUSE-compliant"
 fi
