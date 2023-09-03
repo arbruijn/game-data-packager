@@ -41,6 +41,7 @@ from .util import (TemporaryUmask,
 logging.basicConfig()
 logger = logging.getLogger(__name__)
 
+
 class FillResult(Enum):
     UNDETERMINED = 0
     IMPOSSIBLE = 1
@@ -55,7 +56,7 @@ class FillResult(Enum):
             FillResult.COMPLETE, FillResult.DOWNLOAD_NEEDED
         )
 
-    def __and__(self, other:FillResult) -> FillResult:
+    def __and__(self, other: FillResult) -> FillResult:
         if other is FillResult.UNDETERMINED:
             return self
 
@@ -76,7 +77,7 @@ class FillResult(Enum):
 
         return FillResult.COMPLETE
 
-    def __or__(self, other:FillResult) -> FillResult:
+    def __or__(self, other: FillResult) -> FillResult:
         if other is FillResult.UNDETERMINED:
             return self
 
@@ -97,22 +98,28 @@ class FillResult(Enum):
 
         return FillResult.IMPOSSIBLE
 
+
 class BinaryExecutablesNotAllowed(Exception):
     pass
+
 
 class NoPackagesPossible(Exception):
     pass
 
+
 class DownloadsFailed(Exception):
     pass
+
 
 class DownloadNotAllowed(Exception):
     pass
 
+
 class CDRipFailed(Exception):
     pass
 
-def iter_fat_mounts(folder:str) -> Iterator[str]:
+
+def iter_fat_mounts(folder: str) -> Iterator[str]:
     with open('/proc/mounts', 'r', encoding='utf8') as mounts:
         for line in mounts.readlines():
             mount, vfstype = line.split(' ')[1:3]
@@ -127,8 +134,10 @@ def iter_fat_mounts(folder:str) -> Iterator[str]:
                 if os.path.isdir(path):
                     yield path
 
+
 class PackagingTask(object):
-    def __init__(self,
+    def __init__(
+        self,
         game,
         packaging=None,
         builder_packaging=None
@@ -143,42 +152,46 @@ class PackagingTask(object):
         self.__builder_packaging = builder_packaging
 
         # A temporary directory.
-        self.__workdir:Optional[str] = None
+        self.__workdir: Optional[str] = None
 
         # Clean up these directories on exit.
-        self._cleanup_dirs:set[str] = set()
+        self._cleanup_dirs: set[str] = set()
 
         # Map from WantedFile name to whether we can get it.
         # file_status[x] is COMPLETE if and only if either
         # found[x] exists, or x has alternative y and found[y] exists.
-        self.file_status:dict[str,FillResult] = defaultdict(lambda: FillResult.UNDETERMINED)
+        self.file_status: dict[str, FillResult] = defaultdict(
+            lambda: FillResult.UNDETERMINED
+        )
 
         # Map from WantedFile name to the absolute or relative path of
         # a matching file on disk.
         # { 'baseq3/pak1.pk3': '/usr/share/games/quake3/baseq3/pak1.pk3' }
-        self.found:dict[str,str] = {}
+        self.found: dict[str, str] = {}
 
         # Map from Package name to whether we can do it
-        self.package_status:dict[str,FillResult] = defaultdict(lambda: FillResult.UNDETERMINED)
+        self.package_status: dict[str, FillResult] = defaultdict(
+            lambda: FillResult.UNDETERMINED
+        )
 
         # Set of executables we wanted but don't have
-        self.missing_tools:set[str] = set()
+        self.missing_tools: set[str] = set()
 
         # Set of filenames we couldn't unpack, or already unpacked
-        self.unpack_tried:set[str] = set()
+        self.unpack_tried: set[str] = set()
 
         # Block device from which to rip audio
-        self.cd_device:Optional[str] = None
+        self.cd_device: Optional[str] = None
 
         # Found CD tracks
         # e.g. { 'quake-music': { 'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg' } }
         self.cd_tracks = {}
 
         # If true, be more verbose
-        self.verbose:bool = False
+        self.verbose: bool = False
 
         # None or an existing directory in which to save downloaded files.
-        self.save_downloads:Optional[str] = None
+        self.save_downloads: Optional[str] = None
 
         # Factory for a progress report (or None).
         self.progress_factory = lambda info=None: None
@@ -188,7 +201,7 @@ class PackagingTask(object):
 
         # Map from package that is not Architecture: all to dpkg architecture
         # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
-        self.package_architectures:dict[str,str] = {}
+        self.package_architectures: dict[str, str] = {}
 
     def __del__(self) -> None:
         self.__exit__(None, None, None)
@@ -224,11 +237,12 @@ class PackagingTask(object):
             self._cleanup_dirs.add(self.__workdir)
         return self.__workdir
 
-    def use_file(self,
+    def use_file(
+        self,
         found,
         candidates,
-        path:str,
-        hashes=None
+        path: str,
+        hashes=None,
     ) -> bool:
         logger.debug('found %s at %s', found, path)
         size = os.stat(path).st_size
@@ -290,11 +304,12 @@ class PackagingTask(object):
 
         self._log_not_any_of(path, size, hashes, found, candidates)
 
-    def consider_file(self,
-            path:str,
-            really_should_match_something,
-            trusted:bool=False
-        ) -> None:
+    def consider_file(
+        self,
+        path: str,
+        really_should_match_something,
+        trusted: bool = False,
+    ) -> None:
         if not os.path.exists(path):
             # dangling symlink
             return
@@ -416,13 +431,14 @@ class PackagingTask(object):
                            reader=fsys_process.stdout, compression='') as tar:
                         self.consider_stream(path, tar)
 
-    def _log_not_any_of(self,
-            path:str,
-            size:int,
-            hashes,
-            why:str,
-            candidates
-        ) -> None:
+    def _log_not_any_of(
+        self,
+        path: str,
+        size: int,
+        hashes,
+        why: str,
+        candidates,
+    ) -> None:
         message = ('found %s but it is not one of the expected ' +
                 'versions:\n' +
                 '    file:   %s\n' +
@@ -452,7 +468,7 @@ class PackagingTask(object):
 
         logger.warning(message, *args)
 
-    def consider_file_or_dir(self, path:str, provider=None) -> None:
+    def consider_file_or_dir(self, path: str, provider=None) -> None:
         st = os.stat(path)
 
         if provider is None:
@@ -482,15 +498,14 @@ class PackagingTask(object):
                 logger.error('%s should have provided %s but did not',
                         self.found[provider.name], missing)
 
-    def fill_gaps(self,
-            package,
-            download:bool=False,
-            log:bool=True,
-            recheck:bool=False,
-            requested:bool=False
-        ) -> FillResult:
-        """Return a FillResult.
-        """
+    def fill_gaps(
+        self,
+        package,
+        download: bool = False,
+        log: bool = True,
+        recheck: bool = False,
+        requested: bool = False,
+    ) -> FillResult:
         assert package is not None
 
         deactivated = False
@@ -827,19 +842,18 @@ class PackagingTask(object):
             os.utime(path, (orig_time, orig_time))
             self.use_file(wanted.name, (wanted,), path, hasher)
 
-    def fill_gap(self,
-            package,
-            wanted,
-            download:bool=False,
-            log:bool=True,
-            recheck:bool=False
-        ) -> FillResult:
+    def fill_gap(
+        self,
+        package,
+        wanted,
+        download: bool = False,
+        log: bool = True,
+        recheck: bool = False,
+    ) -> FillResult:
         """Try to unpack, download or otherwise obtain wanted.
 
         If download is true, we may attempt to download wanted or a
         file that will provide it.
-
-        Return a FillResult.
         """
         if wanted.name in self.found:
             assert self.file_status[wanted.name] is FillResult.COMPLETE
@@ -1273,7 +1287,7 @@ class PackagingTask(object):
 
         return self.file_status[wanted.name]
 
-    def check_complete(self, package, log:bool=False) -> bool:
+    def check_complete(self, package, log: bool = False) -> bool:
         # Got everything?
         complete = True
         for wanted in package.install_files:
@@ -1600,7 +1614,7 @@ class PackagingTask(object):
                              'aborting' % engine)
                 raise SystemExit(1)
 
-    def look_for_engine(self, engine:str) -> FillResult:
+    def look_for_engine(self, engine: str) -> FillResult:
         if '(' in engine:
             engine, ver = engine.split(maxsplit=1)
             ver = ver.strip('(>=) ')
@@ -1629,12 +1643,13 @@ class PackagingTask(object):
     def iter_extra_paths(self, packages) -> Iterator[str]:
         yield from ()
 
-    def look_for_files(self,
-            paths=(),
-            search:bool=True,
-            packages=None,
-            binary_executables:bool=False
-        ) -> None:
+    def look_for_files(
+        self,
+        paths=(),
+        search: bool = True,
+        packages=None,
+        binary_executables: bool = False
+    ) -> None:
         paths = list(paths)
 
         if self.game.binary_executables:
@@ -1912,11 +1927,12 @@ class PackagingTask(object):
                     package.name)
             raise CDRipFailed()
 
-    def _add_cd_track(self,
-           package,
-           number:int,
-           filename:str
-        ) -> None:
+    def _add_cd_track(
+        self,
+       package,
+       number: int,
+       filename: str,
+    ) -> None:
         install_as = package.rip_cd['filename_format'] % number
         self.cd_tracks.setdefault(package.name, {})[install_as] = filename
 
@@ -1930,15 +1946,16 @@ class PackagingTask(object):
                 other = self.game.packages[other_name]
                 self._add_cd_track(other, their_number, filename)
 
-    def prepare_packages(self,
-            packages=None,
-            build_demos:bool=False,
-            download:bool=True,
-            search:bool=True,
-            log_immediately:bool=True,
-            everything:bool=False,
-            requested_packages:tuple[str]=()
-        ):
+    def prepare_packages(
+        self,
+        packages=None,
+        build_demos: bool = False,
+        download: bool = True,
+        search: bool = True,
+        log_immediately: bool = True,
+        everything: bool = False,
+        requested_packages: tuple[str] = (),
+    ):
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2224,11 +2241,12 @@ class PackagingTask(object):
         logger.debug('packages ready for building: %r', set(p.name for p in ready))
         return ready
 
-    def build_packages(self,
-            ready,
-            destination:str,
-            compress
-        ):
+    def build_packages(
+        self,
+        ready,
+        destination: str,
+        compress,
+    ):
         packages = set()
 
         for package in ready:
@@ -2399,7 +2417,7 @@ class PackagingTask(object):
                  return
         return
 
-    def check_unpacker(self, wanted, log_as_warning:bool) -> bool:
+    def check_unpacker(self, wanted, log_as_warning: bool) -> bool:
         if not wanted.unpack:
             return True
 
@@ -2454,10 +2472,12 @@ class PackagingTask(object):
                 '%s %s', ' '.join(self.builder_packaging.INSTALL_CMD),
                 ' '.join(sorted(packages)))
 
-    def __ensure_hashes(self, hashes, path:str, size:int):
+    def __ensure_hashes(self, hashes, path: str, size: int):
         if hashes is not None:
             return hashes
 
         with open(path, 'rb') as fd:
-            return HashedFile.from_file(path, fd, size=size,
-                progress=self.progress_factory(info='identifying %s' % path))
+            return HashedFile.from_file(
+                path, fd, size=size,
+                progress=self.progress_factory(info='identifying %s' % path),
+            )
