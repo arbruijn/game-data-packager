@@ -42,10 +42,11 @@ class RpmPackaging(PackagingSystem):
         'x86_64': 'amd64',
     }
 
-    def __init__(self,
-            distro:Optional[str]=None,
-            architecture:Optional[str]=None
-        ) -> None:
+    def __init__(
+        self,
+        distro: Optional[str] = None,
+        architecture: Optional[str] = None,
+    ) -> None:
         super(RpmPackaging, self).__init__(architecture=architecture)
         self.distro = distro
         if distro is None or distro == 'generic':
@@ -53,7 +54,7 @@ class RpmPackaging(PackagingSystem):
         else:
             self._contexts = (distro, 'rpm', 'generic')
 
-    def is_installed(self, package:str) -> bool:
+    def is_installed(self, package: str) -> bool:
         try:
             return 0 == subprocess.call(['rpm', '-q', package],
                                         stdout=subprocess.DEVNULL,
@@ -63,14 +64,16 @@ class RpmPackaging(PackagingSystem):
 
     def current_version(self, package):
         try:
-            return check_output(['rpm', '-q',
-              '--qf', '%{VERSION}', package], text=True)
+            return check_output(
+                ['rpm', '-q', '--qf', '%{VERSION}', package],
+                text=True,
+            )
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
             return None
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         # assume no apt-like system in this base class
         return self.is_installed(package)
 
@@ -81,9 +84,9 @@ class RpmPackaging(PackagingSystem):
     def install_packages(
         self,
         rpms,
-        method:Optional[str]=None,
-        gain_root:str='su',
-        force:bool=False,
+        method: Optional[str] = None,
+        gain_root: str = 'su',
+        force: bool = False,
     ) -> None:
         """Install one or more packages (a list of filenames)."""
 
@@ -102,7 +105,7 @@ class RpmPackaging(PackagingSystem):
                                 ' using rpm instead') % method)
             run_as_root(['rpm', '-U'] + list(rpms), gain_root)
 
-    def format_relation(self, pr:PackageRelation) -> str:
+    def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
 
@@ -113,20 +116,22 @@ class RpmPackaging(PackagingSystem):
                 op = op[0]
 
             # foo >= 1.0
-            return '%s %s %s' % (self.rename_package(pr.package), op,
-                    pr.version)
+            return '%s %s %s' % (
+                self.rename_package(pr.package), op, pr.version,
+            )
 
         return self.rename_package(pr.package)
 
-    def __fill_dest_dir_rpm(self,
-            game,
-            package,
-            workdir:str,
-            destdir:str,
-            compress:bool,
-            architecture:str,
-            release:str
-        ) -> str:
+    def __fill_dest_dir_rpm(
+        self,
+        game,
+        package,
+        workdir: str,
+        destdir: str,
+        compress: bool,
+        architecture: str,
+        release: str,
+    ) -> str:
         specfile = os.path.join(workdir, '%s.spec' % package.name)
         short_desc, long_desc = self.generate_description(game, package)
         short_desc = short_desc[0].upper() + short_desc[1:]
@@ -158,22 +163,22 @@ class RpmPackaging(PackagingSystem):
 
         files = set()
         for dirpath, dirnames, filenames in os.walk(destdir):
-             dir = dirpath[len(destdir):]
-             if not dir:
-                 # /
-                 continue
-             elif dir in SYSTEM_DIRS:
-                 for fn in filenames + dirnames:
-                     full = os.path.join(dirpath, fn)
-                     file = full[len(destdir):]
-                     if file not in SYSTEM_DIRS:
-                         files.add(file)
-             else:
-                 for file in files:
-                     if dir.startswith(file):
-                         break
-                 else:
-                     files.add(dir)
+            dir = dirpath[len(destdir):]
+            if not dir:
+                # /
+                continue
+            elif dir in SYSTEM_DIRS:
+                for fn in filenames + dirnames:
+                    full = os.path.join(dirpath, fn)
+                    file = full[len(destdir):]
+                    if file not in SYSTEM_DIRS:
+                        files.add(file)
+            else:
+                for file in files:
+                    if dir.startswith(file):
+                        break
+                else:
+                    files.add(dir)
 
         logger.debug('%%files in specfile:\n%s', '\n'.join(sorted(files)))
 
@@ -214,8 +219,10 @@ class RpmPackaging(PackagingSystem):
             for p in self.merge_relations(package, 'depends'):
                 spec.write('Requires: %s\n' % p)
 
-            for p in (self.merge_relations(package, 'conflicts') |
-                    self.merge_relations(package, 'breaks')):
+            for p in (
+                self.merge_relations(package, 'conflicts')
+                | self.merge_relations(package, 'breaks')
+            ):
                 spec.write('Conflicts: %s\n' % p)
 
             for p in self.merge_relations(package, 'recommends'):
@@ -244,9 +251,15 @@ class RpmPackaging(PackagingSystem):
                 login = os.getlogin()
             except (FileNotFoundError, OSError):
                 login = 'game-data-packager'
-            spec.write('* %s %s@%s - %s-%s\n' %
-                        (time.strftime("%a %b %d %Y", time.gmtime()),
-                         login, os.uname()[1], package.version, release))
+            spec.write(
+                '* %s %s@%s - %s-%s\n' % (
+                    time.strftime("%a %b %d %Y", time.gmtime()),
+                    login,
+                    os.uname()[1],
+                    package.version,
+                    release,
+                )
+            )
             spec.write('- Package generated by game-data-packager'
                        ' for local use only\n')
 
@@ -256,8 +269,8 @@ class RpmPackaging(PackagingSystem):
         self,
         per_package_state,
         game,
-        destination:str,
-        compress:bool=True,
+        destination: str,
+        compress: bool = True,
     ):
         destdir = per_package_state.destdir
         package = per_package_state.package
@@ -276,10 +289,13 @@ class RpmPackaging(PackagingSystem):
             release = '0'
         else:
             try:
-                release = check_output(['rpm', '-q', '--qf' ,'%{RELEASE}',
-                                         package.name]).decode('ascii')
-                if (self.distro is not None and
-                        release.endswith('.' + self.distro)):
+                release = check_output(
+                    ['rpm', '-q', '--qf', '%{RELEASE}', package.name]
+                ).decode('ascii')
+                if (
+                    self.distro is not None
+                    and release.endswith('.' + self.distro)
+                ):
                     release = release[:-(len(self.distro) + 1)]
                 release = str(int(release) + 1)
             except (subprocess.CalledProcessError, ValueError):
@@ -288,25 +304,30 @@ class RpmPackaging(PackagingSystem):
         if self.distro is not None:
             release = release + '.' + self.distro
 
-        specfile = self.__fill_dest_dir_rpm(game, package,
-                per_package_dir, destdir, compress, arch, release)
+        specfile = self.__fill_dest_dir_rpm(
+            game, package, per_package_dir, destdir, compress, arch, release,
+        )
         normalize_permissions(destdir)
 
         assert os.path.isdir(os.path.join(destdir, 'usr')), destdir
 
         try:
             logger.info('generating package %s', package.name)
-            check_output(setarch  + ['rpmbuild',
-                         '--buildroot', destdir,
-                         '-bb', '-v', specfile],
-                         cwd=per_package_dir)
+            check_output(
+                setarch + [
+                    'rpmbuild', '--buildroot', destdir, '-bb', '-v', specfile,
+                ],
+                cwd=per_package_dir,
+            )
         except subprocess.CalledProcessError as cpe:
             print(cpe.output)
             raise
 
-        return(os.path.expanduser('~/rpmbuild/RPMS/') + arch + '/'
-                + package.name + '-'
-                + package.version + '-' + release + '.' + arch + '.rpm')
+        return (
+            os.path.expanduser('~/rpmbuild/RPMS/') + arch + '/'
+            + package.name + '-'
+            + package.version + '-' + release + '.' + arch + '.rpm'
+        )
 
 
 # XXX: dnf is written in python3 and has a stable public api,
@@ -322,17 +343,18 @@ class DnfPackaging(RpmPackaging):
     LICENSEDIR = '/usr/share/licenses'
     INSTALL_CMD = ['dnf', 'install']
     PACKAGE_MAP = {
-                  'dpkg-deb': 'dpkg',
-                  'id-shr-extract': None,
-                  '7z': 'p7zip-plugins',
-                  'unrar-nonfree': 'unrar',
-                  'xdelta3': 'xdelta',
-                  }
+        'dpkg-deb': 'dpkg',
+        'id-shr-extract': None,
+        '7z': 'p7zip-plugins',
+        'unrar-nonfree': 'unrar',
+        'xdelta3': 'xdelta',
+    }
 
-    def __init__(self,
-                 distro:str='fedora',
-                 architecture:Optional[str]=None
-        ) -> None:
+    def __init__(
+        self,
+        distro: str = 'fedora',
+        architecture: Optional[str] = None,
+    ) -> None:
         super(DnfPackaging, self).__init__(distro, architecture)
         self.available = None
 
@@ -341,13 +363,15 @@ class DnfPackaging(RpmPackaging):
         if self._architecture == 'amd64':
             self._foreign_architectures = set(['i386'])
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         if self.available is None:
             try:
-                proc = subprocess.Popen(['dnf', 'list'],
-                        text=True,
-                        stderr=subprocess.DEVNULL,
-                        stdout=subprocess.PIPE)
+                proc = subprocess.Popen(
+                    ['dnf', 'list'],
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE,
+                )
             except FileNotFoundError:
                 return False
             cache = set()
@@ -358,12 +382,14 @@ class DnfPackaging(RpmPackaging):
 
         return package in self.available
 
-    def available_version(self, package:str) -> Optional[list[str]]:
+    def available_version(self, package: str) -> Optional[list[str]]:
         try:
-            proc = subprocess.Popen(['dnf', 'list', package],
-                                     text=True,
-                                     stderr=subprocess.DEVNULL,
-                                     stdout=subprocess.PIPE)
+            proc = subprocess.Popen(
+                ['dnf', 'list', package],
+                text=True,
+                stderr=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+            )
         except FileNotFoundError:
             return None
         # keep only last line
@@ -371,13 +397,15 @@ class DnfPackaging(RpmPackaging):
             pass
         return line.split()[1]
 
-    def install_packages(self,
-                         rpms,
-                         method:str='dnf',
-                         gain_root:str='su'
-        ) -> None:
-        super(DnfPackaging, self).install_packages(rpms, method=method,
-                gain_root=gain_root)
+    def install_packages(
+        self,
+        rpms,
+        method: str = 'dnf',
+        gain_root: str = 'su',
+    ) -> None:
+        super(DnfPackaging, self).install_packages(
+            rpms, method=method, gain_root=gain_root,
+        )
 
 
 class ZypperPackaging(RpmPackaging):
@@ -385,21 +413,23 @@ class ZypperPackaging(RpmPackaging):
     LICENSEDIR = '/usr/share/doc/packages'
     INSTALL_CMD = ['zypper', 'install']
     PACKAGE_MAP = {
-                  'dpkg-deb': 'dpkg',
-                  'id-shr-extract': None,
-                  '7z': 'p7zip',
-                  'unrar-nonfree': 'unrar',
-                  }
+        'dpkg-deb': 'dpkg',
+        'id-shr-extract': None,
+        '7z': 'p7zip',
+        'unrar-nonfree': 'unrar',
+    }
 
     def __init__(self, distro='suse', architecture=None):
         super(ZypperPackaging, self).__init__(distro, architecture)
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         try:
-            proc = subprocess.Popen(['zypper', 'info', package],
-                    text=True,
-                    stdout=subprocess.PIPE,
-                    env={'LANG':'C'})
+            proc = subprocess.Popen(
+                ['zypper', 'info', package],
+                text=True,
+                stdout=subprocess.PIPE,
+                env={'LANG': 'C'},
+            )
         except FileNotFoundError:
             return False
         for line in proc.stdout:
@@ -407,25 +437,29 @@ class ZypperPackaging(RpmPackaging):
                 return True
         return False
 
-    def available_version(self, package:str) -> Optional[list[str]]:
+    def available_version(self, package: str) -> Optional[list[str]]:
         try:
-            proc = subprocess.Popen(['zypper', 'info', package],
-                    text=True,
-                    stdout=subprocess.PIPE,
-                    env={'LANG':'C'})
+            proc = subprocess.Popen(
+                ['zypper', 'info', package],
+                text=True,
+                stdout=subprocess.PIPE,
+                env={'LANG': 'C'},
+            )
         except FileNotFoundError:
             return None
         for line in proc.stdout:
             if line.startswith('Version:'):
                 return line.split(':', maxsplit=1)[1]
 
-    def install_packages(self,
-                         rpms,
-                         method:str='zypper',
-                         gain_root:str='su'
-        ) -> None:
-        super(ZypperPackaging, self).install_packages(rpms, method=method,
-                gain_root=gain_root)
+    def install_packages(
+        self,
+        rpms,
+        method: str = 'zypper',
+        gain_root: str = 'su',
+    ) -> None:
+        super(ZypperPackaging, self).install_packages(
+            rpms, method=method, gain_root=gain_root,
+        )
 
 
 class UrpmiPackaging(RpmPackaging):
@@ -439,21 +473,24 @@ class UrpmiPackaging(RpmPackaging):
                   'unrar-nonfree': 'unrar',
                   }
 
-    def __init__(self,
-                 distro:str='mageia',
-                 architecture:Optional[str]=None
-        ) -> None:
+    def __init__(
+        self,
+        distro: str = 'mageia',
+        architecture: Optional[str] = None,
+    ) -> None:
         super(UrpmiPackaging, self).__init__(distro, architecture)
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         try:
-            return 0 == subprocess.call(['urpmq', package],
-                                        stdout=subprocess.DEVNULL,
-                                        stderr=subprocess.DEVNULL)
+            return 0 == subprocess.call(
+                ['urpmq', package],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
         except FileNotFoundError:
             return False
 
-    def available_version(self, package:str) -> Optional[str]:
+    def available_version(self, package: str) -> Optional[str]:
         try:
             line = check_output(['urpmq', '-r', package]).decode('ascii')
             return line.split('-')[-2]
@@ -463,9 +500,10 @@ class UrpmiPackaging(RpmPackaging):
             return None
 
 
-def get_packaging_system(distro:Optional[str]=None,
-                         architecture:Optional[str]=None
-    ) -> Union[UrpmiPackaging,DnfPackaging,ZypperPackaging,RpmPackaging]:
+def get_packaging_system(
+    distro: Optional[str] = None,
+    architecture: Optional[str] = None,
+) -> RpmPackaging:
     if distro is None:
         distro = _get_distro()
 
