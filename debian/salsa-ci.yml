@@ -1,6 +1,26 @@
+# Copyright 2018-2023 Collabora Ltd.
+# Copyright 2023 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
 include:
   - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/salsa-ci.yml
   - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/pipeline-jobs.yml
 
 variables:
   SALSA_CI_COMPONENTS: "main contrib non-free"
+
+lint:
+  stage: build
+  image: debian:testing-slim
+  tags:
+  script:
+    - tests/ci/lint.sh
+  artifacts:
+    paths:
+      - debian/tmp/meson-logs/*
+    reports:
+      junit: debian/tmp/meson-logs/testlog.junit.xml
+  when: always
+  needs: []   # no dependencies
+  allow_failure:
+    exit_codes: 77
