@@ -43,25 +43,30 @@ class ArchPackaging(PackagingSystem):
         'i686': 'i386',
     }
 
-    def __init__(self, architecture:Optional[str]=None) -> None:
+    def __init__(self, architecture: Optional[str] = None) -> None:
         super(ArchPackaging, self).__init__(architecture=architecture)
         self._contexts = ('arch', 'generic')
 
     def read_architecture(self) -> None:
         super(ArchPackaging, self).read_architecture()
         # https://wiki.archlinux.org/index.php/Multilib
-        if self._architecture == 'amd64' and os.path.exists('/usr/lib32/libc.so'):
+        if (
+            self._architecture == 'amd64'
+            and os.path.exists('/usr/lib32/libc.so')
+        ):
             self._foreign_architectures = set(['i386'])
 
-    def is_installed(self, package:str) -> bool:
+    def is_installed(self, package: str) -> bool:
         try:
-            return subprocess.call(['pacman', '-Q', package],
-                                    stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL) == 0
+            return subprocess.call(
+                ['pacman', '-Q', package],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            ) == 0
         except FileNotFoundError:
             return False
 
-    def current_version(self, package:str) -> Optional[str]:
+    def current_version(self, package: str) -> Optional[str]:
         try:
             return check_output(['pacman', '-Q', package],
                                 stderr=subprocess.DEVNULL,
@@ -71,19 +76,21 @@ class ArchPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def is_available(self, package:str) -> bool:
+    def is_available(self, package: str) -> bool:
         try:
-            return subprocess.call(['pacman', '-Si', package],
-                                    stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL) == 0
+            return subprocess.call(
+                ['pacman', '-Si', package],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            ) == 0
         except FileNotFoundError:
             return False
 
-    def available_version(self, package:str) -> Optional[str]:
+    def available_version(self, package: str) -> Optional[str]:
         try:
             remote_info = check_output(['pacman', '-Si', package],
                                        text=True,
-                                       env={'LANG':'C'})
+                                       env={'LANG': 'C'})
             for line in remote_info.splitlines():
                 k, _, v = line.split(maxsplit=2)
                 if k == 'Version':
@@ -97,9 +104,9 @@ class ArchPackaging(PackagingSystem):
     def install_packages(
         self,
         packages,
-        method:Optional[str]=None,
-        gain_root:str='su',
-        force:bool=False,
+        method: Optional[str] = None,
+        gain_root: str = 'su',
+        force: bool = False,
     ) -> None:
         run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
@@ -123,24 +130,29 @@ class ArchPackaging(PackagingSystem):
 
         return self.rename_package(pr.package)
 
-    def __fill_dest_dir_arch(self,
-            game,
-            package,
-            destdir:str,
-            compress:bool,
-            arch:str
-        ) -> None:
+    def __fill_dest_dir_arch(
+        self,
+        game,
+        package,
+        destdir: str,
+        compress: bool,
+        arch: str,
+    ) -> None:
         PKGINFO = os.path.join(destdir, '.PKGINFO')
         short_desc, _ = self.generate_description(game, package)
-        size = check_output(['du','-bs','.'], cwd=destdir)
+        size = check_output(['du', '-bs', '.'], cwd=destdir)
         size = int(size.split()[0])
         with open(PKGINFO, 'w',  encoding='utf-8') as pkginfo:
             pkginfo.write('pkgname = %s\n' % package.name)
             pkginfo.write('pkgver = %s-1\n' % package.version)
             pkginfo.write('pkgdesc = %s\n' % short_desc)
-            pkginfo.write('url = https://wiki.debian.org/Games/GameDataPackager\n')
+            pkginfo.write(
+                'url = https://wiki.debian.org/Games/GameDataPackager\n'
+            )
             pkginfo.write('builddate = %i\n' % int(time.time()))
-            pkginfo.write('packager = Alexandre Detiste <alexandre@detiste.be>\n')
+            pkginfo.write(
+                'packager = Alexandre Detiste <alexandre@detiste.be>\n'
+            )
             pkginfo.write('size = %i\n' % size)
             pkginfo.write('arch = %s\n' % arch)
             if os.path.isdir(os.path.join(destdir, 'usr/share/licenses')):
@@ -158,22 +170,28 @@ class ArchPackaging(PackagingSystem):
 
         files = set()
         for dirpath, dirnames, filenames in os.walk(destdir):
-                for fn in filenames:
-                    full = os.path.join(dirpath, fn)
-                    full = full[len(destdir)+1:]
-                    files.add(full)
+            for fn in filenames:
+                full = os.path.join(dirpath, fn)
+                full = full[len(destdir)+1:]
+                files.add(full)
 
         MTREE = os.path.join(destdir, '.MTREE')
-        subprocess.check_call(['fakeroot', 'bsdtar', '-czf', MTREE, '--format=mtree',
-                 '--options=!all,use-set,type,uid,gid,mode,time,size,md5,sha256,link']
-                 + sorted(files), env={'LANG':'C'}, cwd=destdir)
+        subprocess.check_call(
+            [
+                'fakeroot', 'bsdtar', '-czf', MTREE, '--format=mtree',
+                ('--options=!all,use-set,type,uid,gid,mode,time,size,md5'
+                 ',sha256,link'),
+            ] + sorted(files),
+            env={'LANG': 'C'},
+            cwd=destdir,
+        )
 
     def build_package(
         self,
         per_package_state,
         game,
-        destination:str,
-        compress:bool=True,
+        destination: str,
+        compress: bool = True,
     ) -> str:
         package = per_package_state.package
         destdir = per_package_state.destdir
@@ -196,7 +214,9 @@ class ArchPackaging(PackagingSystem):
             bsdtar_args = ['--xz']
             ext = '.xz'
 
-        pkg_basename = '%s-%s-1-%s.pkg.tar%s' % (package.name, package.version, arch, ext)
+        pkg_basename = '%s-%s-1-%s.pkg.tar%s' % (
+            package.name, package.version, arch, ext,
+        )
         outfile = os.path.join(os.path.abspath(destination), pkg_basename)
 
         try:
@@ -207,11 +227,14 @@ class ArchPackaging(PackagingSystem):
                     full = os.path.join(dirpath, fn)
                     full = full[len(destdir)+1:]
                     files.add(full)
-            check_output(['fakeroot', 'bsdtar', '--create']
-                                               + bsdtar_args
-                                               + ['--file', outfile]
-                                               + sorted(files),
-                         cwd=destdir, env={'LANG':'C'})
+            check_output(
+                ['fakeroot', 'bsdtar', '--create']
+                + bsdtar_args
+                + ['--file', outfile]
+                + sorted(files),
+                cwd=destdir,
+                env={'LANG': 'C'},
+            )
         except subprocess.CalledProcessError as cpe:
             print(cpe.output)
             raise
@@ -221,7 +244,7 @@ class ArchPackaging(PackagingSystem):
 
 
 def get_packaging_system(
-        distro:Optional[str]=None,
-        architecture:Optional[str]=None
-    ) -> ArchPackaging:
+    distro: Optional[str] = None,
+    architecture: Optional[str] = None,
+) -> ArchPackaging:
     return ArchPackaging(architecture=architecture)
