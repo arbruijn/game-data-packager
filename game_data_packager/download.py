@@ -27,10 +27,8 @@ class OutOfSpace(Exception):
 
 
 class Downloader:
-    download_failed:set[str]
-
     def __init__(self, progress_factory=None) -> None:
-        self.download_failed = set()
+        self.download_failed: set[str] = set()
 
         if progress_factory is None:
             self.progress_factory = lambda info=None: None
@@ -55,7 +53,7 @@ class Downloader:
             url_basename = os.path.basename(wanted.download)
             if '?' not in url_basename:
                 mirrors.append(mirror + url_basename)
-            wanted.name = wanted.name.replace(' ','%20')
+            wanted.name = wanted.name.replace(' ', '%20')
             if wanted.name != url_basename and '?' not in wanted.name:
                 mirrors.append(mirror + wanted.name)
             mirrors.append(wanted.download)
@@ -78,9 +76,11 @@ class Downloader:
                         url = url + '/'
                     url = url + details.get('name', wanted.filename)
                     mirrors.append(url)
-            except:
-                logger.warning('Could not open mirror list "%s"', mirror_list,
-                        exc_info=True)
+            except OSError:
+                logger.warning(
+                    'Could not open mirror list "%s"', mirror_list,
+                    exc_info=True,
+                )
         random.shuffle(mirrors)
         if mirror:
             if mirrors and '?' not in mirrors[0]:
@@ -92,15 +92,18 @@ class Downloader:
             return []
         return mirrors
 
-    def download(self,
+    def download(
+        self,
         wanted,
-        dest:str
+        dest: str,
     ) -> tuple[str, HashedFile]:
         logger.debug('trying to download %s...', wanted.name)
         statvfs = os.statvfs(dest)
         if wanted.size > statvfs.f_frsize * statvfs.f_bavail:
-            logger.error("Out of space on %s, can't download %s.",
-                          dest, wanted.name)
+            logger.error(
+                "Out of space on %s, can't download %s.",
+                dest, wanted.name,
+            )
             self.download_failed |= set(self.choose_mirror(wanted))
             raise OutOfSpace
 
@@ -114,8 +117,11 @@ class Downloader:
 
             tmp = None
             try:
-                rf = urllib.request.urlopen(urllib.request.Request(
-                                 url,headers={'User-Agent': AGENT}))
+                rf = urllib.request.urlopen(
+                    urllib.request.Request(
+                        url, headers={'User-Agent': AGENT},
+                    )
+                )
                 if rf is None:
                     continue
 
@@ -133,22 +139,25 @@ class Downloader:
                 tmp = os.path.join(dest, wanted.name)
                 mkdir_p(os.path.dirname(tmp))
 
-                wf = open(tmp, 'wb')
-                logger.info('downloading %s', url)
-                hf = HashedFile.from_file(url, rf, wf,
+                with open(tmp, 'wb') as wf:
+                    logger.info('downloading %s', url)
+                    hf = HashedFile.from_file(
+                        url, rf, wf,
                         size=wanted.size,
-                        progress=self.progress_factory())
-                wf.close()
+                        progress=self.progress_factory()
+                    )
 
                 return tmp, hf
             except Exception as e:
-                logger.warning('Failed to download "%s": %s', url,
-                        e)
+                logger.warning(
+                    'Failed to download "%s": %s', url, e,
+                )
                 self.download_failed.add(url)
                 if tmp is not None:
                     os.remove(tmp)
         else:
             raise NotDownloadable
+
 
 if __name__ == '__main__':
     # Usage:
