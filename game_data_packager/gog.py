@@ -11,16 +11,18 @@ import subprocess
 from typing import Optional
 
 from .packaging import (get_native_packaging_system)
-from .util import (ascii_safe,
-        check_output,
-        lang_score,
-        which)
+from .util import (
+    ascii_safe,
+    check_output,
+    lang_score,
+    which,
+)
 
 logger = logging.getLogger(__name__)
 
 
 class Gog:
-    available:Optional[list[str]] = None
+    available: Optional[list[str]] = None
 
     def owned_games(self):
         if self.available is not None:
@@ -36,18 +38,22 @@ class Gog:
                 self.available.append(key['gamename'])
         else:
             try:
-                list = check_output(['lgogdownloader', '--list'],
-                        stdin=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL,
-                        text=True)
+                list = check_output(
+                    ['lgogdownloader', '--list'],
+                    stdin=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                )
                 self.available = list.splitlines()
             except subprocess.CalledProcessError:
                 pass
 
         return self.available
 
-    def is_native(self, wanted:str) -> bool:
-        cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')
+    def is_native(self, wanted: str) -> bool:
+        cache = os.path.expanduser(
+            '~/.cache/lgogdownloader/gamedetails.json'
+        )
         if not os.path.isfile(cache):
             return False
 
@@ -60,8 +66,10 @@ class Gog:
                     return True
         return False
 
-    def get_id_from_archive(self, archive:str) -> Optional[str]:
-        cache = os.path.expanduser('~/.cache/lgogdownloader/gamedetails.json')
+    def get_id_from_archive(self, archive: str) -> Optional[str]:
+        cache = os.path.expanduser(
+            '~/.cache/lgogdownloader/gamedetails.json'
+        )
         if not os.path.isfile(cache):
             return None
 
@@ -74,11 +82,13 @@ class Gog:
                     return game['gamename']
         return None
 
-    def verify_checksum(self, archive:str, size:int, md5:str) -> bool:
+    def verify_checksum(self, archive: str, size: int, md5: str) -> bool:
         basename = os.path.basename(archive)
         extension = os.path.splitext(basename)[1]
-        if not (basename.startswith('gog_') and extension == '.sh'
-             or basename.startswith('setup_') and extension == '.exe'):
+        if not (
+            basename.startswith('gog_') and extension == '.sh'
+            or basename.startswith('setup_') and extension == '.exe'
+        ):
             return False
 
         xml_root = os.path.expanduser('~/.cache/lgogdownloader/xml/')
@@ -95,7 +105,7 @@ class Gog:
                 for tag in xml.split(' '):
                     if '=' not in tag:
                         continue
-                    k,v = tag.split('=', 2)
+                    k, v = tag.split('=', 2)
                     v = v.strip('"')
                     if k == 'md5' and v != md5:
                         return False
@@ -113,12 +123,17 @@ def run_gog_meta_mode(parsed, games) -> None:
     packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")
-        logger.error("$ su -c '%s lgogdownloader innoextract'" % ' '.join(packaging.INSTALL_CMD))
+        logger.error(
+            "$ su -c '%s lgogdownloader innoextract'"
+            % ' '.join(packaging.INSTALL_CMD)
+        )
         return
 
     owned = GOG.owned_games()
     if not owned:
-        logger.error("Couldn't locate any game, running 'lgogdownloader --login'")
+        logger.error(
+            "Couldn't locate any game, running 'lgogdownloader --login'"
+        )
         subprocess.call(['lgogdownloader', '--login'])
         logger.info("... and now 'lgogdownloader --update-cache'")
         subprocess.call(['lgogdownloader', '--update-cache'])
@@ -151,8 +166,8 @@ def run_gog_meta_mode(parsed, games) -> None:
                 continue
             found_games.add(game)
             found_packages.append({
-                'game' : game,
-                'type' : 1 if package.type == 'full' else 2,
+                'game': game,
+                'type': 1 if package.type == 'full' else 2,
                 'package': package.name,
                 'installed': installed,
                 'longname': package.longname or data.longname,
@@ -163,7 +178,10 @@ def run_gog_meta_mode(parsed, games) -> None:
         return
 
     print('[x] = package is already installed')
-    found_packages = sorted(found_packages, key=lambda k: (k['game'], k['type'], k['longname']))
+    found_packages = sorted(
+        found_packages,
+        key=lambda k: (k['game'], k['type'], k['longname']),
+    )
     for g in sorted(found_games):
         ids = set()
         for p in found_packages:
@@ -172,6 +190,11 @@ def run_gog_meta_mode(parsed, games) -> None:
         print('%s - provided by %s' % (g, ','.join(ids)))
         for p in found_packages:
             if p['game'] == g:
-                print('[%s] %-42s    %s' % ('x' if p['installed'] else ' ',
-                                        p['package'], ascii_safe(p['longname'])))
+                print(
+                    '[%s] %-42s    %s' % (
+                        'x' if p['installed'] else ' ',
+                        p['package'],
+                        ascii_safe(p['longname']),
+                    )
+                )
         print()

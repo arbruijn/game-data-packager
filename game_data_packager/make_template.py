@@ -39,7 +39,7 @@ logging.basicConfig()
 logger = logging.getLogger(__name__)
 
 
-def guess_lang(string:str) -> str:
+def guess_lang(string: str) -> str:
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
     if path.split('-')[-1] in ('de', 'en', 'es', 'fr', 'it', 'ja', 'pl', 'ru'):
@@ -51,16 +51,23 @@ def guess_lang(string:str) -> str:
                         ('ja', 'japanese'),
                         ('pl', 'polish'),
                         ('ru', 'russian')]:
-      if long in string:
-          return short
+        if long in string:
+            return short
     # check against other args
-    for lang in ('german', 'spanish', 'french', 'italian', 'polish', 'russian'):
+    for lang in (
+        'german',
+        'spanish',
+        'french',
+        'italian',
+        'polish',
+        'russian',
+    ):
         for arg in sys.argv:
             if lang in arg:
                 return 'en'
 
 
-def is_probably_optional(file:str) -> bool:
+def is_probably_optional(file: str) -> bool:
     file = file.split('?')[0]
     name, ext = os.path.splitext(file.lower())
     if ext in ('cfg', 'cmd', 'com', 'drv', 'ico', 'ini'):
@@ -68,7 +75,7 @@ def is_probably_optional(file:str) -> bool:
     return False
 
 
-def is_license(file:str) -> bool:
+def is_license(file: str) -> bool:
     file = file.split('?')[0]
     name, ext = os.path.splitext(file.lower())
     if ext not in ('.doc', '.htm', '.html', '.pdf', '.txt', ''):
@@ -79,7 +86,7 @@ def is_license(file:str) -> bool:
     return False
 
 
-def iter_path_components(filename:str) -> Iterator[str]:
+def iter_path_components(filename: str) -> Iterator[str]:
     dirname, basename = os.path.split(filename)
 
     if dirname == filename:
@@ -93,11 +100,11 @@ def iter_path_components(filename:str) -> Iterator[str]:
         yield basename
 
 
-def is_doc(file:str) -> bool:
+def is_doc(file: str) -> bool:
     file = file.split('?')[0]
 
     for dirname in iter_path_components(file):
-        if dirname.lower() in  ('manual', 'docs', 'doc', 'help'):
+        if dirname.lower() in ('manual', 'docs', 'doc', 'help'):
             return True
 
     name, ext = os.path.splitext(file.lower())
@@ -113,18 +120,18 @@ def is_doc(file:str) -> bool:
     return False
 
 
-def is_dosbox(file:str, opened=None) -> bool:
+def is_dosbox(file: str, opened=None) -> bool:
     '''check if DOSBox assests are just dropped in games assets directory'''
     basename = os.path.basename(file)
     if basename in ('dosbox.conf',  'dosbox.exe',
                     'dosbox-0.71.tar.gz', 'dosbox-0.74.tar.gz',
                     'SDL_net.dll', 'SDL.dll', 'zmbv.dll', 'zmbv.inf'):
-         return True
+        return True
     # to check: COPYING.txt INSTALL.txt NEWS.txt THANKS.txt *.conf
     if basename.startswith('dosbox'):
-         return True
+        return True
     if basename not in ('AUTHORS.txt', 'README.txt'):
-         return False
+        return False
 
     if opened is None:
         txt = open(file, 'rb')
@@ -157,7 +164,7 @@ class Template:
         self.has_dosbox = False
         self.preexisting_files = set(self.game.files.keys())
 
-    def new_group(self, stem:str):
+    def new_group(self, stem: str):
         i = 0
         name = stem
 
@@ -167,18 +174,19 @@ class Template:
 
         return self.game.ensure_group(name)
 
-    def is_scummvm(self, path:str) -> bool:
+    def is_scummvm(self, path: str) -> bool:
         dir_l = path.lower()
         if dir_l.endswith('/scummvm') or '/scummvm/' in dir_l:
             self.plugin = 'scummvm_common'
             return True
         return False
 
-    def add_archive(self,
-        path:str,
-        lower:bool=False,
+    def add_archive(
+        self,
+        path: str,
+        lower: bool = False,
         reader=None,
-        unpack:bool=True
+        unpack: bool = True,
     ):
         out_name = os.path.basename(path)
 
@@ -189,7 +197,7 @@ class Template:
         self.game.ensure_group('archives').group_members.add(result.name)
         return result
 
-    def add_unpacker(self, path:str, result, unpacker) -> None:
+    def add_unpacker(self, path: str, result, unpacker) -> None:
         if result.unpack is None:
             result.unpack = dict(format=unpacker.format)
 
@@ -212,11 +220,17 @@ class Template:
                 else:
                     contents.append(provided)
 
-        self.reconcile_groups(contents,
-            stem=result.name, provider=result)
+        self.reconcile_groups(
+            contents, stem=result.name, provider=result,
+        )
 
-    def reconcile_groups(self, files,
-            stem=None, provider=None, package=None):
+    def reconcile_groups(
+        self,
+        files,
+        stem=None,
+        provider=None,
+        package=None,
+    ):
         names = set()
         remaining = set()
         groups_found = {}
@@ -261,10 +275,14 @@ class Template:
             weighted.sort(reverse=True)
 
             for _, _, g in weighted:
-                intersecting_group = self.new_group('%s in %s' % (g.name, stem))
+                intersecting_group = self.new_group(
+                    '%s in %s' % (g.name, stem),
+                )
                 intersecting_group.group_members = g.group_members & names
                 groups_found[intersecting_group.name] = intersecting_group
-                disjoint_group = self.new_group('%s not in %s' % (g.name, stem))
+                disjoint_group = self.new_group(
+                    '%s not in %s' % (g.name, stem),
+                )
                 disjoint_group.group_members = g.group_members - names
 
                 remaining -= intersecting_group.group_members
@@ -274,14 +292,22 @@ class Template:
             prefix = 'remaining ' if groups_found else ''
 
             main_group = self.new_group('%scontents of %s' % (prefix, stem))
-            opt_group = self.new_group('%scontents of %s - optional' % (prefix, stem))
+            opt_group = self.new_group(
+                '%scontents of %s - optional' % (prefix, stem),
+            )
             optional.add(opt_group.name)
-            doc_group = self.new_group('%scontents of %s - documentation' % (prefix, stem))
+            doc_group = self.new_group(
+                '%scontents of %s - documentation' % (prefix, stem),
+            )
             doc_group.doc = True
-            license_group = self.new_group('%scontents of %s - licenses' % (prefix, stem))
+            license_group = self.new_group(
+                '%scontents of %s - licenses' % (prefix, stem),
+            )
             license_group.license = True
             # only from .deb
-            abs_group = self.new_group('%scontents of %s - absolute paths' % (prefix, stem))
+            abs_group = self.new_group(
+                '%scontents of %s - absolute paths' % (prefix, stem),
+            )
             abs_group.install_to = '.'
             optional.add(abs_group.name)
 
@@ -303,7 +329,8 @@ class Template:
                     main_group.group_members.add(n)
 
             for g in (
-                    main_group, opt_group, doc_group, license_group, abs_group):
+                main_group, opt_group, doc_group, license_group, abs_group,
+            ):
                 if g.group_members:
                     groups_found[g.name] = g
 
@@ -334,14 +361,15 @@ class Template:
                     else:
                         package.install.add(name)
 
-    def add_file(self,
-        path:str,
-        out_name:Optional[str]=None,
+    def add_file(
+        self,
+        path: str,
+        out_name: Optional[str] = None,
         opened=None,
-        size:Optional[int]=None,
-        lang:Optional[str]=None,
+        size: Optional[int] = None,
+        lang: Optional[str] = None,
         parent_unpacker=None,
-        unpack:bool=False
+        unpack: bool = False,
     ):
         ignorable = False
 
@@ -351,11 +379,14 @@ class Template:
         if is_dosbox(path, opened):
             self.has_dosbox = True
             ignorable = True
-        elif os.path.splitext(path.lower())[1] in ('.exe', '.exe$0', '.ovl',
-                '.dll', '.dll$0', '.bat', '.386'):
+        elif os.path.splitext(path.lower())[1] in (
+            '.exe', '.exe$0', '.ovl',
+            '.dll', '.dll$0', '.bat', '.386',
+        ):
             ignorable = True
-        elif out_name.startswith('goggame-') or out_name in ('webcache.zip',
-                                                         'gog.ico', 'gfw_high.ico'):
+        elif out_name.startswith('goggame-') or out_name in (
+            'webcache.zip', 'gog.ico', 'gfw_high.ico',
+        ):
             ignorable = True
 
         if opened is None:
@@ -365,15 +396,28 @@ class Template:
             is_plain_file = False
 
         hf = HashedFile.from_file(path, opened, size=size)
-        return self.add_hashed_file(path, hf,
+        return self.add_hashed_file(
+            path, hf,
             out_name=out_name, lang=lang,
             parent_unpacker=parent_unpacker, size=size,
             is_plain_file=is_plain_file, unpack=unpack, opened=opened,
-            ignorable=ignorable)
+            ignorable=ignorable,
+        )
 
-    def add_hashed_file(self, path, hf, *, out_name=None, lang=None,
-            parent_unpacker=None, size=None, unpack=False,
-            is_plain_file=False, opened=None, ignorable=False):
+    def add_hashed_file(
+        self,
+        path,
+        hf,
+        *,
+        out_name=None,
+        lang=None,
+        parent_unpacker=None,
+        size=None,
+        unpack=False,
+        is_plain_file=False,
+        opened=None,
+        ignorable=False,
+    ):
         if out_name is None:
             out_name = path
 
@@ -422,7 +466,7 @@ class Template:
             if out_name not in self.game.files:
                 pass
             elif lang and out_name + '?' + lang not in self.game.files:
-                    out_name += ('?' + lang)
+                out_name += ('?' + lang)
 
             elif out_name + '?' + hf.md5[:6] not in self.game.files:
                 out_name += ('?' + hf.md5[:6])
@@ -476,7 +520,7 @@ class Template:
             result.ignorable = True
 
         if result is not existing and is_license(path):
-                result.license = True
+            result.license = True
 
         if result is not existing and is_doc(path):
             result.doc = True
@@ -498,15 +542,19 @@ class Template:
 
         while package_name in self.game.packages:
             i += 1
-            package_name = 'template-%s-unique%d' % (os.path.basename(template, i))
+            package_name = 'template-%s-unique%d' % (
+                os.path.basename(template, i)
+            )
 
         package = self.game.construct_package(package_name, {})
         self.game.packages[package_name] = package
 
         for name, f in template_game.files.items():
-            files[name] = self.add_hashed_file(f.filename, f,
+            files[name] = self.add_hashed_file(
+                f.filename, f,
                 out_name=name, is_plain_file=False, unpack=False,
-                size=f.size)
+                size=f.size,
+            )
 
         for g in template_game.groups.values():
             members = []
@@ -515,8 +563,10 @@ class Template:
                 if name in files:
                     members.append(files[name])
 
-            self.reconcile_groups(members,
-                stem = 'group "' + g.name + '" in ' + os.path.basename(template))
+            self.reconcile_groups(
+                members,
+                stem='group "' + g.name + '" in ' + os.path.basename(template),
+            )
 
         ungrouped = []
 
@@ -527,10 +577,13 @@ class Template:
                 for member in f.provides_files:
                     members.append(files[member.name])
 
-                self.reconcile_groups(members,
-                        stem='files provided by "%s" in %s' % (
-                            name, os.path.basename(template)),
-                        provider=files[f.name])
+                self.reconcile_groups(
+                    members,
+                    stem='files provided by "%s" in %s' % (
+                        name, os.path.basename(template)
+                    ),
+                    provider=files[f.name],
+                )
 
             for g in template_game.groups.values():
                 if name in g.group_members:
@@ -541,19 +594,24 @@ class Template:
             if f.unpack:
                 files[name].unpack = f.unpack
 
-        self.reconcile_groups(ungrouped,
-            stem='no particular group in ' + os.path.basename(template))
+        self.reconcile_groups(
+            ungrouped,
+            stem='no particular group in ' + os.path.basename(template),
+        )
 
-        self.reconcile_groups(list(files.values()),
+        self.reconcile_groups(
+            list(files.values()),
             stem='files listed in ' + os.path.basename(template),
-            package=package)
+            package=package,
+        )
 
-    def add_one_dir(self,
-        destdir:str,
-        lower:bool=False,
-        game:Optional[str]=None,
-        lang:Optional[str]=None,
-        group_stem:Optional[str]=None
+    def add_one_dir(
+        self,
+        destdir: str,
+        lower: bool = False,
+        game: Optional[str] = None,
+        lang: Optional[str] = None,
+        group_stem: Optional[str] = None,
     ) -> None:
         basename = os.path.basename(os.path.abspath(destdir))
 
@@ -575,15 +633,15 @@ class Template:
             steam_id = 'FIXME'
             for acf in parse_acf(destdir[:steam+11]):
                 if '/common/' + acf['installdir'] in destdir:
-                     steam_id = acf['appid']
-                     self.game.longname = game = acf['name']
-                     break
+                    steam_id = acf['appid']
+                    self.game.longname = game = acf['name']
+                    break
             steam_dict['id'] = int(steam_id)
             steam_dict['path'] = destdir[steam+11:]
 
         virtual = None
         package = None
-        game = game.replace(' ','').replace(':','').replace('_','-').lower()
+        game = game.replace(' ', '').replace(':', '').replace('_', '-').lower()
 
         if lang:
             stem = package_name = game + '-' + lang + '-data'
@@ -636,14 +694,17 @@ class Template:
                     logger.warning('ignoring unknown file type at %s' % path)
 
             if self.has_dosbox:
-                logger.warning('DOSBOX files detected, make sure not to include those in your package')
+                logger.warning(
+                    'DOSBOX files detected, make sure not to include those '
+                    'in your package'
+                )
 
         if self.plugin != 'scummvm_common':
             package.install_to = '$assets/' + game
 
         self.reconcile_groups(contents, group_stem, package)
 
-    def add_one_gog_sh(self, archive:str) -> None:
+    def add_one_gog_sh(self, archive: str) -> None:
         self.add_archive(archive, unpack=True)
 
         with zipfile.ZipFile(archive, 'r') as zf:
@@ -654,7 +715,7 @@ class Template:
                         if line.startswith('id = '):
                             self.game.gog['path'] = '"%s"' % line.split('"')[1]
 
-    def add_one_innoextract(self, exe:str, lower:bool) -> None:
+    def add_one_innoextract(self, exe: str, lower: bool) -> None:
         game = self.game.gog['game'] = GOG.get_id_from_archive(exe)
         if not game:
             game = os.path.basename(exe)
@@ -663,7 +724,14 @@ class Template:
             if last_part.strip('0123456789.') == '':
                 game = game[0:len(game)-len(last_part)-1]
             last_part = game.split('_')[-1]
-            if last_part in ('german', 'spanish', 'french', 'italian', 'polish', 'russian'):
+            if last_part in (
+                'german',
+                'spanish',
+                'french',
+                'italian',
+                'polish',
+                'russian',
+            ):
                 game = game[0:len(game)-len(last_part)-1]
 
         tmp = tempfile.mkdtemp(prefix='gdptmp.')
@@ -684,7 +752,7 @@ class Template:
         result.unpack = dict(format='innoextract')
         result.provides = set()
 
-    def add_one_deb(self, deb:str, lower:bool) -> None:
+    def add_one_deb(self, deb: str, lower: bool) -> None:
         if not ON_DEBIAN or not which('dpkg-deb'):
             exit('.deb analysis is only implemented on Debian.')
 
@@ -693,10 +761,15 @@ class Template:
         result = self.add_archive(deb, unpack=False)
 
         version = None
-        with subprocess.Popen(['dpkg-deb', '--ctrl-tarfile', deb],
-                stdout=subprocess.PIPE) as ctrl_process:
-            with tarfile.open(deb + '//control.tar.*', mode='r|',
-                    fileobj=ctrl_process.stdout) as ctrl_tarfile:
+        with subprocess.Popen(
+            ['dpkg-deb', '--ctrl-tarfile', deb],
+            stdout=subprocess.PIPE,
+        ) as ctrl_process:
+            with tarfile.open(
+                deb + '//control.tar.*',
+                mode='r|',
+                fileobj=ctrl_process.stdout,
+            ) as ctrl_tarfile:
                 for entry in ctrl_tarfile:
                     name = entry.name
                     if name == '.':
@@ -711,7 +784,9 @@ class Template:
                         version = control['version']
                         if 'Homepage' in control:
                             if 'gog.com/' in control['Homepage']:
-                                self.game.gog['url'] = control['Homepage'].split('/')[-1]
+                                self.game.gog['url'] = (
+                                    control['Homepage'].split('/')[-1]
+                                )
 
                         control.dump(fd=sys.stdout, text_mode=True)
                         print('')
@@ -796,8 +871,12 @@ class Template:
 
                     if os.path.splitext(name_l)[1] in ('.exe', '.bat'):
                         ignorable = True
-                    elif 'support/gog' in name_l or os.path.basename(name_l) in (
-                                                    'start.sh', 'uninstall.sh'):
+                    elif (
+                        'support/gog' in name_l
+                        or os.path.basename(name_l) in (
+                            'start.sh', 'uninstall.sh'
+                        )
+                    ):
                         ignorable = True
                     elif name.startswith('opt/') and is_license(name):
                         name = basename_l
@@ -842,15 +921,20 @@ class Template:
                     package.symlinks[name] = os.path.join(
                         os.path.dirname(name), target)
                 else:
-                    logger.warning('unhandled data.tar entry type: %s: %s',
-                        name, entry.type_indicator)
+                    logger.warning(
+                        'unhandled data.tar entry type: %s: %s',
+                        name, entry.type_indicator,
+                    )
 
         if self.plugin != 'scummvm_common' and install_to is not None:
-            package.install_to = os.path.join('/',
-                install_to).replace('/usr/share/games/', '$assets/')
+            package.install_to = os.path.join(
+                '/', install_to
+            ).replace('/usr/share/games/', '$assets/')
 
-        self.reconcile_groups(contents, stem=result.name,
-            package=package, provider=result)
+        self.reconcile_groups(
+            contents, stem=result.name,
+            package=package, provider=result,
+        )
 
     def print_yaml(self):
         print('---')
@@ -867,15 +951,17 @@ class Template:
         print('\n...')
 
 
-def do_one_exec(pgm:str, lower:bool) -> None:
+def do_one_exec(pgm: str, lower: bool) -> None:
     print('running:', pgm)
-    with subprocess.Popen(['strace', '-e', 'open',
-                           '-s', '100'] + pgm,
-           stderr=subprocess.PIPE, stdout=subprocess.DEVNULL,
-           text=True) as proc:
+    with subprocess.Popen(
+        ['strace', '-e', 'open', '-s', '100'] + pgm,
+        stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        text=True,
+    ) as proc:
         used = set()
         missing = set()
-        while proc.poll() == None:
+        while proc.poll() is None:
             line = proc.stderr.readline().strip()
             if not line.startswith('open('):
                 continue
@@ -883,14 +969,16 @@ def do_one_exec(pgm:str, lower:bool) -> None:
             file = file.replace('//', '/')
             if file.startswith('/usr/share/scummvm'):
                 continue
-            if (not file.startswith('/usr/share/games')
-              and not file.startswith('/usr/share/' + pgm[0])
-              and not file.startswith('/usr/local/')):
+            if not (
+                file.startswith('/usr/share/games')
+                or file.startswith('/usr/share/' + pgm[0])
+                or file.startswith('/usr/local/')
+            ):
                 continue
             if 'ENOENT' in line:
-               missing.add(file)
+                missing.add(file)
             else:
-               used.add(file)
+                used.add(file)
 
         dirs = set()
         print('# used')
@@ -915,23 +1003,25 @@ def do_one_exec(pgm:str, lower:bool) -> None:
                 print("    - %s" % file)
 
 
-def do_flacsums(destdir:str, lower:bool) -> None:
+def do_flacsums(destdir: str, lower: bool) -> None:
     if not which('ffmpeg'):
         exit('Install ffmpeg')
     if not which('metaflac'):
         exit('Install metaflac')
 
     fla_or_flac = '.fla'
-    md5s:dict[str,str] = dict()
+    md5s: dict[str, str] = dict()
     done_wav = 0
     done_flac = 0
     for filename in glob.glob(os.path.join(destdir, '*')):
         file = os.path.basename(filename).lower()
         file, ext = os.path.splitext(file)
         if ext == '.wav':
-            md5 = check_output(['ffmpeg', '-i', filename, '-f', 'md5', '-'],
-                     stderr=subprocess.DEVNULL,
-                     text=True)
+            md5 = check_output(
+                ['ffmpeg', '-i', filename, '-f', 'md5', '-'],
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
             md5 = md5.rstrip().split('=')[1]
             assert file not in md5s or md5s[file] == md5, \
                    "got differents md5's for %s.wav|flac" % file
@@ -939,9 +1029,11 @@ def do_flacsums(destdir:str, lower:bool) -> None:
             done_wav += 1
         if ext == '.flac':
             fla_or_flac = '.flac'
-        if ext in ('.fla','.flac'):
-            md5 = check_output(['metaflac', '--show-md5sum', filename],
-                     text=True)
+        if ext in ('.fla', '.flac'):
+            md5 = check_output(
+                ['metaflac', '--show-md5sum', filename],
+                text=True,
+            )
             md5 = md5.rstrip()
             assert file not in md5s or md5s[file] == md5, \
                    "got differents md5's for %s.wav|flac" % file
@@ -961,19 +1053,21 @@ def do_flacsums(destdir:str, lower:bool) -> None:
 def main(args, games) -> None:
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1
     if args.execute:
-        do_one_exec(args.args,args.lower)
+        do_one_exec(args.args, args.lower)
         return
 
     if args.flacsums:
-        do_flacsums(args.args[0],args.lower)
+        do_flacsums(args.args[0], args.lower)
         return
 
     if args.base is None:
-        game = GameData('__template__',
+        game = GameData(
+            '__template__',
             dict(
                 copyright='© 1970 FIXME',
                 packages={},
-            ))
+            ),
+        )
     else:
         games = load_games(args.base)
 
@@ -993,10 +1087,11 @@ def main(args, games) -> None:
     for arg in args.args:
         basename = os.path.basename(arg)
         if os.path.isdir(arg):
-            template.add_one_dir(arg.rstrip('/'), args.lower,
-                    lang=guess_lang(arg))
+            template.add_one_dir(
+                arg.rstrip('/'), args.lower, lang=guess_lang(arg),
+            )
         elif arg.endswith('.deb'):
-            template.add_one_deb(arg,args.lower)
+            template.add_one_deb(arg, args.lower)
         elif basename.startswith('setup_') and arg.endswith('.exe'):
             if not which('innoextract'):
                 exit('Install innoextract')

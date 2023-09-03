@@ -19,7 +19,7 @@ from ..util import (mkdir_p)
 logger = logging.getLogger(__name__)
 
 
-def install_data(from_:str, to:str) -> None:
+def install_data(from_: str, to: str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 
@@ -31,7 +31,7 @@ class EcwolfGameData(GameData):
     default to Wolfenstein3D
     """
 
-    def __init__(self, shortname:str, data) -> None:
+    def __init__(self, shortname: str, data) -> None:
         super(EcwolfGameData, self).__init__(shortname, data)
         if self.engine is None:
             self.engine = 'ecwolf'
@@ -46,7 +46,7 @@ class EcwolfGameData(GameData):
 
 
 class EcwolfPackage(Package):
-    def __init__(self, binary, data:dict[str,str]) -> None:
+    def __init__(self, binary, data: dict[str, str]) -> None:
         super(EcwolfPackage, self).__init__(binary, data)
 
         if 'quirks' in data:
@@ -66,11 +66,13 @@ class EcwolfTask(PackagingTask):
 
         to_ = os.path.join(pixdir, '%s.png' % package.name)
         if not os.path.isfile(to_):
-            for from_ in (self.locate_steam_icon(package),
-                          os.path.join(DATADIR, package.name + '.png'),
-                          os.path.join(DATADIR, self.game.shortname + '.png'),
-                          os.path.join('/usr/share/pixmaps', package.name + '.png'),
-                          os.path.join(DATADIR, 'wolf-common.png')):
+            for from_ in (
+                self.locate_steam_icon(package),
+                os.path.join(DATADIR, package.name + '.png'),
+                os.path.join(DATADIR, self.game.shortname + '.png'),
+                os.path.join('/usr/share/pixmaps', package.name + '.png'),
+                os.path.join(DATADIR, 'wolf-common.png'),
+            ):
                 if from_ and os.path.exists(from_):
                     install_data(from_, to_)
                     break
@@ -79,12 +81,17 @@ class EcwolfTask(PackagingTask):
 
             from_ = os.path.splitext(from_)[0] + '.svgz'
             if os.path.exists(from_):
-                svgdir = os.path.join(destdir, 'usr/share/icons/hicolor/scalable/apps')
+                svgdir = os.path.join(
+                    destdir, 'usr/share/icons/hicolor/scalable/apps',
+                )
                 mkdir_p(svgdir)
-                install_data(from_, os.path.join(svgdir, '%s.svgz' % package.name))
+                install_data(
+                    from_, os.path.join(svgdir, '%s.svgz' % package.name),
+                )
 
-        install_to = self.packaging.substitute(package.install_to,
-                package.name)
+        install_to = self.packaging.substitute(
+            package.install_to, package.name,
+        )
 
         desktop = configparser.RawConfigParser()
         desktop.optionxform = lambda option: option
@@ -102,9 +109,11 @@ class EcwolfTask(PackagingTask):
 
         appdir = os.path.join(destdir, 'usr/share/applications')
         mkdir_p(appdir)
-        with open(os.path.join(appdir, '%s.desktop' % package.name),
-                  'w', encoding='utf-8') as output:
-             desktop.write(output, space_around_delimiters=False)
+        with open(
+            os.path.join(appdir, '%s.desktop' % package.name),
+            'w', encoding='utf-8',
+        ) as output:
+            desktop.write(output, space_around_delimiters=False)
 
         per_package_state.lintian_overrides.add(
             'desktop-command-not-in-package {} '

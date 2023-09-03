@@ -55,34 +55,50 @@ class QuakeGameData(GameData):
     def construct_task(self, **kwargs) -> 'QuakeTask':
         return QuakeTask(self, **kwargs)
 
-    def add_parser(self,
-        parsers:argparse._SubParsersAction,
-        base_parser:argparse.ArgumentParser,
-        **kwargs:dict[str,Any]
+    def add_parser(
+        self,
+        parsers: argparse._SubParsersAction,
+        base_parser: argparse.ArgumentParser,
+        **kwargs: dict[str, Any],
     ) -> 'argparse.ArgumentParser':
-        parser = super(QuakeGameData, self).add_parser(parsers, base_parser,
-                conflict_handler='resolve')
-        parser.add_argument('-m', dest='packages', action='append_const',
-                const='quake-registered',
-                help='Equivalent to --package=quake-registered')
-        parser.add_argument('-s', dest='packages', action='append_const',
-                const='quake-shareware',
-                help='Equivalent to --package=quake-shareware')
-        parser.add_argument('--mp1', '-mp1', dest='packages',
-                action='append_const', const='quake-armagon',
-                help='Equivalent to --package=quake-armagon')
-        parser.add_argument('--mp2', '-mp2', dest='packages',
-                action='append_const', const='quake-dissolution',
-                help='Equivalent to --package=quake-dissolution')
-        parser.add_argument('--music', dest='packages',
-                action='append_const', const='quake-music',
-                help='Equivalent to --package=quake-music')
-        parser.add_argument('--mp1-music', dest='packages',
-                action='append_const', const='quake-armagon-music',
-                help='Equivalent to --package=quake-armagon-music')
-        parser.add_argument('--mp2-music', dest='packages',
-                action='append_const', const='quake-dissolution-music',
-                help='Equivalent to --package=quake-dissolution-music')
+        parser = super(QuakeGameData, self).add_parser(
+            parsers, base_parser, conflict_handler='resolve',
+        )
+        parser.add_argument(
+            '-m', dest='packages',
+            action='append_const', const='quake-registered',
+            help='Equivalent to --package=quake-registered',
+        )
+        parser.add_argument(
+            '-s', dest='packages',
+            action='append_const', const='quake-shareware',
+            help='Equivalent to --package=quake-shareware',
+        )
+        parser.add_argument(
+            '--mp1', '-mp1', dest='packages',
+            action='append_const', const='quake-armagon',
+            help='Equivalent to --package=quake-armagon',
+        )
+        parser.add_argument(
+            '--mp2', '-mp2', dest='packages',
+            action='append_const', const='quake-dissolution',
+            help='Equivalent to --package=quake-dissolution',
+        )
+        parser.add_argument(
+            '--music', dest='packages',
+            action='append_const', const='quake-music',
+            help='Equivalent to --package=quake-music',
+        )
+        parser.add_argument(
+            '--mp1-music', dest='packages',
+            action='append_const', const='quake-armagon-music',
+            help='Equivalent to --package=quake-armagon-music',
+        )
+        parser.add_argument(
+            '--mp2-music', dest='packages',
+            action='append_const', const='quake-dissolution-music',
+            help='Equivalent to --package=quake-dissolution-music',
+        )
         return parser
 
 

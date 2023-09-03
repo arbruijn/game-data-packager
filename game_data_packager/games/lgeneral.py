@@ -23,17 +23,21 @@ logger = logging.getLogger(__name__)
 
 
 class LGeneralGameData(GameData):
-    def add_parser(self,
-            parsers:argparse._SubParsersAction,
-            base_parser:argparse.ArgumentParser,
-            **kwargs:dict[str,Any]
-        ) -> 'argparse.ArgumentParser':
+    def add_parser(
+        self,
+        parsers: argparse._SubParsersAction,
+        base_parser: argparse.ArgumentParser,
+        **kwargs: dict[str, Any],
+    ) -> 'argparse.ArgumentParser':
         parser = super(LGeneralGameData, self).add_parser(parsers, base_parser)
-        parser.add_argument('-f', dest='download', action='store_false',
-                help='Require pg-data.tar.gz on the command line')
-        parser.add_argument('-w', dest='download', action='store_true',
-                help='Download pg-data.tar.gz (done automatically ' +
-                    'if necessary)')
+        parser.add_argument(
+            '-f', dest='download', action='store_false',
+            help='Require pg-data.tar.gz on the command line',
+        )
+        parser.add_argument(
+            '-w', dest='download', action='store_true',
+            help='Download pg-data.tar.gz (done automatically if necessary)',
+        )
         return parser
 
     def construct_task(self, **kwargs) -> 'LGeneralTask':
@@ -44,11 +48,11 @@ class LGeneralTask(PackagingTask):
     def prepare_packages(
         self,
         packages=None,
-        build_demos:bool=False,
-        download:bool=True,
-        search:bool=True,
-        log_immediately:bool=True,
-        everything:bool=False,
+        build_demos: bool = False,
+        download: bool = True,
+        search: bool = True,
+        log_immediately: bool = True,
+        everything: bool = False,
         requested_packages=()
     ):
         # don't bother even trying if it isn't going to work
@@ -84,8 +88,10 @@ class LGeneralTask(PackagingTask):
         installdir = os.path.join(destdir, 'usr/share/games/lgeneral')
         unpackdir = os.path.join(self.get_workdir(), 'tmp', 'pg-data.tar.gz.d')
 
-        for d in ('gfx/flags', 'gfx/terrain', 'gfx/units', 'maps/pg',
-                'nations', 'scenarios/pg', 'sounds/pg', 'units'):
+        for d in (
+            'gfx/flags', 'gfx/terrain', 'gfx/units', 'maps/pg',
+            'nations', 'scenarios/pg', 'sounds/pg', 'units',
+        ):
             mkdir_p(os.path.join(installdir, d))
 
         shutil.unpack_archive(
@@ -93,8 +99,10 @@ class LGeneralTask(PackagingTask):
                 unpackdir,
                 'gztar')
 
-        subprocess.check_call(['lgc-pg', '-s', unpackdir + '/pg-data/',
-            '-d', installdir + '/'])
+        subprocess.check_call([
+            'lgc-pg', '-s', unpackdir + '/pg-data/',
+            '-d', installdir + '/',
+        ])
 
 
 GAME_DATA_SUBCLASS = LGeneralGameData

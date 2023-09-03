@@ -12,19 +12,23 @@ import xml.etree.ElementTree
 import urllib.request
 from typing import Optional
 
-from .build import (BinaryExecutablesNotAllowed,
-        DownloadsFailed,
-        NoPackagesPossible)
+from .build import (
+    BinaryExecutablesNotAllowed,
+    DownloadsFailed,
+    NoPackagesPossible,
+)
 from .packaging import (get_native_packaging_system)
-from .util import (AGENT,
-        ascii_safe,
-        lang_score,
-        rm_rf)
+from .util import (
+    AGENT,
+    ascii_safe,
+    lang_score,
+    rm_rf,
+)
 
 logger = logging.getLogger(__name__)
 
 
-def parse_acf(path:str):
+def parse_acf(path: str):
     for manifest in glob.glob(path + '/*.acf'):
         with open(manifest) as data:
             # the .acf files are not really JSON files
@@ -32,23 +36,25 @@ def parse_acf(path:str):
             acf_struct = {}
             for line in data.readlines():
                 if line.strip() == '{':
-                   level += 1
+                    level += 1
                 elif line.strip() == '}':
-                   level -= 1
+                    level -= 1
                 elif level != 1:
-                   continue
+                    continue
                 elif '"\t\t"' in line:
-                   key , value = line.split('\t\t')
-                   key = key.strip().strip('"')
-                   value = value.strip().strip('"')
-                   if key in ('appid', 'name', 'installdir'):
-                       acf_struct[key] = value
+                    key, value = line.split('\t\t')
+                    key = key.strip().strip('"')
+                    value = value.strip().strip('"')
+                    if key in ('appid', 'name', 'installdir'):
+                        acf_struct[key] = value
             if 'name' not in acf_struct:
                 acf_struct['name'] = acf_struct['installdir']
             yield acf_struct
 
 
-def owned_steam_games(steam_id:Optional[str]=None) -> list[tuple[int,str]]:
+def owned_steam_games(
+    steam_id: Optional[str] = None,
+) -> list[tuple[int, str]]:
     if steam_id is None:
         steam_id = get_steam_id()
     if owned_steam_games.STEAM_GAMES is not None:
@@ -58,14 +64,16 @@ def owned_steam_games(steam_id:Optional[str]=None) -> list[tuple[int,str]]:
         return []
     url = "http://steamcommunity.com/profiles/" + steam_id + "/games?xml=1"
     try:
-        html = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}))
+        html = urllib.request.urlopen(
+            urllib.request.Request(url, headers={'User-Agent': AGENT}),
+        )
         tree = xml.etree.ElementTree.ElementTree()
         tree.parse(html)
         games_xml = tree.iter('game')
         for game in games_xml:
             appid = int(game.find('appID').text)
             name = game.find('name').text
-            #print(appid, name)
+            # print(appid, name)
             owned_steam_games.STEAM_GAMES.append((appid, name))
     except urllib.error.URLError:
         # e="[Errno 111] Connection refused" but e.errno=None ?
@@ -101,12 +109,17 @@ def get_steam_account() -> Optional[str]:
 
 
 def run_steam_meta_mode(args, games) -> None:
-    logger.info('Visit our community page: https://steamcommunity.com/groups/debian_gdp#curation')
+    logger.info(
+        'Visit our community page: '
+        'https://steamcommunity.com/groups/debian_gdp#curation',
+    )
     owned = set()
     if args.download:
         steam_id = get_steam_id()
         if steam_id is None:
-            logger.error("Couldn't read SteamID from ~/.steam/config/loginusers.vdf")
+            logger.error(
+                "Couldn't read SteamID from ~/.steam/config/loginusers.vdf"
+            )
         else:
             logger.info('Getting list of owned games from '
                         'http://steamcommunity.com/profiles/' + steam_id)
@@ -147,27 +160,35 @@ def run_steam_meta_mode(args, games) -> None:
             if game not in found_games:
                 found_games.append(game)
             found_packages.append({
-                'game' : game,
-                'type' : 1 if package.type == 'full' else 2,
+                'game': game,
+                'type': 1 if package.type == 'full' else 2,
                 'package': package.name,
                 'installed': installed,
                 'longname': package.longname or gamedata.longname,
                 'paths': paths,
-               })
+            })
     if not found_games:
         logger.error('No Steam games found')
         return
 
     print('[x] = package is already installed')
-    print('----------------------------------------------------------------------\n')
-    found_packages = sorted(found_packages, key=lambda k: (k['game'], k['type'], k['longname']))
+    print('-' * 70 + '\n')
+    found_packages = sorted(
+        found_packages,
+        key=lambda k: (k['game'], k['type'], k['longname']),
+    )
     for g in sorted(found_games):
         print(g)
         for p in found_packages:
             if p['game'] != g:
                 continue
-            print('[%s] %-42s    %s' % ('x' if p['installed'] else ' ',
-                                        p['package'], ascii_safe(p['longname'])))
+            print(
+                '[%s] %-42s    %s' % (
+                    'x' if p['installed'] else ' ',
+                    p['package'],
+                    ascii_safe(p['longname'])
+                )
+            )
             for path in p['paths']:
                 print(path)
             if not p['paths']:
@@ -175,8 +196,10 @@ def run_steam_meta_mode(args, games) -> None:
         print()
 
     if not args.new and not args.all:
-       logger.info('Please specify --all or --new to create desired packages.')
-       return
+        logger.info(
+            'Please specify --all or --new to create desired packages.'
+        )
+        return
 
     preserve = (getattr(args, 'destination', None) is not None)
     install = getattr(args, 'install', True)
@@ -223,9 +246,11 @@ def run_steam_meta_mode(args, games) -> None:
             workdir = None
             destination = args.destination
 
-        debs = task.build_packages(ready,
-                compress=getattr(args, 'compress', True),
-                destination=destination)
+        debs = task.build_packages(
+            ready,
+            compress=getattr(args, 'compress', True),
+            destination=destination,
+        )
         rm_rf(os.path.join(task.get_workdir(), 'tmp'))
 
         if preserve:
@@ -236,10 +261,12 @@ def run_steam_meta_mode(args, games) -> None:
     if not all_packages:
         logger.error('Unable to package any game.')
         if workdir:
-           rm_rf(workdir)
+            rm_rf(workdir)
         raise SystemExit(1)
 
     if install:
-        packaging.install_packages(all_packages, args.install_method, args.gain_root_command)
+        packaging.install_packages(
+            all_packages, args.install_method, args.gain_root_command,
+        )
     if workdir:
         rm_rf(workdir)

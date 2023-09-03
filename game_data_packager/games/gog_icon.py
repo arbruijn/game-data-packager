@@ -39,11 +39,17 @@ class GOGGamesIconTask(PackagingTask):
             case 'serious-sam-tse':
                 input_ico_filename = 'goggame-1207658877.ico'
             case _:
-                raise AssertionError('Method should not be called for this package')
+                raise AssertionError(
+                    'Method should not be called for this package',
+                )
 
-        ico_file = os.path.join(destdir,
-                self.packaging.substitute(package.install_to, package.name).strip('/'),
-                input_ico_filename)
+        ico_file = os.path.join(
+            destdir,
+            self.packaging.substitute(
+                package.install_to, package.name,
+            ).strip('/'),
+            input_ico_filename,
+        )
 
         if not have_pil:
             logger.warning(

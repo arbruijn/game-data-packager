@@ -26,7 +26,7 @@ except ImportError:
     have_omg = False
 
 
-def install_data(from_:str, to:str) -> None:
+def install_data(from_: str, to: str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 
@@ -55,7 +55,7 @@ class DoomGameData(GameData):
     Darkplaces).
     """
 
-    def __init__(self, shortname:str, data) -> None:
+    def __init__(self, shortname: str, data) -> None:
         super(DoomGameData, self).__init__(shortname, data)
 
         self.wikibase = 'http://doomwiki.org/wiki/'
@@ -100,7 +100,7 @@ class DoomPackage(Package):
             self.main_wads = data['main_wads']
         else:
             assert self.only_file
-            self.main_wads = { self.only_file: {} }
+            self.main_wads = {self.only_file: {}}
 
         assert type(self.main_wads) == dict
         for main_wad in self.main_wads.values():
@@ -111,11 +111,13 @@ class DoomPackage(Package):
 
 
 class DoomTask(PackagingTask):
-    def extract_icon(self,
-                     destdir:str,
-                     package,
-                     main_wad:str,
-                     desktop_file:str) -> None:
+    def extract_icon(
+        self,
+        destdir: str,
+        package,
+        main_wad: str,
+        desktop_file: str,
+    ) -> None:
         if not have_omg:
             logger.warning(
                 'Unable to load omgifol and PIL modules. '
@@ -124,9 +126,13 @@ class DoomTask(PackagingTask):
             return
 
         try:
-            wad_file = os.path.join(destdir,
-                self.packaging.substitute(package.install_to, package.name).strip('/'),
-                main_wad)
+            wad_file = os.path.join(
+                destdir,
+                self.packaging.substitute(
+                    package.install_to, package.name,
+                ).strip('/'),
+                main_wad,
+            )
             wad_obj = WAD(wad_file)
             lump_obj = None
             for lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
@@ -148,13 +154,14 @@ class DoomTask(PackagingTask):
             icon = Image.new('RGBA', canvas)
             offset = (canvas[0] - w) // 2, (canvas[1] - h) // 2
             icon.paste(im, offset)
-            pixdir = os.path.join(destdir, 'usr', 'share', 'icons', 'hicolor',
-                'x'.join([str(x) for x in canvas]), 'apps')
+            pixdir = os.path.join(
+                destdir, 'usr', 'share', 'icons', 'hicolor',
+                'x'.join([str(x) for x in canvas]), 'apps',
+            )
             mkdir_p(pixdir)
             icon.save(os.path.join(pixdir, '%s.png' % desktop_file))
         except Exception as e:
             logger.error('Failed to generate icon: %s' % e)
-
 
     def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
@@ -162,8 +169,9 @@ class DoomTask(PackagingTask):
         destdir = per_package_state.destdir
 
         for main_wad, quirks in package.main_wads.items():
-            engine = self.packaging.substitute(package.engine or self.game.engine,
-                    package.name)
+            engine = self.packaging.substitute(
+                package.engine or self.game.engine, package.name,
+            )
             engine = engine.split('|')[-1].strip()
             engine = engine.split(maxsplit=1)[0]
             program = self.packaging.tool_for_package(engine)
@@ -186,8 +194,10 @@ class DoomTask(PackagingTask):
             ):
                 from_ = os.path.join(ICONS, basename + '.png')
                 if os.path.exists(from_):
-                    install_data(from_,
-                        os.path.join(pixdir, '%s.png' % desktop_file))
+                    install_data(
+                        from_,
+                        os.path.join(pixdir, '%s.png' % desktop_file),
+                    )
                     break
             else:
                 raise AssertionError(
@@ -197,11 +207,15 @@ class DoomTask(PackagingTask):
             for ext in ('.svgz', '.svg'):
                 from_ = os.path.splitext(from_)[0] + ext
                 if os.path.exists(from_):
-                    svgdir = os.path.join(destdir,
-                                      'usr/share/icons/hicolor/scalable/apps')
+                    svgdir = os.path.join(
+                        destdir,
+                        'usr/share/icons/hicolor/scalable/apps',
+                    )
                     mkdir_p(svgdir)
-                    install_data(from_,
-                        os.path.join(svgdir, desktop_file + ext))
+                    install_data(
+                        from_,
+                        os.path.join(svgdir, desktop_file + ext),
+                    )
 
             appdir = os.path.join(destdir, 'usr/share/applications')
             mkdir_p(appdir)
@@ -216,8 +230,9 @@ class DoomTask(PackagingTask):
             entry['GenericName'] = self.game.genre + ' game'
             entry['TryExec'] = program
 
-            install_to = self.packaging.substitute(package.install_to,
-                    package.name)
+            install_to = self.packaging.substitute(
+                package.install_to, package.name,
+            )
 
             self.extract_icon(destdir, package, main_wad, desktop_file)
 
@@ -240,9 +255,11 @@ class DoomTask(PackagingTask):
             entry['Categories'] = 'Game;'
             entry['Keywords'] = wad_base + ';'
 
-            with open(os.path.join(appdir, '%s.desktop' % desktop_file),
-                      'w', encoding='utf-8') as output:
-                 desktop.write(output, space_around_delimiters=False)
+            with open(
+                os.path.join(appdir, '%s.desktop' % desktop_file),
+                'w', encoding='utf-8',
+            ) as output:
+                desktop.write(output, space_around_delimiters=False)
 
             per_package_state.lintian_overrides.add(
                 'desktop-command-not-in-package {} '
@@ -254,14 +271,17 @@ class DoomTask(PackagingTask):
         preinst_in = os.path.join(DATADIR, 'doom-common.preinst.in')
         if self.packaging.derives_from('deb') and os.path.isfile(preinst_in):
             for main_wad in package.main_wads:
-                if main_wad in ('doom.wad', 'doom2.wad', 'plutonia.wad',
-                        'tnt.wad'):
+                if main_wad in (
+                    'doom.wad', 'doom2.wad', 'plutonia.wad', 'tnt.wad',
+                ):
                     debdir = os.path.join(destdir, 'DEBIAN')
                     mkdir_p(debdir)
                     copy_with_substitutions(
                         open(preinst_in, encoding='utf-8'),
-                        open(os.path.join(debdir, 'preinst'), 'w',
-                            encoding='utf-8'),
+                        open(
+                            os.path.join(debdir, 'preinst'), 'w',
+                            encoding='utf-8',
+                        ),
                         IWAD=main_wad)
                     os.chmod(os.path.join(debdir, 'preinst'), 0o755)
 

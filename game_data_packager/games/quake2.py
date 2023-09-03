@@ -25,10 +25,10 @@ class Quake2Task(PackagingTask):
     def fill_gaps(
         self,
         package,
-        download:bool=False,
-        log:bool=True,
-        recheck:bool=False,
-        requested:bool=False,
+        download: bool = False,
+        log: bool = True,
+        recheck: bool = False,
+        requested: bool = False,
     ):
         if package.name in (
             'quake2-reckoning-data',
@@ -63,8 +63,9 @@ class Quake2Task(PackagingTask):
         }[package.name]
 
         installdir = os.path.join(destdir, 'usr', 'share', 'games', 'quake2')
-        unpackdir = os.path.join(self.get_workdir(), 'tmp',
-                package.name + '.build.d')
+        unpackdir = os.path.join(
+            self.get_workdir(), 'tmp', package.name + '.build.d',
+        )
 
         tars = list(glob.glob(os.path.join(installdir, '*.tar.xz')))
         assert len(tars) == 1, tars
@@ -74,11 +75,15 @@ class Quake2Task(PackagingTask):
         with tarfile.open(tars[0], mode='r:xz') as tar:
             tar.extractall(unpackdir)
 
-        subprocess.check_call(['make', '-C',
-            os.path.join(unpackdir, expect_dir), '-s', '-j5'])
-        subprocess.check_call(['install', '-s', '-m644',
+        subprocess.check_call([
+            'make', '-C',
+            os.path.join(unpackdir, expect_dir), '-s', '-j5',
+        ])
+        subprocess.check_call([
+            'install', '-s', '-m644',
             os.path.join(unpackdir, expect_dir, 'release', 'game.so'),
-            os.path.join(installdir, subdir, 'game.so')])
+            os.path.join(installdir, subdir, 'game.so'),
+        ])
 
 
 GAME_DATA_SUBCLASS = Quake2GameData

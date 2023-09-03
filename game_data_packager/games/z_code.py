@@ -22,11 +22,11 @@ logger = logging.getLogger(__name__)
 
 
 class ZCodeGameData(GameData):
-    def __init__(self, shortname:str, data) -> None:
+    def __init__(self, shortname: str, data) -> None:
         super(ZCodeGameData, self).__init__(shortname, data)
 
         if self.engine is None:
-            self.engine = { 'deb': 'gargoyle-free | zcode-interpreter' }
+            self.engine = {'deb': 'gargoyle-free | zcode-interpreter'}
 
         if self.genre is None:
             self.genre = 'Adventure'
@@ -57,8 +57,9 @@ class ZCodeTask(PackagingTask):
         package = per_package_state.package
         destdir = per_package_state.destdir
 
-        install_to = self.packaging.substitute(package.install_to,
-                package.name)
+        install_to = self.packaging.substitute(
+            package.install_to, package.name,
+        )
 
         with TemporaryUmask(0o022):
             appdir = os.path.join(destdir, 'usr/share/applications')
@@ -72,8 +73,9 @@ class ZCodeTask(PackagingTask):
             entry['GenericName'] = self.game.genre + ' Game'
             entry['Name'] = package.longname or self.game.longname
             entry['Terminal'] = 'false'
-            engine = self.packaging.substitute(package.engine or self.game.engine,
-                    package.name)
+            engine = self.packaging.substitute(
+                package.engine or self.game.engine, package.name,
+            )
             if engine:
                 engine = engine.split('|')[-1].strip()
                 engine = self.packaging.tool_for_package(engine)
@@ -100,7 +102,9 @@ class ZCodeTask(PackagingTask):
             entry['Exec'] = engine + ' ' + arg
 
             pixdir = os.path.join(destdir, 'usr/share/pixmaps')
-            if os.path.exists(os.path.join(pixdir, '%s.png' % self.game.shortname)):
+            if os.path.exists(
+                os.path.join(pixdir, '%s.png' % self.game.shortname),
+            ):
                 entry['Icon'] = self.game.shortname
             else:
                 entry['Icon'] = 'utilities-terminal'
@@ -108,9 +112,11 @@ class ZCodeTask(PackagingTask):
             if package.aliases:
                 entry['Keywords'] = ';'.join(package.aliases) + ';'
 
-            with open(os.path.join(appdir, '%s.desktop' % package.name),
-                      'w', encoding='utf-8') as output:
-                 desktop.write(output, space_around_delimiters=False)
+            with open(
+                os.path.join(appdir, '%s.desktop' % package.name),
+                'w', encoding='utf-8',
+            ) as output:
+                desktop.write(output, space_around_delimiters=False)
 
             per_package_state.lintian_overrides.add(
                 'desktop-command-not-in-package {} '
@@ -119,7 +125,9 @@ class ZCodeTask(PackagingTask):
                 )
             )
 
-            bindir = self.packaging.substitute(self.packaging.BINDIR, package.name)
+            bindir = self.packaging.substitute(
+                self.packaging.BINDIR, package.name,
+            )
             bindir = os.path.join(destdir, bindir.strip('/'))
             assert bindir.startswith(destdir + '/'), (bindir, destdir)
             assert '$' not in bindir
@@ -127,12 +135,16 @@ class ZCodeTask(PackagingTask):
             pgm = package.name[0:len(package.name)-len('-data')]
             path = os.path.join(bindir, pgm)
             with open(path, 'w') as f:
-                 f.write('#!/bin/sh\n')
-                 f.write('command -v %s > /dev/null 2>&1 && exec %s $@ %s\n' %
-                         (engine, engine, arg))
-                 f.write('echo "You need to install some Z-Code interpreter '
-                               'like Frotz or Gargoyle to play this game"\n')
-                 os.chmod(path, 0o755)
+                f.write('#!/bin/sh\n')
+                f.write(
+                    'command -v %s > /dev/null 2>&1 && exec %s $@ %s\n'
+                    % (engine, engine, arg),
+                )
+                f.write(
+                    'echo "You need to install some Z-Code interpreter '
+                    'like Frotz or Gargoyle to play this game"\n',
+                )
+                os.chmod(path, 0o755)
 
 
 GAME_DATA_SUBCLASS = ZCodeGameData
