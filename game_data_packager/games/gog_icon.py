@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 # encoding=utf-8
 #
+# Copyright 2023 Sébastien Noel
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import logging
