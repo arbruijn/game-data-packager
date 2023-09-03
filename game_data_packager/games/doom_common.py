@@ -55,6 +55,8 @@ class DoomGameData(GameData):
     Darkplaces).
     """
 
+    packages: dict[str, DoomPackage]
+
     def __init__(self, shortname: str, data) -> None:
         super(DoomGameData, self).__init__(shortname, data)
 
@@ -83,6 +85,8 @@ class DoomGameData(GameData):
 
 
 class DoomPackage(Package):
+    main_wads: dict[str, dict[str,str]]
+
     def __init__(self, binary, data) -> None:
         super(DoomPackage, self).__init__(binary, data)
 

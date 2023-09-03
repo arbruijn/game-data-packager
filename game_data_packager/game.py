@@ -65,7 +65,7 @@ class GameData(object):
         self.fanmade: bool = False
 
         # The game engine used to run the game (package name)
-        self.engine: Optional[str] = None
+        self.engine: Union[Optional[str], dict[str, str]] = None
 
         # Game translations known to exists, but missing in 'packages:'
         # list of ISO-639 codes
