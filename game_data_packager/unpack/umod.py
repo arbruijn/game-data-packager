@@ -374,7 +374,7 @@ class Umod(StreamUnpackable):
         line = manifest.readline()
         assert line == b'[Setup]\r\n', line
 
-        expected_sections = {}
+        expected_sections: dict[str, UmodRequirement | UmodGroup] = {}
 
         while True:
             line = manifest._read_text_line()

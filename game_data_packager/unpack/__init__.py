@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 from abc import (ABCMeta, abstractmethod)
-from typing import BinaryIO, Optional
+from typing import (Any, BinaryIO, Optional)
 import errno
 import os
 import shlex
@@ -208,7 +208,9 @@ class WrapperUnpacker(StreamUnpackable):
     """Base class for a StreamUnpackable that wraps a TarFile-like object."""
 
     def __init__(self) -> None:
-        self._impl:Optional[BinaryIO] = None
+        # TODO: It must support open(), close() and iteration, but we don't
+        # currently check that
+        self._impl:Optional[Any] = None
 
     @abstractmethod
     def _wrap_entry(self, entry):
