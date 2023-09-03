@@ -18,6 +18,7 @@ KEEP_FREE_SPACE = 250 * 1024 * 1024
 import argparse
 import os
 import urllib.request
+from typing import Optional
 
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
@@ -29,8 +30,9 @@ class Archive:
     filename:str
     name:str
     size:int
-    md5:str
-    sha1:str
+    md5:Optional[str]
+    sha1:Optional[str]
+    sha256:Optional[str]
     download:str
 
 
@@ -69,12 +71,17 @@ def load_archives() -> list[Archive]:
                 print("Can't compute filename for %s = %s" % (filename, url))
                 # bothersome hexen2demo_nov1997-linux-i586.tgz
                 continue
+
+            assert file.size, filename
+            assert file.md5 or file.sha1 or file.sha256, filename
+
             archive = Archive()
             archive.filename = filename
             archive.name = destname
             archive.size = file.size
             archive.md5 = file.md5
             archive.sha1 = file.sha1
+            archive.sha256 = file.sha256
             archive.download = url
             archives.append(archive)
     return archives
@@ -126,4 +133,6 @@ for a in archives:
    if a.md5 and a.md5 != hf.md5:
        exit("md5 doesn't match for %s !!!" % archive)
    if a.sha1 and a.sha1 != hf.sha1:
+       exit("sha1 doesn't match for %s !!!" % archive)
+   if a.sha256 and a.sha256 != hf.sha256:
        exit("sha1 doesn't match for %s !!!" % archive)

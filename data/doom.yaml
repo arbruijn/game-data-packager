@@ -382,6 +382,7 @@ sha1sums: |
   42a5034d76a4effb4a26194dbb90d6ee859e8374 sigil_shreds_compat.wad
   2eadbf82dc03e4aab9403ef7137a2c1007547328 sigil_v1_21.zip
   0bc3df9ffde079892f3ff41d677b0ba3cd06e233 sigil_v1_21.zip?repacked
+  25ee2add05d70d1343cb0b54fd0200ae6574609b doom bible.pdf
 
 sha256sums: |
   ac7a507845c9c703e07950a6ec1f076a931f99c3112721d0956bcea780a34fda sigil_v1_21.zip?repacked
