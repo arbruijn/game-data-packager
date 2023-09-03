@@ -16,7 +16,8 @@ import sys
 import yaml
 from typing import Optional, Type, Union
 
-SafeLoader:Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
+SafeLoader: Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
+
 try:
     from yaml import CSafeLoader as SafeLoader
 except ImportError:
@@ -30,9 +31,16 @@ logger = logging.getLogger(__name__)
 KIBIBYTE = 1024
 MEBIBYTE = KIBIBYTE * KIBIBYTE
 
-AGENT = ('Debian Game-Data-Packager/%s%s (%s %s;'
-         ' +http://wiki.debian.org/Games/GameDataPackager)' %
-         (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE, os.uname()[0], os.uname()[4]))
+AGENT = (
+    'Debian Game-Data-Packager/%s%s (%s %s;'
+    ' +http://wiki.debian.org/Games/GameDataPackager)'
+    % (
+        GAME_PACKAGE_VERSION,
+        GAME_PACKAGE_RELEASE,
+        os.uname()[0],
+        os.uname()[4],
+    )
+)
 
 
 class TemporaryUmask(object):
@@ -43,11 +51,10 @@ class TemporaryUmask(object):
         with TemporaryUmask(0o022):
             os.makedirs('usr/share/misc')
     """
-    saved_mask:Optional[int]
 
-    def __init__(self, desired_mask:int) -> None:
+    def __init__(self, desired_mask: int) -> None:
         self.desired_mask = desired_mask
-        self.saved_mask = None
+        self.saved_mask: Optional[int] = None
 
     def __enter__(self) -> None:
         self.saved_mask = os.umask(self.desired_mask)
@@ -60,18 +67,18 @@ def load_yaml(stream):
     return yaml.load(stream, Loader=SafeLoader)
 
 
-def mkdir_p(path:str) -> None:
+def mkdir_p(path: str) -> None:
     if not os.path.isdir(path):
         with TemporaryUmask(0o022):
             os.makedirs(path)
 
 
-def rm_rf(path:str) -> None:
+def rm_rf(path: str) -> None:
     if os.path.exists(path):
         shutil.rmtree(path)
 
 
-def which(exe:str) -> Optional[str]:
+def which(exe: str) -> Optional[str]:
     for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
         try:
             abspath = os.path.join(path, exe)
@@ -84,7 +91,7 @@ def which(exe:str) -> Optional[str]:
     return None
 
 
-def human_size(size:int) -> str:
+def human_size(size: int) -> str:
     # 0.0 KiB up to 1024.0 KiB
     if size < MEBIBYTE:
         return '%.1f KiB' % (size / KIBIBYTE)
@@ -93,7 +100,7 @@ def human_size(size:int) -> str:
     return '%.1f MiB' % (size / (MEBIBYTE))
 
 
-def copy_with_substitutions(from_:str, to, **kwargs) -> None:
+def copy_with_substitutions(from_: str, to, **kwargs) -> None:
     for line in from_:
         for k, v in kwargs.items():
             line = line.replace(k, v)
@@ -105,7 +112,7 @@ def prefered_langs() -> list[str]:
     if prefered_langs.langs is not None:
         return prefered_langs.langs
 
-    lang_raw:list[str] = []
+    lang_raw: list[str] = []
     if 'LANGUAGE' in os.environ:
         lang_raw = os.environ['LANGUAGE'].split(':')
     if 'LANG' in os.environ:
@@ -129,7 +136,7 @@ def prefered_langs() -> list[str]:
 prefered_langs.langs = None
 
 
-def lang_score(lang:str) -> int:
+def lang_score(lang: str) -> int:
     langs = prefered_langs()
 
     if lang in langs:
@@ -142,14 +149,18 @@ def lang_score(lang:str) -> int:
     return 0
 
 
-def ascii_safe(string:str, force:bool=False) -> str:
+def ascii_safe(string: str, force: bool = False) -> str:
     if sys.stdout.encoding != 'UTF-8' or force:
-        string = string.translate(str.maketrans('àäçčéèêëîïíôöōłñù§┏┛',
-                                                'aacceeeeiiiooolnu***'))
+        string = string.translate(
+            str.maketrans(
+                'àäçčéèêëîïíôöōłñù§┏┛',
+                'aacceeeeiiiooolnu***',
+            )
+        )
     return string
 
 
-def run_as_root(argv:list[str], gain_root:str='') -> None:
+def run_as_root(argv: list[str], gain_root: str = '') -> None:
     if not gain_root and which('pkexec') is not None:
         # Use pkexec if possible. It has desktop integration, and will
         # prompt for the user's password if they are administratively
@@ -207,21 +218,22 @@ def run_as_root(argv:list[str], gain_root:str='') -> None:
         subprocess.call([gain_root] + list(argv))
 
 
-def check_call(command:list[str], *args, **kwargs) -> None:
+def check_call(command: list[str], *args, **kwargs) -> None:
     """Like subprocess.check_call, but log what we will do first."""
     logger.debug('%r', command)
     subprocess.check_call(command, *args, **kwargs)
 
 
-def check_output(command:list[str], *args, **kwargs):
+def check_output(command: list[str], *args, **kwargs):
     """Like subprocess.check_output, but log what we will do first."""
     logger.debug('%r', command)
     return subprocess.check_output(command, *args, **kwargs)
 
 
-def recursive_utime(directory:str,
-                    orig_time:Union[float,tuple[float,float]]
-    ) -> None:
+def recursive_utime(
+    directory: str,
+    orig_time: Union[float, tuple[float, float]],
+) -> None:
     """Recursively set the access and modification times of everything
     in directory to orig_time.
 
@@ -236,7 +248,7 @@ def recursive_utime(directory:str,
             os.utime(full, orig_time)
 
 
-def normalize_permissions(directory:str) -> None:
+def normalize_permissions(directory: str) -> None:
     for dirpath, dirnames, filenames in os.walk(directory):
         for fn in filenames + dirnames:
             full = os.path.join(dirpath, fn)
