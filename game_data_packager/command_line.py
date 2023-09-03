@@ -24,6 +24,7 @@ from .version import (FORMAT, DISTRO, GAME_PACKAGE_VERSION)
 
 logger = logging.getLogger(__name__)
 
+
 class TerminalProgress(ProgressCallback):
     def __init__(self, interval:float=0.2, info:Optional[str]=None) -> None:
         """Constructor.

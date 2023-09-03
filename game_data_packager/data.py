@@ -15,6 +15,7 @@ from typing import Any, BinaryIO, Optional, Union
 
 from .version import (GAME_PACKAGE_VERSION)
 
+
 class ProgressCallback:
     """API for a progress report."""
 
@@ -40,6 +41,7 @@ class ProgressCallback:
         tb:Optional[TracebackType]=None
     ) -> None:
         pass
+
 
 class HashedFile:
     def __init__(self, name:str) -> None:
@@ -194,6 +196,7 @@ class HashedFile:
             raise AssertionError('trying to set sha256 of "%s" to both %s '
                     + 'and %s', self.name, self._sha256, value)
         self._sha256 = value
+
 
 class WantedFile(HashedFile):
     def __init__(self, name:str) -> None:
@@ -388,6 +391,7 @@ class WantedFile(HashedFile):
 
         return ret
 
+
 class PackageRelation:
     def __init__(self, rel:Union[str,dict[str,str]]) -> None:
         assert isinstance(rel, str) or isinstance(rel, dict)
@@ -456,13 +460,16 @@ class PackageRelation:
     def __repr__(self) -> str:
         return 'PackageRelation(' + repr(self.to_data()) + ')'
 
+
 class YamlLiteral(str):
     @classmethod
     def to_yaml(cls, dumper:Any, data:YamlLiteral) -> Any:
         return dumper.represent_scalar(
             'tag:yaml.org,2002:str', data, style='|')
 
+
 yaml.add_representer(YamlLiteral, YamlLiteral.to_yaml)
+
 
 class FileGroup:
     RECURSIVELY_APPLIED = (
@@ -542,6 +549,7 @@ class FileGroup:
                 ret['group_members'] = YamlLiteral(''.join(group_members))
 
         return ret
+
 
 class Package(object):
     def __init__(self, name:str, data:dict[str,Any]) -> None:

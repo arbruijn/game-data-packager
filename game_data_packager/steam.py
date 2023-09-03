@@ -23,6 +23,7 @@ from .util import (AGENT,
 
 logger = logging.getLogger(__name__)
 
+
 def parse_acf(path:str):
     for manifest in glob.glob(path + '/*.acf'):
         with open(manifest) as data:
@@ -45,6 +46,7 @@ def parse_acf(path:str):
             if 'name' not in acf_struct:
                 acf_struct['name'] = acf_struct['installdir']
             yield acf_struct
+
 
 def owned_steam_games(steam_id:Optional[str]=None) -> list[tuple[int,str]]:
     if steam_id is None:
@@ -71,7 +73,9 @@ def owned_steam_games(steam_id:Optional[str]=None) -> list[tuple[int,str]]:
 
     return owned_steam_games.STEAM_GAMES
 
+
 owned_steam_games.STEAM_GAMES = None
+
 
 def get_steam_id() -> Optional[str]:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
@@ -84,6 +88,7 @@ def get_steam_id() -> Optional[str]:
                 return line
     return None
 
+
 def get_steam_account() -> Optional[str]:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
     if not os.path.isfile(path):
@@ -93,6 +98,7 @@ def get_steam_account() -> Optional[str]:
             if 'AccountName' in line:
                 return line.split('"')[-2]
     return None
+
 
 def run_steam_meta_mode(args, games) -> None:
     logger.info('Visit our community page: https://steamcommunity.com/groups/debian_gdp#curation')

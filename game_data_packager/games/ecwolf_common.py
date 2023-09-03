@@ -18,8 +18,10 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+
 def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
+
 
 class EcwolfGameData(GameData):
     """Special subclass of GameData for games playable with ecwolf:
@@ -42,6 +44,7 @@ class EcwolfGameData(GameData):
     def construct_task(self, **kwargs) -> 'EcwolfTask':
         return EcwolfTask(self, **kwargs)
 
+
 class EcwolfPackage(Package):
     def __init__(self, binary, data:dict[str,str]) -> None:
         super(EcwolfPackage, self).__init__(binary, data)
@@ -50,6 +53,7 @@ class EcwolfPackage(Package):
             self.quirks = ' ' + data['quirks']
         else:
             self.quirks = ''
+
 
 class EcwolfTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
@@ -108,5 +112,6 @@ class EcwolfTask(PackagingTask):
                 'ecwolf', package.name,
             )
         )
+
 
 GAME_DATA_SUBCLASS = EcwolfGameData

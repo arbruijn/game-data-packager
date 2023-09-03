@@ -25,8 +25,10 @@ try:
 except ImportError:
     have_omg = False
 
+
 def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
+
 
 class DoomGameData(GameData):
     """Special subclass of GameData for games descended from Doom.
@@ -79,6 +81,7 @@ class DoomGameData(GameData):
     def construct_task(self, **kwargs) -> 'DoomTask':
         return DoomTask(self, **kwargs)
 
+
 class DoomPackage(Package):
     def __init__(self, binary, data) -> None:
         super(DoomPackage, self).__init__(binary, data)
@@ -105,6 +108,7 @@ class DoomPackage(Package):
             if 'args' in main_wad:
                 # assert that it has one string placeholder
                 main_wad['args'] % 'deadbeef'
+
 
 class DoomTask(PackagingTask):
     def extract_icon(self,
@@ -260,5 +264,6 @@ class DoomTask(PackagingTask):
                             encoding='utf-8'),
                         IWAD=main_wad)
                     os.chmod(os.path.join(debdir, 'preinst'), 0o755)
+
 
 GAME_DATA_SUBCLASS = DoomGameData

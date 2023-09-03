@@ -13,6 +13,7 @@ from ..util import (TemporaryUmask, mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+
 class UnrealTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
         super().fill_extra_files(per_package_state)
@@ -108,8 +109,10 @@ class UnrealTask(PackagingTask):
                     'hicolor', '48x48', 'apps', self.game.shortname + '.png'),
                 'png', [], [])
 
+
 class UnrealGameData(GameData):
     def construct_task(self, **kwargs) -> 'UnrealTask':
         return UnrealTask(self, **kwargs)
+
 
 GAME_DATA_SUBCLASS = UnrealGameData

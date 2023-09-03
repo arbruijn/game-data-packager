@@ -14,9 +14,11 @@ from ..util import (check_call)
 
 logger = logging.getLogger(__name__)
 
+
 class MorrowindGameData(GameData):
     def construct_task(self, **kwargs) -> 'MorrowindTask':
         return MorrowindTask(self, **kwargs)
+
 
 class MorrowindTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
@@ -117,5 +119,6 @@ class MorrowindTask(PackagingTask):
 #+fallback-archive=Morrowind.bsa
 #+no-sound=0
 #+data=/usr/share/games/morrowind-fr
+
 
 GAME_DATA_SUBCLASS = MorrowindGameData

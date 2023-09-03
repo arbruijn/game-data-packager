@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 class ROTTGameData(GameData):
     def add_parser(self,
         parsers:argparse._SubParsersAction,
@@ -28,5 +29,6 @@ class ROTTGameData(GameData):
         parser.add_argument('-w', dest='download', action='store_true',
                 help='Download 1rott13.zip (done automatically if necessary)')
         return parser
+
 
 GAME_DATA_SUBCLASS = ROTTGameData

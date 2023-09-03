@@ -437,12 +437,14 @@ class NoPackaging(PackagingSystem):
 
         return pr.package
 
+
 def get_packaging_system(format, distro=None, architecture=None):
     mod = 'game_data_packager.packaging.{}'.format(format)
     return importlib.import_module(mod).get_packaging_system(
         distro,
         architecture=architecture,
     )
+
 
 def get_native_packaging_system():
     # lazy import when actually needed

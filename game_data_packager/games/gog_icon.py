@@ -19,9 +19,11 @@ try:
 except ImportError:
     have_pil = False
 
+
 class GOGGamesData(GameData):
     def construct_task(self, **kwargs) -> 'GOGGamesIconTask':
         return GOGGamesIconTask(self, **kwargs)
+
 
 class GOGGamesIconTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
@@ -58,5 +60,6 @@ class GOGGamesIconTask(PackagingTask):
             png_file = os.path.join(png_destdir, self.game.shortname + '.png')
             with TemporaryUmask(0o022):
                 img.save(png_file, sizes=(256, 256))
+
 
 GAME_DATA_SUBCLASS = GOGGamesData

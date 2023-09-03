@@ -21,6 +21,7 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+
 class DosboxGameData(GameData):
     """Special subclass of GameData for DOS games.
 
@@ -37,6 +38,7 @@ class DosboxGameData(GameData):
 
     def construct_task(self, **kwargs) -> DosboxTask:
         return DosboxTask(self, **kwargs)
+
 
 class DosboxPackage(Package):
     def __init__(self, binary, data:dict[str,Any]) -> None:
@@ -58,6 +60,7 @@ class DosboxPackage(Package):
                     assert self.main_exe is None
                     self.main_exe = filename
         assert self.main_exe
+
 
 class DosboxTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
@@ -103,5 +106,6 @@ class DosboxTask(PackagingTask):
         with open(os.path.join(destdir, install_to.strip('/'), 'dosgame.inf'),
                   'w', encoding='utf-8') as output:
              dosgame.write(output, space_around_delimiters=False)
+
 
 GAME_DATA_SUBCLASS = DosboxGameData

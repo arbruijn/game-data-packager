@@ -18,6 +18,7 @@ from .util import (ascii_safe,
 
 logger = logging.getLogger(__name__)
 
+
 class Gog:
     available:Optional[list[str]] = None
 
@@ -104,7 +105,9 @@ class Gog:
                     return True
         return False
 
+
 GOG = Gog()
+
 
 def run_gog_meta_mode(parsed, games) -> None:
     packaging = get_native_packaging_system()

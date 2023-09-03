@@ -20,6 +20,7 @@ from ..util import (TemporaryUmask,
 
 logger = logging.getLogger(__name__)
 
+
 class ZCodeGameData(GameData):
     def __init__(self, shortname:str, data) -> None:
         super(ZCodeGameData, self).__init__(shortname, data)
@@ -36,6 +37,7 @@ class ZCodeGameData(GameData):
     def construct_task(self, **kwargs) -> 'ZCodeTask':
         return ZCodeTask(self, **kwargs)
 
+
 class ZCodePackage(Package):
     def __init__(self, binary, data) -> None:
         super(ZCodePackage, self).__init__(binary, data)
@@ -47,6 +49,7 @@ class ZCodePackage(Package):
                 self.z_file = install
 
         assert self.z_file
+
 
 class ZCodeTask(PackagingTask):
     def fill_extra_files(self, per_package_state) -> None:
@@ -130,5 +133,6 @@ class ZCodeTask(PackagingTask):
                  f.write('echo "You need to install some Z-Code interpreter '
                                'like Frotz or Gargoyle to play this game"\n')
                  os.chmod(path, 0o755)
+
 
 GAME_DATA_SUBCLASS = ZCodeGameData

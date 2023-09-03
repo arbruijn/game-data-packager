@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 COMMENT = re.compile(r'#.*')
 OPTION = re.compile('^([A-Z_]+)=(["\']?)(.*)\\2$')
 
+
 def read_config() -> dict[str,Union[bool,str]]:
     """The world's simplest shell script parser.
     """

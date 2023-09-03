@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 class QuakeTask(PackagingTask):
     """With hindsight, it would have been better to make the TryExec
     in quake point to a symlink to the quake executable, or something;
@@ -48,6 +49,7 @@ class QuakeTask(PackagingTask):
             with open(path, 'w') as f:
                 f.write('#!/bin/sh\nexit 0\n')
             os.chmod(path, 0o755)
+
 
 class QuakeGameData(GameData):
     def construct_task(self, **kwargs) -> 'QuakeTask':
@@ -82,5 +84,6 @@ class QuakeGameData(GameData):
                 action='append_const', const='quake-dissolution-music',
                 help='Equivalent to --package=quake-dissolution-music')
         return parser
+
 
 GAME_DATA_SUBCLASS = QuakeGameData

@@ -18,8 +18,10 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+
 def install_data(from_:str, to:str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
+
 
 class ScummvmGameData(GameData):
     def __init__(self, shortname, data) -> None:
@@ -46,6 +48,7 @@ class ScummvmGameData(GameData):
 
     def construct_task(self, **kwargs) -> 'ScummvmTask':
         return ScummvmTask(self, **kwargs)
+
 
 class ScummvmTask(PackagingTask):
     def iter_extra_paths(self, packages) -> Iterator[str]:
@@ -166,5 +169,6 @@ class ScummvmTask(PackagingTask):
         with open(os.path.join(appdir, '%s.desktop' % package.name),
                   'w', encoding='utf-8') as output:
              desktop.write(output, space_around_delimiters=False)
+
 
 GAME_DATA_SUBCLASS = ScummvmGameData

@@ -38,6 +38,7 @@ from .util import (
 logging.basicConfig()
 logger = logging.getLogger(__name__)
 
+
 def guess_lang(string:str) -> str:
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
@@ -58,12 +59,14 @@ def guess_lang(string:str) -> str:
             if lang in arg:
                 return 'en'
 
+
 def is_probably_optional(file:str) -> bool:
     file = file.split('?')[0]
     name, ext = os.path.splitext(file.lower())
     if ext in ('cfg', 'cmd', 'com', 'drv', 'ico', 'ini'):
         return True
     return False
+
 
 def is_license(file:str) -> bool:
     file = file.split('?')[0]
@@ -74,6 +77,7 @@ def is_license(file:str) -> bool:
         if word in name:
             return True
     return False
+
 
 def iter_path_components(filename:str) -> Iterator[str]:
     dirname, basename = os.path.split(filename)
@@ -87,6 +91,7 @@ def iter_path_components(filename:str) -> Iterator[str]:
 
     if basename:
         yield basename
+
 
 def is_doc(file:str) -> bool:
     file = file.split('?')[0]
@@ -106,6 +111,7 @@ def is_doc(file:str) -> bool:
             return True
 
     return False
+
 
 def is_dosbox(file:str, opened=None) -> bool:
     '''check if DOSBox assests are just dropped in games assets directory'''
@@ -131,6 +137,7 @@ def is_dosbox(file:str, opened=None) -> bool:
     line = txt.readline()
     return 'dosbox' in line.decode('latin1').lower()
 
+
 def is_runtime(path):
     dir_l = path.lower()
     for runtime in ('data.now', 'directx', 'dosbox'):
@@ -140,6 +147,7 @@ def is_runtime(path):
             logger.warning('ignoring %s runtime at %s' % (runtime, path))
             return True
     return False
+
 
 class Template:
     def __init__(self, game, strip_paths=()) -> None:
@@ -858,6 +866,7 @@ class Template:
 
         print('\n...')
 
+
 def do_one_exec(pgm:str, lower:bool) -> None:
     print('running:', pgm)
     with subprocess.Popen(['strace', '-e', 'open',
@@ -905,6 +914,7 @@ def do_one_exec(pgm:str, lower:bool) -> None:
             for file in sorted(unused):
                 print("    - %s" % file)
 
+
 def do_flacsums(destdir:str, lower:bool) -> None:
     if not which('ffmpeg'):
         exit('Install ffmpeg')
@@ -946,6 +956,7 @@ def do_flacsums(destdir:str, lower:bool) -> None:
         print('  %s  %s' % (md5s[file], file + fla_or_flac))
 
     print("\n#processed %i .wav and %i .fla[c] files" % (done_wav, done_flac))
+
 
 def main(args, games) -> None:
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1

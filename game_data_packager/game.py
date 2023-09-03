@@ -31,6 +31,7 @@ logger = logging.getLogger(__name__)
 
 MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
+
 class GameData(object):
     def __init__(self, shortname:str, data) -> None:
         # The name of the game for command-line purposes, e.g. quake3
@@ -1170,6 +1171,7 @@ class GameData(object):
             return None
         return gog.get('game') or gog.get('url')
 
+
 def load_games(
         game:str='*',
         datadir:str=DATADIR,
@@ -1236,6 +1238,7 @@ def load_games(
         print('\r%s\r' % (' ' * (len(games) // 4 + 1)), end='', flush=True, file=sys.stderr)
 
     return games
+
 
 def load_game(progress:bool,
               filename:str,

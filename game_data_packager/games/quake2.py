@@ -15,9 +15,11 @@ from ..game import (GameData)
 
 logger = logging.getLogger(__name__)
 
+
 class Quake2GameData(GameData):
     def construct_task(self, **kwargs) -> 'Quake2Task':
         return Quake2Task(self, **kwargs)
+
 
 class Quake2Task(PackagingTask):
     def fill_gaps(
@@ -77,5 +79,6 @@ class Quake2Task(PackagingTask):
         subprocess.check_call(['install', '-s', '-m644',
             os.path.join(unpackdir, expect_dir, 'release', 'game.so'),
             os.path.join(installdir, subdir, 'game.so')])
+
 
 GAME_DATA_SUBCLASS = Quake2GameData

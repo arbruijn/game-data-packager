@@ -25,6 +25,7 @@ from ..util import (
 
 logger = logging.getLogger(__name__)
 
+
 class RpmPackaging(PackagingSystem):
     INSTALL_CMD = ['rpm', '-U']
     CHECK_CMD = 'rpmlint'
@@ -307,6 +308,7 @@ class RpmPackaging(PackagingSystem):
                 + package.name + '-'
                 + package.version + '-' + release + '.' + arch + '.rpm')
 
+
 # XXX: dnf is written in python3 and has a stable public api,
 #      it is likely faster to use it instead of calling 'dnf' pgm.
 #
@@ -316,7 +318,6 @@ class RpmPackaging(PackagingSystem):
 #      https://github.com/timlau/dnf-apiex
 #
 #      As install_packages() needs root, we need to use the 'dnf' pgm
-
 class DnfPackaging(RpmPackaging):
     LICENSEDIR = '/usr/share/licenses'
     INSTALL_CMD = ['dnf', 'install']
@@ -378,6 +379,7 @@ class DnfPackaging(RpmPackaging):
         super(DnfPackaging, self).install_packages(rpms, method=method,
                 gain_root=gain_root)
 
+
 class ZypperPackaging(RpmPackaging):
     DOCDIR = '/usr/share/doc/packages'
     LICENSEDIR = '/usr/share/doc/packages'
@@ -425,6 +427,7 @@ class ZypperPackaging(RpmPackaging):
         super(ZypperPackaging, self).install_packages(rpms, method=method,
                 gain_root=gain_root)
 
+
 class UrpmiPackaging(RpmPackaging):
     BINDIR = '/usr/games'
     ASSETS = '/usr/share/games'
@@ -459,6 +462,7 @@ class UrpmiPackaging(RpmPackaging):
         except subprocess.CalledProcessError:
             return None
 
+
 def get_packaging_system(distro:Optional[str]=None,
                          architecture:Optional[str]=None
     ) -> Union[UrpmiPackaging,DnfPackaging,ZypperPackaging,RpmPackaging]:
@@ -473,6 +477,7 @@ def get_packaging_system(distro:Optional[str]=None,
         return ZypperPackaging(distro, architecture)
 
     return RpmPackaging(distro, architecture)
+
 
 def _get_distro() -> str:
     if os.path.isfile('/etc/mageia-release'):

@@ -41,6 +41,7 @@ if typing.TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 class DebPackaging(PackagingSystem):
     BINDIR = '$prefix/games'
     ASSETS = '$datadir/games'

@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 class LGeneralGameData(GameData):
     def add_parser(self,
             parsers:argparse._SubParsersAction,
@@ -37,6 +38,7 @@ class LGeneralGameData(GameData):
 
     def construct_task(self, **kwargs) -> 'LGeneralTask':
         return LGeneralTask(self, **kwargs)
+
 
 class LGeneralTask(PackagingTask):
     def prepare_packages(
@@ -93,5 +95,6 @@ class LGeneralTask(PackagingTask):
 
         subprocess.check_call(['lgc-pg', '-s', unpackdir + '/pg-data/',
             '-d', installdir + '/'])
+
 
 GAME_DATA_SUBCLASS = LGeneralGameData

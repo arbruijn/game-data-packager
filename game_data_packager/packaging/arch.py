@@ -21,6 +21,7 @@ from ..util import (
 
 logger = logging.getLogger(__name__)
 
+
 class ArchPackaging(PackagingSystem):
     LICENSEDIR = '$datadir/licenses'
     CHECK_CMD = 'namcap'
@@ -217,6 +218,7 @@ class ArchPackaging(PackagingSystem):
 
         rm_rf(destdir)
         return outfile
+
 
 def get_packaging_system(
         distro:Optional[str]=None,
