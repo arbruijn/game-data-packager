@@ -13,8 +13,6 @@
 # this tool will never remove any bad file,
 # you'll have to investigate by yourself
 
-KEEP_FREE_SPACE = 250 * 1024 * 1024
-
 import argparse
 import os
 import urllib.request
@@ -26,14 +24,17 @@ from game_data_packager.download import (Downloader)
 from game_data_packager.game import (load_games)
 from game_data_packager.util import (AGENT)
 
+KEEP_FREE_SPACE = 250 * 1024 * 1024
+
+
 class Archive:
-    filename:str
-    name:str
-    size:int
-    md5:Optional[str]
-    sha1:Optional[str]
-    sha256:Optional[str]
-    download:str
+    filename: str
+    name: str
+    size: int
+    md5: Optional[str]
+    sha1: Optional[str]
+    sha256: Optional[str]
+    download: str
 
 
 os.environ.pop('GDP_MIRROR', None)
@@ -44,8 +45,9 @@ args = parser.parse_args()
 
 print('loading game definitions...')
 
+
 def load_archives() -> list[Archive]:
-    archives:list[Archive] = []
+    archives: list[Archive] = []
 
     for gamename, game in load_games().items():
         game.load_file_data()
@@ -54,7 +56,8 @@ def load_archives() -> list[Archive]:
                 # quake2-rogue-2.00.tar.xz could have been tagged this way
                 archive = os.path.join(args.destination, filename)
                 if os.path.isfile(archive):
-                    print('Obsolete archive: %s (%s)' % (archive, file.unsuitable))
+                    print('Obsolete archive: %s (%s)' %
+                          (archive, file.unsuitable))
                 continue
             elif not file.download:
                 continue
@@ -86,53 +89,57 @@ def load_archives() -> list[Archive]:
             archives.append(archive)
     return archives
 
+
 archives = load_archives()
 archives = sorted(archives, key=lambda k: (k.size))
 
-seen:set[str] = set()
+seen: set[str] = set()
 
 for a in archives:
-   # always prefer the smallest version of a file (e.g.: tnt31fix.zip)
-   if a.name in seen:
-       continue
-   seen.add(a.name)
+    # always prefer the smallest version of a file (e.g.: tnt31fix.zip)
+    if a.name in seen:
+        continue
+    seen.add(a.name)
 
-   archive = os.path.join(args.destination, a.name)
+    archive = os.path.join(args.destination, a.name)
 
-   if not os.path.isfile(archive):
-       statvfs = os.statvfs(args.destination)
-       freespace = statvfs.f_frsize * statvfs.f_bavail
-       if a.size > freespace - KEEP_FREE_SPACE:
-           print('out of space, can not download %s' % a.name)
-           continue
+    if not os.path.isfile(archive):
+        statvfs = os.statvfs(args.destination)
+        freespace = statvfs.f_frsize * statvfs.f_bavail
+        if a.size > freespace - KEEP_FREE_SPACE:
+            print('out of space, can not download %s' % a.name)
+            continue
 
-       try:
-           rf = urllib.request.urlopen(urllib.request.Request(a.download,
-                   headers={'User-Agent': AGENT}))
-       except urllib.error.HTTPError as e:
-           print(e, a.name, a.download)
-           continue
+        try:
+            rf = urllib.request.urlopen(urllib.request.Request(a.download,
+                                        headers={'User-Agent': AGENT}))
+        except urllib.error.HTTPError as e:
+            print(e, a.name, a.download)
+            continue
 
-       if rf is None:
-           continue
+        if rf is None:
+            continue
 
-       with open(archive, 'wb') as wf:
-           hf = HashedFile.from_file(a.download, rf, wf, size=a.size,
-               progress=TerminalProgress(info='downloading %s as %s' %
-                  (a.download, a.name)))
-       rf.close()
-   else:
-       print('checking %s ...' % archive)
-       hf = HashedFile.from_file(archive, open(archive, 'rb'),
-            size=a.size, progress=TerminalProgress())
+        with open(archive, 'wb') as wf:
+            hf = HashedFile.from_file(a.download, rf, wf, size=a.size,
+                                      progress=TerminalProgress(
+                                        info='downloading %s as %s' %
+                                        (a.download, a.name)))
+        rf.close()
+    else:
+        print('checking %s ...' % archive)
+        hf = HashedFile.from_file(archive,
+                                  open(archive, 'rb'),
+                                  size=a.size,
+                                  progress=TerminalProgress())
 
-   if os.path.getsize(archive) == 0:
-       exit("%s is empty !!!" % archive)
-   if os.path.getsize(archive) != a.size:
-       exit("%s has the wrong size !!!" % archive)
-   if a.md5 and a.md5 != hf.md5:
-       exit("md5 doesn't match for %s !!!" % archive)
-   if a.sha1 and a.sha1 != hf.sha1:
-       exit("sha1 doesn't match for %s !!!" % archive)
-   if a.sha256 and a.sha256 != hf.sha256:
-       exit("sha1 doesn't match for %s !!!" % archive)
+    if os.path.getsize(archive) == 0:
+        exit("%s is empty !!!" % archive)
+    if os.path.getsize(archive) != a.size:
+        exit("%s has the wrong size !!!" % archive)
+    if a.md5 and a.md5 != hf.md5:
+        exit("md5 doesn't match for %s !!!" % archive)
+    if a.sha1 and a.sha1 != hf.sha1:
+        exit("sha1 doesn't match for %s !!!" % archive)
+    if a.sha256 and a.sha256 != hf.sha256:
+        exit("sha256 doesn't match for %s !!!" % archive)
