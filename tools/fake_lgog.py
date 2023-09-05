@@ -12,7 +12,7 @@ import subprocess
 print('FAKE LGOGDOWNLOADER:')
 
 parser = argparse.ArgumentParser(prog='lgogdownloader',
-            description='Fake lgogdownloader.')
+                                 description='Fake lgogdownloader.')
 parser.add_argument('--download', action='store_true')
 parser.add_argument('--no-extra', action='store_true')
 parser.add_argument('--directory', metavar='DIR')
@@ -29,34 +29,32 @@ assert args.game, 'Must specifiy --game'
 game = args.game.lstrip('^').rstrip('$')
 
 archives = {
-          'descent#en': ['setup_descent_2.1.0.8.exe'],
-          'kings_quest_5_absence_makes_the_heart_go_yonder#en': ['setup_kings_quest5_2.1.0.18.exe'],
-          'legend_of_kyrandia#en': ['setup_legend_of_kyrandia_2.1.0.14.exe'],
-          'legend_of_kyrandia#de': ['setup_legend_of_kyrandia_german_2.1.0.14.exe'],
-          'legend_of_kyrandia#fr': ['setup_legend_of_kyrandia_french_2.1.0.14.exe'],
-          'loom#en': ['setup_loom_2.0.0.4.exe'],
-          'rise_of_the_triad__dark_war#en': ['setup_rise_of_the_triad_2.0.0.5.exe'],
-          #'rise_of_the_triad__dark_war#en': ['gog_rise_of_the_triad_dark_war_2.0.0.8.sh'],
-          'space_quest_5_the_next_mutation': ['setup_space_quest5_2.1.0.15.exe'],
-          'the_feeble_files#en': ['setup_the_feeble_files_2.0.0.5.exe',
-                                  'setup_the_feeble_files_2.0.0.5-1.bin',
-                                  'setup_the_feeble_files_2.0.0.5-2.bin'],
-          'toonstruck#en': ['gog_toonstruck_2.0.0.4.sh'],
-          'wolfenstein_3d#en': ['setup_wolfenstein3d_2.0.0.4.exe'],
-          'wolfenstein_spear_of_destiny#en': ['setup_spear_of_destiny_2.0.0.6.exe'],
-          }.get(game + '#' + (args.language or 'en'))
+  'descent#en': ['setup_descent_2.1.0.8.exe'],
+  'legend_of_kyrandia#en': ['setup_legend_of_kyrandia_2.1.0.14.exe'],
+  'legend_of_kyrandia#de': ['setup_legend_of_kyrandia_german_2.1.0.14.exe'],
+  'legend_of_kyrandia#fr': ['setup_legend_of_kyrandia_french_2.1.0.14.exe'],
+  'loom#en': ['setup_loom_2.0.0.4.exe'],
+  'rise_of_the_triad__dark_war#en': ['setup_rise_of_the_triad_2.0.0.5.exe'],
+  'space_quest_5_the_next_mutation': ['setup_space_quest5_2.1.0.15.exe'],
+  'the_feeble_files#en': ['setup_the_feeble_files_2.0.0.5.exe',
+                          'setup_the_feeble_files_2.0.0.5-1.bin',
+                          'setup_the_feeble_files_2.0.0.5-2.bin'],
+  'toonstruck#en': ['gog_toonstruck_2.0.0.4.sh'],
+  'wolfenstein_3d#en': ['setup_wolfenstein3d_2.0.0.4.exe'],
+  'wolfenstein_spear_of_destiny#en': ['setup_spear_of_destiny_2.0.0.6.exe'],
+}.get(game + '#' + (args.language or 'en'))
 
 if archives is None:
     exit('Unknown game %s' % game)
 
 for archive in archives:
     try:
-        locate = subprocess.check_output(['locate', '-e', archive], universal_newlines=True)
+        locate = subprocess.check_output(['locate', '-e', archive], text=True)
     except subprocess.CalledProcessError:
         exit('Archive %s not found in "locate" database' % archive)
     for file in locate.splitlines():
         if file.endswith(archive):
-           break
+            break
     else:
         exit('Archive %s not found in "locate" database' % archive)
     subprocess.check_call(['ln', '-s', '-v', file, args.directory])
