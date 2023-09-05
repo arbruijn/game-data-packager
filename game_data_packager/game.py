@@ -1336,7 +1336,9 @@ def load_games(
 
     return games
 
+
 __load_game_counter = 0
+
 
 def load_game(
     progress: bool,
