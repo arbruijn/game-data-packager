@@ -19,20 +19,23 @@ if 'GDP_UNINSTALLED' not in os.environ:
 from game_data_packager.game import (load_games, load_game)
 from game_data_packager.util import ascii_safe
 
+
 def dump(serialized) -> str:
     return json.dumps(serialized, sort_keys=True, indent=2)
+
 
 def yaml_dump(serialized) -> str:
     return yaml.dump(serialized, default_flow_style=False)
 
+
 def compare(
-        to_data,
-        to_json,
-        label:str,
-        expected_data,
-        expected_json,
-        expected_label:str
-    ) -> bool:
+    to_data,
+    to_json,
+    label: str,
+    expected_data,
+    expected_json,
+    expected_label: str
+) -> bool:
     if to_json == expected_json:
         return True
 
@@ -52,6 +55,7 @@ def compare(
             label, expected_label, n=50))
 
     return False
+
 
 if __name__ == '__main__':
     games = '*'
@@ -75,7 +79,8 @@ if __name__ == '__main__':
         # make check
         from_ref = load_games(games, use_vfs='ref.zip')
         dt = time.process_time() - t
-        print('# loaded game data from ref.zip in %.3f seconds' % dt, flush=True)
+        print('# loaded game data from ref.zip in %.3f seconds' % dt,
+              flush=True)
     else:
         from_ref = None
 
@@ -173,7 +178,8 @@ if __name__ == '__main__':
         if not compare(
             json_to_json_to_data, json_to_json_to_json,
             '%s loaded from unexpanded YAML' % name,
-            vfs_to_data, vfs_to_json, '%s loaded from vfs.zip' % name):
+            vfs_to_data, vfs_to_json, '%s loaded from vfs.zip' % name
+        ):
 
             with open(
                 os.path.join(output, '%s-unexpanded-yaml.txt' % name), 'w'
