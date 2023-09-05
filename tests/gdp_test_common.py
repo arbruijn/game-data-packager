@@ -11,6 +11,7 @@ try:
 except ImportError:
     TAPTestRunner = None    # type: ignore
 
+
 def main():
     # type: (...) -> None
     if TAPTestRunner is not None:
