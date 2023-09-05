@@ -5,6 +5,8 @@
 # Copyright © 2015 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
 import subprocess
@@ -39,7 +41,7 @@ logging.basicConfig()
 logger = logging.getLogger(__name__)
 
 
-def guess_lang(string: str) -> str:
+def guess_lang(string: str) -> Optional[str]:
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
     if path.split('-')[-1] in ('de', 'en', 'es', 'fr', 'it', 'ja', 'pl', 'ru'):
@@ -65,6 +67,7 @@ def guess_lang(string: str) -> str:
         for arg in sys.argv:
             if lang in arg:
                 return 'en'
+    return None
 
 
 def is_probably_optional(file: str) -> bool:
@@ -145,7 +148,7 @@ def is_dosbox(file: str, opened=None) -> bool:
     return 'dosbox' in line.decode('latin1').lower()
 
 
-def is_runtime(path):
+def is_runtime(path) -> bool:
     dir_l = path.lower()
     for runtime in ('data.now', 'directx', 'dosbox'):
         if '/%s/' % runtime in dir_l:
@@ -187,7 +190,7 @@ class Template:
         lower: bool = False,
         reader=None,
         unpack: bool = True,
-    ):
+    ) -> WantedFile:
         out_name = os.path.basename(path)
 
         if lower:
@@ -370,7 +373,7 @@ class Template:
         lang: Optional[str] = None,
         parent_unpacker=None,
         unpack: bool = False,
-    ):
+    ) -> WantedFile:
         ignorable = False
 
         if out_name is None:
@@ -417,7 +420,7 @@ class Template:
         is_plain_file=False,
         opened=None,
         ignorable=False,
-    ):
+    ) -> WantedFile:
         if out_name is None:
             out_name = path
 
