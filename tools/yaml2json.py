@@ -10,12 +10,13 @@ import sys
 
 from game_data_packager.util import load_yaml
 
-def main(f:str, out:str) -> None:
+
+def main(f: str, out: str) -> None:
     data = load_yaml(open(f, encoding='utf-8'))
     with open(out + '.tmp', 'w', encoding='utf-8') as fd:
         json.dump(data, fd, sort_keys=True)
     os.rename(out + '.tmp', out)
 
+
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
-
