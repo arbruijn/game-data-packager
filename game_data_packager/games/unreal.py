@@ -43,6 +43,7 @@ class UnrealTask(PackagingTask):
         assert system.startswith(destdir + '/'), (system, destdir)
         mkdir_p(system)
 
+        groups:tuple[tuple[str, str, str], ...]
         with open(os.path.join(system, 'Manifest.ini'), 'w') as writer:
             if package.name == 'unreal-gold':
                 groups = (
@@ -117,6 +118,7 @@ class UnrealTask(PackagingTask):
                 'hicolor', '256x256', 'apps'))
 
         pixbuf = GdkPixbuf.Pixbuf.new_from_file(source_logo)
+        assert pixbuf
         pixbuf.savev(
             os.path.join(
                 destdir, 'usr', 'share', 'icons',
@@ -126,6 +128,7 @@ class UnrealTask(PackagingTask):
         )
 
         pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(source_logo, 48, 48)
+        assert pixbuf
         pixbuf.savev(
             os.path.join(
                 destdir, 'usr', 'share', 'icons',
