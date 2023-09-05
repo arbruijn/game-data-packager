@@ -358,11 +358,13 @@ class DebPackaging(PackagingSystem):
         # It's not like 'apt-get install ...' can revert this removal;
         # user may need to dig again for the original media....
         if package.engine:
+            assert engine is not None
             dep['recommends'].add(engine)
         elif game.engine and (
             package.section != 'doc'
             and not package.expansion_for
         ):
+            assert engine is not None
             dep['recommends'].add(engine)
 
         if package.expansion_for:
