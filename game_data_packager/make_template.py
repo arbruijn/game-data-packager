@@ -803,7 +803,7 @@ class Template:
                         logger.warning('unknown control member: %s', name)
 
         if control is None:
-            logger.error('Could not find DEBIAN/control')
+            exit('Could not find DEBIAN/control')
 
         result.unpack = dict(format='deb')
 
