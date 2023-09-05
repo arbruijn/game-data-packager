@@ -5,8 +5,11 @@
 # Copyright © 2015 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 from abc import (ABCMeta, abstractmethod)
-from typing import (Any, Optional)
+from collections.abc import (Collection, Iterator)
+from typing import (Any, BinaryIO, Optional)
 import errno
 import os
 import shlex
@@ -100,8 +103,8 @@ class SimpleUnpackable(metaclass=ABCMeta):
     @abstractmethod
     def extractall(
         self,
-        path,
-        members=None,
+        path: str,
+        members: Optional[Collection[str]] = None,
     ) -> Optional[str]:
         """Extract all or most members of this archive to path.
         members is merely a hint: extracting more members than desired
@@ -121,17 +124,21 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
     """
 
     @abstractmethod
-    def __iter__(self):
+    def __iter__(self) -> Iterator[UnpackableEntry]:
         """Iterate through UnpackableEntry objects."""
         raise NotImplementedError
 
     @abstractmethod
-    def open(self, member):
+    def open(self, member: str | UnpackableEntry) -> BinaryIO:
         """Open a binary file-like entry for the name or entry.
         """
         raise NotImplementedError
 
-    def extract(self, member: str | UnpackableEntry, path=None) -> None:
+    def extract(
+        self,
+        member: str | UnpackableEntry,
+        path: Optional[str] = None,
+    ) -> None:
         """Extract the given member from the archive into the given
         directory.
         """
@@ -175,8 +182,8 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
 
     def extractall(
         self,
-        path,
-        members=None,
+        path: Optional[str],
+        members: Optional[Collection[str]] = None,
     ) -> None:
         for entry in self:
             if entry.is_extractable:
@@ -204,6 +211,12 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
         """Return True if the unpacker is able to seek.
         """
         return False
+
+    def __enter__(self) -> StreamUnpackable:
+        return self
+
+    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
+        pass
 
 
 class WrapperUnpacker(StreamUnpackable):
