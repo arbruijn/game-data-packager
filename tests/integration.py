@@ -11,7 +11,8 @@ import unittest
 from tempfile import (TemporaryDirectory)
 
 if 'GDP_UNINSTALLED' in os.environ:
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(
+                                       os.path.abspath(__file__))))
 else:
     sys.path.insert(0, '/usr/share/game-data-packager')
     sys.path.insert(0, '/usr/share/games/game-data-packager')
@@ -19,15 +20,17 @@ else:
 from game_data_packager.util import (run_as_root)
 from game_data_packager.version import (FORMAT, GAME_PACKAGE_VERSION)
 
+
 class IntegrationTestCase(unittest.TestCase):
     def setUp(self) -> None:
         pass
 
-    def test_scummvm(self,
-                     install:bool=False,
-                     method:str='',
-                     gain_root:str=''
-        ) -> None:
+    def test_scummvm(
+        self,
+        install: bool = False,
+        method: str = '',
+        gain_root: str = ''
+    ) -> None:
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             os.mkdir(os.path.join(tmp, 'in'))
             os.mkdir(os.path.join(tmp, 'out'))
@@ -255,7 +258,7 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertIn(
                     './usr/share/doc/gdptest6-svga-data/copyright\n', contents)
                 self.assertIn(
-                    './usr/share/doc/gdptest6-svga-data/manual.pdf\n', contents)
+                  './usr/share/doc/gdptest6-svga-data/manual.pdf\n', contents)
                 self.assertIn(
                     './usr/share/games/gdptest6-svga/1K.0\n', contents)
                 self.assertNotIn(
@@ -283,7 +286,7 @@ class IntegrationTestCase(unittest.TestCase):
 
                 output = completed.stdout
                 assert output is not None
-                installed:dict[str, str] = {}
+                installed: dict[str, str] = {}
 
                 for line in output.splitlines():
                     name, version = line.split('\t')
@@ -336,6 +339,7 @@ class IntegrationTestCase(unittest.TestCase):
 
     def tearDown(self) -> None:
         pass
+
 
 if __name__ == '__main__':
     from gdp_test_common import main
