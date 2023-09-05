@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from enum import Enum
-from typing import BinaryIO, Iterator, Optional
+from typing import (Any, BinaryIO, Iterator, Optional)
 import logging
 import os
 import shutil
@@ -206,7 +206,7 @@ class PackagingTask(object):
         #        'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg',
         #     }
         # }
-        self.cd_tracks = {}
+        self.cd_tracks: dict[str, dict[str,str]] = {}
 
         # If true, be more verbose
         self.verbose: bool = False
@@ -498,6 +498,7 @@ class PackagingTask(object):
             '    sha1:   %s\n'
             '    sha256: %s\n'
         )
+        args:tuple[Any, ...]
         args = (why, path, size, hashes.md5, hashes.sha1, hashes.sha256)
 
         candidates = [c for c in candidates if not c.unsuitable]
@@ -743,8 +744,7 @@ class PackagingTask(object):
                 result &= status
         elif package.rip_cd and not self.cd_tracks.get(package.name):
             logger.debug('no CD tracks found for %s', package.name)
-            result = FillResult.IMPOSSIBLE
-            return
+            return FillResult.IMPOSSIBLE
 
         # search first for files that have only one provider,
         # to avoid extraneous downloads
