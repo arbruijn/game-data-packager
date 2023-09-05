@@ -108,6 +108,8 @@ class RpmPackaging(PackagingSystem):
     def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
+        package = pr.package
+        assert package is not None, str(pr)
 
         if pr.version is not None:
             op = pr.version_operator
@@ -117,10 +119,10 @@ class RpmPackaging(PackagingSystem):
 
             # foo >= 1.0
             return '%s %s %s' % (
-                self.rename_package(pr.package), op, pr.version,
+                self.rename_package(package), op, pr.version,
             )
 
-        return self.rename_package(pr.package)
+        return self.rename_package(package)
 
     def __fill_dest_dir_rpm(
         self,
@@ -271,7 +273,7 @@ class RpmPackaging(PackagingSystem):
         game,
         destination: str,
         compress: bool = True,
-    ):
+    ) -> str:
         destdir = per_package_state.destdir
         package = per_package_state.package
         per_package_dir = per_package_state.per_package_dir
@@ -403,8 +405,9 @@ class DnfPackaging(RpmPackaging):
     def install_packages(
         self,
         rpms,
-        method: str = 'dnf',
+        method: Optional[str] = 'dnf',
         gain_root: str = 'su',
+        force: bool = False,
     ) -> None:
         super(DnfPackaging, self).install_packages(
             rpms, method=method, gain_root=gain_root,
@@ -454,11 +457,14 @@ class ZypperPackaging(RpmPackaging):
             if line.startswith('Version:'):
                 return line.split(':', maxsplit=1)[1]
 
+        return None
+
     def install_packages(
         self,
         rpms,
-        method: str = 'zypper',
+        method: Optional[str] = 'zypper',
         gain_root: str = 'su',
+        force: bool = False,
     ) -> None:
         super(ZypperPackaging, self).install_packages(
             rpms, method=method, gain_root=gain_root,
@@ -531,7 +537,7 @@ def _get_distro() -> str:
         return 'suse'
 
     try:
-        maybe = DnfPackaging()
+        maybe: RpmPackaging = DnfPackaging()
 
         if maybe.is_available('rpm'):
             return 'fedora'
