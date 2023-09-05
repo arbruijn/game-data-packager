@@ -9,7 +9,8 @@ import subprocess
 import sys
 import tempfile
 
-def main(source:str, layer:str, output:str) -> None:
+
+def main(source: str, layer: str, output: str) -> None:
     with tempfile.TemporaryDirectory() as temp:
         subprocess.run(
             [
@@ -34,6 +35,7 @@ def main(source:str, layer:str, output:str) -> None:
             check=True,
             stdin=open(os.path.join(temp, 'layer.svg'), 'r'),
         )
+
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2], sys.argv[3])
