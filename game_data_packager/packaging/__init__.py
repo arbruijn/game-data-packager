@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 import typing
-from typing import Iterator, Optional, Sequence
+from typing import (Iterator, Optional, Sequence, overload)
 
 from ..data import (Package)
 
@@ -184,7 +184,30 @@ class PackagingSystem(metaclass=ABCMeta):
         """Install one or more packages (a list of filenames)."""
         raise NotImplementedError
 
-    def substitute(self, template, package: str, **kwargs) -> str:
+    @overload
+    def substitute(
+        self,
+        template: str,
+        package: str,
+        **kwargs: str,
+    ) -> str:
+        ...
+
+    @overload
+    def substitute(
+        self,
+        template: None,
+        package: str,
+        **kwargs: str,
+    ) -> None:
+        ...
+
+    def substitute(
+        self,
+        template: Optional[str],
+        package: str,
+        **kwargs: str,
+    ) -> Optional[str]:
         if isinstance(template, dict):
             for c in self._contexts:
                 if c in template:
