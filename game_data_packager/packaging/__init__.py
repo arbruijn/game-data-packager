@@ -166,7 +166,7 @@ class PackagingSystem(metaclass=ABCMeta):
             return True
 
     @abstractmethod
-    def current_version(self, package):
+    def current_version(self, package: str) -> Optional[str]:
         """Return the version number of the given package as a string,
         or None.
         """
@@ -283,7 +283,7 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         return self.RENAME_PACKAGES.get(dependency, dependency)
 
-    def package_for_tool(self, tool: str) -> str:
+    def package_for_tool(self, tool: str) -> Optional[str]:
         """Given an executable name, return the corresponding
         package name in this packaging system.
         """
@@ -306,7 +306,7 @@ class PackagingSystem(metaclass=ABCMeta):
         game,
         package,
         component: Optional[str] = None
-    ) -> tuple[str, str]:
+    ) -> tuple[str, list[str]]:
 
         longname = package.longname or game.longname
         if component is None:
