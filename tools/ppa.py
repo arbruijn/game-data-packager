@@ -9,9 +9,10 @@ import subprocess
 import time
 
 import distro_info
+from debian.changelog import Changelog
 
-#BASE = '/home/tchet/git'
-#GDP = os.path.join(BASE, 'game-data-packager')
+# BASE = '/home/tchet/git'
+# GDP = os.path.join(BASE, 'game-data-packager')
 
 GDP = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BASE = os.path.dirname(GDP)
@@ -25,26 +26,25 @@ DH_VERSIONS = {
 }
 
 subprocess.check_call(['rm', '-rvf', 'ref.zip'],
-                       cwd = GDP)
+                      cwd=GDP)
 subprocess.check_call(['rm', '-rvf', 'build'],
-                       cwd = GDP)
+                      cwd=GDP)
 subprocess.check_call(['git', 'checkout', 'debian/changelog'],
-                       cwd = GDP)
+                      cwd=GDP)
 subprocess.check_call(['git', 'checkout', 'debian/control'],
-                       cwd = GDP)
+                      cwd=GDP)
 
-from debian.changelog import Changelog
 with open('debian/changelog', encoding='utf-8') as log:
     cl = Changelog(log, strict=False)
 
-assert cl.distributions in ('unstable','UNRELEASED'), cl.distributions
+assert cl.distributions in ('unstable', 'UNRELEASED'), cl.distributions
 
 if cl.distributions == 'unstable':
-   build_type = 'Backport to PPA'
-   build_number = 'release+'
+    build_type = 'Backport to PPA'
+    build_number = 'release+'
 else:
-   build_type = 'Git snapshot'
-   build_number = time.strftime('git%Y%m%d+')
+    build_type = 'Git snapshot'
+    build_number = time.strftime('git%Y%m%d+')
 
 lts = distro_info.UbuntuDistroInfo().lts()
 current = distro_info.UbuntuDistroInfo().stable()
@@ -55,7 +55,7 @@ print('RELEASES:', releases)
 with open('debian/control', 'r') as compat:
     for line in compat:
         if 'debhelper-compat' in line:
-            current_debhelper =  int(line.split('(')[1].strip(' =),\n'))
+            current_debhelper = int(line.split('(')[1].strip(' =),\n'))
             break
 
 for release in sorted(releases):
@@ -66,35 +66,36 @@ for release in sorted(releases):
 
     if supported_debhelper < current_debhelper:
         backported.add('control')
-        build_dep = 'debhelper-compat ( = %d)' %  supported_debhelper
+        build_dep = 'debhelper-compat ( = %d)' % supported_debhelper
         subprocess.check_call(['sed', '-i',
                                r's/\ *debhelper-compat.*/ ' + build_dep + ',/',
                                'debian/control'],
-                              cwd = GDP)
+                              cwd=GDP)
 
     if not supported_dh_cruft:
         backported.add('control')
-        subprocess.check_call(['sed', '-i', '/dh-sequence-cruft/d', 'debian/control'],
-                              cwd = GDP)
+        subprocess.check_call(['sed', '-i', '/dh-sequence-cruft/d',
+                              'debian/control'],
+                              cwd=GDP)
 
     snapshot = str(cl.version) + '~' + build_number + release
     subprocess.check_call(['dch', '-b',
                            '-D', release,
                            '-v', snapshot,
                            build_type],
-                          cwd = GDP)
+                          cwd=GDP)
 
-    subprocess.check_call(['debuild', '-S', '-i'],cwd = GDP)
+    subprocess.check_call(['debuild', '-S', '-i'], cwd=GDP)
     subprocess.check_call(['dput', 'my-ppa',
                            'game-data-packager_%s_source.changes' % snapshot],
-                           cwd = BASE)
+                          cwd=BASE)
 
     subprocess.check_call(['git', 'checkout', 'debian/changelog'],
-                          cwd = GDP)
+                          cwd=GDP)
 
     for item in backported:
         subprocess.check_call(['git', 'checkout', 'debian/' + item],
-                               cwd = GDP)
+                              cwd=GDP)
     for file in ('.tar.xz',
                  '.dsc',
                  '_source.build',
@@ -102,4 +103,4 @@ for release in sorted(releases):
                  '_source.my-ppa.upload'):
         subprocess.check_call(['rm', '-v',
                                'game-data-packager_%s%s' % (snapshot, file)],
-                              cwd = BASE)
+                              cwd=BASE)
