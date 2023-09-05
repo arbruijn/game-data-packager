@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_data_packager.data import (PackageRelation)
 from game_data_packager.packaging.rpm import (RpmPackaging)
 
+
 class RpmTestCase(unittest.TestCase):
     def setUp(self) -> None:
         pass
@@ -26,8 +27,9 @@ class RpmTestCase(unittest.TestCase):
         # a random distribution that we don't actually support
         rp = RpmPackaging('caldera')
 
-        def t(in_:list[Union[str,dict[str,str]]],
-              out:list[str]
+        def t(
+            in_: list[Union[str, dict[str, str]]],
+            out: list[str]
         ) -> None:
             self.assertEqual(
                     sorted(rp.format_relations(map(PackageRelation, in_))),
@@ -49,6 +51,7 @@ class RpmTestCase(unittest.TestCase):
 
     def tearDown(self) -> None:
         pass
+
 
 if __name__ == '__main__':
     from gdp_test_common import main
