@@ -33,7 +33,11 @@ MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
 
 class GameData(object):
-    def __init__(self, shortname: str, data) -> None:
+    def __init__(
+        self,
+        shortname: str,
+        data: dict[str, Any],
+    ) -> None:
         # The name of the game for command-line purposes, e.g. quake3
         self.shortname = shortname
 
@@ -1336,7 +1340,7 @@ __load_game_counter = 0
 def load_game(
     progress: bool,
     filename: str,
-    content: str,
+    content: Optional[str],
     name: Optional[str] = None,
     yaml_file: Optional[str] = None,
 ) -> GameData:
