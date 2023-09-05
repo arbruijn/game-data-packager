@@ -4,10 +4,10 @@
 # Copyright © 2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-CDROM_SECTOR = 2048
-
 import hashlib
 import sys
+
+CDROM_SECTOR = 2048
 
 if len(sys.argv) != 2:
     exit('Usage: cdrom_md5.py <file>')
