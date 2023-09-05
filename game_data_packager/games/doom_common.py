@@ -57,8 +57,6 @@ class DoomGameData(GameData):
     Darkplaces).
     """
 
-    packages: dict[str, DoomPackage]
-
     def __init__(self, shortname: str, data) -> None:
         super(DoomGameData, self).__init__(shortname, data)
 
@@ -75,6 +73,7 @@ class DoomGameData(GameData):
             self.genre = 'First-person shooter'
 
         for package in self.packages.values():
+            assert isinstance(package, DoomPackage)
             for main_wad in package.main_wads.values():
                 if 'args' not in main_wad and package.expansion_for:
                     assert self.packages[package.expansion_for].only_file
