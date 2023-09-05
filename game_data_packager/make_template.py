@@ -16,7 +16,7 @@ import tempfile
 import glob
 import zipfile
 from collections.abc import Iterator
-from typing import Optional
+from typing import (Optional, Union)
 
 import yaml
 try:
@@ -163,9 +163,9 @@ def is_runtime(path) -> bool:
 class Template:
     def __init__(self, game, strip_paths=()) -> None:
         self.game = game
-        self.plugin = None
+        self.plugin: Optional[str] = None
         self.strip_paths = strip_paths
-        self.has_dosbox = False
+        self.has_dosbox: bool = False
         self.preexisting_files = set(self.game.files.keys())
 
     def new_group(self, stem: str):
@@ -418,9 +418,9 @@ class Template:
         parent_unpacker=None,
         size=None,
         unpack=False,
-        is_plain_file=False,
+        is_plain_file: bool=False,
         opened=None,
-        ignorable=False,
+        ignorable: bool=False,
     ) -> WantedFile:
         if out_name is None:
             out_name = path
@@ -535,7 +535,7 @@ class Template:
 
         return result
 
-    def add_template(self, template, name, lower=False):
+    def add_template(self, template, name, lower:bool=False):
         template_game = load_game(
             False, template, None, name=name, yaml_file=template)
         template_game.load_file_data()
@@ -547,8 +547,7 @@ class Template:
         while package_name in self.game.packages:
             i += 1
             package_name = 'template-%s-unique%d' % (
-                os.path.basename(template, i)
-            )
+                os.path.basename(template), i)
 
         package = self.game.construct_package(package_name, {})
         self.game.packages[package_name] = package
@@ -627,13 +626,14 @@ class Template:
 
         if not game:
             game = basename
+
         if game.endswith('-data'):
             game = game[:len(game) - 5]
 
         steam = max(destdir.find('/SteamApps/common/'),
                     destdir.find('/steamapps/common/'))
         if steam > 0:
-            steam_dict = dict()
+            steam_dict: dict[str, Union[int, str]] = dict()
             steam_id = 'FIXME'
             for acf in parse_acf(destdir[:steam+11]):
                 if '/common/' + acf['installdir'] in destdir:
@@ -645,6 +645,7 @@ class Template:
 
         virtual = None
         package = None
+        assert game
         game = game.replace(' ', '').replace(':', '').replace('_', '-').lower()
 
         if lang:
