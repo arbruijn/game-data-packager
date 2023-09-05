@@ -16,7 +16,8 @@ srcdir = os.path.dirname(
     )
 )
 
-def main(f:str, out:str) -> None:
+
+def main(f: str, out: str) -> None:
     with open(f, encoding='utf-8') as fd:
         data = load_yaml(fd)
     game = os.path.basename(f)[5:].split('.')[0]
@@ -80,7 +81,8 @@ def main(f:str, out:str) -> None:
                     writer.write('[%s]\n' % group_name)
                     members = group_data
                 else:
-                    raise AssertionError('group %r should be dict, str or list' % group_name)
+                    raise AssertionError('group %r should be dict, str or list'
+                                         % group_name)
 
                 has_members = False
 
@@ -100,7 +102,9 @@ def main(f:str, out:str) -> None:
                         has_members = True
                         writer.write('? ? %s\n' % m)
                 else:
-                    raise AssertionError('group %r members should be str or list' % group_name)
+                    raise AssertionError(('group %r members should be str'
+                                         ' or list')
+                                         % group_name)
 
                 # an empty group is no use, and would break the assumption
                 # that we can use f.group_members to detect groups
@@ -136,6 +140,7 @@ def main(f:str, out:str) -> None:
     with open(out + '.tmp', 'w', encoding='utf-8') as fd:
         json.dump(data, fd, sort_keys=True)
     os.rename(out + '.tmp', out)
+
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
