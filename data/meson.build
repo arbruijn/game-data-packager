@@ -36,6 +36,7 @@ supported_games = [
   'compet-n',
   'cruise',
   'cutthroats',
+  'darkforces',
   'deadline',
   'descent1',
   'descent2',

@@ -34,6 +34,8 @@ class GOGGamesIconTask(PackagingTask):
         match self.game.shortname:
             case 'avp':
                 input_ico_filename = 'goggame-1207665883.ico'
+            case 'darkforces':
+                input_ico_filename = 'goggame-1421404433.ico'
             case 'serious-sam-tfe':
                 input_ico_filename = 'goggame-1207658876.ico'
             case 'serious-sam-tse':
