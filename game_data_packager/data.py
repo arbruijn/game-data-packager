@@ -69,7 +69,7 @@ class HashedFile:
     def from_concatenated_files(
         cls,
         name: str,
-        fs: list[BinaryIO],
+        fs: Iterable[BinaryIO],
         write_to: Optional[BinaryIO] = None,
         size: Optional[int] = None,
         progress: Optional[ProgressCallback] = None,
