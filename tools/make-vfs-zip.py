@@ -9,7 +9,8 @@ import subprocess
 import sys
 from contextlib import suppress
 
-def main(zipfile:str, *inputs:str) -> None:
+
+def main(zipfile: str, *inputs: str) -> None:
     os.environ['TZ'] = 'UTC'
 
     if 'SOURCE_DATE_EPOCH' in os.environ:
@@ -47,6 +48,7 @@ def main(zipfile:str, *inputs:str) -> None:
         check=True,
         input=b'\n'.join(sorted(files)) + b'\n',
     )
+
 
 if __name__ == '__main__':
     main(*sys.argv[1:])
