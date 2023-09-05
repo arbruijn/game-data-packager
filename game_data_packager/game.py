@@ -79,7 +79,7 @@ class GameData(object):
         self.packages: dict[str, Package] = {}
 
         # Subset of packages.values() with nonempty rip_cd
-        self.rip_cd_packages:set[Package] = set()
+        self.rip_cd_packages: set[Package] = set()
 
         # Number of CD the full game was sold on
         self.disks: Optional[int] = None

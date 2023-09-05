@@ -51,7 +51,9 @@ def parse_acf(path: str):
                 acf_struct['name'] = acf_struct['installdir']
             yield acf_struct
 
-STEAM_GAMES:Optional[list[tuple[int, str]]]
+
+STEAM_GAMES: Optional[list[tuple[int, str]]]
+
 
 def owned_steam_games(
     steam_id: Optional[str] = None,
@@ -213,7 +215,7 @@ def run_steam_meta_mode(args, games) -> None:
         # anyway
         args.compress = preserve
 
-    all_packages:set[str] = set()
+    all_packages: set[str] = set()
 
     for shortname in sorted(found_games):
         task = tasks[shortname]

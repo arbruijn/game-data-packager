@@ -87,7 +87,7 @@ class DoomGameData(GameData):
 
 
 class DoomPackage(Package):
-    main_wads: dict[str, dict[str,str]]
+    main_wads: dict[str, dict[str, str]]
 
     def __init__(self, binary, data) -> None:
         super(DoomPackage, self).__init__(binary, data)

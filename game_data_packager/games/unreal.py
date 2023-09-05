@@ -43,7 +43,7 @@ class UnrealTask(PackagingTask):
         assert system.startswith(destdir + '/'), (system, destdir)
         mkdir_p(system)
 
-        groups:tuple[tuple[str, str, str], ...]
+        groups: tuple[tuple[str, str, str], ...]
         with open(os.path.join(system, 'Manifest.ini'), 'w') as writer:
             if package.name == 'unreal-gold':
                 groups = (

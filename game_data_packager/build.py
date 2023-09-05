@@ -206,7 +206,7 @@ class PackagingTask(object):
         #        'id1/music/track02.ogg': '/usr/.../id1/music/track02.ogg',
         #     }
         # }
-        self.cd_tracks: dict[str, dict[str,str]] = {}
+        self.cd_tracks: dict[str, dict[str, str]] = {}
 
         # If true, be more verbose
         self.verbose: bool = False
@@ -498,7 +498,7 @@ class PackagingTask(object):
             '    sha1:   %s\n'
             '    sha256: %s\n'
         )
-        args:tuple[Any, ...]
+        args: tuple[Any, ...]
         args = (why, path, size, hashes.md5, hashes.sha1, hashes.sha256)
 
         candidates = [c for c in candidates if not c.unsuitable]
