@@ -14,7 +14,7 @@ import stat
 import subprocess
 import sys
 import yaml
-from typing import Optional, Type, Union
+from typing import (Optional, TextIO, Type, Union)
 
 SafeLoader: Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
 
@@ -103,7 +103,7 @@ def human_size(size: int) -> str:
     return '%.1f MiB' % (size / (MEBIBYTE))
 
 
-def copy_with_substitutions(from_: str, to, **kwargs) -> None:
+def copy_with_substitutions(from_: TextIO, to: TextIO, **kwargs) -> None:
     for line in from_:
         for k, v in kwargs.items():
             line = line.replace(k, v)
