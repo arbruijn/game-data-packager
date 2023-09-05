@@ -98,9 +98,13 @@ class PackagingSystem(metaclass=ABCMeta):
 
     def __init__(self, architecture: Optional[str] = None) -> None:
         # Always a dpkg architecture
-        self._architecture: Optional[str] = self.ARCH_ENCODE.get(
-            architecture, architecture,
-        )
+        self._architecture: Optional[str] = None
+
+        if architecture is not None:
+            self._architecture = self.ARCH_ENCODE.get(
+                architecture, architecture,
+            )
+
         # Always a set of dpkg architectures
         self._foreign_architectures: set[str] = set()
         # contexts to use when evaluating format- or distro-specific
