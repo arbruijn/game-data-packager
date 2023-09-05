@@ -18,17 +18,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
 
+
 class ZeroReader:
-    def __init__(self, total:int) -> None:
+    def __init__(self, total: int) -> None:
         self.done = 0
         self.total = total
 
-    def read(self, max_bytes:int) -> bytes:
+    def read(self, max_bytes: int) -> bytes:
         ret = min(max_bytes, self.total - self.done)
         self.total -= ret
         return b'\x00' * ret
 
+
 SIZE = 30 * 1024 * 1024
+
 
 class HashedFileTestCase(unittest.TestCase):
     def setUp(self) -> None:
@@ -93,37 +96,45 @@ class HashedFileTestCase(unittest.TestCase):
 
     def test_progress(self) -> None:
         print('', file=sys.stderr)
-        HashedFile.from_file('progress.bin', ZeroReader(SIZE),
-                size=SIZE,
-                progress=TerminalProgress(interval=0.1))
+        HashedFile.from_file('progress.bin',
+                             ZeroReader(SIZE),
+                             size=SIZE,
+                             progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
-        HashedFile.from_file('progress.bin', ZeroReader(SIZE),
-                progress=TerminalProgress(interval=0.1))
+        HashedFile.from_file('progress.bin',
+                             ZeroReader(SIZE),
+                             progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
 
-        HashedFile.from_file('progress.bin', ZeroReader(SIZE),
-                size=SIZE)
+        HashedFile.from_file('progress.bin',
+                             ZeroReader(SIZE),
+                             size=SIZE)
         HashedFile.from_file('progress.bin', ZeroReader(SIZE))
 
         print('', file=sys.stderr)
-        HashedFile.from_concatenated_files('concatenated.bin',
+        HashedFile.from_concatenated_files(
+                'concatenated.bin',
                 [ZeroReader(SIZE), ZeroReader(SIZE)],
                 size=2 * SIZE,
                 progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
-        HashedFile.from_concatenated_files('concatenated.bin',
+        HashedFile.from_concatenated_files(
+                'concatenated.bin',
                 [ZeroReader(SIZE), ZeroReader(SIZE)],
                 progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
 
-        HashedFile.from_concatenated_files('concatenated.bin',
+        HashedFile.from_concatenated_files(
+                'concatenated.bin',
                 [ZeroReader(SIZE), ZeroReader(SIZE)],
                 size=2 * SIZE)
-        HashedFile.from_concatenated_files('concatenated.bin',
+        HashedFile.from_concatenated_files(
+                'concatenated.bin',
                 [ZeroReader(SIZE), ZeroReader(SIZE)])
 
     def tearDown(self) -> None:
         pass
+
 
 if __name__ == '__main__':
     from gdp_test_common import main
