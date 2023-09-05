@@ -50,8 +50,9 @@ File=(Src=Help\\Hello.txt,Size=%d)\r
 \r
 ''' % (len(MANIFEST_INT), len(HELLO_TXT))).encode('ascii')
 
+
 def get_sample_umod() -> bytes:
-    def sized_string(b:bytes) -> bytes:
+    def sized_string(b: bytes) -> bytes:
         return bytes([len(b) + 1]) + b + b'\0'
 
     ret = []
@@ -80,7 +81,9 @@ def get_sample_umod() -> bytes:
         0xdeadbeef))        # checksum, not checked at the moment
     return b''.join(ret)
 
+
 SAMPLE_UMOD = get_sample_umod()
+
 
 class UmodTestCase(unittest.TestCase):
     def setUp(self) -> None:
@@ -110,6 +113,7 @@ class UmodTestCase(unittest.TestCase):
 
     def tearDown(self) -> None:
         del self.umod
+
 
 if __name__ == '__main__':
     from gdp_test_common import main
