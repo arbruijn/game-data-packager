@@ -101,6 +101,8 @@ class ArchPackaging(PackagingSystem):
             return None
         except subprocess.CalledProcessError:
             return None
+        else:
+            return None
 
     def install_packages(
         self,
