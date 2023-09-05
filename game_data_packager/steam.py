@@ -51,15 +51,17 @@ def parse_acf(path: str):
                 acf_struct['name'] = acf_struct['installdir']
             yield acf_struct
 
+STEAM_GAMES:Optional[list[tuple[int, str]]]
 
 def owned_steam_games(
     steam_id: Optional[str] = None,
 ) -> list[tuple[int, str]]:
+    global STEAM_GAMES
     if steam_id is None:
         steam_id = get_steam_id()
-    if owned_steam_games.STEAM_GAMES is not None:
-        return owned_steam_games.STEAM_GAMES
-    owned_steam_games.STEAM_GAMES = []
+    if STEAM_GAMES is not None:
+        return STEAM_GAMES
+    STEAM_GAMES = []
     if steam_id is None:
         return []
     url = "http://steamcommunity.com/profiles/" + steam_id + "/games?xml=1"
@@ -71,18 +73,21 @@ def owned_steam_games(
         tree.parse(html)
         games_xml = tree.iter('game')
         for game in games_xml:
-            appid = int(game.find('appID').text)
-            name = game.find('name').text
+            el = game.find('appID')
+            assert el
+            assert el.text
+            appid = int(el.text)
+            el = game.find('name')
+            assert el
+            assert el.text
+            name = el.text
             # print(appid, name)
-            owned_steam_games.STEAM_GAMES.append((appid, name))
+            STEAM_GAMES.append((appid, name))
     except urllib.error.URLError:
         # e="[Errno 111] Connection refused" but e.errno=None ?
         pass
 
-    return owned_steam_games.STEAM_GAMES
-
-
-owned_steam_games.STEAM_GAMES = None
+    return STEAM_GAMES
 
 
 def get_steam_id() -> Optional[str]:
@@ -208,7 +213,7 @@ def run_steam_meta_mode(args, games) -> None:
         # anyway
         args.compress = preserve
 
-    all_packages = set()
+    all_packages:set[str] = set()
 
     for shortname in sorted(found_games):
         task = tasks[shortname]
