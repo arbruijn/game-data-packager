@@ -17,6 +17,7 @@ except:
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+
 class DownloadSharewareTestCase(unittest.TestCase):
     '''
     Test some cherry picked games that:
@@ -26,7 +27,7 @@ class DownloadSharewareTestCase(unittest.TestCase):
       - archive recursion (zip in zip)
       - lha
       - id-shr-extract
-    - doom_commo.py plugin
+    - doom_common.py plugin
     - are not too big
     '''
 
@@ -48,12 +49,12 @@ class DownloadSharewareTestCase(unittest.TestCase):
 
             os.environ['GDP_MIRROR'] = 'file://' + self.downloads
 
-    def _test_one(self, game:str, files:list[str]) -> None:
+    def _test_one(self, game: str, files: list[str]) -> None:
         if self.downloads is not None:
             for filename in files:
                 if not os.path.exists(os.path.join(self.downloads, filename)):
                     self.skipTest('download {} into {}'.format(filename,
-                        self.downloads))
+                                  self.downloads))
 
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             if 'GDP_UNINSTALLED' in os.environ:
@@ -91,6 +92,7 @@ class DownloadSharewareTestCase(unittest.TestCase):
 
     def tearDown(self) -> None:
         pass
+
 
 if __name__ == '__main__':
     if 'DEB_BUILD_TIME_TESTS' in os.environ:
