@@ -775,15 +775,15 @@ class Template:
                 mode='r|',
                 fileobj=ctrl_process.stdout,
             ) as ctrl_tarfile:
-                for entry in ctrl_tarfile:
-                    name = entry.name
+                for ctrl_entry in ctrl_tarfile:
+                    name = ctrl_entry.name
                     if name == '.':
                         continue
 
                     if name.startswith('./'):
                         name = name[2:]
                     if name == 'control':
-                        reader = ctrl_tarfile.extractfile(entry)
+                        reader = ctrl_tarfile.extractfile(ctrl_entry)
                         control = Deb822(reader)
                         print('# data/%s.control.in' % control['package'])
                         version = control['version']
