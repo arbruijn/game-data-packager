@@ -466,17 +466,19 @@ class NoPackaging(PackagingSystem):
         game,
         destination: str,
         compress: bool = True,
-    ) -> None:
-        pass
+    ) -> str:
+        raise NotImplementedError
 
     def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
+        package = pr.package
+        assert package is not None, str(pr)
 
         if pr.version is not None:
-            return '%s (%s %s)' % (pr.package, pr.version_operator, pr.version)
+            return '%s (%s %s)' % (package, pr.version_operator, pr.version)
 
-        return pr.package
+        return package
 
 
 def get_packaging_system(format, distro=None, architecture=None):
