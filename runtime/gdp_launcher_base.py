@@ -16,7 +16,7 @@ import shutil
 import string
 import sys
 import traceback
-from typing import Optional, Union
+from typing import (Optional, Union, overload)
 
 from gdp_launcher_version import GAME_PACKAGE_VERSION
 
@@ -68,7 +68,11 @@ else:
     os_release.close()
 
 
-def expand(path: Optional[str], **kwargs: dict[str, str]) -> Optional[str]:
+@overload
+def expand(path: str, **kwargs: str) -> str: ...
+@overload
+def expand(path: None, **kwargs: str) -> None: ...
+def expand(path: Optional[str], **kwargs: str) -> Optional[str]:
     if path is None:
         return None
 
@@ -369,7 +373,7 @@ class Launcher:
     def set_id(self) -> None:
         pass
 
-    def expand(self, path: str, **kwargs: dict[str, str]) -> str:
+    def expand(self, path: str, **kwargs: str) -> str:
         expand_tokens = {}
         expand_tokens.update(self.expand_tokens)
         expand_tokens.update(kwargs)
