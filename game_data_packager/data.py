@@ -568,8 +568,8 @@ class FileGroup:
 
                     if name in files:
                         f = files[name]
-                        size = f.size
-                        md5 = f.md5
+                        size: Any = f.size
+                        md5: Any = f.md5
 
                         if f.ignorable:
                             if not include_ignorable:
