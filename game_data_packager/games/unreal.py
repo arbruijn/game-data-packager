@@ -6,6 +6,7 @@
 
 import logging
 import os
+from collections.abc import (Sequence)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
@@ -43,10 +44,9 @@ class UnrealTask(PackagingTask):
         assert system.startswith(destdir + '/'), (system, destdir)
         mkdir_p(system)
 
-        groups: tuple[tuple[str, str, str], ...]
         with open(os.path.join(system, 'Manifest.ini'), 'w') as writer:
             if package.name == 'unreal-gold':
-                groups = (
+                groups: Sequence[tuple[str, str, str]] = (
                     ('UnrealGold', package.name, package.version),
                     ('Unreal Gold', package.name, package.version),
                 )
