@@ -385,7 +385,7 @@ class DnfPackaging(RpmPackaging):
 
         return package in self.available
 
-    def available_version(self, package: str) -> Optional[list[str]]:
+    def available_version(self, package: str) -> Optional[str]:
         try:
             proc = subprocess.Popen(
                 ['dnf', 'list', package],
@@ -440,7 +440,7 @@ class ZypperPackaging(RpmPackaging):
                 return True
         return False
 
-    def available_version(self, package: str) -> Optional[list[str]]:
+    def available_version(self, package: str) -> Optional[str]:
         try:
             proc = subprocess.Popen(
                 ['zypper', 'info', package],

@@ -173,7 +173,7 @@ class PackagingSystem(metaclass=ABCMeta):
         raise NotImplementedError
 
     @abstractmethod
-    def available_version(self, package):
+    def available_version(self, package: str) -> Optional[str]:
         """Return the version number of the given package available in
         apt or equivalent, or raise an exception if unavailable.
         """
