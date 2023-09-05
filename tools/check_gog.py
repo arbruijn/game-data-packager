@@ -15,15 +15,17 @@ from debian.debian_support import Version
 from game_data_packager.game import load_games
 from game_data_packager.gog import GOG
 
-yaml_files:dict[str,str] = {}
+yaml_files: dict[str, str] = {}
 owned_files = []
 owned_games = GOG.owned_games()
 
-def decode_filename(archive:str) -> tuple[str,str,str]:
+
+def decode_filename(archive: str) -> tuple[str, str, str]:
     game = archive[len('setup_')::]
     game = game.rsplit('_', 1)[0].strip()
     version = archive.split('_')[-1][:-4:]
-    return(archive, game, version)
+    return (archive, game, version)
+
 
 print('# Reading data from YAML...')
 for name, game in load_games(
@@ -37,7 +39,7 @@ for name, game in load_games(
             is_removed = True
         elif 'url' in gog:
             has_tags = True
-    for filename,f in game.files.items():
+    for filename, f in game.files.items():
         if filename.startswith('setup_') and filename.endswith('.exe'):
             has_archive = True
             _, supported, version = decode_filename(filename)
@@ -48,7 +50,8 @@ for name, game in load_games(
                 yaml_files[supported] = version
     if has_tags != has_archive and not is_removed:
         owned = game.gog_download_name(package) in owned_games
-        print('GOG metadata not in sync for %s. (has_tags: %s, has_archive: %s, owned: %s)'
+        print(('GOG metadata not in sync for %s. '
+              + '(has_tags: %s, has_archive: %s, owned: %s)')
               % (name, has_tags, has_archive, owned))
 
 print('# Reading data from LGOGDOWNLOADER...')
