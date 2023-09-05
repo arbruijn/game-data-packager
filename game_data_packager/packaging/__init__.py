@@ -110,9 +110,9 @@ class PackagingSystem(metaclass=ABCMeta):
     def derives_from(self, context) -> bool:
         return context in self._contexts
 
-    def read_architecture(self) -> None:
+    def read_architecture(self) -> str:
         arch = os.uname()[4]
-        self._architecture = {
+        self._architecture = arch = {
             'armv7l': 'armhf',
             'armhfp': 'armhf',
             'aarch64': 'arm64',
@@ -120,6 +120,7 @@ class PackagingSystem(metaclass=ABCMeta):
             'i686': 'i386',
             'x86_64': 'amd64',
         }.get(arch, arch)
+        return arch
 
     def get_architecture(self, archs: str = '') -> str:
         '''
@@ -127,22 +128,23 @@ class PackagingSystem(metaclass=ABCMeta):
         a whitespace-separated string containing dpkg architectures.
         '''
 
-        if self._architecture is None:
-            self.read_architecture()
+        primary_arch = self._architecture
+        if primary_arch is None:
+            primary_arch = self.read_architecture()
 
         if archs:
             # In theory this should deal with wildcards like linux-any,
             # but it's unlikely to be relevant in practice.
-            archs = archs.split()
+            arch_seq = archs.split()
 
-            if self._architecture in archs or 'any' in archs:
-                return self._architecture
+            if primary_arch in arch_seq or 'any' in arch_seq:
+                return primary_arch
 
-            for arch in archs:
+            for arch in arch_seq:
                 if arch in self._foreign_architectures:
                     return arch
 
-        return self._architecture
+        return primary_arch
 
     def is_installed(self, package: str) -> bool:
         """Return boolean: is a package with the given name installed?"""

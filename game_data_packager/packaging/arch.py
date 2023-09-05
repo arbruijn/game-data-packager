@@ -47,14 +47,15 @@ class ArchPackaging(PackagingSystem):
         super(ArchPackaging, self).__init__(architecture=architecture)
         self._contexts = ('arch', 'generic')
 
-    def read_architecture(self) -> None:
-        super(ArchPackaging, self).read_architecture()
+    def read_architecture(self) -> str:
+        primary = super(ArchPackaging, self).read_architecture()
         # https://wiki.archlinux.org/index.php/Multilib
         if (
-            self._architecture == 'amd64'
+            primary == 'amd64'
             and os.path.exists('/usr/lib32/libc.so')
         ):
             self._foreign_architectures = set(['i386'])
+        return primary
 
     def is_installed(self, package: str) -> bool:
         try:

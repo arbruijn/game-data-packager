@@ -358,10 +358,13 @@ class DnfPackaging(RpmPackaging):
         super(DnfPackaging, self).__init__(distro, architecture)
         self.available = None
 
-    def read_architecture(self) -> None:
-        super(DnfPackaging, self).read_architecture()
-        if self._architecture == 'amd64':
+    def read_architecture(self) -> str:
+        primary = super(DnfPackaging, self).read_architecture()
+
+        if primary == 'amd64':
             self._foreign_architectures = set(['i386'])
+
+        return primary
 
     def is_available(self, package: str) -> bool:
         if self.available is None:

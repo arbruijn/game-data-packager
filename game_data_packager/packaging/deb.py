@@ -76,8 +76,8 @@ class DebPackaging(PackagingSystem):
         self.__available: Optional[set[str]] = None
         self._contexts = ('deb', 'generic')
 
-    def read_architecture(self) -> None:
-        self._architecture = check_output(
+    def read_architecture(self) -> str:
+        self._architecture = primary = check_output(
             ['dpkg', '--print-architecture']
         ).strip().decode('ascii')
         self._foreign_architectures = set(
@@ -85,6 +85,7 @@ class DebPackaging(PackagingSystem):
                 ['dpkg', '--print-foreign-architectures']
             ).strip().decode('ascii').split()
         )
+        return primary
 
     def is_installed(self, package: str) -> bool:
         # FIXME: this shouldn't be hard-coded
