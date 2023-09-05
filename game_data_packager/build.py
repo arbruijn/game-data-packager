@@ -8,8 +8,9 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterator
 from enum import Enum
-from typing import (Any, BinaryIO, Iterator, Optional)
+from typing import (Any, BinaryIO, Optional)
 import logging
 import os
 import shutil

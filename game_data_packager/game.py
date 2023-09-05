@@ -18,7 +18,8 @@ import random
 import re
 import sys
 import zipfile
-from typing import Any, Iterator, Optional, Union
+from collections.abc import Iterator
+from typing import (Any, Optional, Union)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)

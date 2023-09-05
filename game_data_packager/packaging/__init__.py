@@ -12,7 +12,8 @@ import importlib
 import os
 import string
 import typing
-from typing import (Iterator, Optional, Sequence, overload)
+from collections.abc import Iterator
+from typing import (Optional, Sequence, overload)
 
 from ..data import (Package)
 

@@ -15,7 +15,8 @@ import tarfile
 import tempfile
 import glob
 import zipfile
-from typing import Iterator, Optional
+from collections.abc import Iterator
+from typing import Optional
 
 import yaml
 try:

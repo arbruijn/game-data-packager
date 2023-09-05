@@ -9,7 +9,7 @@ import configparser
 import logging
 import os
 import subprocess
-from typing import Iterator
+from collections.abc import Iterator
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
