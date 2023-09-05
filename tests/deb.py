@@ -18,6 +18,7 @@ if 'GDP_UNINSTALLED' not in os.environ:
 from game_data_packager.data import (PackageRelation)
 from game_data_packager.packaging.deb import (DebPackaging)
 
+
 class DebTestCase(unittest.TestCase):
     def setUp(self) -> None:
         pass
@@ -25,7 +26,7 @@ class DebTestCase(unittest.TestCase):
     def test_rename_package(self) -> None:
         dp = DebPackaging()
 
-        def t(in_:str, out:str) -> None:
+        def t(in_: str, out: str) -> None:
             self.assertEqual(dp.rename_package(in_), out)
 
         # generic
@@ -44,8 +45,9 @@ class DebTestCase(unittest.TestCase):
     def test_relation(self) -> None:
         dp = DebPackaging()
 
-        def t(in_:list[Union[str,dict[str,str]]],
-              out:list[str]
+        def t(
+            in_: list[Union[str, dict[str, str]]],
+            out: list[str]
         ) -> None:
             self.assertEqual(
                     sorted(dp.format_relations(map(PackageRelation, in_))),
@@ -63,6 +65,7 @@ class DebTestCase(unittest.TestCase):
 
     def tearDown(self) -> None:
         pass
+
 
 if __name__ == '__main__':
     from gdp_test_common import main
