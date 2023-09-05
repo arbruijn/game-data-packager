@@ -14,6 +14,8 @@ from bs4 import BeautifulSoup
 
 from game_data_packager.game import load_games
 
+KEY = '22d200f8670dbdb3e253a90eee5098477c95c23d'
+
 games = {}
 print('# Reading data from YAML...')
 
@@ -22,7 +24,7 @@ for name, game in load_games(
 ).items():
     game.load_file_data()
     if game.wikibase != 'http://wiki.scummvm.org/index.php/':
-         continue
+        continue
     assert game.wiki, name
 
     gog_id = None
@@ -45,9 +47,9 @@ print('# Reading data from ScummVM wiki...')
 
 soup = BeautifulSoup(open("scummvm.html"), "html.parser")
 
-downloads:dict[str,dict[str,str]] = dict()
-for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
-    print('## ' +table.find_previous('span').text)
+downloads: dict[str, dict[str, str]] = dict()
+for table in soup.find_all('table', {'border': '1', 'width': '100%'}):
+    print('## ' + table.find_previous('span').text)
     for row in table.find_all('tr'):
         game = None
         for link in row.find_all('a'):
@@ -63,7 +65,7 @@ for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
                 downloads.setdefault(game, dict())
                 continue
 
-            m = re.search(r'http://gog.com/game/(.*?)\?pp\=22d200f8670dbdb3e253a90eee5098477c95c23d', url)
+            m = re.search(r'http://gog.com/game/(.*?)\?pp\=%s' % KEY, url)
             if m:
                 downloads[game]['gog'] = m.group(1)
                 continue
@@ -80,12 +82,11 @@ for table in soup.find_all('table', {'border':'1', 'width':'100%'}):
 print('# Join...')
 for game, shops in sorted(games.items()):
     shop = shops[0]
-    new_shop = downloads.get(game,dict()).get('gog')
+    new_shop = downloads.get(game, dict()).get('gog')
     if shop != new_shop:
         print("%-70s" % game, shop, new_shop)
 
     shop = shops[1]
-    new_shop = downloads.get(game,dict()).get('steam')
+    new_shop = downloads.get(game, dict()).get('steam')
     if shop != new_shop:
         print("%-70s" % game, shop, new_shop)
-
