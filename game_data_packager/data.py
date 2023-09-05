@@ -462,12 +462,21 @@ class PackageRelation:
             data = {}
 
             for context, specific in self.contextual.items():
-                data[context] = specific.to_data()
+                item = specific.to_data()
+                assert isinstance(item, str), item
+                data[context] = item
 
             return data
 
         if self.alternatives:
-            return ' | '.join([alt.to_data() for alt in self.alternatives])
+            items = []
+
+            for alt in self.alternatives:
+                item = alt.to_data()
+                assert isinstance(item, str), item
+                items.append(item)
+
+            return ' | '.join(items)
 
         return str(self)
 
