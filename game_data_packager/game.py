@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, Optional, Union)
+from typing import (Any, Optional, Union, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -1340,6 +1340,29 @@ def load_games(
 __load_game_counter = 0
 
 
+@overload
+def load_game(
+    progress: bool,
+    filename: str,
+    content: str,
+    name: Optional[str] = None,
+    yaml_file: None = None,
+) -> GameData:
+    ...
+
+
+@overload
+def load_game(
+    progress: bool,
+    filename: str,
+    content: None,
+    *,
+    name: Optional[str] = None,
+    yaml_file: str,
+) -> GameData:
+    ...
+
+
 def load_game(
     progress: bool,
     filename: str,
@@ -1364,8 +1387,10 @@ def load_game(
         if yaml_file is not None:
             data = load_yaml(open(yaml_file, encoding='utf-8'))
         elif filename.endswith('.yaml'):
+            assert content is not None, filename
             data = load_yaml(content)
         else:
+            assert content is not None, filename
             data = json.loads(content)
 
         plugin = data.get('plugin', name)
