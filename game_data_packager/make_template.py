@@ -418,9 +418,9 @@ class Template:
         parent_unpacker=None,
         size=None,
         unpack=False,
-        is_plain_file: bool=False,
+        is_plain_file: bool = False,
         opened=None,
-        ignorable: bool=False,
+        ignorable: bool = False,
     ) -> WantedFile:
         if out_name is None:
             out_name = path
@@ -535,7 +535,7 @@ class Template:
 
         return result
 
-    def add_template(self, template, name, lower:bool=False):
+    def add_template(self, template, name, lower: bool = False):
         template_game = load_game(
             False, template, None, name=name, yaml_file=template)
         template_game.load_file_data()
