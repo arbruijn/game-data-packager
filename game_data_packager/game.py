@@ -32,6 +32,17 @@ logger = logging.getLogger(__name__)
 
 MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
+MULTI_CD_DISCLAIMER = '''for multi-cd games, you'll first need to ensure that all the data
+is accessible simultaneously, e.g. copy data from CD1 to CD3 in /tmp/cd{1-3}
+and let CD4 *mounted* in the drive.\n
+It's important to first mkdir '/tmp/cd1 /tmp/cd2 /tmp/cd3' because for some
+games there are different files across the disks with the same name that
+would be overwriten.\n
+If /tmp/ is on a tmpfs and you don't have something like 16GB of RAM,
+you'll likely need to store the files somewhere else.\n
+The game can then be packaged this way:
+$ game-data-packager {game} /tmp/cd1 /tmp/cd2 /tmp/cd3 /media/cdrom0\n'''
+
 
 class GameData:
     def __init__(
@@ -306,6 +317,22 @@ class GameData:
     def edit_help_text(self) -> str:
         help_text = ''
 
+        class HelpEntry:
+            year: int = 1970
+
+            def __init__(
+                self,
+                game_type: int,
+                copyright: Optional[str],
+                name: str,
+                longname: str
+            ) -> None:
+                self.game_type = game_type
+                if copyright:
+                    self.year = int(copyright[2:6])
+                self.name = name
+                self.longname = longname
+
         if len(self.packages) > 1 or self.disks:
             help_text = '\npackages possible for this game:\n'
             help = []
@@ -321,27 +348,18 @@ class GameData:
                     'full': 2,
                     'expansion': 3,
                 }.get(package.type, 4)
-                help.append({
-                    'type': game_type,
-                    'year': package.copyright or self.copyright,
-                    'name': package.name,
-                    'longname': longname,
-                })
+                help.append(HelpEntry(game_type,
+                                      package.copyright or self.copyright,
+                                      package.name,
+                                      longname))
             for h in sorted(
-                help, key=lambda k: (k['type'], k['year'][2:6], k['name']),
+                help, key=lambda k: (k.game_type, k.year, k.name),
             ):
-                help_text += "  %-40s %s\n" % (h['name'], h['longname'])
+                help_text += "  %-40s %s\n" % (h.name, h.longname)
             if has_multi_cd and self.shortname != 'zork-inquisitor':
-                help_text += "\nWARNING: for multi-cd games, you'll first need to ensure that all the data\n"
-                help_text += "         is accessible simultaneously, e.g. copy data from CD1 to CD3 in /tmp/cd{1-3}\n"
-                help_text += "         and let CD4 *mounted* in the drive.\n\n"
-                help_text += "         It's important to first mkdir '/tmp/cd1 /tmp/cd2 /tmp/cd3' because for some\n"
-                help_text += "         games there are different files across the disks with the same name that\n"
-                help_text += "         would be overwriten.\n\n"
-                help_text += "         If /tmp/ is on a tmpfs and you don't have something like 16GB of RAM,\n"
-                help_text += "         you'll likely need to store the files somewhere else.\n\n"
-                help_text += "         The game can then be packaged this way:\n"
-                help_text += "         $ game-data-packager {game} /tmp/cd1 /tmp/cd2 /tmp/cd3 /media/cdrom0\n\n"
+                help_text += "\nWARNING: "
+                for line in MULTI_CD_DISCLAIMER.splitlines():
+                    help_text += '\n        '.join(line)
 
         if self.help_text:
             help_text += '\n' + self.help_text
@@ -1254,7 +1272,7 @@ class GameData:
         return Package(binary, data)
 
     def gog_download_name(self, package: Package) -> Optional[str]:
-        if package.gog == False:
+        if package.gog is False:
             return None
         gog = package.gog or self.gog
         if 'removed' in gog:
@@ -1412,6 +1430,6 @@ def load_game(
             game.yaml_file = yaml_file
 
         return game
-    except:
+    except Exception:
         print('Error loading %s:\n' % filename)
         raise
