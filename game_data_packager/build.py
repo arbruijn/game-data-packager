@@ -488,9 +488,11 @@ class PackagingTask(object):
                     ['dpkg-deb', '--fsys-tarfile', path],
                     stdout=subprocess.PIPE
                 ) as fsys_process:
+                    stdout = fsys_process.stdout
+                    assert stdout is not None
                     with TarUnpacker(
                         path + '//data.tar.*',
-                        reader=fsys_process.stdout,
+                        reader=stdout,
                         compression='',
                     ) as tar:
                         self.consider_stream(path, tar)
