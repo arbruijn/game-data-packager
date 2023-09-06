@@ -15,8 +15,8 @@ if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
     sys.path.insert(0, '/usr/share/games/game-data-packager')
 
-from game_data_packager.data import (PackageRelation)
-from game_data_packager.packaging.deb import (DebPackaging)
+from game_data_packager.data import (PackageRelation)  # noqa: E402
+from game_data_packager.packaging.deb import (DebPackaging)  # noqa: E402
 
 
 class DebTestCase(unittest.TestCase):

@@ -15,8 +15,8 @@ if 'GDP_UNINSTALLED' not in os.environ:
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from game_data_packager.command_line import (TerminalProgress)
-from game_data_packager.data import (HashedFile)
+from game_data_packager.command_line import (TerminalProgress)  # noqa: E402
+from game_data_packager.data import (HashedFile)  # noqa: E402
 
 
 class ZeroReader:

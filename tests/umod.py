@@ -16,7 +16,7 @@ if 'GDP_UNINSTALLED' not in os.environ:
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from game_data_packager.unpack.umod import Umod
+from game_data_packager.unpack.umod import Umod  # noqa: E402
 
 HELLO_TXT = b'Hello, world!\n'
 
@@ -93,19 +93,19 @@ class UmodTestCase(unittest.TestCase):
         self.assertEqual(self.umod.product, 'ExampleMod')
         self.assertEqual(self.umod.version, '100')
         self.assertEqual(sorted(self.umod.requirements.keys()),
-                ['DebianRequirement'])
+                         ['DebianRequirement'])
         self.assertEqual([s.name for s in self.umod.sections],
-                ['DebianRequirement', 'SetupGroup', 'HelpGroup'])
+                         ['DebianRequirement', 'SetupGroup', 'HelpGroup'])
         self.assertEqual(sorted(self.umod.groups.keys()),
-                ['HelpGroup', 'SetupGroup'])
+                         ['HelpGroup', 'SetupGroup'])
         self.assertEqual(self.umod.entry_order,
-                ['System/Manifest.ini', 'System/Manifest.int',
-                    'Help/Hello.txt'])
+                         ['System/Manifest.ini', 'System/Manifest.int',
+                          'Help/Hello.txt'])
         self.assertEqual(sorted(self.umod.entries.keys()),
-                ['Help/Hello.txt', 'System/Manifest.ini',
-                    'System/Manifest.int'])
+                         ['Help/Hello.txt', 'System/Manifest.ini',
+                          'System/Manifest.int'])
         self.assertEqual(list(self.umod.unparsed),
-                [('SrcPath', 'C:\\temp')])
+                         [('SrcPath', 'C:\\temp')])
 
         with self.umod.open('Help/Hello.txt') as hello:
             self.assertEqual(hello.read(5), HELLO_TXT[:5])
