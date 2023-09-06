@@ -8,7 +8,7 @@ genre: Horror
 help_text: |
   When packaging from the original CD's,
   please follow the CD-ripping instruction at ScummVM wiki:
-  
+
   http://wiki.scummvm.org/index.php/The_7th_Guest#Audio_Tracks
 
 packages:

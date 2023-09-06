@@ -25,7 +25,7 @@ packages:
     install:
     - descent.hog?demo
     - descent.pig?demo
-    optional: 
+    optional:
     - d1xr-hires.dxa
     doc:
     - readme.txt?demo

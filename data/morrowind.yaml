@@ -591,14 +591,14 @@ groups:
       2816      a1437a696689a594fd148fb89ef5e168 Textures/Tx_metal_strip_02.dds?tribunal
       43832     7df93620f60b1bbcf3192cec981d9e28 Textures/tx_rough_stone_wall.dds?tribunal
       4565686   a4af4712efd0a184c2a91305f5fde672 Tribunal.esm?bloodmoon_goty
-      
+
       # English readme file variations that may or may not be useless
       4267      6a506601f7cd1bbe7f0656d9386fbedd readme.txt?en_1.0
       18247     fe9230ab070ae174be85685f38b84722 readme.txt?en_1.2
 
       # Extra GOTY video not in original release
       4952396   5d4d7add6ea22b3de7d537bec835e1ad Video/mw_menu.bik?en
-      
+
   Morrowind French licenses:
     license: true
     group_members: |

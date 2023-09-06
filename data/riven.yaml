@@ -80,7 +80,7 @@ groups:
   common assets:
     group_members: |
       569678    9658363d21012c757ed8ef5412c4f363 a_Sounds.mhk
-  
+
   cd assets:
     group_members: |
       10148976  d6450e937791232c201ab933451815b2 a_Data.mhk?cd

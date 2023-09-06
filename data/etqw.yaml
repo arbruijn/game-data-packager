@@ -247,7 +247,7 @@ groups:
     99        629a60187f7321794d0ec5f16fa12916 etqw-rthread
     76348     599ce56453a560a3729a1e024030454d etqw_icon.png
 
-  patch 1.4 to 1.5 - optional: |  
+  patch 1.4 to 1.5 - optional: |
     353       47d3a0077de4c8e0fd1496a7b21d1162 base/match.cfg
     296       632387083336134d48fa338463a896da base/public.cfg
     1783      1d60ce32b4cbfadfc1244ee5e08ce15d base/bots/botnames.dat

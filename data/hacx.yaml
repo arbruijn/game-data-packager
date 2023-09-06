@@ -33,7 +33,7 @@ files:
     provides:
     - hacx.wad
     - hacx.txt
-  
+
   hacx.wad?1.1:
     unsuitable: HacX 1.2 is required
   hacx.wad?1.0:

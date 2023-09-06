@@ -62,7 +62,7 @@ files:
   reference_card.pdf:
     alternatives:
     - KQ6_ref_Card.pdf?steam
-    install_as: reference_card.pdf 
+    install_as: reference_card.pdf
 
 groups:
   default: |

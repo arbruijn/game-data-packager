@@ -73,7 +73,7 @@ files:
     - test sounds
     - manual.pdf
     - license.txt
-    
+
 groups:
  assets cd 1: |
   8075      045b9a6ce29d1dee2bb8319073c0fa1d nemesis.str
@@ -96,7 +96,7 @@ groups:
   6059452   5a2428efef76e026018f357db94801ca znemmx/th00h1tc.raw
   313855    90c072181c9a70b61b2c869716b01bdf znemmx/thmmq2nc.raw
   9379760   ecf17f61e19e6fe162d2e52dd5bb38d7 znemmx/v000h1tc.raw
-  
+
   12253758  d04de2a6601859194b653d5374cf6597 data1/zassets/a000h1tc.src
   9608280   be4293c2f384d7d8f366d388e972a87c data1/zassets/c000h1tc.src
   7931840   8677a8f1a8c13aab81c8de915249004b data1/zassets/e000h1tc.src

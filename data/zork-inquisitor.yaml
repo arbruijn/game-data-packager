@@ -46,7 +46,7 @@ help_text: |
 
 packages:
   zork-grand-inquisitor-data:
-    engine: scummvm (>= 1.8.0)    
+    engine: scummvm (>= 1.8.0)
     gameid: zgi-win
     depends:
       - deb: fonts-liberation
