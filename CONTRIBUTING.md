@@ -20,7 +20,7 @@ Please follow [PEP8](https://www.python.org/dev/peps/pep-0008/) for new code.
 
 After Ubuntu 24.04 is released, we can start using Python 3.11 features:
 
-* `Self` type: https://realpython.com/python-type-self/
+* `Self` type: <https://realpython.com/python-type-self/>
 
 ## Checking typing annotations
 
