@@ -358,7 +358,7 @@ class DnfPackaging(RpmPackaging):
         architecture: Optional[str] = None,
     ) -> None:
         super(DnfPackaging, self).__init__(distro, architecture)
-        self.available:Optional[set[str]] = None
+        self.available: Optional[set[str]] = None
 
     def read_architecture(self) -> str:
         primary = super(DnfPackaging, self).read_architecture()
@@ -379,7 +379,7 @@ class DnfPackaging(RpmPackaging):
                 )
             except FileNotFoundError:
                 return False
-            cache:set[str] = set()
+            cache: set[str] = set()
             stdout = proc.stdout
             assert stdout is not None
             for line in stdout:
