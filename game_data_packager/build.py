@@ -1049,7 +1049,7 @@ class PackagingTask:
         # 103M /var/www/html/ETQW-client-1.4-1.5-update.x86.run
         # 531M /var/www/html/ETQW-client-1.5-full.x86.run
         if len(providers) > 1:
-            sizes = dict()
+            sizes: dict[str, int] = dict()
             for provider_name in providers:
                 sizes[provider_name] = self.game.files[provider_name].size or 0
             providers = sorted(sizes, key=sizes.get)
@@ -1589,6 +1589,8 @@ class PackagingTask:
                     'game-data-packager.\n' % package.name)
 
             licenses = set()
+            assert package.install_files is not None
+            assert package.optional_files is not None
             for f in (package.install_files | package.optional_files):
                 if self.file_status[f.name] is not FillResult.COMPLETE:
                     continue
@@ -1721,6 +1723,8 @@ class PackagingTask:
         self.__fill_docs(per_package_state, pkgdocdir)
         package_arch = self.package_architectures.get(package.name, 'all')
 
+        assert package.install_files is not None
+        assert package.optional_files is not None
         for wanted in (package.install_files | package.optional_files):
             if (
                 wanted.architecture != 'all'
@@ -1754,6 +1758,7 @@ class PackagingTask:
                     raise AssertionError(
                         'we already checked that %s exists' % (wanted.name),
                     )
+            assert md5
 
             # cp it into place
             with TemporaryUmask(0o22):
