@@ -358,8 +358,8 @@ class GameData:
                 help_text += "  %-40s %s\n" % (h.name, h.longname)
             if has_multi_cd and self.shortname != 'zork-inquisitor':
                 help_text += "\nWARNING: "
-                for line in MULTI_CD_DISCLAIMER.splitlines():
-                    help_text += '\n        '.join(line)
+                for line in MULTI_CD_DISCLAIMER:
+                    help_text += '\n         '.join(line)
 
         if self.help_text:
             help_text += '\n' + self.help_text
