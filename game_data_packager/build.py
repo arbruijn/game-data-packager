@@ -2302,7 +2302,7 @@ class PackagingTask:
         search: bool = True,
         log_immediately: bool = True,
         everything: bool = False,
-        requested_packages: tuple[str] = (),
+        requested_packages: set[str] = set(),
     ):
         if packages is None:
             packages = self.game.packages.values()
