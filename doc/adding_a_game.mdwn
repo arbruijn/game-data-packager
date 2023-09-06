@@ -130,9 +130,9 @@ to mapping:
   in this package. The default is to use the top-level `longname`,
   with appending ` (demo)` appended for packages with a `demo_for` tag.
 * `copyright`: string: the copyright string, if it differs from top-level
-* `demo_for`: this reference the full game included in same YAML file  
+* `demo_for`: this reference the full game included in same YAML file
   `expansion_for`: this reference the matching full game included
-  in the same YAML file.  
+  in the same YAML file.
   Full games are what you expect.
   Demos are cut-down versions of a full game,
   typically advertised as demo or shareware, which can be installed
