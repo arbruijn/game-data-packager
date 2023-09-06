@@ -426,7 +426,7 @@ class ZipUnpacker(WrapperUnpacker):
         return isinstance(entry, ZipEntry)
 
     def _wrap_entry(self, entry):
-        return ZipEntry(self)
+        return ZipEntry(entry)
 
     @property
     def format(self) -> str:
