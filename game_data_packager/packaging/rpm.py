@@ -358,7 +358,7 @@ class DnfPackaging(RpmPackaging):
         architecture: Optional[str] = None,
     ) -> None:
         super(DnfPackaging, self).__init__(distro, architecture)
-        self.available = None
+        self.available:Optional[set[str]] = None
 
     def read_architecture(self) -> str:
         primary = super(DnfPackaging, self).read_architecture()
@@ -379,8 +379,10 @@ class DnfPackaging(RpmPackaging):
                 )
             except FileNotFoundError:
                 return False
-            cache = set()
-            for line in proc.stdout:
+            cache:set[str] = set()
+            stdout = proc.stdout
+            assert stdout is not None
+            for line in stdout:
                 if '.' in line:
                     cache.add(line.split('.')[0])
             self.available = cache
@@ -398,7 +400,9 @@ class DnfPackaging(RpmPackaging):
         except FileNotFoundError:
             return None
         # keep only last line
-        for line in proc.stdout:
+        stdout = proc.stdout
+        assert stdout is not None
+        for line in stdout:
             pass
         return line.split()[1]
 
@@ -438,7 +442,9 @@ class ZypperPackaging(RpmPackaging):
             )
         except FileNotFoundError:
             return False
-        for line in proc.stdout:
+        stdout = proc.stdout
+        assert stdout is not None
+        for line in stdout:
             if line.startswith('Version:'):
                 return True
         return False
@@ -453,7 +459,9 @@ class ZypperPackaging(RpmPackaging):
             )
         except FileNotFoundError:
             return None
-        for line in proc.stdout:
+        stdout = proc.stdout
+        assert stdout is not None
+        for line in stdout:
             if line.startswith('Version:'):
                 return line.split(':', maxsplit=1)[1]
 
