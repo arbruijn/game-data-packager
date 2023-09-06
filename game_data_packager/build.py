@@ -218,12 +218,23 @@ class PackagingTask(object):
         # Factory for a progress report (or None).
         self.progress_factory = lambda info=None: None
 
-        self.downloader = None
+        self._downloader: Optional[Downloader] = None
         self.game.load_file_data()
 
         # Map from package that is not Architecture: all to dpkg architecture
         # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
         self.package_architectures: dict[str, str] = {}
+
+    @property
+    def downloader(self) -> Downloader:
+        ret = self._downloader
+
+        if ret is None:
+            self._downloader = ret = Downloader(
+                progress_factory=self.progress_factory,
+            )
+
+        return ret
 
     def __del__(self) -> None:
         self.__exit__(None, None, None)
@@ -1006,10 +1017,6 @@ class PackagingTask(object):
             self.file_status[wanted.name] = FillResult.DOWNLOAD_NEEDED
 
             if download:
-                if self.downloader is None:
-                    self.downloader = Downloader(
-                        progress_factory=self.progress_factory)
-
                 if self.save_downloads is not None:
                     dest = self.save_downloads
                 else:
