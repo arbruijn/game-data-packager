@@ -345,6 +345,7 @@ class PackagingTask(object):
             return True
 
         self._log_not_any_of(path, size, hashes, found, candidates)
+        return False
 
     def consider_file(
         self,
