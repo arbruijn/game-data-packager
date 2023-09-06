@@ -967,7 +967,9 @@ def do_one_exec(pgm: list[str], lower: bool) -> None:
         used = set()
         missing = set()
         while proc.poll() is None:
-            line = proc.stderr.readline().strip()
+            stderr = proc.stderr
+            assert stderr is not None
+            line = stderr.readline().strip()
             if not line.startswith('open('):
                 continue
             file = line.split('"')[1]
@@ -1107,10 +1109,3 @@ def main(args, games) -> None:
             template.add_archive(arg, lower=args.lower, unpack=True)
 
     template.print_yaml()
-
-
-if __name__ == '__main__':
-    try:
-        main()
-    except BrokenPipeError:
-        pass

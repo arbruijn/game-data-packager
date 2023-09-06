@@ -235,8 +235,8 @@ class WantedFile(HashedFile):
         self._provides: set[str] = set()
         self.provides_files: set['WantedFile'] = set()
         self._size: Optional[int] = None
-        self.unpack = None
-        self.unsuitable = None
+        self.unpack:Optional[dict[str, str]] = None
+        self.unsuitable:Optional[str] = None
 
     def apply_group_attributes(self, attributes: dict[str, Any]) -> None:
         for k, v in attributes.items():
