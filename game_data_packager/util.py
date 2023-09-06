@@ -43,7 +43,7 @@ AGENT = (
 )
 
 
-class TemporaryUmask(object):
+class TemporaryUmask:
     """Context manager to set the umask. Not thread-safe.
 
     Use like this::

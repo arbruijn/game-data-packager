@@ -128,7 +128,7 @@ if os.path.islink('/etc/alternatives/doom'):
 
     proc = subprocess.check_output(
         ['update-alternatives', '--list', 'doom'],
-        universal_newlines=True,
+        text=True,
     )
     for alternative in proc.splitlines():
         if alternative not in alternatives:

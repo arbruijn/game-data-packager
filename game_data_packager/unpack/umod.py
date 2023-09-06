@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 MAX_LINE_LENGTH = 1024
 
 
-class UmodSection(object):
+class UmodSection:
     """Base class for [Sections] in a umod's manifest."""
 
     def __init__(self, name: str) -> None:

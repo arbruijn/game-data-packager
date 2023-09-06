@@ -594,7 +594,7 @@ class FileGroup:
         return ret
 
 
-class Package(object):
+class Package:
     def __init__(self, name: str, data: dict[str, Any]) -> None:
         # The name of the binary package
         self.name = name

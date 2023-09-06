@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
 
-class GameData(object):
+class GameData:
     def __init__(
         self,
         shortname: str,

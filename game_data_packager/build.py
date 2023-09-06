@@ -153,7 +153,7 @@ def iter_fat_mounts(folder: str) -> Iterator[str]:
                     yield path
 
 
-class PackagingTask(object):
+class PackagingTask:
     def __init__(
         self,
         game,

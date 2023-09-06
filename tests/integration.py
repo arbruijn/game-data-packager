@@ -211,7 +211,7 @@ class IntegrationTestCase(unittest.TestCase):
 
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', doc_deb],
-                    universal_newlines=True,
+                    text=True,
                 )
                 self.assertIn(
                     './usr/share/doc/gdptest-doc/\n', contents)
@@ -226,7 +226,7 @@ class IntegrationTestCase(unittest.TestCase):
 
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', vga_deb],
-                    universal_newlines=True,
+                    text=True,
                 )
                 self.assertIn(
                     './usr/share/applications/gdptest6-data.desktop\n',
@@ -247,7 +247,7 @@ class IntegrationTestCase(unittest.TestCase):
 
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', svga_deb],
-                    universal_newlines=True,
+                    text=True,
                 )
                 self.assertIn(
                     './usr/share/applications/gdptest6-svga-data.desktop\n',
@@ -275,7 +275,7 @@ class IntegrationTestCase(unittest.TestCase):
                     check=False,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
-                    universal_newlines=True,
+                    text=True,
                 )
 
                 for line in completed.stderr.splitlines(keepends=True):

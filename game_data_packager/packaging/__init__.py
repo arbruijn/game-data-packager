@@ -29,7 +29,7 @@ class RecursiveExpansionMap(dict):
         return string.Template(v).substitute(self)
 
 
-class PerPackageState(object):
+class PerPackageState:
     def __init__(
         self,
         package: Package,
