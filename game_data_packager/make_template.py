@@ -956,7 +956,7 @@ class Template:
         print('\n...')
 
 
-def do_one_exec(pgm: str, lower: bool) -> None:
+def do_one_exec(pgm: list[str], lower: bool) -> None:
     print('running:', pgm)
     with subprocess.Popen(
         ['strace', '-e', 'open', '-s', '100'] + pgm,
