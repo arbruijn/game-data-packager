@@ -161,7 +161,7 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         try:
             self.available_version(package)
-        except:
+        except Exception:
             return False
         else:
             return True
@@ -240,8 +240,6 @@ class PackagingSystem(metaclass=ABCMeta):
                     pkglicensedir=self._get_pkglicensedir(package),
                     prefix=self.PREFIX,
                     **kwargs))
-
-        return template
 
     def _get_pkgdocdir(self, package: str) -> str:
         return '/'.join((self.DOCDIR, package))
