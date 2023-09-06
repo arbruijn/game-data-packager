@@ -119,5 +119,6 @@ foreach t : [
       'network',
       'slow',
     ],
+    timeout : 60,
   )
 endforeach
