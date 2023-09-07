@@ -23,8 +23,8 @@ try:
 except ImportError:
     from yaml import SafeLoader
 
-from .paths import DATADIR
-from .version import (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE)
+from .paths import DATADIR  # noqa: E402
+from .version import (GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE)  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +86,7 @@ def which(exe: str) -> Optional[str]:
         try:
             abspath = os.path.join(path, exe)
             statbuf = os.stat(abspath)
-        except:
+        except Exception:
             continue
         if stat.S_IMODE(statbuf.st_mode) & 0o111:
             return abspath
