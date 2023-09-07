@@ -11,6 +11,7 @@ import logging
 import os
 import subprocess
 import time
+from collections.abc import (Iterable)
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -83,7 +84,7 @@ class RpmPackaging(PackagingSystem):
 
     def install_packages(
         self,
-        rpms,
+        rpms: Iterable[str],
         method: Optional[str] = None,
         gain_root: str = 'su',
         force: bool = False,
@@ -549,7 +550,7 @@ def _get_distro() -> str:
 
         if maybe.is_available('rpm'):
             return 'fedora'
-    except:
+    except Exception:
         pass
 
     try:
@@ -557,7 +558,7 @@ def _get_distro() -> str:
 
         if maybe.is_available('rpm'):
             return 'suse'
-    except:
+    except Exception:
         pass
 
     return 'generic'

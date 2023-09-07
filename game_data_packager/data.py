@@ -10,8 +10,9 @@ from __future__ import annotations
 import hashlib
 import io
 import yaml
+from collections.abc import (Iterable)
 from types import TracebackType
-from typing import (Any, BinaryIO, Iterable, Optional, Union)
+from typing import (Any, BinaryIO, Optional, Union)
 
 from .version import (GAME_PACKAGE_VERSION)
 

@@ -4,13 +4,16 @@
 # Copyright © 2015 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import glob
 import logging
 import os
 import tempfile
 import xml.etree.ElementTree
 import urllib.request
-from typing import Optional
+from collections.abc import (Iterator)
+from typing import (Optional, TYPE_CHECKING)
 
 from .build import (
     BinaryExecutablesNotAllowed,
@@ -25,10 +28,14 @@ from .util import (
     rm_rf,
 )
 
+if TYPE_CHECKING:
+    import argparse
+    from .game import GameData
+
 logger = logging.getLogger(__name__)
 
 
-def parse_acf(path: str):
+def parse_acf(path: str) -> Iterator[dict[str, str]]:
     for manifest in glob.glob(path + '/*.acf'):
         with open(manifest) as data:
             # the .acf files are not really JSON files
@@ -52,7 +59,7 @@ def parse_acf(path: str):
             yield acf_struct
 
 
-STEAM_GAMES: Optional[list[tuple[int, str]]]
+STEAM_GAMES: Optional[list[tuple[int, str]]] = None
 
 
 def owned_steam_games(
@@ -115,7 +122,28 @@ def get_steam_account() -> Optional[str]:
     return None
 
 
-def run_steam_meta_mode(args, games) -> None:
+class FoundPackage:
+    def __init__(
+        self,
+        game: str,
+        game_type: int,
+        package: str,
+        installed: bool,
+        longname: str,
+        paths: list[str],
+    ) -> None:
+        self.game = game
+        self.game_type = type
+        self.package = package
+        self.installed = installed
+        self.longname = longname
+        self.paths = paths
+
+
+def run_steam_meta_mode(
+    args: argparse.Namespace,
+    games: dict[str, GameData]
+) -> None:
     logger.info(
         'Visit our community page: '
         'https://steamcommunity.com/groups/debian_gdp#curation',
@@ -166,14 +194,14 @@ def run_steam_meta_mode(args, games) -> None:
 
             if game not in found_games:
                 found_games.append(game)
-            found_packages.append({
-                'game': game,
-                'type': 1 if package.type == 'full' else 2,
-                'package': package.name,
-                'installed': installed,
-                'longname': package.longname or gamedata.longname,
-                'paths': paths,
-            })
+            found_packages.append(FoundPackage(
+                game,
+                1 if package.type == 'full' else 2,
+                package.name,
+                installed,
+                package.longname or gamedata.longname,
+                paths
+            ))
     if not found_games:
         logger.error('No Steam games found')
         return
@@ -182,23 +210,23 @@ def run_steam_meta_mode(args, games) -> None:
     print('-' * 70 + '\n')
     found_packages = sorted(
         found_packages,
-        key=lambda k: (k['game'], k['type'], k['longname']),
+        key=lambda k: (k.game, k.game_type, k.longname),
     )
     for g in sorted(found_games):
         print(g)
         for p in found_packages:
-            if p['game'] != g:
+            if p.game != g:
                 continue
             print(
                 '[%s] %-42s    %s' % (
-                    'x' if p['installed'] else ' ',
-                    p['package'],
-                    ascii_safe(p['longname'])
+                    'x' if p.installed else ' ',
+                    p.package,
+                    ascii_safe(p.longname)
                 )
             )
-            for path in p['paths']:
+            for path in p.paths:
                 print(path)
-            if not p['paths']:
+            if not p.paths:
                 print('<game owned but not installed/found>')
         print()
 
@@ -229,9 +257,9 @@ def run_steam_meta_mode(args, games) -> None:
             continue
 
         todo = list()
-        for packages in found_packages:
-            if packages['game'] == shortname and packages['paths']:
-                todo.append(task.game.packages[packages['package']])
+        for found_package in found_packages:
+            if found_package.game == shortname and found_package.paths:
+                todo.append(task.game.packages[found_package.package])
 
         if not todo:
             continue

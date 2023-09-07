@@ -329,7 +329,7 @@ class GameData:
             ) -> None:
                 self.game_type = game_type
                 if copyright:
-                    self.year = int(copyright.split()[1])
+                    self.year = int(copyright.split()[1][0:4])
                 self.name = name
                 self.longname = longname
 

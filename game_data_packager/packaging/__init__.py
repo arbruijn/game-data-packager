@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 import typing
-from collections.abc import Iterator
+from collections.abc import (Iterable, Iterator)
 from typing import (Optional, Sequence, overload)
 
 from ..data import (Package)
@@ -183,7 +183,7 @@ class PackagingSystem(metaclass=ABCMeta):
     @abstractmethod
     def install_packages(
         self,
-        packages: list[str],
+        packages: Iterable[str],
         method: Optional[str] = None,
         gain_root: str = 'su',
         force: bool = False,
@@ -488,7 +488,7 @@ def get_packaging_system(format, distro=None, architecture=None):
     )
 
 
-def get_native_packaging_system():
+def get_native_packaging_system() -> PackagingSystem:
     # lazy import when actually needed
     from ..version import (FORMAT, DISTRO)
     return get_packaging_system(FORMAT, DISTRO)

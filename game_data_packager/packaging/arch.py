@@ -9,6 +9,7 @@ import logging
 import os
 import subprocess
 import time
+from collections.abc import (Iterable)
 from typing import Optional
 
 from . import (PackagingSystem)
@@ -106,7 +107,7 @@ class ArchPackaging(PackagingSystem):
 
     def install_packages(
         self,
-        packages,
+        packages: Iterable[str],
         method: Optional[str] = None,
         gain_root: str = 'su',
         force: bool = False,

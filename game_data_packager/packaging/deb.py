@@ -12,6 +12,7 @@ import os
 import stat
 import subprocess
 import typing
+from collections.abc import (Iterable)
 from typing import Optional
 
 if typing.TYPE_CHECKING:
@@ -199,7 +200,7 @@ class DebPackaging(PackagingSystem):
 
     def install_packages(
         self,
-        debs,
+        debs: Iterable[str],
         method: Optional[str] = 'apt',
         gain_root: str = 'su',
         force: bool = False,
