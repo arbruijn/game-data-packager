@@ -480,7 +480,11 @@ class NoPackaging(PackagingSystem):
         return package
 
 
-def get_packaging_system(format, distro=None, architecture=None):
+def get_packaging_system(
+    format: str,
+    distro: Optional[str] = None,
+    architecture: Optional[str] = None
+) -> PackagingSystem:
     mod = 'game_data_packager.packaging.{}'.format(format)
     return importlib.import_module(mod).get_packaging_system(
         distro,

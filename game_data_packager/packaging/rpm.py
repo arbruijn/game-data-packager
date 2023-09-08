@@ -12,10 +12,12 @@ import os
 import subprocess
 import time
 from collections.abc import (Iterable)
-from typing import Optional, TYPE_CHECKING
+from typing import (Optional, Union, TYPE_CHECKING)
 
 if TYPE_CHECKING:
-    from ..data import PackageRelation
+    from . import (PerPackageState)
+    from ..data import (Package, PackageRelation)
+    from ..game import (GameData)
 
 from . import (PackagingSystem)
 from ..util import (
@@ -63,22 +65,26 @@ class RpmPackaging(PackagingSystem):
         except FileNotFoundError:
             return False
 
-    def current_version(self, package):
+    def current_version(self, package: str) -> Optional[str]:
         try:
-            return check_output(
+            v = check_output(
                 ['rpm', '-q', '--qf', '%{VERSION}', package],
                 text=True,
             )
+            assert type(v) is str
+            return v
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
+            return None
+        else:
             return None
 
     def is_available(self, package: str) -> bool:
         # assume no apt-like system in this base class
         return self.is_installed(package)
 
-    def available_version(self, package):
+    def available_version(self, package: str) -> Optional[str]:
         # assume no apt-like system in this base class
         return self.current_version(package)
 
@@ -127,11 +133,11 @@ class RpmPackaging(PackagingSystem):
 
     def __fill_dest_dir_rpm(
         self,
-        game,
-        package,
+        game: GameData,
+        package: Package,
         workdir: str,
         destdir: str,
-        compress: bool,
+        compress: Union[bool, list[str]],
         architecture: str,
         release: str,
     ) -> str:
@@ -270,8 +276,8 @@ class RpmPackaging(PackagingSystem):
 
     def build_package(
         self,
-        per_package_state,
-        game,
+        per_package_state: PerPackageState,
+        game: GameData,
         destination: str,
         compress: bool = True,
     ) -> str:
@@ -409,7 +415,7 @@ class DnfPackaging(RpmPackaging):
 
     def install_packages(
         self,
-        rpms,
+        rpms: Iterable[str],
         method: Optional[str] = 'dnf',
         gain_root: str = 'su',
         force: bool = False,
@@ -430,7 +436,11 @@ class ZypperPackaging(RpmPackaging):
         'unrar-nonfree': 'unrar',
     }
 
-    def __init__(self, distro='suse', architecture=None):
+    def __init__(
+        self,
+        distro: str = 'suse',
+        architecture: Optional[str] = None
+    ) -> None:
         super(ZypperPackaging, self).__init__(distro, architecture)
 
     def is_available(self, package: str) -> bool:
@@ -470,7 +480,7 @@ class ZypperPackaging(RpmPackaging):
 
     def install_packages(
         self,
-        rpms,
+        rpms: Iterable[str],
         method: Optional[str] = 'zypper',
         gain_root: str = 'su',
         force: bool = False,
@@ -511,6 +521,7 @@ class UrpmiPackaging(RpmPackaging):
     def available_version(self, package: str) -> Optional[str]:
         try:
             line = check_output(['urpmq', '-r', package]).decode('ascii')
+            assert type(line) is str
             return line.split('-')[-2]
         except FileNotFoundError:
             return None
