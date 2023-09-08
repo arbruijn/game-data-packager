@@ -287,20 +287,21 @@ class GameData:
         gog_url = self.gog.get('url')
         gog_removed = self.gog.get('removed')
         gog_pp = '22d200f8670dbdb3e253a90eee5098477c95c23d'     # ScummVM
-        steam_id = {self.steam.get('id')}
+        steam_id = self.steam.get('id')
         for p in sorted(self.packages.keys(), reverse=True):
             package = self.packages[p]
             if package.gog:
                 gog_url = package.gog.get('url', gog_url)
                 gog_removed = package.gog.get('removed', gog_removed)
                 gog_pp = package.gog.get('pp', gog_pp)
-            steam_id.add(package.steam.get('id'))
+            p_steam_id = package.steam.get('id')
+            if p_steam_id and (steam_id is None or p_steam_id < steam_id):
+                steam_id = p_steam_id
             if package.url_misc:
                 self.url_misc = package.url_misc
-        steam_id.discard(None)
         if steam_id:
             self.url_steam = (
-                'http://store.steampowered.com/app/%s/' % min(steam_id)
+                'http://store.steampowered.com/app/%s/' % steam_id
             )
         if gog_url and not gog_removed:
             self.url_gog = (
@@ -406,10 +407,10 @@ class GameData:
         expand: bool = True,
         include_ignorable: bool = False
     ) -> dict[str, str]:
-        files = {}
-        groups = {}
-        packages = {}
-        ret = {}
+        files: dict[str, Any] = {}
+        groups: dict[str, Any] = {}
+        packages: dict[str, Any] = {}
+        ret: dict[str, Any] = {}
 
         def sort_set_values(d):
             ret = {}
