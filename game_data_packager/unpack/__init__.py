@@ -346,10 +346,10 @@ class DpkgDebUnpacker(WrapperUnpacker):
 class TarUnpacker(WrapperUnpacker):
     def __init__(
         self,
-        name,
-        reader=None,
-        compression='*',
-        skip=0,
+        name: str,
+        reader: Optional[BinaryIO] = None,
+        compression: str = '*',
+        skip: int = 0,
     ) -> None:
         super(TarUnpacker, self).__init__()
         self.skip = skip
@@ -418,7 +418,8 @@ class ZipUnpacker(WrapperUnpacker):
 
         self._impl = zipfile.ZipFile(file_or_name, 'r')
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[ZipEntry]:
+        assert type(self._impl) is zipfile.ZipFile
         for entry in self._impl.infolist():
             yield ZipEntry(entry)
 
