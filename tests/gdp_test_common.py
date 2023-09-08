@@ -2,18 +2,15 @@
 #
 # SPDX-License-Identifier: FSFAP
 
-from __future__ import print_function
-
 import unittest
 
 try:
     from tap.runner import TAPTestRunner
 except ImportError:
-    TAPTestRunner = None    # type: ignore
+    TAPTestRunner = None  # type: ignore
 
 
-def main():
-    # type: (...) -> None
+def main() -> None:
     if TAPTestRunner is not None:
         runner = TAPTestRunner()
         runner.set_stream(True)

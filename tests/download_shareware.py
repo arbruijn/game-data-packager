@@ -9,10 +9,13 @@ import subprocess
 import sys
 import unittest
 from tempfile import (TemporaryDirectory)
+from types import (ModuleType)
+from typing import (Optional)
 
+GLib: Optional[ModuleType]
 try:
     from gi.repository import GLib
-except:
+except ImportError:
     GLib = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
