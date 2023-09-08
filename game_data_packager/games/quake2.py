@@ -4,20 +4,26 @@
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import glob
 import logging
 import os
 import subprocess
 import tarfile
+from typing import (TYPE_CHECKING)
 
 from ..build import (FillResult, PackagingTask)
 from ..game import (GameData)
+
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
 
 
 class Quake2GameData(GameData):
-    def construct_task(self, **kwargs) -> 'Quake2Task':
+    def construct_task(self, **kwargs) -> Quake2Task:
         return Quake2Task(self, **kwargs)
 
 
@@ -29,7 +35,7 @@ class Quake2Task(PackagingTask):
         log: bool = True,
         recheck: bool = False,
         requested: bool = False,
-    ):
+    ) -> FillResult:
         if package.name in (
             'quake2-reckoning-data',
             'quake2-groundzero-data',
@@ -48,7 +54,10 @@ class Quake2Task(PackagingTask):
             requested=requested,
         )
 
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
