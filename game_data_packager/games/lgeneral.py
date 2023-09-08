@@ -10,7 +10,7 @@ import logging
 import os
 import shutil
 import subprocess
-from typing import TYPE_CHECKING, Any
+from typing import (Any, Optional, TYPE_CHECKING)
 
 from ..build import (PackagingTask, NoPackagesPossible)
 from ..game import (GameData)
@@ -18,6 +18,8 @@ from ..util import (mkdir_p, which)
 
 if TYPE_CHECKING:
     import argparse
+    from ..data import (Package)
+    from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
 
@@ -25,9 +27,9 @@ logger = logging.getLogger(__name__)
 class LGeneralGameData(GameData):
     def add_parser(
         self,
-        parsers: argparse._SubParsersAction,
+        parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs: dict[str, Any],
+        **kwargs,
     ) -> 'argparse.ArgumentParser':
         parser = super(LGeneralGameData, self).add_parser(parsers, base_parser)
         parser.add_argument(
@@ -40,21 +42,21 @@ class LGeneralGameData(GameData):
         )
         return parser
 
-    def construct_task(self, **kwargs) -> 'LGeneralTask':
+    def construct_task(self, **kwargs) -> LGeneralTask:
         return LGeneralTask(self, **kwargs)
 
 
 class LGeneralTask(PackagingTask):
     def prepare_packages(
         self,
-        packages=None,
+        packages: Optional[set[Package]] = None,
         build_demos: bool = False,
         download: bool = True,
         search: bool = True,
         log_immediately: bool = True,
         everything: bool = False,
-        requested_packages=()
-    ):
+        requested_packages: set[str] = set()
+    ) -> set[Package]:
         # don't bother even trying if it isn't going to work
         if which('lgc-pg') is None:
             logger.error('The "lgc-pg" tool is required for this package.')
@@ -79,7 +81,10 @@ class LGeneralTask(PackagingTask):
         assert self.game.packages['lgeneral-data-nonfree'] in ready
         return ready
 
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
