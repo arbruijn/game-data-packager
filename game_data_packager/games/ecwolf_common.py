@@ -5,16 +5,22 @@
 # Copyright © 2016 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import configparser
 import logging
 import os
 import subprocess
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
 from ..game import (GameData)
 from ..paths import DATADIR
 from ..util import (mkdir_p)
+
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
 
@@ -31,22 +37,26 @@ class EcwolfGameData(GameData):
     default to Wolfenstein3D
     """
 
-    def __init__(self, shortname: str, data) -> None:
+    def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(EcwolfGameData, self).__init__(shortname, data)
         if self.engine is None:
             self.engine = 'ecwolf'
         if self.genre is None:
             self.genre = 'First-person shooter'
 
-    def construct_package(self, binary, data) -> 'EcwolfPackage':
+    def construct_package(
+        self,
+        binary: str,
+        data: dict[str, Any]
+    ) -> EcwolfPackage:
         return EcwolfPackage(binary, data)
 
-    def construct_task(self, **kwargs) -> 'EcwolfTask':
+    def construct_task(self, **kwargs) -> EcwolfTask:
         return EcwolfTask(self, **kwargs)
 
 
 class EcwolfPackage(Package):
-    def __init__(self, binary, data: dict[str, str]) -> None:
+    def __init__(self, binary: str, data: dict[str, str]) -> None:
         super(EcwolfPackage, self).__init__(binary, data)
 
         if 'quirks' in data:
@@ -56,10 +66,14 @@ class EcwolfPackage(Package):
 
 
 class EcwolfTask(PackagingTask):
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(package, EcwolfPackage)
 
         pixdir = os.path.join(destdir, 'usr/share/pixmaps')
         mkdir_p(pixdir)
