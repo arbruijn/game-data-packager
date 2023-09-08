@@ -12,12 +12,15 @@ from __future__ import annotations
 import configparser
 import logging
 import os
-from typing import Any
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
 from ..game import (GameData)
 from ..util import (mkdir_p)
+
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
 
@@ -29,11 +32,15 @@ class DosboxGameData(GameData):
     provided by src:game-data-packager.
     """
 
-    def __init__(self, shortname: str, data) -> None:
+    def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(DosboxGameData, self).__init__(shortname, data)
         self.binary_executables = 'all'
 
-    def construct_package(self, binary, data) -> DosboxPackage:
+    def construct_package(
+        self,
+        binary: str,
+        data: dict[str, Any]
+    ) -> DosboxPackage:
         return DosboxPackage(binary, data)
 
     def construct_task(self, **kwargs) -> DosboxTask:
@@ -41,7 +48,7 @@ class DosboxGameData(GameData):
 
 
 class DosboxPackage(Package):
-    def __init__(self, binary, data: dict[str, Any]) -> None:
+    def __init__(self, binary: str, data: dict[str, Any]) -> None:
         super(DosboxPackage, self).__init__(binary, data)
 
         assert 'install_to' not in data
@@ -49,26 +56,30 @@ class DosboxPackage(Package):
 
         self.install_to = '$assets/dosbox/' + self.name[:len(self.name)-5]
         self.depends = 'dosgame'
-        self.main_exe = None
+        self.main_exe: str
         if 'main_exe' in data:
             self.main_exe = data['main_exe']
-        else:
-            for wanted in self.install:
-                filename, ext = os.path.splitext(wanted)
-                if (
-                    filename not in ('config', 'install', 'setup')
-                    and ext in ('.com', '.exe')
-                ):
-                    assert self.main_exe is None
-                    self.main_exe = filename
-        assert self.main_exe
+            return
+
+        for wanted in self.install:
+            filename, ext = os.path.splitext(wanted)
+            if (
+                filename not in ('config', 'install', 'setup')
+                and ext in ('.com', '.exe')
+            ):
+                self.main_exe = filename
+                return
 
 
 class DosboxTask(PackagingTask):
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(package, DosboxPackage)
 
         pgm = package.name[:len(package.name)-5]
         bindir = self.packaging.substitute(self.packaging.BINDIR, package.name)
