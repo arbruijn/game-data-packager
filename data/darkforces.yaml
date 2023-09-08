@@ -5,6 +5,9 @@ copyright: "\u00a9 1994 LucasArts, a division of Lucasfilm Entertainment Company
 genre: First-person shooter
 engine: theforceengine
 plugin: gog_icon
+missing_langs: [de]
+# https://www.pcgamingwiki.com/wiki/Star_Wars:_Dark_Forces
+# https://archive.org/details/df-update-de
 gog:
   url: star_wars_dark_forces
 

@@ -6,7 +6,7 @@ plugin: scummvm_common
 wiki: Pajama_Sam%27s_Sock_Works
 gameid: socks
 genre: Kids
-missing-langs: [nl]
+missing_langs: [nl]
 
 gog:
   url: pajama_sam_vol_2
