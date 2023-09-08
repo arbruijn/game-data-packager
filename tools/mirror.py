@@ -54,10 +54,10 @@ def load_archives() -> list[Archive]:
         for filename, file in game.files.items():
             if file.unsuitable:
                 # quake2-rogue-2.00.tar.xz could have been tagged this way
-                archive = os.path.join(args.destination, filename)
-                if os.path.isfile(archive):
+                fullname = os.path.join(args.destination, filename)
+                if os.path.isfile(fullname):
                     print('Obsolete archive: %s (%s)' %
-                          (archive, file.unsuitable))
+                          (fullname, file.unsuitable))
                 continue
             elif not file.download:
                 continue

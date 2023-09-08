@@ -800,10 +800,10 @@ class GameData:
 
     def load_file_data(
         self,
-        check=('GDP_UNINSTALLED' in os.environ),
-        datadir=DATADIR,
-        use_vfs=True,
-    ):
+        check: bool = ('GDP_UNINSTALLED' in os.environ),
+        datadir: str = DATADIR,
+        use_vfs: bool = True,
+    ) -> None:
         if self.loaded_file_data:
             return
 
