@@ -8,7 +8,7 @@ import json
 import logging
 import os
 import subprocess
-from typing import Optional
+from typing import (Optional, TYPE_CHECKING)
 
 from .packaging import (get_native_packaging_system)
 from .util import (
@@ -20,11 +20,15 @@ from .util import (
 
 logger = logging.getLogger(__name__)
 
+if TYPE_CHECKING:
+    import argparse
+    from .game import GameData
+
 
 class Gog:
     available: Optional[list[str]] = None
 
-    def owned_games(self):
+    def owned_games(self) -> list[str]:
         if self.available is not None:
             return self.available
 
@@ -44,6 +48,7 @@ class Gog:
                     stderr=subprocess.DEVNULL,
                     text=True,
                 )
+                assert type(list) is str
                 self.available = list.splitlines()
             except subprocess.CalledProcessError:
                 pass
@@ -79,7 +84,9 @@ class Gog:
         for game in data['games']:
             for installer in game['installers']:
                 if installer['path'].endswith(archive):
-                    return game['gamename']
+                    gamename = game['gamename']
+                    assert type(gamename) is str
+                    return gamename
         return None
 
     def verify_checksum(self, archive: str, size: int, md5: str) -> bool:
@@ -119,10 +126,14 @@ class Gog:
 GOG = Gog()
 
 
-def run_gog_meta_mode(parsed, games) -> None:
+def run_gog_meta_mode(
+    parsed: argparse.Namespace,
+    games: dict[str, GameData]
+) -> None:
     packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")
+        assert packaging.INSTALL_CMD is not None
         logger.error(
             "$ su -c '%s lgogdownloader innoextract'"
             % ' '.join(packaging.INSTALL_CMD)
@@ -165,12 +176,14 @@ def run_gog_meta_mode(parsed, games) -> None:
             if parsed.new and installed:
                 continue
             found_games.add(game)
+            longname = package.longname or data.longname
+            assert type(longname) is str
             found_packages.append({
                 'game': game,
                 'type': 1 if package.type == 'full' else 2,
                 'package': package.name,
                 'installed': installed,
-                'longname': package.longname or data.longname,
+                'longname': longname,
                 'id': gog_id,
                })
     if not found_games:
@@ -190,11 +203,13 @@ def run_gog_meta_mode(parsed, games) -> None:
         print('%s - provided by %s' % (g, ','.join(ids)))
         for p in found_packages:
             if p['game'] == g:
+                longname2 = p['longname']
+                assert type(longname2) is str
                 print(
                     '[%s] %-42s    %s' % (
                         'x' if p['installed'] else ' ',
                         p['package'],
-                        ascii_safe(p['longname']),
+                        ascii_safe(longname2),
                     )
                 )
         print()
