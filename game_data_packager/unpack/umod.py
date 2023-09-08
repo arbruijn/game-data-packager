@@ -4,12 +4,15 @@
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import io
 import logging
 import os
 import struct
 import re
-from typing import Optional, Union
+from collections.abc import Iterator
+from typing import (BinaryIO, Optional, Union)
 
 from . import (StreamUnpackable, UnpackableEntry)
 
@@ -26,9 +29,17 @@ class UmodSection:
         # The name of the section, e.g. UTRequirement
         self.name = name
         # Sequence of UmodEntry
-        self.entries: list[UmodFileEntry] = []
+        self.entries: list[UmodEntry] = []
         # Stuff we didn't parse
         self.unparsed: list[tuple[str, str]] = []
+
+    def _consume_line(
+        self,
+        umod: Umod,
+        k: str,
+        v: str
+    ) -> None:
+        raise NotImplementedError
 
 
 class UmodEntryFile(io.BufferedIOBase):
@@ -39,17 +50,17 @@ class UmodEntryFile(io.BufferedIOBase):
 
     def __init__(
         self,
-        umod,
-        entry,
+        umod: Umod,
+        entry: UmodEntry,
         offset: int,
         length: int,
     ) -> None:
         assert isinstance(umod.reader, io.BufferedIOBase)
-        self.__umod = umod
+        self.__umod: Umod = umod
         self.entry = entry
-        self.__offset = offset
+        self.__offset: int = offset
         self.__position: Optional[int] = 0
-        self.__length = length
+        self.__length: int = length
 
     def read(
         self,
@@ -107,8 +118,8 @@ class UmodEntry(UnpackableEntry):
         name: str,
         size: int,
         offset: int,
-        toc_flags,
-        manifest_flags,
+        toc_flags: int,
+        manifest_flags: int,
     ) -> None:
         self._name = name.replace('\\', '/')
         self._size = size
@@ -194,13 +205,13 @@ class UmodGroup(UmodSection):
 
     def __init__(self, name: str) -> None:
         super(UmodGroup, self).__init__(name)
-        self.entries = []
+        self.entries: list[UmodEntry] = []
 
     def _consume_line(
         self,
-        umod,
+        umod: Umod,
         k: str,
-        v
+        v: str
     ) -> None:
         if k == 'File':
             m = _FILE_RE.match(v)
@@ -264,14 +275,14 @@ class UmodGroup(UmodSection):
 
 
 class UmodRequirement(UmodSection):
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         super(UmodRequirement, self).__init__(name)
-        self.product = None
-        self.version = None
+        self.product: Optional[str] = None
+        self.version: Optional[str] = None
 
     def _consume_line(
         self,
-        umod,
+        umod: Umod,
         k: str,
         v: str,
     ) -> None:
@@ -295,7 +306,9 @@ class NotUmod(ValueError):
     pass
 
 
-def _open(path_or_file: Union[str, bytes, int, io.BufferedReader]):
+def _open(
+    path_or_file: Union[str, bytes, int, io.BufferedReader]
+) -> tuple[BinaryIO, str, int, int, int, int, bool]:
     if isinstance(path_or_file, (str, bytes, int)):
         close_file = True
         name = str(path_or_file)
@@ -346,7 +359,11 @@ class Umod(StreamUnpackable):
     The API of this class is similar to tarfile.TarFile and zipfile.ZipFile.
     """
 
-    def __init__(self, path_or_file, mode: str = 'r') -> None:
+    def __init__(
+        self,
+        path_or_file,
+        mode: str = 'r'
+    ) -> None:
         """Constructor.
 
         path_or_file may be a string or bytes object, a file descriptor,
@@ -355,8 +372,8 @@ class Umod(StreamUnpackable):
         if mode != 'r':
             raise ValueError('Umod objects only support read access')
 
-        self.product = None
-        self.version = None
+        self.product: Optional[str] = None
+        self.version: Optional[str] = None
         self.sections: list[Union[UmodRequirement, UmodGroup]] = []
         self.requirements = {}
         self.groups = {}
@@ -445,7 +462,11 @@ class Umod(StreamUnpackable):
             assert isinstance(x, UmodEntry)
             assert x.__class__ != UmodEntry, x.name
 
-    def __parse_section(self, manifest, section):
+    def __parse_section(
+        self,
+        manifest: UmodEntryFile,
+        section: Optional[UmodSection]
+    ) -> None:
         while True:
             line = manifest._read_text_line()
 
@@ -458,7 +479,7 @@ class Umod(StreamUnpackable):
             else:
                 section._consume_line(self, k, v)
 
-    def __enter__(self):
+    def __enter__(self) -> Umod:
         return self
 
     def __exit__(self, _et, _ev, _tb) -> None:
@@ -477,16 +498,16 @@ class Umod(StreamUnpackable):
         self.reader.seek(entry.offset)
         return UmodEntryFile(self, entry, entry.offset, entry.size)
 
-    def getinfo(self, name: str):
+    def getinfo(self, name: str) -> UmodEntry:
         return self.entries[name]
 
-    def infolist(self):
+    def infolist(self) -> list[UmodEntry]:
         return [x for x in self]
 
     def namelist(self) -> list[str]:
         return [x.name for x in self]
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[UmodEntry]:
         for name in self.entry_order:
             yield self.entries[name]
 
@@ -547,7 +568,7 @@ def is_umod(path_or_file) -> bool:
     try:
         _open(path_or_file)
         return True
-    except:
+    except Exception:
         return False
 
 
