@@ -11,12 +11,16 @@ import configparser
 import logging
 import os
 import subprocess
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
 from ..game import (GameData)
 from ..paths import (DATADIR, ICONS)
 from ..util import (copy_with_substitutions, mkdir_p)
+
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +61,7 @@ class DoomGameData(GameData):
     Darkplaces).
     """
 
-    def __init__(self, shortname: str, data) -> None:
+    def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(DoomGameData, self).__init__(shortname, data)
 
         self.wikibase = 'http://doomwiki.org/wiki/'
@@ -78,17 +82,21 @@ class DoomGameData(GameData):
                 if 'args' not in main_wad and package.expansion_for:
                     assert self.packages[package.expansion_for].only_file
 
-    def construct_package(self, binary, data) -> 'DoomPackage':
+    def construct_package(
+        self,
+        binary: str,
+        data: dict[str, Any]
+    ) -> DoomPackage:
         return DoomPackage(binary, data)
 
-    def construct_task(self, **kwargs) -> 'DoomTask':
+    def construct_task(self, **kwargs: str) -> DoomTask:
         return DoomTask(self, **kwargs)
 
 
 class DoomPackage(Package):
     main_wads: dict[str, dict[str, str]]
 
-    def __init__(self, binary, data) -> None:
+    def __init__(self, binary: str, data: dict[str, Any]) -> None:
         super(DoomPackage, self).__init__(binary, data)
 
         assert 'install_to' not in data, self.name
@@ -119,7 +127,7 @@ class DoomTask(PackagingTask):
     def extract_icon(
         self,
         destdir: str,
-        package,
+        package: Package,
         main_wad: str,
         desktop_file: str,
     ) -> None:
@@ -168,10 +176,14 @@ class DoomTask(PackagingTask):
         except Exception as e:
             logger.error('Failed to generate icon: %s' % e)
 
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(package, DoomPackage)
 
         for main_wad, quirks in package.main_wads.items():
             engine = self.packaging.substitute(
