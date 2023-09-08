@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, Optional, Union, overload)
+from typing import (Any, Optional, TextIO, Union, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -401,7 +401,11 @@ class GameData:
 
         return help_text
 
-    def to_data(self, expand=True, include_ignorable=False):
+    def to_data(
+        self,
+        expand: bool = True,
+        include_ignorable: bool = False
+    ) -> dict[str, str]:
         files = {}
         groups = {}
         packages = {}
@@ -577,7 +581,7 @@ class GameData:
 
         return ret
 
-    def size(self, package):
+    def size(self, package: Package) -> tuple[int, int]:
         size_min = 0
         size_max = 0
         for file in package.install_files:
@@ -601,7 +605,11 @@ class GameData:
                 size_max += file.size
         return (size_min, size_max)
 
-    def _populate_package(self, package, d):
+    def _populate_package(
+        self,
+        package: Package,
+        d
+    ) -> None:
         if isinstance(package.engine, dict):
             if isinstance(self.engine, dict):
                 for k in self.engine:
@@ -632,7 +640,11 @@ class GameData:
                 or package.relations['provides']
             )
 
-    def _populate_files(self, d, **kwargs):
+    def _populate_files(
+        self,
+        d: Optional[dict[str, Any]],
+        **kwargs
+    ) -> None:
         if d is None:
             return
 
@@ -668,7 +680,7 @@ class GameData:
                 if k in data:
                     setattr(f, k, data[k])
 
-    def ensure_group(self, name: str) -> 'FileGroup':
+    def ensure_group(self, name: str) -> FileGroup:
         assert name not in self.files, (self.shortname, name)
 
         if name not in self.groups:
@@ -761,7 +773,7 @@ class GameData:
 
         return f
 
-    def _populate_groups(self, stream):
+    def _populate_groups(self, stream: TextIO) -> None:
         current_group = None
         attributes = {}
 
@@ -802,7 +814,7 @@ class GameData:
         self,
         check: bool = ('GDP_UNINSTALLED' in os.environ),
         datadir: str = DATADIR,
-        use_vfs: bool = True,
+        use_vfs: Union[bool, str] = True,
     ) -> None:
         if self.loaded_file_data:
             return
@@ -1003,7 +1015,7 @@ class GameData:
         for file in self.known_md5s:
             if len(self.known_md5s[file]) == 1:
                 continue
-            all_lf = set()
+            all_lf: set[str] = set()
             for f in self.known_md5s[file]:
                 assert not all_lf.intersection(self.files[f].look_for), (
                    'duplicate file description in %s: %s'
@@ -1072,7 +1084,7 @@ class GameData:
                     assert package.version != GAME_PACKAGE_VERSION, \
                         package.name
 
-            might_install = {}
+            might_install: dict[str, WantedFile] = {}
             packages_might_install[package.name] = might_install
 
             no_packaging = NoPackaging()
@@ -1283,7 +1295,7 @@ class GameData:
 def load_games(
     game: str = '*',
     datadir: str = DATADIR,
-    use_vfs: bool = True,
+    use_vfs: Union[bool, str] = True,
 ) -> dict[str, GameData]:
     progress = (
         game == '*' and sys.stderr.isatty()

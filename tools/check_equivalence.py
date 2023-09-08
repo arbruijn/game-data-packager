@@ -11,6 +11,7 @@ import sys
 import time
 import yaml
 from contextlib import suppress
+from typing import (Optional, TYPE_CHECKING)
 
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
@@ -18,6 +19,9 @@ if 'GDP_UNINSTALLED' not in os.environ:
 
 from game_data_packager.game import (load_games, load_game)
 from game_data_packager.util import ascii_safe
+
+if TYPE_CHECKING:
+    from game_data_packager.game import (GameData)
 
 
 def dump(serialized) -> str:
@@ -70,6 +74,7 @@ if __name__ == '__main__':
         assert len(sys.argv) == 2
         games = sys.argv[1]
 
+    from_ref: Optional[dict[str, GameData]]
     if os.path.exists('ref.zip'):
         t = time.process_time()
         # usage:
