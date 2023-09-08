@@ -1,0 +1,152 @@
+---
+longname: Shadow Warrior
+copyright: "\u00a9 1997 3D Realms"
+engine: jfsw
+genre: First-person shooter
+gog:
+  url: https://www.gog.com/en/game/shadow_warrior_complete
+url_misc: https://3drealms.com/catalog/shadow-warrior_10/
+
+help_text: |
+  To play this game, you need to install the jfsw engine,
+  which is not currently available in Debian.
+
+packages:
+  shadow-warrior-shareware:
+    demo_for: shadow-warrior-data
+    mutually_exclusive: True
+    version: '1.2'
+    install:
+    - sw.grp?demo
+    optional:
+    - sw.rts
+    license:
+    - license.txt?demo
+
+  shadow-warrior-data:
+    install:
+    - sw.grp
+    optional:
+    - sw.rts
+    - music
+    doc:
+    - manual.pdf
+    license:
+    - license.txt
+
+  shadow-warrior-wd-data:
+    install_to: $assets/shadow-warrior
+    expansion_for: shadow-warrior-data
+    longname: "Shadow Warrior: Wanton Destruction"
+    install:
+    - wt.grp
+
+files:
+  3dsw12.zip:
+    download: ftp://ftp.3drealms.com/share/3dsw12.zip
+    unpack:
+      format: zip
+    provides:
+    - swsw12.shr
+
+  swsw12.shr:
+    unpack:
+      format: zip
+    provides:
+    - sw.grp?demo
+    - sw.rts
+    - license.txt?demo
+
+  setup_shadow_warrior_complete_2.0.0.7.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - sw.grp
+    - sw.rts
+    - wt.grp
+    - music
+    - manual.pdf
+    - license.txt
+
+groups:
+  archives: |
+    241578288 f41a6fc4c676eed368c4a2a9f2a940e0 setup_shadow_warrior_complete_2.0.0.7.exe  
+    13299147  d77564e8764feeb1509dd0d534fb8952 3dsw12.zip
+    13233269  b49ebdd95993322037ef110c48c0673d swsw12.shr
+
+  demo: |
+    26056769  dafeec1b83bd31edc6dafffc9a75bdb8 sw.grp?demo
+    6689      c10d41f069fff95ece768cfc80037af4 license.txt?demo
+
+  full: |
+    47536148  9d200b5fb4ace8797e7f8638c4f96af2 sw.grp
+    267626    1f48ec3115cec3dfa45ab1673a8ffcb1 sw.rts
+    48698128  d0f8dc0718127ca480abf14f3a9508c2 wt.grp
+    4925      d465cc1044ec177a09a5ce9893dd0f60 license.txt
+    10765158  c6d92a68a2696d71b3a1a559a44250b5 manual.pdf
+
+  music: |
+    4427686   3b139c6cbfec685dc7aac7336d25d3c0 track02.ogg
+    1288683   377728dfcaa42970c3fd2cf1a73d05cb track03.ogg
+    4543142   960e0bc11d6176bcd194fee33f5edebc track04.ogg
+    5073409   ad17d51a73491e1e07f53a4ebe20146a track05.ogg
+    4093050   8f96c430daf92f07254c494ea2cebf15 track06.ogg
+    3126839   613dd5ddef355c8b335a942855b13b16 track07.ogg
+    4568921   b4e577bac02d7300131abf1ec588704e track08.ogg
+    4848227   9399d8742a2dbdd001216e66da8128d7 track09.ogg
+    4458630   1d9a2e879f118a2adb64f95249e38462 track10.ogg
+    4616340   c158846c2748385653937f313fcc4319 track11.ogg
+    5400585   0fe30e2060258e18380e483a8c91ed0b track12.ogg
+    7862110   065e2203be6631401eca66d462ac2c62 track13.ogg
+    3842720   74cae077335c0d1a983b143592faa7b8 track14.ogg
+
+sha1sums: |
+  c8b9684980f4ffdf6f756e44344f5895f3f53a0b setup_shadow_warrior_complete_2.0.0.7.exe
+  ee5f6500db52dc4f922235e9ca383e839422fc6c 3dsw12.zip
+  3043465ed426c98d589555949142575875184841 swsw12.shr
+  4863226c01d0850c65ac0a3e20831e072b285425 sw.grp
+  62338a1d1367ea5454097ce7a4050911eb316ab3 sw.grp?demo
+  6b9a48371e7911ac9d879f89230ac8ac5ac10f5b sw.rts
+  6e9e685f7fc30c7c98a42c4f83a424b159ad0619 wt.grp
+  81aca99fb886ceaa580d8260c834a427d22ac33f license.txt
+  4b7eb1a983076effacbebe3b13f9a62488c933f3 license.txt?demo
+  a0cf572e46187afedbf24cf2be710acc7072773d manual.pdf
+  d83228000d84addf8a7ff0eaf52e2df0e4fb1b81 track02.ogg
+  453270c8b257a3e11bcc18d0e1885d344f996a7d track03.ogg
+  05e0508d549dc69393d86f62cffbfad697ef4eec track04.ogg
+  ff37b1d5c68782e4ee2db769c741c4488e4bdfdd track05.ogg
+  dc23e26ce080644dc918a48d3d13073a874db34d track06.ogg
+  c2db0a3c5be345251a949ef2b661286bec3c91a4 track07.ogg
+  7cacdaf5604b96d3e032585f83308528f4bd0dfe track08.ogg
+  1cde64855f580c255b82653662576717ca88bd23 track09.ogg
+  c573c31b4bb4f68d11d6b91e888dffdb1529bf89 track10.ogg
+  419c0f4438fafe947fb67b4914b1a3c54889b923 track11.ogg
+  449fbd30ce54c97757257fd40575f28d0ff395ae track12.ogg
+  19392fc7c1ff915252cbaeea049cdbcd642e0d6b track13.ogg
+  61fa17f453a39a069f9b4a4a430aa520f28f692b track14.ogg
+
+sha256sums: |
+  da440b4a92982ddd524cec9d06a861d96f21f3839e43ec263dc1346b6099e486 setup_shadow_warrior_complete_2.0.0.7.exe
+  6e41b3769d0373fc160c2113469c6f8bc2932dc1a77b69c81c1bd9644a189a8f 3dsw12.zip
+  550bc3b064a5e74d9554fbc179bfc90fb8d891d2e8dcf183683b5c2db0c98795 swsw12.shr
+  e5021f12033c95aebc7d6ad9d91d95ab21e9f3f40cb2e6af37c10879ab7564b1 sw.grp
+  2c0ac44eb663dfe3c01513f6f081fc5dd6de3e5c31d9bf48d124086caee57906 sw.grp?demo
+  fcc363ff26a47fb029d81356c585f3dcd626a135051e5f91173a3c4cacb5e777 sw.rts
+  1c7b574cc5c8a5c643e84ff129a474e8a45f423d72914e2de1b36cb107c24cb0 wt.grp
+  b3e63a69625dbfd56afe2de1015e562bbbf702118b5a956c1a25516172f51c35 license.txt
+  41a8d37ff59966e4ba76090752b43bf924f75313c0cb55f229122b39f7a7bdea license.txt?demo
+  9a32e829aeaee76864791a7794b3f1bf47f6a75da4d9f343024621c626dd11a9 manual.pdf
+  7c5128a757ddf2027fba1731d5b8323bd6e351c2b683ee9a1343ffdfb0028e3f track02.ogg
+  2672d35eaa7a4cb04d444ce360f9236abbd1e4f02b363633de625fdec7a9f7f2 track03.ogg
+  afe252da165992ae177891c781a0475264be49a8ea48c44993e9c3df71de8779 track04.ogg
+  945b3e98bebaf0fd43880ec24e55a3aae94c4c086f37a5c9a068fa190b438dda track05.ogg
+  1a7d0fc16ae61df4d8cd4733f81f666cc3548663d460a66730fa690efa78c54a track06.ogg
+  ac73983e0d14d321147ef34d9c5d7d322e9b286113ddb527b6ba9cab6f553874 track07.ogg
+  3db5f66ac2c9feb3528f465aa2b641a03fae93f6dd2d7237a0ff81834d54803d track08.ogg
+  a6f224cb7b61b4fb93b26c32b423e5ef20067a8ad730b721778df9dc4ec7b718 track09.ogg
+  6c8edd06ae58feec57ed493d71e30322959ad409646a4087407f55370cbf08ca track10.ogg
+  27b336995d075e8c27385f55fa238d31107de92453f3f91fea72c5d057dbe872 track11.ogg
+  7e89963388cbb29e3048cbf5b3330953dc8bc21dbce26f99b5b11cdee546acc3 track12.ogg
+  2de2a18f211cda0d2c0383150aa3df11e9b46ac5bd3fcb0cf5d985f16d29d431 track13.ogg
+  571241946599d4491773ed6ebe09e3551107a23fbbdc032dca581c9d012a1a40 track14.ogg
+

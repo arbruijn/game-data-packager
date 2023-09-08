@@ -202,6 +202,7 @@ supported_games = [
   'serious-sam-tfe',
   'serious-sam-tse',
   'sfinx',
+  'shadow-warrior',
   'shardlight',
   'sherlock-holmes1',
   'sherlock-holmes2',
