@@ -4,6 +4,8 @@
 # Copyright © 2015 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import json
 import logging
 import os
