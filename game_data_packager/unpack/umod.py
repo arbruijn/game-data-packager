@@ -12,9 +12,12 @@ import os
 import struct
 import re
 from collections.abc import Iterator
-from typing import (BinaryIO, Optional, Union)
+from types import TracebackType
+from typing import (BinaryIO, Optional, TypeVar, Union)
 
 from . import (StreamUnpackable, UnpackableEntry)
+
+P = TypeVar('P', str, bytes, int, io.BufferedReader)
 
 logger = logging.getLogger(__name__)
 
@@ -307,7 +310,7 @@ class NotUmod(ValueError):
 
 
 def _open(
-    path_or_file: Union[str, bytes, int, io.BufferedReader]
+    path_or_file: P
 ) -> tuple[BinaryIO, str, int, int, int, int, bool]:
     if isinstance(path_or_file, (str, bytes, int)):
         close_file = True
@@ -361,7 +364,7 @@ class Umod(StreamUnpackable):
 
     def __init__(
         self,
-        path_or_file,
+        path_or_file: P,
         mode: str = 'r'
     ) -> None:
         """Constructor.
@@ -482,7 +485,12 @@ class Umod(StreamUnpackable):
     def __enter__(self) -> Umod:
         return self
 
-    def __exit__(self, _et, _ev, _tb) -> None:
+    def __exit__(
+        self,
+        _et: Optional[type[BaseException]] = None,
+        _ev: Optional[BaseException] = None,
+        _tb: Optional[TracebackType] = None
+    ) -> None:
         if self.__close_file:
             self.reader.close()
 
@@ -564,7 +572,7 @@ class Umod(StreamUnpackable):
         super(Umod, self).printdir()
 
 
-def is_umod(path_or_file) -> bool:
+def is_umod(path_or_file: P) -> bool:
     try:
         _open(path_or_file)
         return True
