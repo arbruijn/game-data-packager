@@ -2,9 +2,13 @@ game-data-packager (76) UNRELEASED; urgency=medium
 
   * New games:
     - Aliens-Versus-Predator [Sébastien Noel]
-    - Caesar III (Closes: #806989) [Vincent Pelletier]
+    - Caesar III (Closes: #806989) [Vincent Pelletier],
+      also the French version [Sébastien Noel]
     - Ion Fury (Closes: #1040059) [Konstantin Korshunov]
     - Redneck Rampage (Closes: #787236) [adetiste]
+    - Shadow Warrior [Sébastien Noel]
+    - Star Wars: Dark Forces [Sébastien Noel]
+
   * New versions:
     - Duke Nukem (1): add Registered Episodes 2&3 [adetiste]
     - Atlantis: add an alternative French version [Sébastien Noel]
@@ -42,10 +46,17 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - dig: Tag as being available from GOG [Vincent Pelletier]
     - tools/stats.py: Add support for "section: doc" packages
       [Vincent Pelletier]
-    - add typing annotations to Python code [adetiste]
+    - add typing annotations to Python code [adetiste,smcv]
     - make_template: remove avconv/ffmpeg hybridation [adetiste]
     - doom2-masterlevels: replace deprecated Gtk.TreeView by Gtk.ColumnView
       (Closes: #1043600), silence a warning with Gtk 4.12 [Sébastien Noel]
+    - add a CONTRIBUTING.md [smcv]
+    - reformat the code in PEP8 style [smcv]
+    - remove compatibility with old versions of meson [smcv]
+    - tests: fail on lint warnings if $LINT_WARNINGS_ARE_ERRORS
+             is non-empty [smcv]
+    - tests: Add a test that runs pycodestyle [smcv]
+    - tests: Allow longer for download_shareware test [smcv]
 
  -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
 
