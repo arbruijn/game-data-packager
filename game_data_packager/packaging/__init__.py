@@ -249,7 +249,7 @@ class PackagingSystem(metaclass=ABCMeta):
 
     def format_relations(
         self,
-        relations: list['PackageRelation'],
+        relations: Iterable[PackageRelation],
     ) -> Iterator[str]:
         """Yield a native dependency representation for this packaging system
         for each gdp.data.PackagingRelation in relations.
