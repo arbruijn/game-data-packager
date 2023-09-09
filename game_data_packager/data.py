@@ -22,7 +22,7 @@ class ProgressCallback:
 
     def __call__(
         self,
-        done: int,
+        done: Optional[int] = None,
         total: Optional[int] = None,
         checkpoint: bool = False,
     ) -> None:
@@ -534,7 +534,10 @@ class FileGroup:
         for attr in self.RECURSIVELY_APPLIED:
             setattr(self, attr, None)
 
-    def apply_group_attributes(self, other: FileGroup) -> None:
+    def apply_group_attributes(
+        self,
+        other: Union[WantedFile, FileGroup]
+    ) -> None:
         assert isinstance(other, WantedFile) or isinstance(other, FileGroup)
 
         for attr in self.RECURSIVELY_APPLIED:
