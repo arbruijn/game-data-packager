@@ -109,7 +109,6 @@ class ScummvmTask(PackagingTask):
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
-        assert isinstance(package, ScummvmGameData)
 
         if package.type not in ('demo', 'full') and not package.gameid:
             return
