@@ -11,12 +11,8 @@ import logging
 import os
 import stat
 import subprocess
-import typing
 from collections.abc import (Iterable)
-from typing import Optional
-
-if typing.TYPE_CHECKING:
-    from ..data import PackageRelation
+from typing import (Optional, Union, TYPE_CHECKING)
 
 try:
     from debian.deb822 import Deb822
@@ -35,8 +31,8 @@ from ..util import (
         rm_rf,
         run_as_root)
 
-
-if typing.TYPE_CHECKING:
+if TYPE_CHECKING:
+    from ..data import (Package, PackageRelation)
     from ..game import (GameData)
 
 
@@ -86,6 +82,7 @@ class DebPackaging(PackagingSystem):
                 ['dpkg', '--print-foreign-architectures']
             ).strip().decode('ascii').split()
         )
+        assert type(primary) is str
         return primary
 
     def is_installed(self, package: str) -> bool:
@@ -176,24 +173,27 @@ class DebPackaging(PackagingSystem):
         # will leak on stderr if called with an unknown package,
         # but that should never happen
         try:
-            return check_output(
+            version = check_output(
                 [
                     'dpkg-query', '--show', '--showformat', '${Version}',
                     package,
                 ],
                 text=True)
+            assert type(version) is str
+            return version
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
             return None
 
-    def available_version(self, package) -> Optional[str]:
+    def available_version(self, package: str) -> Optional[str]:
         try:
             current_ver = check_output(
                 ['apt-cache', 'madison', package], text=True,
             )
         except FileNotFoundError:
             return None
+        assert type(current_ver) is str
         current_ver = current_ver.splitlines()[0]
         current_ver = current_ver.split('|')[1].strip()
         return current_ver
@@ -271,8 +271,8 @@ class DebPackaging(PackagingSystem):
 
     def __generate_control(
         self,
-        game,
-        package,
+        game: GameData,
+        package: Package,
         destdir: str,
         component: str,
     ) -> Deb822:
@@ -481,11 +481,11 @@ class DebPackaging(PackagingSystem):
 
     def build_package(
         self,
-        per_package_state,
-        game,
-        destination,
-        compress=True,
-    ):
+        per_package_state: PerPackageState,
+        game: GameData,
+        destination: str,
+        compress: Union[bool, list[str]] = True,
+    ) -> str:
         if Version is None:
             raise FileNotFoundError(
                 'Cannot generate .deb packages without python3-debian',
@@ -542,7 +542,7 @@ class DebPackaging(PackagingSystem):
         package: str,
         desired: str,
         *,
-        is_installed: typing.Optional[bool] = None,
+        is_installed: Optional[bool] = None,
     ) -> bool:
         if Version is None:
             # Stub: assume yes it is
@@ -565,5 +565,8 @@ class DebPackaging(PackagingSystem):
         return False
 
 
-def get_packaging_system(distro=None, architecture=None):
+def get_packaging_system(
+    distro: Optional[str] = None,
+    architecture: Optional[str] = None
+) -> PackagingSystem:
     return DebPackaging(architecture=architecture)

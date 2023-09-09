@@ -10,7 +10,7 @@ import os
 import subprocess
 import time
 from collections.abc import (Iterable)
-from typing import Optional
+from typing import (Optional, Union, TYPE_CHECKING)
 
 from . import (PackagingSystem)
 from ..util import (
@@ -19,6 +19,11 @@ from ..util import (
         rm_rf,
         run_as_root,
         )
+
+if TYPE_CHECKING:
+    from . import (PerPackageState)
+    from ..data import (Package, PackageRelation)
+    from ..game import (GameData)
 
 logger = logging.getLogger(__name__)
 
@@ -67,12 +72,16 @@ class ArchPackaging(PackagingSystem):
             ) == 0
         except FileNotFoundError:
             return False
+        else:
+            return False
 
     def current_version(self, package: str) -> Optional[str]:
         try:
-            return check_output(['pacman', '-Q', package],
-                                stderr=subprocess.DEVNULL,
-                                text=True).split()[1]
+            version = check_output(['pacman', '-Q', package],
+                                   stderr=subprocess.DEVNULL,
+                                   text=True).split()[1]
+            assert type(version) is str
+            return version
         except FileNotFoundError:
             return None
         except subprocess.CalledProcessError:
@@ -87,12 +96,15 @@ class ArchPackaging(PackagingSystem):
             ) == 0
         except FileNotFoundError:
             return False
+        else:
+            return False
 
     def available_version(self, package: str) -> Optional[str]:
         try:
             remote_info = check_output(['pacman', '-Si', package],
                                        text=True,
                                        env={'LANG': 'C'})
+            assert type(remote_info) is str
             for line in remote_info.splitlines():
                 k, _, v = line.split(maxsplit=2)
                 if k == 'Version':
@@ -114,9 +126,10 @@ class ArchPackaging(PackagingSystem):
     ) -> None:
         run_as_root(['pacman', '-U'] + list(packages), gain_root)
 
-    def format_relation(self, pr) -> str:
+    def format_relation(self, pr: PackageRelation) -> str:
         assert not pr.contextual
         assert not pr.alternatives
+        assert type(pr.package) is str
 
         if pr.version is not None:
             assert '+' not in pr.version, pr.version
@@ -136,10 +149,10 @@ class ArchPackaging(PackagingSystem):
 
     def __fill_dest_dir_arch(
         self,
-        game,
-        package,
+        game: GameData,
+        package: Package,
         destdir: str,
-        compress: bool,
+        compress: Union[bool, list[str]],
         arch: str,
     ) -> None:
         PKGINFO = os.path.join(destdir, '.PKGINFO')
@@ -192,10 +205,10 @@ class ArchPackaging(PackagingSystem):
 
     def build_package(
         self,
-        per_package_state,
-        game,
+        per_package_state: PerPackageState,
+        game: GameData,
         destination: str,
-        compress: bool = True,
+        compress: Union[bool, list[str]] = True,
     ) -> str:
         package = per_package_state.package
         destdir = per_package_state.destdir

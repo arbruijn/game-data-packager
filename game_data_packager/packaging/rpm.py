@@ -279,7 +279,7 @@ class RpmPackaging(PackagingSystem):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: bool = True,
+        compress: Union[bool, list[str]] = True,
     ) -> str:
         destdir = per_package_state.destdir
         package = per_package_state.package

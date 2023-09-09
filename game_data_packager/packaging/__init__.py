@@ -11,20 +11,18 @@ from abc import (ABCMeta, abstractmethod)
 import importlib
 import os
 import string
-import typing
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (Optional, overload)
+from typing import (Optional, Union, TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
-
-if typing.TYPE_CHECKING:
+if TYPE_CHECKING:
     from ..game import (GameData)
     from ..data import (PackageRelation)
 
 
 class RecursiveExpansionMap(dict):
-    def __getitem__(self, k):
+    def __getitem__(self, k: str) -> str:
         v = super(RecursiveExpansionMap, self).__getitem__(k)
         return string.Template(v).substitute(self)
 
@@ -112,7 +110,7 @@ class PackagingSystem(metaclass=ABCMeta):
         # dependencies, in order by preference
         self._contexts: Sequence[str] = ('generic',)
 
-    def derives_from(self, context) -> bool:
+    def derives_from(self, context: str) -> bool:
         return context in self._contexts
 
     def read_architecture(self) -> str:
@@ -297,13 +295,17 @@ class PackagingSystem(metaclass=ABCMeta):
                 return k
         return package
 
-    def merge_relations(self, package, rel: str) -> set[str]:
+    def merge_relations(
+        self,
+        package: Package,
+        rel: str
+    ) -> set[str]:
         return set(self.format_relations(package.relations[rel]))
 
     def generate_description(
         self,
-        game,
-        package,
+        game: GameData,
+        package: Package,
         component: Optional[str] = None
     ) -> tuple[str, list[str]]:
 
@@ -361,6 +363,7 @@ class PackagingSystem(metaclass=ABCMeta):
             long_desc.append(' Game: ' + longname)
 
         copyright = package.copyright or game.copyright
+        assert type(copyright) is str
         copyright = copyright.split(' ', 2)[2]
         if copyright not in long_desc:
             long_desc.append(' Published by: ' + copyright)
@@ -395,7 +398,7 @@ class PackagingSystem(metaclass=ABCMeta):
 
         return (short_desc, long_desc)
 
-    def get_effective_architecture(self, package) -> str:
+    def get_effective_architecture(self, package: Package) -> str:
         '''
         Return an architecture in this packaging system's representation.
         '''
@@ -409,8 +412,8 @@ class PackagingSystem(metaclass=ABCMeta):
         self,
         per_package_state: PerPackageState,
         game: GameData,
-        destination,
-        compress=True,
+        destination: str,
+        compress: Union[bool, list[str]] = True,
     ) -> str:
         """Build the .deb or equivalent in destination, and return its
         filename.
@@ -440,11 +443,11 @@ class NoPackaging(PackagingSystem):
     A stub PackagingSystem used while checking consistency.
     """
 
-    def __init__(self, architecture=None) -> None:
+    def __init__(self, architecture: Optional[str] = None) -> None:
         super(NoPackaging, self).__init__(architecture=architecture)
         self._contexts = ('generic',)
 
-    def current_version(self, package) -> Optional[str]:
+    def current_version(self, package: str) -> Optional[str]:
         return None
 
     def available_version(self, package: str) -> Optional[str]:
@@ -452,19 +455,19 @@ class NoPackaging(PackagingSystem):
 
     def install_packages(
         self,
-        packages,
+        packages: Iterable[str],
         method: Optional[str] = None,
         gain_root: str = 'su',
         force: bool = False,
-    ):
+    ) -> None:
         pass
 
     def build_package(
         self,
-        per_package_state,
-        game,
+        per_package_state: PerPackageState,
+        game: GameData,
         destination: str,
-        compress: bool = True,
+        compress: Union[bool, list[str]] = True,
     ) -> str:
         raise NotImplementedError
 
