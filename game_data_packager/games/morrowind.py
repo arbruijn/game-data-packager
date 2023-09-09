@@ -5,23 +5,32 @@
 # Copyright © 2016 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
+from typing import (TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
 from ..util import (check_call)
 
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
+
 logger = logging.getLogger(__name__)
 
 
 class MorrowindGameData(GameData):
-    def construct_task(self, **kwargs) -> 'MorrowindTask':
+    def construct_task(self, **kwargs) -> MorrowindTask:
         return MorrowindTask(self, **kwargs)
 
 
 class MorrowindTask(PackagingTask):
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
