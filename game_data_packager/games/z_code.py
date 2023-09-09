@@ -6,10 +6,13 @@
 # Copyright © 2016 Stephen Kitt
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import configparser
 import logging
 import os
 import re
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -18,11 +21,14 @@ from ..util import (TemporaryUmask,
                     which,
                     mkdir_p)
 
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
+
 logger = logging.getLogger(__name__)
 
 
 class ZCodeGameData(GameData):
-    def __init__(self, shortname: str, data) -> None:
+    def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(ZCodeGameData, self).__init__(shortname, data)
 
         if self.engine is None:
@@ -31,15 +37,19 @@ class ZCodeGameData(GameData):
         if self.genre is None:
             self.genre = 'Adventure'
 
-    def construct_package(self, binary, data) -> 'ZCodePackage':
+    def construct_package(
+        self,
+        binary: str,
+        data: dict[str, Any]
+    ) -> ZCodePackage:
         return ZCodePackage(binary, data)
 
-    def construct_task(self, **kwargs) -> 'ZCodeTask':
+    def construct_task(self, **kwargs) -> ZCodeTask:
         return ZCodeTask(self, **kwargs)
 
 
 class ZCodePackage(Package):
-    def __init__(self, binary, data) -> None:
+    def __init__(self, binary: str, data: dict[str, Any]) -> None:
         super(ZCodePackage, self).__init__(binary, data)
 
         self.z_file = None
@@ -52,10 +62,14 @@ class ZCodePackage(Package):
 
 
 class ZCodeTask(PackagingTask):
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(package, ZCodePackage)
 
         install_to = self.packaging.substitute(
             package.install_to, package.name,
@@ -98,6 +112,7 @@ class ZCodeTask(PackagingTask):
                 else:
                     engine = 'gargoyle'
             entry['TryExec'] = engine
+            assert type(package.z_file) is str
             arg = os.path.join('/', install_to, package.z_file)
             entry['Exec'] = engine + ' ' + arg
 
