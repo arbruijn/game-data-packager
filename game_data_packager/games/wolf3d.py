@@ -20,10 +20,10 @@ logger = logging.getLogger(__name__)
 class Wolf3DGameData(GameData):
     def add_parser(
         self,
-        parsers: argparse._SubParsersAction,
+        parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs: dict[str, Any],
-    ) -> 'argparse.ArgumentParser':
+        **kwargs
+    ) -> argparse.ArgumentParser:
         parser = super(Wolf3DGameData, self).add_parser(parsers, base_parser)
         parser.add_argument(
             '-f', dest='download', action='store_false',
