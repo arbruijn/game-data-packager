@@ -5,11 +5,14 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import configparser
 import logging
 import os
 import subprocess
-from collections.abc import Iterator
+from collections.abc import (Iterable, Iterator)
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
@@ -18,13 +21,16 @@ from ..util import (mkdir_p)
 
 logger = logging.getLogger(__name__)
 
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
+
 
 def install_data(from_: str, to: str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 
 class ScummvmGameData(GameData):
-    def __init__(self, shortname, data) -> None:
+    def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(ScummvmGameData, self).__init__(shortname, data)
 
         self.wikibase = 'http://wiki.scummvm.org/index.php/'
@@ -43,16 +49,23 @@ class ScummvmGameData(GameData):
         if self.genre is None:
             self.genre = 'Adventure'
 
-    def _populate_package(self, package, d) -> None:
+    def _populate_package(
+        self,
+        package,
+        d: dict[str, Any]
+    ) -> None:
         super(ScummvmGameData, self)._populate_package(package, d)
         package.gameid = d.get('gameid')
 
-    def construct_task(self, **kwargs) -> 'ScummvmTask':
+    def construct_task(self, **kwargs) -> ScummvmTask:
         return ScummvmTask(self, **kwargs)
 
 
 class ScummvmTask(PackagingTask):
-    def iter_extra_paths(self, packages) -> Iterator[str]:
+    def iter_extra_paths(
+        self,
+        packages: Iterable[ScummvmGameData]
+    ) -> Iterator[str]:
         super(ScummvmTask, self).iter_extra_paths(packages)
 
         gameids = set()
@@ -89,10 +102,14 @@ class ScummvmTask(PackagingTask):
                             if os.path.isdir(path):
                                 yield path
 
-    def fill_extra_files(self, per_package_state):
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(package, ScummvmGameData)
 
         if package.type not in ('demo', 'full') and not package.gameid:
             return
