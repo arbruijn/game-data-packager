@@ -7,9 +7,6 @@
 
 from __future__ import annotations
 
-from abc import (ABCMeta, abstractmethod)
-from collections.abc import (Collection, Iterator)
-from typing import (Any, BinaryIO, Optional)
 import errno
 import os
 import shlex
@@ -18,6 +15,10 @@ import subprocess
 import tarfile
 import time
 import zipfile
+from abc import (ABCMeta, abstractmethod)
+from collections.abc import (Collection, Iterator)
+from types import TracebackType
+from typing import (Any, BinaryIO, Optional, Union)
 
 
 class UnpackableEntry(metaclass=ABCMeta):
@@ -215,7 +216,12 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
     def __enter__(self) -> StreamUnpackable:
         return self
 
-    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
+    def __exit__(
+        self,
+        ex_type: Optional[type[BaseException]] = None,
+        ex_value: Optional[BaseException] = None,
+        ex_traceback: Optional[TracebackType] = None
+    ) -> None:
         pass
 
 
@@ -228,22 +234,27 @@ class WrapperUnpacker(StreamUnpackable):
         self._impl: Optional[Any] = None
 
     @abstractmethod
-    def _wrap_entry(self, entry):
+    def _wrap_entry(self, entry) -> UnpackableEntry:
         raise NotImplementedError
 
     @abstractmethod
-    def _is_entry(self, entry) -> bool:
+    def _is_entry(self, entry: Any) -> bool:
         raise NotImplementedError
 
-    def __enter__(self):
+    def __enter__(self) -> WrapperUnpacker:
         return self
 
-    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
+    def __exit__(
+        self,
+        ex_type: Optional[type[BaseException]] = None,
+        ex_value: Optional[BaseException] = None,
+        ex_traceback: Optional[TracebackType] = None
+    ) -> None:
         if self._impl is not None:
             self._impl.close()
             self._impl = None
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[UnpackableEntry]:
         for entry in self._impl:
             yield self._wrap_entry(entry)
 
@@ -255,7 +266,7 @@ class WrapperUnpacker(StreamUnpackable):
 class TarEntry(UnpackableEntry):
     __slots__ = 'impl'
 
-    def __init__(self, impl) -> None:
+    def __init__(self, impl: tarfile.TarInfo) -> None:
         self.impl = impl
 
     @property
@@ -294,7 +305,7 @@ class TarEntry(UnpackableEntry):
         elif self.impl.issym():
             ret = 'l'
         else:
-            ret = '?<%s>' % self.impl.type
+            ret = '?<%r>' % self.impl.type
 
         if self.is_extractable:
             ret += 'r'
@@ -307,19 +318,25 @@ class TarEntry(UnpackableEntry):
 class DpkgDebUnpacker(WrapperUnpacker):
     def __init__(self, path: str) -> None:
         self._path = path
-        self._fsys_process = None
+        self._fsys_process: Optional[Any] = None  # ?
 
-    def __enter__(self):
+    def __enter__(self) -> DpkgDebUnpacker:
         self._fsys_process = subprocess.Popen(
             ['dpkg-deb', '--fsys-tarfile', self._path],
             stdout=subprocess.PIPE,
         ).__enter__()
+        assert self._fsys_process is not None
         self._impl = tarfile.open(
             self._path, mode='r|', fileobj=self._fsys_process.stdout,
         ).__enter__()
         return self
 
-    def __exit__(self, ex_type, ex_value, ex_traceback) -> None:
+    def __exit__(
+        self,
+        ex_type: Optional[type[BaseException]] = None,
+        ex_value: Optional[BaseException] = None,
+        ex_traceback: Optional[TracebackType] = None
+    ) -> None:
         if self._impl is not None:
             self._impl.__exit__(ex_type, ex_value, ex_traceback)
             self._impl = None
@@ -336,10 +353,10 @@ class DpkgDebUnpacker(WrapperUnpacker):
         assert isinstance(entry, TarEntry)
         return self._impl.extractfile(entry.impl)
 
-    def _is_entry(self, entry) -> bool:
+    def _is_entry(self, entry: Any) -> bool:
         return isinstance(entry, TarEntry)
 
-    def _wrap_entry(self, entry):
+    def _wrap_entry(self, entry: tarfile.TarInfo) -> UnpackableEntry:
         return TarEntry(entry)
 
 
@@ -373,17 +390,17 @@ class TarUnpacker(WrapperUnpacker):
         assert isinstance(entry, TarEntry)
         return self._impl.extractfile(entry.impl)
 
-    def _is_entry(self, entry) -> bool:
+    def _is_entry(self, entry: Any) -> bool:
         return isinstance(entry, TarEntry)
 
-    def _wrap_entry(self, entry):
+    def _wrap_entry(self, entry: tarfile.TarInfo) -> UnpackableEntry:
         return TarEntry(entry)
 
 
 class ZipEntry(UnpackableEntry):
     __slots__ = 'impl'
 
-    def __init__(self, impl) -> None:
+    def __init__(self, impl: zipfile.ZipInfo) -> None:
         self.impl = impl
 
     @property
@@ -408,7 +425,10 @@ class ZipEntry(UnpackableEntry):
 
 
 class ZipUnpacker(WrapperUnpacker):
-    def __init__(self, file_or_name) -> None:
+    def __init__(
+        self,
+        file_or_name: Union[str, BinaryIO]
+    ) -> None:
         super(ZipUnpacker, self).__init__()
         if hasattr(file_or_name, 'seekable') and not file_or_name.seekable():
             self.__seekable = False
@@ -423,10 +443,10 @@ class ZipUnpacker(WrapperUnpacker):
         for entry in self._impl.infolist():
             yield ZipEntry(entry)
 
-    def _is_entry(self, entry) -> bool:
+    def _is_entry(self, entry: Any) -> bool:
         return isinstance(entry, ZipEntry)
 
-    def _wrap_entry(self, entry):
+    def _wrap_entry(self, entry: zipfile.ZipInfo) -> UnpackableEntry:
         return ZipEntry(entry)
 
     @property
