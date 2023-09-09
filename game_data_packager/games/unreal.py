@@ -4,19 +4,28 @@
 # Copyright © 2016 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
 from collections.abc import (Sequence)
+from typing import (TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
 from ..util import (TemporaryUmask, mkdir_p)
 
+if TYPE_CHECKING:
+    from ..packaging import (PerPackageState)
+
 logger = logging.getLogger(__name__)
 
 
 class UnrealTask(PackagingTask):
-    def fill_extra_files(self, per_package_state) -> None:
+    def fill_extra_files(
+        self,
+        per_package_state: PerPackageState
+    ) -> None:
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
@@ -104,7 +113,7 @@ class UnrealTask(PackagingTask):
             import gi
             gi.require_version('GdkPixbuf', '2.0')
             from gi.repository import GdkPixbuf
-        except:
+        except Exception:
             logger.warning(
                 'Unable to load GdkPixbuf bindings. %s icon '
                 'will not be resized or converted',
@@ -139,7 +148,7 @@ class UnrealTask(PackagingTask):
 
 
 class UnrealGameData(GameData):
-    def construct_task(self, **kwargs) -> 'UnrealTask':
+    def construct_task(self, **kwargs) -> UnrealTask:
         return UnrealTask(self, **kwargs)
 
 
