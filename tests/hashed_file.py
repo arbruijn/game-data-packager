@@ -8,6 +8,7 @@ import hashlib
 import os
 import sys
 import unittest
+from typing import (BinaryIO, cast)
 
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
@@ -97,40 +98,45 @@ class HashedFileTestCase(unittest.TestCase):
     def test_progress(self) -> None:
         print('', file=sys.stderr)
         HashedFile.from_file('progress.bin',
-                             ZeroReader(SIZE),
+                             cast(BinaryIO, ZeroReader(SIZE)),
                              size=SIZE,
                              progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
         HashedFile.from_file('progress.bin',
-                             ZeroReader(SIZE),
+                             cast(BinaryIO, ZeroReader(SIZE)),
                              progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
 
         HashedFile.from_file('progress.bin',
-                             ZeroReader(SIZE),
+                             cast(BinaryIO, ZeroReader(SIZE)),
                              size=SIZE)
-        HashedFile.from_file('progress.bin', ZeroReader(SIZE))
+        HashedFile.from_file('progress.bin',
+                             cast(BinaryIO, ZeroReader(SIZE)))
 
         print('', file=sys.stderr)
         HashedFile.from_concatenated_files(
                 'concatenated.bin',
-                [ZeroReader(SIZE), ZeroReader(SIZE)],
+                [cast(BinaryIO, ZeroReader(SIZE)),
+                 cast(BinaryIO, ZeroReader(SIZE))],
                 size=2 * SIZE,
                 progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
         HashedFile.from_concatenated_files(
                 'concatenated.bin',
-                [ZeroReader(SIZE), ZeroReader(SIZE)],
+                [cast(BinaryIO, ZeroReader(SIZE)),
+                 cast(BinaryIO, ZeroReader(SIZE))],
                 progress=TerminalProgress(interval=0.1))
         print('', file=sys.stderr)
 
         HashedFile.from_concatenated_files(
                 'concatenated.bin',
-                [ZeroReader(SIZE), ZeroReader(SIZE)],
+                [cast(BinaryIO, ZeroReader(SIZE)),
+                 cast(BinaryIO, ZeroReader(SIZE))],
                 size=2 * SIZE)
         HashedFile.from_concatenated_files(
                 'concatenated.bin',
-                [ZeroReader(SIZE), ZeroReader(SIZE)])
+                [cast(BinaryIO, ZeroReader(SIZE)),
+                 cast(BinaryIO, ZeroReader(SIZE))])
 
     def tearDown(self) -> None:
         pass
