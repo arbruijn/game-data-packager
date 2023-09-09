@@ -71,7 +71,9 @@ class Downloader:
             mirrors.append(wanted.download)
             return mirrors
 
+        assert type(wanted.download) is dict
         for mirror_list, details in wanted.download.items():
+            assert type(details) is dict
             try:
                 f = open(os.path.join(ETCDIR, mirror_list), encoding='utf-8')
                 for line in f:
