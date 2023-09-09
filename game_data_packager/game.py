@@ -412,7 +412,9 @@ class GameData:
         packages: dict[str, Any] = {}
         ret: dict[str, Any] = {}
 
-        def sort_set_values(d):
+        def sort_set_values(
+            d: dict[str, set[Any]]
+        ) -> dict[str, list[str]]:
             ret = {}
             for k, v in d.items():
                 assert isinstance(v, set), (repr(k), repr(v))
@@ -583,6 +585,8 @@ class GameData:
         return ret
 
     def size(self, package: Package) -> tuple[int, int]:
+        assert package.install_files is not None
+        assert package.optional_files is not None
         size_min = 0
         size_max = 0
         for file in package.install_files:
@@ -609,7 +613,7 @@ class GameData:
     def _populate_package(
         self,
         package: Package,
-        d
+        d: dict[str, Any]
     ) -> None:
         if isinstance(package.engine, dict):
             if isinstance(self.engine, dict):
@@ -701,7 +705,7 @@ class GameData:
 
     def add_parser(
         self,
-        parsers: argparse._SubParsersAction,
+        parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
         **kwargs
     ) -> argparse.ArgumentParser:
@@ -740,7 +744,7 @@ class GameData:
         ignorable = False
 
         if stripped == '' or stripped.startswith('#'):
-            return
+            return None
 
         if stripped[0] == '.':
             ignorable = True
