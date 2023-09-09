@@ -56,14 +56,14 @@ class QuakeTask(PackagingTask):
 
 
 class QuakeGameData(GameData):
-    def construct_task(self, **kwargs: str) -> QuakeTask:
+    def construct_task(self, **kwargs) -> QuakeTask:
         return QuakeTask(self, **kwargs)
 
     def add_parser(
         self,
         parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs: str,
+        **kwargs,
     ) -> argparse.ArgumentParser:
         parser = super(QuakeGameData, self).add_parser(
             parsers, base_parser, conflict_handler='resolve',

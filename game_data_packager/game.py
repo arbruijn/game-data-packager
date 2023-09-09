@@ -780,7 +780,7 @@ class GameData:
 
     def _populate_groups(self, stream: TextIO) -> None:
         current_group = None
-        attributes = {}
+        attributes: dict[str, Any] = {}
 
         for line in stream:
             stripped = line.strip()
@@ -803,6 +803,7 @@ class GameData:
             elif stripped.startswith('{'):
                 assert current_group is not None
                 attributes = json.loads(stripped)
+                assert type(attributes) is dict
 
                 for k, v in attributes.items():
                     assert hasattr(current_group, k), k

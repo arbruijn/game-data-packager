@@ -5,6 +5,8 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import argparse
 import logging
 import os
@@ -12,7 +14,7 @@ import sys
 import textwrap
 import time
 import zipfile
-from typing import Optional
+from typing import (Any, Optional)
 
 from .config import (read_config)
 from .data import (ProgressCallback)
@@ -74,7 +76,7 @@ class TerminalProgress(ProgressCallback):
 
         print(' %s \r %s\r' % (self.pad, s), end='', file=sys.stderr)
 
-    def __enter__(self):
+    def __enter__(self) -> TerminalProgress:
         return self
 
     def __exit__(self, et=None, ev=None, tb=None) -> None:
@@ -253,7 +255,7 @@ def run_command_line() -> None:
     )
 
     class DumbParser(argparse.ArgumentParser):
-        def error(self, message):
+        def error(self, message: Any):
             pass
 
     dumb_parser = DumbParser(parents=(game_parser,), add_help=False)

@@ -89,7 +89,7 @@ class DoomGameData(GameData):
     ) -> DoomPackage:
         return DoomPackage(binary, data)
 
-    def construct_task(self, **kwargs: str) -> DoomTask:
+    def construct_task(self, **kwargs) -> DoomTask:
         return DoomTask(self, **kwargs)
 
 

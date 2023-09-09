@@ -4,6 +4,8 @@
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import difflib
 import json
 import os

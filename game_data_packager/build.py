@@ -7,10 +7,6 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Iterator
-from enum import Enum
-from typing import (Any, BinaryIO, Optional, TYPE_CHECKING)
 import logging
 import os
 import shutil
@@ -18,6 +14,10 @@ import stat
 import subprocess
 import tempfile
 import zipfile
+from collections import defaultdict
+from collections.abc import (Iterable, Iterator)
+from enum import Enum
+from typing import (Any, BinaryIO, Optional, Union, TYPE_CHECKING)
 
 import yaml
 
@@ -42,7 +42,9 @@ from .util import (
 )
 
 if TYPE_CHECKING:
-    from .data import (GameData, Package)
+    import argparse
+    from .data import (Package, WantedFile)
+    from .game import (GameData)
     from .packaging import (PackagingSystem)
 
 logging.basicConfig()
@@ -505,9 +507,9 @@ class PackagingTask:
         self,
         path: str,
         size: int,
-        hashes,
+        hashes: HashedFile,
         why: str,
-        candidates,
+        candidates: Iterable[HashedFile],
     ) -> None:
         message = (
             'found %s but it is not one of the expected versions:\n'
@@ -820,9 +822,9 @@ class PackagingTask:
 
     def consider_stream(
         self,
-        name,
+        name: str,
         unpacker,
-        provider=None
+        provider: Optional[WantedFile] = None
     ) -> None:
         if provider is None:
             try_to_unpack = self.game.files
@@ -910,7 +912,7 @@ class PackagingTask:
         self,
         package,
         provider,
-        wanted
+        wanted: WantedFile
     ) -> None:
         other_parts = provider.unpack['other_parts']
         for p in other_parts:
@@ -945,8 +947,8 @@ class PackagingTask:
 
     def fill_gap(
         self,
-        package,
-        wanted,
+        package: Package,
+        wanted: WantedFile,
         download: bool = False,
         log: bool = True,
         recheck: bool = False,
@@ -994,25 +996,25 @@ class PackagingTask:
                 )
 
                 for alt in wanted.alternatives:
-                    alt = self.game.files[alt]
+                    altf = self.game.files[alt]
                     logger.error(
                         (
                             '%s:\n'
                             '  expected:\n'
                             '    size:   '
                         ) + (
-                            '%s' if alt.size is None else '%d bytes'
+                            '%s' if altf.size is None else '%d bytes'
                         ) + (
                             '\n'
                             '    md5:    %s\n'
                             '    sha1:   %s\n'
                             '    sha256: %s'
                         ),
-                        alt.name,
-                        alt.size,
-                        alt.md5,
-                        alt.sha1,
-                        alt.sha256,
+                        altf.name,
+                        altf.size,
+                        altf.md5,
+                        altf.sha1,
+                        altf.sha256,
                     )
 
             return self.file_status[wanted.name]
@@ -1098,6 +1100,7 @@ class PackagingTask:
                     'trying provider %s found at %s',
                     provider_name, found_name,
                 )
+                assert provider.unpack is not None
                 fmt = provider.unpack['format']
 
                 self.unpack_tried.add(provider_name)
@@ -1139,13 +1142,15 @@ class PackagingTask:
                                     ).decode('ascii')
                                 )
 
-                to_unpack = provider.unpack.get('unpack')
+                to_unpack: list[str]
+                to_unpack_ = provider.unpack.get('unpack')
 
-                if to_unpack is None:
+                if to_unpack_ is None:
                     to_unpack = []
-
                     for f in provider.provides_files:
                         to_unpack.append(f.name.split('?')[0])
+                else:
+                    to_unpack = list(to_unpack_)
 
                 if fmt == 'dos2unix':
                     tmp = os.path.join(
@@ -1164,9 +1169,11 @@ class PackagingTask:
                     self.use_file(wanted.name, (wanted,), tmp, None)
                 elif fmt in ('tar.*', 'tar.gz', 'tar.bz2', 'tar.xz'):
                     reader = open(found_name, 'rb')
+                    skip = provider.unpack.get('skip', 0)
+                    assert type(skip) is int
                     with TarUnpacker(
                         found_name, reader, compression=fmt[4:],
-                        skip=provider.unpack.get('skip', 0),
+                        skip=skip,
                     ) as tar:
                         self.consider_stream(found_name, tar, provider)
                 elif fmt == 'deb':
@@ -1205,7 +1212,7 @@ class PackagingTask:
                         os.symlink(src, newsrc)
                         src = newsrc
                     check_call(
-                        ['lha', arg, src] + list(to_unpack),
+                        ['lha', arg, src] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1255,7 +1262,7 @@ class PackagingTask:
                     check_call(
                         [
                             'unace', 'x', os.path.abspath(found_name),
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1273,22 +1280,18 @@ class PackagingTask:
                             'unrar-nonfree', 'x',
                         ] + quiet + [
                             os.path.abspath(found_name),
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
                 elif fmt == 'innoextract':
-                    if 'unpack' in provider.unpack:
-                        to_unpack = provider.unpack['unpack']
-                    else:
+                    if 'unpack' not in provider.unpack:
                         # this will result in extraneous "-I <file>"
                         # parameters, but innoextract doesn't care
-                        to_unpack = set()
                         for f in provider.provides_files:
-                            to_unpack.add(f.name.split('?')[0])
                             for item in f.look_for:
-                                to_unpack.add(item)
-                    to_unpack = sorted(to_unpack)
+                                if item not in to_unpack:
+                                    to_unpack.append(item)
                     logger.debug(
                         'Extracting %r from %s', to_unpack, found_name,
                     )
@@ -1334,7 +1337,7 @@ class PackagingTask:
                             'unzip', '-j', '-C',
                         ] + quiet + [
                             os.path.abspath(found_name),
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1346,7 +1349,7 @@ class PackagingTask:
                         self.get_workdir(), 'tmp', provider_name + '.d',
                     )
                     mkdir_p(tmpdir)
-                    flags = provider.unpack.get('flags', [])
+                    flags: list[str] = provider.unpack.get('flags', [])
                     if not self.verbose:
                         flags.append('-bd')
                     check_call(
@@ -1354,7 +1357,7 @@ class PackagingTask:
                             '7z', 'x',
                         ] + flags + [
                             os.path.abspath(found_name)
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1372,7 +1375,7 @@ class PackagingTask:
                             'unar', '-D'
                         ] + quiet + [
                             os.path.abspath(found_name),
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1418,7 +1421,7 @@ class PackagingTask:
                     check_call(
                         [
                             'arj', 'e', os.path.abspath(found_name),
-                        ] + list(to_unpack),
+                        ] + to_unpack,
                         cwd=tmpdir,
                     )
                     for p in provider.unpack.get('other_parts', []):
@@ -1428,7 +1431,7 @@ class PackagingTask:
                                 os.path.join(
                                     os.path.dirname(found_name), p,
                                 ),
-                            ] + list(to_unpack),
+                            ] + to_unpack,
                             cwd=tmpdir,
                         )
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1479,7 +1482,7 @@ class PackagingTask:
                         [
                             'xorriso', '-osirrox', 'on', '-indev',
                             os.path.abspath(found_name), '-extract',
-                        ] + list(to_unpack) + [tmpdir],
+                        ] + to_unpack + [tmpdir],
                         cwd=tmpdir,
                     )
                     # we have to make the files in the tempdir writable
@@ -1521,9 +1524,10 @@ class PackagingTask:
 
         return self.file_status[wanted.name]
 
-    def check_complete(self, package, log: bool = False) -> bool:
+    def check_complete(self, package: Package, log: bool = False) -> bool:
         # Got everything?
         complete = True
+        assert package.install_files is not None
         for wanted in package.install_files:
             if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
                 continue
@@ -1662,6 +1666,7 @@ class PackagingTask:
             install_to = self.packaging.substitute(
                 package.install_to, package.name,
             )
+            assert type(install_to) is str
 
             if count_usr == 0 and count_doc == 1:
                 o.write('"/usr/share/doc/%s/%s"\n' % (package.name,
@@ -1691,7 +1696,9 @@ class PackagingTask:
             else:
                 o.write('are user-supplied files with copyright\n')
 
-            o.write(package.copyright or self.game.copyright)
+            copyright = package.copyright or self.game.copyright
+            assert type(copyright) is str
+            o.write(copyright)
             o.write(', with all rights reserved.\n')
 
             if licenses and per_package_state.component == 'local':
@@ -1860,7 +1867,11 @@ class PackagingTask:
 
         self.fill_extra_files(per_package_state)
 
-    def look_for_engines(self, packages, force=False):
+    def look_for_engines(
+        self,
+        packages: Iterable[Package],
+        force=False
+    ) -> None:
         engines = set()
 
         for p in packages:
@@ -1925,14 +1936,14 @@ class PackagingTask:
         else:
             return FillResult.UPGRADE_NEEDED
 
-    def iter_extra_paths(self, packages) -> Iterator[str]:
+    def iter_extra_paths(self, packages: Iterable[Package]) -> Iterator[str]:
         yield from ()
 
     def look_for_files(
         self,
-        paths=(),
+        paths: Iterable[str] = (),
         search: bool = True,
-        packages=None,
+        packages: Optional[Iterable[Package]] = None,
         binary_executables: bool = False
     ) -> None:
         paths = list(paths)
@@ -2041,7 +2052,7 @@ class PackagingTask:
             logger.debug('%s...', arg)
             self.consider_file_or_dir(arg)
 
-    def run_command_line(self, args) -> None:
+    def run_command_line(self, args: argparse.Namespace) -> None:
         if logging.getLogger().isEnabledFor(logging.DEBUG):
             logger.debug(
                 'package description:\n%s',
@@ -2232,7 +2243,7 @@ class PackagingTask:
             for pkg in pkgs:
                 subprocess.call([self.packaging.CHECK_CMD, pkg])
 
-    def rip_cd(self, package):
+    def rip_cd(self, package: Package) -> None:
         cd_device = self.cd_device
         if cd_device is None:
             cd_device = '/dev/cdrom'
@@ -2281,7 +2292,7 @@ class PackagingTask:
 
     def _add_cd_track(
        self,
-       package,
+       package: Package,
        number: int,
        filename: str,
     ) -> None:
@@ -2300,13 +2311,13 @@ class PackagingTask:
 
     def prepare_packages(
         self,
-        packages=None,
+        packages: Optional[Iterable[Package]] = None,
         build_demos: bool = False,
         download: bool = True,
         search: bool = True,
         log_immediately: bool = True,
         everything: bool = False,
-        requested_packages: set[str] = set(),
+        requested_packages: set[Package] = set(),
     ) -> set[Package]:
         if packages is None:
             packages = self.game.packages.values()
@@ -2316,7 +2327,7 @@ class PackagingTask:
         possible_with_steamcmd = set()
 
         if self.cd_device is not None:
-            rip_cd_packages = self.game.rip_cd_packages & packages
+            rip_cd_packages = self.game.rip_cd_packages & set(packages)
             if rip_cd_packages:
                 if len(rip_cd_packages) > 1:
                     logger.error(
@@ -2565,6 +2576,7 @@ class PackagingTask:
                 if gog_id in lgogdownloaded:
                     # something went bad, G-D-P will complain a lot anyway
                     continue
+                assert type(gog_id) is str
                 lgogdownloaded.add(gog_id)
                 tmpdir = os.path.join(self.get_workdir(), gog_id)
                 mkdir_p(tmpdir)
@@ -2618,12 +2630,14 @@ class PackagingTask:
             elif package.name in possible_with_steamcmd:
                 steam_id = package.steam.get('id') or self.game.steam.get('id')
                 steam_account = get_steam_account()
+                assert type(steam_account) is str
                 if not steam_password:
                     import getpass
                     steam_password = getpass.getpass(
                         "Please provided password for Steam account %s:"
                         % steam_account
                     )
+                assert type(steam_password) is str
                 # this should be guessed automatically like for GOG
                 # and not needed to be encoded in individual YAML files
                 if (
@@ -2678,10 +2692,10 @@ class PackagingTask:
 
     def build_packages(
         self,
-        ready,
+        ready: Iterable[Package],
         destination: str,
-        compress,
-    ):
+        compress: bool,
+    ) -> set[str]:
         packages = set()
 
         for package in ready:
@@ -2707,6 +2721,7 @@ class PackagingTask:
             # only compress if the caller says we should, the YAML
             # says it's worthwhile, and this isn't a ripped CD
             # (Vorbis is already compressed)
+            compression: Union[bool, str, list[str]]
             compression = compress and not package.rip_cd
             if compression:
                 compression = self.game.compression
@@ -2720,7 +2735,7 @@ class PackagingTask:
 
         return packages
 
-    def locate_steam_icon(self, package) -> Optional[str]:
+    def locate_steam_icon(self, package: Package) -> Optional[str]:
         id = package.steam.get('id') or self.game.steam.get('id')
         if not id:
             return None
@@ -2735,7 +2750,10 @@ class PackagingTask:
                 return icon
         return None
 
-    def iter_gog_paths(self, packages=None) -> Iterator[str]:
+    def iter_gog_paths(
+        self,
+        packages: Optional[Iterable[Package]] = None
+    ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2773,23 +2791,34 @@ class PackagingTask:
             except OSError:
                 continue
 
-    def iter_steam_paths(self, packages=None) -> Iterator[str]:
+    def iter_steam_paths(
+        self,
+        packages: Optional[Iterable[Package]] = None
+    ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
-        suffixes = set()
+        suffixes: set[str] = set()
+        path_or_paths: Union[None, str, list[str]]
         for p in packages:
-            if isinstance(p.steam.get('path'), list):
-                for path in p.steam.get('path'):
+            path_or_paths = p.steam.get('path')
+            if path_or_paths is None:
+                continue
+            elif isinstance(path_or_paths, list):
+                for path in path_or_paths:
                     suffixes.add(path)
             else:
-                suffixes.add(p.steam.get('path'))
-        if isinstance(self.game.steam.get('path'), list):
-            for path in self.game.steam.get('path'):
+                suffixes.add(path_or_paths)
+
+        path_or_paths = self.game.steam.get('path')
+        if path_or_paths is None:
+            pass
+        elif isinstance(path_or_paths, list):
+            for path in path_or_paths:
                 suffixes.add(path)
         else:
-            suffixes.add(self.game.steam.get('path'))
-        suffixes.discard(None)
+            suffixes.add(path_or_paths)
+
         if not suffixes:
             return
 
@@ -2832,7 +2861,10 @@ class PackagingTask:
                         )
                         yield os.path.realpath(path)
 
-    def iter_origin_paths(self, packages=None) -> Iterator[str]:
+    def iter_origin_paths(
+        self,
+        packages: Optional[Iterable[Package]] = None
+    ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
@@ -2851,6 +2883,7 @@ class PackagingTask:
             logger.debug('possible Origin root directory at %s', prefix)
 
             for suffix in suffixes:
+                assert type(suffix) is str
                 path = os.path.join(prefix, suffix)
                 if os.path.isdir(path):
                     logger.debug(
@@ -2864,6 +2897,7 @@ class PackagingTask:
         # optional license file is present
         if per_package_state.component == 'local':
             return
+        assert per_package_state.package.optional_files is not None
         for f in per_package_state.package.optional_files:
             if not f.license:
                 continue
@@ -2873,7 +2907,7 @@ class PackagingTask:
                 return
         return
 
-    def check_unpacker(self, wanted, log_as_warning: bool) -> bool:
+    def check_unpacker(self, wanted: WantedFile, log_as_warning: bool) -> bool:
         if not wanted.unpack:
             return True
 
