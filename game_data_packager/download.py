@@ -5,14 +5,20 @@
 # Copyright © 2015-2016 Alexandre Detiste <alexandre@detiste.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import logging
 import os
 import random
 import urllib.request
+from typing import (Optional, TYPE_CHECKING)
 
 from .data import (HashedFile)
 from .paths import (ETCDIR)
 from .util import (AGENT, mkdir_p)
+
+if TYPE_CHECKING:
+    from .data import (ProgressCallback, WantedFile)
 
 logging.basicConfig()
 logger = logging.getLogger(__name__)
@@ -27,16 +33,22 @@ class OutOfSpace(Exception):
 
 
 class Downloader:
-    def __init__(self, progress_factory=None) -> None:
+    def __init__(
+        self,
+        progress_factory: Optional[ProgressCallback] = None
+    ) -> None:
         self.download_failed: set[str] = set()
 
+        self.progress_factory: ProgressCallback
         if progress_factory is None:
-            self.progress_factory = lambda info=None: None
+            self.progress_factory = lambda info=None: None  # type: ignore
         else:
             self.progress_factory = progress_factory
 
     @staticmethod
-    def choose_mirror(wanted) -> list[str]:
+    def choose_mirror(wanted: WantedFile) -> list[str]:
+        assert type(wanted.download) is not None
+
         mirrors = []
         mirror = os.environ.get('GDP_MIRROR')
         if mirror:
@@ -94,10 +106,11 @@ class Downloader:
 
     def download(
         self,
-        wanted,
+        wanted: WantedFile,
         dest: str,
     ) -> tuple[str, HashedFile]:
         logger.debug('trying to download %s...', wanted.name)
+        assert type(wanted.size) is int
         statvfs = os.statvfs(dest)
         if wanted.size > statvfs.f_frsize * statvfs.f_bavail:
             logger.error(
@@ -127,7 +140,7 @@ class Downloader:
 
                 try:
                     size = int(rf.info().get('Content-Length'))
-                except:
+                except Exception:
                     size = None
                 if size and size != wanted.size:
                     logger.warning("File doesn't have expected size"
