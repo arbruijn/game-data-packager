@@ -1,2 +1,4 @@
 tar-ignore=.git
+tar-ignore=.mypy_cache
 tar-ignore=__pycache__
+tar-ignore=out
