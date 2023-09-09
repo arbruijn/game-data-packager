@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterator
 from enum import Enum
-from typing import (Any, BinaryIO, Optional)
+from typing import (Any, BinaryIO, Optional, TYPE_CHECKING)
 import logging
 import os
 import shutil
@@ -40,6 +40,10 @@ from .util import (
     recursive_utime,
     which,
 )
+
+if TYPE_CHECKING:
+    from .data import (GameData, Package)
+    from .packaging import (PackagingSystem)
 
 logging.basicConfig()
 logger = logging.getLogger(__name__)
@@ -156,9 +160,9 @@ def iter_fat_mounts(folder: str) -> Iterator[str]:
 class PackagingTask:
     def __init__(
         self,
-        game,
-        packaging=None,
-        builder_packaging=None
+        game: GameData,
+        packaging: Optional[PackagingSystem] = None,
+        builder_packaging: Optional[PackagingSystem] = None
     ) -> None:
         # A GameData object.
         self.game = game
@@ -579,7 +583,7 @@ class PackagingTask:
 
     def fill_gaps(
         self,
-        package,
+        package: Optional[Package],
         download: bool = False,
         log: bool = True,
         recheck: bool = False,
@@ -2303,7 +2307,7 @@ class PackagingTask:
         log_immediately: bool = True,
         everything: bool = False,
         requested_packages: set[str] = set(),
-    ):
+    ) -> set[Package]:
         if packages is None:
             packages = self.game.packages.values()
 
