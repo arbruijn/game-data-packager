@@ -14,7 +14,8 @@ import stat
 import subprocess
 import sys
 import yaml
-from typing import (Optional, TextIO, Type, Union)
+from types import TracebackType
+from typing import (Any, Optional, TextIO, Type, Union)
 
 SafeLoader: Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
 
@@ -59,14 +60,19 @@ class TemporaryUmask:
     def __enter__(self) -> None:
         self.saved_mask = os.umask(self.desired_mask)
 
-    def __exit__(self, et=None, ev=None, tb=None) -> None:
+    def __exit__(
+        self,
+        _et: Optional[type[BaseException]] = None,
+        _ev: Optional[BaseException] = None,
+        _tb: Optional[TracebackType] = None
+    ) -> None:
         saved_mask = self.saved_mask
 
         if saved_mask is not None:
             os.umask(saved_mask)
 
 
-def load_yaml(stream):
+def load_yaml(stream: TextIO) -> Any:
     return yaml.load(stream, Loader=SafeLoader)
 
 
@@ -103,7 +109,7 @@ def human_size(size: int) -> str:
     return '%.1f MiB' % (size / (MEBIBYTE))
 
 
-def copy_with_substitutions(from_: TextIO, to: TextIO, **kwargs) -> None:
+def copy_with_substitutions(from_: TextIO, to: TextIO, **kwargs: str) -> None:
     for line in from_:
         for k, v in kwargs.items():
             line = line.replace(k, v)
@@ -223,13 +229,13 @@ def run_as_root(argv: list[str], gain_root: str = '') -> None:
         subprocess.call([gain_root] + list(argv))
 
 
-def check_call(command: list[str], *args, **kwargs) -> None:
+def check_call(command: list[str], *args: Any, **kwargs: Any) -> None:
     """Like subprocess.check_call, but log what we will do first."""
     logger.debug('%r', command)
     subprocess.check_call(command, *args, **kwargs)
 
 
-def check_output(command: list[str], *args, **kwargs):
+def check_output(command: list[str], *args: Any, **kwargs: Any) -> Any:
     """Like subprocess.check_output, but log what we will do first."""
     logger.debug('%r', command)
     return subprocess.check_output(command, *args, **kwargs)
