@@ -17,7 +17,7 @@ from typing import (BinaryIO, Optional, TypeVar, Union)
 
 from . import (StreamUnpackable, UnpackableEntry)
 
-P = TypeVar('P', str, bytes, int, io.BufferedReader)
+PathOrFile = TypeVar('PathOrFile', str, bytes, int, io.BufferedReader)
 
 logger = logging.getLogger(__name__)
 
@@ -310,7 +310,7 @@ class NotUmod(ValueError):
 
 
 def _open(
-    path_or_file: P
+    path_or_file: PathOrFile
 ) -> tuple[BinaryIO, str, int, int, int, int, bool]:
     if isinstance(path_or_file, (str, bytes, int)):
         close_file = True
@@ -364,7 +364,7 @@ class Umod(StreamUnpackable):
 
     def __init__(
         self,
-        path_or_file: P,
+        path_or_file: PathOrFile,
         mode: str = 'r'
     ) -> None:
         """Constructor.
@@ -572,7 +572,7 @@ class Umod(StreamUnpackable):
         super(Umod, self).printdir()
 
 
-def is_umod(path_or_file: P) -> bool:
+def is_umod(path_or_file: PathOrFile) -> bool:
     try:
         _open(path_or_file)
         return True
