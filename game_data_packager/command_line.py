@@ -14,7 +14,8 @@ import sys
 import textwrap
 import time
 import zipfile
-from typing import (Any, Optional)
+from types import TracebackType
+from typing import (Any, NoReturn, Optional)
 
 from .config import (read_config)
 from .data import (ProgressCallback)
@@ -79,7 +80,12 @@ class TerminalProgress(ProgressCallback):
     def __enter__(self) -> TerminalProgress:
         return self
 
-    def __exit__(self, et=None, ev=None, tb=None) -> None:
+    def __exit__(
+        self,
+        _et: Optional[type[BaseException]] = None,
+        _ev: Optional[BaseException] = None,
+        _tb: Optional[TracebackType] = None
+    ) -> None:
         self()
 
 
@@ -97,7 +103,13 @@ def run_command_line() -> None:
     )
 
     class VersionAction(argparse.Action):
-        def __call__(self, parser, namespace, values, option_string=None):
+        def __call__(
+            self,
+            parser: Any,
+            namespace: argparse.Namespace,
+            values: Any,
+            option_string: Optional[str] = None
+        ) -> None:
             print(GAME_PACKAGE_VERSION)
             exit(0)
 
@@ -118,7 +130,13 @@ def run_command_line() -> None:
     )
 
     class DebugAction(argparse.Action):
-        def __call__(self, parser, namespace, values, option_string=None):
+        def __call__(
+            self,
+            parser: Any,
+            namespace: argparse.Namespace,
+            values: Any,
+            option_string: Optional[str] = None
+        ) -> None:
             logging.getLogger().setLevel(logging.DEBUG)
 
     base_parser.add_argument(
@@ -255,7 +273,7 @@ def run_command_line() -> None:
     )
 
     class DumbParser(argparse.ArgumentParser):
-        def error(self, message: Any):
+        def error(self, message: Any) -> NoReturn:  # type: ignore[empty-body]
             pass
 
     dumb_parser = DumbParser(parents=(game_parser,), add_help=False)
