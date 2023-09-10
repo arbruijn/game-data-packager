@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import subprocess
+from types import TracebackType
 from typing import Optional, Union
 
 from . import (SimpleUnpackable)
@@ -31,7 +32,12 @@ class InnoSetup(SimpleUnpackable):
     def __enter__(self):
         return self
 
-    def __exit__(self, _et, _ev, _tb) -> None:
+    def __exit__(
+        self,
+        _et: Optional[type[BaseException]] = None,
+        _ev: Optional[BaseException] = None,
+        _tb: Optional[TracebackType] = None
+    ) -> None:
         pass
 
     def extractall(

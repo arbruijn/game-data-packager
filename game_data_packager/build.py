@@ -17,6 +17,7 @@ import zipfile
 from collections import defaultdict
 from collections.abc import (Iterable, Iterator)
 from enum import Enum
+from types import TracebackType
 from typing import (Any, BinaryIO, Optional, Union, TYPE_CHECKING)
 
 import yaml
@@ -248,7 +249,12 @@ class PackagingTask:
     def __enter__(self):
         return self
 
-    def __exit__(self, _et, _ev, _tb) -> None:
+    def __exit__(
+        self,
+        _et: Optional[type[BaseException]] = None,
+        _ev: Optional[BaseException] = None,
+        _tb: Optional[TracebackType] = None
+    ) -> None:
         for d in self._cleanup_dirs:
             shutil.rmtree(
                 d,
