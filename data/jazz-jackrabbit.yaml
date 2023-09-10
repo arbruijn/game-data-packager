@@ -45,7 +45,6 @@ files:
       - documentation hh95
       - licenses
       - licenses hh95
-      - GOG cruft
 
   jjxmas95.zip:
     download: https://image.dosgamesarchive.com/games/jjxmas95.zip
@@ -429,131 +428,6 @@ groups:
       .9437      2ff588805152c676671d78a540d1bdde MDRV005D.MUS
       .2253      ad8a3d3788910b11e46a1ee286bf0867 MDRVINFO.INT
       .2883      e90601d2ece899a8be9de249df585f6e SETUP.INT
-      .11538     9dd36a123ea88d63cd7d4236540d1c72 goggame-1808582759.hashdb
-      .81708     d34d5289ecdaf3c0011f9bfeb53eead0 goggame-1808582759.ico
-      .1340      e3fa04e24467dfc0b6aab6fbad94076c goggame-1808582759.info
-      .1618      fcc53316716b1b84eccef91bb2fc64d9 goggame-1808582759.script
-      .276316    3dca1296cd8af3a4c092f956fa48a523 webcache.zip
-      .159134    9367daefa67a7b0348351c7166cee165 tmp/1439275574_brazilian.jpg
-      .158915    04b657b4a712e37c96cd0cc3d9e5038e tmp/1439275574_chinese.jpg
-      .159660    0ba81d33d4096744a4eb8edfa55ba622 tmp/1439275574_english.jpg
-      .159105    928e75582ac93a06e3fddf625e1586cf tmp/1439275574_french.jpg
-      .158974    a52d82f1a3af4c81545f126cbf6eedbc tmp/1439275574_german.jpg
-      .158139    ac5fabf1a6ef4dd833cc65b0fddd387b tmp/1439275574_polish.jpg
-      .158231    564115f4b06b2ebe288134da8efaec1c tmp/1439275574_russian.jpg
-      .212110    19eb268eefeadccb7701690234ef1fe2 tmp/1445609115_brazilian.jpg
-      .211874    aa1033e92d597b5867f2c01a4f6453dd tmp/1445609115_chinese.jpg
-      .212577    15f32d97e784047cf50016439c306d26 tmp/1445609115_english.jpg
-      .212049    59bcabbdb8bcddde245420d70395623a tmp/1445609115_french.jpg
-      .211954    09e3ac0576792be9590da2ae7cf2bd36 tmp/1445609115_german.jpg
-      .211060    959eaafdae72f45ece940e0c398871b8 tmp/1445609115_polish.jpg
-      .211264    45dee7b0073ffa4837351b001a5a7699 tmp/1445609115_russian.jpg
-      .1673      2fcf41329a6db7c0d23964f95981d2b7 tmp/BigFail.png
-      .3490      242505a479202afc0f531fcad29462e2 tmp/BigFail200.png
-      .3415      5b43a5d975a53f4fc1da67ce9f7784c1 tmp/BigOK.png
-      .13114     bc2a52d81a37485ac6c8e8945edb015d tmp/BigOK200.png
-      .1619      14324aea79d4fc0531951521e62fef58 tmp/BigWarn.png
-      .3345      b11483cb284a649bd3b988e2e462bae9 tmp/BigWarn200.png
-      .19349     33ccbac2e71b612ff150c56327026383 tmp/DOSBoxSource.txt
-      .2374      beddf2a98dc9d84666fe393aed97eb7a tmp/EULA.png
-      .46087     f9d4a7a52d7ca58218e561cdf922a797 tmp/EULA.txt$0
-      .10741     3f060d3a4c31e3e76467d81636ded8b7 tmp/EULA200.png
-      .2693      461dfeb75927bdb39f9db5348612a611 tmp/EULAAccepted.png
-      .11682     2f71289798f0d52aeca2e1bd639fbe87 tmp/EULAAccepted200.png
-      .1508      c596bc9111edc702bbbb29b70984254f tmp/EULAShow.png
-      .2202      e4e2afbc6d0a42db5ff839867eae8ab9 tmp/EULAShow200.png
-      .3602      298f98599d53571554f2f4cbd4c19809 tmp/EULA_bkg.png
-      .2429      d8bff207dd438a5f6fc789f4a5aff007 tmp/GOG.png
-      .2429      d8bff207dd438a5f6fc789f4a5aff007 tmp/GOG200.png
-      .2844      829df95ebf7e05e45fc28bbc91ae6417 tmp/GOG200_new.png
-      .217360    629a55a7e793da068dc580d184cc0e31 tmp/OpenSans-Regular.ttf
-      .221328    33f225b8f5f7d6b34a0926f58f96c1e9 tmp/OpenSans-Semibold.ttf
-      .28351     aa73c5a5342a5c09a826d24c3a2e5e8f tmp/QTEULA.txt$0
-      .62895     650bee8a9ef04c41760502a1c3b89c76 tmp/Support.ico
-      .344715    84937e0841ee4f122986e43e132441d1 tmp/background.jpg
-      .4954      8fac70259ad464337cc995bd38e87d51 tmp/background.png
-      .1250      1ff5760ab95360f591ea4a4d7901f2e2 tmp/bg-bot@2x.jpg
-      .340       a10b6ce6fc3bfeeec911654819a853d3 tmp/bottombar.png
-      .938       4b5bc69c43b46fc43e570f701ff29984 tmp/bottombar200.png
-      .4934      8a723079c3227af1b921d7c83c6ae023 tmp/btn_browse.png
-      .11811     b7c41ed884eea70666e8a4078590c03b tmp/btn_browse200.png
-      .3442      d58b93ac58378ddba648f62999e0fad1 tmp/btn_close.png
-      .9556      a62beb44a5524a455b53dcafed301a19 tmp/btn_close200.png
-      .4276      d49237ee4f4ad5e41ea0f8ed313b8d23 tmp/btn_continue.png
-      .11493     8a4e8d197409e58572d73697b6b4b8d9 tmp/btn_continue200.png
-      .3846      94604a5d61793700fc7c38bf1afeec52 tmp/btn_exit.png
-      .8575      c0cbb430d1f97303a05b05fe3e4eb9f1 tmp/btn_exit200.png
-      .10203     b9162fa4cd2e29aa8dc3a7927b6b3703 tmp/btn_launch.png
-      .22015     6ce596ef0cd96ad28339ecdfdbdbf5a7 tmp/btn_launch200.png
-      .8944      3befe9739354ee24a0b1ea8df05ce274 tmp/btn_md5.png
-      .12831     eced4ced8b4ff6e9917cc9e6e8a13212 tmp/btn_md5200.png
-      .5127      7e91303822bcb2b8c3b1e6ff2fcb3741 tmp/btn_options.png
-      .12831     eced4ced8b4ff6e9917cc9e6e8a13212 tmp/btn_options200.png
-      .5773      328e27ebf7a1ace7d1b0355cc3e1e9f4 tmp/btn_save_as.png
-      .15961     aa8326210876545f45b391634794deff tmp/btn_save_as200.png
-      .3308      b607cbe6ef258b28b8b4867acbcaa907 tmp/btn_skip.png
-      .8728      cc3b9583a444462277bdfb32588a261c tmp/btn_skip200.png
-      .4316      ebc4ea6752aadf244b436343150d9296 tmp/btn_start.png
-      .9817      988eab46e9c37abee09f666ce85bb717 tmp/btn_start200.png
-      .10747     87542ee488b6b4952c5d51e466c2d5c3 tmp/btn_tryagain.png
-      .24823     f17198b5457b8523b513fdb662b88cbd tmp/btn_tryagain200.png
-      .726       df10adc25b673e74e19971c17bee5a98 tmp/error.png
-      .1818      5d0d1860eb5a65634eb5d91213afed28 tmp/error200.png
-      .1474      263720c4b8bb111567a2a49989b8f467 tmp/error_icon.png
-      .2189      0f52bc493744b1a61b501d903361bbb5 tmp/error_icon200.png
-      .69248     88cbd6c016021b7b4a4b15879476ec6b tmp/gog.ico
-      .344715    84937e0841ee4f122986e43e132441d1 tmp/gog_installer_background.jpg
-      .3948      d5b63bdfa47ef5954917c148bacf7b13 tmp/gog_new.png
-      .7         2e1d6dbf273f8b1cec0476eba6e03e99 tmp/md5log.ini
-      .1209      103c1368e60806b1b7995a0894eacf87 tmp/ok.png
-      .2229      ca4bb4b4f8b8b29da8f6419101269619 tmp/ok200.png
-      .1152      ad7fc1e37e40da38dd57adc446cc6c0e tmp/progress_center.png
-      .1291      6e413f641d546e12651489b853d7b11f tmp/progress_center200.png
-      .1174      290c7612ad7a077028cd3dc78ce99673 tmp/progress_left.png
-      .792       9ca6377c629b9844e9afe9a813a87a7a tmp/progress_left200.png
-      .1177      c25a41f022a74308d944d1e807d72f44 tmp/progress_right.png
-      .828       a7c1cdc62739704269ff51e903e79cde tmp/progress_right200.png
-      .1025      f0bab7249663d829a16fc210e7ccf497 tmp/scroll-handle-bot.png
-      .1032      92088fcb82ece9a2053d067ed44dc8af tmp/scroll-handle-top.png
-      .263       de8564b5fa4559c9bd6e5bc938b310db tmp/slideshow.ini
-      .1118      3f2b0c22f8ea28dcbb82b39a16a039aa tmp/track_center.png
-      .1236      3243674a71f8b569eaf982f63ca8bf17 tmp/track_center200.png
-      .1137      55dacb00cbe2825a8540236c5777a205 tmp/track_left.png
-      .558       e785accc00b77c8b372836d695552587 tmp/track_left200.png
-      .1147      ddec70b6c49be3e8c3a7d01c2f6ff1c5 tmp/track_right.png
-      .557       a3478ff363919cfd980e065771c00b1f tmp/track_right200.png
-      .1737      9c6cdbff163e6e8d38b516f35021f903 tmp/trackbar_back.png
-      .4504      773d2404d18a64f2c32f948c90fe03d3 tmp/trackbar_back200.png
-      .2045      dad8634308782356f80c950e80888f0a tmp/trackbar_btn.png
-      .5787      a0172400cb7000374a50a7cdb1abf939 tmp/trackbar_btn200.png
-      .30788     5f987a498799ee802b6785b499d3e5ad tmp/AdobeAirEULA.txt
-      .10161     28847957c90b29ae96594907e653b803 tmp/DirectXEULA.txt
-      .1559      05793cbb3b55bd172139f36d66f1e287 tmp/EULA.txt
-      .50720     4e2bebfb4022c35affd135038382d634 tmp/EULA_de-DE.txt
-      .46087     f9d4a7a52d7ca58218e561cdf922a797 tmp/EULA_en-US.txt
-      .51034     8946262751edca57d8fced892e14d4e0 tmp/EULA_fr-FR.txt
-      .65707     d3b3757740e51319016f7c1b8f50fd4c tmp/EULA_pl-PL.txt
-      .56227     371bd65eb21685e2229e7cc99437f832 tmp/EULA_pt-BR.txt
-      .72002     2b8cfe219e07633917039cd0292b6ea2 tmp/EULA_ru-RU.txt
-      .57350     04159acd7a4c7515d82d01e824205c8c tmp/EULA_zh-Hans.txt
-      .1559      05793cbb3b55bd172139f36d66f1e287 tmp/GOG_EULA.txt
-      .5117      95c96b68b09228c7ce05fb4fb6c495b1 tmp/MSVC2005EULA.txt
-      .5198      dbbf5a5480ee625dc67d78ec3e794024 tmp/MSVC2008EULA.txt
-      .5116      587bc1c4340f7ea90864deda972b47ae tmp/MSVC2010EULA.txt
-      .5249      3a8f6d4c99b89307fc1d64d59589f4b0 tmp/MSVC2012EULA.txt
-      .5298      fe7d2d388fa811d0b9356fcaa0071995 tmp/MSVC2013EULA.txt
-      .7154      6528f925a5cbad3efd88d424711c52ce tmp/MSVC2015EULA.txt
-      .1856      0ca28ac31732c48080ecfb8d95a99521 tmp/OpenALEULA.txt
-      .9809      8868eb65b7c6034425c785fbf95b40b7 tmp/PhysX EULA.txt
-      .28351     aa73c5a5342a5c09a826d24c3a2e5e8f tmp/QTEULA.txt
-      .50289     0bea6e108db3a1a4c8bfb4585bc5b4da tmp/ScummVMEULA.txt
-      .7225      9186d6789769081510580479989a9c8a tmp/XNAEULA.txt
-      .19734     116d1251644dc0b892e675816b124e30 tmp/dosboxEULA.txt
-      .19734     116d1251644dc0b892e675816b124e30 tmp/dosboxglideEULA.txt
-      .12587     f85151a511485008fd7d8570c604d6c8 tmp/dotnet35EULA.txt
-      .12589     f02e6f899909b7863731e5fa599478d0 tmp/dotnet40EULA.txt
-      .3036      d58c7c03f6a35702a9f0a23a45c6cbdd tmp/dotnet45EULA.txt
-      .327       b7e4a35b796fb5bac82936d2e50f3800 tmp/nGlideEULA.txt
       .239872    aef49c041bdf3b32510e1841b3cf19f6 FILE0001.EXE
       .15360     9ef7f51c7c9fb9ee32e8f054f89b3b3a HELPME.EXE
       .276       4a8f864349f7e2ae7488499268b7e018 FILE_ID.DIZ?hh95
@@ -562,13 +436,6 @@ groups:
       .141859    9ecce9b04c9617da516893a3dd9983e0 SETUP.EXE?hh95
       .3680      47ad6fefedaab3b3ee49c836e24b2faa JAZZ.EXE
       .104914    cc41d2c26c6296f90a4582f7c0aa120b SETUP.EXE
-      .10802     a37f54b03f161ecd19b1f9de1c5be966 __support/dosbox_jazz.conf
-      .1152      df4606f23dd27eba3c62bd2e2adf642c __support/dosbox_jazz_single.conf
-      .1115416   d75a30a0a9bfee3c01b0e98702ddeef9 __support/scriptinterpreter.exe
-      .65024     1c55ae5ef9980e3b1028447da6105c75 tmp/InnoCallback.dll
-      .35840     0177746573eed407f8dca8a9e441aa49 tmp/botva2.dll
-      .71168     1d51fac9e2384eeb674199cfd5281d7d tmp/crcdll.dll
-      .19734     116d1251644dc0b892e675816b124e30 tmp/dosboxEULA.txt$0
 
   documentation:
     doc: true
@@ -985,139 +852,7 @@ sha1sums: |
   e03d41781ed45c18afb862bd43d6e996625e3abc STARTUP.0SC
   808202b58347dd0dff3fa5be326f952b591970b3 XM2.PSM
   37a2ecd5d4e24dfaad007f9bcab835d952df1f84 XM3.PSM
-  .5a0d317c5d696e7a2b5226fd1fbb9af6bfa82395 __support/dosbox_jazz.conf
-  .88e8e2c488f570bcbe1a19b267e783658d15b61c __support/dosbox_jazz_single.conf
-  .e8815521265dcf27238fb21f41440da81331b3c5 __support/scriptinterpreter.exe
-  .a48107c55ea90f97904260e4261c4a1d0099de6b goggame-1808582759.hashdb
-  .dd3ecdfc29112e822699206fb2ce3af84b1db527 goggame-1808582759.ico
-  .105172089b1661bd517f66a3412e2bc1cf12a9b4 goggame-1808582759.info
-  .cb8c3779cad6bd85267b53c7d8259c56c4ac7cc3 goggame-1808582759.script
-  .db8f61629178cb941b0257b4290dd211241a1072 webcache.zip
   45e57f80185e341f0092b3b85bb78fd5b6364107 setup_jazz_jackrabbit_2.0hf_(16882).exe
-  .6c116f97c05ad3bcd347d9216cf50b58ecba8702 tmp/1439275574_brazilian.jpg
-  .cfcb25eb0a1f5bbdae463768fd69c59b7f699ff5 tmp/1439275574_chinese.jpg
-  .cc61dfe666acbb18c64ab2fd97a887c813768134 tmp/1439275574_english.jpg
-  .a107b2fbfa3f78ae3880f4c0cf6eec1d1a48d8fd tmp/1439275574_french.jpg
-  .5e2d60fba31de3a822b2e0cfed90e6be7cf9a392 tmp/1439275574_german.jpg
-  .1b727e5c4a96fe61c2cd73f7d3a4d329b0ce8aa7 tmp/1439275574_polish.jpg
-  .3e4233934fff242b463d9a5260bef6e628857f37 tmp/1439275574_russian.jpg
-  .f9401e3d7ee3380394f7af2257e77a36a1ea749c tmp/1445609115_brazilian.jpg
-  .a2853c5674a82d68815971862926ae679e18cfbd tmp/1445609115_chinese.jpg
-  .80e7879bf1dec81e34d69de58675ea7fd001bb12 tmp/1445609115_english.jpg
-  .7790fed7bea066aa8597dfab69ceb52e0b2a86d2 tmp/1445609115_french.jpg
-  .9ca84fd89b03fec8cb3218e68d6186d3b55f5af3 tmp/1445609115_german.jpg
-  .8f214bab549c8a86abf99fcc6e6f0e5ba547b74a tmp/1445609115_polish.jpg
-  .35537bfd1c616434f0ca29cca47c58521b69929f tmp/1445609115_russian.jpg
-  .afbbe9ed31fe9b32755e0ca43cc2dbbd6a7b85e4 tmp/AdobeAirEULA.txt
-  .fdc0d10d440958a8681ce4efe38e99faf31118a4 tmp/BigFail.png
-  .b694ed69c5d8a9a94f4b07945d187f622f1e8210 tmp/BigFail200.png
-  .8543fa1e471030049942252b23cb22e0880c3af5 tmp/BigOK.png
-  .19592351f8e16b67d61ceebdcc77e18a0fc0adff tmp/BigOK200.png
-  .fb39b8db484d2f900b966da67eb640f60889e189 tmp/BigWarn.png
-  .a45f9d9d962e064545122535da6354f6741693ec tmp/BigWarn200.png
-  .4eb7162af1f67a140387788c3610cfe80aafe8b4 tmp/DOSBoxSource.txt
-  .b78b8b96745c7fcc6e48bec503978be75b502c22 tmp/DirectXEULA.txt
-  .a190d0f69cad94824d846be694c3afeb98255ccb tmp/EULA.png
-  .b5223c0665c876aded773c806647875110bdf9cb tmp/EULA.txt
-  .8db333d00145f8604e41c0ad013476d034375af9 tmp/EULA.txt$0
-  .1c67c01c67fcd53949b25104d49437529bf8c2fc tmp/EULA200.png
-  .b7893b1fff6801e37ee7337d876962a09184941e tmp/EULAAccepted.png
-  .2ca1a192a1a67dd9775c3c096e809009f9549f1a tmp/EULAAccepted200.png
-  .d4712c7b91ff4f8994e7907d31357c42eb47c738 tmp/EULAShow.png
-  .e0dddc27aa5954cc84d3adda7c6584042f650bd5 tmp/EULAShow200.png
-  .53fea23b9f053e13a5a851000c5c1d439b735236 tmp/EULA_bkg.png
-  .cbd10fb95c7f9765c423269ab442c3ac736b940c tmp/EULA_de-DE.txt
-  .8db333d00145f8604e41c0ad013476d034375af9 tmp/EULA_en-US.txt
-  .88fa7d5e8fe5dc97425b749a80b41048db510861 tmp/EULA_fr-FR.txt
-  .abb83e56fc57cefc65dcdebbef182e1cae4dc93e tmp/EULA_pl-PL.txt
-  .f4969c3455f2091a854e287af9ecd7f8fd3d5121 tmp/EULA_pt-BR.txt
-  .c9e59bd0f797ba1cacbdbed0d3d166c5f1ada42d tmp/EULA_ru-RU.txt
-  .f1d27056301f9169e3f809a06020c9666826ca6e tmp/EULA_zh-Hans.txt
-  .6b9081052b11f943332009fe86deab691d1c73d9 tmp/GOG.png
-  .6b9081052b11f943332009fe86deab691d1c73d9 tmp/GOG200.png
-  .d5df41f96c04e0b4b049b2d0f95371552345f50d tmp/GOG200_new.png
-  .b5223c0665c876aded773c806647875110bdf9cb tmp/GOG_EULA.txt
-  .f85218e10e6aa23b2f5a3ed512895b437e41b45c tmp/InnoCallback.dll
-  .62f177e10bece19c77d5da05e682fbcf793936f3 tmp/MSVC2005EULA.txt
-  .555b843e38fb220083018acd8e8c4528ad9d78c6 tmp/MSVC2008EULA.txt
-  .e02200ba70d3de7e9298b05e0c1461f70740f05f tmp/MSVC2010EULA.txt
-  .4cca9880868fcf8a058972954e191062e4dfea65 tmp/MSVC2012EULA.txt
-  .d8c9b06ab18882909e58b73950cbc962631cf4bd tmp/MSVC2013EULA.txt
-  .338469ad2039480228e1d8a314750db4edc50f1e tmp/MSVC2015EULA.txt
-  .843c912f545197dd630b3c0f718c35232fc0f4e7 tmp/OpenALEULA.txt
-  .3564ed0b5363df5cf277c16e0c6bedc5a682217f tmp/OpenSans-Regular.ttf
-  .f1ee7a9c6d13ee2d642a806c09e737275e613792 tmp/OpenSans-Semibold.ttf
-  .c8f708aef1a7f940dd0acadbfc9ad6ab8fb85a20 tmp/PhysX EULA.txt
-  .9d7a9e5e5bf85ad2d5a15db969245dbeb484e42c tmp/QTEULA.txt
-  .9d7a9e5e5bf85ad2d5a15db969245dbeb484e42c tmp/QTEULA.txt$0
-  .a2efc72b2795be276360955a94f5739af876609c tmp/ScummVMEULA.txt
-  .c18a2d771d2487e6c6dc51a2ba1127f4ebb0213a tmp/Support.ico
-  .be407ad5da5735316d8d6bd59b3bb9a7bc247ee0 tmp/XNAEULA.txt
-  .8307fd64ae7aac290d13063372cb03ad0a5c9b5e tmp/background.jpg
-  .193fd55a7e89914464d2c62cfb9c6584cce5108d tmp/background.png
-  .02fd9cd8391c8384fb24055523f9a10aac4fad69 tmp/bg-bot@2x.jpg
-  .baa85668d834f670764390acaa6c7adbb709cd2e tmp/bottombar.png
-  .80e0a01ee2423869e88892fe42b2cfbe1bb56647 tmp/bottombar200.png
-  .6b462adf78059d26cbc56b3311e3b97fcb8d05f7 tmp/botva2.dll
-  .765b5ef01698df575df399773b99e956d4bd8099 tmp/btn_browse.png
-  .a966f4ac14fdff54c537b597a6086be1caffdd57 tmp/btn_browse200.png
-  .635e797fe80f39c9ead1d959e415ca6b95b282cd tmp/btn_close.png
-  .495185bada75693d09cc1827085298d5421ee4d5 tmp/btn_close200.png
-  .4ce1c5b7c207e85f91cad2519ff940234cc36af8 tmp/btn_continue.png
-  .c45e6f7587a5893388b589ee4e92ebcb30ce3b28 tmp/btn_continue200.png
-  .f75deacb1fc57a79ac00e9d46d62725267a9fe68 tmp/btn_exit.png
-  .1f1caf45ab6ea11edd82e4f1b6865a5e960f9fd6 tmp/btn_exit200.png
-  .b11229178cc9ceb3b40dd4f17024a8e93d5d819b tmp/btn_launch.png
-  .fbb0ca6462c4f750a4688bf215da6f8ea3900d8c tmp/btn_launch200.png
-  .ab0bda986a8c46aa19f57b75a2b7b22445a3c625 tmp/btn_md5.png
-  .bae914a487e9caa238d02cf4e7a77f0e1d58cf64 tmp/btn_md5200.png
-  .3c4bfe894e43bbbc73aa65919e44f21166eee221 tmp/btn_options.png
-  .bae914a487e9caa238d02cf4e7a77f0e1d58cf64 tmp/btn_options200.png
-  .e547dd31d9c165eb4e329aaeb471324baf452b95 tmp/btn_save_as.png
-  .188ac1801579c1fa939b8159c4f703b75f2a5746 tmp/btn_save_as200.png
-  .a73bf0d9237ff354921e42e95f0c3cc4f15888e4 tmp/btn_skip.png
-  .c3d55aa9473f4425019e24439a2ff1f4ef390555 tmp/btn_skip200.png
-  .34422e228dd89681d797e57a68d8c133052cd44d tmp/btn_start.png
-  .d20b712a9c154c21fc1e19834fad41c4e7cdffee tmp/btn_start200.png
-  .f2922e9b90f12eaf943e603900502a6c5ee6825b tmp/btn_tryagain.png
-  .62caa4f765e573fc4c3e36aa156285831bd875f3 tmp/btn_tryagain200.png
-  .861dfdc121357d605d0cc3793266713788109eb2 tmp/crcdll.dll
-  .a3a7d5945251def4ad7cb703cf4285295e230827 tmp/dosboxEULA.txt
-  .a3a7d5945251def4ad7cb703cf4285295e230827 tmp/dosboxEULA.txt$0
-  .a3a7d5945251def4ad7cb703cf4285295e230827 tmp/dosboxglideEULA.txt
-  .b2746368b50caa6456f869109a59ab3aab0fca93 tmp/dotnet35EULA.txt
-  .62721d68f114d4588453135ea54c1d709b3d7037 tmp/dotnet40EULA.txt
-  .0fb0cf37822b9e52ef90f2539b5cb65fbfcbe900 tmp/dotnet45EULA.txt
-  .ee16fb1cf9491f5e611282f0574b27d76fede412 tmp/error.png
-  .a7b428fce643c4040507f539bf3d5cd3b8a68109 tmp/error200.png
-  .cf346fa3c70164648e0eaf72a37c6f4920ab4792 tmp/error_icon.png
-  .30e3340be2a12f9c79be061942d4b8f87a716218 tmp/error_icon200.png
-  .b6d0919b43934b29a550369370de069ed569b36e tmp/gog.ico
-  .8307fd64ae7aac290d13063372cb03ad0a5c9b5e tmp/gog_installer_background.jpg
-  .5302c6715d9e9b5d2768b130f3e516e175684cc9 tmp/gog_new.png
-  .c74091b66c2957ba12b4450192ebba71d3789f2d tmp/md5log.ini
-  .5d36c37f20beef194ff8b5fb11c99f7a2847f540 tmp/nGlideEULA.txt
-  .971392527f6e4b655044773132505c901a6b5469 tmp/ok.png
-  .d5f7d0e5f29d02d992af4a517402b4d9fa241602 tmp/ok200.png
-  .08033265deb9b45243cfa0065d98ffe13a039e26 tmp/progress_center.png
-  .6b8370991497b662d6a934096596e1d8d0c6277b tmp/progress_center200.png
-  .18995fbe39d05e4a1cafc7cc2e0f6fb745442f77 tmp/progress_left.png
-  .029dc275fa219ef64d1129b4c691894af97fbaa6 tmp/progress_left200.png
-  .83c6bbec3fb373fcc78ce0e737742100994cd6d4 tmp/progress_right.png
-  .b0aed0574d8cdca135485c9f3d971579ef9d5a18 tmp/progress_right200.png
-  .b4702e1eb5a76abb2e20bed8023f730089f11d9d tmp/scroll-handle-bot.png
-  .8506ac09c42bb4295f137a4c7d88b4e5a57ef9e5 tmp/scroll-handle-top.png
-  .47f7fcf19914a4e03830ec597f56b8ee7b9db0c1 tmp/slideshow.ini
-  .b3f4dfc2ea86fbdad05877b4c356b7fa8016731d tmp/track_center.png
-  .4b8fbad0e1dcd83170ea7c40162a7f57e8d666da tmp/track_center200.png
-  .18a52ac6c741b558500fbc1716d46b4fe4471982 tmp/track_left.png
-  .9662a490fa83b0b3b318469d0a5f4ab153f82116 tmp/track_left200.png
-  .5383271999f787c36b1dc8f3cc13c8407b195439 tmp/track_right.png
-  .1077dccfc739f48f36e8028cbc24431c39efb09c tmp/track_right200.png
-  .f843f8933f1f389101b065eb74a945ad81e1ece9 tmp/trackbar_back.png
-  .fdeebfcae05f196a965be29d9b2447d8e94402d3 tmp/trackbar_back200.png
-  .a5f67084e775c40de81128f32e47331092c0928a tmp/trackbar_btn.png
-  .47b4e726479c1469edff9a3cd21b2d2fba98f62f tmp/trackbar_btn200.png
   da6cd281eec7a45e81566a31791a520f25fdce42 helpme.doc?jazzcd
   64c9ba8e63e5a03310b86987b12ad083bc1af15d manual.doc?jazzcd
   1081fb4726831fe9da0cbee7bb21fc383baee1f4 order.doc?jazzcd
@@ -1205,7 +940,6 @@ sha256sums: |
   1b63a67534c3146015c6cbf1902a7788256353b826446f3b0403734d4ae54960 CDBONUS2.000
   0f05c4a973a03e1a3c2db97d898312995af4ac589f3cb729c4373eb89b3ec77a CDBONUS3.000
   08d97836bab0f55d3ad008d6cebe2b4323c60e2107042088936c60732b14fe68 CHEAT.0SC
-  .b5416cd4f4b5f5a88a8fee9fcca3c68c0ac037e756862ccf7714314a1206bd74 CONFIG.000
   688ed70b608f1b74d07b4359038ebf934bdcc3d7c6da8dd80449e484c58e37ee CONTINUE.0SC
   d6dddcdbcc7a14f6dfb8a363e2205af2ff06aba69c29f3e2f2aeb2ed66d48eb5 DPMI.000
   47532320b31028e662c57210a8f4d7454739d6a3bf4de782a5c24954ce08c6e6 END.0SC
@@ -1223,8 +957,6 @@ sha256sums: |
   3949d513fc1a9201b88ab9dd40d470d1b6e549125e7a654c4cee8f3927ca9731 ENDLEVEL.0SC
   a40eb41b6691c07c2563581eca2451ec7cef1112f0563556b65b40c54d829760 ENDLEVEL.PSM
   e1ca169398c4a813d56d3fadce2a1ee762807bf765e2e31a59be969ba046280b ENDSONG.PSM
-  .928d2623282f7ddecb61946600dcdcc9e128beecb734233e8d38940992298078 FILE0001.EXE
-  .30831392003e8ff034d14854ffaca8a1eba8933d1e2e3257a9e026af5f40e90b FILE_ID.DIZ
   8efaaf0a4258cfcd21c428c956f7680e9328e886710365626c71bd21a050590f FONT2.0FN
   ecf6fe79d41d0e1c551d1ae7d7821fe96d48ed3ec600139e92f4722f3af327c8 FONTBIG.0FN
   5d5b91375905ab0da033caf42972aa0043b137f7487230635853668e715b6ac1 FONTINY.0FN
@@ -1232,18 +964,12 @@ sha256sums: |
   797b3558e0b90234739da4cb9eb7acf83978b9c9896152038506cf45e9af387f FONTMN2.0FN
   50e3d4906b28950d03e8401272b94c22bc0c051a4b4fc2fa2b19f7fa79145dd3 FONTS.000
   cd0ee2a36dc985ab0bd1d55b830ecacf516d8db7e0a63a5efc040f5d6c14b022 HELPME.DOC
-  .39faa46dd6027211f1905853773f45652f2d5b6a34af1c96aba49ad8a70bb3ad HELPME.EXE
-  .c52292edd28e6fda667420870e07098527018f3c898578cf1de419d6870806cf .INI?hh95
   c4ef5a34d1da09639ad17d7a2dd0656ddf59dc2e5c8f9fe5ba133b636243fdcc BLOCKS.050?hh95
   068d41c4b9903a52f5b8de2b3a7562867e76a2992bbde97db79e8a33ee483d6c BLOCKS.051?hh95
-  .e8b8344f84dd89948333abd2f96697653365e5175ab86e7790b265bc14a63bb8 CONFIG.000?hh95
   17218a2a948ab8d29636c0bd7af0876c718c5eea7ae268c0ef8e12b6e1a46df2 ENDEX.0SC?hh95
   4a7eadcdf80426e2d7c93c29badebaacdab3dbac7d6f917098b8467d85c43b9c ENDING.000?hh95
-  .77e12adfc94d7187246e074c0ea32f143ebe8eecf32f5330efd29bbe80f2e371 FILE_ID.DIZ?hh95
   617a46352877f7500fc212e63946ed8447cafde4493c498abfa2d084af173e04 HELPME.DOC?hh95
-  .39faa46dd6027211f1905853773f45652f2d5b6a34af1c96aba49ad8a70bb3ad HELPME.EXE?hh95
   32c22f71d0aec35afd8887dff493abb60afcbfbcf938bd5c1c030a3ee9632044 INSTRUCT.0SC?hh95
-  .7f622a30e504af3fb0149a11bc72a1e54a07c844b99646902835c14241c8e895 JAZZ.EXE?hh95
   7023362927ceff982c48e51f7ba99e297db35e0d88ddbd37c4029b0ec41a2527 LEVEL0.050?hh95
   29212b371043885cbb4a179e4bb5a1c07cbcd00446f85457512729193b3a556c LEVEL0.051?hh95
   86141f2cf61632c84804a5d570d89c53ef94101949f315786ec377d5f06630e7 LEVEL1.050?hh95
@@ -1251,12 +977,6 @@ sha256sums: |
   2ebcb50126e90256f4df4575fee41582b140198cc59f1e9f19647f83128da39f LEVEL2.050?hh95
   43d9234070b77a1db2c355aa98e4f506b686707feb12a5dff5a0f6ef7a93852f LICENSE.DOC?hh95
   b97a4d5377551807bbbc155c5654907290d1f1740fba9d1316e802dfd878a84c MAINCHAR.000?hh95
-  .eaaf6bd9c2ed6a49276d2948eb15c0fe6bcfb39743c73e7a9891ecc7e476f857 MDRV000D.MUS?hh95
-  .9b7007c137f59bc800468ffad454ca0919e8c1f981aa306125093de447b7422c MDRV001D.MUS?hh95
-  .aadbba383c1ebdd55be0a9449758d29836e73a41c3f45c5a52010c251af8c1bf MDRV002D.MUS?hh95
-  .8ee45290e26ca247e6342182ec3947e147f91ac24f939054529bce3b89f55f56 MDRV004D.MUS?hh95
-  .b520acc61ad68c8acd38a2ab5f9b89a0cb6ca95231134ad8c9914985a90d3e99 MDRV005D.MUS?hh95
-  .dd448fa7ee5625786546857acb96c877770c5ab08a7e03759da385da7e0230f6 MDRVINFO.INT?hh95
   f59ea7d0ace94a14a4d2baa5795734cff48d8bd153b872499de98f4c2c8b6216 ORDER.0SC?hh95
   67f9188f9ee03759e61a22169a70b68fe00e01bd79d63d4aebeb03bba5196f40 ORDER.DOC?hh95
   eb255c5d104c51891c034274c2e21bd86aae0484b831b7ba927a347f1d6d1cdd ORDER_DE.DOC?hh95
@@ -1264,20 +984,13 @@ sha256sums: |
   9757ead33c8868d7955a5527b2112cbb539a47c36529503944f99c492befc34e PLANET.050?hh95
   0045d006f256e4ef66b97975ae68f624dbfaaecdb26c2267b7b0c57b44a63e56 PLANET.051?hh95
   1ebdc947b57048af711988edb23c090feb9015d38dfd03108f113acaf7e4e5f7 README.TXT?hh95
-  .4cab8a839eaa88b33f5fbf3e56c3680e05a6b943fe29fb5296c8ea1bd4b88a52 SETUP.EXE?hh95
-  .c0d7fa85875cbeaf63a5e8b02d1f7ac3254f534e5e8ee0c9ab0655dec0a5fbc6 SETUP.INT?hh95
-  .4aa787081dfbd16d07462f1ac5651b3d32c7bcacb3f58f7dae89b4bdfcf5048f SETUP.ITS?hh95
-  .afc272970dc3fa15502a30be191508c02473d23c963166d9c41f44211a60371e SOUNDCRD.INF?hh95
   1dbd76c5457561a54371f9d80c2c13d474600fdb69cfb491ae10d1dc367103e3 SPRITES.050?hh95
   163dd391ee0cd7cbe08472da7fa369fe2804ac316ac64b05b9f22daf16a1827a SPRITES.051?hh95
   f29a119e4b89e45e963dd807a3a9365515c6ca4d4ed412c53aae6c5beeb6c56d STARTUP.0SC?hh95
   58f80b191626f0de1d618d66bbe0ba69ca4074e1bce2ad80dc6d25aea597ced3 VENDOR.DOC?hh95
   ec506a4065376eea7c24ee31aa6942f6dd3872c4465ff663e12b91eabe4d0a2e XMAS2.PSM?hh95
   9c713bb38ab31bfc6a43c4da531dd48362986feb2013d6b5cf04b1ebae03c4be XMAS3.PSM?hh95
-  .fc0ba701d42ad3d21ba8a5305c7a24fb31d627f65a5d70eedf9e1a6ca4119cb3 HISCORES
   3dabf2b0021e270a7cb101387633d714eabd4eb2e81d65a3bee80cf0a887a31b INSTRUCT.0SC
-  .6badaa51da57128cfc3e036524cee7eb508b9546369459217aa0ce33fd516293 JAZZ.EXE
-  .a6aeb709cdd1348bee2c862d6e20fcdd4c50c0020ed53f6bb4344c3242dd2adb JAZZ.ICO
   173b313fb732cf05a068beead5629788f363e0d8725e4c3b8504790bb5c19707 LEVEL0.000
   2502e02eeaecab3b5d1c275bc95d9562f5b4b7a68ccc8238b7b8b3b266598062 LEVEL0.001
   c78bfc819a50f03f04dc0eb59235201c00d2e53d08e176362219e7220d3a4fa8 LEVEL0.002
@@ -1364,12 +1077,6 @@ sha256sums: |
   abebb5ccbe05b3fe1c9e18a3bda921e23fdac59441452d3e46577d3bc3176a72 MACRO.4
   b8fa4a1bc6513d5e1b5685b670317b843f4fe210f7459ee6818def1d3269a1ac MAINCHAR.000
   36a575eb30a6ee7d539544d376cc55eac36f09ffae5be99e467fc2331cea4ffb MANUAL.DOC
-  .eaaf6bd9c2ed6a49276d2948eb15c0fe6bcfb39743c73e7a9891ecc7e476f857 MDRV000D.MUS
-  .aadbba383c1ebdd55be0a9449758d29836e73a41c3f45c5a52010c251af8c1bf MDRV002D.MUS
-  .7f9ac224c6d2c6a1e730a07183d13ee6d613bec4bc1e77f74eab2a3223d6ea89 MDRV003D.MUS
-  .8ee45290e26ca247e6342182ec3947e147f91ac24f939054529bce3b89f55f56 MDRV004D.MUS
-  .b520acc61ad68c8acd38a2ab5f9b89a0cb6ca95231134ad8c9914985a90d3e99 MDRV005D.MUS
-  .dd448fa7ee5625786546857acb96c877770c5ab08a7e03759da385da7e0230f6 MDRVINFO.INT
   5d67fc4e15e727b3b3a21ef2d7234fa7b1edaf59e19d91835312dfa1f6dca0d4 MENU.000
   623df3f90854e97918a4e2bbaf0e3979fd03afbc04c2b7f7d6127132516d06d0 MENUSNG.PSM
   ea1cde23b3e668172eeb4d8e5ff9df4aca2523f1235cca27cb4653278a30b406 ORDER.0SC
@@ -1418,8 +1125,6 @@ sha256sums: |
   bd3a23e8d7e77ea9e1fbafcbe746b483c51b679c38f09670282d2dddd5f6e726 PLANET.052
   bf42b4a18cdc579314fa31aee5beb99e339c6023b2367f143360fede9283b421 RTM.000
   dad3e516dd9df40467266b98a91db15300d274fd5449e145a653f1388f689e6e SECRET.PSM
-  .1247b9edb53bcdcc5f37334fce7a6cceaee8f792bb61ba438d4fd06c53702382 SETUP.EXE
-  .3128cd5f91f1613e3e7efba262a84ad0860e89c6fe8142bff9d066917c028569 SETUP.INT
   0cf27559be2155f06733f111eea6be1168a2f0657c511c21a876e925dd11945f SONG0.PSM
   83ba3e7261b4dfc3c1a31e24ab1567500395d405bfb9a8d107c355459e99e4ba SONG1.PSM
   df05dac3cece6efb88fec8653d4cf47dfbab7a90649a2e6f0c84ec1c50cb3718 SONG10.PSM
@@ -1500,139 +1205,7 @@ sha256sums: |
   eebf8670b67fe07b6d5ba3e88db5b569fa02c83df8d5b70c990b128cdd9e4081 STARTUP.0SC
   bdf9f98106a67849c4ac54990fd8ec838eb4ac548f60d8239bc1ddf31cdb04e0 XM2.PSM
   8a9e27307954995fae356ef0f7022434510adc6f52b612e7db107b1707a70e9c XM3.PSM
-  .717c5491c4555665c7c70ee6ceb3ecaf4c3ae85c5fa98e7134840bdf9803f342 __support/dosbox_jazz.conf
-  .7f6410da86bb174b941cb15ec963c65b3d3ba259f1754da14cb2a5b3d160e1e2 __support/dosbox_jazz_single.conf
-  .a8017d4abad08a726acc56af6b5a3cae05e4d27606274995c6b142813eb5951d __support/scriptinterpreter.exe
-  .ced9308a479569796fb1efac72ac3f43d1d7f69f4730dc95179ca651504cc60c goggame-1808582759.hashdb
-  .66e2d82f0f7043940feeef069ea178f38b94a9f8a1e004d209f2e0d4bf4fd00a goggame-1808582759.ico
-  .4710645b29c17ebce78643223d9fbe598578b8c6f15ead8bb6c76930366402be goggame-1808582759.info
-  .50859f9c5453a139d8af269e5da94b155d2904b95f135f26b251af902bfd8f74 goggame-1808582759.script
-  .95f40a5846591be7ed81c786ee911b5104a8895b377010bb96bf68a84c2b9497 webcache.zip
   37bfc254ffc24ad3ab4981fbd9c2f7ecd500bc8f27fc68acbb417ecf690032ec setup_jazz_jackrabbit_2.0hf_(16882).exe
-  .a8944b4529591f9ac6de0e31f65d8ae729a53634555edd6c6462596624428559 tmp/1439275574_brazilian.jpg
-  .9cc92135f9eb28762c5f868a85327b4be5ae4379ff2740f860d561c9ffac34c1 tmp/1439275574_chinese.jpg
-  .5b226b0e3539ff2e5b954724b439da61456fa1828147b0af5da604fe54cd61a2 tmp/1439275574_english.jpg
-  .9584e00a6b7b83d23349648998d6aa67950f65b21969a711877174249bb5a55d tmp/1439275574_french.jpg
-  .cfbb05c4fe5313b54b786f9d32fe2f959d3d350b3facdca20df539c7efcd3789 tmp/1439275574_german.jpg
-  .9218ec429c29b34f21a3557244a0343b0fb77e25dd75ef87a7800dda4ca84ec7 tmp/1439275574_polish.jpg
-  .158dfd871a8e65a49f2f6eb4088dbda5a4039de35a8815546359f78b7b95dec2 tmp/1439275574_russian.jpg
-  .947746d03f99d8525af16c198f8180f51cb7ebfa61fbbdb12697113902871f41 tmp/1445609115_brazilian.jpg
-  .7b8d827dbd20fb8c795ebcfcd8c8ac3687e9ea994b2e4145f57572175a8897e3 tmp/1445609115_chinese.jpg
-  .a129113ef5b4477bbb5613cf9aa6e2059c55a158407c7e476e81dabaa05fc40f tmp/1445609115_english.jpg
-  .ae16a003c44be07af720ae4decb8ebbc978eed26d58e55f7736ef0c025bc106e tmp/1445609115_french.jpg
-  .6457a7a4cf3b509508de44e96b4f9f04035a9a0e5e27323a42da1a214a264fa6 tmp/1445609115_german.jpg
-  .356aa23479a0ee620e93913c43fea373a136b706a80ad6a34bdcfaf7648bf8f8 tmp/1445609115_polish.jpg
-  .a3d5e19da7f2174d4cbfd53647838d0483ee82e61aa9b5574e24c492abf0d40b tmp/1445609115_russian.jpg
-  .2508bbdaecb20687cdc19652955f8a27a4cbad17052ef26fcaec659efb5156c8 tmp/AdobeAirEULA.txt
-  .1aa14a70e8fa82d3769e8edcf5b6a9b2d6102dffd14e249901b27cb156d9889b tmp/BigFail.png
-  .ba39deaaf965bcd56749102c7af54b6471cbeaf04b2d85c9a836bc4ac97bcea9 tmp/BigFail200.png
-  .59d8bb3e87a89ef523c0495addce38d69560af42aaa82f56dd41b12e6612c13a tmp/BigOK.png
-  .0e639270a1325d079c3c645b79ded173ae20382dc66b18ff4e5936e7d97b9ebd tmp/BigOK200.png
-  .c2313c6cd564b058d2481f1550ecf7ad3b255a1d0b09f625cfc31e1c49142d4d tmp/BigWarn.png
-  .42df8d9503d3a005391174fdf62d85091862e69e45f5e5032f020aa795631c76 tmp/BigWarn200.png
-  .e6618ca94e515503b81ff3239d1fb4b0aef22f4a989ca76b4aef82052cfae26a tmp/DOSBoxSource.txt
-  .484f38819912fc1e0f1f624edb1dffe6d1c2651b8b31e5da2e24b8505058c50b tmp/DirectXEULA.txt
-  .5467c1a52fde71bea40f1798698337425a7d2412cc31ec3e09c7509117b2ffd9 tmp/EULA.png
-  .b4f4c66bdbf72c0b620041b556293f79f90cb8bcacd43718438e96a5a10e9de0 tmp/EULA.txt
-  .cbf4f02866b7030b962117bf424780579a46403380c2898ed693310d4d984b76 tmp/EULA.txt$0
-  .336139d6569cf1d7381f563e10ff206d71e8464ac58b730de2afaa6649b50264 tmp/EULA200.png
-  .0de278f5ca6d8570d9bda592268a14a28b87d3631fea2d25721947397aaab79c tmp/EULAAccepted.png
-  .c4ba6f0af5d0f0fb53bc7a69ca09c3dad78c021bf6c465b4875f428eaae095f9 tmp/EULAAccepted200.png
-  .6112851daea2aaa7174e8cfac4a0f61c968bc090342503804c476eff47cc2462 tmp/EULAShow.png
-  .73f9c01885d15b13c59bb3b4ba21063547a55d579395bdde60ede0d0408d1bfb tmp/EULAShow200.png
-  .b6498286d490ca11aa9f507750fc41dcffa4678e745f65580a71e5e8f80e0012 tmp/EULA_bkg.png
-  .559c4aae0b3e2a7d49d5bc614cc7130bf55a9ddfcfeaee25c18d8593fabea4d1 tmp/EULA_de-DE.txt
-  .cbf4f02866b7030b962117bf424780579a46403380c2898ed693310d4d984b76 tmp/EULA_en-US.txt
-  .a2caec63a7267052c487c294138f151fd89096de263cbcfc7f4403989a474afe tmp/EULA_fr-FR.txt
-  .82eb2b04752ebb6cf357ee14220bdf0237d3a9ca66511fed35fa663f02efb943 tmp/EULA_pl-PL.txt
-  .9101f1e8c6117508935e698dc83df7c5dcd34463e793a2f19eef91781a9c1d9c tmp/EULA_pt-BR.txt
-  .1869dcb278804e70dec368961837f32fad4f052be3c790372e44774ee5f027d0 tmp/EULA_ru-RU.txt
-  .87cdec41846a5c57399e7d504dce7bc1b6c030bd28afa21fb3aea6e22182b483 tmp/EULA_zh-Hans.txt
-  .52f864c55083116055ba4e314ac18ada9452a98211f5c15e2e7925cc95139402 tmp/GOG.png
-  .52f864c55083116055ba4e314ac18ada9452a98211f5c15e2e7925cc95139402 tmp/GOG200.png
-  .79e09001a64136898e3d6a54b1344a85da822d3198fbf26600c14ad2aef7006e tmp/GOG200_new.png
-  .b4f4c66bdbf72c0b620041b556293f79f90cb8bcacd43718438e96a5a10e9de0 tmp/GOG_EULA.txt
-  .6afa2d104be6efe3d9a2ab96dbb75db31565dad64dd0b791e402ecc25529809f tmp/InnoCallback.dll
-  .d2cc87bb0f9c061756b70ca05c93b8ef3fc747bf1aeeaaf23904466440e57e6d tmp/MSVC2005EULA.txt
-  .6faececb119d71c881d615ecbb34a561ab604473cc7958a1881e6b0495dd7050 tmp/MSVC2008EULA.txt
-  .61d5f91149193282c454a7733299fadfd9858159a7e65f3c941bde4344dda92f tmp/MSVC2010EULA.txt
-  .f3c51e1d64e9f644092dddccd9840deff64b47c0fe36fce439ba879cd27ed1d1 tmp/MSVC2012EULA.txt
-  .65fdeb5095a0de16587f594969f296739ca37cf85aeb20114d20658b7e07bff3 tmp/MSVC2013EULA.txt
-  .ffb5a6fbfd254b0e50c7ce0e1cc7497d054445afd95c8644d2037e6cf17e31a1 tmp/MSVC2015EULA.txt
-  .56fdad705eef25fe6abda55580542d14816bad859801fa982c796af22a3bd72e tmp/OpenALEULA.txt
-  .e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee tmp/OpenSans-Regular.ttf
-  .aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2 tmp/OpenSans-Semibold.ttf
-  .2bbd77afef73aecf52232e01bd66828831e673fc679b665babcee1c9ad5c3bf5 tmp/PhysX EULA.txt
-  .8169f7f9c23671132b491e79bebf1311ef4bf608048bf9f7c2a0caf79b4268d2 tmp/QTEULA.txt
-  .8169f7f9c23671132b491e79bebf1311ef4bf608048bf9f7c2a0caf79b4268d2 tmp/QTEULA.txt$0
-  .a45a721da225d3fc5ce15875ae2844a86a9bd8505ae5c0bec37b7fdaa4d631bf tmp/ScummVMEULA.txt
-  .05fe749ef47d1ec862d6c55be78e66d1011226bf1f78409acf57cb79cec5eb20 tmp/Support.ico
-  .7f20aee687af35d9ad707cc8dfc8822c4aeff633095dbe6f9e111eab90d527c2 tmp/XNAEULA.txt
-  .e90d7abbc1c17a484e20dd60e4be57f20958ab9c07cea5a8c29eefa79f9c1e14 tmp/background.jpg
-  .af42068199251b31295685ec393b6666237fecf92ae7de8f23dc20c4ada36c6d tmp/background.png
-  .2c9b1f810bda80edc6a0150fe821dd0aea77422b0decd223eec8e66e9497fdd8 tmp/bg-bot@2x.jpg
-  .8f7981f7c886b309310c7c243a6fe3db469504c52bad6a5b68c258d7447b1502 tmp/bottombar.png
-  .2a6b5073d8171e04733a31ad58a4fdfa81f982eb7af5afea8d203058ee9bc7c8 tmp/bottombar200.png
-  .a4b61626a1626fdabec794e4f323484aa0644baa1c905a5dcf785dc34564f008 tmp/botva2.dll
-  .dcfd8e16a9dcf64480dfd3c3e42706ead1e8fcf47875987bcae22b52302bed39 tmp/btn_browse.png
-  .6373bd6a82a4bec2a8beaa261ee2fa0fe2b215750d00b47cf41fcabdc1b823f8 tmp/btn_browse200.png
-  .6111c6025b6140557b39048f5baedb57e337d41438b6d58f700ed53fe9d30726 tmp/btn_close.png
-  .c3594c69c7fbbcb27d6686618d6a4c1bf681800b5016920415016a5a1fae3de1 tmp/btn_close200.png
-  .9ec8d9099e7c22cc7d8ad07a180abae77f791c0e1c798c44ade23618eab245a7 tmp/btn_continue.png
-  .aafcf8949110aa763224642b08775bc734f7c1017ae658893737b409f9e2e527 tmp/btn_continue200.png
-  .d15329fe6ac78a340463d6f0fa13969d5e2ff809f2564a5245a3e7f3a0aa8229 tmp/btn_exit.png
-  .9724f2b7a8e7830aed6fcf0790eb3b1dc507effcd376b0cba1898fbff40a6742 tmp/btn_exit200.png
-  .d98750832eb53e548bd94f972c54ec3123236c6cbf7606a9fc0cb125aefa3127 tmp/btn_launch.png
-  .78099fbe8707b9999468815247a66fe45ae9462584e1137de24a67f12b483235 tmp/btn_launch200.png
-  .b0193ab375f604fa4a25cabdea8f713babde1c07ab562ffc5679352c8e01db47 tmp/btn_md5.png
-  .7f7f7dfff25795bee041666b91f01f28e8da222c180ca4faa026a6a9884fa501 tmp/btn_md5200.png
-  .2a283443dfaa6cd2326da96c3af006f2b3b665798f49febc1fd18064ab911a52 tmp/btn_options.png
-  .7f7f7dfff25795bee041666b91f01f28e8da222c180ca4faa026a6a9884fa501 tmp/btn_options200.png
-  .776bbb434e324fa8826be0c525af03f21b96b9b4f7803caeeca5d2b845db929d tmp/btn_save_as.png
-  .00c38cee2eee117d1f1b2440e62265d2b4ca00346b87fe8b3db5c21d7689408c tmp/btn_save_as200.png
-  .b39c0bff3fa675f2f2886d6397fee9a66b7cefc0bd9ab7434137898cb444880b tmp/btn_skip.png
-  .769842a27a8da5cba84dc95f4445be00fe2069fd4e4695250dc5ad65f6498e59 tmp/btn_skip200.png
-  .00bbefaa1336404fe86b5b84cd91de1d48fe50c3a756c0de5ca62cc5418f2d42 tmp/btn_start.png
-  .1cd14e812abfba142f2f8ad6e013cce523f15bab2fbe000157c0065022dc2c09 tmp/btn_start200.png
-  .213cb436c08c83a353ac63765b34db678e3c6a55f5eb3246b5c0b1e1b627e0eb tmp/btn_tryagain.png
-  .65d2818980bd002fde49f877b6f02d402e83b3055455f6766d3918f5b534f712 tmp/btn_tryagain200.png
-  .23e90ce5a1f2d634a7bf5d5d0522fafeea6df9e536e16f5ce91035d5197128ec tmp/crcdll.dll
-  .78d144362f0a6db009438f1c8e317fd8323326dcf77f48babb496a7e4f3ba8b9 tmp/dosboxEULA.txt
-  .78d144362f0a6db009438f1c8e317fd8323326dcf77f48babb496a7e4f3ba8b9 tmp/dosboxEULA.txt$0
-  .78d144362f0a6db009438f1c8e317fd8323326dcf77f48babb496a7e4f3ba8b9 tmp/dosboxglideEULA.txt
-  .34e97b245a0a7a8eb73dd423f9daacd797712af01ca5165c41a78cfe39cba81f tmp/dotnet35EULA.txt
-  .408f4a706ebb7085e640c0a2cd3e02348d323cbcc5f31b32b009da78bf884ac2 tmp/dotnet40EULA.txt
-  .ed4a6ae6170d83926013e42c10b7e1abf9d69915a7c91009f9673f53e654da8d tmp/dotnet45EULA.txt
-  .142b16dc6239421691fa6e619d1a61e61176d89fa018a88b46893c29a57aad8b tmp/error.png
-  .3f3798c8e0e572f44b543e427bdb3bf83a6bc68eaa4088c485252f06594d0ee2 tmp/error200.png
-  .acdf96ee4261fae138e6350a0ad50b367022ed5b908fa168baad92644f566ee8 tmp/error_icon.png
-  .49010d559bcd670aea5a3effed6b29206dce72a8638d61bca01f8fb84bd7334c tmp/error_icon200.png
-  .f6a71321521ba89713f0bd38b21f809e87e8a789cb172e8e4693f9479e30b1e4 tmp/gog.ico
-  .e90d7abbc1c17a484e20dd60e4be57f20958ab9c07cea5a8c29eefa79f9c1e14 tmp/gog_installer_background.jpg
-  .0804b385c1736e009fe8c3b1b14085b9b9abb40ce487360002ab4a8f3505f4e0 tmp/gog_new.png
-  .eb9fba98ed5bb733f20b4769852d6578eab8a5d76325cead6405bd2697ee6e72 tmp/md5log.ini
-  .3f9d74353ce7b3dad118014effb1a88e1c1cf29cc51aa2377f1743de693b813c tmp/nGlideEULA.txt
-  .0d37d4421a39ca8852eb6760b8e914302bdc6cfcc7b170dc1b6c9bb9be148b7e tmp/ok.png
-  .9747c18d583d3d0fdb7b8506a4500d772c38ff6715fe0a8b2c832c97a25cc8a4 tmp/ok200.png
-  .2b9dae87340e66b67ab1d8247d4a137628e324969f92fe1098f95a7c5bab2f43 tmp/progress_center.png
-  .3c5757fb624de6b7459b302e24033a064ddabec1b4285a240af3e1ffd553002a tmp/progress_center200.png
-  .85e39d909a7300fa2043ec42818582867b981401264b14fc5408e477ae0b4668 tmp/progress_left.png
-  .2be8a347b163bc661a6fc6ed58d0fa24d57f0919cc7f647b996edd1f5f49c07b tmp/progress_left200.png
-  .396a3351fe409328782ab138282cf9cec061a5a9540a3506700a620db1f54e7d tmp/progress_right.png
-  .43688e577bb8f137103067758038c405666e22af88c4e2de859f37f7ba31d8d8 tmp/progress_right200.png
-  .305b67d300181c31765a6e20ed4e439f491b9d2ef01deb6f89e09d176aa6df0d tmp/scroll-handle-bot.png
-  .84805429bf3e7859e01013f89a25af2106b822b4e10e4839ff688dd2ef14fdc0 tmp/scroll-handle-top.png
-  .da8932ed3bd6203764cac8b138c52a4841b4b26fc8dcf6dace42b60780a11501 tmp/slideshow.ini
-  .794f9eeca7fd99846968376b76a296c927532cef1271325cbf555caa0d0d5860 tmp/track_center.png
-  .e125f4b8476980da62785c5fdc781d5fe8c5928e64aebfcc20fe8d63140bd1fe tmp/track_center200.png
-  .a8340fb5380c922b60ea40043590dba067dcfed6e22636851691df38156a3aa8 tmp/track_left.png
-  .343aef896f25a15ef4cfe6db777ca0ccb83f040f1c2d135ebe14bf5674eae416 tmp/track_left200.png
-  .f54cd6e42f2b2bc5cb8a15f6a28f1499abf094a519ebdf39f4c4e167312c9c16 tmp/track_right.png
-  .004a3253facbac99cae9e0581f3dbe53783da421cce49cac62f1bc93bb749ac6 tmp/track_right200.png
-  .f13470207828bfd2a0f02dfb513e2438f224e69a730b4787fcf72276d90d8ded tmp/trackbar_back.png
-  .be74e603de71aa05f0336112b9a57c13a14da482523c9ea0f84ff028fe4b546a tmp/trackbar_back200.png
-  .72a872f80f232c813d629234c52445049c57e83ace8650fb84451f763aa9f392 tmp/trackbar_btn.png
-  .45f2104bd9ec23edc935c5e65865232cbe0ebb61bb232f02624d7147a0c0ea7f tmp/trackbar_btn200.png
   9df51b28486d57ecfe499a428852238ca57f49f56bd2958d3cc497b26b6cd6aa helpme.doc?jazzcd
   ed8ede7711bbdf019589163bed2a8c3daa449ae3ce79799f5e597c96d6fd75c0 manual.doc?jazzcd
   6ff7da0e3510f8044d8675313957077c40a6481d223ec9c70ff6d714fd942497 order.doc?jazzcd
