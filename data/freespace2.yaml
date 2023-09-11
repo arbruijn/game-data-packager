@@ -8,15 +8,19 @@ disks: 3
 # FS2.bmp & mod.ini
 try_repack_from: [usr/share/games/freespace2-open/packages/freespace2-data-gog/debian]
 
-# http://anonscm.debian.org/cgit/users/onlyjob/freespace2.git/tree/debian/packages/freespace2-data-gog/debian/install
+# https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-data-gog/debian/install
 # http://homepage.ntlworld.com/karajorma/FAQ/hotu.html
 # http://ubuntuforums.org/archive/index.php/t-2064726.html
 # http://www.herdprotect.com/setup_freespace2_2.0.0.8.exe-f98af31596b7f4ef1c624775e6c37a2eb4f8ffd2.aspx
 
-# http://anonscm.debian.org/cgit/users/onlyjob/freespace2.git/tree/debian/packages/freespace2-data-volition/debian/files_sha1.txt
+# https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-data-volition/debian/files_sha1.txt
 # 4710fc11af7089bfdf01218da69845eac153e2cd *FS2OGGcutscenepack.vp
 # a6f049c72e7a6883e6f612207ebd53c8f97c2384 *multi-mission-pack.vp
 # 9ac4f3620e69ec5a5c038c279cbd2b169f34b9dc *multi-voice-pack.vp
+
+# TODO: include those 2 mods here
+# https://salsa.debian.org/onlyjob/freespace2/-/tree/master/debian/packages/freespace2-mod-fsport/debian
+# https://salsa.debian.org/onlyjob/freespace2/-/tree/master/debian/packages/freespace2-mod-mediavps/debian
 
 copyright: "\u00a9 1999 Volition, Inc."
 packages:
@@ -32,6 +36,7 @@ packages:
       url: freespace_2
     install:
     - assets
+    - root_fs2.vp
     - stu_fs2.vp
     - FS2.bmp
     - mod.ini
@@ -69,11 +74,44 @@ packages:
 
 files:
   fs2_ogg.zip:
-    #download: http://www.freespacemods.net/request.php?128
+    download: https://perses.feralhosting.com/datacorder/fsmods_files/fs2_ogg.zip
     unpack:
       format: zip
     provides:
     - ogg movies
+
+  data1.cab:
+    other_parts:
+    - data1.hdr
+    unpack:
+      format: unshield
+    provides:
+    - root_fs2.vp?1.0
+    - smarty_fs2.vp
+    - sparky_fs2.vp
+    - sparky_hi_fs2.vp
+    - stu_fs2.vp?gog
+    - warble_fs2.vp
+#    - hud_1.hcf
+#    - hud_2.hcf
+#    - hud_3.hcf
+
+  setup_freespace_2_1.20_v2_(33372).exe:
+    other_parts:
+    - setup_freespace_2_1.20_v2_(33372)-1.bin
+    unpack:
+      format: innoextract
+    provides:
+    - assets
+    - GOG_EULA.txt
+    - root_fs2.vp?1.20
+    - stu_fs2.vp?gog
+    - INTRO.MVE?gog
+    - original movies
+    - manual.pdf
+    - ReadMe.txt
+    - refcard.pdf
+    - freddocs
 
   setup_freespace2_2.0.0.8.exe:
     distinctive_name: false
@@ -82,6 +120,7 @@ files:
     provides:
     - assets
     - GOG_EULA.txt
+    - root_fs2.vp?1.20
     - stu_fs2.vp?gog
     - INTRO.MVE?gog
     - original movies
@@ -96,6 +135,7 @@ files:
     provides:
     - assets
     - GOG_EULA.txt
+    - root_fs2.vp?1.20
     - stu_fs2.vp?gog
     - INTRO.MVE?gog
     - original movies
@@ -117,6 +157,10 @@ files:
     alternatives:
     - stu_fs2.vp?steam
     - stu_fs2.vp?gog
+  root_fs2.vp:
+    alternatives:
+    - root_fs2.vp?1.20
+    - root_fs2.vp?1.0
 
   INTRO.MVE:
     alternatives:
@@ -136,7 +180,6 @@ groups:
     # Contains the music files
     118858128 d1f3c39d4fe1bbd56b7b06fe66eef4a6 warble_fs2.vp
 
-    6404494   0d9fd69acfe8b29d616377b057d2fc04 root_fs2.vp
     260563452 2a47bdf14860071cf0196d92e9ee7c2f sparky_fs2.vp
     25386260  f7f346e4c0339ba38cff4d9d4dc663f3 tangoa_fs2.vp
     85907413  532fc3f8b68f19b062c18dafc67bc966 tangob_fs2.vp
@@ -152,6 +195,9 @@ groups:
     1956      9a01349a2adeacef564103ce6dc2be49 data/players/hud_3.hcf
     23        ede2896e36717d76e188ba060c84f978 data3/a.vp
 
+    5573029   42bc56a410373112dfddc7985f66524a root_fs2.vp?1.0
+    6404494   0d9fd69acfe8b29d616377b057d2fc04 root_fs2.vp?1.20
+
     205252206 81e32f5ab10c3da9e9ccfa0ee7f578b7 INTRO.MVE?steam
     205252206 59d0085dcf98e50d2ca49a0a2304afb6 INTRO.MVE?gog
     7505      3ca819220a3269e314c601a2333501f7 GOG_EULA.txt
@@ -159,9 +205,13 @@ groups:
     11756     254d1a6fcfb47faee8e106adfac18784 ReadMe.txt
     97109     e607f510b1227c6ee31b930d1875f54c refcard.pdf
   archives: |
+    816160     d6e2dbd863deff51f189821d2eb51b89 setup_freespace_2_1.20_v2_(33372).exe
+    1520150187 e8eefead105824093b9d851418381f9b setup_freespace_2_1.20_v2_(33372)-1.bin
     1649820744 4713c27c02d4de4368c2ebde46e46c9f setup_freespace2_2.0.0.8.exe
     1649724616 2870b98722a1e56a360e3a959019e678 setup_freespace2_2.0.0.8.exe?smcv
     262803688  02c4cc4344071e7f7dd1aee6572ed461 fs2_ogg.zip
+    633600064  434f3580f95fbc83fc8653a7fca26407 data1.cab
+    29423      5e7929d77d4cb21e873eb3efdee689a6 data1.hdr
 
   original movies: |
     35637782  5e451ef90831da3453696660fc4db066 BASTION.MVE
@@ -296,12 +346,17 @@ groups:
     1143      0f874cbdc6a2859520232d5d981327fb freddocs/zoom.gif
 
 sha1sums: |
+  24b0341a883711e761389e7a45a3155549ff8a83  data1.cab
+  bd56370d3b1cb089141d7703cf630be75caf35a2  data1.hdr
+  14ed8a31d001d8dce0ec69d24b32a0d2462eb0ef  setup_freespace_2_1.20_v2_(33372).exe
+  704263c17e162dfea08c543cf4334f5e91ab82d4  setup_freespace_2_1.20_v2_(33372)-1.bin
   f98af31596b7f4ef1c624775e6c37a2eb4f8ffd2  setup_freespace2_2.0.0.8.exe
   c14d18e7adb7c49112820e5e57a17bc5ca7efebc  setup_freespace2_2.0.0.8.exe?smcv
   2acb1ec04139af2cc39d4253ca557c9571a4d15c  GOG_EULA.txt
   c146fe02bb04033bce8c297b33fb980ed2e98fc6  manual.pdf
   a407edf5c4595c610dbf3610359416168701ca24  ReadMe.txt
-  15fb40bf74ad8850a1c317e2ce85c05ca4172257  root_fs2.vp
+  297a2e31c220d66233bfc00b7f16a41d1a5323fa  root_fs2.vp?1.0
+  15fb40bf74ad8850a1c317e2ce85c05ca4172257  root_fs2.vp?1.20
   3195b56bca15732b69facf145ee73ee9b6ddaff4  freddocs/3d-compass.gif
   6e97178390943d03b3691f9b5d9179fd46a44269  freddocs/FRED2-opening.gif
   846d2a55f3ccc90fa9d9cb0947b39850417dbb6e  freddocs/SEXP.html
@@ -450,11 +505,16 @@ sha1sums: |
   4e4ee85e293f95c1fc735cc96f349245f6863ebf  mono3.ogg
   994c2087d6bb6d913e04a17292573a7a0bc298e9  mono4.ogg
 sha256sums: |
+  60b9b7f1a7126e4dc59c39b665229dbcbe69128a9a86bfc861ebdd0b05965efe  data1.cab
+  7e61a97cb889c1e06342ab50c584051a71e262f9bc1b77a1066960042919ace7  data1.hdr
+  2c31941a639ea96df8bb0a8f95dcc3230e3affdc56c2e9ba609ff8fc5e20c712  setup_freespace_2_1.20_v2_(33372).exe
+  13f15ef7387b0db1a565172e459f949be98588ed0843e568f8c3cb5dbcab496d  setup_freespace_2_1.20_v2_(33372)-1.bin
   b6df573dfe01978513d34c06984929f6dc7b341c94554e97a646533371e609cb  setup_freespace2_2.0.0.8.exe
   4ce5de67ccaa9743fdfa58cc7bc418319095bf8cec07ec160efcea96d67025a1  setup_freespace2_2.0.0.8.exe?smcv
   57b1686c07ab2ceca6e6e0e7a815f1d6b65780a2f7093f143484aaa3615a16d9  manual.pdf
   20a65e8ea7dcc61480fcff8508d6b0b26ce89946d36889829ddfb8009124195a  ReadMe.txt
-  a796243434945af28f16331421bf472efbc86de86d47c39c1b399bcf7fe2bd6a  root_fs2.vp
+  5b1f4e19e0983e71c7b6c807b4a410bc9c0f7b1026716eabccd5e823a4389ece  root_fs2.vp?1.0
+  a796243434945af28f16331421bf472efbc86de86d47c39c1b399bcf7fe2bd6a  root_fs2.vp?1.20
   5d34af28bca958c8fc3c103fcc13d031074c501ca1d7e9eab47cacf952565f76  freddocs/3d-compass.gif
   a6275bfaca0d0ee819ab11d23431e72fb1b78e952260153fa080226991338b5a  freddocs/FRED2-opening.gif
   c715e762b806248f34fab5484dcf56a481357edd0066b465a0036c90473f69ba  freddocs/SEXP.html
