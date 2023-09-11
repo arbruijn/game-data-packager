@@ -12,7 +12,7 @@ import os
 import stat
 import subprocess
 from collections.abc import (Iterable)
-from typing import (Optional, Union, TYPE_CHECKING)
+from typing import (Optional, TYPE_CHECKING)
 
 try:
     from debian.deb822 import Deb822
@@ -22,7 +22,7 @@ except ImportError:
     Deb822 = None       # type: ignore
     Version = None      # type: ignore
 
-from . import (PackagingSystem, PerPackageState)
+from . import (Compression, PackagingSystem, PerPackageState)
 from ..data import (HashedFile)
 from ..util import (
         check_output,
@@ -484,7 +484,7 @@ class DebPackaging(PackagingSystem):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: Union[bool, list[str]] = True,
+        compress: Compression = True,
     ) -> str:
         if Version is None:
             raise FileNotFoundError(

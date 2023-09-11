@@ -25,7 +25,11 @@ import yaml
 from .data import (HashedFile)
 from .download import (Downloader, NotDownloadable, OutOfSpace)
 from .gog import GOG
-from .packaging import (PerPackageState, get_native_packaging_system)
+from .packaging import (
+    Compression,
+    PerPackageState,
+    get_native_packaging_system
+)
 from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
 from .unpack.innoextract import (InnoSetup)
@@ -2727,7 +2731,7 @@ class PackagingTask:
             # only compress if the caller says we should, the YAML
             # says it's worthwhile, and this isn't a ripped CD
             # (Vorbis is already compressed)
-            compression: Union[bool, str, list[str]]
+            compression: Compression
             compression = compress and not package.rip_cd
             if compression:
                 compression = self.game.compression

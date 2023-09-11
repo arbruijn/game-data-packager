@@ -12,13 +12,15 @@ import importlib
 import os
 import string
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (Optional, Union, TYPE_CHECKING, overload)
+from typing import (Optional, TypeVar, TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
 if TYPE_CHECKING:
     from ..game import (GameData)
     from ..data import (PackageRelation)
+
+Compression = TypeVar('Compression', bool, str, list[str])
 
 
 class RecursiveExpansionMap(dict):
@@ -413,7 +415,7 @@ class PackagingSystem(metaclass=ABCMeta):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: Union[bool, list[str]] = True,
+        compress: Compression = True,
     ) -> str:
         """Build the .deb or equivalent in destination, and return its
         filename.
@@ -467,7 +469,7 @@ class NoPackaging(PackagingSystem):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: Union[bool, list[str]] = True,
+        compress: Compression = True,
     ) -> str:
         raise NotImplementedError
 

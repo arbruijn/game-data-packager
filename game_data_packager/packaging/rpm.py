@@ -12,14 +12,14 @@ import os
 import subprocess
 import time
 from collections.abc import (Iterable)
-from typing import (Optional, Union, TYPE_CHECKING)
+from typing import (Optional, TYPE_CHECKING)
 
 if TYPE_CHECKING:
     from . import (PerPackageState)
     from ..data import (Package, PackageRelation)
     from ..game import (GameData)
 
-from . import (PackagingSystem)
+from . import (Compression, PackagingSystem)
 from ..util import (
         check_output,
         normalize_permissions,
@@ -137,7 +137,7 @@ class RpmPackaging(PackagingSystem):
         package: Package,
         workdir: str,
         destdir: str,
-        compress: Union[bool, list[str]],
+        compress: Compression,
         architecture: str,
         release: str,
     ) -> str:
@@ -279,7 +279,7 @@ class RpmPackaging(PackagingSystem):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: Union[bool, list[str]] = True,
+        compress: Compression = True,
     ) -> str:
         destdir = per_package_state.destdir
         package = per_package_state.package

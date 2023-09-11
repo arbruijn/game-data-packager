@@ -23,7 +23,7 @@ from typing import (Any, Optional, TextIO, Union, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
-from .packaging import (NoPackaging)
+from .packaging import (Compression, NoPackaging)
 from .paths import (DATADIR)
 from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
@@ -128,7 +128,7 @@ class GameData:
         # False: -Znone
         # str: -Zstr (gzip, xz or none)
         # list: arbitrary options (e.g. -z9 -Zgz -Sfixed)
-        self.compression: Union[bool, str, list[str]] = True
+        self.compression: Compression = True
 
         # YAML filename to use, overriding normal search path
         self.yaml_file: Optional[str] = None

@@ -10,9 +10,9 @@ import os
 import subprocess
 import time
 from collections.abc import (Iterable)
-from typing import (Optional, Union, TYPE_CHECKING)
+from typing import (Optional, TYPE_CHECKING)
 
-from . import (PackagingSystem)
+from . import (Compression, PackagingSystem)
 from ..util import (
         check_output,
         normalize_permissions,
@@ -152,7 +152,7 @@ class ArchPackaging(PackagingSystem):
         game: GameData,
         package: Package,
         destdir: str,
-        compress: Union[bool, list[str]],
+        compress: Compression,
         arch: str,
     ) -> None:
         PKGINFO = os.path.join(destdir, '.PKGINFO')
@@ -208,7 +208,7 @@ class ArchPackaging(PackagingSystem):
         per_package_state: PerPackageState,
         game: GameData,
         destination: str,
-        compress: Union[bool, list[str]] = True,
+        compress: Compression = True,
     ) -> str:
         package = per_package_state.package
         destdir = per_package_state.destdir
