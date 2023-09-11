@@ -234,7 +234,7 @@ class Template:
         stem=None,
         provider=None,
         package=None,
-    ):
+    ) -> None:
         names = set()
         remaining = set()
         groups_found = {}
@@ -414,10 +414,10 @@ class Template:
         hf,
         *,
         out_name=None,
-        lang=None,
+        lang: Optional[str] = None,
         parent_unpacker=None,
         size=None,
-        unpack=False,
+        unpack: bool = False,
         is_plain_file: bool = False,
         opened=None,
         ignorable: bool = False,
@@ -535,7 +535,12 @@ class Template:
 
         return result
 
-    def add_template(self, template, name, lower: bool = False):
+    def add_template(
+        self,
+        template,
+        name: str,
+        lower: bool = False
+    ) -> None:
         template_game = load_game(
             False, template, None, name=name, yaml_file=template)
         template_game.load_file_data()
@@ -745,8 +750,7 @@ class Template:
         logger.info('Unpacking "%s" with innoextract...', exe)
 
         with InnoSetup(os.path.realpath(exe)) as unpacker:
-            log = unpacker.extractall(
-                tmp, capture_output=True, rename_collisions=True)
+            log = unpacker._extractall_for_template(tmp)
 
         self.game.longname = log.split('\n')[0].split('"')[1]
 
@@ -941,7 +945,7 @@ class Template:
             package=package, provider=result,
         )
 
-    def print_yaml(self):
+    def print_yaml(self) -> None:
         print('---')
 
         if self.plugin:

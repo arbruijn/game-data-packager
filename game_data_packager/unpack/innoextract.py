@@ -4,7 +4,10 @@
 # Copyright © 2018 Simon McVittie <smcv@debian.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from __future__ import annotations
+
 import subprocess
+from collections.abc import Collection
 from types import TracebackType
 from typing import Optional, Union
 
@@ -29,7 +32,7 @@ class InnoSetup(SimpleUnpackable):
         self.verbose = verbose
         self.language = language
 
-    def __enter__(self):
+    def __enter__(self) -> InnoSetup:
         return self
 
     def __exit__(
@@ -40,30 +43,46 @@ class InnoSetup(SimpleUnpackable):
     ) -> None:
         pass
 
+    def _extactall_argv(
+        self,
+        dest_path: str,
+    ) -> list[str]:
+        assert type(self.path) is str  # this contradicts  __init__ #L46
+        return [
+            'innoextract',
+            '-T', 'local',
+            '-d', dest_path,
+            self.path,
+        ]
+
+    def _extractall_for_template(
+        self,
+        path: str
+    ) -> str:
+        argv = self._extactall_argv(path)
+        argv.append('--collisions=rename')
+
+        res = subprocess.check_output(
+            argv,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        assert type(res) is str
+        return res
+
     def extractall(
         self,
         path: str,
-        members: Optional[list[str]] = None,
-        *,
-        capture_output: bool = False,
-        rename_collisions: bool = False,
-    ) -> Optional[str]:
-        argv = [
-            'innoextract',
-            '-T', 'local',
-            '-d', path,
-            self.path,
-        ]
+        members: Optional[Collection[str]] = None,
+    ) -> None:
+        argv = self._extactall_argv(path)
 
         if members is not None:
             for member in members:
                 argv.append('-I')
                 argv.append(member)
 
-        if rename_collisions:
-            argv.append('--collisions=rename')
-
-        if not self.verbose and not capture_output:
+        if not self.verbose:
             argv.append('--silent')
             argv.append('--progress')
 
@@ -71,15 +90,7 @@ class InnoSetup(SimpleUnpackable):
             argv.append('--language')
             argv.append(self.language)
 
-        if capture_output:
-            return subprocess.check_output(
-                argv,
-                stderr=subprocess.DEVNULL,
-                text=True,
-            )
-        else:
-            subprocess.check_call(argv)
-            return None     # mypy
+        subprocess.check_call(argv)
 
     def printdir(self) -> None:
         subprocess.check_call([

@@ -106,7 +106,7 @@ class SimpleUnpackable(metaclass=ABCMeta):
         self,
         path: str,
         members: Optional[Collection[str]] = None,
-    ) -> Optional[str]:
+    ) -> None:
         """Extract all or most members of this archive to path.
         members is merely a hint: extracting more members than desired
         is allowed.
