@@ -961,16 +961,16 @@ class GameData:
         for package in self.packages.values():
             d = self.data['packages'][package.name]
 
-            for f in self.iter_expand_groups(
-                    d.get('doc', ()), include_groups=True):
-                # WantedFile and FileGroup both have this
-                assert hasattr(f, 'doc')
+            for f in self.iter_groups(d.get('doc', ())):
                 f.doc = True
 
-            for f in self.iter_expand_groups(
-                    d.get('license', ()), include_groups=True):
-                # WantedFile and FileGroup both have this
-                assert hasattr(f, 'license')
+            for f in self.iter_expand_groups(d.get('doc', ())):
+                f.doc = True
+
+            for f in self.iter_groups(d.get('license', ())):
+                f.license = True
+
+            for f in self.iter_expand_groups(d.get('license', ())):
                 f.license = True
 
             package.install_files = set(
@@ -1265,27 +1265,29 @@ class GameData:
     def iter_expand_groups(
         self,
         grouped: set[str],
-        *,
-        include_groups: bool = False,
-    ) -> Iterator[Union[WantedFile, FileGroup]]:
+    ) -> Iterator[WantedFile]:
         """Given a set of strings that are either filenames or groups,
         yield the WantedFile instances for those names or the members of
         those groups, recursively.
-
-        If include_groups is true, also yield the groups themselves.
         """
         for filename in grouped:
             group = self.groups.get(filename)
 
             if group is not None:
-                if include_groups:
-                    yield group
-
-                for x in self.iter_expand_groups(
-                        group.group_members, include_groups=include_groups):
+                for x in self.iter_expand_groups(group.group_members):
                     yield x
             else:
                 yield self._ensure_file(filename)
+
+    def iter_groups(self, grouped: set[str]) -> Iterator[FileGroup]:
+        for filename in grouped:
+            group = self.groups.get(filename)
+
+            if group is not None:
+                yield group
+
+                for x in self.iter_groups(group.group_members):
+                    yield x
 
     def construct_task(self, **kwargs) -> PackagingTask:
         self.load_file_data()
