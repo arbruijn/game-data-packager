@@ -7,7 +7,6 @@
 import os
 import sys
 import unittest
-from typing import Union
 
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
@@ -28,7 +27,7 @@ class RpmTestCase(unittest.TestCase):
         rp = RpmPackaging('caldera')
 
         def t(
-            in_: list[Union[str, dict[str, str]]],
+            in_: list[str | dict[str, str]],
             out: list[str]
         ) -> None:
             self.assertEqual(

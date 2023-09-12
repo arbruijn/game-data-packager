@@ -7,7 +7,6 @@
 import os
 import sys
 import unittest
-from typing import Union
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -46,7 +45,7 @@ class DebTestCase(unittest.TestCase):
         dp = DebPackaging()
 
         def t(
-            in_: list[Union[str, dict[str, str]]],
+            in_: list[str | dict[str, str]],
             out: list[str]
         ) -> None:
             self.assertEqual(

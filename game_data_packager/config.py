@@ -6,7 +6,6 @@
 
 import logging
 import re
-from typing import Union
 
 from .paths import CONFIG
 
@@ -16,11 +15,11 @@ COMMENT = re.compile(r'#.*')
 OPTION = re.compile('^([A-Z_]+)=(["\']?)(.*)\\2$')
 
 
-def read_config() -> dict[str, Union[bool, str]]:
+def read_config() -> dict[str, bool | str]:
     """The world's simplest shell script parser.
     """
 
-    config: dict[str, Union[bool, str]] = {
+    config: dict[str, bool | str] = {
         'install': False,
         'preserve': True,
         'verbose': False,

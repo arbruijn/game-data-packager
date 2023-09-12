@@ -13,7 +13,7 @@ import struct
 import re
 from collections.abc import Iterator
 from types import TracebackType
-from typing import (BinaryIO, Optional, TypeVar, Union)
+from typing import (BinaryIO, Optional, TypeVar)
 
 from . import (StreamUnpackable, UnpackableEntry)
 
@@ -377,7 +377,7 @@ class Umod(StreamUnpackable):
 
         self.product: Optional[str] = None
         self.version: Optional[str] = None
-        self.sections: list[Union[UmodRequirement, UmodGroup]] = []
+        self.sections: list[UmodRequirement | UmodGroup] = []
         self.requirements = {}
         self.groups = {}
         self.entries = {}
