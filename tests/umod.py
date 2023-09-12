@@ -73,12 +73,16 @@ def get_sample_umod() -> bytes:
 
     ret = [b''.join(ret)]
 
-    ret.append(struct.pack('<IIIII',
-        0x9fe3c5a3,         # magic number
-        offset,             # offset of table-of-contents
-        len(ret[0]) + 20,   # total file length
-        1,                  # flags, seem to be 1 in real umods
-        0xdeadbeef))        # checksum, not checked at the moment
+    ret.append(
+        struct.pack(
+            '<IIIII',
+            0x9fe3c5a3,         # magic number
+            offset,             # offset of table-of-contents
+            len(ret[0]) + 20,   # total file length
+            1,                  # flags, seem to be 1 in real umods
+            0xdeadbeef,         # checksum, not checked at the moment
+        )
+    )
     return b''.join(ret)
 
 
