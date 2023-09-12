@@ -54,7 +54,7 @@ DISTRO = 'the distribution'
 
 try:
     os_release = open('/usr/lib/os-release')
-except:
+except OSError:
     pass
 else:
     for line in os_release:
@@ -69,9 +69,15 @@ else:
 
 
 @overload
-def expand(path: str, **kwargs: str) -> str: ...
+def expand(path: str, **kwargs: str) -> str:
+    ...
+
+
 @overload
-def expand(path: None, **kwargs: str) -> None: ...
+def expand(path: None, **kwargs: str) -> None:
+    ...
+
+
 def expand(path: Optional[str], **kwargs: str) -> Optional[str]:
     if path is None:
         return None
@@ -442,7 +448,7 @@ class Launcher:
 
         try:
             self.exec_game()
-        except:
+        except Exception:
             self.run_error(traceback.format_exc())
             sys.exit(self.exit_status)
         else:

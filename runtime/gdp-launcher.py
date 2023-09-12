@@ -19,14 +19,14 @@ import gi
 
 gi.require_version('Gtk', '4.0')
 
-from gi.repository import (GLib, GObject)
-from gi.repository import Gtk
+from gi.repository import (GLib, GObject)       # noqa
+from gi.repository import Gtk                   # noqa
 
 from gdp_launcher_base import (
-        Launcher,
-        RUNTIME_BUILT,
-        prefered_langs,
-        )
+    Launcher,
+    RUNTIME_BUILT,
+    prefered_langs,
+)    # noqa
 
 logger = logging.getLogger('game-data-packager.launcher')
 
@@ -241,7 +241,7 @@ class FullLauncher(Launcher):
                 try:
                     reader = open(target, encoding='utf-16')
                     reader.readline()
-                except:
+                except UnicodeError:
                     reader = open(target, encoding=encoding)
                 else:
                     reader.seek(0)
@@ -259,7 +259,7 @@ class FullLauncher(Launcher):
                         try:
                             reader = open(source, encoding='utf-16')
                             reader.readline()
-                        except:
+                        except UnicodeError:
                             reader = open(source, encoding=encoding)
                         else:
                             reader.seek(0)
@@ -432,7 +432,7 @@ class FullLauncher(Launcher):
         try:
             self.text_view.set_bottom_margin(6)
             self.text_view.set_top_margin(6)
-        except:
+        except AttributeError:
             logger.warn('You are using an old version of pygobject')
         self.grid.attach(self.text_view, 1, 0, 1, 1)
 
@@ -495,7 +495,7 @@ class FullLauncher(Launcher):
         try:
             self.write_confirm_binary_only_stamp()
             self.exec_game()
-        except:
+        except Exception:
             self.show_error(traceback.format_exc())
 
 
