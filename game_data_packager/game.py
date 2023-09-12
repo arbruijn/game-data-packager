@@ -418,7 +418,7 @@ class GameData:
         ret: dict[str, Any] = {}
 
         def sort_set_values(
-            d: dict[str, set[Any]]
+            d: dict[str, set[str]]
         ) -> dict[str, list[str]]:
             ret = {}
             for k, v in d.items():
