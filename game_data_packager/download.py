@@ -18,7 +18,7 @@ from .paths import (ETCDIR)
 from .util import (AGENT, mkdir_p)
 
 if TYPE_CHECKING:
-    from .data import (ProgressCallback, WantedFile)
+    from .data import (ProgressFactory, WantedFile)
 
 logging.basicConfig()
 logger = logging.getLogger(__name__)
@@ -35,11 +35,11 @@ class OutOfSpace(Exception):
 class Downloader:
     def __init__(
         self,
-        progress_factory: Optional[ProgressCallback] = None
+        progress_factory: Optional[ProgressFactory] = None
     ) -> None:
         self.download_failed: set[str] = set()
 
-        self.progress_factory: ProgressCallback
+        self.progress_factory: ProgressFactory
         if progress_factory is None:
             self.progress_factory = lambda info=None: None  # type: ignore
         else:

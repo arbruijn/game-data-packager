@@ -12,7 +12,7 @@ import io
 import yaml
 from collections.abc import (Iterable)
 from types import TracebackType
-from typing import (Any, BinaryIO, Optional, Union)
+from typing import (Any, BinaryIO, Optional, Protocol, Union)
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -44,6 +44,14 @@ class ProgressCallback:
         tb: Optional[TracebackType] = None,
     ) -> None:
         pass
+
+
+class ProgressFactory(Protocol):
+    def __call__(
+        self,
+        info: Optional[str] = None,
+    ) -> Optional[ProgressCallback]:
+        ...
 
 
 class HashedFile:

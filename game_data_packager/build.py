@@ -47,7 +47,7 @@ from .util import (
 
 if TYPE_CHECKING:
     import argparse
-    from .data import (Package, WantedFile)
+    from .data import (Package, ProgressFactory, WantedFile)
     from .game import (GameData)
     from .packaging import (PackagingSystem)
 
@@ -226,6 +226,7 @@ class PackagingTask:
         self.save_downloads: Optional[str] = None
 
         # Factory for a progress report (or None).
+        self.progress_factory: ProgressFactory
         self.progress_factory = lambda info=None: None
 
         self._downloader: Optional[Downloader] = None
