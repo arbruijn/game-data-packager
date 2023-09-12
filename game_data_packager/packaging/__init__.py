@@ -194,7 +194,7 @@ class PackagingSystem(metaclass=ABCMeta):
     @overload
     def substitute(
         self,
-        template: str,
+        template: str | dict[str, str],
         package: str,
         **kwargs: str,
     ) -> str:
@@ -211,7 +211,7 @@ class PackagingSystem(metaclass=ABCMeta):
 
     def substitute(
         self,
-        template: Optional[str],
+        template: str | dict[str, str] | None,
         package: str,
         **kwargs: str,
     ) -> Optional[str]:
