@@ -1,5 +1,5 @@
-debian/temp-home/
 .mypy_cache/
+debian/temp-home/
 game_data_packager/.mypy_cache/
 game_data_packager/games/.mypy_cache/
 game_data_packager/packaging/.mypy_cache/
