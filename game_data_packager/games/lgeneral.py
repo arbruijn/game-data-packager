@@ -10,6 +10,7 @@ import logging
 import os
 import shutil
 import subprocess
+from collections.abc import (Iterable)
 from typing import (Any, Optional, TYPE_CHECKING)
 
 from ..build import (PackagingTask, NoPackagesPossible)
@@ -49,13 +50,13 @@ class LGeneralGameData(GameData):
 class LGeneralTask(PackagingTask):
     def prepare_packages(
         self,
-        packages: Optional[set[Package]] = None,
+        packages: Optional[Iterable[Package]] = None,
         build_demos: bool = False,
         download: bool = True,
         search: bool = True,
         log_immediately: bool = True,
         everything: bool = False,
-        requested_packages: set[str] = set()
+        requested_packages: set[Package] = set()
     ) -> set[Package]:
         # don't bother even trying if it isn't going to work
         if shutil.which('lgc-pg') is None:
