@@ -90,7 +90,7 @@ class DosboxTask(PackagingTask):
         mkdir_p(appdir)
 
         desktop = configparser.RawConfigParser()
-        desktop.optionxform = lambda option: option
+        desktop.optionxform = lambda option: option     # type: ignore
         desktop['Desktop Entry'] = {}
         entry = desktop['Desktop Entry']
         entry['Name'] = package.longname or self.game.longname
@@ -109,7 +109,7 @@ class DosboxTask(PackagingTask):
 
         # minimal information needed by the runtime
         dosgame = configparser.RawConfigParser()
-        dosgame.optionxform = lambda option: option
+        dosgame.optionxform = lambda option: option     # type: ignore
         dosgame['Dos Game'] = {}
         entry = dosgame['Dos Game']
         entry['Dir'] = package.main_exe

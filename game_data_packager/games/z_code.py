@@ -78,7 +78,7 @@ class ZCodeTask(PackagingTask):
             appdir = os.path.join(destdir, 'usr/share/applications')
             mkdir_p(appdir)
             desktop = configparser.RawConfigParser()
-            desktop.optionxform = lambda option: option
+            desktop.optionxform = lambda option: option     # type: ignore
             desktop['Desktop Entry'] = {}
             entry = desktop['Desktop Entry']
             entry['Type'] = 'Application'

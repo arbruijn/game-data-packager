@@ -238,7 +238,7 @@ class DoomTask(PackagingTask):
             mkdir_p(appdir)
 
             desktop = configparser.RawConfigParser()
-            desktop.optionxform = lambda option: option
+            desktop.optionxform = lambda option: option     # type: ignore
             desktop['Desktop Entry'] = {}
             entry = desktop['Desktop Entry']
             entry['Name'] = package.longname or self.game.longname
