@@ -85,27 +85,79 @@ setup_tools = {
 
 # wad : (warp, longname,  'https://doomwiki.org/wiki/' + url)
 levels = {
-    'attack.wad':   ( 1, 'Attack'                                 , 'MAP01:_Attack_(Master_Levels)'),
-    'blacktwr.wad': (25, 'Black Tower'                            , 'MAP25:_Black_Tower_(Master_Levels)'),
-    'bloodsea.wad': ( 7, 'Bloodsea Keep'                          , 'MAP07:_Bloodsea_Keep_(Master_Levels)'),
-    'canyon.wad':   ( 1, 'Canyon'                                 , 'MAP01:_Canyon_(Master_Levels)'),
-    'catwalk.wad':  ( 1, 'The Catwalk'                            , 'MAP01:_The_Catwalk_(Master_Levels)'),
-    'combine.wad':  ( 1, 'The Combine'                            , 'MAP01:_The_Combine_(Master_Levels)'),
-    'fistula.wad':  ( 1, 'The Fistula'                            , 'MAP01:_The_Fistula_(Master_Levels)'),
-    'garrison.wad': ( 1, 'The Garrison'                           , 'MAP01:_The_Garrison_(Master_Levels)'),
-    'geryon.wad':   ( 8, 'Geryon: 6th Canto of Inferno'           , 'MAP08:_Geryon_(Master_Levels)'),
-    'mephisto.wad': ( 7, "Mephisto's Maosoleum"                   , "MAP07:_Mephisto%27s_Maosoleum_(Master_Levels)"),
-    'manor.wad':    ( 1, 'Titan Manor'                            , 'MAP01:_Titan_Manor_(Master_Levels)'),
-    'minos.wad':    ( 5, "Minos' Judgement: 4th Canto of Inferno" , "MAP05:_Minos%27_Judgement_(Master_Levels)"),
-    'nessus.wad':   ( 7, 'Nessus: 5th Canto of Inferno'           , "MAP07:_Nessus_(Master_Levels)"),
-    'paradox.wad':  ( 1, 'Paradox'                                , 'MAP01:_Paradox_(Master_Levels)'),
-    'subspace.wad': ( 1, 'Subspace'                               , 'MAP01:_Subspace_(Master_Levels)'),
-    'subterra.wad': ( 1, 'Subterra'                               , 'MAP01:_Subterra_(Master_Levels)'),
-    'teeth.wad':    (31, 'The Express Elevator to Hell'           , 'MAP31:_The_Express_Elevator_to_Hell_-_teeth.wad_(Master_Levels)'),
-    'teeth.wad*':   (32, 'Bad Dream'                              , 'MAP32:_Bad_Dream_-_teeth.wad_(Master_Levels)'),
-    'ttrap.wad':    ( 1, 'Trapped on Titan'                       , 'MAP01:_Trapped_on_Titan_(Master_Levels)'),
-    'vesperas.wad': ( 9, 'Vesperas: 7th Canto of Inferno'         , 'MAP09:_Vesperas_(Master_Levels)'),
-    'virgil.wad':   ( 3, "Virgil's Lead: 3rd Canto of Inferno"    , "MAP03:_Virgil%27s_Lead_(Master_Levels)"),
+    'attack.wad': (
+        1, 'Attack', 'MAP01:_Attack_(Master_Levels)',
+    ),
+    'blacktwr.wad': (
+        25, 'Black Tower', 'MAP25:_Black_Tower_(Master_Levels)',
+    ),
+    'bloodsea.wad': (
+        7, 'Bloodsea Keep', 'MAP07:_Bloodsea_Keep_(Master_Levels)',
+    ),
+    'canyon.wad': (
+        1, 'Canyon', 'MAP01:_Canyon_(Master_Levels)',
+    ),
+    'catwalk.wad': (
+        1, 'The Catwalk', 'MAP01:_The_Catwalk_(Master_Levels)',
+    ),
+    'combine.wad': (
+        1, 'The Combine', 'MAP01:_The_Combine_(Master_Levels)',
+    ),
+    'fistula.wad': (
+        1, 'The Fistula', 'MAP01:_The_Fistula_(Master_Levels)',
+    ),
+    'garrison.wad': (
+        1, 'The Garrison', 'MAP01:_The_Garrison_(Master_Levels)',
+    ),
+    'geryon.wad': (
+        8, 'Geryon: 6th Canto of Inferno', 'MAP08:_Geryon_(Master_Levels)',
+    ),
+    'mephisto.wad': (
+        7,
+        "Mephisto's Maosoleum",
+        "MAP07:_Mephisto%27s_Maosoleum_(Master_Levels)",
+    ),
+    'manor.wad': (
+        1, 'Titan Manor', 'MAP01:_Titan_Manor_(Master_Levels)',
+    ),
+    'minos.wad': (
+        5,
+        "Minos' Judgement: 4th Canto of Inferno",
+        "MAP05:_Minos%27_Judgement_(Master_Levels)",
+    ),
+    'nessus.wad': (
+        7, 'Nessus: 5th Canto of Inferno', "MAP07:_Nessus_(Master_Levels)",
+    ),
+    'paradox.wad': (
+        1, 'Paradox', 'MAP01:_Paradox_(Master_Levels)',
+    ),
+    'subspace.wad': (
+        1, 'Subspace', 'MAP01:_Subspace_(Master_Levels)',
+    ),
+    'subterra.wad': (
+        1, 'Subterra', 'MAP01:_Subterra_(Master_Levels)',
+    ),
+    'teeth.wad': (
+        31,
+        'The Express Elevator to Hell',
+        'MAP31:_The_Express_Elevator_to_Hell_-_teeth.wad_(Master_Levels)',
+    ),
+    'teeth.wad*': (
+        32,
+        'Bad Dream',
+        'MAP32:_Bad_Dream_-_teeth.wad_(Master_Levels)',
+    ),
+    'ttrap.wad': (
+        1, 'Trapped on Titan', 'MAP01:_Trapped_on_Titan_(Master_Levels)',
+    ),
+    'vesperas.wad': (
+        9, 'Vesperas: 7th Canto of Inferno', 'MAP09:_Vesperas_(Master_Levels)',
+    ),
+    'virgil.wad': (
+        3,
+        "Virgil's Lead: 3rd Canto of Inferno",
+        "MAP03:_Virgil%27s_Lead_(Master_Levels)",
+    ),
 }
 
 alternatives: list[str] = []
