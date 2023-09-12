@@ -6,6 +6,8 @@ engine: aliens-versus-predator
 plugin: gog_icon
 gog:
   url: aliens_versus_predator_classic_2000
+steam:
+  id: 3730
 
 packages:
   aliens-versus-predator-data:
