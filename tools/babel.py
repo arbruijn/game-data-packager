@@ -20,7 +20,8 @@ from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
 
 SHOPS = [
-   ('url_steam', 'Steam', 'https://steamcommunity.com/groups/debian_gdp#curation'),
+   ('url_steam', 'Steam',
+    'https://steamcommunity.com/groups/debian_gdp#curation'),
    ('url_gog', 'GOG.com', None),
    ('url_misc', 'Misc.', None)
 ]
@@ -66,12 +67,16 @@ class Game:
             return False
 
         if self.franchise and self.year:
-            self_sort_key = self.franchise.lower() + ' ' + '%d' % self.year + self.shortname
+            self_sort_key = '%s %d%s' % (
+                self.franchise.lower(), self.year, self.shortname,
+            )
         else:
             self_sort_key = self.shortname
 
         if other.franchise and other.year:
-            other_sort_key = other.franchise.lower() + ' ' + '%d' % other.year + other.shortname
+            other_sort_key = '%s %d%s' % (
+                other.franchise.lower(), other.year, other.shortname,
+            )
         else:
             other_sort_key = other.shortname
 
@@ -113,7 +118,9 @@ def load_stats() -> list[Game]:
                 g.multi_langs.update(set(package.langs))
 
             with game.construct_task() as task:
-                if task.fill_gaps(package=package, log=False) is FillResult.IMPOSSIBLE:
+                if task.fill_gaps(
+                    package=package, log=False,
+                ) is FillResult.IMPOSSIBLE:
                     if not package.better_versions:
                         g.fullfree = False
                 else:
@@ -152,9 +159,10 @@ def load_todo() -> list[Game]:
                 else:
                     remainder = ''
                 shortname = longname
-                longname = ('%s <a href="https://bugs.debian.org/'
-                                   'cgi-bin/bugreport.cgi?bug=%s">#%s</a> %s'
-                                    % (longname, bug, bug, remainder))
+                longname = (
+                    '%s <a href="https://bugs.debian.org/'
+                    'cgi-bin/bugreport.cgi?bug=%s">#%s</a> %s'
+                ) % (longname, bug, bug, remainder)
             elif 'http://' in line or 'https://' in line:
                 shortname = line
                 longname = line   # TODO
@@ -187,12 +195,16 @@ games.sort()
 output = os.path.join(os.environ.get('GDP_BUILDDIR', 'out'), 'available.html')
 
 html = open(output, 'w', encoding='utf8')
-html.write('''<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+html.write('''\
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
 <title>Game-Data-Packager</title>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-<meta name="generator" content="https://salsa.debian.org/games-team/game-data-packager/tree/master/tools/babel.py">
+<meta name="generator" \
+content="https://salsa.debian.org/games-team/game-data-packager/\
+tree/master/tools/babel.py">
 <style type="text/css">
 ''')
 
@@ -212,19 +224,29 @@ html.write(''' {
 
 <body>
 <h1>Debian Games Team</h1>
-<img src="../proposed-logo.png" height="64" width="64" alt="Debian Games Team logo">
+<img src="../proposed-logo.png" height="64" width="64"
+ alt="Debian Games Team logo">
 <h2>List of games supported by <code>game-data-packager</code> in git</h2>
-This is an automaticaly generated list of games supported by then upcoming release.<br>
-Please visit the <a href="http://wiki.debian.org/Games/GameDataPackager">Wiki</a>
+This is an automaticaly generated list of games supported by the
+upcoming release.<br>
+Please visit the
+<a href="http://wiki.debian.org/Games/GameDataPackager">Wiki</a>
 for more general information.
 <br><br>
 ''')
 
-langs_order = [k for k, v in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))]
+langs_order = [
+    k
+    for k, v in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
+]
 for lang in langs_order:
     if lang == 'en':
         continue
-    html.write('<!--label for=check-%s-->%s<!--/label--><input id=check-%s type=checkbox>&nbsp;&nbsp;' % (lang, lang, lang))
+    html.write(
+        '<!--label for=check-%s-->%s<!--/label-->'
+        '<input id=check-%s type=checkbox>&nbsp;&nbsp;'
+        % (lang, lang, lang)
+    )
 
 html.write('''<table border=1 cellspacing=0>
 <tr>
@@ -258,7 +280,11 @@ def body() -> tuple[int, int]:
         if genre != last_genre:
             html.write('<td rowspan=%i>%s</td>\n' % (genres[genre], genre))
             last_genre = genre
-        highlight = [l for l in langs_order if l != 'en' and l in game.langs]
+        highlight = [
+            lang
+            for lang in langs_order
+            if lang != 'en' and lang in game.langs
+        ]
         highlight += list(game.missing_langs)
         if highlight:
             css = ' class="%s"' % ' '.join(highlight)
@@ -284,7 +310,8 @@ def body() -> tuple[int, int]:
             html.write('<td>&nbsp;</td>')
             html.write('  <td bgcolor="orange">!</td>\n')
         else:
-            html.write('<td><a href="https://salsa.debian.org/games-team/game-data-packager/tree/master/data/%s.yaml">'
+            html.write('<td><a href="https://salsa.debian.org/games-team/'
+                       'game-data-packager/tree/master/data/%s.yaml">'
                        '⌨</a></td>' % game.shortname)
             html.write('  <td bgcolor="lightgreen">%s</td>\n' % game.total)
 
@@ -302,7 +329,10 @@ def body() -> tuple[int, int]:
                 html.write('  <td>&nbsp;</td>\n')
 
         if game.fullfree:
-            html.write('  <td colspan=%d align=center%s><b>freeload</b></td>\n' % (len(SHOPS) + 1, css))
+            html.write(
+                '  <td colspan=%d align=center%s><b>freeload</b></td>\n'
+                % (len(SHOPS) + 1, css)
+            )
         else:
             if game.demos:
                 demos += game.demos
@@ -313,7 +343,10 @@ def body() -> tuple[int, int]:
                 html.write('  <td>&nbsp;</td>\n')
             for u in (game.url_steam, game.url_gog, game.url_misc):
                 if u:
-                    html.write('  <td align=center%s><a href="%s"><b>X</b></a></td>\n' % (css, u))
+                    html.write(
+                        '  <td align=center%s><a href="%s"><b>X</b></a></td>\n'
+                        % (css, u)
+                    )
                 else:
                     html.write('  <td%s>&nbsp;</td>\n' % css)
         html.write('</tr>\n')

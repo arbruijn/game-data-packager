@@ -5,7 +5,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # Usage:
-# curl -s -D headers.html http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
+# curl -s -D headers.html \
+# http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
 # _build/run-tool-uninstalled tools/check_scummvm.py
 
 import os
@@ -43,7 +44,8 @@ for name, game in load_games(
 
 print('# Reading data from ScummVM wiki...')
 
-# curl -s -D headers.html http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
+# curl -s -D headers.html \
+# http://wiki.scummvm.org/index.php/Where_to_get_the_games > scummvm.html
 
 soup = BeautifulSoup(open("scummvm.html"), "html.parser")
 
