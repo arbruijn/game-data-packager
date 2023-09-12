@@ -15,6 +15,7 @@ from collections.abc import (Iterable, Iterator)
 from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
+from ..data import (Package)
 from ..game import (GameData)
 from ..paths import DATADIR
 from ..util import (mkdir_p)
@@ -29,6 +30,10 @@ def install_data(from_: str, to: str) -> None:
     subprocess.check_call(['cp', '--reflink=auto', from_, to])
 
 
+class ScummvmPackage(Package):
+    gameid: str
+
+
 class ScummvmGameData(GameData):
     def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(ScummvmGameData, self).__init__(shortname, data)
@@ -37,7 +42,7 @@ class ScummvmGameData(GameData):
         assert self.wiki
 
         if 'gameid' in self.data:
-            self.gameid = self.data['gameid']
+            self.gameid: str = self.data['gameid']
             assert self.gameid != shortname, \
                 'extraneous gameid for ' + shortname
             self.aliases.add(self.gameid)
@@ -48,6 +53,9 @@ class ScummvmGameData(GameData):
             self.engine = 'scummvm'
         if self.genre is None:
             self.genre = 'Adventure'
+
+    def construct_package(self, binary, data) -> Package:
+        return ScummvmPackage(binary, data)
 
     def _populate_package(
         self,
@@ -64,12 +72,14 @@ class ScummvmGameData(GameData):
 class ScummvmTask(PackagingTask):
     def iter_extra_paths(
         self,
-        packages: Iterable[ScummvmGameData]
+        packages: Iterable[Package]
     ) -> Iterator[str]:
         super(ScummvmTask, self).iter_extra_paths(packages)
 
         gameids = set()
         for p in packages:
+            assert isinstance(self.game, ScummvmGameData), self.game
+            assert isinstance(p, ScummvmPackage), p
             gameid = p.gameid or self.game.gameid
             if gameid == 'agi-fanmade':
                 continue
@@ -109,6 +119,8 @@ class ScummvmTask(PackagingTask):
         super().fill_extra_files(per_package_state)
         package = per_package_state.package
         destdir = per_package_state.destdir
+        assert isinstance(self.game, ScummvmGameData), self.game
+        assert isinstance(package, ScummvmPackage), package
 
         if package.type not in ('demo', 'full') and not package.gameid:
             return
