@@ -8,6 +8,9 @@ include:
 
 variables:
   SALSA_CI_COMPONENTS: "main contrib non-free"
+  # Not useful for this package
+  SALSA_CI_DISABLE_BUILD_PACKAGE_ANY: '1'
+  SALSA_CI_DISABLE_CROSSBUILD_ARM64: '1'
 
 lint:
   stage: build
