@@ -563,8 +563,8 @@ class GameData:
                 if filename in g.group_members:
                     break
             else:
-                size = f.size
-                md5 = f.md5
+                size: Any = f.size
+                md5: Any = f.md5
 
                 if size is None:
                     size = '_'
@@ -609,7 +609,7 @@ class GameData:
         for file in package.optional_files:
             if file.alternatives:
                 size_max += max(
-                    set(self.files[a].size for a in file.alternatives)
+                    set(self.files[a].size or 0 for a in file.alternatives)
                 )
             elif file.size:
                 size_max += file.size
@@ -1090,8 +1090,8 @@ class GameData:
                 assert not set(package.langs).intersection(self.missing_langs)
 
             # check for missing 'version:'
-            for file in package.install_files:
-                if self.files[file.name].filename == 'version':
+            for wanted in package.install_files:
+                if self.files[wanted.name].filename == 'version':
                     assert package.version != GAME_PACKAGE_VERSION, \
                         package.name
 
