@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (Optional, TypeVar, TYPE_CHECKING, overload)
+from typing import (Optional, TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from ..game import (GameData)
     from ..data import (PackageRelation)
 
-Compression = TypeVar('Compression', bool, str, list[str])
+Compression = bool | str | list[str]
 
 
 class RecursiveExpansionMap(dict):
