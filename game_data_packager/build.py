@@ -15,7 +15,7 @@ import subprocess
 import tempfile
 import zipfile
 from collections import defaultdict
-from collections.abc import (Iterable, Iterator)
+from collections.abc import (Collection, Iterable, Iterator)
 from enum import Enum
 from types import TracebackType
 from typing import (Any, BinaryIO, Optional, Union, TYPE_CHECKING)
@@ -843,7 +843,7 @@ class PackagingTask:
         provider: Optional[WantedFile] = None
     ) -> None:
         if provider is None:
-            try_to_unpack = self.game.files
+            try_to_unpack: Collection[str] = self.game.files
             should_provide = set()
             distinctive_dirs = False
         else:
