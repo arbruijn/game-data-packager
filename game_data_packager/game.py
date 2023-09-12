@@ -590,8 +590,10 @@ class GameData:
         return ret
 
     def size(self, package: Package) -> tuple[int, int]:
-        assert package.install_files is not None
-        assert package.optional_files is not None
+        assert package.install_files is not None, \
+            'should have loaded file data before calling size()'
+        assert package.optional_files is not None, \
+            'should have loaded file data before calling size()'
         size_min = 0
         size_max = 0
         for file in package.install_files:
@@ -1090,6 +1092,8 @@ class GameData:
                 assert not set(package.langs).intersection(self.missing_langs)
 
             # check for missing 'version:'
+            assert package.install_files is not None, \
+                'should have loaded file data by the time we get here'
             for wanted in package.install_files:
                 if self.files[wanted.name].filename == 'version':
                     assert package.version != GAME_PACKAGE_VERSION, \
@@ -1101,6 +1105,10 @@ class GameData:
             no_packaging = NoPackaging()
             supported_archs = package.architecture.split()
 
+            assert package.install_files is not None, \
+                'should have loaded file data by the time we get here'
+            assert package.optional_files is not None, \
+                'should have loaded file data by the time we get here'
             for wanted in (package.install_files | package.optional_files):
                 if (
                     wanted.architecture != 'all'
