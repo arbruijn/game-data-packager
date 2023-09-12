@@ -9,14 +9,6 @@ import subprocess
 import sys
 import unittest
 from tempfile import (TemporaryDirectory)
-from types import (ModuleType)
-from typing import (Optional)
-
-GLib: Optional[ModuleType]
-try:
-    from gi.repository import GLib
-except ImportError:
-    GLib = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -40,7 +32,9 @@ class DownloadSharewareTestCase(unittest.TestCase):
             if os.environ['GDP_MIRROR'] == 'none':
                 self.skipTest('GDP_MIRROR is set to "none"')
         else:
-            if GLib is None:
+            try:
+                from gi.repository import GLib
+            except ImportError:
                 self.skipTest('GLib g-i bindings not available')
 
             self.downloads = GLib.get_user_special_dir(
