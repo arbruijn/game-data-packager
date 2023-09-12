@@ -1,14 +1,12 @@
 game-data-packager (76) UNRELEASED; urgency=medium
 
   * New games:
-    - Aliens-Versus-Predator [Sébastien Noel]
-    - Caesar III (Closes: #806989) [Vincent Pelletier],
-      also the French version [Sébastien Noel]
+    - Aliens Versus Predator [Sébastien Noel]
+    - Caesar III (Closes: #806989) [Vincent Pelletier, Sébastien Noel]
     - Ion Fury (Closes: #1040059) [Konstantin Korshunov]
     - Redneck Rampage (Closes: #787236) [adetiste]
     - Shadow Warrior [Sébastien Noel]
     - Star Wars: Dark Forces [Sébastien Noel]
-
   * New versions:
     - Duke Nukem 1: add registered episodes 2 and 3 [adetiste]
     - Atlantis: add an alternative French version [Sébastien Noel]
@@ -17,7 +15,8 @@ game-data-packager (76) UNRELEASED; urgency=medium
       Indiana Jones and the Last Crusade, Myst, Myst 3, Primordia,
       Resonance, Riven, Sam and Max, The Longest Journey,
       Wolfenstein 3D, Wolfenstein: Enemy Territory:
-      Add support for latest GOG release (Closes: #1045356)
+      Add support for latest GOG releases
+      (Closes: #1045356) [Vincent Pelletier]
     - Sam and Max: Add de, es, fr, it translations [Vincent Pelletier]
     - Shivah: support both "Classic" and "Kosher" editions
       [Vincent Pelletier]
@@ -46,8 +45,9 @@ game-data-packager (76) UNRELEASED; urgency=medium
     - Reformat the code in PEP8 style [smcv]
     - build: Remove compatibility with old versions of meson [smcv]
     - tests: Add a lint check that runs pycodestyle [smcv]
+    - debian: Don't build-depend on pyflakes [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 07 Jul 2023 10:20:54 +0200
+ -- Simon McVittie <smcv@debian.org>  Tue, 12 Sep 2023 13:38:59 +0100
 
 game-data-packager (75) unstable; urgency=medium
 
