@@ -1,3 +1,6 @@
+# Copyright © 2016 Alexandre Detiste
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 1) sample output of openmw-iniimporter without "Data Files"
 
 cfg file does not exist
