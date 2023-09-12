@@ -142,6 +142,7 @@ class ScummvmTask(PackagingTask):
         else:
             icon = 'scummvm'
 
+        assert from_ is not None
         from_ = os.path.splitext(from_)[0] + '.svgz'
         if os.path.exists(from_):
             svgdir = os.path.join(
