@@ -680,6 +680,8 @@ class PackagingTask:
                 )
                 return FillResult.DEACTIVATED
 
+        assert package.install_files is not None, \
+            'should have loaded file data'
         for wanted in package.install_files:
             if (
                 wanted.architecture != 'all'
@@ -782,6 +784,10 @@ class PackagingTask:
         unique_provider = list()
         multi_provider = list()
         unimportant = list()
+        assert package.install_files is not None, \
+            'should have loaded file data'
+        assert package.optional_files is not None, \
+            'should have loaded file data'
         for wanted in (package.install_files | package.optional_files):
             if self.file_status.get(wanted.name) is FillResult.DEACTIVATED:
                 continue
