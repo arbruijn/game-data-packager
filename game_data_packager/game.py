@@ -32,16 +32,21 @@ logger = logging.getLogger(__name__)
 
 MD5SUM_DIVIDER = re.compile(r' [ *]?')
 
-MULTI_CD_DISCLAIMER = '''for multi-cd games, you'll first need to ensure that all the data
+MULTI_CD_DISCLAIMER = '''\
+for multi-cd games, you'll first need to ensure that all the data
 is accessible simultaneously, e.g. copy data from CD1 to CD3 in /tmp/cd{1-3}
-and let CD4 *mounted* in the drive.\n
+and let CD4 *mounted* in the drive.
+
 It's important to first mkdir '/tmp/cd1 /tmp/cd2 /tmp/cd3' because for some
 games there are different files across the disks with the same name that
-would be overwriten.\n
+would be overwriten.
+
 If /tmp/ is on a tmpfs and you don't have something like 16GB of RAM,
-you'll likely need to store the files somewhere else.\n
+you'll likely need to store the files somewhere else.
+
 The game can then be packaged this way:
-$ game-data-packager {game} /tmp/cd1 /tmp/cd2 /tmp/cd3 /media/cdrom0\n'''
+$ game-data-packager {game} /tmp/cd1 /tmp/cd2 /tmp/cd3 /media/cdrom0
+'''
 
 
 class GameData:
