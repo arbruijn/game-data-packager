@@ -87,19 +87,6 @@ def rm_rf(path: str) -> None:
         shutil.rmtree(path)
 
 
-def which(exe: str) -> Optional[str]:
-    for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
-        try:
-            abspath = os.path.join(path, exe)
-            statbuf = os.stat(abspath)
-        except Exception:
-            continue
-        if stat.S_IMODE(statbuf.st_mode) & 0o111:
-            return abspath
-
-    return None
-
-
 def human_size(size: int) -> str:
     # 0.0 KiB up to 1024.0 KiB
     if size < MEBIBYTE:
@@ -172,14 +159,14 @@ def ascii_safe(string: str, force: bool = False) -> str:
 
 
 def run_as_root(argv: list[str], gain_root: str = '') -> None:
-    if not gain_root and which('pkexec') is not None:
+    if not gain_root and shutil.which('pkexec') is not None:
         # Use pkexec if possible. It has desktop integration, and will
         # prompt for the user's password if they are administratively
         # privileged (a member of group sudo), or root's password
         # otherwise.
         gain_root = 'pkexec'
 
-    if not gain_root and which('sudo') is not None:
+    if not gain_root and shutil.which('sudo') is not None:
         # Use sudo as the next choice after pkexec, but only if we're in
         # a group that should be able to use it.
         try:

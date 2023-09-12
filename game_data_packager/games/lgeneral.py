@@ -14,7 +14,7 @@ from typing import (Any, Optional, TYPE_CHECKING)
 
 from ..build import (PackagingTask, NoPackagesPossible)
 from ..game import (GameData)
-from ..util import (mkdir_p, which)
+from ..util import (mkdir_p)
 
 if TYPE_CHECKING:
     import argparse
@@ -58,7 +58,7 @@ class LGeneralTask(PackagingTask):
         requested_packages: set[str] = set()
     ) -> set[Package]:
         # don't bother even trying if it isn't going to work
-        if which('lgc-pg') is None:
+        if shutil.which('lgc-pg') is None:
             logger.error('The "lgc-pg" tool is required for this package.')
             raise NoPackagesPossible()
 

@@ -12,14 +12,13 @@ import configparser
 import logging
 import os
 import re
+from shutil import which
 from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
 from ..game import (GameData)
-from ..util import (TemporaryUmask,
-                    which,
-                    mkdir_p)
+from ..util import (TemporaryUmask, mkdir_p)
 
 if TYPE_CHECKING:
     from ..packaging import (PerPackageState)

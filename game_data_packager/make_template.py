@@ -16,6 +16,7 @@ import tempfile
 import glob
 import zipfile
 from collections.abc import Iterator
+from shutil import which
 from typing import (Optional, Union)
 
 import yaml
@@ -35,7 +36,6 @@ from .unpack.innoextract import (InnoSetup)
 from .util import (
         check_output,
         rm_rf,
-        which,
         )
 
 logging.basicConfig()

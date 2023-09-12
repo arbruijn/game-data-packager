@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import subprocess
+from shutil import which
 from typing import (Optional, TYPE_CHECKING)
 
 from .packaging import (get_native_packaging_system)
@@ -17,7 +18,6 @@ from .util import (
     ascii_safe,
     check_output,
     lang_score,
-    which,
 )
 
 logger = logging.getLogger(__name__)

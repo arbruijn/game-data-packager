@@ -43,7 +43,6 @@ from .util import (
     mkdir_p,
     rm_rf,
     recursive_utime,
-    which,
 )
 
 if TYPE_CHECKING:
@@ -499,7 +498,7 @@ class PackagingTask:
                or (basename.startswith('gog_') and extension == '.sh')):
                 with ZipUnpacker(path) as unpacker:
                     self.consider_stream(path, unpacker)
-            elif extension.lower() == '.deb' and which('dpkg-deb'):
+            elif extension.lower() == '.deb' and shutil.which('dpkg-deb'):
                 with subprocess.Popen(
                     ['dpkg-deb', '--fsys-tarfile', path],
                     stdout=subprocess.PIPE
@@ -1136,7 +1135,7 @@ class PackagingTask:
                                     encoding, 'replace'
                                 )
                             except NotImplementedError:
-                                if which('unzip'):
+                                if shutil.which('unzip'):
                                     id_diz = check_output(
                                         [
                                             'unzip', '-c', '-q',
@@ -1331,7 +1330,7 @@ class PackagingTask:
                         unpacker.extractall(tmpdir, members=members)
 
                     self.consider_file_or_dir(tmpdir, provider=provider)
-                elif fmt == 'unzip' and which('unzip'):
+                elif fmt == 'unzip' and shutil.which('unzip'):
                     logger.debug(
                         'Extracting %r from %s', to_unpack, found_name,
                     )
@@ -2089,7 +2088,7 @@ class PackagingTask:
                 )
             for tool in self.packaging.BUILD_DEP:
                 if (
-                    not which(tool)
+                    not shutil.which(tool)
                     and not self.packaging.is_installed(tool)
                 ):
                     logger.error(
@@ -2247,7 +2246,7 @@ class PackagingTask:
 
         if (
             logger.isEnabledFor(logging.DEBUG)
-            and which(self.packaging.CHECK_CMD)
+            and shutil.which(self.packaging.CHECK_CMD)
         ):
             print('Now running %s...' % self.packaging.CHECK_CMD.title())
             for pkg in pkgs:
@@ -2265,7 +2264,7 @@ class PackagingTask:
 
         assert package.rip_cd['encoding'] == 'vorbis', package.name
         for tool in ('cdparanoia', 'oggenc'):
-            if which(tool) is None:
+            if shutil.which(tool) is None:
                 logger.error(
                     'cannot rip CD "%s" for package "%s": %s is not installed',
                     cd_device, package.name, tool,
@@ -2365,7 +2364,7 @@ class PackagingTask:
             # user must have used 'lgogdownloader' at least once to make this
             # work
             elif gog_id and gog_id in GOG.owned_games():
-                if which('innoextract') or GOG.is_native(gog_id):
+                if shutil.which('innoextract') or GOG.is_native(gog_id):
                     if lang_score(package.lang) == 0:
                         logger.debug(
                             '%s can be downloaded with lgogdownloader',
@@ -2383,7 +2382,7 @@ class PackagingTask:
             # don't download
             # "http://steamcommunity.com/profiles/<steam_id>/games?xml=1"
             # if downloads are disabled
-            elif steam_id and download and search and which('steamcmd'):
+            elif steam_id and download and search and shutil.which('steamcmd'):
                 # avoid import loop
                 from .steam import (owned_steam_games, get_steam_account)
                 for g in owned_steam_games():
@@ -2458,7 +2457,7 @@ class PackagingTask:
                 tool = tool.strip()
 
                 if (
-                    not which(tool)
+                    not shutil.which(tool)
                     and not self.builder_packaging.is_installed(tool)
                 ):
                     logger.error('package "%s" is needed to build "%s"' %
@@ -2937,10 +2936,10 @@ class PackagingTask:
         if fmt == 'deb':
             fmt = 'dpkg-deb'
 
-        if which(fmt) is not None:
+        if shutil.which(fmt) is not None:
             return True
 
-        if fmt == 'unzip' and (which('7z') or which('unar')):
+        if fmt == 'unzip' and (shutil.which('7z') or shutil.which('unar')):
             return True
 
         # unace-nonfree package diverts /usr/bin/unace from unace package

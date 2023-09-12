@@ -7,22 +7,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import os
-import stat
 import subprocess
-from typing import Any, Optional
-
-
-def which(exe: str) -> Optional[str]:
-    for path in os.environ.get('PATH', '/usr/bin:/bin').split(os.pathsep):
-        try:
-            abspath = os.path.join(path, exe)
-            statbuf = os.stat(abspath)
-        except:
-            continue
-        if stat.S_IMODE(statbuf.st_mode) & 0o111:
-            return abspath
-
-    return None
+from shutil import which
+from typing import Any
 
 
 CACODEMON = '/usr/share/pixmaps/doom2-masterlevels.png'
