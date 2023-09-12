@@ -34,6 +34,19 @@ configure_file(
   output : 'copyright',
 )
 
+test_env = environment([
+  'GDP_BUILDDIR=' + meson.project_build_root(),
+  'GDP_PKGDATADIR=' + meson.project_build_root(),
+  'GDP_SRCDIR=' + meson.project_source_root(),
+  'GDP_UNINSTALLED=1',
+  'LC_ALL=C.UTF-8',
+  'PYTHONPATH=' + meson.project_source_root(),
+])
+
+if get_option('werror')
+  test_env.set('LINT_WARNINGS_ARE_ERRORS', '1')
+endif
+
 foreach t : [
   'pycodestyle',
   'pyflakes',
@@ -42,14 +55,7 @@ foreach t : [
   test(
     t,
     files(t + '.sh'),
-    env : [
-      'GDP_BUILDDIR=' + meson.project_build_root(),
-      'GDP_PKGDATADIR=' + meson.project_build_root(),
-      'GDP_SRCDIR=' + meson.project_source_root(),
-      'GDP_UNINSTALLED=1',
-      'LC_ALL=C.UTF-8',
-      'PYTHONPATH=' + meson.project_source_root(),
-    ],
+    env : test_env,
     protocol : 'tap',
     suite : 'lint',
     timeout : 60,
@@ -67,14 +73,7 @@ foreach t : [
     t,
     python,
     args : [files(t + '.py')],
-    env : [
-      'GDP_BUILDDIR=' + meson.project_build_root(),
-      'GDP_PKGDATADIR=' + meson.project_build_root(),
-      'GDP_SRCDIR=' + meson.project_source_root(),
-      'GDP_UNINSTALLED=1',
-      'LC_ALL=C.UTF-8',
-      'PYTHONPATH=' + meson.project_source_root(),
-    ],
+    env : test_env,
     protocol : 'tap',
   )
 endforeach
@@ -87,14 +86,7 @@ foreach t : [
     t,
     python,
     args : [files(meson.project_source_root() / 'tools' / t + '.py')],
-    env : [
-      'GDP_BUILDDIR=' + meson.project_build_root(),
-      'GDP_PKGDATADIR=' + meson.project_build_root(),
-      'GDP_SRCDIR=' + meson.project_source_root(),
-      'GDP_UNINSTALLED=1',
-      'LC_ALL=C.UTF-8',
-      'PYTHONPATH=' + meson.project_source_root(),
-    ],
+    env : test_env,
     suite : 'slow',
     timeout : 150,
   )
@@ -107,14 +99,7 @@ foreach t : [
     t,
     python,
     args : [files(t + '.py')],
-    env : [
-      'GDP_BUILDDIR=' + meson.project_build_root(),
-      'GDP_PKGDATADIR=' + meson.project_build_root(),
-      'GDP_SRCDIR=' + meson.project_source_root(),
-      'GDP_UNINSTALLED=1',
-      'LC_ALL=C.UTF-8',
-      'PYTHONPATH=' + meson.project_source_root(),
-    ],
+    env : test_env,
     suite : [
       'network',
       'slow',
