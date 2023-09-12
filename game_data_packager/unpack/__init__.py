@@ -255,10 +255,13 @@ class WrapperUnpacker(StreamUnpackable):
             self._impl = None
 
     def __iter__(self) -> Iterator[UnpackableEntry]:
+        assert self._impl is not None, 'unpacker context not entered'
+
         for entry in self._impl:
             yield self._wrap_entry(entry)
 
     def open(self, entry):
+        assert self._impl is not None, 'unpacker context not entered'
         assert self._is_entry(entry)
         return self._impl.open(entry.impl)
 
