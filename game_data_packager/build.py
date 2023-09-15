@@ -543,7 +543,7 @@ class PackagingTask:
             message = message + (
                 '  %s:\n'
                 '    size:   '
-            ) + '%s' if candidate.size is None else '%d bytes' + (
+            ) + ('%s' if candidate.size is None else '%d bytes') + (
                 '\n'
                 '    md5:    %s\n'
                 '    sha1:   %s\n'
