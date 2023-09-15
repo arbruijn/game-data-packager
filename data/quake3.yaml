@@ -434,8 +434,8 @@ files:
 
   Help/Readme.html:
     alternatives:
-    - Help/Index.html?linux
-    - Help/Index.html?win
+    - Help/Readme.html?linux
+    - Help/Readme.html?win
 
   Help/Readme.html?win:
     look_for: [Help/Readme.html,Help/Readme.htm]
