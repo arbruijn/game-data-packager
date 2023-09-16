@@ -38,7 +38,7 @@ class ScummvmGameData(GameData):
     def __init__(self, shortname: str, data: dict[str, Any]) -> None:
         super(ScummvmGameData, self).__init__(shortname, data)
 
-        self.wikibase = 'http://wiki.scummvm.org/index.php/'
+        self.wikibase = 'https://wiki.scummvm.org/index.php/'
         assert self.wiki
 
         if 'gameid' in self.data:
@@ -48,21 +48,23 @@ class ScummvmGameData(GameData):
             self.aliases.add(self.gameid)
         else:
             self.gameid = shortname
+        assert self.gameid
 
         if self.engine is None:
             self.engine = 'scummvm'
         if self.genre is None:
             self.genre = 'Adventure'
 
-    def construct_package(self, binary, data) -> Package:
+    def construct_package(self, binary: str, data: dict[str, Any]) -> Package:
         return ScummvmPackage(binary, data)
 
     def _populate_package(
         self,
-        package,
+        package: Package,
         d: dict[str, Any]
     ) -> None:
         super(ScummvmGameData, self)._populate_package(package, d)
+        assert isinstance(package, ScummvmPackage), package
         package.gameid = d.get('gameid')
 
     def construct_task(self, **kwargs) -> ScummvmTask:
