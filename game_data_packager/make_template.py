@@ -1083,7 +1083,7 @@ def do_flacsums(destdir: str, lower: bool) -> None:
 
 def main(
     args: argparse.Namespace,
-    games_: Iterable[GameData]  # not used
+    games_: dict[str, GameData]  # not used
 ) -> None:
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1
     if args.execute:
