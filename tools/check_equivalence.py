@@ -31,7 +31,9 @@ def dump(serialized) -> str:
 
 
 def yaml_dump(serialized) -> str:
-    return yaml.dump(serialized, default_flow_style=False)
+    dump = yaml.dump(serialized, default_flow_style=False)
+    assert type(dump) is str
+    return dump
 
 
 def compare(
