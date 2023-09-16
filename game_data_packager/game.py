@@ -1301,7 +1301,7 @@ class GameData:
         self.load_file_data()
         return PackagingTask(self, **kwargs)
 
-    def construct_package(self, binary, data) -> Package:
+    def construct_package(self, binary: str, data: dict[str, Any]) -> Package:
         return Package(binary, data)
 
     def gog_download_name(self, package: Package) -> Optional[str]:
@@ -1452,12 +1452,16 @@ def load_game(
                 'game_data_packager.games.%s' % plugin,
             )
             game_data_constructor = plugin.GAME_DATA_SUBCLASS
-        except (ImportError, AttributeError) as e:
+        except ImportError as e:
             logger.debug('No special code for %s: %s', name, e)
             assert 'game_data_packager.games' in e.msg, e
             game_data_constructor = GameData
+        except AttributeError as e:
+            logger.debug('No special code for %s: %s', name, e)
+            game_data_constructor = GameData
 
         game = game_data_constructor(name, data)
+        assert isinstance(game, GameData)
 
         if yaml_file is not None:
             game.yaml_file = yaml_file
