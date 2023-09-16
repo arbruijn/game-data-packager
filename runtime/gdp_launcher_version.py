@@ -12,3 +12,5 @@ from game_data_packager.version import (
 # reassure pyflakes
 GAME_PACKAGE_RELEASE
 GAME_PACKAGE_VERSION
+
+__all__ = ['GAME_PACKAGE_RELEASE', 'GAME_PACKAGE_VERSION']
