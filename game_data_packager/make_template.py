@@ -17,7 +17,7 @@ import glob
 import zipfile
 from collections.abc import Iterator
 from shutil import which
-from typing import (Optional, Union)
+from typing import (Any, BinaryIO, Iterable, Optional, Union, TYPE_CHECKING)
 
 import yaml
 try:
@@ -37,6 +37,11 @@ from .util import (
         check_output,
         rm_rf,
         )
+
+if TYPE_CHECKING:
+    import argparse
+    from .data import (FileGroup, Package)
+    from .unpack import (StreamUnpackable)
 
 logging.basicConfig()
 logger = logging.getLogger(__name__)
@@ -124,7 +129,10 @@ def is_doc(file: str) -> bool:
     return False
 
 
-def is_dosbox(file: str, opened=None) -> bool:
+def is_dosbox(
+    file: str,
+    opened: Optional[BinaryIO] = None
+) -> bool:
     '''check if DOSBox assests are just dropped in games assets directory'''
     basename = os.path.basename(file)
     if basename in ('dosbox.conf',  'dosbox.exe',
@@ -149,7 +157,7 @@ def is_dosbox(file: str, opened=None) -> bool:
     return 'dosbox' in line.decode('latin1').lower()
 
 
-def is_runtime(path) -> bool:
+def is_runtime(path: str) -> bool:
     dir_l = path.lower()
     for runtime in ('data.now', 'directx', 'dosbox'):
         if '/%s/' % runtime in dir_l:
@@ -161,14 +169,18 @@ def is_runtime(path) -> bool:
 
 
 class Template:
-    def __init__(self, game, strip_paths=()) -> None:
+    def __init__(
+        self,
+        game: GameData,
+        strip_paths: Iterable[str] = ()
+    ) -> None:
         self.game = game
         self.plugin: Optional[str] = None
         self.strip_paths = strip_paths
         self.has_dosbox: bool = False
         self.preexisting_files = set(self.game.files.keys())
 
-    def new_group(self, stem: str):
+    def new_group(self, stem: str) -> FileGroup:
         i = 0
         name = stem
 
@@ -189,7 +201,7 @@ class Template:
         self,
         path: str,
         lower: bool = False,
-        reader=None,
+        reader: Any = None,  # not used
         unpack: bool = True,
     ) -> WantedFile:
         out_name = os.path.basename(path)
@@ -201,7 +213,12 @@ class Template:
         self.game.ensure_group('archives').group_members.add(result.name)
         return result
 
-    def add_unpacker(self, path: str, result, unpacker) -> None:
+    def add_unpacker(
+        self,
+        path: str,
+        result: WantedFile,
+        unpacker: StreamUnpackable
+    ) -> None:
         if result.unpack is None:
             result.unpack = dict(format=unpacker.format)
 
@@ -230,10 +247,10 @@ class Template:
 
     def reconcile_groups(
         self,
-        files,
-        stem=None,
-        provider=None,
-        package=None,
+        files: Iterable[HashedFile],
+        stem: Optional[str] = None,
+        provider: Optional[WantedFile] = None,
+        package: Optional[Package] = None,
     ) -> None:
         names = set()
         remaining = set()
@@ -342,8 +359,8 @@ class Template:
         union = set()
 
         for g in groups_found.values():
-            for f in g.group_members:
-                union.add(f)
+            for m in g.group_members:
+                union.add(m)
 
         assert union == names
 
@@ -369,10 +386,10 @@ class Template:
         self,
         path: str,
         out_name: Optional[str] = None,
-        opened=None,
+        opened: Optional[BinaryIO] = None,
         size: Optional[int] = None,
         lang: Optional[str] = None,
-        parent_unpacker=None,
+        parent_unpacker: Optional[StreamUnpackable] = None,
         unpack: bool = False,
     ) -> WantedFile:
         ignorable = False
@@ -410,16 +427,16 @@ class Template:
 
     def add_hashed_file(
         self,
-        path,
-        hf,
+        path: str,
+        hf: HashedFile,
         *,
-        out_name=None,
+        out_name: Optional[str] = None,
         lang: Optional[str] = None,
-        parent_unpacker=None,
-        size=None,
+        parent_unpacker: Optional[StreamUnpackable] = None,
+        size: Optional[int] = None,
         unpack: bool = False,
         is_plain_file: bool = False,
-        opened=None,
+        opened: Optional[BinaryIO] = None,
         ignorable: bool = False,
     ) -> WantedFile:
         if out_name is None:
@@ -462,6 +479,7 @@ class Template:
         else:
             # We are creating a new WantedFile
             assert existing is None
+            assert hf.md5 is not None
 
             for prefix in self.strip_paths:
                 if out_name.startswith(prefix + '/'):
@@ -495,6 +513,8 @@ class Template:
                 result.ignorable = True
 
             self.game.files[result.name] = result
+
+        assert type(result) is WantedFile
 
         for lf in result.look_for:
             self.game.known_filenames.setdefault(lf, set()).add(result.name)
@@ -537,7 +557,7 @@ class Template:
 
     def add_template(
         self,
-        template,
+        template: str,
         name: str,
         lower: bool = False
     ) -> None:
@@ -1061,7 +1081,10 @@ def do_flacsums(destdir: str, lower: bool) -> None:
     print("\n#processed %i .wav and %i .fla[c] files" % (done_wav, done_flac))
 
 
-def main(args, games) -> None:
+def main(
+    args: argparse.Namespace,
+    games_: Iterable[GameData]  # not used
+) -> None:
     # ./run make-template -e -- scummvm -p /usr/share/games/spacequest1/ sq1
     if args.execute:
         do_one_exec(args.args, args.lower)
