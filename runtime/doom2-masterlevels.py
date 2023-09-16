@@ -294,21 +294,23 @@ class Launcher(Gtk.Application):
             fact: Gtk.SignalListItemFactory,
             item: Gtk.ListItem,
         ) -> None:
-            text = item.get_item().game
-            tooltip = item.get_item().longname
+            level = item.get_item()
+            assert isinstance(level, MasterLevel)
             label = item.get_child()
-            label.set_text(text)
-            label.set_tooltip_text(tooltip)
+            assert isinstance(label, Gtk.Inscription)
+            label.set_text(level.game)
+            label.set_tooltip_text(level.longname)
 
         def f_bind_col2(
             fact: Gtk.SignalListItemFactory,
             item: Gtk.ListItem,
         ) -> None:
-            text = str(item.get_item().warp)
-            tooltip = item.get_item().longname
+            level = item.get_item()
+            assert isinstance(level, MasterLevel)
             label = item.get_child()
-            label.set_text(text)
-            label.set_tooltip_text(tooltip)
+            assert isinstance(label, Gtk.Inscription)
+            label.set_text(str(level.warp))
+            label.set_tooltip_text(level.longname)
 
         selection = Gtk.SingleSelection.new(self.games)
         selection.connect("selection-changed", self.select_game)
@@ -455,6 +457,7 @@ class Launcher(Gtk.Application):
         n_items: int,
     ) -> None:
         selected_item = selection.get_selected_item()
+        assert isinstance(selected_item, MasterLevel)
         if selected_item is not None:
             self.button_exec.set_sensitive(True)
             self.game = selected_item.game
