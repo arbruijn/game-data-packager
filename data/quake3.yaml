@@ -75,18 +75,7 @@ packages:
       $prefix/lib/quake3/base/baseq3/pak6.pk3: $install_to/baseq3/pak6.pk3
       $prefix/lib/quake3/base/baseq3/pak7.pk3: $install_to/baseq3/pak7.pk3
       $prefix/lib/quake3/base/baseq3/pak8.pk3: $install_to/baseq3/pak8.pk3
-      $prefix/lib/quake3/ta/baseq3/pak0.pk3: $install_to/baseq3/pak0.pk3
-      $prefix/lib/quake3/ta/baseq3/pak1.pk3: $install_to/baseq3/pak1.pk3
-      $prefix/lib/quake3/ta/baseq3/pak2.pk3: $install_to/baseq3/pak2.pk3
-      $prefix/lib/quake3/ta/baseq3/pak3.pk3: $install_to/baseq3/pak3.pk3
-      $prefix/lib/quake3/ta/baseq3/pak4.pk3: $install_to/baseq3/pak4.pk3
-      $prefix/lib/quake3/ta/baseq3/pak5.pk3: $install_to/baseq3/pak5.pk3
-      $prefix/lib/quake3/ta/baseq3/pak6.pk3: $install_to/baseq3/pak6.pk3
-      $prefix/lib/quake3/ta/baseq3/pak7.pk3: $install_to/baseq3/pak7.pk3
-      $prefix/lib/quake3/ta/baseq3/pak8.pk3: $install_to/baseq3/pak8.pk3
-      $prefix/lib/quake3/ta/missionpack/pak1.pk3: $install_to/missionpack/pak1.pk3
-      $prefix/lib/quake3/ta/missionpack/pak2.pk3: $install_to/missionpack/pak2.pk3
-      $prefix/lib/quake3/ta/missionpack/pak3.pk3: $install_to/missionpack/pak3.pk3
+
       # let mix win & linux html documentation
       $pkgdocdir/Help/BotCommands.htm: $pkgdocdir/Help/BotCommands.html
       $pkgdocdir/Help/Dedicated Server.htm: $pkgdocdir/Help/DedicatedServer.html
@@ -146,6 +135,7 @@ packages:
     depends: quake3-data (>= 38)
     install:
     - missionpack/pak0.pk3
+    - patch pk3s ta
     symlinks:
       $assets/quake3-team-arena-data/quake3-team-arena: usr/games/quake3
       # quake < 10
@@ -154,7 +144,19 @@ packages:
       $assets/quake3/missionpack/pak2.pk3: $install_to/missionpack/pak2.pk3
       $assets/quake3/missionpack/pak3.pk3: $install_to/missionpack/pak3.pk3
       # quake >= 10
+      $prefix/lib/quake3/ta/baseq3/pak0.pk3: $assets/quake3-data/baseq3/pak0.pk3
+      $prefix/lib/quake3/ta/baseq3/pak1.pk3: $assets/quake3-data/baseq3/pak1.pk3
+      $prefix/lib/quake3/ta/baseq3/pak2.pk3: $assets/quake3-data/baseq3/pak2.pk3
+      $prefix/lib/quake3/ta/baseq3/pak3.pk3: $assets/quake3-data/baseq3/pak3.pk3
+      $prefix/lib/quake3/ta/baseq3/pak4.pk3: $assets/quake3-data/baseq3/pak4.pk3
+      $prefix/lib/quake3/ta/baseq3/pak5.pk3: $assets/quake3-data/baseq3/pak5.pk3
+      $prefix/lib/quake3/ta/baseq3/pak6.pk3: $assets/quake3-data/baseq3/pak6.pk3
+      $prefix/lib/quake3/ta/baseq3/pak7.pk3: $assets/quake3-data/baseq3/pak7.pk3
+      $prefix/lib/quake3/ta/baseq3/pak8.pk3: $assets/quake3-data/baseq3/pak8.pk3
       $prefix/lib/quake3/ta/missionpack/pak0.pk3: $install_to/missionpack/pak0.pk3
+      $prefix/lib/quake3/ta/missionpack/pak1.pk3: $install_to/missionpack/pak1.pk3
+      $prefix/lib/quake3/ta/missionpack/pak2.pk3: $install_to/missionpack/pak2.pk3
+      $prefix/lib/quake3/ta/missionpack/pak3.pk3: $install_to/missionpack/pak3.pk3
     install_to: $assets/quake3-team-arena-data
 
   quake3-demo-data:
@@ -354,6 +356,7 @@ files:
     provides:
     - common documentation
     - patch pk3s
+    - patch pk3s ta
 
     - baseq3/pak0.pk3
     - missionpack/pak0.pk3
@@ -434,8 +437,8 @@ files:
 
   Help/Readme.html:
     alternatives:
-    - Help/Index.html?linux
-    - Help/Index.html?win
+    - Help/Readme.html?linux
+    - Help/Readme.html?win
 
   Help/Readme.html?win:
     look_for: [Help/Readme.html,Help/Readme.htm]
@@ -553,6 +556,8 @@ groups:
     7346884   873888a73055c023f6c38b8ca3f2ce05 baseq3/pak6.pk3
     320873    8fd38c53ed814b64f6ab03b5290965e4 baseq3/pak7.pk3
     454478    d8b96d429ca4a9c289071cb7e77e14d2 baseq3/pak8.pk3
+
+  patch pk3s ta: |
     383888    8b8a51f9edf2671dfeb53e0405bac3c6 missionpack/pak1.pk3
     376234    4e02be54614ca7dbed81b5c44a19302d missionpack/pak2.pk3
     384282    e7f91f4eb6e3d28d978b8cca54631695 missionpack/pak3.pk3
