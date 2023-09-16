@@ -16,7 +16,6 @@ from game_data_packager.game import load_games
 from game_data_packager.gog import GOG
 
 yaml_files: dict[str, str] = {}
-owned_files = []
 owned_games = GOG.owned_games()
 
 
@@ -62,18 +61,25 @@ if not os.path.isfile(cache):
     print("... and now 'lgogdownloader --update-cache'")
     subprocess.call(['lgogdownloader', '--update-cache'])
 
-data = json.load(open(cache, encoding='utf-8'))
-for game in data['games']:
-    try:
-        installers = game['installers']
-    except KeyError:
-        print('No installers for', game['gamename'])
-        continue
-    for installer in installers:
-        filename = installer['path']
-        filename = os.path.basename(filename)
-        if filename.startswith('setup_') and filename.endswith('.exe'):
-            owned_files.append(decode_filename(filename))
+
+def get_owned_files(cache: str) -> list[tuple[str, str, str]]:
+    data = json.load(open(cache, encoding='utf-8'))
+    owned_files: list[tuple[str, str, str]] = list()
+    for game in data['games']:
+        try:
+            installers = game['installers']
+        except KeyError:
+            print('No installers for', game['gamename'])
+            continue
+        for installer in installers:
+            filename = installer['path']
+            filename = os.path.basename(filename)
+            if filename.startswith('setup_') and filename.endswith('.exe'):
+                owned_files.append(decode_filename(filename))
+    return owned_files
+
+
+owned_files = get_owned_files(cache)
 
 print('# Left join...')
 for supported, curr_ver in yaml_files.items():
