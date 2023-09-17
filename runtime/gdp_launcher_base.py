@@ -426,7 +426,7 @@ class Launcher:
                         )
                     )
                 )
-                sys.exit(72)    # EX_OSFILE
+                sys.exit(os.EX_OSFILE)
 
         if self.dot_directory is not None:
             os.makedirs(self.dot_directory, exist_ok=True)
@@ -434,13 +434,13 @@ class Launcher:
         if not self.have_all_data:
             self.run_error(
                     self.load_text('missing-data.txt', 'Data files missing'))
-            sys.exit(72)    # EX_OSFILE
+            sys.exit(os.EX_OSFILE)
 
         if self.binary_only:
             assert self.warning_stamp is not None
             if (not os.path.exists(self.warning_stamp) and
                not self.args.allow_binary_only):
-                self.exit_status = 77   # EX_NOPERM
+                self.exit_status = os.EX_NOPERM
                 self.run_confirm_binary_only()
                 sys.exit(self.exit_status)
                 raise AssertionError('not reached')
@@ -472,7 +472,7 @@ class Launcher:
         sys.exit(1)
 
     def exec_game(self, _unused: Any = None) -> None:
-        self.exit_status = 69   # EX_UNAVAILABLE
+        self.exit_status = os.EX_UNAVAILABLE
 
         # Copy before linking, so that the copies will suppress symlink
         # creation
