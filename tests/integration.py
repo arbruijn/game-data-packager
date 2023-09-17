@@ -136,6 +136,9 @@ class IntegrationTestCase(unittest.TestCase):
                     ['dpkg-deb', '-f', doc_deb],
                 )
                 meta = debian.deb822.Deb822(blob)
+                description = meta.get('Description')
+                self.assertIsInstance(description, str)
+                assert isinstance(description, str)
 
                 self.assertEqual(meta.get('Package'), 'gdptest-doc')
                 self.assertEqual(meta.get('Version'), doc_version)
@@ -149,16 +152,14 @@ class IntegrationTestCase(unittest.TestCase):
                      'gdptest5-data | gdptest6-data | gdptest6-svga-data'),
                 )
                 self.assertEqual(meta.get('Recommends'), None)
-                self.assertIn(
-                    'Genre: Adventure',
-                    meta.get('Description'))
+                self.assertIn('Genre: Adventure', description)
                 self.assertIn(
                     'Documentation: A ScummVM test vaguely resembling '
                     'Leisure Suit Larry 6',
-                    meta.get('Description'))
+                    description)
                 self.assertIn(
                     'Published by: nobody',
-                    meta.get('Description'))
+                    description)
 
                 blob = subprocess.check_output(
                     ['dpkg-deb', '-f', vga_deb],
@@ -173,21 +174,20 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertEqual(meta.get('Multi-Arch'), 'foreign')
                 self.assertEqual(meta.get('Depends'), None)
                 self.assertEqual(meta.get('Recommends'), 'scummvm')
-                self.assertIn(
-                    'Genre: Adventure',
-                    meta.get('Description'))
+                self.assertIn('Genre: Adventure', description)
                 self.assertIn(
                     'Game: A ScummVM test vaguely resembling '
                     'Leisure Suit Larry 6',
-                    meta.get('Description'))
-                self.assertIn(
-                    'Published by: nobody',
-                    meta.get('Description'))
+                    description)
+                self.assertIn('Published by: nobody', description)
 
                 blob = subprocess.check_output(
                     ['dpkg-deb', '-f', svga_deb],
                 )
                 meta = debian.deb822.Deb822(blob)
+                description = meta.get('Description')
+                self.assertIsInstance(description, str)
+                assert isinstance(description, str)
 
                 self.assertEqual(meta.get('Package'), 'gdptest6-svga-data')
                 self.assertEqual(meta.get('Version'), data_version)
@@ -198,16 +198,12 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertEqual(meta.get('Depends'), None)
                 self.assertEqual(meta.get('Recommends'), 'scummvm')
                 self.assertEqual(meta.get('Breaks'), 'scummvm (<< 2.0.0~)')
-                self.assertIn(
-                    'Genre: Adventure',
-                    meta.get('Description'))
+                self.assertIn('Genre: Adventure', description)
                 self.assertIn(
                     'Game: A ScummVM test vaguely resembling '
                     'Leisure Suit Larry 6',
-                    meta.get('Description'))
-                self.assertIn(
-                    'Published by: nobody',
-                    meta.get('Description'))
+                    description)
+                self.assertIn('Published by: nobody', description)
 
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', doc_deb],
