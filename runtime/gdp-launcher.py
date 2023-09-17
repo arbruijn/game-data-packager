@@ -13,7 +13,7 @@ import os
 import sys
 import traceback
 from contextlib import suppress
-from typing import Optional, TextIO
+from typing import (Any, Optional, TextIO)
 
 import gi
 
@@ -56,7 +56,7 @@ class IniEditor:
         self.__section_lines: list[str] = []
         self.__sections: set[str] = set()
 
-    def load(self, reader) -> None:
+    def load(self, reader: TextIO) -> None:
         # Simple INI parser. Not using ConfigParser because Unreal
         # uses duplicate keys within sections, and we want to preserve
         # comments, blank lines etc.
@@ -82,6 +82,7 @@ class IniEditor:
                 self.__end_section()
 
     def __end_section(self) -> None:
+        assert type(self.__section) is str
         self.__sections.add(self.__section)
 
         for edit in self.edits:
@@ -181,6 +182,7 @@ class FullLauncher(Launcher):
             if self.expansion_name is None:
                 self.expansion_name = self.id
 
+            assert type(self.expansion_name) is str
             if self.expansion_name.startswith(override_id + '-'):
                 self.expansion_name = self.expansion_name[
                     len(override_id) + 1:
@@ -188,7 +190,7 @@ class FullLauncher(Launcher):
 
             self.id = override_id
 
-    def exec_game(self, _unused=None) -> None:
+    def exec_game(self, _unused: Any = None) -> None:
         if self.id == 'ut99':
             dest = os.path.join(self.dot_directory, 'System64')
 
@@ -293,8 +295,8 @@ class FullLauncher(Launcher):
         super().exec_game()
 
     def select_language(self) -> None:
-        selected_language = None
-        default_language = None
+        selected_language: Optional[str] = None
+        default_language: Optional[str] = None
         start_game: bool = False
 
         for lang in prefered_langs():
@@ -373,6 +375,7 @@ class FullLauncher(Launcher):
         self.argv.append(selected_language)
 
     def write_confirm_binary_only_stamp(self) -> None:
+        assert type(self.warning_stamp) is str
         open(self.warning_stamp, 'a').close()
 
     def __init__(self) -> None:

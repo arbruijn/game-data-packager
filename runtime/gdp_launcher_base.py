@@ -16,7 +16,7 @@ import shutil
 import string
 import sys
 import traceback
-from typing import (Optional, Union, overload)
+from typing import (Any, Optional, Union, overload)
 
 from gdp_launcher_version import GAME_PACKAGE_VERSION
 
@@ -128,7 +128,7 @@ def prefered_langs() -> list[str]:
 class Launcher:
     warning_stamp: Optional[str]
 
-    def __init__(self, argv=None) -> None:
+    def __init__(self, argv: Optional[str] = None) -> None:
         name = os.path.basename(sys.argv[0])
 
         if name.endswith('.py'):
@@ -188,9 +188,9 @@ class Launcher:
             parser.print_help()
             sys.exit(2)
 
-        self.id = self.args.id
-        self.name = self.id
-        self.expansion_name = None
+        self.id: str = self.args.id
+        self.name: str = self.id
+        self.expansion_name: Optional[str] = None
 
         self.set_id()
 
@@ -436,12 +436,14 @@ class Launcher:
                     self.load_text('missing-data.txt', 'Data files missing'))
             sys.exit(72)    # EX_OSFILE
 
-        if (self.binary_only and not os.path.exists(self.warning_stamp) and
-                not self.args.allow_binary_only):
-            self.exit_status = 77   # EX_NOPERM
-            self.run_confirm_binary_only()
-            sys.exit(self.exit_status)
-            raise AssertionError('not reached')
+        if self.binary_only:
+            assert self.warning_stamp is not None
+            if (not os.path.exists(self.warning_stamp) and
+               not self.args.allow_binary_only):
+                self.exit_status = 77   # EX_NOPERM
+                self.run_confirm_binary_only()
+                sys.exit(self.exit_status)
+                raise AssertionError('not reached')
 
         if len(self.languages) > 1:
             self.select_language()
@@ -469,7 +471,7 @@ class Launcher:
         )
         sys.exit(1)
 
-    def exec_game(self, _unused=None) -> None:
+    def exec_game(self, _unused: Any = None) -> None:
         self.exit_status = 69   # EX_UNAVAILABLE
 
         # Copy before linking, so that the copies will suppress symlink
