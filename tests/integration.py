@@ -165,6 +165,9 @@ class IntegrationTestCase(unittest.TestCase):
                     ['dpkg-deb', '-f', vga_deb],
                 )
                 meta = debian.deb822.Deb822(blob)
+                description = meta.get('Description')
+                self.assertIsInstance(description, str)
+                assert isinstance(description, str)
 
                 self.assertEqual(meta.get('Package'), 'gdptest6-data')
                 self.assertEqual(meta.get('Version'), data_version)
