@@ -382,8 +382,8 @@ class DebPackaging(PackagingSystem):
                 if package.name == other_package.expansion_for:
                     dep['suggests'].add(other_package.name)
                 else:
-                    for rel in package.relations['provides']:
-                        if rel.package == other_package.expansion_for:
+                    for relp in package.relations['provides']:
+                        if relp.package == other_package.expansion_for:
                             dep['suggests'].add(other_package.name)
 
             if other_package.mutually_exclusive:

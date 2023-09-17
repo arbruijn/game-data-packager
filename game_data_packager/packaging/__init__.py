@@ -491,10 +491,12 @@ def get_packaging_system(
     architecture: Optional[str] = None
 ) -> PackagingSystem:
     mod = 'game_data_packager.packaging.{}'.format(format)
-    return importlib.import_module(mod).get_packaging_system(
+    packaging_system = importlib.import_module(mod).get_packaging_system(
         distro,
         architecture=architecture,
     )
+    assert isinstance(packaging_system, PackagingSystem)
+    return packaging_system
 
 
 def get_native_packaging_system() -> PackagingSystem:
