@@ -244,6 +244,7 @@ class DoomTask(PackagingTask):
             entry['Name'] = package.longname or self.game.longname
             if 'name' in quirks:
                 entry['Name'] = quirks['name']
+            assert type(self.game.genre) is str
             entry['GenericName'] = self.game.genre + ' game'
             entry['TryExec'] = program
 

@@ -65,7 +65,9 @@ class ScummvmGameData(GameData):
     ) -> None:
         super(ScummvmGameData, self)._populate_package(package, d)
         assert isinstance(package, ScummvmPackage), package
-        package.gameid = d.get('gameid')
+        gameid = d.get('gameid')
+        assert type(gameid) is str
+        package.gameid = gameid
 
     def construct_task(self, **kwargs) -> ScummvmTask:
         return ScummvmTask(self, **kwargs)
@@ -161,6 +163,7 @@ class ScummvmTask(PackagingTask):
         desktop['Desktop Entry'] = {}
         entry = desktop['Desktop Entry']
         entry['Name'] = package.longname or self.game.longname
+        assert type(self.game.genre) is str
         entry['GenericName'] = self.game.genre + ' Game'
         entry['TryExec'] = 'scummvm'
         entry['Icon'] = icon

@@ -112,6 +112,7 @@ class EcwolfTask(PackagingTask):
         desktop['Desktop Entry'] = {}
         entry = desktop['Desktop Entry']
         entry['Name'] = package.longname or self.game.longname
+        assert type(self.game.genre) is str
         entry['GenericName'] = self.game.genre + ' game'
         entry['TryExec'] = 'ecwolf'
         entry['Exec'] = 'ecwolf' + package.quirks

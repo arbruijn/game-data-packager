@@ -95,7 +95,10 @@ class DosboxTask(PackagingTask):
         entry = desktop['Desktop Entry']
         entry['Name'] = package.longname or self.game.longname
         entry['Icon'] = 'dosbox'
-        entry['GenericName'] = self.game.genre + ' game'
+        if self.game.genre is None:
+            entry['GenericName'] = 'game'
+        else:
+            entry['GenericName'] = self.game.genre + ' game'
         entry['Exec'] = pgm
         entry['Terminal'] = 'false'
         entry['Type'] = 'Application'

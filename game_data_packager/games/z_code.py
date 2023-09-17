@@ -83,6 +83,7 @@ class ZCodeTask(PackagingTask):
             entry = desktop['Desktop Entry']
             entry['Type'] = 'Application'
             entry['Categories'] = 'Game;'
+            assert type(self.game.genre) is str
             entry['GenericName'] = self.game.genre + ' Game'
             entry['Name'] = package.longname or self.game.longname
             entry['Terminal'] = 'false'
