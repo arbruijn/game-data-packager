@@ -17,7 +17,8 @@ from typing import (BinaryIO, Optional, TypeVar)
 
 from . import (StreamUnpackable, UnpackableEntry)
 
-PathOrFile = TypeVar('PathOrFile', str, bytes, int, io.BufferedReader)
+PathOrFile = TypeVar('PathOrFile',
+                     str, bytes, int, io.BufferedReader, io.BytesIO)
 
 logger = logging.getLogger(__name__)
 
@@ -494,15 +495,15 @@ class Umod(StreamUnpackable):
         if self.__close_file:
             self.reader.close()
 
-    def open(self, member):
+    def open(self, member: str | UnpackableEntry):
         """Open a binary file-like object for the given filename or UmodEntry.
         """
         if isinstance(member, str):
             entry = self.entries[member]
         else:
+            assert isinstance(member, UmodEntry)
             entry = member
 
-        assert isinstance(entry, UmodEntry)
         self.reader.seek(entry.offset)
         return UmodEntryFile(self, entry, entry.offset, entry.size)
 
