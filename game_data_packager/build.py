@@ -1124,6 +1124,7 @@ class PackagingTask:
                 if self.verbose and fmt in ('zip', 'unzip'):
                     with zipfile.ZipFile(found_name, 'r') as zf:
                         encoding = provider.unpack.get('encoding', 'cp437')
+                        assert type(encoding) is str
                         if zf.comment:
                             comment = zf.comment.decode(encoding, 'replace')
                             try:
@@ -1319,6 +1320,7 @@ class PackagingTask:
                     members = []
 
                     prefix = provider.unpack.get('prefix', '')
+                    assert type(prefix) is str
 
                     if prefix and not prefix.endswith('/'):
                         prefix += '/'
@@ -1409,6 +1411,7 @@ class PackagingTask:
                     if groups:
                         # unshield only take last '-g' into account
                         for group in groups:
+                            assert type(group) is str
                             check_call(
                                 [
                                     'unshield',
