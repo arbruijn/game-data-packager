@@ -31,7 +31,7 @@ def install_data(from_: str, to: str) -> None:
 
 
 class ScummvmPackage(Package):
-    gameid: str
+    gameid: str | None
 
 
 class ScummvmGameData(GameData):
@@ -65,9 +65,7 @@ class ScummvmGameData(GameData):
     ) -> None:
         super(ScummvmGameData, self)._populate_package(package, d)
         assert isinstance(package, ScummvmPackage), package
-        gameid = d.get('gameid')
-        assert type(gameid) is str
-        package.gameid = gameid
+        package.gameid = d.get('gameid')
 
     def construct_task(self, **kwargs) -> ScummvmTask:
         return ScummvmTask(self, **kwargs)
