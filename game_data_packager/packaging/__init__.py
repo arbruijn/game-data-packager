@@ -431,6 +431,8 @@ class PackagingSystem(metaclass=ABCMeta):
         self,
         package: str,
         desired: str,
+        *,
+        is_installed: Optional[bool] = None
     ) -> bool:
         """Return true if the current or available version of the given
         package is at least a backport of the desired version.

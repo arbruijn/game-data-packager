@@ -71,7 +71,7 @@ class HashedFile:
         write_to: Optional[BinaryIO] = None,
         size: Optional[int] = None,
         progress: Optional[ProgressCallback] = None,
-    ) -> 'HashedFile':
+    ) -> HashedFile:
         return cls.from_concatenated_files(name, [f], write_to, size, progress)
 
     @classmethod
@@ -82,7 +82,7 @@ class HashedFile:
         write_to: Optional[BinaryIO] = None,
         size: Optional[int] = None,
         progress: Optional[ProgressCallback] = None,
-    ) -> 'HashedFile':
+    ) -> HashedFile:
         md5 = hashlib.new('md5')
         sha1 = hashlib.new('sha1')
         sha256 = hashlib.new('sha256')
@@ -242,9 +242,10 @@ class WantedFile(HashedFile):
         self.license: bool = False
         self._look_for: Optional[set[str]] = None
         self._provides: set[str] = set()
-        self.provides_files: set['WantedFile'] = set()
+        self.provides_files: set[WantedFile] = set()
         self._size: Optional[int] = None
-        self.unpack: Optional[dict[str, str | int, list[str]]] = None
+        self.unpack: Optional[dict[str,
+                                   Union[str, int, list[str], bool]]] = None
         self.unsuitable: Optional[str] = None
 
     def apply_group_attributes(self, attributes: dict[str, Any]) -> None:

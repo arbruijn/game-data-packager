@@ -50,6 +50,7 @@ if TYPE_CHECKING:
     from .data import (Package, ProgressFactory, WantedFile)
     from .game import (GameData)
     from .packaging import (PackagingSystem)
+    from .unpack import (StreamUnpackable)
 
 logging.basicConfig()
 logger = logging.getLogger(__name__)
@@ -250,7 +251,7 @@ class PackagingTask:
     def __del__(self) -> None:
         self.__exit__(None, None, None)
 
-    def __enter__(self):
+    def __enter__(self) -> PackagingTask:
         return self
 
     def __exit__(
@@ -268,7 +269,7 @@ class PackagingTask:
         self._cleanup_dirs = set()
 
     @property
-    def packaging(self):
+    def packaging(self) -> PackagingSystem:
         """The PackagingSystem in use."""
         if self.__packaging is None:
             self.__packaging = get_native_packaging_system()
@@ -276,7 +277,7 @@ class PackagingTask:
         return self.__packaging
 
     @property
-    def builder_packaging(self):
+    def builder_packaging(self) -> PackagingSystem:
         """The PackagingSystem on the system doing the build."""
         if self.__builder_packaging is None:
             self.__builder_packaging = get_native_packaging_system()
@@ -291,10 +292,10 @@ class PackagingTask:
 
     def use_file(
         self,
-        found,
-        candidates,
+        found: str,
+        candidates: Iterable[HashedFile],
         path: str,
-        hashes=None,
+        hashes: Optional[HashedFile] = None,
     ) -> bool:
         logger.debug('found %s at %s', found, path)
         size = os.stat(path).st_size
@@ -442,7 +443,7 @@ class PackagingTask:
 
         if hashes is not None:
             look_for = None
-            candidates = set()
+            candidates_ = set()
 
             for c in (
                 self.game.known_md5s.get(hashes.md5, set())
@@ -450,15 +451,16 @@ class PackagingTask:
                 | self.game.known_sha256s.get(hashes.sha256, set())
             ):
                 look_for = c
-                candidates.add(self.game.files[c])
+                candidates_.add(self.game.files[c])
 
-            if candidates and self.use_file(
+            if candidates_ and self.use_file(
                 'possible "%s"' % c,
-                candidates, path, hashes,
+                candidates_, path, hashes,
             ):
                 return
 
             if not trusted:
+                assert hashes.md5 is not None
                 trusted = GOG.verify_checksum(path, size, hashes.md5)
 
         basename = os.path.basename(path)
@@ -519,7 +521,7 @@ class PackagingTask:
         size: int,
         hashes: HashedFile,
         why: str,
-        candidates: Iterable[HashedFile],
+        candidates: Iterable[WantedFile],
     ) -> None:
         message = (
             'found %s but it is not one of the expected versions:\n'
@@ -556,7 +558,12 @@ class PackagingTask:
 
         logger.warning(message, *args)
 
-    def consider_file_or_dir(self, path: str, provider=None) -> None:
+    def consider_file_or_dir(
+        self,
+        path:
+        str,
+        provider: Optional[WantedFile] = None
+    ) -> None:
         st = os.stat(path)
 
         if provider is None:
@@ -587,6 +594,7 @@ class PackagingTask:
             )
 
         for missing in sorted(f.name for f in should_provide):
+            assert provider is not None
             if missing not in self.found:
                 logger.error(
                     '%s should have provided %s but did not',
@@ -839,7 +847,7 @@ class PackagingTask:
     def consider_stream(
         self,
         name: str,
-        unpacker,
+        unpacker: StreamUnpackable,
         provider: Optional[WantedFile] = None
     ) -> None:
         if provider is None:
@@ -849,7 +857,10 @@ class PackagingTask:
         else:
             try_to_unpack = set(f.name for f in provider.provides_files)
             should_provide = set(try_to_unpack)
-            distinctive_dirs = provider.unpack.get('distinctive_dirs', True)
+            assert type(provider.unpack) is dict
+            ydd = provider.unpack.get('distinctive_dirs', True)
+            assert type(ydd) is bool
+            distinctive_dirs = ydd
 
         for entry in unpacker:
             if not entry.is_extractable or not entry.is_regular_file:
@@ -926,11 +937,13 @@ class PackagingTask:
 
     def cat_files(
         self,
-        package,
-        provider,
+        package: Package,
+        provider: WantedFile,
         wanted: WantedFile
     ) -> None:
+        assert type(provider.unpack) is dict
         other_parts = provider.unpack['other_parts']
+        assert type(other_parts) is list
         for p in other_parts:
             self.fill_gap(
                 package, self.game.files[p], download=False, log=True,
@@ -1099,7 +1112,9 @@ class PackagingTask:
                 and provider.unpack
                 and 'other_parts' in provider.unpack
             ):
-                for p in provider.unpack['other_parts']:
+                other_parts = provider.unpack['other_parts']
+                assert type(other_parts) is list
+                for p in other_parts:
                     part_status = self.fill_gap(package, self.game.files[p],
                                                 download=False, log=log)
                     logger.debug('other part "%s" is %s' % (p, part_status))
@@ -1118,6 +1133,7 @@ class PackagingTask:
                 )
                 assert provider.unpack is not None
                 fmt = provider.unpack['format']
+                assert type(fmt) is str
 
                 self.unpack_tried.add(provider_name)
 
@@ -1167,7 +1183,8 @@ class PackagingTask:
                     for f in provider.provides_files:
                         to_unpack.append(f.name.split('?')[0])
                 else:
-                    to_unpack = list(to_unpack_)
+                    assert type(to_unpack_) is list
+                    to_unpack = to_unpack_
 
                 if fmt == 'dos2unix':
                     tmp = os.path.join(
@@ -1331,10 +1348,12 @@ class PackagingTask:
 
                         members.append(i)
 
+                    language = provider.unpack.get('language')
+                    assert type(language) is str
                     with InnoSetup(
                         os.path.abspath(found_name),
                         verbose=self.verbose,
-                        language=provider.unpack.get('language'),
+                        language=language,
                     ) as unpacker:
                         unpacker.extractall(tmpdir, members=members)
 
@@ -1367,7 +1386,8 @@ class PackagingTask:
                         self.get_workdir(), 'tmp', provider_name + '.d',
                     )
                     mkdir_p(tmpdir)
-                    flags: list[str] = provider.unpack.get('flags', [])
+                    flags = provider.unpack.get('flags', [])
+                    assert type(flags) is list
                     if not self.verbose:
                         flags.append('-bd')
                     check_call(
@@ -1409,6 +1429,7 @@ class PackagingTask:
                     # but we can narrow down to 'groups'
                     groups = provider.unpack.get('groups')
                     if groups:
+                        assert type(groups) is list
                         # unshield only take last '-g' into account
                         for group in groups:
                             assert type(group) is str
@@ -1443,7 +1464,9 @@ class PackagingTask:
                         ] + to_unpack,
                         cwd=tmpdir,
                     )
-                    for p in provider.unpack.get('other_parts', []):
+                    other_parts = provider.unpack.get('other_parts', [])
+                    assert type(other_parts) is list
+                    for p in other_parts:
                         check_call(
                             [
                                 'arj', 'e', '-jya',
@@ -1461,8 +1484,10 @@ class PackagingTask:
                     # provider (found_name) is the delta
                     # other_parts contains only the base (unpatched) file
                     # wanted is the patched file
-                    assert len(provider.unpack['other_parts']) == 1
-                    basis = self.game.files[provider.unpack['other_parts'][0]]
+                    other_parts = provider.unpack.get('other_parts', [])
+                    assert type(other_parts) is list
+                    assert len(other_parts) == 1
+                    basis = self.game.files[other_parts[0]]
                     if basis.name in self.found:
                         out_path = os.path.join(
                             self.get_workdir(), 'tmp', wanted.name,
@@ -1889,7 +1914,7 @@ class PackagingTask:
     def look_for_engines(
         self,
         packages: Iterable[Package],
-        force=False
+        force: bool = False
     ) -> None:
         engines = set()
 
@@ -2183,6 +2208,9 @@ class PackagingTask:
             # print the help text, maybe that helps the user to determine
             # what they should have added
             if not os.environ.get('DEBUG') and not os.environ.get('GDP_DEBUG'):
+                import argparse
+                assert isinstance(self.game.argument_parser,
+                                  argparse.ArgumentParser)
                 self.game.argument_parser.print_help()
             raise SystemExit(1)
         except DownloadNotAllowed:
@@ -2934,6 +2962,7 @@ class PackagingTask:
             return False
 
         fmt = wanted.unpack['format']
+        assert type(fmt) is str
 
         # builtins
         if fmt in (
@@ -2965,6 +2994,7 @@ class PackagingTask:
                         'installed', wanted.name, fmt)
 
         self.missing_tools.add(fmt)
+        assert type(wanted.name) is str
         self.unpack_tried.add(wanted.name)
         return False
 
@@ -2986,7 +3016,12 @@ class PackagingTask:
                 ' '.join(sorted(packages)),
             )
 
-    def __ensure_hashes(self, hashes, path: str, size: int):
+    def __ensure_hashes(
+        self,
+        hashes: HashedFile | None,
+        path: str,
+        size: int
+    ) -> HashedFile:
         if hashes is not None:
             return hashes
 
