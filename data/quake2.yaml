@@ -537,7 +537,7 @@ files:
 
   rogue/docs/readme.htm:
     distinctive_name: false
-    install_as: data_readme.htm
+    install_as: data_readme.html
     look_for:
     - rogue/docs/readme.htm
     - data_readme.html
@@ -550,7 +550,7 @@ files:
 
   rogue/docs/release.htm:
     distinctive_name: false
-    install_as: data_release.htm
+    install_as: data_release.html
     look_for:
     - rogue/docs/release.htm
     - data_release.html
