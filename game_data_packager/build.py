@@ -1349,7 +1349,7 @@ class PackagingTask:
                         members.append(i)
 
                     language = provider.unpack.get('language')
-                    assert type(language) is str
+                    assert type(language) is str or language is None, language
                     with InnoSetup(
                         os.path.abspath(found_name),
                         verbose=self.verbose,
