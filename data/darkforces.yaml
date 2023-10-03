@@ -4,7 +4,6 @@ longname: "Star Wars: Dark Forces"
 copyright: "\u00a9 1994 LucasArts, a division of Lucasfilm Entertainment Company Ltd."
 genre: First-person shooter
 engine: theforceengine
-plugin: gog_icon
 missing_langs: [de]
 # https://www.pcgamingwiki.com/wiki/Star_Wars:_Dark_Forces
 # https://archive.org/details/df-update-de
@@ -19,8 +18,6 @@ packages:
     install:
     - game-data-common
     - game-data-en
-    optional:
-    - goggame-1421404433.ico
     doc:
     - README.TXT
     - Manual.pdf
@@ -33,8 +30,6 @@ packages:
     install:
     - game-data-common
     - game-data-fr
-    optional:
-    - goggame-1421404433.ico
     doc:
     - README.TXT?fr
 
@@ -45,7 +40,6 @@ files:
     provides:
     - game-data-common
     - game-data-en
-    - goggame-1421404433.ico
     - README.TXT
     - Manual.pdf
 
@@ -53,7 +47,6 @@ groups:
     archives: |
       46865136  f834728e7e9b03215d1c5fd5baf3ed98 setup_star_warstm_dark_forces_1.0.2_(20338).exe
     misc: |
-      126443    837210c331ee1850bbee0cb93738ac87 goggame-1421404433.ico
       4534046   f6300900cb72d15f1c5878f5d2e87331 Manual.pdf
       21371     123c2656f7ca1af0082d1b79ca0de526 README.TXT
       19906     c88316b5854d38390ee0c23f2a2bd690 README.TXT?fr
@@ -126,7 +119,6 @@ groups:
 
 sha1sums: |
   fe26907b3471639daee4d8f2024f5680329c11e4 setup_star_warstm_dark_forces_1.0.2_(20338).exe
-  e9dc62cae5eab9ab7e61de15151414ab8fe0efcc goggame-1421404433.ico
   df120fff435fe83078c9b2c16424752869778a95 Manual.pdf
   a3277732a6fd446703580208e8ef051643b55815 README.TXT
   da2533a058d22016a9aaf2f8406e933e39a511c9 README.TXT?fr
@@ -193,7 +185,6 @@ sha1sums: |
 
 sha256sums: |
   66d80ff644df6ecd9bb22dbcc86f6694355896f03a1ba9ecf4e4c38447ce3e4f setup_star_warstm_dark_forces_1.0.2_(20338).exe
-  212d36df611d0108465fb7091c90adefd9f807493eca87d24037f960f36b2330 goggame-1421404433.ico
   8fc7b12c3de369ad9df888b608247eb8ec63b78cfb362e44f4a31f3cf92b0d70 Manual.pdf
   6951f2a5ac55819f83b563eeb61435ab92f7013b71d0832f9d72b31ad4bdae9e README.TXT
   45cf0b6ef266713dc21bf9b7d1198a836f2d490e7b8edd519ae610c30a21772a README.TXT?fr

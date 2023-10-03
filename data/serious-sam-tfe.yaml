@@ -4,7 +4,6 @@ franchise: Serious Sam
 copyright: "\u00a9 2001 Croteam"
 genre: First-person shooter
 engine: serious-engine
-plugin: gog_icon
 gog:
   url: serious_sam_the_first_encounter
 steam:
@@ -16,8 +15,6 @@ packages:
     longname: Serious Sam - The First Encounter
     install:
     - ssam-tfe-data
-    optional:
-    - goggame-1207658876.ico
     license:
     - license.txt
 
@@ -28,13 +25,11 @@ files:
     provides:
     - ssam-tfe-data
     - license.txt
-    - goggame-1207658876.ico
 
 groups:
     archives: |
       325692152 0ca4db228b9655791c4aeb5466fadda5 setup_serious_sam_the_first_encounter_1.05_(21759).exe
     misc: |
-      97049     a988b2fee4716425696dbd0dc1475759 goggame-1207658876.ico
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tfe-data: |
       1199329   89e0ca1917bbae95489c16855d2fba26 1_00_ExtraTools.gro
@@ -297,7 +292,6 @@ sha1sums: |
   1ef0d30fdbe26bd5356597d7fc01085411594eab Scripts/NetSettings/OldModem.ini
   77d7c96524791a41130142863f7ea4478a4d0d70 VirtualTrees/BasicVirtualTree.vrt
   2990533f68419668b4b84f866031eace2f6ec4ad license.txt
-  58e2a5664e7a240d34a929a8397d5cae14163eec goggame-1207658876.ico
 sha256sums: |
   5598a3c37a1a1e1de1b63b126988f52cd028161fd6dc7a8312295e266358a295 setup_serious_sam_the_first_encounter_1.05_(21759).exe
   53a5ac4aef529409688d07c9a3a5a1d61152008089628d375e3e45b73d9c4d8c 1_00_ExtraTools.gro
@@ -429,5 +423,4 @@ sha256sums: |
   3ca9d1857fb4590f4a0d1f9b6bdd17e8f8b1b286c3e8a80e2d2182052df7d3b8 Scripts/NetSettings/OldModem.ini
   55d3c8cda43b37fd41fe5d1d9b58d85b07efe79cbcfed3c54f9d1ae764c926e3 VirtualTrees/BasicVirtualTree.vrt
   a0b7d8c0caf85b350db05cd3f9095e5c69693afeeefc8be82562abf3366e404c license.txt
-  c1e27ac8478a2b6f240810bd4ba5abca378f3d4aea2c94d169ffbfc1a45ca829 goggame-1207658876.ico
 ...

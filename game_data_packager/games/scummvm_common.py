@@ -128,6 +128,7 @@ class ScummvmTask(PackagingTask):
             return
 
         icon = package.name
+        pixdir = os.path.join(destdir, 'usr/share/pixmaps')
         for from_ in (self.locate_steam_icon(package),
                       os.path.join(DATADIR, package.name + '.png'),
                       os.path.join(DATADIR, self.game.shortname + '.png'),
@@ -137,12 +138,15 @@ class ScummvmTask(PackagingTask):
                           self.game.shortname.strip('1234567890') + '.png'),
                       ):
             if from_ and os.path.exists(from_):
-                pixdir = os.path.join(destdir, 'usr/share/pixmaps')
                 mkdir_p(pixdir)
                 install_data(from_, os.path.join(pixdir, '%s.png' % icon))
                 break
         else:
-            icon = 'scummvm'
+            png_name = self.get_extra_icon_name(package)
+            if os.path.exists(os.path.join(pixdir, png_name)):
+                icon = png_name[:-4]
+            else:
+                icon = 'scummvm'
 
         assert from_ is not None
         from_ = os.path.splitext(from_)[0] + '.svgz'
