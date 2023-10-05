@@ -564,6 +564,11 @@ class DebPackaging(PackagingSystem):
 
         return False
 
+    def get_libdir(self) -> str:
+        return os.path.join('lib', check_output(
+            ['dpkg-architecture', '-q', 'DEB_BUILD_MULTIARCH']
+        ).strip().decode('ascii'))
+
 
 def get_packaging_system(
     distro: Optional[str] = None,

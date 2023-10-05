@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import os
 import subprocess
+import sys
 import time
 from collections.abc import (Iterable)
 from typing import (Optional, TYPE_CHECKING)
@@ -337,6 +338,12 @@ class RpmPackaging(PackagingSystem):
             + package.name + '-'
             + package.version + '-' + release + '.' + arch + '.rpm'
         )
+
+    def get_libdir(self) -> str:
+        if sys.maxsize > 2**32:
+            return 'lib64'
+        else:
+            return 'lib'
 
 
 # XXX: dnf is written in python3 and has a stable public api,

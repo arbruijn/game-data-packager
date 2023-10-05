@@ -36,28 +36,40 @@ packages:
       - License.txt?d3xp
 
   doom3-classic-data:
-    DISABLED:
+    build_depends:
+      - gcc
+      - cmake
+      - deb: libc6-dev
+        rpm: glibc-devel
     longname: 'Classic Doom 3 (mod)'
     copyright: "\u00a9 2007 id Software"
     expansion_for: doom3-data
+    architecture: any
     install_to: $assets/doom3
     install:
       - Classic Doom data
+      - cdoom/dhewm3-sdk-cdoom.zip
     optional:
       - Classic Doom docs
       - Classic Doom extras
     license:
       - cdoom/docs/License.txt
 
-  doom3-classic-dev:
-    DISABLED:
-    longname: 'Classic Doom 3 (devkit)'
+  doom3-the-lost-mission-data:
+    build_depends:
+      - gcc
+      - cmake
+      - deb: libc6-dev
+        rpm: glibc-devel
+    longname: 'Doom 3: The Lost Mission'
     copyright: "\u00a9 2007 id Software"
-    expansion_for: doom3-classic-data
+    expansion_for: doom3-resurrection-data
+    architecture: any
     install_to: $assets/doom3
     install:
-      - Classic Doom source
-
+      - The Lost Mission data
+      - d3le/dhewm3-sdk-d3le.zip
+  
   doom3bfg-data:
     longname: 'Doom 3: BFG Edition'
     copyright: "\u00a9 2012 id Software"
@@ -490,6 +502,9 @@ groups:
     21145838  6325f0936f59420d33668754032141cb  doom3-linux-1.3.1.1304.x86.run
     19653399  48330b83d08298826992da9a348c1620  DOOM3-1.3.1.exe
     212439198 2cea594e8e0638e94bcada63b977d02e  classic_doom_3_1.3.1.exe
+    2401875   5bf330d75efd4c0925ba4e3bb5dcf4b1  cdoom/dhewm3-sdk-cdoom.zip
+    2398600   6917a20e9cee8cb63e2086b7fced5584  d3le/dhewm3-sdk-d3le.zip
+    334399140 137355404942a56a317e9ce9b2f7f78a  Doom3_The_Lost_Mission_1.3.rar
 
   Classic Doom data: |
     89        8e4117000ed0d0c288be3f38a1f07cb1 cdoom/autoexec.cfg
@@ -514,28 +529,11 @@ groups:
     1027454   36879001ab7ebeb08221a5254f789e22 cdoom/fan_extras/wallpaper2.jpg
     127737    6954ef3418f244bf35f2f00a9d65d95a cdoom/fan_extras/wallpaper3.jpg
 
-  Classic Doom source: |
-    4938      509b22ad5b18bbb04d6d5fb7bcd426b7 cdoom/fan_extras/cdoomsource_131/framework/UsercmdGen.h
-    137567    61faa696fa033aa23e3b29e4500c70be cdoom/fan_extras/cdoomsource_131/game/Entity.cpp
-    22440     ea5d2ab9438dd564725d76742f01d8bc cdoom/fan_extras/cdoomsource_131/game/Entity.h
-    116116    75e196b09da3d4fbe8f937c3df703a32 cdoom/fan_extras/cdoomsource_131/game/Game_local.cpp
-    28038     17672596922cfc8b791293fbfc64da21 cdoom/fan_extras/cdoomsource_131/game/Game_local.h
-    32962     a72d5273bd485011087b836aae5d456c cdoom/fan_extras/cdoomsource_131/game/Item.cpp
-    5033      ae6761508628b436b5604ea5d43a6333 cdoom/fan_extras/cdoomsource_131/game/Item.h
-    77425     5ce340cde019bc17a269165a595aa858 cdoom/fan_extras/cdoomsource_131/game/Misc.cpp
-    17302     1555bbf2d03198d5c7253d59aa7bb7c3 cdoom/fan_extras/cdoomsource_131/game/Misc.h
-    104346    46d0d22c607d941841cd84d2ad22a431 cdoom/fan_extras/cdoomsource_131/game/MultiplayerGame.cpp
-    238594    8fccfffae00a720cfdba73850bf99fc9 cdoom/fan_extras/cdoomsource_131/game/Player.cpp
-    24420     a74ffcebc8081be2d914c7517cd79194 cdoom/fan_extras/cdoomsource_131/game/Player.h
-    19831     4122bccf922b9ae0d8873cba4ae583be cdoom/fan_extras/cdoomsource_131/game/PlayerView.cpp
-    7020      9728bf226b15d1c97d4f911eb88bdc00 cdoom/fan_extras/cdoomsource_131/game/Sound.cpp
-    46810     69ecf2b841c7d0583b30f2c91bd9043c cdoom/fan_extras/cdoomsource_131/game/Target.cpp
-    12712     e4e045c0288d684283f76a1eb6ae0e47 cdoom/fan_extras/cdoomsource_131/game/Target.h
-    141644    24d05f54b4b8a30e2ef06122a66cd7ba cdoom/fan_extras/cdoomsource_131/game/ai/AI.cpp
-    64019     ce926e087af0187d94be7ea223b2e411 cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCmds.cpp
-    30523     f216a04b5451826a7f2be58ca3e7dc5c cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.cpp
-    6489      d4a799d5949e6e15236a3c71d408e7b5 cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.h
-    2803      4575ebd83cfd178caed42d433ae84698 cdoom/fan_extras/cdoomsource_131/readme.txt
+  The Lost Mission data: |
+    16        3c09ed6552247098637e46fce17d42d9 d3le/description.txt
+    1103618   d81faeb7331dd1b8b21c57aeb523db47 d3le/game00.pk4
+    1673658   307ed4d270a9657260ad707b85dc5e16 d3le/game01.pk4
+    290903477 519a80e73cf2ad3b6c48c80b6ca2ac36 d3le/lm_pak.pk4
 
   licenses:
     license: true
@@ -578,8 +576,11 @@ files:
     distinctive_name: false
   cdoom/Classic Doom 3.url:
     install_as: classic_doom3.url
-  cdoom/fan_extras/cdoomsource_131/readme.txt:
-    distinctive_name: false
+  cdoom/dhewm3-sdk-cdoom.zip:
+    download: https://github.com/dhewm/dhewm3-sdk/archive/refs/heads/cdoom.zip
+
+  d3le/dhewm3-sdk-d3le.zip:
+    download: https://github.com/dhewm/dhewm3-sdk/archive/refs/heads/d3le.zip
 
   DOOM3-1.3.1.exe:
     unpack:
@@ -595,8 +596,13 @@ files:
       - Classic Doom data
       - Classic Doom extras
       - Classic Doom docs
-      - Classic Doom source
       - cdoom/docs/License.txt
+
+  Doom3_The_Lost_Mission_1.3.rar:
+    unpack:
+      format: unrar-nonfree
+    provides:
+      - The Lost Mission data
 
   base/strings/english.lang:
     alternatives:
@@ -633,7 +639,6 @@ sha1sums: |
   5402b4edf1dbff8fff242d999325fc2be51e4b72  classic_doom_3_1.3.1.exe
   7fdba41af0521cdb815cad272499b888a348acfd  cdoom/Classic Doom 3.url
   c4b63b17223ba9ec77408eac0d2bad1370ce47c2  cdoom/autoexec.cfg
-  295abe683546900bdea4b73a2760545e03f6ad55  cdoom/cdoom.ico
   e0158ab23856803b8999d16418f4bc8ba8a0274f  cdoom/cdoom_main.pk4
   6ed75bbaad262d2ce263aefe0252e68f51ee50ce  cdoom/cdoom_maps.pk4
   7c95dc757ec1dd9c8b2558efa7fede3f731cd463  cdoom/cdoom_models.pk4
@@ -643,31 +648,16 @@ sha1sums: |
   ff922feefc9aebd9e5acd680c18d52eeb2ec70e4  cdoom/docs/License.txt
   a0e1a98224a1e153e7de55365ebeafffbb175c2a  cdoom/docs/Readme.txt
   aad0d136bf69d16c0b4e7b286df6406c329b5d96  cdoom/docs/shot00002.jpg
-  60a340ad7e8b971db61b17c4a40af227355a6469  cdoom/fan_extras/cdoomsource_131/framework/UsercmdGen.h
-  e2bbe141340597cb5d5768a72ef940cce26a0d89  cdoom/fan_extras/cdoomsource_131/game/Entity.cpp
-  29d84c56ad11eb394e6662e4b583c99add0420e9  cdoom/fan_extras/cdoomsource_131/game/Entity.h
-  41739b7c6a8ad05cdccaa7226d1f7065c3b5f201  cdoom/fan_extras/cdoomsource_131/game/Game_local.cpp
-  cfb4d297ba170c0607b5d78c59246f4eb93afea5  cdoom/fan_extras/cdoomsource_131/game/Game_local.h
-  64b11793192755c8123b066b550f8efb668c064d  cdoom/fan_extras/cdoomsource_131/game/Item.cpp
-  7fdc71059af7138ae102c85b821406352f398dce  cdoom/fan_extras/cdoomsource_131/game/Item.h
-  5261e4e0651d4909608eaaad175b392a7ee6d0b9  cdoom/fan_extras/cdoomsource_131/game/Misc.cpp
-  168b15242a08f39414c4b83b3132d0b5bb89e410  cdoom/fan_extras/cdoomsource_131/game/Misc.h
-  6b74cf43cf3a24137ae6c071a4f52a2303c2ec1d  cdoom/fan_extras/cdoomsource_131/game/MultiplayerGame.cpp
-  6ca1608f483385484c0f696e8c35d3dd69cbcf79  cdoom/fan_extras/cdoomsource_131/game/Player.cpp
-  7756dce4a0e9b88743bda630d9c24dadee2d657b  cdoom/fan_extras/cdoomsource_131/game/Player.h
-  9c66a7777725eb01f60fea95162c5b8c3f981f1c  cdoom/fan_extras/cdoomsource_131/game/PlayerView.cpp
-  ab4b0e5e23eb3c7124b894567d9bd1806e5be1a3  cdoom/fan_extras/cdoomsource_131/game/Sound.cpp
-  596db8c732b24012738d807a6118aec7be550487  cdoom/fan_extras/cdoomsource_131/game/Target.cpp
-  6d75beaa41a9fe11590cc6e741e593f3804de576  cdoom/fan_extras/cdoomsource_131/game/Target.h
-  1882ebf04e2fdc029c9dd44d83115b83f58a9f96  cdoom/fan_extras/cdoomsource_131/game/ai/AI.cpp
-  76b490b874cb644ff4d29cb39c13281d628eefd9  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCmds.cpp
-  8aefcab7b3e48e14db9f1108525173dba985f24c  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.cpp
-  423bd84e968250ff66732c714f1c508e9f4f2779  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.h
-  15e8e9e223d5a1d84b0bb2b42ea0fa9d620c95bf  cdoom/fan_extras/cdoomsource_131/readme.txt
   dff9e44df79295b8ac837a7d8f247e66da0e5388  cdoom/fan_extras/classicdoom_001_1280x1024.jpg
   fe8cfebbb329f90f51c08829b9491e04e5eadf13  cdoom/fan_extras/wallpaper1.jpg
   75107cead28f79d2519f007ad077fd7d56548932  cdoom/fan_extras/wallpaper2.jpg
   cf248c648914d35e0adc47e5cae9a2dbce3276ed  cdoom/fan_extras/wallpaper3.jpg
+
+  43ba4085539896754ef9c125e520e2fc3b010234  Doom3_The_Lost_Mission_1.3.rar
+  7994698f0d4410166c8f7d3b094d0037190c1956  d3le/description.txt
+  25a38914ce53ed6b0b065813b86592d2dd2c0d11  d3le/game00.pk4
+  24daa468d894a25ebd6ff8863658c13a6696e975  d3le/game01.pk4
+  3792f8b52fd0d686ec3fbf043880651d42ccdc5e  d3le/lm_pak.pk4
 
   dd9e7cc9d61073a93bcc8a333a67a09b0155c4ea  setup_doom_3_bfg_1.14_(13452)_(g).exe
   69b9f00727f681a1522d4198f5356569e6b66fc8  setup_doom_3_bfg_1.14_(13452)_(g)-1.bin
@@ -1080,7 +1070,6 @@ sha256sums: |
   2eacb9fce4447c22b8f7a24741534df952116b6efa9e6cdc807651b184432935  classic_doom_3_1.3.1.exe
   43561eabe56575aa74ba89a0650158bbf11bb42f91d1d11d9d77fa04fc7d2ed3  cdoom/Classic Doom 3.url
   79918fe28d234e47124c5118117d8b341e133a1c09f06377112ae401217740e5  cdoom/autoexec.cfg
-  cb42810ea29d1e0b775fde33f9973cc1d08b6350c11bf24693c200810af7e089  cdoom/cdoom.ico
   400142d466ffd39b9fd38c66be38a57d39563b067bdbedc05380d65748de6ffc  cdoom/cdoom_main.pk4
   3128bc1deb1ef70bf7732a82315b45844022933c83fe362b0e51d2eb24d113f3  cdoom/cdoom_maps.pk4
   0a66779d26bcf1534eadfd24146f74f4ecb69de1cbbb9a4cd502029c6e46b15b  cdoom/cdoom_models.pk4
@@ -1090,28 +1079,13 @@ sha256sums: |
   1f27d4fd0004c8c5135f143c744bb740ae07584bb01ab5cfd0455f017608840b  cdoom/docs/License.txt
   ae5c8c79a0820b3f7b714df942d4d0907d3758183dc065e84fb7a33712b46ee5  cdoom/docs/Readme.txt
   6b215d4b462dad10a8bee47126fd84b8cb20c020f3857ee28f834af8b3c10ade  cdoom/docs/shot00002.jpg
-  45d23583d5bf1edc0cea6ce368b75ea39d0c624db41c8eb2baaf2dd04b937890  cdoom/fan_extras/cdoomsource_131/framework/UsercmdGen.h
-  9d8c4486e10f5a0372c21874b469760c6fbbe867c248cb2ebe38201530176aee  cdoom/fan_extras/cdoomsource_131/game/Entity.cpp
-  cffe16b32f89dfad5d78da547d552877f9700cb1779fa84adc1f4c11e47a4aad  cdoom/fan_extras/cdoomsource_131/game/Entity.h
-  3b6613e7b8e3c91d453beca27a59a258244015a010f8d27b8587261f690c1efa  cdoom/fan_extras/cdoomsource_131/game/Game_local.cpp
-  cad2ccf33a6325962c24b8564a53027a84743d6a16a39f258f9e128ceae74973  cdoom/fan_extras/cdoomsource_131/game/Game_local.h
-  64bbb0f87969adbcec7f4236da69c2cd2c79b3c92759cdfe83d132776db3c1cc  cdoom/fan_extras/cdoomsource_131/game/Item.cpp
-  f1e652be1279ffd99f559b1a51c77bc88d6d67cf06a806a54bc92faa1ef0f21f  cdoom/fan_extras/cdoomsource_131/game/Item.h
-  2d79e918be8b57dc41c9b7b71d4fcbc2298b452eae202d1e285c88b246c9d5a8  cdoom/fan_extras/cdoomsource_131/game/Misc.cpp
-  baf11d0b6fd0284f680468b834821e3f95eef8c0d333a8f3909e16323e4a7d76  cdoom/fan_extras/cdoomsource_131/game/Misc.h
-  943eebeb49d009f78b4b4125bee673a257de546e49ccf669cfd3388ca407a73d  cdoom/fan_extras/cdoomsource_131/game/MultiplayerGame.cpp
-  effcfb55612691f115346fe28a26c35acfc27a3ef976e34ebd97acf3255f73d4  cdoom/fan_extras/cdoomsource_131/game/Player.cpp
-  04867b9b3c0faf46c6ad505d6054e3d16f97bd160a6a53bb3ac274e2904aee9b  cdoom/fan_extras/cdoomsource_131/game/Player.h
-  627faa3ab9498291f147191226031d35383e7bde75e0e3e88683b810317858fd  cdoom/fan_extras/cdoomsource_131/game/PlayerView.cpp
-  8ce9a640adf65cf3c9d438ee999d7eb66343406f74ff1094a003862047dc9734  cdoom/fan_extras/cdoomsource_131/game/Sound.cpp
-  456c4ad15a503b38eb51588980a6f9a93c8ae417ff812c8316c1eb50d978700f  cdoom/fan_extras/cdoomsource_131/game/Target.cpp
-  0322647c44148c3fd6053bd8a1222c68724f5d5b20ba7d8e286be06aa4e8a07c  cdoom/fan_extras/cdoomsource_131/game/Target.h
-  c1ca1ce2352272b8ad0a8719209893eab6af0e700b4635f7f2a7a7a64ac51a51  cdoom/fan_extras/cdoomsource_131/game/ai/AI.cpp
-  860d3b652f194df3e4101046f267c7dd03525134bfaf311c0b5439393bae9e03  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCmds.cpp
-  eedacabcef911efea22ccdf3a5b3e0017ae400730e71bded961bad3f81668840  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.cpp
-  dbfe72b2e473d63eb63f80f498a9263fdae8db6c9e6accbe4b6676f1717360d3  cdoom/fan_extras/cdoomsource_131/game/gamesys/SysCvar.h
-  4092a0be828f7002673bcf985d1b0ca975f71edd2eda701f648ed4fa5b638c28  cdoom/fan_extras/cdoomsource_131/readme.txt
   ab946b66ef97d736b9e7045f89e2bbc1b400b0c5b93f20a03307747164751a50  cdoom/fan_extras/classicdoom_001_1280x1024.jpg
+
+  cb4ab642d596c28855eec093ef6ebd92de7582212f677380b9352de9fe2e4bd6  Doom3_The_Lost_Mission_1.3.rar
+  ee6236be3b45c7ba05e1df0a8d654950d0a859910a5fceb4c60964d974886cf3  d3le/description.txt
+  e5e4ba8ce44b35c0a04b5770cdc49bb2e570ce7cda379a51acbe13669040ccb1  d3le/game00.pk4
+  8949020e174c7295f594c7c6e6358755612610d914d2a84f70afb2b084969836  d3le/game01.pk4
+  015fc77d2f77229e01ee380c9876443620ae8608fc47f0eecd023cd269b4cb6d  d3le/lm_pak.pk4
 
   a9df191c154ffa383a0d82e996dcea792dd5cbcea0996e9d47b692463a0e50c1  setup_doom_3_bfg_1.14_(13452)_(g).exe
   653f3aa478e1a179e6b307ba0077c402d4e9af3c6ffd441487f4678d7ea35a4f  base/_common.crc
