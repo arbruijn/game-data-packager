@@ -3,6 +3,7 @@
 
 install_data(
   '__init__.py',
+  'doom3.py',
   'doom_common.py',
   'dosbox.py',
   'ecwolf_common.py',
