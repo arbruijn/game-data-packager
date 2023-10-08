@@ -241,6 +241,9 @@ class PackagingSystem(metaclass=ABCMeta):
                     prefix=self.PREFIX,
                     **kwargs))
 
+    def get_libdir(self) -> str:
+        return '/usr/lib'
+
     def _get_pkgdocdir(self, package: str) -> str:
         return '/'.join((self.DOCDIR, package))
 
