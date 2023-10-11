@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 from collections.abc import Collection
 from types import TracebackType
@@ -100,6 +101,22 @@ class InnoSetup(SimpleUnpackable):
             '--list',
             self.path,
         ])
+
+    def search_for_gog_icon(self) -> str | None:
+        result = subprocess.run([
+            'innoextract',
+            '--default-language', (self.language or 'english'),
+            '-T', 'local',
+            '--list',
+            self.path,
+        ], capture_output=True, check=True)
+        match = re.search(
+                    r' "([0-9A-Za-z/]*goggame-\d*.ico)" ',
+                    result.stdout.decode()
+                )
+        if match:
+            return match.group(1)
+        return None
 
     @property
     def format(self) -> str:

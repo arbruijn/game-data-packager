@@ -22,7 +22,7 @@ from typing import (Any, BinaryIO, Optional, Union, TYPE_CHECKING)
 
 import yaml
 
-from .data import (HashedFile)
+from .data import (HashedFile, WantedFile)
 from .download import (Downloader, NotDownloadable, OutOfSpace)
 from .gog import GOG
 from .packaging import (
@@ -45,9 +45,15 @@ from .util import (
     recursive_utime,
 )
 
+try:
+    from PIL import Image
+    have_pil = True
+except ImportError:
+    have_pil = False
+
 if TYPE_CHECKING:
     import argparse
-    from .data import (Package, ProgressFactory, WantedFile)
+    from .data import (Package, ProgressFactory)
     from .game import (GameData)
     from .packaging import (PackagingSystem)
     from .unpack import (StreamUnpackable)
@@ -236,6 +242,8 @@ class PackagingTask:
         # Map from package that is not Architecture: all to dpkg architecture
         # e.g. { 'ut99-bin': 'amd64', 'quake4-bin': 'i386' }
         self.package_architectures: dict[str, str] = {}
+
+        self.extra_icon_possible_name: set[str] = set()
 
     @property
     def downloader(self) -> Downloader:
@@ -1326,6 +1334,19 @@ class PackagingTask:
                             for item in f.look_for:
                                 if item not in to_unpack:
                                     to_unpack.append(item)
+
+                    extra_icon = None
+                    basename = os.path.basename(found_name)
+                    extension = os.path.splitext(basename)[1]
+                    if basename.startswith('setup_') and extension == '.exe':
+                        with InnoSetup(
+                            os.path.abspath(found_name),
+                            verbose=self.verbose,
+                        ) as unpacker:
+                            extra_icon = unpacker.search_for_gog_icon()
+                    if extra_icon:
+                        to_unpack.append(extra_icon)
+
                     logger.debug(
                         'Extracting %r from %s', to_unpack, found_name,
                     )
@@ -1356,6 +1377,34 @@ class PackagingTask:
                         language=language,
                     ) as unpacker:
                         unpacker.extractall(tmpdir, members=members)
+
+                    if extra_icon and not have_pil:
+                        logger.warning(
+                            'Unable to load PIL modules. '
+                            'No icons will get extracted from ICON files.'
+                        )
+                    elif extra_icon:
+                        png_name = 'gdp-' + self.game.shortname + '.png'
+                        png_file = os.path.join(tmpdir, png_name)
+                        ico_file = os.path.join(tmpdir, extra_icon)
+                        img = Image.open(ico_file)
+                        with TemporaryUmask(0o022):
+                            img.save(png_file, sizes=(256, 256))
+
+                        png_opened = open(png_file, 'rb')
+                        hf = HashedFile.from_file(i, png_opened)
+                        png_opened.close()
+                        wf = self.game.files[png_name]
+                        wf.size = hf.size
+                        wf.md5 = hf.md5
+
+                        md5set = self.game.known_md5s.get(hf.md5, set())
+                        for icon_name in self.extra_icon_possible_name:
+                            wf = self.game.files[icon_name]
+                            wf.size = hf.size
+                            wf.md5 = hf.md5
+                            md5set.add(icon_name)
+                        self.game.known_md5s[hf.md5] = md5set
 
                     self.consider_file_or_dir(tmpdir, provider=provider)
                 elif fmt == 'unzip' and shutil.which('unzip'):
@@ -2091,6 +2140,42 @@ class PackagingTask:
             for path in self.iter_extra_paths(packages):
                 if path not in paths:
                     paths.append(path)
+
+            paths.append('/usr/share/pixmaps')
+
+        # Extra icons handling
+        default_extra_icon = 'gdp-' + self.game.shortname + '.png'
+        self.extra_icon_possible_name.add(default_extra_icon)
+        for package in packages:
+            icon_name = self.get_extra_icon_name(package)
+            self.extra_icon_possible_name.add(icon_name)
+
+        hf = None
+        for icon_name in self.extra_icon_possible_name:
+            wf = WantedFile(icon_name)
+            wf._install_to = '/usr/share/pixmaps'
+            wf.install_as = icon_name
+            if icon_name != default_extra_icon:
+                wf._look_for = self.extra_icon_possible_name
+            self.game.known_filenames[icon_name] = {default_extra_icon}
+            self.game.files[icon_name] = wf
+            fullpath = os.path.join('/usr/share/pixmaps', icon_name)
+            if search and os.path.exists(fullpath):
+                opened = open(fullpath, 'rb')
+                hf = HashedFile.from_file(icon_name, opened)
+                opened.close()
+        for package in packages:
+            icon_name = self.get_extra_icon_name(package)
+            wf = self.game.files[icon_name]
+            package.optional_files.add(wf)
+        if hf is not None:
+            md5set = self.game.known_md5s.get(hf.md5, set())
+            for icon_name in self.extra_icon_possible_name:
+                wf = self.game.files[icon_name]
+                wf.size = hf.size
+                wf.md5 = hf.md5
+                md5set.add(icon_name)
+            self.game.known_md5s[hf.md5] = md5set
 
         for arg in paths:
             logger.debug('%s...', arg)
@@ -3030,3 +3115,17 @@ class PackagingTask:
                 path, fd, size=size,
                 progress=self.progress_factory(info='identifying %s' % path),
             )
+
+    def get_extra_icon_name(self, package: Package) -> str:
+        icon = package.name
+
+        if (package.mutually_exclusive):
+            if len(package.demo_for) > 0:
+                icon = next(iter(package.demo_for))
+            elif len(package.relations['provides']) > 0:
+                icon = package.relations['provides'][0].package
+
+        if icon.endswith('-data'):
+            icon = icon[:len(icon) - 5]
+
+        return 'gdp-' + icon + '.png'

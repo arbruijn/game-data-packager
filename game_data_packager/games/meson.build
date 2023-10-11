@@ -7,7 +7,6 @@ install_data(
   'doom_common.py',
   'dosbox.py',
   'ecwolf_common.py',
-  'gog_icon.py',
   'lgeneral.py',
   'morrowind.py',
   'quake.py',

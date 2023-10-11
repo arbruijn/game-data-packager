@@ -3,7 +3,6 @@ longname: Aliens versus Predator
 copyright: "\u00a9 2000 Rebellion"
 genre: First-person shooter
 engine: aliens-versus-predator
-plugin: gog_icon
 gog:
   url: aliens_versus_predator_classic_2000
 steam:
@@ -15,7 +14,6 @@ packages:
     - common-data
     - eng-data
     optional:
-    - goggame-1207665883.ico
     - cd tracks.txt
     - FMVs
     - dut-data
@@ -35,7 +33,6 @@ files:
     - ger-data
     - spa-data
     - FMVs
-    - goggame-1207665883.ico
     - cd tracks.txt
 
   credits.txt?dut:
@@ -83,7 +80,6 @@ groups:
     archives: |
       495713336 d3b9cd1052bc2214d68ddf9afb01f933 setup_avp_classic_20160330_(2149).exe
     misc: |
-      84312     c35894166f53e842fc134fc73957df97 goggame-1207665883.ico
       2001      04b812c0f3a2bf64442a572e45f75273 cd tracks.txt
     eng-data: |
       5225      82d7e85db490f0f5746f4c375be9d15d credits.txt
@@ -382,7 +378,6 @@ groups:
 
 sha1sums: |
   6a4001aa7c4c3198ec7d560f51995435af3a9a19 setup_avp_classic_20160330_(2149).exe
-  ef0e7a89cd27ab1661b768f3c990577778863b47 goggame-1207665883.ico
   862aa7e2efe5eb09d495b1e5a21556d71b6f9e45 cd tracks.txt
   5ef7617d480308dc17d80d519558b660f079ea19 credits.txt
   460ef986225202a5dc83535e6052095b78eea83d credits.txt?dut
@@ -673,7 +668,6 @@ sha1sums: |
   9fdba7bd868dc364509f43f6b4fd205959c16e8a fastfile/tex9.ffl
 sha256sums: |
   4cd5abb84eded762baae46ac4c3e65fe5ca59a906315096aef9f895aaa7aeaec setup_avp_classic_20160330_(2149).exe
-  7eec4fe25b167557126d88034ff491ef8a934c675672ac53f5bd36fc0a07df0c goggame-1207665883.ico
   df316c96dc9cae79c7dca91f6ce5adf667b495b08cccd94a7fba1b0e1f25a6e1 cd tracks.txt
   42a638d0fb0dbf1af4c1080f11c87024fce3f2b5be90760af3b75b6e05732f82 language.txt
   b8f7ca71beaae8eedae7ec45359c17c411bd71e59cb654c816ff85c25fb26d58 credits.txt

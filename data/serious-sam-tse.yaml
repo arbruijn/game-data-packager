@@ -4,7 +4,6 @@ franchise: Serious Sam
 copyright: "\u00a9 2002 Croteam"
 genre: First-person shooter
 engine: serious-engine
-plugin: gog_icon
 gog:
   url: serious_sam_the_second_encounter
 steam:
@@ -16,8 +15,6 @@ packages:
     longname: Serious Sam - The Second Encounter
     install:
     - ssam-tse-data
-    optional:
-    - goggame-1207658877.ico
     license:
     - license.txt
 
@@ -28,13 +25,11 @@ files:
     provides:
     - ssam-tse-data
     - license.txt
-    - goggame-1207658877.ico
 
 groups:
     archives: |
       477157280 673ed13ceb18586dea6bfabb36bc285e setup_serious_sam_the_second_encounter_1.07_(21759).exe
     misc: |
-      104261    1fab211ee5a603437af01886e0a78137 goggame-1207658877.ico
       17197     952b98286c38499ffb9ff09659d94b6f license.txt
     ssam-tse-data: |
       23553     cdaa918f2c1c8aa51a35b2b37679cc19 1_04_patch.gro
@@ -255,7 +250,6 @@ sha1sums: |
   b60db02584a161cc70879c29b9eb04af12ee9b4f Worlds/TemplatesSE/StatuesSouthAmerica.tbn
   2ac430caf7c50119e6ab949e7920ff22d5a57a38 Worlds/TemplatesSE/StatuesSouthAmerica.wld
   2990533f68419668b4b84f866031eace2f6ec4ad license.txt
-  3526710fd9ee85cae47e77624f7176170575b400 goggame-1207658877.ico
 
 sha256sums: |
   44ec77e866aece7c1a07a809138ea8ee594eda2e8c249e5a9f8eab6be079b867 setup_serious_sam_the_second_encounter_1.07_(21759).exe
@@ -367,5 +361,4 @@ sha256sums: |
   b90dd9099c4a7458f1fee71a6a9db7daa744cf472255cf78622771d986c9f678 Worlds/TemplatesSE/StatuesSouthAmerica.tbn
   83dbcf6bc27e566d74c81aef5e97418916b7c9ed16bbbad6b283d7c97e7b5518 Worlds/TemplatesSE/StatuesSouthAmerica.wld
   a0b7d8c0caf85b350db05cd3f9095e5c69693afeeefc8be82562abf3366e404c license.txt
-  25de01d9a404fd4b1f211ebd28baa6c108d3b5ae436edc9d4a35831a1c72c9a0 goggame-1207658877.ico
 ...
