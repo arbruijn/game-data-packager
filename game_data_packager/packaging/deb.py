@@ -91,14 +91,14 @@ class DebPackaging(PackagingSystem):
             return (
                 self.is_installed('chocolate-doom')
                 or self.is_installed('crispy-doom')
-                or self.is_installed('prboom-plus')
                 or self.is_installed('dsda-doom')
+                or self.is_installed('woof-doom')
                 or self.is_installed('doomsday')
             )
         if package == 'boom-engine':
             return (
-                self.is_installed('prboom-plus')
-                or self.is_installed('dsda-doom')
+                self.is_installed('dsda-doom')
+                or self.is_installed('woof-doom')
                 or self.is_installed('doomsday')
             )
         if package == 'heretic-engine':
