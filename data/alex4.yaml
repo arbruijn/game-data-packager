@@ -1,0 +1,47 @@
+---
+copyright: "\xA9 2003 Free Lunch Design"
+engine: alex4
+genre: Platformer
+longname: "Alex the Allegator 4"
+
+packages:
+  alex4-data:
+    version: "1.1"
+    install:
+    - assets
+
+files:
+  alex4src_data.zip:
+    download: https://sourceforge.net/projects/allegator/files/Alex4/source%20and%20data/alex4src_data.zip/download
+    unpack:
+      format: zip
+    provides:
+    - assets
+
+groups:
+  archives:
+    group_members: |
+      664561    c81b8e3813300a0cfbe828bcdff60fda alex4src_data.zip
+
+  assets:
+    group_members: |
+      20652     54ae0a5a6d885743cd37d4703d7e2f7f a45.dat
+      53896     bb3c3375c1f3dd42c28cc29ee51de1c7 data.dat
+      8443      beacaecf07d3dc913da6b829a0b66a77 maps.dat
+      502103    a776f0d6356205233f19d8579f5008d4 sfx_22.dat
+
+sha1sums: |
+  6d390aa7780b6feccff8e621f308fab538c6cdd2 alex4src_data.zip
+  65be62447eb1395d98c275fd14ae4c433340a34c a45.dat
+  fa299ab620ac9d87f7a37f53912cfb2897f3790f data.dat
+  1b668f24a37f52970a2f54be1e2aa11a7af039c7 maps.dat
+  2bed240e9713ccab462a9de523a3013d27247e5e sfx_22.dat
+
+sha256sums: |
+  d266d7fba64fbfedf13240d3d0eb21b8bacbedeaa5f22b26a27d472c8d23f103 alex4src_data.zip
+  e1352b046348927bb7d08db875507e3fb87cdf8dd326c4ca5226ca7ab93a8a25 a45.dat
+  f50d8b011bdde0833691cdd821c7b9423fb0ae79add82827d915a09ec8ce89a2 data.dat
+  d90a49a2c4876fb3aab276187f9e9bbfb21a5cdc2629d94acbf8d1c54674f750 maps.dat
+  b72ac938b66abcfe9be4f33b5dd0ce39e47411b1ec6ffd6c3841c3cff277bd12 sfx_22.dat
+
+...
