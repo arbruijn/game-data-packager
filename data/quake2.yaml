@@ -287,6 +287,34 @@ packages:
           6: 6    # Stealth Frag
           8: 11   # Adrenaline Junkie
 
+  quake2-zaero-data:
+    data_type: data and binaries
+    copyright: "\u00a9 1998 Team Evolve"
+    description: |
+      The game-code in this package was compiled from a version maintained
+      by the author of yamagi-quake2, derived from the Quake II mod SDK.
+
+      To play Quake II using this data, install the quake2 package and pass
+      "+set game zaero" as arguments.
+    symlinks:
+      $assets/quake2/quake2-zaero: usr/games/quake2
+    longname: "Zaero - Stroggos mining colony supplement"
+    wiki: "Quake_II_-_Zaero"
+    build_depends:
+      - gcc
+      - make
+      - deb: libc6-dev
+        rpm: glibc-devel
+    expansion_for: quake2-full-data
+    architecture: any
+    install_to: $assets/quake2/zaero
+    version: "0~20230915"
+    install:
+    - quake2-zaero.zip
+    - zaero data
+    - zaero videos
+    - zaero map fixes
+
 files:
   q2-314-demo-x86.exe:
     download:
@@ -580,6 +608,21 @@ files:
     - quake2-rogue-2.10/LICENSE
     - quake2-rogue-2.10/README
     - rogue map fixes
+
+  quake2-zaero.zip:
+    download: https://github.com/yquake2/zaero/archive/30bc59a2a672a15137c27cb5999ee586edfc2586.zip
+    install_to: $assets/quake2
+    unpack:
+      format: zip
+    provides:
+    - zaero map fixes
+
+  mapfixes/zdef4.ent:
+    install_as: maps/zdef4.ent
+  mapfixes/ztomb3.ent:
+    install_as: maps/ztomb3.ent
+  mapfixes/zwaste1.ent:
+    install_as: maps/zwaste1.ent
 
   mapfixes/rammo1.ent:
     install_as: rogue/maps/rammo1.ent
@@ -1090,6 +1133,25 @@ groups:
       17546 2fc8b067bb0dc461ccf74b91f132c60a  rogue/docs/license.doc
       14514 bfed536a0a7b9b320002641220a44a9f  rogue/docs/license.txt
 
+  zaero data: |
+    8679      61db14c9763ab609866f25900e9b664a  sprites/plasma1_0.pcx
+    8733      dac80544913e2cae9c86501f41747280  sprites/plasma1_1.pcx
+    8679      61db14c9763ab609866f25900e9b664a  sprites/plasma1_2.pcx
+    8630      491e756c2eaa96f40d60880b8b0d144c  sprites/plasma1_3.pcx
+    332       dd1a9b3481e7587f497073289b265ac5  sprites/plasma1.sp2
+    5505      74f9d60f478368961276221d22de4e84  sprites/plasmashield_0.pcx
+    92        20c207c8af052b0de7d13d9e94c4fb79  sprites/plasmashield.sp2
+    95910332  afd7f4d88de7614913e8e43190630e65  pak0.pak
+    
+  zaero videos: |
+    49817132  618c5e5e4261a289fb7628062271e9a1  video/intro.cin
+    16606854  be5874012e0cfbbaea26bd80640f222e  video/outro.cin
+
+  zaero map fixes: |
+    115057    5ce8986d35cefe7ee3b677784b61d4f2  mapfixes/zdef4.ent
+    78783     e0c6ca18a1a83182590c7ef62ea885d3  mapfixes/ztomb3.ent
+    71159     4d473fe8f51ff8609c09d66a64fdee7b  mapfixes/zwaste1.ent
+
   gog.com extras: |
     13794     bbff538dbc1089351d1d8b7a224d0f89 baseq2/players/crakhor/crakhorb.pcx
     2377      866b5df3b02ba5de3727c796744f5c1b baseq2/players/crakhor/crakhorb_i.pcx
@@ -1457,6 +1519,7 @@ groups:
     # pak0.pak as seen in Fabian Greffrath's copy (#776059)
     194965474 4f7dafbfb99c30d5455bc63003da8357 baseq2/pak0.pak?6be3f40
     83678791  f17182a2addfca438b13ccad8d88f3be Quake II + Mission Packs Soundtracks - ogg.zip?bloodshed
+    410708    92915bf2a2844645facf68491bf0bdf7 quake2-zaero.zip
 
   misc licenses:
     license: true
@@ -1919,6 +1982,8 @@ sha256sums: |
   08b18fa33e26976e9e60e2ae87d35d19aeea263d80e5c30c07d3a55c3ae37797  quake2-xatrix-2.11/LICENSE
   23c0b241b23a63a09b39176162177597f92b130ee37d87115c4393003c58f032  quake2-xatrix-2.11/README
 
+  b8030b58638547167f0f0113147b606ca2de376db8f13e8549b213b27b890e45  quake2-zaero.zip
+
   27716f00337e3dee1c9e4e35945de25c1e1ba5fdd6c7ada56616d87c8a186d9a  mapfixes/rammo1.ent
   55c0e8343d758a5f4d186c9397dd6ba68ddec6370f444f675bd558e309b8115d  mapfixes/rhangar2.ent
   a0decfc3a60bee0387c15830c17decf3109a67e0ed0aa944d975bd2f6c2cd3e2  mapfixes/rmine1.ent
@@ -1928,6 +1993,10 @@ sha256sums: |
   fd785eeba5732f3dafe8121f6b0aed2b678322a772392ae1d6fe0b8e87f30817  mapfixes/industry.ent
   812ba76fc08c6db3458b3e3f7ea2b12234b00b28263a7d4a4e7f3502231374d1  mapfixes/w_treat.ent
   3e02a1671ae42c1fbbe62405f82dfb98a5ba8232f90af93625b7435ba5763b0c  mapfixes/xintell.ent
+
+  35da2e06fde0b581e59b71700f368feb6701849fe433c59694533effc127fb4c  mapfixes/zdef4.ent
+  a5919505f04f49b95a3e1c02af23d12420a422c4e19e82bfdbea8df0b73edb43  mapfixes/ztomb3.ent
+  9e4e99f4bba165e9a59496ec26999adde1fc63868509cab3540cd501e47354a5  mapfixes/zwaste1.ent
 
   e9011ba63be06b79c45000701ca6881c29a8a5bd49f56bf824988daac2e177a8  3.20_changes.txt
   3649016f324b334f1c4a55d7c20f4d30532f1727d9388bc1064fda191353f667  baseq2/maps.lst
