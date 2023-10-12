@@ -4,3 +4,4 @@ quake2 binary: spelling-error-in-copyright ment meant
 # appropriate TryExec
 quake2 binary: desktop-command-not-in-package usr/share/games/quake2/quake2-groundzero [usr/share/applications/quake2-groundzero.desktop]
 quake2 binary: desktop-command-not-in-package usr/share/games/quake2/quake2-reckoning [usr/share/applications/quake2-reckoning.desktop]
+quake2 binary: desktop-command-not-in-package usr/share/games/quake2/quake2-zaero [usr/share/applications/quake2-zaero.desktop]
