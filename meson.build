@@ -154,6 +154,7 @@ foreach game : [
   'quake2',
   'quake2-groundzero',
   'quake2-reckoning',
+  'quake2-zaero',
   'quake3',
   'quake3-team-arena',
   'quake3-threewave',

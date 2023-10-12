@@ -12,6 +12,7 @@ import os
 import subprocess
 import tarfile
 from typing import (TYPE_CHECKING)
+from zipfile import ZipFile
 
 from ..build import (FillResult, PackagingTask)
 from ..game import (GameData)
@@ -39,6 +40,7 @@ class Quake2Task(PackagingTask):
         if package.name in (
             'quake2-reckoning-data',
             'quake2-groundzero-data',
+            'quake2-zaero-data',
         ) and (
             self.packaging.get_architecture()
             != self.builder_packaging.get_architecture()
@@ -63,12 +65,21 @@ class Quake2Task(PackagingTask):
         destdir = per_package_state.destdir
 
         if package.name not in ('quake2-reckoning-data',
-                                'quake2-groundzero-data'):
+                                'quake2-groundzero-data',
+                                'quake2-zaero-data',
+                                ):
             return
 
         subdir = {
             'quake2-groundzero-data': 'rogue',
             'quake2-reckoning-data': 'xatrix',
+            'quake2-zaero-data': 'zaero',
+        }[package.name]
+
+        source_is_github_commit_zip = {
+            'quake2-groundzero-data': False,
+            'quake2-reckoning-data': False,
+            'quake2-zaero-data': True,
         }[package.name]
 
         installdir = os.path.join(destdir, 'usr', 'share', 'games', 'quake2')
@@ -76,13 +87,23 @@ class Quake2Task(PackagingTask):
             self.get_workdir(), 'tmp', package.name + '.build.d',
         )
 
-        tars = list(glob.glob(os.path.join(installdir, '*.tar.xz')))
-        assert len(tars) == 1, tars
-        expect_dir = os.path.basename(tars[0])
-        expect_dir = expect_dir[:len(expect_dir) - 7]
+        if source_is_github_commit_zip:
+            zips = list(glob.glob(os.path.join(installdir, '*.zip')))
+            assert len(zips) == 1, zips
+            with ZipFile(zips[0]) as zObject:
+                zObject.extractall(path=unpackdir)
 
-        with tarfile.open(tars[0], mode='r:xz') as tar:
-            tar.extractall(unpackdir)
+            expect_dir = list(glob.glob(os.path.join(unpackdir, '*')))
+            assert len(expect_dir) == 1, expect_dir
+            expect_dir = os.path.basename(expect_dir[0])
+        else:
+            tars = list(glob.glob(os.path.join(installdir, '*.tar.xz')))
+            assert len(tars) == 1, tars
+            expect_dir = os.path.basename(tars[0])
+            expect_dir = expect_dir[:len(expect_dir) - 7]
+
+            with tarfile.open(tars[0], mode='r:xz') as tar:
+                tar.extractall(unpackdir)
 
         subprocess.check_call([
             'make', '-C',

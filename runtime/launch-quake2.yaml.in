@@ -23,6 +23,11 @@ expansions:
       +set game rogue
     extra_required_files:
       - rogue/pak0.pak
+  zaero:
+    extra_argv: >
+      +set game zaero
+    extra_required_files:
+      - zaero/pak0.pak
 demo:
   base_directories:
     - /usr/share/games/quake2-demo
