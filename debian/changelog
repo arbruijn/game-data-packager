@@ -1,3 +1,27 @@
+game-data-packager (77) UNRELEASED; urgency=medium
+
+  * New features:
+    - extract the bundled icon from GOG games [Sébastien Noel]
+  * New games:
+  * New versions:
+    - darkforces: add French version [Sébastien Noel]
+    - doom3: add 'Classic Doom' & 'The Lost Mission'
+             expansions [Sébastien Noel]
+  * Bug fixes:
+    - fix TypeError when gdp prints warnings [Anatoliy Gunya]
+    - fix html docs file names in quake2-groundzero-data [Anatoliy Gunya]
+    - fix Readme.html path in Quake 3 documentation [Anatoliy Gunya]
+    - fix broken symlinks in quake3-team-arena-data [Anatoliy Gunya]
+  * Internal changes:
+    - d/rules: trim using new execute_after_* syntax [adetiste]
+    - add more type annotations to Python code [adetiste]
+    - add an optional minimal pre-commit hook [adetiste]
+    - gdp_launcher_base: use os.EX_* instead of magic numbers [adetiste]
+    - doom_common: remove prboom-plus on Debian and add crispy-doom
+      as alternative engine on some expansions. [Sébastien Noel]
+
+ -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2023 12:40:05 +0100
+
 game-data-packager (76) unstable; urgency=medium
 
   * New games:
