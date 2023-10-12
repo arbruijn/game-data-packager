@@ -2,6 +2,7 @@
 # encoding=utf-8
 #
 # Copyright © 2015 Simon McVittie <smcv@debian.org>
+# Copyright © 2023 Sébastien Noel <sebastien@twolife.be>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 from __future__ import annotations
@@ -93,13 +94,14 @@ class Doom3Task(PackagingTask):
             self.get_workdir(), 'tmp', package.name + '.build.d',
         )
 
-        tars = list(glob.glob(os.path.join(install_all_dir, '*.zip')))
-        assert len(tars) == 1, tars
-        expect_dir = os.path.basename(tars[0])
-        expect_dir = expect_dir[:len(expect_dir) - 4]
-
-        with ZipFile(tars[0]) as zObject:
+        zips = list(glob.glob(os.path.join(install_all_dir, '*.zip')))
+        assert len(zips) == 1, zips
+        with ZipFile(zips[0]) as zObject:
             zObject.extractall(path=unpackdir)
+
+        expect_dir = list(glob.glob(os.path.join(unpackdir, '*')))
+        assert len(expect_dir) == 1, expect_dir
+        expect_dir = os.path.basename(expect_dir[0])
 
         sourcedir = os.path.join(unpackdir, expect_dir)
         builddir = os.path.join(unpackdir, expect_dir, 'build')

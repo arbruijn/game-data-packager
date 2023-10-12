@@ -36,6 +36,7 @@ packages:
       - License.txt?d3xp
 
   doom3-classic-data:
+    data_type: data and binaries
     build_depends:
       - gcc
       - cmake
@@ -56,6 +57,7 @@ packages:
       - cdoom/docs/License.txt
 
   doom3-the-lost-mission-data:
+    data_type: data and binaries
     build_depends:
       - gcc
       - cmake
@@ -502,8 +504,8 @@ groups:
     21145838  6325f0936f59420d33668754032141cb  doom3-linux-1.3.1.1304.x86.run
     19653399  48330b83d08298826992da9a348c1620  DOOM3-1.3.1.exe
     212439198 2cea594e8e0638e94bcada63b977d02e  classic_doom_3_1.3.1.exe
-    2401875   5bf330d75efd4c0925ba4e3bb5dcf4b1  cdoom/dhewm3-sdk-cdoom.zip
-    2398600   6917a20e9cee8cb63e2086b7fced5584  d3le/dhewm3-sdk-d3le.zip
+    2434215   51ea893255653443150be64824a51247  cdoom/dhewm3-sdk-cdoom.zip
+    2431864   79e079b07dcce9b80855f050b138ca9e  d3le/dhewm3-sdk-d3le.zip
     334399140 137355404942a56a317e9ce9b2f7f78a  Doom3_The_Lost_Mission_1.3.rar
 
   Classic Doom data: |
@@ -577,10 +579,10 @@ files:
   cdoom/Classic Doom 3.url:
     install_as: classic_doom3.url
   cdoom/dhewm3-sdk-cdoom.zip:
-    download: https://github.com/dhewm/dhewm3-sdk/archive/refs/heads/cdoom.zip
+    download: https://github.com/dhewm/dhewm3-sdk/archive/6a3fa7cb5faf483dd006a6b75b1febc5849b2dba.zip
 
   d3le/dhewm3-sdk-d3le.zip:
-    download: https://github.com/dhewm/dhewm3-sdk/archive/refs/heads/d3le.zip
+    download: https://github.com/dhewm/dhewm3-sdk/archive/62daa91c07325024ca903cce9344f408107fa252.zip
 
   DOOM3-1.3.1.exe:
     unpack:
