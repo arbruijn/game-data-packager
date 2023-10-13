@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Quake II - Zaero
+Name=Quake 2 MP: Zaero
 Comment=unofficial mission pack for the classic first person shooter
 Icon=quake2
 TryExec=${assets}/quake2/quake2-zaero

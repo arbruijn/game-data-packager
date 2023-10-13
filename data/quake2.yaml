@@ -307,7 +307,7 @@ packages:
         rpm: glibc-devel
     expansion_for: quake2-full-data
     architecture: any
-    install_to: $assets/quake2/zaero
+    install_to: $assets/quake2
     version: "0~20230915"
     install:
     - quake2-zaero.zip
@@ -611,18 +611,17 @@ files:
 
   quake2-zaero.zip:
     download: https://github.com/yquake2/zaero/archive/30bc59a2a672a15137c27cb5999ee586edfc2586.zip
-    install_to: $assets/quake2
     unpack:
       format: zip
     provides:
     - zaero map fixes
 
   mapfixes/zdef4.ent:
-    install_as: maps/zdef4.ent
+    install_as: zaero/maps/zdef4.ent
   mapfixes/ztomb3.ent:
-    install_as: maps/ztomb3.ent
+    install_as: zaero/maps/ztomb3.ent
   mapfixes/zwaste1.ent:
-    install_as: maps/zwaste1.ent
+    install_as: zaero/maps/zwaste1.ent
 
   mapfixes/rammo1.ent:
     install_as: rogue/maps/rammo1.ent
@@ -1134,18 +1133,18 @@ groups:
       14514 bfed536a0a7b9b320002641220a44a9f  rogue/docs/license.txt
 
   zaero data: |
-    8679      61db14c9763ab609866f25900e9b664a  sprites/plasma1_0.pcx
-    8733      dac80544913e2cae9c86501f41747280  sprites/plasma1_1.pcx
-    8679      61db14c9763ab609866f25900e9b664a  sprites/plasma1_2.pcx
-    8630      491e756c2eaa96f40d60880b8b0d144c  sprites/plasma1_3.pcx
-    332       dd1a9b3481e7587f497073289b265ac5  sprites/plasma1.sp2
-    5505      74f9d60f478368961276221d22de4e84  sprites/plasmashield_0.pcx
-    92        20c207c8af052b0de7d13d9e94c4fb79  sprites/plasmashield.sp2
-    95910332  afd7f4d88de7614913e8e43190630e65  pak0.pak
+    8679      61db14c9763ab609866f25900e9b664a  zaero/sprites/plasma1_0.pcx
+    8733      dac80544913e2cae9c86501f41747280  zaero/sprites/plasma1_1.pcx
+    8679      61db14c9763ab609866f25900e9b664a  zaero/sprites/plasma1_2.pcx
+    8630      491e756c2eaa96f40d60880b8b0d144c  zaero/sprites/plasma1_3.pcx
+    332       dd1a9b3481e7587f497073289b265ac5  zaero/sprites/plasma1.sp2
+    5505      74f9d60f478368961276221d22de4e84  zaero/sprites/plasmashield_0.pcx
+    92        20c207c8af052b0de7d13d9e94c4fb79  zaero/sprites/plasmashield.sp2
+    95910332  afd7f4d88de7614913e8e43190630e65  zaero/pak0.pak
     
   zaero videos: |
-    49817132  618c5e5e4261a289fb7628062271e9a1  video/intro.cin
-    16606854  be5874012e0cfbbaea26bd80640f222e  video/outro.cin
+    49817132  618c5e5e4261a289fb7628062271e9a1  zaero/video/intro.cin
+    16606854  be5874012e0cfbbaea26bd80640f222e  zaero/video/outro.cin
 
   zaero map fixes: |
     115057    5ce8986d35cefe7ee3b677784b61d4f2  mapfixes/zdef4.ent
