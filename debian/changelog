@@ -3,7 +3,7 @@ game-data-packager (77) UNRELEASED; urgency=medium
   * New features:
     - extract the bundled icon from GOG games [Sébastien Noel]
   * New games:
-    - alex4: this games was first thought to be GPL licensed
+    - alex4: this game was first thought to be GPL licensed
              and wholy packaged as such in Debian;
              but in the end it's only the engine part,
              the data is merely "freeware" (see #1035043)
