@@ -13,7 +13,7 @@ import sys
 import time
 import yaml
 from contextlib import suppress
-from typing import (Optional, TYPE_CHECKING)
+from typing import (Any, TYPE_CHECKING)
 
 if 'GDP_UNINSTALLED' not in os.environ:
     sys.path.insert(0, '/usr/share/game-data-packager')
@@ -26,22 +26,22 @@ if TYPE_CHECKING:
     from game_data_packager.game import (GameData)
 
 
-def dump(serialized) -> str:
+def dump(serialized: dict[str, Any]) -> str:
     return json.dumps(serialized, sort_keys=True, indent=2)
 
 
-def yaml_dump(serialized) -> str:
+def yaml_dump(serialized: dict[str, Any]) -> str:
     dump = yaml.dump(serialized, default_flow_style=False)
     assert type(dump) is str
     return dump
 
 
 def compare(
-    to_data,
-    to_json,
+    to_data: dict[str, Any],
+    to_json: str,
     label: str,
-    expected_data,
-    expected_json,
+    expected_data: dict[str, Any],
+    expected_json: str,
     expected_label: str
 ) -> bool:
     if to_json == expected_json:
@@ -78,7 +78,7 @@ if __name__ == '__main__':
         assert len(sys.argv) == 2
         games = sys.argv[1]
 
-    from_ref: Optional[dict[str, GameData]]
+    from_ref: dict[str, GameData] | None
     if os.path.exists('ref.zip'):
         t = time.process_time()
         # usage:
