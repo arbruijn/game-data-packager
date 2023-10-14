@@ -11,7 +11,7 @@ import logging
 import os
 import random
 import urllib.request
-from typing import (TYPE_CHECKING)
+from typing import (cast, TypedDict, TYPE_CHECKING)
 
 from .data import (HashedFile)
 from .paths import (ETCDIR)
@@ -41,7 +41,7 @@ class Downloader:
 
         self.progress_factory: ProgressFactory
         if progress_factory is None:
-            self.progress_factory = lambda info=None: None  # type: ignore
+            self.progress_factory = lambda info=None: None
         else:
             self.progress_factory = progress_factory
 
@@ -71,9 +71,13 @@ class Downloader:
             mirrors.append(wanted.download)
             return mirrors
 
+        class DownloadDetails(TypedDict):
+            path: str
+            name: str
+
         assert type(wanted.download) is dict
-        for mirror_list, details in wanted.download.items():
-            assert type(details) is dict
+        for mirror_list, details_ in wanted.download.items():
+            details = cast(DownloadDetails, details_)
             try:
                 f = open(os.path.join(ETCDIR, mirror_list), encoding='utf-8')
                 for line in f:
