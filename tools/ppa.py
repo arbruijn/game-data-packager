@@ -46,8 +46,8 @@ else:
     build_type = 'Git snapshot'
     build_number = time.strftime('git%Y%m%d+')
 
-lts = distro_info.UbuntuDistroInfo().lts()
-current = distro_info.UbuntuDistroInfo().stable()
+lts = str(distro_info.UbuntuDistroInfo().lts())
+current = str(distro_info.UbuntuDistroInfo().stable())
 
 releases = sorted(set([lts, current]))
 print('RELEASES:', releases)
