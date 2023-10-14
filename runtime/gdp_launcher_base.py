@@ -16,7 +16,7 @@ import shutil
 import string
 import sys
 import traceback
-from typing import (Any, Optional, Union, overload)
+from typing import (Any, overload)
 
 from gdp_launcher_version import GAME_PACKAGE_VERSION
 
@@ -78,7 +78,7 @@ def expand(path: None, **kwargs: str) -> None:
     ...
 
 
-def expand(path: Optional[str], **kwargs: str) -> Optional[str]:
+def expand(path: str | None, **kwargs: str) -> str | None:
     if path is None:
         return None
 
@@ -87,14 +87,14 @@ def expand(path: Optional[str], **kwargs: str) -> Optional[str]:
     )
 
 
-def force_list(x: Union[str, list[str], set[str]]) -> list[str]:
+def force_list(x: str | list[str] | set[str]) -> list[str]:
     if isinstance(x, str):
         return x.split()
     else:
         return list(x)
 
 
-__cached_prefered_langs: Optional[list[str]] = None
+__cached_prefered_langs: list[str] | None = None
 
 
 # Keep in sync with game_data_packager/util.py
@@ -126,9 +126,9 @@ def prefered_langs() -> list[str]:
 
 
 class Launcher:
-    warning_stamp: Optional[str]
+    warning_stamp: str | None
 
-    def __init__(self, argv: Optional[str] = None) -> None:
+    def __init__(self, argv: str | None = None) -> None:
         name = os.path.basename(sys.argv[0])
 
         if name.endswith('.py'):
@@ -190,7 +190,7 @@ class Launcher:
 
         self.id: str = self.args.id
         self.name: str = self.id
-        self.expansion_name: Optional[str] = None
+        self.expansion_name: str | None = None
 
         self.set_id()
 

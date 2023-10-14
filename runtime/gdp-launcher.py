@@ -13,7 +13,7 @@ import os
 import sys
 import traceback
 from contextlib import suppress
-from typing import (Any, Optional, TextIO)
+from typing import (Any, TextIO)
 
 import gi
 
@@ -49,10 +49,13 @@ class LanguageCodes(enum.StrEnum):
 
 
 class IniEditor:
-    def __init__(self, edits) -> None:
+    def __init__(
+        self,
+        edits: list[dict[str, str | list[str] | dict[str, str]]]
+    ) -> None:
         self.lines: list[str] = []
         self.edits = edits
-        self.__section: Optional[str] = None
+        self.__section: str | None = None
         self.__section_lines: list[str] = []
         self.__sections: set[str] = set()
 
@@ -77,6 +80,7 @@ class IniEditor:
 
         for edit in self.edits:
             if edit['section'] not in self.__sections:
+                assert type(edit['section']) is str
                 self.__section = edit['section']
                 self.__section_lines = ['[%s]' % edit['section']]
                 self.__end_section()
@@ -92,7 +96,9 @@ class IniEditor:
             logger.debug('editing %s', self.__section)
             extra_lines = []
 
-            for k, v in sorted(edit.get('replace_key', {}).items()):
+            replace_key = edit.get('replace_key', {})
+            assert type(replace_key) is dict
+            for k, v in sorted(replace_key.items()):
                 logger.debug('replacing %s with %s', k, v)
                 self.__section_lines = [
                     line for line in self.__section_lines
@@ -111,6 +117,7 @@ class IniEditor:
                 logger.debug('commenting out lines matching %s', pattern)
                 for i in range(len(self.__section_lines)):
                     if fnmatch.fnmatchcase(self.__section_lines[i], pattern):
+                        assert type(edit['comment_out_reason']) is str
                         self.__section_lines[i] = ';' + self.__section_lines[i]
                         self.__section_lines.insert(
                             i, '; ' + edit['comment_out_reason'],
@@ -295,8 +302,8 @@ class FullLauncher(Launcher):
         super().exec_game()
 
     def select_language(self) -> None:
-        selected_language: Optional[str] = None
-        default_language: Optional[str] = None
+        selected_language: str | None = None
+        default_language: str | None = None
         start_game: bool = False
 
         for lang in prefered_langs():
