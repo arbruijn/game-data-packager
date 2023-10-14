@@ -13,7 +13,7 @@ import tempfile
 import xml.etree.ElementTree
 import urllib.request
 from collections.abc import (Iterator)
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 from .build import (
     BinaryExecutablesNotAllowed,
@@ -59,11 +59,11 @@ def parse_acf(path: str) -> Iterator[dict[str, str]]:
             yield acf_struct
 
 
-STEAM_GAMES: Optional[list[tuple[int, str]]] = None
+STEAM_GAMES: list[tuple[int, str]] | None = None
 
 
 def owned_steam_games(
-    steam_id: Optional[str] = None,
+    steam_id: str | None = None,
 ) -> list[tuple[int, str]]:
     global STEAM_GAMES
     if steam_id is None:
@@ -99,7 +99,7 @@ def owned_steam_games(
     return STEAM_GAMES
 
 
-def get_steam_id() -> Optional[str]:
+def get_steam_id() -> str | None:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
     if not os.path.isfile(path):
         return None
@@ -111,7 +111,7 @@ def get_steam_id() -> Optional[str]:
     return None
 
 
-def get_steam_account() -> Optional[str]:
+def get_steam_account() -> str | None:
     path = os.path.expanduser('~/.steam/config/loginusers.vdf')
     if not os.path.isfile(path):
         return None

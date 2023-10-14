@@ -11,7 +11,7 @@ import logging
 import os
 import subprocess
 from shutil import which
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 from .packaging import (get_native_packaging_system)
 from .util import (
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 
 class Gog:
-    available: Optional[list[str]] = None
+    available: list[str] | None = None
 
     def owned_games(self) -> list[str]:
         if self.available is not None:
@@ -73,7 +73,7 @@ class Gog:
                     return True
         return False
 
-    def get_id_from_archive(self, archive: str) -> Optional[str]:
+    def get_id_from_archive(self, archive: str) -> str | None:
         cache = os.path.expanduser(
             '~/.cache/lgogdownloader/gamedetails.json'
         )

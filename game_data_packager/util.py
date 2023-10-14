@@ -15,9 +15,9 @@ import subprocess
 import sys
 import yaml
 from types import TracebackType
-from typing import (Any, Optional, TextIO, Type, Union)
+from typing import (Any, TextIO, Type)
 
-SafeLoader: Union[Type[yaml.CSafeLoader], Type[yaml.SafeLoader]]
+SafeLoader: Type[yaml.CSafeLoader] | Type[yaml.SafeLoader]
 
 try:
     from yaml import CSafeLoader as SafeLoader
@@ -55,16 +55,16 @@ class TemporaryUmask:
 
     def __init__(self, desired_mask: int) -> None:
         self.desired_mask = desired_mask
-        self.saved_mask: Optional[int] = None
+        self.saved_mask: int | None = None
 
     def __enter__(self) -> None:
         self.saved_mask = os.umask(self.desired_mask)
 
     def __exit__(
         self,
-        _et: Optional[type[BaseException]] = None,
-        _ev: Optional[BaseException] = None,
-        _tb: Optional[TracebackType] = None
+        _et: type[BaseException] | None = None,
+        _ev: BaseException | None = None,
+        _tb: TracebackType | None = None
     ) -> None:
         saved_mask = self.saved_mask
 
@@ -103,7 +103,7 @@ def copy_with_substitutions(from_: TextIO, to: TextIO, **kwargs: str) -> None:
         to.write(line)
 
 
-__cached_prefered_langs: Optional[list[str]] = None
+__cached_prefered_langs: list[str] | None = None
 
 
 # Keep in sync with runtime/gdp_launcher_base.py
@@ -230,7 +230,7 @@ def check_output(command: list[str], *args: Any, **kwargs: Any) -> Any:
 
 def recursive_utime(
     directory: str,
-    orig_time: Union[float, tuple[float, float]],
+    orig_time: float | tuple[float, float],
 ) -> None:
     """Recursively set the access and modification times of everything
     in directory to orig_time.

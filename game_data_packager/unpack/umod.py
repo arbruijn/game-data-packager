@@ -13,7 +13,7 @@ import struct
 import re
 from collections.abc import Iterator
 from types import TracebackType
-from typing import (BinaryIO, Optional, TypeVar)
+from typing import (BinaryIO, TypeVar)
 
 from . import (StreamUnpackable, UnpackableEntry)
 
@@ -63,12 +63,12 @@ class UmodEntryFile(io.BufferedIOBase):
         self.__umod: Umod = umod
         self.entry = entry
         self.__offset: int = offset
-        self.__position: Optional[int] = 0
+        self.__position: int | None = 0
         self.__length: int = length
 
     def read(
         self,
-        size: Optional[int] = -1,
+        size: int | None = -1,
     ) -> bytes:
         if self.__position is None:
             raise OSError('File closed')
@@ -90,7 +90,7 @@ class UmodEntryFile(io.BufferedIOBase):
 
     def read1(
         self,
-        size: Optional[int] = -1,
+        size: int | None = -1,
     ) -> bytes:
         """read1() is the same as read() for this class."""
         return self.read(size)
@@ -281,8 +281,8 @@ class UmodGroup(UmodSection):
 class UmodRequirement(UmodSection):
     def __init__(self, name: str) -> None:
         super(UmodRequirement, self).__init__(name)
-        self.product: Optional[str] = None
-        self.version: Optional[str] = None
+        self.product: str | None = None
+        self.version: str | None = None
 
     def _consume_line(
         self,
@@ -376,8 +376,8 @@ class Umod(StreamUnpackable):
         if mode != 'r':
             raise ValueError('Umod objects only support read access')
 
-        self.product: Optional[str] = None
-        self.version: Optional[str] = None
+        self.product: str | None = None
+        self.version: str | None = None
         self.sections: list[UmodRequirement | UmodGroup] = []
         self.requirements = {}
         self.groups = {}
@@ -469,7 +469,7 @@ class Umod(StreamUnpackable):
     def __parse_section(
         self,
         manifest: UmodEntryFile,
-        section: Optional[UmodSection]
+        section: UmodSection | None
     ) -> None:
         while True:
             line = manifest._read_text_line()
@@ -488,9 +488,9 @@ class Umod(StreamUnpackable):
 
     def __exit__(
         self,
-        _et: Optional[type[BaseException]] = None,
-        _ev: Optional[BaseException] = None,
-        _tb: Optional[TracebackType] = None
+        _et: type[BaseException] | None = None,
+        _ev: BaseException | None = None,
+        _tb: TracebackType | None = None
     ) -> None:
         if self.__close_file:
             self.reader.close()

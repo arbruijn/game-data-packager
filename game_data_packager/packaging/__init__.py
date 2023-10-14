@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (Optional, TYPE_CHECKING, overload)
+from typing import (TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
@@ -60,8 +60,8 @@ class PackagingSystem(metaclass=ABCMeta):
     DOCDIR = '$datadir/doc'
     LICENSEDIR = '$datadir/doc'
     PREFIX = '/usr'
-    CHECK_CMD: Optional[str] = None
-    INSTALL_CMD: Optional[list[str]] = None
+    CHECK_CMD: str | None = None
+    INSTALL_CMD: list[str] | None = None
 
     # Generic tools needed to build packages
     BUILD_DEP: set[str] = set()
@@ -73,7 +73,7 @@ class PackagingSystem(metaclass=ABCMeta):
     #
     # 'NotImplemented' means that this dependency is not packaged by
     # the distro.
-    PACKAGE_MAP: dict[str, Optional[str]] = {}
+    PACKAGE_MAP: dict[str, str | None] = {}
 
     # Exceptions to our normal heuristic for mapping an abstract package name
     # to a package:
@@ -97,9 +97,9 @@ class PackagingSystem(metaclass=ABCMeta):
     # Architectures not found in this map are assumed to match 1:1.
     ARCH_ENCODE: dict[str, str] = dict()
 
-    def __init__(self, architecture: Optional[str] = None) -> None:
+    def __init__(self, architecture: str | None = None) -> None:
         # Always a dpkg architecture
-        self._architecture: Optional[str] = None
+        self._architecture: str | None = None
 
         if architecture is not None:
             self._architecture = self.ARCH_ENCODE.get(
@@ -167,14 +167,14 @@ class PackagingSystem(metaclass=ABCMeta):
             return True
 
     @abstractmethod
-    def current_version(self, package: str) -> Optional[str]:
+    def current_version(self, package: str) -> str | None:
         """Return the version number of the given package as a string,
         or None.
         """
         raise NotImplementedError
 
     @abstractmethod
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         """Return the version number of the given package available in
         apt or equivalent, or raise an exception if unavailable.
         """
@@ -184,7 +184,7 @@ class PackagingSystem(metaclass=ABCMeta):
     def install_packages(
         self,
         packages: Iterable[str],
-        method: Optional[str] = None,
+        method: str | None = None,
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -214,7 +214,7 @@ class PackagingSystem(metaclass=ABCMeta):
         template: str | dict[str, str] | None,
         package: str,
         **kwargs: str,
-    ) -> Optional[str]:
+    ) -> str | None:
         if isinstance(template, dict):
             for c in self._contexts:
                 if c in template:
@@ -285,7 +285,7 @@ class PackagingSystem(metaclass=ABCMeta):
         """
         return self.RENAME_PACKAGES.get(dependency, dependency)
 
-    def package_for_tool(self, tool: str) -> Optional[str]:
+    def package_for_tool(self, tool: str) -> str | None:
         """Given an executable name, return the corresponding
         package name in this packaging system.
         """
@@ -311,7 +311,7 @@ class PackagingSystem(metaclass=ABCMeta):
         self,
         game: GameData,
         package: Package,
-        component: Optional[str] = None
+        component: str | None = None
     ) -> tuple[str, list[str]]:
 
         longname = package.longname or game.longname
@@ -435,7 +435,7 @@ class PackagingSystem(metaclass=ABCMeta):
         package: str,
         desired: str,
         *,
-        is_installed: Optional[bool] = None
+        is_installed: bool | None = None
     ) -> bool:
         """Return true if the current or available version of the given
         package is at least a backport of the desired version.
@@ -450,20 +450,20 @@ class NoPackaging(PackagingSystem):
     A stub PackagingSystem used while checking consistency.
     """
 
-    def __init__(self, architecture: Optional[str] = None) -> None:
+    def __init__(self, architecture: str | None = None) -> None:
         super(NoPackaging, self).__init__(architecture=architecture)
         self._contexts = ('generic',)
 
-    def current_version(self, package: str) -> Optional[str]:
+    def current_version(self, package: str) -> str | None:
         return None
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         return None
 
     def install_packages(
         self,
         packages: Iterable[str],
-        method: Optional[str] = None,
+        method: str | None = None,
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -492,8 +492,8 @@ class NoPackaging(PackagingSystem):
 
 def get_packaging_system(
     format: str,
-    distro: Optional[str] = None,
-    architecture: Optional[str] = None
+    distro: str | None = None,
+    architecture: str | None = None
 ) -> PackagingSystem:
     mod = 'game_data_packager.packaging.{}'.format(format)
     packaging_system = importlib.import_module(mod).get_packaging_system(

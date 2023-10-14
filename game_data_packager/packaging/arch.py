@@ -10,7 +10,7 @@ import os
 import subprocess
 import time
 from collections.abc import (Iterable)
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 from . import (Compression, PackagingSystem)
 from ..util import (
@@ -49,7 +49,7 @@ class ArchPackaging(PackagingSystem):
         'i686': 'i386',
     }
 
-    def __init__(self, architecture: Optional[str] = None) -> None:
+    def __init__(self, architecture: str | None = None) -> None:
         super(ArchPackaging, self).__init__(architecture=architecture)
         self._contexts = ('arch', 'generic')
 
@@ -75,7 +75,7 @@ class ArchPackaging(PackagingSystem):
         else:
             return False
 
-    def current_version(self, package: str) -> Optional[str]:
+    def current_version(self, package: str) -> str | None:
         try:
             version = check_output(['pacman', '-Q', package],
                                    stderr=subprocess.DEVNULL,
@@ -99,7 +99,7 @@ class ArchPackaging(PackagingSystem):
         else:
             return False
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         try:
             remote_info = check_output(['pacman', '-Si', package],
                                        text=True,
@@ -120,7 +120,7 @@ class ArchPackaging(PackagingSystem):
     def install_packages(
         self,
         packages: Iterable[str],
-        method: Optional[str] = None,
+        method: str | None = None,
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -264,7 +264,7 @@ class ArchPackaging(PackagingSystem):
 
 
 def get_packaging_system(
-    distro: Optional[str] = None,
-    architecture: Optional[str] = None,
+    distro: str | None = None,
+    architecture: str | None = None,
 ) -> ArchPackaging:
     return ArchPackaging(architecture=architecture)

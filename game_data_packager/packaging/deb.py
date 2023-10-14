@@ -12,7 +12,7 @@ import os
 import stat
 import subprocess
 from collections.abc import (Iterable)
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 try:
     from debian.deb822 import Deb822
@@ -67,10 +67,10 @@ class DebPackaging(PackagingSystem):
             'libz.so.1': 'zlib1g',
     }
 
-    def __init__(self, architecture: Optional[str] = None) -> None:
+    def __init__(self, architecture: str | None = None) -> None:
         super(DebPackaging, self).__init__(architecture=architecture)
-        self.__installed: Optional[set[str]] = None
-        self.__available: Optional[set[str]] = None
+        self.__installed: set[str] | None = None
+        self.__available: set[str] | None = None
         self._contexts = ('deb', 'generic')
 
     def read_architecture(self) -> str:
@@ -168,7 +168,7 @@ class DebPackaging(PackagingSystem):
 
         return package in cache
 
-    def current_version(self, package: str) -> Optional[str]:
+    def current_version(self, package: str) -> str | None:
         # 'dpkg-query: no packages found matching $package'
         # will leak on stderr if called with an unknown package,
         # but that should never happen
@@ -186,7 +186,7 @@ class DebPackaging(PackagingSystem):
         except subprocess.CalledProcessError:
             return None
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         try:
             current_ver = check_output(
                 ['apt-cache', 'madison', package], text=True,
@@ -201,7 +201,7 @@ class DebPackaging(PackagingSystem):
     def install_packages(
         self,
         debs: Iterable[str],
-        method: Optional[str] = 'apt',
+        method: str | None = 'apt',
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -542,7 +542,7 @@ class DebPackaging(PackagingSystem):
         package: str,
         desired: str,
         *,
-        is_installed: Optional[bool] = None,
+        is_installed: bool | None = None,
     ) -> bool:
         if Version is None:
             # Stub: assume yes it is
@@ -571,7 +571,7 @@ class DebPackaging(PackagingSystem):
 
 
 def get_packaging_system(
-    distro: Optional[str] = None,
-    architecture: Optional[str] = None
+    distro: str | None = None,
+    architecture: str | None = None
 ) -> PackagingSystem:
     return DebPackaging(architecture=architecture)

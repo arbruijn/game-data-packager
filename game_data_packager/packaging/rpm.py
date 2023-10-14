@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 from collections.abc import (Iterable)
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 if TYPE_CHECKING:
     from . import (PerPackageState)
@@ -48,8 +48,8 @@ class RpmPackaging(PackagingSystem):
 
     def __init__(
         self,
-        distro: Optional[str] = None,
-        architecture: Optional[str] = None,
+        distro: str | None = None,
+        architecture: str | None = None,
     ) -> None:
         super(RpmPackaging, self).__init__(architecture=architecture)
         self.distro = distro
@@ -66,7 +66,7 @@ class RpmPackaging(PackagingSystem):
         except FileNotFoundError:
             return False
 
-    def current_version(self, package: str) -> Optional[str]:
+    def current_version(self, package: str) -> str | None:
         try:
             v = check_output(
                 ['rpm', '-q', '--qf', '%{VERSION}', package],
@@ -85,14 +85,14 @@ class RpmPackaging(PackagingSystem):
         # assume no apt-like system in this base class
         return self.is_installed(package)
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         # assume no apt-like system in this base class
         return self.current_version(package)
 
     def install_packages(
         self,
         rpms: Iterable[str],
-        method: Optional[str] = None,
+        method: str | None = None,
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -369,10 +369,10 @@ class DnfPackaging(RpmPackaging):
     def __init__(
         self,
         distro: str = 'fedora',
-        architecture: Optional[str] = None,
+        architecture: str | None = None,
     ) -> None:
         super(DnfPackaging, self).__init__(distro, architecture)
-        self.available: Optional[set[str]] = None
+        self.available: set[str] | None = None
 
     def read_architecture(self) -> str:
         primary = super(DnfPackaging, self).read_architecture()
@@ -403,7 +403,7 @@ class DnfPackaging(RpmPackaging):
 
         return package in self.available
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         try:
             proc = subprocess.Popen(
                 ['dnf', 'list', package],
@@ -423,7 +423,7 @@ class DnfPackaging(RpmPackaging):
     def install_packages(
         self,
         rpms: Iterable[str],
-        method: Optional[str] = 'dnf',
+        method: str | None = 'dnf',
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -446,7 +446,7 @@ class ZypperPackaging(RpmPackaging):
     def __init__(
         self,
         distro: str = 'suse',
-        architecture: Optional[str] = None
+        architecture: str | None = None
     ) -> None:
         super(ZypperPackaging, self).__init__(distro, architecture)
 
@@ -467,7 +467,7 @@ class ZypperPackaging(RpmPackaging):
                 return True
         return False
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         try:
             proc = subprocess.Popen(
                 ['zypper', 'info', package],
@@ -488,7 +488,7 @@ class ZypperPackaging(RpmPackaging):
     def install_packages(
         self,
         rpms: Iterable[str],
-        method: Optional[str] = 'zypper',
+        method: str | None = 'zypper',
         gain_root: str = 'su',
         force: bool = False,
     ) -> None:
@@ -511,7 +511,7 @@ class UrpmiPackaging(RpmPackaging):
     def __init__(
         self,
         distro: str = 'mageia',
-        architecture: Optional[str] = None,
+        architecture: str | None = None,
     ) -> None:
         super(UrpmiPackaging, self).__init__(distro, architecture)
 
@@ -525,7 +525,7 @@ class UrpmiPackaging(RpmPackaging):
         except FileNotFoundError:
             return False
 
-    def available_version(self, package: str) -> Optional[str]:
+    def available_version(self, package: str) -> str | None:
         try:
             line = check_output(['urpmq', '-r', package]).decode('ascii')
             assert type(line) is str
@@ -537,8 +537,8 @@ class UrpmiPackaging(RpmPackaging):
 
 
 def get_packaging_system(
-    distro: Optional[str] = None,
-    architecture: Optional[str] = None,
+    distro: str | None = None,
+    architecture: str | None = None,
 ) -> RpmPackaging:
     if distro is None:
         distro = _get_distro()

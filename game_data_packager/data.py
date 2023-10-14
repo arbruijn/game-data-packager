@@ -12,7 +12,7 @@ import io
 import yaml
 from collections.abc import (Iterable)
 from types import TracebackType
-from typing import (Any, BinaryIO, Optional, Protocol, Union)
+from typing import (Any, BinaryIO, Protocol)
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -22,8 +22,8 @@ class ProgressCallback:
 
     def __call__(
         self,
-        done: Optional[int] = None,
-        total: Optional[int] = None,
+        done: int | None = None,
+        total: int | None = None,
         checkpoint: bool = False,
     ) -> None:
         """Update progress: we have done @done bytes out of @total
@@ -39,9 +39,9 @@ class ProgressCallback:
 
     def __exit__(
         self,
-        et: Optional[type[BaseException]] = None,
-        ev: Optional[BaseException] = None,
-        tb: Optional[TracebackType] = None,
+        et: type[BaseException] | None = None,
+        ev: BaseException | None = None,
+        tb: TracebackType | None = None,
     ) -> None:
         pass
 
@@ -49,18 +49,18 @@ class ProgressCallback:
 class ProgressFactory(Protocol):
     def __call__(
         self,
-        info: Optional[str] = None,
-    ) -> Optional[ProgressCallback]:
+        info: str | None = None,
+    ) -> ProgressCallback | None:
         ...
 
 
 class HashedFile:
     def __init__(self, name: str) -> None:
         self.name: str = name
-        self._md5: Optional[str] = None
-        self._sha1: Optional[str] = None
-        self._sha256: Optional[str] = None
-        self._size: Optional[int] = None
+        self._md5: str | None = None
+        self._sha1: str | None = None
+        self._sha256: str | None = None
+        self._size: int | None = None
         self.skip_hash_matching: bool = False
 
     @classmethod
@@ -68,9 +68,9 @@ class HashedFile:
         cls,
         name: str,
         f: BinaryIO,
-        write_to: Optional[BinaryIO] = None,
-        size: Optional[int] = None,
-        progress: Optional[ProgressCallback] = None,
+        write_to: BinaryIO | None = None,
+        size: int | None = None,
+        progress: ProgressCallback | None = None,
     ) -> HashedFile:
         return cls.from_concatenated_files(name, [f], write_to, size, progress)
 
@@ -79,9 +79,9 @@ class HashedFile:
         cls,
         name: str,
         fs: Iterable[BinaryIO],
-        write_to: Optional[BinaryIO] = None,
-        size: Optional[int] = None,
-        progress: Optional[ProgressCallback] = None,
+        write_to: BinaryIO | None = None,
+        size: int | None = None,
+        progress: ProgressCallback | None = None,
     ) -> HashedFile:
         md5 = hashlib.new('md5')
         sha1 = hashlib.new('sha1')
@@ -182,11 +182,11 @@ class HashedFile:
         return True
 
     @property
-    def size(self) -> Optional[int]:
+    def size(self) -> int | None:
         return self._size
 
     @property
-    def md5(self) -> Optional[str]:
+    def md5(self) -> str | None:
         return self._md5
 
     @md5.setter
@@ -199,7 +199,7 @@ class HashedFile:
         self._md5 = value
 
     @property
-    def sha1(self) -> Optional[str]:
+    def sha1(self) -> str | None:
         return self._sha1
 
     @sha1.setter
@@ -212,7 +212,7 @@ class HashedFile:
         self._sha1 = value
 
     @property
-    def sha256(self) -> Optional[str]:
+    def sha256(self) -> str | None:
         return self._sha256
 
     @sha256.setter
@@ -231,22 +231,21 @@ class WantedFile(HashedFile):
         self.alternatives: list[str] = []
         self.architecture: str = 'all'
         self.doc: bool = False
-        self._distinctive_name: Optional[bool] = None
+        self._distinctive_name: bool | None = None
         self.distinctive_size: bool = False
-        self._download: Union[None, str, dict[str, str]] = None
+        self._download: None | str | dict[str, str] = None
         self.executable: bool = False
         self.filename: str = name.split('?')[0]
         self.ignorable: bool = False
         self.install_as: str = self.filename
-        self._install_to: Optional[str] = None
+        self._install_to: str | None = None
         self.license: bool = False
-        self._look_for: Optional[set[str]] = None
+        self._look_for: set[str] | None = None
         self._provides: set[str] = set()
         self.provides_files: set[WantedFile] = set()
-        self._size: Optional[int] = None
-        self.unpack: Optional[dict[str,
-                                   Union[str, int, list[str], bool]]] = None
-        self.unsuitable: Optional[str] = None
+        self._size: int | None = None
+        self.unpack: dict[str, str | int | list[str] | bool] | None = None
+        self.unsuitable: str | None = None
 
     def apply_group_attributes(self, attributes: dict[str, Any]) -> None:
         for k, v in attributes.items():
@@ -264,11 +263,11 @@ class WantedFile(HashedFile):
         self._distinctive_name = value
 
     @property
-    def download(self) -> Union[None, str, dict[str, str]]:
+    def download(self) -> None | str | dict[str, str]:
         return self._download
 
     @download.setter
-    def download(self, value: Union[None, str, dict[str, str]]) -> None:
+    def download(self, value: None | str | dict[str, str]) -> None:
         if isinstance(value, dict):
             for mirror_list, details in value.items():
                 for k in details:
@@ -287,7 +286,7 @@ class WantedFile(HashedFile):
         self._download = value
 
     @property
-    def install_to(self) -> Optional[str]:
+    def install_to(self) -> str | None:
         if self._install_to is not None:
             return self._install_to
         if self.doc:
@@ -309,13 +308,13 @@ class WantedFile(HashedFile):
         return set([self.filename.lower(), self.install_as.lower()])
 
     @look_for.setter
-    def look_for(self, value: Union[str, Iterable[str]]) -> None:
+    def look_for(self, value: str | Iterable[str]) -> None:
         if isinstance(value, str):
             value = (value,)
         self._look_for = set(x.lower() for x in value)
 
     @property
-    def size(self) -> Optional[int]:
+    def size(self) -> int | None:
         return self._size
 
     @size.setter
@@ -433,13 +432,13 @@ class WantedFile(HashedFile):
 
 
 class PackageRelation:
-    def __init__(self, rel: Union[str, dict[str, str]]) -> None:
+    def __init__(self, rel: str | dict[str, str]) -> None:
         assert isinstance(rel, str) or isinstance(rel, dict)
         assert ',' not in rel
 
         self.package = None
-        self.version: Optional[str] = None
-        self.version_operator: Optional[str] = None
+        self.version: str | None = None
+        self.version_operator: str | None = None
         self.alternatives: list['PackageRelation'] = []
         self.contextual: dict[str, 'PackageRelation'] = {}
 
@@ -467,7 +466,7 @@ class PackageRelation:
 
                 assert self.package.strip() == self.package, repr(self.package)
 
-    def to_data(self) -> Union[str, dict[str, str]]:
+    def to_data(self) -> str | dict[str, str]:
         if self.contextual:
             data = {}
 
@@ -545,7 +544,7 @@ class FileGroup:
 
     def apply_group_attributes(
         self,
-        other: Union[WantedFile, FileGroup]
+        other: WantedFile | FileGroup
     ) -> None:
         assert isinstance(other, WantedFile) or isinstance(other, FileGroup)
 
@@ -559,7 +558,7 @@ class FileGroup:
     def to_data(
         self,
         expand: bool = True,
-        files: Optional[dict[str, WantedFile]] = None,
+        files: dict[str, WantedFile] | None = None,
         include_ignorable: bool = False,
     ) -> dict[str, Any]:
         ret: dict[str, Any] = {}
@@ -618,13 +617,13 @@ class Package:
         # Names of relative packages
         self.demo_for: set[str] = set()
         self._better_versions: set[str] = set()
-        self.expansion_for: Optional[str] = None
+        self.expansion_for: str | None = None
         self.multi_arch = None
         # use this for games with demo_for/better_version/provides
         self.mutually_exclusive: bool = False
         # expansion for a package outside of this yaml file;
         # may be another GDP package or a package not made by GDP
-        self.expansion_for_ext: Optional[str] = None
+        self.expansion_for_ext: str | None = None
 
         self.relations: dict[str, list[PackageRelation]] = dict(
             breaks=[],
@@ -638,27 +637,27 @@ class Package:
         )
 
         # The optional marketing name of this version
-        self.longname: Optional[str] = None
+        self.longname: str | None = None
 
         # This word is used to build package description
         # 'data' / 'music' / 'documentation' / 'PWAD' / 'IWAD' / 'binaries'
         self.data_type: str = 'data'
 
         # if not None, override the description completely
-        self.long_description: Optional[str] = None
+        self.long_description: str | None = None
 
         # extra blurb of text added to .deb long description
-        self.description: Optional[str] = None
+        self.description: str | None = None
 
         # first line of .deb description, or None to construct one from
         # longname
-        self.short_description: Optional[str] = None
+        self.short_description: str | None = None
 
         # This optional value will overide the game global copyright
-        self.copyright: Optional[str] = None
+        self.copyright: str | None = None
 
         # A blurb of text that is used to build debian/copyright
-        self.copyright_notice: Optional[str] = None
+        self.copyright_notice: str | None = None
 
         # Languages, list of ISO-639 codes
         self.langs: list[str] = ['en']
@@ -687,13 +686,13 @@ class Package:
         self.steam: dict[str, Any] = {}
         self.gog: dict[str, Any] = {}
         self.origin: dict[str, Any] = {}
-        self.url_misc: Optional[str] = None
+        self.url_misc: str | None = None
 
         # overide the game engine when needed
-        self.engine: Optional[str] = None
+        self.engine: str | None = None
 
         # expansion's dedicated Wiki page, appended to GameData.wikibase
-        self.wiki: Optional[str] = None
+        self.wiki: str | None = None
 
         # set of names of WantedFile instances to be installed
         self._install: set[str] = set()
@@ -706,11 +705,11 @@ class Package:
 
         # set of WantedFile instances for install, with groups expanded
         # only available after load_file_data()
-        self.install_files: Optional[set[WantedFile]] = None
+        self.install_files: set[WantedFile] | None = None
         # set of WantedFile instances for optional, with groups expanded
-        self.optional_files: Optional[set[WantedFile]] = None
+        self.optional_files: set[WantedFile] | None = None
         # set of names of WantedFile instances that indicate that we want this
-        self.activated_by_files: Optional[set[WantedFile]] = None
+        self.activated_by_files: set[WantedFile] | None = None
 
         self.version = GAME_PACKAGE_VERSION
 
@@ -719,7 +718,7 @@ class Package:
 
         # possible override for disks: tag at top level
         # e.g.: Feeble Files had 2-CD releases too
-        self.disks: Optional[int] = None
+        self.disks: int | None = None
 
         # Debian architecture(s)
         self.architecture: str = 'all'
@@ -963,7 +962,7 @@ class Package:
         self._install = set(value)
 
     @property
-    def only_file(self) -> Optional[str]:
+    def only_file(self) -> str | None:
         if len(self._install) == 1:
             return list(self._install)[0]
         else:
@@ -1023,8 +1022,8 @@ class Package:
     def to_data(
         self,
         expand: bool = True,
-        files: Optional[dict[str, WantedFile]] = None,
-        groups: Optional[dict[str, WantedFile]] = None,
+        files: dict[str, WantedFile] | None = None,
+        groups: dict[str, WantedFile] | None = None,
     ) -> dict[str, Any]:
         ret: dict[str, Any] = {}
 

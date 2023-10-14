@@ -16,7 +16,6 @@
 import argparse
 import os
 import urllib.request
-from typing import Optional
 
 from game_data_packager.command_line import (TerminalProgress)
 from game_data_packager.data import (HashedFile)
@@ -31,9 +30,9 @@ class Archive:
     filename: str
     name: str
     size: int
-    md5: Optional[str]
-    sha1: Optional[str]
-    sha256: Optional[str]
+    md5: str | None
+    sha1: str | None
+    sha256: str | None
     download: str
 
 

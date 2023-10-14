@@ -15,7 +15,7 @@ import textwrap
 import time
 import zipfile
 from types import TracebackType
-from typing import (Any, NoReturn, Optional)
+from typing import (Any, NoReturn)
 
 from .config import (read_config)
 from .data import (ProgressCallback)
@@ -32,7 +32,7 @@ class TerminalProgress(ProgressCallback):
     def __init__(
         self,
         interval: float = 0.2,
-        info: Optional[str] = None,
+        info: str | None = None,
     ) -> None:
         """Constructor.
 
@@ -46,8 +46,8 @@ class TerminalProgress(ProgressCallback):
 
     def __call__(
         self,
-        done: Optional[int] = None,
-        total: Optional[int] = None,
+        done: int | None = None,
+        total: int | None = None,
         checkpoint: bool = False
     ) -> None:
         ts = time.time()
@@ -82,9 +82,9 @@ class TerminalProgress(ProgressCallback):
 
     def __exit__(
         self,
-        _et: Optional[type[BaseException]] = None,
-        _ev: Optional[BaseException] = None,
-        _tb: Optional[TracebackType] = None
+        _et: type[BaseException] | None = None,
+        _ev: BaseException | None = None,
+        _tb: TracebackType | None = None
     ) -> None:
         self()
 
@@ -108,7 +108,7 @@ def run_command_line() -> None:
             parser: Any,
             namespace: argparse.Namespace,
             values: Any,
-            option_string: Optional[str] = None
+            option_string: str | None = None
         ) -> None:
             print(GAME_PACKAGE_VERSION)
             exit(0)
@@ -135,7 +135,7 @@ def run_command_line() -> None:
             parser: Any,
             namespace: argparse.Namespace,
             values: Any,
-            option_string: Optional[str] = None
+            option_string: str | None = None
         ) -> None:
             logging.getLogger().setLevel(logging.DEBUG)
 

@@ -14,7 +14,6 @@
 from __future__ import annotations
 
 import os
-from typing import Optional
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
@@ -35,18 +34,18 @@ class Game:
     missing_langs: set[str]
     multi_langs: set[str]
     genre: str = 'Unknown'
-    year: Optional[int] = None
-    franchise: Optional[str] = None
+    year: int | None = None
+    franchise: str | None = None
     shortname: str
     longname: str
     # free-as-in-beer
     fullfree: bool = True
     somefree: bool = False
-    url_wiki: Optional[str] = None
-    url_wikipedia: Optional[str] = None
-    url_steam: Optional[str] = None
-    url_gog: Optional[str] = None
-    url_misc: Optional[str] = None
+    url_wiki: str | None = None
+    url_wikipedia: str | None = None
+    url_steam: str | None = None
+    url_gog: str | None = None
+    url_misc: str | None = None
 
     def __init__(self, shortname: str) -> None:
         self.shortname = ''

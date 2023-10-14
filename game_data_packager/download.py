@@ -11,7 +11,7 @@ import logging
 import os
 import random
 import urllib.request
-from typing import (Optional, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 from .data import (HashedFile)
 from .paths import (ETCDIR)
@@ -35,7 +35,7 @@ class OutOfSpace(Exception):
 class Downloader:
     def __init__(
         self,
-        progress_factory: Optional[ProgressFactory] = None
+        progress_factory: ProgressFactory | None = None
     ) -> None:
         self.download_failed: set[str] = set()
 

@@ -7,14 +7,14 @@
 
 import tarfile
 import zipfile
-from typing import BinaryIO, Optional
+from typing import BinaryIO
 
 from . import (StreamUnpackable, TarUnpacker, ZipUnpacker)
 
 
 def get_makeself_offset(
     archive: str,
-    reader: Optional[BinaryIO] = None,
+    reader: BinaryIO | None = None,
 ) -> int:
     """Sniff Makeself archives, returning the offset to the embedded
     tar file, or 0 if not a makeself archive.
@@ -23,7 +23,7 @@ def get_makeself_offset(
     """
     skip: int = 0
     line_number: int = 0
-    trailer: Optional[bytes] = None
+    trailer: bytes | None = None
 
     SHEBANG = bytes('/bin/sh', 'ascii')
     HEADER_V1 = bytes('# This script was generated using Makeself 1.', 'ascii')
@@ -55,8 +55,8 @@ def get_makeself_offset(
 
 def automatic_unpacker(
     archive: str,
-    reader: Optional[BinaryIO] = None,
-) -> Optional[StreamUnpackable]:
+    reader: BinaryIO | None = None,
+) -> StreamUnpackable | None:
     if reader is None:
         is_plain_file = True
         reader = open(archive, 'rb')

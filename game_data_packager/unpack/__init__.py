@@ -18,7 +18,7 @@ import zipfile
 from abc import (ABCMeta, abstractmethod)
 from collections.abc import (Collection, Iterator)
 from types import TracebackType
-from typing import (Any, BinaryIO, Optional, Union)
+from typing import (Any, BinaryIO)
 
 
 class UnpackableEntry(metaclass=ABCMeta):
@@ -46,14 +46,14 @@ class UnpackableEntry(metaclass=ABCMeta):
         """
         return self.is_regular_file
 
-    def get_symbolic_link_target(self) -> Optional[str]:
+    def get_symbolic_link_target(self) -> str | None:
         """Target of the symbolic link, or None if this is not a
         symbolic link.
         """
         return None
 
     @property
-    def mtime(self) -> Optional[float]:
+    def mtime(self) -> float | None:
         """The last-modification time, or None if unspecified."""
         return None
 
@@ -105,7 +105,7 @@ class SimpleUnpackable(metaclass=ABCMeta):
     def extractall(
         self,
         path: str,
-        members: Optional[Collection[str]] = None,
+        members: Collection[str] | None = None,
     ) -> None:
         """Extract all or most members of this archive to path.
         members is merely a hint: extracting more members than desired
@@ -138,7 +138,7 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
     def extract(
         self,
         member: str | UnpackableEntry,
-        path: Optional[str] = None,
+        path: str | None = None,
     ) -> None:
         """Extract the given member from the archive into the given
         directory.
@@ -183,8 +183,8 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
 
     def extractall(
         self,
-        path: Optional[str],
-        members: Optional[Collection[str]] = None,
+        path: str | None,
+        members: Collection[str] | None = None,
     ) -> None:
         for entry in self:
             if entry.is_extractable:
@@ -218,9 +218,9 @@ class StreamUnpackable(SimpleUnpackable, metaclass=ABCMeta):
 
     def __exit__(
         self,
-        ex_type: Optional[type[BaseException]] = None,
-        ex_value: Optional[BaseException] = None,
-        ex_traceback: Optional[TracebackType] = None
+        ex_type: type[BaseException] | None = None,
+        ex_value: BaseException | None = None,
+        ex_traceback: TracebackType | None = None
     ) -> None:
         pass
 
@@ -231,7 +231,8 @@ class WrapperUnpacker(StreamUnpackable):
     def __init__(self) -> None:
         # TODO: It must support open(), close() and iteration, but we don't
         # currently check that
-        self._impl: Optional[Any] = None
+        # + https://github.com/python/mypy/issues/3138
+        self._impl: Any | None = None
 
     @abstractmethod
     def _wrap_entry(self, entry) -> UnpackableEntry:
@@ -246,9 +247,9 @@ class WrapperUnpacker(StreamUnpackable):
 
     def __exit__(
         self,
-        ex_type: Optional[type[BaseException]] = None,
-        ex_value: Optional[BaseException] = None,
-        ex_traceback: Optional[TracebackType] = None
+        ex_type: type[BaseException] | None = None,
+        ex_value: BaseException | None = None,
+        ex_traceback: TracebackType | None = None
     ) -> None:
         if self._impl is not None:
             self._impl.close()
@@ -292,7 +293,7 @@ class TarEntry(UnpackableEntry):
     def size(self) -> int:
         return self.impl.size
 
-    def get_symbolic_link_target(self) -> Optional[str]:
+    def get_symbolic_link_target(self) -> str | None:
         if self.impl.issym():
             return self.impl.linkname
         else:
@@ -321,7 +322,7 @@ class TarEntry(UnpackableEntry):
 class DpkgDebUnpacker(WrapperUnpacker):
     def __init__(self, path: str) -> None:
         self._path = path
-        self._fsys_process: Optional[Any] = None  # ?
+        self._fsys_process: Any | None = None  # ?
 
     def __enter__(self) -> DpkgDebUnpacker:
         self._fsys_process = subprocess.Popen(
@@ -336,9 +337,9 @@ class DpkgDebUnpacker(WrapperUnpacker):
 
     def __exit__(
         self,
-        ex_type: Optional[type[BaseException]] = None,
-        ex_value: Optional[BaseException] = None,
-        ex_traceback: Optional[TracebackType] = None
+        ex_type: type[BaseException] | None = None,
+        ex_value: BaseException | None = None,
+        ex_traceback: TracebackType | None = None
     ) -> None:
         if self._impl is not None:
             self._impl.__exit__(ex_type, ex_value, ex_traceback)
@@ -367,7 +368,7 @@ class TarUnpacker(WrapperUnpacker):
     def __init__(
         self,
         name: str,
-        reader: Optional[BinaryIO] = None,
+        reader: BinaryIO | None = None,
         compression: str = '*',
         skip: int = 0,
     ) -> None:
@@ -430,7 +431,7 @@ class ZipEntry(UnpackableEntry):
 class ZipUnpacker(WrapperUnpacker):
     def __init__(
         self,
-        file_or_name: Union[str, BinaryIO]
+        file_or_name: str | BinaryIO
     ) -> None:
         super(ZipUnpacker, self).__init__()
         if hasattr(file_or_name, 'seekable') and not file_or_name.seekable():

@@ -10,7 +10,6 @@ import re
 import subprocess
 from collections.abc import Collection
 from types import TracebackType
-from typing import Optional, Union
 
 from . import (SimpleUnpackable)
 
@@ -21,9 +20,9 @@ class InnoSetup(SimpleUnpackable):
 
     def __init__(
         self,
-        path: Union[str, bytes],
+        path: str | bytes,
         verbose: bool = False,
-        language: Optional[str] = None,
+        language: str | None = None,
     ) -> None:
         """Constructor.
 
@@ -38,9 +37,9 @@ class InnoSetup(SimpleUnpackable):
 
     def __exit__(
         self,
-        _et: Optional[type[BaseException]] = None,
-        _ev: Optional[BaseException] = None,
-        _tb: Optional[TracebackType] = None
+        _et: type[BaseException] | None = None,
+        _ev: BaseException | None = None,
+        _tb: TracebackType | None = None
     ) -> None:
         pass
 
@@ -74,7 +73,7 @@ class InnoSetup(SimpleUnpackable):
     def extractall(
         self,
         path: str,
-        members: Optional[Collection[str]] = None,
+        members: Collection[str] | None = None,
     ) -> None:
         argv = self._extactall_argv(path)
 

@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, Optional, TextIO, Union, overload)
+from typing import (Any, TextIO, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -67,26 +67,26 @@ class GameData:
         # Engine's wiki base URL, provided by engine plugin
         self.wikibase: str = ''
         # Game page on engine's wiki
-        self.wiki: Optional[str] = None
+        self.wiki: str | None = None
 
         # Wikipedia page, linked from per-engine wikis
-        self.wikipedia: Optional[str] = None
+        self.wikipedia: str | None = None
 
         # The franchise this game belongs to.
         # this is used to loosely ties various .yaml files
-        self.franchise: Optional[str] = None
+        self.franchise: str | None = None
 
         # The one-line copyright notice used to build debian/copyright
-        self.copyright: Optional[str] = None
+        self.copyright: str | None = None
 
         # A blurb of text that is used to build debian/copyright
-        self.copyright_notice: Optional[str] = None
+        self.copyright_notice: str | None = None
 
         # Tag fanmade games so they don't screw up year * size regression
         self.fanmade: bool = False
 
         # The game engine used to run the game (package name)
-        self.engine: Union[Optional[str], dict[str, str]] = None
+        self.engine: None | str | dict[str, str] = None
 
         # Game translations known to exists, but missing in 'packages:'
         # list of ISO-639 codes
@@ -94,7 +94,7 @@ class GameData:
 
         # The game genre, as seen in existing .desktop files or
         # https://en.wikipedia.org/wiki/List_of_video_game_genres
-        self.genre: Optional[str] = None
+        self.genre: str | None = None
 
         # binary package name => Package
         self.packages: dict[str, Package] = {}
@@ -103,7 +103,7 @@ class GameData:
         self.rip_cd_packages: set[Package] = set()
 
         # Number of CD the full game was sold on
-        self.disks: Optional[int] = None
+        self.disks: int | None = None
 
         self.help_text: str = ''
 
@@ -120,9 +120,9 @@ class GameData:
         self.origin: dict[str, Any] = {}
 
         # full url of online game shops
-        self.url_steam: Optional[str] = None
-        self.url_gog: Optional[str] = None
-        self.url_misc: Optional[str] = None
+        self.url_steam: str | None = None
+        self.url_gog: str | None = None
+        self.url_misc: str | None = None
 
         self.data = data
 
@@ -136,7 +136,7 @@ class GameData:
         self.compression: Compression = True
 
         # YAML filename to use, overriding normal search path
-        self.yaml_file: Optional[str] = None
+        self.yaml_file: str | None = None
 
         for k in (
             'binary_executables',
@@ -329,7 +329,7 @@ class GameData:
             def __init__(
                 self,
                 game_type: int,
-                copyright: Optional[str],
+                copyright: str | None,
                 name: str,
                 longname: str
             ) -> None:
@@ -654,7 +654,7 @@ class GameData:
 
     def _populate_files(
         self,
-        d: Optional[dict[str, Any]],
+        d: dict[str, Any] | None,
         **kwargs
     ) -> None:
         if d is None:
@@ -744,7 +744,7 @@ class GameData:
         self,
         line: str,
         alg: str,
-    ):  # -> Optional[HashedFile?]:
+    ):  # -> HashedFile? | None:
         """Parse one line from md5sums-style data."""
 
         stripped = line.strip()
@@ -827,7 +827,7 @@ class GameData:
         self,
         check: bool = ('GDP_UNINSTALLED' in os.environ),
         datadir: str = DATADIR,
-        use_vfs: Union[bool, str] = True,
+        use_vfs: bool | str = True,
     ) -> None:
         if self.loaded_file_data:
             return
@@ -1306,7 +1306,7 @@ class GameData:
     def construct_package(self, binary: str, data: dict[str, Any]) -> Package:
         return Package(binary, data)
 
-    def gog_download_name(self, package: Package) -> Optional[str]:
+    def gog_download_name(self, package: Package) -> str | None:
         if package.gog is False:
             return None
         gog = package.gog or self.gog
@@ -1318,7 +1318,7 @@ class GameData:
 def load_games(
     game: str = '*',
     datadir: str = DATADIR,
-    use_vfs: Union[bool, str] = True,
+    use_vfs: bool | str = True,
 ) -> dict[str, GameData]:
     progress = (
         game == '*' and sys.stderr.isatty()
@@ -1398,7 +1398,7 @@ def load_game(
     progress: bool,
     filename: str,
     content: str,
-    name: Optional[str] = None,
+    name: str | None = None,
     yaml_file: None = None,
 ) -> GameData:
     ...
@@ -1410,7 +1410,7 @@ def load_game(
     filename: str,
     content: None,
     *,
-    name: Optional[str] = None,
+    name: str | None = None,
     yaml_file: str,
 ) -> GameData:
     ...
@@ -1419,9 +1419,9 @@ def load_game(
 def load_game(
     progress: bool,
     filename: str,
-    content: Optional[str],
-    name: Optional[str] = None,
-    yaml_file: Optional[str] = None,
+    content: str | None,
+    name: str | None = None,
+    yaml_file: str | None = None,
 ) -> GameData:
     global __load_game_counter
     if progress:

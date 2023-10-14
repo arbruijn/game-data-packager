@@ -11,7 +11,7 @@ import os
 import shutil
 import subprocess
 from collections.abc import (Iterable)
-from typing import (Any, Optional, TYPE_CHECKING)
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask, NoPackagesPossible)
 from ..game import (GameData)
@@ -50,7 +50,7 @@ class LGeneralGameData(GameData):
 class LGeneralTask(PackagingTask):
     def prepare_packages(
         self,
-        packages: Optional[Iterable[Package]] = None,
+        packages: Iterable[Package] | None = None,
         build_demos: bool = False,
         download: bool = True,
         search: bool = True,

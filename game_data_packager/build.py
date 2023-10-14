@@ -18,7 +18,7 @@ from collections import defaultdict
 from collections.abc import (Collection, Iterable, Iterator)
 from enum import Enum
 from types import TracebackType
-from typing import (Any, BinaryIO, Optional, Union, TYPE_CHECKING)
+from typing import (Any, BinaryIO, TYPE_CHECKING)
 
 import yaml
 
@@ -174,8 +174,8 @@ class PackagingTask:
     def __init__(
         self,
         game: GameData,
-        packaging: Optional[PackagingSystem] = None,
-        builder_packaging: Optional[PackagingSystem] = None
+        packaging: PackagingSystem | None = None,
+        builder_packaging: PackagingSystem | None = None
     ) -> None:
         # A GameData object.
         self.game = game
@@ -187,7 +187,7 @@ class PackagingTask:
         self.__builder_packaging = builder_packaging
 
         # A temporary directory.
-        self.__workdir: Optional[str] = None
+        self.__workdir: str | None = None
 
         # Clean up these directories on exit.
         self._cleanup_dirs: set[str] = set()
@@ -216,7 +216,7 @@ class PackagingTask:
         self.unpack_tried: set[str] = set()
 
         # Block device from which to rip audio
-        self.cd_device: Optional[str] = None
+        self.cd_device: str | None = None
 
         # Found CD tracks
         # e.g. {
@@ -230,13 +230,13 @@ class PackagingTask:
         self.verbose: bool = False
 
         # None or an existing directory in which to save downloaded files.
-        self.save_downloads: Optional[str] = None
+        self.save_downloads: str | None = None
 
         # Factory for a progress report (or None).
         self.progress_factory: ProgressFactory
         self.progress_factory = lambda info=None: None
 
-        self._downloader: Optional[Downloader] = None
+        self._downloader: Downloader | None = None
         self.game.load_file_data()
 
         # Map from package that is not Architecture: all to dpkg architecture
@@ -264,9 +264,9 @@ class PackagingTask:
 
     def __exit__(
         self,
-        _et: Optional[type[BaseException]] = None,
-        _ev: Optional[BaseException] = None,
-        _tb: Optional[TracebackType] = None
+        _et: type[BaseException] | None = None,
+        _ev: BaseException | None = None,
+        _tb: TracebackType | None = None
     ) -> None:
         for d in self._cleanup_dirs:
             shutil.rmtree(
@@ -303,7 +303,7 @@ class PackagingTask:
         found: str,
         candidates: Iterable[HashedFile],
         path: str,
-        hashes: Optional[HashedFile] = None,
+        hashes: HashedFile | None = None,
     ) -> bool:
         logger.debug('found %s at %s', found, path)
         size = os.stat(path).st_size
@@ -570,7 +570,7 @@ class PackagingTask:
         self,
         path:
         str,
-        provider: Optional[WantedFile] = None
+        provider: WantedFile | None = None
     ) -> None:
         st = os.stat(path)
 
@@ -611,7 +611,7 @@ class PackagingTask:
 
     def fill_gaps(
         self,
-        package: Optional[Package],
+        package: Package | None,
         download: bool = False,
         log: bool = True,
         recheck: bool = False,
@@ -856,7 +856,7 @@ class PackagingTask:
         self,
         name: str,
         unpacker: StreamUnpackable,
-        provider: Optional[WantedFile] = None
+        provider: WantedFile | None = None
     ) -> None:
         if provider is None:
             try_to_unpack: Collection[str] = self.game.files
@@ -2036,7 +2036,7 @@ class PackagingTask:
         self,
         paths: Iterable[str] = (),
         search: bool = True,
-        packages: Optional[Iterable[Package]] = None,
+        packages: Iterable[Package] | None = None,
         binary_executables: bool = False
     ) -> None:
         paths = list(paths)
@@ -2443,7 +2443,7 @@ class PackagingTask:
 
     def prepare_packages(
         self,
-        packages: Optional[Iterable[Package]] = None,
+        packages: Iterable[Package] | None = None,
         build_demos: bool = False,
         download: bool = True,
         search: bool = True,
@@ -2867,7 +2867,7 @@ class PackagingTask:
 
         return packages
 
-    def locate_steam_icon(self, package: Package) -> Optional[str]:
+    def locate_steam_icon(self, package: Package) -> str | None:
         id = package.steam.get('id') or self.game.steam.get('id')
         if not id:
             return None
@@ -2884,7 +2884,7 @@ class PackagingTask:
 
     def iter_gog_paths(
         self,
-        packages: Optional[Iterable[Package]] = None
+        packages: Iterable[Package] | None = None
     ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
@@ -2925,13 +2925,13 @@ class PackagingTask:
 
     def iter_steam_paths(
         self,
-        packages: Optional[Iterable[Package]] = None
+        packages: Iterable[Package] | None = None
     ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()
 
         suffixes: set[str] = set()
-        path_or_paths: Union[None, str, list[str]]
+        path_or_paths: None | str | list[str]
         for p in packages:
             path_or_paths = p.steam.get('path')
             if path_or_paths is None:
@@ -2995,7 +2995,7 @@ class PackagingTask:
 
     def iter_origin_paths(
         self,
-        packages: Optional[Iterable[Package]] = None
+        packages: Iterable[Package] | None = None
     ) -> Iterator[str]:
         if packages is None:
             packages = self.game.packages.values()

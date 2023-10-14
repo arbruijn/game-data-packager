@@ -15,9 +15,9 @@ import tarfile
 import tempfile
 import glob
 import zipfile
-from collections.abc import Iterator
+from collections.abc import (Iterable, Iterator)
 from shutil import which
-from typing import (Any, BinaryIO, Iterable, Optional, Union, TYPE_CHECKING)
+from typing import (Any, BinaryIO, TYPE_CHECKING)
 
 import yaml
 try:
@@ -47,7 +47,7 @@ logging.basicConfig()
 logger = logging.getLogger(__name__)
 
 
-def guess_lang(string: str) -> Optional[str]:
+def guess_lang(string: str) -> str | None:
     string = string.lower()
     path = os.path.basename(string.rstrip('/'))
     if path.split('-')[-1] in ('de', 'en', 'es', 'fr', 'it', 'ja', 'pl', 'ru'):
@@ -131,7 +131,7 @@ def is_doc(file: str) -> bool:
 
 def is_dosbox(
     file: str,
-    opened: Optional[BinaryIO] = None
+    opened: BinaryIO | None = None
 ) -> bool:
     '''check if DOSBox assests are just dropped in games assets directory'''
     basename = os.path.basename(file)
@@ -175,7 +175,7 @@ class Template:
         strip_paths: Iterable[str] = ()
     ) -> None:
         self.game = game
-        self.plugin: Optional[str] = None
+        self.plugin: str | None = None
         self.strip_paths = strip_paths
         self.has_dosbox: bool = False
         self.preexisting_files = set(self.game.files.keys())
@@ -248,9 +248,9 @@ class Template:
     def reconcile_groups(
         self,
         files: Iterable[HashedFile],
-        stem: Optional[str] = None,
-        provider: Optional[WantedFile] = None,
-        package: Optional[Package] = None,
+        stem: str | None = None,
+        provider: WantedFile | None = None,
+        package: Package | None = None,
     ) -> None:
         names = set()
         remaining = set()
@@ -385,11 +385,11 @@ class Template:
     def add_file(
         self,
         path: str,
-        out_name: Optional[str] = None,
-        opened: Optional[BinaryIO] = None,
-        size: Optional[int] = None,
-        lang: Optional[str] = None,
-        parent_unpacker: Optional[StreamUnpackable] = None,
+        out_name: str | None = None,
+        opened: BinaryIO | None = None,
+        size: int | None = None,
+        lang: str | None = None,
+        parent_unpacker: StreamUnpackable | None = None,
         unpack: bool = False,
     ) -> WantedFile:
         ignorable = False
@@ -430,13 +430,13 @@ class Template:
         path: str,
         hf: HashedFile,
         *,
-        out_name: Optional[str] = None,
-        lang: Optional[str] = None,
-        parent_unpacker: Optional[StreamUnpackable] = None,
-        size: Optional[int] = None,
+        out_name: str | None = None,
+        lang: str | None = None,
+        parent_unpacker: StreamUnpackable | None = None,
+        size: int | None = None,
         unpack: bool = False,
         is_plain_file: bool = False,
-        opened: Optional[BinaryIO] = None,
+        opened: BinaryIO | None = None,
         ignorable: bool = False,
     ) -> WantedFile:
         if out_name is None:
@@ -637,9 +637,9 @@ class Template:
         self,
         destdir: str,
         lower: bool = False,
-        game: Optional[str] = None,
-        lang: Optional[str] = None,
-        group_stem: Optional[str] = None,
+        game: str | None = None,
+        lang: str | None = None,
+        group_stem: str | None = None,
     ) -> None:
         basename = os.path.basename(os.path.abspath(destdir))
 
@@ -658,7 +658,7 @@ class Template:
         steam = max(destdir.find('/SteamApps/common/'),
                     destdir.find('/steamapps/common/'))
         if steam > 0:
-            steam_dict: dict[str, Union[int, str]] = dict()
+            steam_dict: dict[str, int | str] = dict()
             steam_id = 'FIXME'
             for acf in parse_acf(destdir[:steam+11]):
                 if '/common/' + acf['installdir'] in destdir:
