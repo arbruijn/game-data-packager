@@ -18,7 +18,7 @@ from collections import defaultdict
 from collections.abc import (Collection, Iterable, Iterator)
 from enum import Enum
 from types import TracebackType
-from typing import (Any, BinaryIO, TYPE_CHECKING)
+from typing import (Any, BinaryIO, cast, TYPE_CHECKING)
 
 import yaml
 
@@ -334,6 +334,9 @@ class PackagingTask:
                     path, fd, size=size,
                     progress=self.progress_factory(info='checking %s' % path),
                 )
+        assert hashes.md5 is not None
+        assert hashes.sha1 is not None
+        assert hashes.sha256 is not None
 
         for wanted in remaining:
             if not wanted.skip_hash_matching and not hashes.matches(wanted):
@@ -354,6 +357,7 @@ class PackagingTask:
 
             # opportunistically use this same file to provide anything else
             # that has the same hashes (a duplicate file with a different name)
+
             for other_name in (
                 self.game.known_md5s.get(hashes.md5, set())
                 | self.game.known_sha1s.get(hashes.sha1, set())
@@ -375,7 +379,7 @@ class PackagingTask:
     def consider_file(
         self,
         path: str,
-        really_should_match_something,
+        really_should_match_something: bool,
         trusted: bool = False,
     ) -> None:
         if not os.path.exists(path):
@@ -428,9 +432,9 @@ class PackagingTask:
         else:
             hashes = None
 
-        for look_for, candidates in self.game.known_filenames.items():
+        for look_for, candidates_ in self.game.known_filenames.items():
             if match_path.endswith('/' + look_for):
-                candidates = [self.game.files[c] for c in candidates]
+                candidates = [self.game.files[c] for c in candidates_]
                 if candidates:
                     hashes = self.__ensure_hashes(hashes, path, size)
                     if self.use_file(
@@ -440,18 +444,22 @@ class PackagingTask:
                         return
 
         if size in self.game.known_sizes:
-            candidates = self.game.known_sizes[size]
-            if candidates:
+            candidates_size_ = self.game.known_sizes[size]
+            if candidates_size_:
                 hashes = self.__ensure_hashes(hashes, path, size)
-                candidates = [self.game.files[c] for c in candidates]
+                candidates_size = [self.game.files[c]
+                                   for c in candidates_size_]
                 if self.use_file(
-                    'file of size %d' % size, candidates, path, hashes,
+                    'file of size %d' % size, candidates_size, path, hashes,
                 ):
                     return
 
         if hashes is not None:
+            assert hashes.md5 is not None
+            assert hashes.sha1 is not None
+            assert hashes.sha256 is not None
             look_for = None
-            candidates_ = set()
+            candidates__ = set()
 
             for c in (
                 self.game.known_md5s.get(hashes.md5, set())
@@ -459,21 +467,23 @@ class PackagingTask:
                 | self.game.known_sha256s.get(hashes.sha256, set())
             ):
                 look_for = c
-                candidates_.add(self.game.files[c])
+                candidates__.add(self.game.files[c])
 
             if candidates_ and self.use_file(
                 'possible "%s"' % c,
-                candidates_, path, hashes,
+                candidates__, path, hashes,
             ):
                 return
 
             if not trusted:
-                assert hashes.md5 is not None
                 trusted = GOG.verify_checksum(path, size, hashes.md5)
 
         basename = os.path.basename(path)
         extension = os.path.splitext(basename)[1]
         if trusted:
+            assert hashes is not None
+            assert hashes.md5 is not None
+            assert hashes.sha1 is not None
             logger.warning(
                 '\n\nPlease report this unknown archive to '
                 'game-data-packager@packages.debian.org\n\n'
@@ -518,7 +528,7 @@ class PackagingTask:
                     assert stdout is not None
                     with TarUnpacker(
                         path + '//data.tar.*',
-                        reader=stdout,
+                        reader=cast(BinaryIO, stdout),  # was IO[bytes]
                         compression='',
                     ) as tar:
                         self.consider_stream(path, tar)
@@ -1404,6 +1414,7 @@ class PackagingTask:
                             wf.size = hf.size
                             wf.md5 = hf.md5
                             md5set.add(icon_name)
+                        assert hf.md5 is not None
                         self.game.known_md5s[hf.md5] = md5set
 
                     self.consider_file_or_dir(tmpdir, provider=provider)
@@ -1982,6 +1993,7 @@ class PackagingTask:
         # XXX: handle complex cases too (e.g. Inherit the Earth DE vs EN)
         status = FillResult.UNDETERMINED
         for engine_alternative in engines:
+            assert engine_alternative is not None
             for engine in reversed(engine_alternative.split('|')):
                 engine = engine.strip()
                 status |= self.look_for_engine(engine)

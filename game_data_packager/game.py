@@ -202,7 +202,7 @@ class GameData:
         # Map from WantedFile size to a set of names of WantedFile
         # instances which might be it
         # { 14604584: set(['doom2.wad_1.9']) }
-        self.known_sizes: dict[str, set[str]] = {}
+        self.known_sizes: dict[int, set[str]] = {}
 
         # Maps from md5, sha1, sha256 to a set of names of WantedFile instances
         # { '25e1459...': set(['doom2.wad_1.9']) }
