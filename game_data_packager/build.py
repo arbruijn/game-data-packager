@@ -469,7 +469,7 @@ class PackagingTask:
                 look_for = c
                 candidates__.add(self.game.files[c])
 
-            if candidates_ and self.use_file(
+            if candidates__ and self.use_file(
                 'possible "%s"' % c,
                 candidates__, path, hashes,
             ):
