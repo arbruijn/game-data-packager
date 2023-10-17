@@ -379,12 +379,15 @@ class Umod(StreamUnpackable):
         self.product: str | None = None
         self.version: str | None = None
         self.sections: list[UmodRequirement | UmodGroup] = []
-        self.requirements = {}
-        self.groups = {}
-        self.entries = {}
-        self.entry_order = []
-        self.unparsed = []
+        self.requirements: dict[str, UmodRequirement] = {}
+        self.groups: dict[str, UmodGroup] = {}
+        self.entries: dict[str, UmodEntry] = {}
+        self.entry_order: list[str] = []
+        self.unparsed: list[tuple[str, str]] = []
 
+        self.reader: BinaryIO
+        self.name: str
+        self.__close_file: bool
         self.reader, self.name, toc_offset, trailer_offset, flags, \
             checksum, self.__close_file = _open(path_or_file)
 
@@ -404,8 +407,8 @@ class Umod(StreamUnpackable):
 
         assert self.reader.tell() == trailer_offset
         manifest = self.open(self.entries['System/Manifest.ini'])
-        line = manifest.readline()
-        assert line == b'[Setup]\r\n', line
+        first_line = manifest.readline()
+        assert first_line == b'[Setup]\r\n', first_line
 
         expected_sections: dict[str, UmodRequirement | UmodGroup] = {}
 
@@ -495,7 +498,7 @@ class Umod(StreamUnpackable):
         if self.__close_file:
             self.reader.close()
 
-    def open(self, member: str | UnpackableEntry):
+    def open(self, member: str | UnpackableEntry) -> UmodEntryFile:
         """Open a binary file-like object for the given filename or UmodEntry.
         """
         if isinstance(member, str):
