@@ -69,16 +69,16 @@ else:
 
 
 @overload
-def expand(path: str, **kwargs: str) -> str:
+def expand(path: str, **kwargs: str | None) -> str:
     ...
 
 
 @overload
-def expand(path: None, **kwargs: str) -> None:
+def expand(path: None, **kwargs: str | None) -> None:
     ...
 
 
-def expand(path: str | None, **kwargs: str) -> str | None:
+def expand(path: str | None, **kwargs: str | None) -> str | None:
     if path is None:
         return None
 
@@ -379,8 +379,8 @@ class Launcher:
     def set_id(self) -> None:
         pass
 
-    def expand(self, path: str, **kwargs: str) -> str:
-        expand_tokens = {}
+    def expand(self, path: str, **kwargs: str | None) -> str:
+        expand_tokens: dict[str, str | None] = {}
         expand_tokens.update(self.expand_tokens)
         expand_tokens.update(kwargs)
         return expand(path, **expand_tokens)
