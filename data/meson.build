@@ -245,6 +245,7 @@ supported_games = [
   'trinity',
   'troll',
   'ttd',
+  'ttf-mscorefonts-installer',
   'tucker',
   'tyrian',
   'ultima4',

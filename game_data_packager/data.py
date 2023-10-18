@@ -809,7 +809,7 @@ class Package:
 
         assert self.component in ('main', 'contrib', 'non-free', 'local'), self
         assert self.component == 'local' or 'license' in data, self
-        assert self.section in ('games', 'doc'), 'unsupported'
+        assert self.section in ('games', 'doc', 'fonts'), 'unsupported'
         assert type(self.langs) is list
         assert type(self.mutually_exclusive) is bool
 
