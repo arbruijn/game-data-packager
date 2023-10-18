@@ -92,16 +92,6 @@ foreach package : ['descent2-demo-data']
   )
 endforeach
 
-foreach package : ['doom-common']
-  configure_file(
-    copy : true,
-    input : 'data' / package + '.preinst.in',
-    output : package + '.preinst.in',
-    install : true,
-    install_dir : pkgdatadir,
-  )
-endforeach
-
 subdir('data')
 subdir('doc')
 subdir('game_data_packager')

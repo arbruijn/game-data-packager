@@ -23,7 +23,7 @@ indent_size = 2
 [{*.yaml,*.yaml.in,*.yml,doc/tags.txt}]
 indent_size = 2
 
-[data/doom-common.preinst.in]
+[debian/doom-common.preinst.in]
 indent_style = tab
 
 [{debian/changelog,debian/*.NEWS}]
