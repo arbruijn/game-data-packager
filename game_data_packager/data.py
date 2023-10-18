@@ -166,13 +166,13 @@ class HashedFile:
                     '  sha1:   %s\n'
                     '  sha256: %s\n'
                 ) % (
-                    self.size,
                     self.name,
+                    self.size,
                     self.md5,
                     self.sha1,
                     self.sha256,
-                    other.size,
                     other.name,
+                    other.size,
                     other.md5,
                     other.sha1,
                     other.sha256,
