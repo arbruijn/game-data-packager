@@ -71,7 +71,8 @@ class IniEditor:
             line = line.rstrip('\r\n')
 
             if line.startswith('[') and line.endswith(']'):
-                self.__end_section()
+                if self.__section is not None:
+                    self.__end_section()
                 self.__section = line[1:-1]
 
             self.__section_lines.append(line)
@@ -198,13 +199,16 @@ class FullLauncher(Launcher):
             self.id = override_id
 
     def exec_game(self, _unused: Any = None) -> None:
-        if self.id == 'ut99':
+        if self.id == 'ut99' or self.id == 'ut2004':
             dest = os.path.join(self.dot_directory, 'System64')
 
             with suppress(FileExistsError):
                 os.symlink('System', dest)
 
-            if self.expand_tokens['UT99System'] == 'System64':
+            if (
+                  self.id == 'ut2004' or
+                  self.expand_tokens['UT99System'] == 'System64'
+               ):
                 libdirs = [
                     '/usr/lib/x86_64-linux-gnu',
                     '/usr/lib64',
@@ -222,21 +226,30 @@ class FullLauncher(Launcher):
                 exist_ok=True,
             )
 
-            for d in libdirs:
-                f = os.path.join(d, 'libmpg123.so.0')
+            if self.id == 'ut99':
+                symlinks = {'libmpg123.so.0': 'libmpg123.so.0'}
+            elif self.id == 'ut2004':
+                symlinks = {
+                    'libSDL-1.2.so.0': 'libSDL-1.2.so.0',
+                    'libopenal.so.1': 'openal.so',
+                }
 
-                if os.path.exists(f):
-                    dest = os.path.join(
-                        self.dot_directory,
-                        'System',
-                        'libmpg123.so',
-                    )
+            for symlink_src, symlink_dst in symlinks.items():
+                for d in libdirs:
+                    f = os.path.join(d, symlink_src)
 
-                    with suppress(FileNotFoundError):
-                        os.remove(dest)
+                    if os.path.exists(f):
+                        dest = os.path.join(
+                            self.dot_directory,
+                            'System',
+                            symlink_dst,
+                        )
 
-                    os.symlink(f, dest)
-                    break
+                        with suppress(FileNotFoundError):
+                            os.remove(dest)
+
+                        os.symlink(f, dest)
+                        break
 
         # Edit before copying, so that we can detect whether this is
         # the first run or not
@@ -262,7 +275,10 @@ class FullLauncher(Launcher):
                     os.remove(target)
 
                 for base in self.base_directories:
-                    source = os.path.join(base, ini)
+                    if ini == "System/UT2004.ini":
+                        source = os.path.join(base, "System/Default.ini")
+                    else:
+                        source = os.path.join(base, ini)
 
                     if os.path.exists(source):
                         try:

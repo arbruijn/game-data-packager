@@ -18,6 +18,7 @@ usr/share/games/game-data-packager-runtime/launch-serious-sam-tfe.json
 usr/share/games/game-data-packager-runtime/launch-serious-sam-tse.json
 usr/share/games/game-data-packager-runtime/launch-unreal-gold.json
 usr/share/games/game-data-packager-runtime/launch-unreal.json
+usr/share/games/game-data-packager-runtime/launch-ut2004.json
 usr/share/games/game-data-packager-runtime/launch-ut99.json
 usr/share/games/game-data-packager-runtime/launch-wolfded.json
 usr/share/games/game-data-packager-runtime/launch-wolfmp.json
@@ -25,6 +26,7 @@ usr/share/games/game-data-packager-runtime/launch-wolfsp.json
 usr/share/games/game-data-packager-runtime/missing-data.txt
 usr/share/games/game-data-packager-runtime/unreal-gold.desktop
 usr/share/games/game-data-packager-runtime/unreal.desktop
+usr/share/games/game-data-packager-runtime/ut2004.desktop
 usr/share/games/game-data-packager-runtime/ut99.desktop
 usr/share/man/man6/doom2-masterlevels.6
 usr/share/pixmaps/doom2-masterlevels.png

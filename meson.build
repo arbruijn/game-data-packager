@@ -180,6 +180,7 @@ endforeach
 foreach game : [
   'unreal',
   'unreal-gold',
+  'ut2004',
   'ut99',
 ]
   custom_target(
@@ -218,6 +219,7 @@ foreach exe : [
   'serious-sam-tse',
   'unreal',
   'unreal-gold',
+  'ut2004',
   'ut99',
   'wolfded',
   'wolfmp',

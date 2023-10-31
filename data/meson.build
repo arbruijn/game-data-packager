@@ -252,6 +252,7 @@ supported_games = [
   'ultima7',
   'unreal',
   'urban-runner',
+  'ut2004',
   'ut99',
   'waxworks',
   'ween',

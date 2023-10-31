@@ -36,6 +36,9 @@ class UnrealTask(PackagingTask):
         elif package.name == 'ut99-data':
             with TemporaryUmask(0o022):
                 self.__convert_logo(destdir, package, 'ut99.png')
+        elif package.name == 'ut2004-data':
+            with TemporaryUmask(0o022):
+                self.__convert_logo(destdir, package, 'ut2004.png')
 
         if package.name in ('unreal-gold', 'unreal-classic', 'ut99-data'):
             with TemporaryUmask(0o022):

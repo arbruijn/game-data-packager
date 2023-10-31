@@ -10,7 +10,6 @@ from __future__ import annotations
 import logging
 import os
 import subprocess
-import sys
 import time
 from collections.abc import (Iterable)
 from typing import (TYPE_CHECKING)
@@ -340,7 +339,7 @@ class RpmPackaging(PackagingSystem):
         )
 
     def get_libdir(self) -> str:
-        if sys.maxsize > 2**32:
+        if os.uname().machine == 'x86_64':
             return 'lib64'
         else:
             return 'lib'

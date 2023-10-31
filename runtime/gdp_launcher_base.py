@@ -204,6 +204,7 @@ class Launcher:
         self.game = self.data.get('game', self.id)
         self.package = self.data.get('package', self.id)
         self.binary_only = self.data.get('binary_only', False)
+        self.cdkey = self.data.get('cdkey', None)
         logger.debug('Binary-only: %r', self.binary_only)
         self.required_files = force_list(self.data['required_files'])
         logger.debug('Checked files: %r', sorted(self.required_files))
@@ -471,6 +472,11 @@ class Launcher:
         )
         sys.exit(1)
 
+    def run_enter_cdkey(self, cd_key_file: str) -> None:
+        self.run_error(
+            'Please paste your CDKEY into file %s' % cd_key_file,
+        )
+
     def exec_game(self, _unused: Any = None) -> None:
         self.exit_status = os.EX_UNAVAILABLE
 
@@ -574,6 +580,17 @@ class Launcher:
                     if not os.path.exists(f):
                         logger.info('Removing dangling symlink %s', f)
                         os.remove(f)
+
+        if self.cdkey is not None:
+            cd_key_file = os.path.join(
+                    self.dot_directory,
+                    self.cdkey,
+                )
+            if not os.path.exists(cd_key_file):
+                self.exit_status = os.EX_NOPERM
+                self.run_enter_cdkey(cd_key_file)
+                sys.exit(self.exit_status)
+                raise AssertionError('not reached')
 
         if self.working_directory is not None:
             os.chdir(self.working_directory)

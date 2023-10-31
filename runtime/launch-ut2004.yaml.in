@@ -1,0 +1,43 @@
+---
+binary_only: true
+cdkey: System/cdkey
+required_files:
+  - System/ut2004-bin
+  - System/Core.u
+  - System/Default.ini
+  - Maps/Entry.ut2
+base_directories:
+  - $prefix/lib/ut2004
+  - $assets/ut2004
+dot_directory: ~/.ut2004
+working_directory: ~/.ut2004/System
+argv: ["~/.ut2004/System/ut2004-bin"]
+symlink_into_dot_directory:
+  - Animations
+  - ForceFeedback
+  - Help
+  - KarmaData
+  - Maps
+  - Music
+  - Sounds
+  - Speech
+  - StaticMeshes
+  - System
+  - Textures
+  - Web
+copy_into_dot_directory:
+  - "System/*.ini"
+edit_unreal_ini:
+  System/UT2004.ini:
+    once:
+      - section: Engine.Engine
+        replace_key:
+          RenderDevice: OpenGLDrv.OpenGLRenderDevice
+          ViewportManager: SDLDrv.SDLClient
+      - section: IpDrv.MasterServerLink
+        delete_matched:
+          - "MasterServerList=(Address=\"ut2004master1.epicgames.com\",Port=28902)"
+          - "MasterServerList=(Address=\"ut2004master2.epicgames.com\",Port=28902)"
+        append_unique:
+          - MasterServerList=(Address="utmaster.openspy.net",Port=28902)
+
