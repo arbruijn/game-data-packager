@@ -227,7 +227,7 @@ class FullLauncher(Launcher):
             )
 
             if self.id == 'ut99':
-                symlinks = {'libmpg123.so.0': 'libmpg123.so.0'}
+                symlinks = {'libmpg123.so.0': 'libmpg123.so'}
             elif self.id == 'ut2004':
                 symlinks = {
                     'libSDL-1.2.so.0': 'libSDL-1.2.so.0',
