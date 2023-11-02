@@ -12,7 +12,7 @@ import importlib
 import os
 import string
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (TYPE_CHECKING, overload)
+from typing import (TypedDict, TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
@@ -488,6 +488,20 @@ class NoPackaging(PackagingSystem):
             return '%s (%s %s)' % (package, pr.version_operator, pr.version)
 
         return package
+
+
+class PackagingTaskArgs(TypedDict):
+    '''
+    TODO:
+     use this to annotate "construct_task() once Python 3.12 is the baseline
+     https://peps.python.org/pep-0692/
+
+    +from typing import Unpack
+    -def construct_task(self, **kwargs) -> PackagingTask:
+    +def construct_task(self, **kwargs: Unpack[PackagingTaskArgs]) ...
+    '''
+    packaging: PackagingSystem | None
+    builder_packaging: PackagingSystem | None
 
 
 def get_packaging_system(

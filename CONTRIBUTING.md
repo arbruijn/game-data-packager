@@ -22,6 +22,9 @@ After Ubuntu 24.04 is released, we can start using Python 3.11 features:
 
 * `Self` type: <https://realpython.com/python-type-self/>
 
+After the baseline is Python >=3.12 is the baseline we can annotate **kwargs
+with `Unpack` + `TypedDict`: <https://peps.python.org/pep-0692/>
+
 ## Checking typing annotations
 
     sudo apt install python3-typeshed
