@@ -99,9 +99,9 @@ class Doom3Task(PackagingTask):
         with ZipFile(zips[0]) as zObject:
             zObject.extractall(path=unpackdir)
 
-        expect_dir = list(glob.glob(os.path.join(unpackdir, '*')))
-        assert len(expect_dir) == 1, expect_dir
-        expect_dir = os.path.basename(expect_dir[0])
+        expect_dir_list = list(glob.glob(os.path.join(unpackdir, '*')))
+        assert len(expect_dir_list) == 1, expect_dir_list
+        expect_dir = os.path.basename(expect_dir_list[0])
 
         sourcedir = os.path.join(unpackdir, expect_dir)
         builddir = os.path.join(unpackdir, expect_dir, 'build')
