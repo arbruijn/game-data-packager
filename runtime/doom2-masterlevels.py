@@ -276,8 +276,10 @@ class Launcher(Gtk.Application):
             css_provider.load_from_string(
                 "label.smaller_row { margin-top: -5pt; margin-bottom: -2pt; }",
             )
+        default_display = Gdk.Display.get_default()
+        assert default_display is not None
         Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), css_provider,
+            default_display, css_provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
         )
 
