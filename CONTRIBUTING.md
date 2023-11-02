@@ -21,6 +21,7 @@ Please follow [PEP8](https://www.python.org/dev/peps/pep-0008/) for new code.
 After Ubuntu 24.04 is released, we can start using Python 3.11 features:
 
 * `Self` type: <https://realpython.com/python-type-self/>
+* `TypedDict`: make items as optional <https://peps.python.org/pep-0655/>
 
 After the baseline is Python >=3.12 is the baseline we can annotate **kwargs
 with `Unpack` + `TypedDict`: <https://peps.python.org/pep-0692/>
