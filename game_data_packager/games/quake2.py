@@ -18,6 +18,7 @@ from ..build import (FillResult, PackagingTask)
 from ..game import (GameData)
 
 if TYPE_CHECKING:
+    from ..data import (Package)
     from ..packaging import (PerPackageState)
 
 logger = logging.getLogger(__name__)
@@ -31,12 +32,13 @@ class Quake2GameData(GameData):
 class Quake2Task(PackagingTask):
     def fill_gaps(
         self,
-        package,
+        package: Package | None,
         download: bool = False,
         log: bool = True,
         recheck: bool = False,
         requested: bool = False,
     ) -> FillResult:
+        assert package is not None
         if package.name in (
             'quake2-reckoning-data',
             'quake2-groundzero-data',
