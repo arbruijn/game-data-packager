@@ -14,9 +14,17 @@ packages:
     install:
       - assets
       - assets shared
+      - LEVEL0.002
+      - LEVEL0.011
+      - LEVEL1.005
+      - LEVEL1.009
+      - LEVEL1.011
+      - LEVEL1.015
+      - LEVEL1.017
     doc:
       - documentation
       - licenses
+
   jazz-jackrabbit-hh95-data:
     longname: "Jazz Jackrabbit Holiday Hare '95"
     gog:
@@ -70,6 +78,42 @@ files:
       - documentation hh95
       - licenses hh95
       - licenses hh95 opt
+
+  LEVEL0.002:
+    alternatives:
+    - LEVEL0.002?2.0hf
+    - LEVEL0.002?2.0_csv2
+
+  LEVEL0.011:
+    alternatives:
+    - LEVEL0.011?2.0hf
+    - LEVEL0.011?2.0_csv2
+
+  LEVEL1.005:
+    alternatives:
+    - LEVEL1.005?2.0hf
+    - LEVEL1.005?2.0_csv2
+
+  LEVEL1.009:
+    alternatives:
+    - LEVEL1.009?2.0hf
+    - LEVEL1.009?2.0_csv2
+
+  LEVEL1.011:
+    alternatives:
+    - LEVEL1.011?2.0hf
+    - LEVEL1.011?2.0_csv2
+
+  LEVEL1.015:
+    alternatives:
+    - LEVEL1.015?2.0hf
+    - LEVEL1.015?2.0_csv2
+
+  LEVEL1.017:
+    alternatives:
+    - LEVEL1.017?2.0hf
+    - LEVEL1.017?2.0_csv2
+
 
 groups:
   archives:
