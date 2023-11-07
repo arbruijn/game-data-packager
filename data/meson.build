@@ -238,6 +238,7 @@ supported_games = [
   'tentacle',
   'theme-hospital',
   'toltecs',
+  'tombraider1',
   'tony',
   'toonstruck',
   'torin',
