@@ -714,7 +714,7 @@ class GameData:
         self,
         parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs
+        **kwargs: Any
     ) -> argparse.ArgumentParser:
         aliases = self.aliases
 

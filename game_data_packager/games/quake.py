@@ -63,7 +63,7 @@ class QuakeGameData(GameData):
         self,
         parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs,
+        **kwargs: Any,
     ) -> argparse.ArgumentParser:
         parser = super(QuakeGameData, self).add_parser(
             parsers, base_parser, conflict_handler='resolve',

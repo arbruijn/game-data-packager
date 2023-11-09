@@ -22,7 +22,7 @@ class ROTTGameData(GameData):
         self,
         parsers: argparse._SubParsersAction[Any],
         base_parser: argparse.ArgumentParser,
-        **kwargs,
+        **kwargs: Any,
     ) -> argparse.ArgumentParser:
         parser = super(ROTTGameData, self).add_parser(parsers, base_parser)
         parser.add_argument(
