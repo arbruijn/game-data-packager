@@ -12,7 +12,7 @@ import io
 import yaml
 from collections.abc import (Iterable)
 from types import TracebackType
-from typing import (Any, BinaryIO, Protocol)
+from typing import (Any, BinaryIO, Literal, Protocol)
 
 from .version import (GAME_PACKAGE_VERSION)
 
@@ -684,7 +684,7 @@ class Package:
 
         # online stores metadata
         self.steam: dict[str, Any] = {}
-        self.gog: dict[str, Any] = {}
+        self.gog: dict[str, Any] | Literal[False] = {}
         self.origin: dict[str, Any] = {}
         self.url_misc: str | None = None
 
