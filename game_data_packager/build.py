@@ -1105,7 +1105,7 @@ class PackagingTask:
             sizes: dict[str, int] = dict()
             for provider_name in providers:
                 sizes[provider_name] = self.game.files[provider_name].size or 0
-            providers = sorted(sizes, key=sizes.get)
+            providers = sorted(sizes, key=sizes.__getitem__)
 
         for provider_name in providers:
             provider = self.game.files[provider_name]
