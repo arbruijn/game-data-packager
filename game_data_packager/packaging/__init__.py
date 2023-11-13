@@ -60,8 +60,8 @@ class PackagingSystem(metaclass=ABCMeta):
     DOCDIR = '$datadir/doc'
     LICENSEDIR = '$datadir/doc'
     PREFIX = '/usr'
-    CHECK_CMD: str | None = None
-    INSTALL_CMD: list[str] | None = None
+    CHECK_CMD: str
+    INSTALL_CMD: list[str]
 
     # Generic tools needed to build packages
     BUILD_DEP: set[str] = set()

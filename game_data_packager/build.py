@@ -2179,8 +2179,10 @@ class PackagingTask:
         for package in packages:
             icon_name = self.get_extra_icon_name(package)
             wf = self.game.files[icon_name]
+            assert package.optional_files is not None
             package.optional_files.add(wf)
         if hf is not None:
+            assert hf.md5
             md5set = self.game.known_md5s.get(hf.md5, set())
             for icon_name in self.extra_icon_possible_name:
                 wf = self.game.files[icon_name]
@@ -2366,6 +2368,7 @@ class PackagingTask:
         engines = set()
 
         for engine_alt in engines_alt:
+            assert engine_alt is not None
             for engine in reversed(engine_alt.split('|')):
                 engine = engine.split('(')[0].strip()
                 if self.packaging.is_installed(engine):
@@ -3135,6 +3138,7 @@ class PackagingTask:
             if len(package.demo_for) > 0:
                 icon = next(iter(package.demo_for))
             elif len(package.relations['provides']) > 0:
+                assert package.relations['provides'][0].package
                 icon = package.relations['provides'][0].package
 
         if icon.endswith('-data'):

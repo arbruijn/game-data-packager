@@ -135,7 +135,6 @@ def run_gog_meta_mode(
     packaging = get_native_packaging_system()
     if not which('lgogdownloader') or not which('innoextract'):
         logger.error("You need to install lgogdownloader & innoextract first")
-        assert packaging.INSTALL_CMD is not None
         logger.error(
             "$ su -c '%s lgogdownloader innoextract'"
             % ' '.join(packaging.INSTALL_CMD)
