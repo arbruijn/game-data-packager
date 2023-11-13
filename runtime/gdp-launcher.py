@@ -395,6 +395,7 @@ class FullLauncher(Launcher):
             sys.exit(0)
 
         self.argv.append(self.data.get("languages").get('arg'))
+        assert selected_language
         self.argv.append(selected_language)
 
     def write_confirm_binary_only_stamp(self) -> None:
