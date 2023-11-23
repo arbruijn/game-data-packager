@@ -261,7 +261,7 @@ class WrapperUnpacker(StreamUnpackable):
         for entry in self._impl:
             yield self._wrap_entry(entry)
 
-    def open(self, entry):
+    def open(self, entry: Any) -> BinaryIO:
         assert self._impl is not None, 'unpacker context not entered'
         assert self._is_entry(entry)
         return self._impl.open(entry.impl)
@@ -353,7 +353,7 @@ class DpkgDebUnpacker(WrapperUnpacker):
     def format(self) -> str:
         return 'deb'
 
-    def open(self, entry):
+    def open(self, entry: Any) -> BinaryIO:
         assert isinstance(entry, TarEntry)
         return self._impl.extractfile(entry.impl)
 
