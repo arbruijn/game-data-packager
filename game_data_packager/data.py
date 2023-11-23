@@ -1028,7 +1028,7 @@ class Package:
         self,
         expand: bool = True,
         files: dict[str, WantedFile] | None = None,
-        groups: dict[str, WantedFile] | None = None,
+        groups: dict[str, FileGroup] | None = None,
     ) -> dict[str, Any]:
         ret: dict[str, Any] = {}
 
@@ -1105,17 +1105,18 @@ class Package:
             docs = set()
 
             if expand and self.optional_files is not None:
-                for f in self.optional_files:
-                    if f.license:
-                        licenses.add(f.name)
+                for of in self.optional_files:
+                    if of.license:
+                        licenses.add(of.name)
 
-                    if f.doc:
-                        docs.add(f.name)
+                    if of.doc:
+                        docs.add(of.name)
 
-                    if not f.doc and not f.license:
-                        optional.add(f.name)
+                    if not of.doc and not of.license:
+                        optional.add(of.name)
 
             elif files is not None and groups is not None:
+                f: WantedFile | FileGroup | None
                 for name in self.optional:
                     if name in groups:
                         f = groups[name]
