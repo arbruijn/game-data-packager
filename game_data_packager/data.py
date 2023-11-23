@@ -533,6 +533,11 @@ class FileGroup:
         'license',
         'unsuitable',
     )
+    # WIP, mypy won't understand the 'setattr()'
+    doc: bool
+    ignorable: bool
+    install_to: str
+    license: bool
 
     def __init__(self, name: str) -> None:
         self.name = name
