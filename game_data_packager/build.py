@@ -1213,8 +1213,8 @@ class PackagingTask:
 
                     rf = open(found_name, 'rb')
                     contents = rf.read()
-                    wf = open(tmp, 'wb')
-                    wf.write(contents.replace(b'\r\n', b'\n'))
+                    wd = open(tmp, 'wb')
+                    wd.write(contents.replace(b'\r\n', b'\n'))
 
                     orig_time = os.stat(found_name).st_mtime
                     os.utime(tmp, (orig_time, orig_time))
@@ -1408,13 +1408,13 @@ class PackagingTask:
                         wf.size = hf.size
                         wf.md5 = hf.md5
 
+                        assert hf.md5 is not None
                         md5set = self.game.known_md5s.get(hf.md5, set())
                         for icon_name in self.extra_icon_possible_name:
                             wf = self.game.files[icon_name]
                             wf.size = hf.size
                             wf.md5 = hf.md5
                             md5set.add(icon_name)
-                        assert hf.md5 is not None
                         self.game.known_md5s[hf.md5] = md5set
 
                     self.consider_file_or_dir(tmpdir, provider=provider)
