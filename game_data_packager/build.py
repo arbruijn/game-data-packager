@@ -301,7 +301,7 @@ class PackagingTask:
     def use_file(
         self,
         found: str,
-        candidates: Iterable[HashedFile],
+        candidates: Iterable[WantedFile],
         path: str,
         hashes: HashedFile | None = None,
     ) -> bool:
