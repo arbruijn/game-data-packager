@@ -72,7 +72,7 @@ class TemporaryUmask:
             os.umask(saved_mask)
 
 
-def load_yaml(stream: TextIO) -> Any:
+def load_yaml(stream: TextIO | str) -> Any:
     return yaml.load(stream, Loader=SafeLoader)
 
 
