@@ -40,6 +40,7 @@ from .util import (
 
 if TYPE_CHECKING:
     import argparse
+    import io
     from .data import (FileGroup, Package)
     from .unpack import (StreamUnpackable)
 
@@ -145,6 +146,7 @@ def is_dosbox(
     if basename not in ('AUTHORS.txt', 'README.txt'):
         return False
 
+    txt: BinaryIO | io.BufferedReader
     if opened is None:
         txt = open(file, 'rb')
     else:
@@ -732,7 +734,7 @@ class Template:
         if self.plugin != 'scummvm_common':
             package.install_to = '$assets/' + game
 
-        self.reconcile_groups(contents, group_stem, package)
+        self.reconcile_groups(contents, group_stem, package=package)
 
     def add_one_gog_sh(self, archive: str) -> None:
         self.add_archive(archive, unpack=True)
