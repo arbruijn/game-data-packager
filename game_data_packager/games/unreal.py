@@ -16,6 +16,7 @@ from ..game import (GameData)
 from ..util import (TemporaryUmask, mkdir_p)
 
 if TYPE_CHECKING:
+    from ..data import (Package)
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
@@ -44,7 +45,7 @@ class UnrealTask(PackagingTask):
             with TemporaryUmask(0o022):
                 self.__add_manifest(package, destdir)
 
-    def __add_manifest(self, package, destdir: str) -> None:
+    def __add_manifest(self, package: Package, destdir: str) -> None:
         # A real Manifest.ini is much larger than this, but this is
         # enough to identify the version.
 
@@ -100,7 +101,7 @@ class UnrealTask(PackagingTask):
     def __convert_logo(
         self,
         destdir: str,
-        package,
+        package: Package,
         logo_name: str,
     ) -> None:
         source_logo = os.path.join(
