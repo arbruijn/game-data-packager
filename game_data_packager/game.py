@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, TextIO, Unpack, overload)
+from typing import (Any, TextIO, Unpack, cast, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -655,7 +655,7 @@ class GameData:
     def _populate_files(
         self,
         d: dict[str, Any] | None,
-        **kwargs
+        **kwargs: Any
     ) -> None:
         if d is None:
             return
@@ -738,7 +738,7 @@ class GameData:
         )
 
         self.argument_parser = parser
-        return parser
+        return cast(argparse.ArgumentParser, parser)
 
     def _add_hash(
         self,
