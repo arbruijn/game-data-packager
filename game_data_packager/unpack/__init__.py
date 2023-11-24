@@ -235,7 +235,7 @@ class WrapperUnpacker(StreamUnpackable):
         self._impl: Any | None = None
 
     @abstractmethod
-    def _wrap_entry(self, entry) -> UnpackableEntry:
+    def _wrap_entry(self, entry: Any) -> UnpackableEntry:
         raise NotImplementedError
 
     @abstractmethod
@@ -264,7 +264,9 @@ class WrapperUnpacker(StreamUnpackable):
     def open(self, entry: Any) -> BinaryIO:
         assert self._impl is not None, 'unpacker context not entered'
         assert self._is_entry(entry)
-        return self._impl.open(entry.impl)
+        contents = self._impl.open(entry.impl)
+        assert contents is not None
+        return contents
 
 
 class TarEntry(UnpackableEntry):
