@@ -11,7 +11,7 @@ import os
 import shutil
 import subprocess
 from collections.abc import (Iterable)
-from typing import (Any, TYPE_CHECKING)
+from typing import (Any, Unpack, TYPE_CHECKING)
 
 from ..build import (PackagingTask, NoPackagesPossible)
 from ..game import (GameData)
@@ -20,7 +20,7 @@ from ..util import (mkdir_p)
 if TYPE_CHECKING:
     import argparse
     from ..data import (Package)
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,10 @@ class LGeneralGameData(GameData):
         )
         return parser
 
-    def construct_task(self, **kwargs) -> LGeneralTask:
+    def construct_task(
+        self,
+        **kwargs: Unpack[PackagingTaskArgs]
+    ) -> LGeneralTask:
         return LGeneralTask(self, **kwargs)
 
 

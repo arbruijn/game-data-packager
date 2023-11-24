@@ -9,20 +9,23 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import (TYPE_CHECKING)
+from typing import (Unpack, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
 from ..util import (check_call)
 
 if TYPE_CHECKING:
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
 
 class MorrowindGameData(GameData):
-    def construct_task(self, **kwargs) -> MorrowindTask:
+    def construct_task(
+        self,
+        **kwargs: Unpack[PackagingTaskArgs]
+    ) -> MorrowindTask:
         return MorrowindTask(self, **kwargs)
 
 

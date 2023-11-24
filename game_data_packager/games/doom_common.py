@@ -11,7 +11,7 @@ import configparser
 import logging
 import os
 import subprocess
-from typing import (Any, TYPE_CHECKING)
+from typing import (Any, Unpack, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -20,7 +20,7 @@ from ..paths import (DATADIR, ICONS)
 from ..util import (copy_with_substitutions, mkdir_p)
 
 if TYPE_CHECKING:
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +89,7 @@ class DoomGameData(GameData):
     ) -> DoomPackage:
         return DoomPackage(binary, data)
 
-    def construct_task(self, **kwargs) -> DoomTask:
+    def construct_task(self, **kwargs: Unpack[PackagingTaskArgs]) -> DoomTask:
         return DoomTask(self, **kwargs)
 
 

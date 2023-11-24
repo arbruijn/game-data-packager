@@ -12,7 +12,7 @@ from __future__ import annotations
 import configparser
 import logging
 import os
-from typing import (Any, TYPE_CHECKING)
+from typing import (Any, Unpack, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -20,7 +20,7 @@ from ..game import (GameData)
 from ..util import (mkdir_p)
 
 if TYPE_CHECKING:
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,10 @@ class DosboxGameData(GameData):
     ) -> DosboxPackage:
         return DosboxPackage(binary, data)
 
-    def construct_task(self, **kwargs) -> DosboxTask:
+    def construct_task(
+        self,
+        **kwargs: Unpack[PackagingTaskArgs]
+    ) -> DosboxTask:
         return DosboxTask(self, **kwargs)
 
 

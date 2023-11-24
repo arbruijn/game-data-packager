@@ -12,7 +12,7 @@ import logging
 import os
 import subprocess
 from collections.abc import (Iterable, Iterator)
-from typing import (Any, TYPE_CHECKING)
+from typing import (Any, Unpack, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -23,7 +23,7 @@ from ..util import (mkdir_p)
 logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 
 def install_data(from_: str, to: str) -> None:
@@ -67,7 +67,10 @@ class ScummvmGameData(GameData):
         assert isinstance(package, ScummvmPackage), package
         package.gameid = d.get('gameid')
 
-    def construct_task(self, **kwargs) -> ScummvmTask:
+    def construct_task(
+        self,
+        **kwargs: Unpack[PackagingTaskArgs]
+    ) -> ScummvmTask:
         return ScummvmTask(self, **kwargs)
 
 

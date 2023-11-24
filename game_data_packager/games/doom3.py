@@ -12,7 +12,7 @@ import glob
 import logging
 import os
 import subprocess
-from typing import (TYPE_CHECKING)
+from typing import (Unpack, TYPE_CHECKING)
 from zipfile import ZipFile
 
 from ..build import (FillResult, PackagingTask)
@@ -22,13 +22,13 @@ from ..util import (mkdir_p)
 
 if TYPE_CHECKING:
     from ..data import (Package)
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
 
 class Doom3GameData(GameData):
-    def construct_task(self, **kwargs) -> Doom3Task:
+    def construct_task(self, **kwargs: Unpack[PackagingTaskArgs]) -> Doom3Task:
         return Doom3Task(self, **kwargs)
 
 

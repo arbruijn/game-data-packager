@@ -19,11 +19,11 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, TextIO, overload)
+from typing import (Any, TextIO, Unpack, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
-from .packaging import (Compression, NoPackaging)
+from .packaging import (Compression, NoPackaging, PackagingTaskArgs)
 from .paths import (DATADIR)
 from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
@@ -1299,7 +1299,10 @@ class GameData:
                 for x in self.iter_groups(group.group_members):
                     yield x
 
-    def construct_task(self, **kwargs) -> PackagingTask:
+    def construct_task(
+        self,
+        **kwargs: Unpack[PackagingTaskArgs]
+    ) -> PackagingTask:
         self.load_file_data()
         return PackagingTask(self, **kwargs)
 

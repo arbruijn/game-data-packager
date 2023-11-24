@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Unpack
 
 from ..build import (PackagingTask)
 from ..game import GameData
@@ -16,7 +16,7 @@ from ..util import TemporaryUmask, mkdir_p
 
 if TYPE_CHECKING:
     import argparse
-    from ..packaging import (PerPackageState)
+    from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ class QuakeTask(PackagingTask):
 
 
 class QuakeGameData(GameData):
-    def construct_task(self, **kwargs) -> QuakeTask:
+    def construct_task(self, **kwargs: Unpack[PackagingTaskArgs]) -> QuakeTask:
         return QuakeTask(self, **kwargs)
 
     def add_parser(
