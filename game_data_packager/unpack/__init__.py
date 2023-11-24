@@ -356,7 +356,9 @@ class DpkgDebUnpacker(WrapperUnpacker):
     def open(self, entry: Any) -> BinaryIO:
         assert isinstance(entry, TarEntry)
         assert type(self._impl) is tarfile.TarFile
-        return self._impl.extractfile(entry.impl)
+        contents = self._impl.extractfile(entry.impl)
+        assert contents is not None
+        return contents
 
     def _is_entry(self, entry: Any) -> bool:
         return isinstance(entry, TarEntry)
@@ -394,7 +396,9 @@ class TarUnpacker(WrapperUnpacker):
     def open(self, entry: Any) -> BinaryIO:
         assert isinstance(entry, TarEntry)
         assert type(self._impl) is tarfile.TarFile
-        return self._impl.extractfile(entry.impl)
+        contents = self._impl.extractfile(entry.impl)
+        assert contents is not None
+        return contents
 
     def _is_entry(self, entry: Any) -> bool:
         return isinstance(entry, TarEntry)
