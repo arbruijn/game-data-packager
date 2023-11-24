@@ -12,11 +12,12 @@ import importlib
 import os
 import string
 from collections.abc import (Iterable, Iterator, Sequence)
-from typing import (NotRequired, TypedDict, TYPE_CHECKING, overload)
+from typing import (TypedDict, TYPE_CHECKING, overload)
 
 from ..data import (Package)
 
 if TYPE_CHECKING:
+    from typing import (NotRequired)
     from ..game import (GameData)
     from ..data import (PackageRelation)
 
