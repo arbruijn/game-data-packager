@@ -1,0 +1,189 @@
+---
+# SPDX-FileCopyrightText: 2023 Dennis Menschel
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+longname: Detective Gallo
+copyright: "\u00a9 2018 Footprints Games / Adventure Productions"
+engine: scummvm (>= 2.7.0)
+plugin: scummvm_common
+gameid: ags:detectivegallo
+wiki: Detective_Gallo
+gog:
+  url: detective_gallo
+
+packages:
+  detective-gallo-data:
+    install:
+      - assets
+    license:
+      - licenses
+    version: '1.21'
+
+files:
+  # GOG.com installer (Windows)
+  setup_detective_gallo_1.21_(29213).exe:
+    provides:
+      - assets
+      - licenses
+    other_parts:
+      - setup_detective_gallo_1.21_(29213)-1.bin
+    unpack:
+      format: innoextract
+
+groups:
+  archives:
+    group_members: |
+      3507296992 93b24aafa234dd6e6dd053df5f3f594a setup_detective_gallo_1.21_(29213)-1.bin
+      850872     8e11f1d9d90468d1835cc68da7acb604 setup_detective_gallo_1.21_(29213).exe
+
+  assets:
+    group_members: |
+      738047006 2802901c9654da3fd63610b6707f1f74 Detective Gallo.001
+      21903053  26c4b075c5a089edca14c789a0072cf6 Detective Gallo.002
+      23005599  12e4bd39dcb0c7dfe3e50d82b2ffc24a Detective Gallo.003
+      21271977  d9f62d9d681bb27a3524679c9131de5c Detective Gallo.004
+      20458848  046d0c614e5b992b0c5d22e8149a6d0f Detective Gallo.005
+      21525376  a2c82cde18c05ef44ceaa84753df1356 Detective Gallo.006
+      20546108  c2f41478f112241cdd07b7d7bd3a13bd Detective Gallo.007
+      20401287  0c3f65e881f94e4ba792a747d3b2cead Detective Gallo.008
+      73355143  c685fc73d4bcb3755a66d390c3002200 Detective Gallo.009
+      68560450  3e444ba50230437e136103743d1272fe Detective Gallo.010
+      68565346  fbf1400b0925409e7f016f18166063f4 Detective Gallo.011
+      68565998  f5363b7bc9dd5b5720cb63b00759f523 Detective Gallo.012
+      68656635  5c98ec88c8b924ed53c1985504d88c99 Detective Gallo.013
+      68607945  8d41c3435ab75b1839b9196ee1d9c825 Detective Gallo.014
+      101621343 cae01a982bb801ef2394399ca12235c0 Detective Gallo.015
+      68447664  68b04490a913cf15655f3e5b3817e6e5 Detective Gallo.016
+      68633545  563fe125192c074547e18c3fe7fb1f08 Detective Gallo.017
+      68678806  8bdc7c13a2bed2b62f95200995a7f937 Detective Gallo.018
+      21024174  78b4daeda67b972009b379aa67cea1d5 Detective Gallo.019
+      22017983  e237d782d6109f85dc1d10d7d1ebd95f Detective Gallo.020
+      12981653  249d55797eea2b3f935e96d05dd1a76a Detective Gallo.021
+      68633545  7a742e9cecd8947eeb52cd7416263266 Detective Gallo.022
+      68678806  f46ea8a6614c42c6da3d869bc6d04227 Detective Gallo.023
+      56023796  4763fad5fb6edadccd766125be5e7e1e Detective Gallo.024
+      394240    b86673e0bae3489d567ee8ac29410b98 Detective Gallo.exe
+      407569    8ec5f9a9a343e32e3c74c7572c37e104 English.tra
+      438380    3f8b52ea1ef29cb654010a0e333890af French.tra
+      419705    ae0496762af40c057ce457b2d2164cc6 German.tra
+      394505    203b8f1cc43d83d0574e4f7145479958 Russian.tra
+      409936    03d11da83f1e54a26aeeb225f2de0700 Spanish.tra
+      472       889d8b11b8905ea87d26c37ca67f1f6c acsetup.cfg
+      384860165 327b292fd32a64eb50581be833eb9111 audio.vox
+      90740772  29b86f79bd65d4cdcc414d883295984a dgbuild.exe
+      949028269 75fd09e7a34a390e8124d310ea9f5732 speech.vox
+      936445613 7dde8962e8b2b7c04ba58f73efb6be8f speech_alt.vox
+      72        e0431ccdbaef25226b988f84c8f5ed91 version.txt
+
+  licenses:
+    group_members: |
+      75621     924ad04bb525e4c1fbea8b6f1509350c EULA.txt
+      82029     3a4da64a5095298429211d90eadb4440 EULA_de-DE.txt
+      75621     924ad04bb525e4c1fbea8b6f1509350c EULA_en-US.txt
+      84000     9083f8bfc2158d0d6fc0eb455f0cab2d EULA_fr-FR.txt
+      78380     c9a32f4f6046f629a582600d40e50281 EULA_pl-PL.txt
+      79915     709561ad868f1ff7c0acdb24300eca3e EULA_pt-BR.txt
+      112501    5a4e4e32a86f81d16e58a8f5a1f4d7fb EULA_ru-RU.txt
+      73995     bf8b59cafdb3bff58165ff64604d863b EULA_zh-Hans.txt
+      1516      1e3c1a7e94dddc6dd1e8d1a0ea1474dc license_ogg.txt
+    license: true
+
+sha1sums: |
+  19cd052e1bb0f5dd4d91b2bd895ae348a3db521d Detective Gallo.001
+  c86c57de162f7546d958da721accc7da7b39fcfa Detective Gallo.002
+  0f3e9eb8a0b01859b2c852c0053b0ae8fef5812c Detective Gallo.003
+  36410479dfa48d7357b339d9e726eb28a5de6131 Detective Gallo.004
+  f61b7fc34c8d46c051ad72c622c25ff2dff7b5c1 Detective Gallo.005
+  56674fd63272069f287c07bde10f76bcf134fedb Detective Gallo.006
+  018c432cd2e2a5bc9845c2894ae6c8ee6772cd8f Detective Gallo.007
+  ce8296240d26b0e87c6c86816518b328a44c4664 Detective Gallo.008
+  c100803ca213078c12f50f8712ab372226705abc Detective Gallo.009
+  c9e09f13bcb71c2cadcdb3759c47c8a86169507d Detective Gallo.010
+  721b4886d697eb48b3ad5be7ad5a265890d8f061 Detective Gallo.011
+  4cc43e89fb6d8c0b51bb025523e5a5f4ef02558d Detective Gallo.012
+  b48863b99b28b42fdd9ff6e667fd267229488c75 Detective Gallo.013
+  cabd44dcc25f6eace6aa6edf4a02b90867f98a13 Detective Gallo.014
+  2643a9174974ae0c785693051fdb7f8461b9daf6 Detective Gallo.015
+  63e39dd3b49b62e8c1ccd73b896e37613a0f158c Detective Gallo.016
+  cc0058d49ed76bc27ce70b813cf0f2ec62cc201f Detective Gallo.017
+  659a5151d95f6ea1de71866c54be287ba17be0f5 Detective Gallo.018
+  d340988a30b932ec85b60e30263c74484915cfc3 Detective Gallo.019
+  6a8dfbfd9dad411ea6fe77e0bed18a9d5c9ae9e2 Detective Gallo.020
+  98c65e848f851922513e9f842fb8cafc612271cb Detective Gallo.021
+  80128c8257bae8cb651b27485a6268a949636ed3 Detective Gallo.022
+  0ff1450bdf654c38ef96cb4cd7ee2d15d0ed0ec9 Detective Gallo.023
+  22bdea430558d718c236d740e8ee4fb09f7ba480 Detective Gallo.024
+  d46ee732ff0a6de84a97c5a2d10f5dd31fe6b28b Detective Gallo.exe
+  f7b8a318ab61d93a8976697ed3b54ea8d154208c EULA.txt
+  f6e11fe63f47ca526132a64e2a139439dd91f8b4 EULA_de-DE.txt
+  f7b8a318ab61d93a8976697ed3b54ea8d154208c EULA_en-US.txt
+  48918fbdafb5de41341ea38b238cd761d4d3e71f EULA_fr-FR.txt
+  39feb8bd7f7476d2bff7a757c2dec2596e29603e EULA_pl-PL.txt
+  43df67b8a54697da79012e81ebc0004e4009875f EULA_pt-BR.txt
+  bdd788a61e018deb2f7834b1b9848cd0d0cb0d0e EULA_ru-RU.txt
+  0cef7cd1787140eff4c6e7277235555d3491ec55 EULA_zh-Hans.txt
+  94be8348774ddb4a6b4ffa709a5ce80ce71783fd English.tra
+  e3e5241484bd932f7f73614ff9e552f8c72013ba French.tra
+  ca84f386eccfed92ca6ffd47658ad5e37c345f28 German.tra
+  9302a1926910e42cc6c9a3a7ce586de58fac4ca1 Russian.tra
+  7bf9a9e84099bbf349e1de528353157430003024 Spanish.tra
+  ca7c4d9d71db143bf8a89f091957a2ebabe6675d acsetup.cfg
+  3f382d1c60e8f252319743ba82d3ecf4a1eb3986 audio.vox
+  8afa638daf40b994b5d4db1d91b6a70f54d6f730 dgbuild.exe
+  b8229b29e6e7d4d4886bec19ddf0eaa2aecfed1c license_ogg.txt
+  7f3ec642e60316c7f076944967946d7578d00e9b setup_detective_gallo_1.21_(29213)-1.bin
+  25188c66290ac71bcf8cd45095b8b4b32dc05b14 setup_detective_gallo_1.21_(29213).exe
+  ab427f26719a2b51c961fb0d16bfa11d4b70004f speech.vox
+  1350ad3da424bab73ff949cb1d24609a392fee46 speech_alt.vox
+  dea211bdbd5fff7d00e59f6e7e11310d1234567c version.txt
+
+sha256sums: |
+  553b76d3e576dcf904f4c97244126dc1abfa533e8af6f12b97c869241a28810e Detective Gallo.001
+  2014af46c063e0bb1d6652540307bd71bdd0347dc46310d2e6e95f436c45ef6b Detective Gallo.002
+  b3ba11ddf96671cd434a1e96646957d44ed50da0eedf514431318bb0a4e118b1 Detective Gallo.003
+  5210c7d8c147ccf343208e80b97e4fc2bb19ad173a3998cf1e9d9de3a6ce9e24 Detective Gallo.004
+  4b9e54d3e9392b394e002d659514094c865b9132305a4434c1680657cf6f549a Detective Gallo.005
+  cb9055b6c35f73f58b822e693ee7c2f95e29fa8e8ad85536c31f41e7da4d4864 Detective Gallo.006
+  1a1620929c29601e503795be5fdc6c966edaf40b492f13d6e54355cf4e44ad8f Detective Gallo.007
+  f81d88cc4394faec778d581c24cbdb12089a268353491226ee52ec15a62c8233 Detective Gallo.008
+  0ed82f67ca931a0d37766af1c6a1dd8fead03336a56990f755fc9ccc9061dff6 Detective Gallo.009
+  72345080652a3736e4cf870baa34845608731acbbf056dceb8da57451e6c602a Detective Gallo.010
+  ca948dd6f0c922b779b8a00419014e58dd0d2f5d6bd417422e5c5815d9284d25 Detective Gallo.011
+  ed60a539abb702648303c16c07b77f798b3e05b9a4bbc6e93cc28be674b50740 Detective Gallo.012
+  c1e573bd0e20ca856cfdbaec8408e5869a66efaf048ed2f82ec3547eb37118ca Detective Gallo.013
+  534a1228de0e2ec7fb412da3648f4020b69ce34e0c069b0a88d0de2e8eee99b1 Detective Gallo.014
+  e8c6cde5d0e5d93e761fcc2b041a64aa2485a1dc8eafbc7c49fa581168f30fc0 Detective Gallo.015
+  3d88f23949873fa092659d336ada73c431b442480a7752cd4ea48524e21e13f5 Detective Gallo.016
+  f997d9db31a66c48ef97721aee36bcd058712b81b115b0eeea276efe80baa918 Detective Gallo.017
+  d9a1f9d8ea398ca82129ee0787829616932e87ab23fc3552a69b68aa21124724 Detective Gallo.018
+  e628fab7184635fb45120ac08b839b90dfe83e5d086453bab30b862b63070cd2 Detective Gallo.019
+  28d17d5e4ab6517cc06280bcee86aaca0cf22e59156f310889e6bad08ccc4afb Detective Gallo.020
+  ab202e5dcc4b8f63d0374918784262ce0a0e376e08c2f6f6f0b2d1521d05520a Detective Gallo.021
+  65ffb66a169267297d8a3b38435162ab875a8459a9f0ce579d30e1e648f7ad8e Detective Gallo.022
+  2bc43969ddae83fd52938ae4f1dd181f348ab247478c5f0a3ae3636ca36b90f5 Detective Gallo.023
+  108216c3c167e082ca5485169d4b9c39f7ac00c04e80b259cbbcb4276831c3af Detective Gallo.024
+  abca59ca70d94581812e3760afa4e085f4fa5e9f32b275d041040f54f423896b Detective Gallo.exe
+  1914741fcbbc4783a5d44b7e4311d6d35c643f4ef0d8f84c078891fca76fe06e EULA.txt
+  1840f1d0de9df9bc70e22b25d5f6226ca2fa7671068ffbfc41baf0711ae9ab99 EULA_de-DE.txt
+  1914741fcbbc4783a5d44b7e4311d6d35c643f4ef0d8f84c078891fca76fe06e EULA_en-US.txt
+  10501e4f25b2fa14a5e8e14876fed8005889dbcfb90e212dab767196b14bb845 EULA_fr-FR.txt
+  e2d92681b3449aecbaf244c8333b82f4e7d6005e77024fa2e345590965fcbe20 EULA_pl-PL.txt
+  cdbc2f50fe39b11405d070823711e0c1d609e6033e2ea3d139bb1a2e4704b349 EULA_pt-BR.txt
+  df6f8d28c914c1d191475c414f894c26649cc06ac52abf272e506b262aef5a0f EULA_ru-RU.txt
+  3d85884b0dd72e554a07bffbd060ea69c8170bed792384995091c6571122d2dc EULA_zh-Hans.txt
+  5cf5bc955976fd569347ee59a8870e88d6498923f5e70367fafa33f99100429a English.tra
+  2a7910335964d53f6f5757284ac526bd94fe8c3e4d1dd6e651e45ddb2a405751 French.tra
+  e737aa37ba8f61f193a00b0a3c5e6dcc75b6a18ddff4c8e5da1e78accee82629 German.tra
+  ee9b7f8b5ff4b84e3239c69d736f59ca5be49c95a2c1b690081302d24053608b Russian.tra
+  34ccb63d9b6aa8686945b800f7604e1caad0bbdedb99d92c615db2cfa7a051bc Spanish.tra
+  700505727c4c5975206b5b6a36d7dc9d0c220bf526c02636ec62d5108c48a173 acsetup.cfg
+  58ca7686d0bb403350fc01a3a5d4241e1f0fe0bc981bbf08d18e62005d6964c6 audio.vox
+  be748d0005c4217c7480fad26cf86b2ba089b85a9f978d4017d05519ad28a6f5 dgbuild.exe
+  25b4c566b1858bdedf7abb8389eef0846c1383fcef8a2a9bc157c4b52508c4fd license_ogg.txt
+  d5b381b4f31c2c709dee75504b8395a1118862f6dfe749404b615a088274e736 setup_detective_gallo_1.21_(29213)-1.bin
+  e815c5b46c6bc69f00182adc91c63f9d794a14dce6622e0d1d132c6051875521 setup_detective_gallo_1.21_(29213).exe
+  95a1c424d14b4ab4bfa93d2803f36e40ae0532233889e8c6ba36c928dc5672b7 speech.vox
+  e4e317ad8291824b11d1b124dc6a42181c2d2abbdb05ee24138da55e5bff4580 speech_alt.vox
+  ea2157df44d3a35ce7f1624b204d242d6d3ca3f79b48c2525d72610d6f4ee2e6 version.txt
+
+...
