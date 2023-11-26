@@ -3,15 +3,19 @@ game-data-packager (77) UNRELEASED; urgency=medium
   * New features:
     - extract the bundled icon from GOG games [Sébastien Noel]
   * New games:
-    - alex4: this game was first thought to be GPL licensed
+    - Alex4: this game was first thought to be GPL licensed
              and wholy packaged as such in Debian;
              but in the end it's only the engine part,
              the data is merely "freeware" (see #1035043)
+    - Detective Gallo [Dennis Menschel]
+    - Tomb Raider 1 [adetiste]
+    - Unreal Tournament 2004 [Sébastien Noel]
   * New versions:
-    - darkforces: add French version [Sébastien Noel]
-    - doom3: add 'Classic Doom' & 'The Lost Mission'
+    - Darkforces: add French version [Sébastien Noel]
+    - Doom3: add 'Classic Doom' & 'The Lost Mission'
              expansions [Sébastien Noel]
-    - quake2: add support for "Zaero" mission pack
+    - Jazz Jackrabbit: add support for new GOG.com archive [fabian]
+    - Quake2: add support for "Zaero" mission pack
               (Closes: #800503) [Sébastien Noel]
   * Bug fixes:
     - fix TypeError when gdp prints warnings [Anatoliy Gunya]
