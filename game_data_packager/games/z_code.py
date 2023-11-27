@@ -13,7 +13,7 @@ import logging
 import os
 import re
 from shutil import which
-from typing import (Any, Unpack, TYPE_CHECKING)
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -21,6 +21,7 @@ from ..game import (GameData)
 from ..util import (TemporaryUmask, mkdir_p)
 
 if TYPE_CHECKING:
+    from typing import (Unpack)
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)

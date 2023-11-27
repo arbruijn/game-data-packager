@@ -11,13 +11,14 @@ import logging
 import os
 import subprocess
 import tarfile
-from typing import (Unpack, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 from zipfile import ZipFile
 
 from ..build import (FillResult, PackagingTask)
 from ..game import (GameData)
 
 if TYPE_CHECKING:
+    from typing import (Unpack)
     from ..data import (Package)
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 

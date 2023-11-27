@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import (Unpack, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..game import (GameData)
 from ..util import (check_call)
 
 if TYPE_CHECKING:
+    from typing import (Unpack)
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)

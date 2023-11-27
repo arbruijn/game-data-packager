@@ -11,7 +11,7 @@ import configparser
 import logging
 import os
 import subprocess
-from typing import (Any, Unpack, TYPE_CHECKING)
+from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
 from ..data import (Package)
@@ -20,6 +20,7 @@ from ..paths import DATADIR
 from ..util import (mkdir_p)
 
 if TYPE_CHECKING:
+    from typing import Unpack
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)

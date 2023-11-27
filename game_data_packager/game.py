@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Iterator
-from typing import (Any, TextIO, Unpack, cast, overload)
+from typing import (Any, TextIO, TYPE_CHECKING, cast, overload)
 
 from .build import (PackagingTask)
 from .data import (FileGroup, Package, WantedFile, YamlLiteral)
@@ -27,6 +27,9 @@ from .packaging import (Compression, NoPackaging, PackagingTaskArgs)
 from .paths import (DATADIR)
 from .util import (ascii_safe, load_yaml)
 from .version import (GAME_PACKAGE_VERSION)
+
+if TYPE_CHECKING:
+    from typing import Unpack
 
 logger = logging.getLogger(__name__)
 

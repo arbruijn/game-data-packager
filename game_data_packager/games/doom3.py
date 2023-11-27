@@ -12,7 +12,7 @@ import glob
 import logging
 import os
 import subprocess
-from typing import (Unpack, TYPE_CHECKING)
+from typing import (TYPE_CHECKING)
 from zipfile import ZipFile
 
 from ..build import (FillResult, PackagingTask)
@@ -21,6 +21,7 @@ from ..packaging import (get_native_packaging_system)
 from ..util import (mkdir_p)
 
 if TYPE_CHECKING:
+    from typing import (Unpack)
     from ..data import (Package)
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 

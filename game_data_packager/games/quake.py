@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import TYPE_CHECKING, Any, Unpack
+from typing import TYPE_CHECKING, Any
 
 from ..build import (PackagingTask)
 from ..game import GameData
@@ -16,6 +16,7 @@ from ..util import TemporaryUmask, mkdir_p
 
 if TYPE_CHECKING:
     import argparse
+    from typing import Unpack
     from ..packaging import (PerPackageState, PackagingTaskArgs)
 
 logger = logging.getLogger(__name__)
