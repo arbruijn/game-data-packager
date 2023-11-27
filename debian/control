@@ -3,7 +3,7 @@ Section: contrib/games
 Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Uploaders:
- Alexandre Detiste <alexandre.detiste@gmail.com>,
+ Alexandre Detiste <tchet@debian.org>,
  David Banks <amoebae@gmail.com>,
  Jack Coulter <jscinoz@gmail.com>,
  Jonathan Dowland <jmtd@debian.org>,
