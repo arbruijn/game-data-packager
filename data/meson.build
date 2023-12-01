@@ -185,6 +185,7 @@ supported_games = [
   'policequest3',
   'policequest4',
   'primordia',
+  'pushover',
   'quadrilateralcowboy',
   'quake2',
   'quake3',
