@@ -492,16 +492,6 @@ class NoPackaging(PackagingSystem):
 
 
 class PackagingTaskArgs(TypedDict):
-    '''
-    TODO:
-     use this to annotate "construct_task() once Python 3.12 is the baseline
-     https://peps.python.org/pep-0692/
-     https://peps.python.org/pep-0655/
-
-    +from typing import Unpack
-    -def construct_task(self, **kwargs) -> PackagingTask:
-    +def construct_task(self, **kwargs: Unpack[PackagingTaskArgs]) ...
-    '''
     packaging: NotRequired[PackagingSystem | None]
     builder_packaging: NotRequired[PackagingSystem | None]
 
