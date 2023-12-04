@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 Compression = bool | str | list[str]
 
 
-class RecursiveExpansionMap(dict):
+class RecursiveExpansionMap(dict[str, str]):
     def __getitem__(self, k: str) -> str:
         v = super(RecursiveExpansionMap, self).__getitem__(k)
         return string.Template(v).substitute(self)
