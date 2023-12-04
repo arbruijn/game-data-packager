@@ -69,6 +69,7 @@ supported_games = [
   'fascination',
   'feeble-files',
   'final-doom',
+  'flashback',
   'fotaq',
   'freddypharkas',
   'freespace2',
