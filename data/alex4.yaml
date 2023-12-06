@@ -4,6 +4,9 @@ engine: alex4
 genre: Platformer
 longname: "Alex the Allegator 4"
 
+# I would prefer all games to be free of course ...
+# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1035043
+
 packages:
   alex4-data:
     version: "1.1"
