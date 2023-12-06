@@ -9,6 +9,7 @@ gog:
   url: rollercoaster_tycoon_2
 
 # https://openrct2.io/getting-started/index.html
+# https://github.com/OpenRCT2/OpenRCT2/wiki/Required-RCT2-files
 
 packages:
   roller-coaster-tycoon2-data:
