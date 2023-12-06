@@ -10,7 +10,7 @@ plugin: doom_common
 wiki: Strife
 genre: Role Playing
 engine:
-  deb: "chocolate-strife | strife-engine"
+  deb: "chocolate-doom | strife-engine"
   generic: chocolate-doom
 
 help_text: |

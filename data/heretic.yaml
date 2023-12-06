@@ -14,7 +14,7 @@ copyright: "\u00a9 1994 Raven Software"
 plugin: doom_common
 wiki: Heretic
 engine:
-  deb: "chocolate-heretic | heretic-engine"
+  deb: "chocolate-doom | heretic-engine"
   generic: chocolate-doom
 
 help_text: |
