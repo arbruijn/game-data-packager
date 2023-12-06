@@ -6,8 +6,11 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - Alex4: this game was first thought to be GPL licensed
              and wholy packaged as such in Debian;
              but in the end it's only the engine part,
-             the data is merely "freeware" (see #1035043)
+             the data is merely "freeware" (see #1035043) [adetiste]
     - Detective Gallo [Dennis Menschel]
+    - Flashback [adetiste]
+    - Pushover [adetiste]
+    - Roller Coaster Tycoon2 [adetiste]
     - Tomb Raider 1 [adetiste]
     - Unreal Tournament 2004 [Sébastien Noel]
   * New versions:
