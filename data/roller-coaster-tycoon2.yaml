@@ -93,7 +93,6 @@ groups:
       16942164  66bb61d77d9f5353e9206c4f40e5f1d1 Data/g1.dat
       437760    933fe8565948a33b2c49d0a2e3674f8e Data/hang.dat
       307712    8cf3b0fd1b2d988d9d14ae633fb404e7 Data/kanji.dat
-      4         9aeb7f1a6545b7f3fc45e2b54f614713 Data/plugin.dat
       437760    728a20137ca57ebe480fdca0be884f9f Data/tai.dat
       102790    1414b909874d68c995d533e7b3659a23 Data/tut640a.dat
       112348    7eb3b33a03bd33496fbe31ed9163e7f1 Data/tut640b.dat
@@ -113,7 +112,6 @@ groups:
       117238    369c7209985443c652c711a86eae43fe Data/tutk800a.dat
       158818    50d7041635b7b2dcab9ccb08a95a6c56 Data/tutk800b.dat
       186482    6cdbd02f79ceeb2e6159a1db1fb8641d Data/tutk800c.dat
-      3         21438ef4b9ad4fc266b6129a2f60de29 Landscapes/001
       112278    97ec952b50d7cf275fa6904ce305d6b1 ObjData/1920PATH.DAT
       64822     364aaf3c8f0e04a8eca3a38a8feb8007 ObjData/1920RACR.DAT
       24682     89169f2a4285a8dfbd211a7103f510ce ObjData/1920SAND.DAT
@@ -2555,7 +2553,6 @@ sha1sums: |
   04e7ba9a8959898ae0ec077dad632f0beedfe3f8 Data/g1.dat
   c9d9e0567ad61012aa22b887e4f48555f8524468 Data/hang.dat
   7002469f15043db30088aa58ed8e41f268ebba97 Data/kanji.dat
-  70697bcd4c051272e4aeb5ec294fb9adb2d767b5 Data/plugin.dat
   e28d72a8f2f4e53a9bb74471fd5f09dac4f37362 Data/tai.dat
   fee8aef67109bd25811c79382577e95b9d465e2f Data/tut640a.dat
   31883599d3c93aa4a3dbb4a1b5d737f2f024a9a5 Data/tut640b.dat
@@ -2575,7 +2572,6 @@ sha1sums: |
   98958de13210f8a88b43e77964d30fdbd723a557 Data/tutk800a.dat
   155c30ce7445189ed83a2f8b3e17e2c5f53d6055 Data/tutk800b.dat
   44d78db66fe656cfca20abea62e8669364f0e71d Data/tutk800c.dat
-  5eb8e2242eeb4f5432beeec8b873f1ab0a6b71fd Landscapes/001
   38b899a0c723f333285523f5494a41b4e05a90b5 ObjData/1920PATH.DAT
   014d3e490e83c6b80b12a8a73f7c3f4362ee54f2 ObjData/1920RACR.DAT
   bbabdce8363cdd4753e5e69b48ff64e65bea11dd ObjData/1920SAND.DAT
@@ -5016,7 +5012,6 @@ sha256sums: |
   a78acefbcd1b0f5c8dbbf201afb8cf1a3d9294505134efa155c1323242c55a21 Data/g1.dat
   54e443d7cc9e98a8012d5b3f388a4878280c964c4646d4fba0ae10f25715868d Data/hang.dat
   e44ed972fc6dbe38192b7bd780622705ff19fbf82f6206433cb90f486924d316 Data/kanji.dat
-  2f1c37754e38b4ac70a9559fbfbdbd28feda47f36be9cd9e3ad5bc844ee3feb6 Data/plugin.dat
   969b3f922a8dd998c520c63c10a0b05715dc943b0493ab4ca52cf348bdf822b0 Data/tai.dat
   8ca6d11c355f5c0a39696e13c8c92d67bc42c171c8388e3c444e0b7d2cdd2b3e Data/tut640a.dat
   f7b54e817b27ecff66ac504563a4e04c8c17283102d5be2b0224271787a82f3a Data/tut640b.dat
@@ -5036,7 +5031,6 @@ sha256sums: |
   400aafdef49a935f04bbcad878bb1bfba99b99cc2a406152daadea7ded6a9338 Data/tutk800a.dat
   01e3407b998c971f388dc08e6d418045c087fd6d111a45d73a058c7330f2e323 Data/tutk800b.dat
   fb8ba1c4aa0a0b0a17bc71091c1a1dc6978bb7a12275b881a9e3346bf5651dd1 Data/tutk800c.dat
-  13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354 Landscapes/001
   b2c4c58c29767ea26d75fcad856f0a5dc07ad6d3fe3ac3fdc8d6efca916e67d9 ObjData/1920PATH.DAT
   3e8dd80f9a0ecfee6d0365a452eff0dbe5707a27f041c870ccf30516c17e68fc ObjData/1920RACR.DAT
   cc5bb9d325b6d70ba4af0d51e9e64339027182916c882724e59ee5655bf1ac0c ObjData/1920SAND.DAT
