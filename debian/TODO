@@ -44,6 +44,15 @@ https://github.com/lutris/asgard/ :
 "Run Loki Games and other Linux classic games
  on modern systems with Docker." -> needs review
 
+----------
+
+Redo Runescape script:
+
+https://sources.debian.org/src/runescape/0.8-2/src/runescape.sh/
+
+this looks like something that could be done with GDP + GDP-runtime
++ a new runescape.deb being a thin wrapper on GDP-runtime
+
 -----------
 
 Bolzplatz2006 was found there:
