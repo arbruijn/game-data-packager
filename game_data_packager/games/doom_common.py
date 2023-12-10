@@ -116,9 +116,9 @@ class DoomPackage(Package):
             assert self.only_file
             self.main_wads = {self.only_file: {}}
 
-        assert type(self.main_wads) == dict
+        assert isinstance(self.main_wads, dict)
         for main_wad in self.main_wads.values():
-            assert type(main_wad) == dict
+            assert isinstance(main_wad, dict)
             if 'args' in main_wad:
                 # assert that it has one string placeholder
                 main_wad['args'] % 'deadbeef'
