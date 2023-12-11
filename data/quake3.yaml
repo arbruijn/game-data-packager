@@ -132,7 +132,8 @@ packages:
     gog:
       url: quake_iii_gold
     expansion_for: quake3-data
-    depends: quake3-data (>= 38)
+    depends: 'quake3-data (>= 77~)'
+    replaces: 'quake3-data (<< 77~)'
     install:
     - missionpack/pak0.pk3
     - patch pk3s ta
