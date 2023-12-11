@@ -24,6 +24,8 @@ help_text: |
 
   For the expansion packs quake2-reckoning (xatrix) and quake2-groundzero
   (rogue), provide the appropriate pak0.pak and video directory.
+
+  For the unofficial expansion pack quake2-zaero,
   game-data-packager will automatically download and compile compatible
   game-code, derived from the Quake II mod SDK, with bug fixes from the
   author of yamagi-quake2. Unfortunately, this game-code's license is
@@ -138,6 +140,8 @@ packages:
           9: 2    # Descent into Cerberon
 
   quake2-reckoning-data:
+    # TODO: Stop compiling game code in this package after
+    # yquake2_8.30+dfsg-1 is more widely available.
     data_type: data and binaries
     aliases: [xatrix, q2xatrix, reckoning, mp1, "1"]
     copyright: "\u00a9 1998 Xatrix Entertainment"
@@ -205,6 +209,8 @@ packages:
       last_track: 11
 
   quake2-groundzero-data:
+    # TODO: Stop compiling game code in this package after
+    # yquake2_8.30+dfsg-1 is more widely available.
     data_type: data and binaries
     symlinks:
       $assets/quake2/quake2-groundzero: usr/games/quake2
