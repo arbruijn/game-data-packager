@@ -26,7 +26,7 @@ help_text: |
 plugin: doom_common
 wiki: Hexen
 engine:
-  deb: "chocolate-doom | hexen-engine"
+  deb: "chocolate-doom (>= 2.2.1-5~) | hexen-engine"
   generic: chocolate-doom
 
 packages:
