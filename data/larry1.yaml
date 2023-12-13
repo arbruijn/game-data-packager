@@ -4,6 +4,7 @@ franchise: Leisure Suit Larry
 copyright: "\u00a9 1987 Sierra On-Line"
 plugin: scummvm_common
 wiki: Leisure_Suit_Larry
+wikipedia: https://en.wikipedia.org/wiki/Leisure_Suit_Larry_in_the_Land_of_the_Lounge_Lizards
 gameid: lsl1
 genre: Adult Humor
 missing_langs: [es,ru]

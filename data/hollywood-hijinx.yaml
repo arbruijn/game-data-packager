@@ -2,6 +2,7 @@
 longname: Hollywood Hijinx
 plugin: z_code
 copyright: "\u00a9 1986 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Hollywood_Hijinx
 
 packages:
   hollywood-hijinx-data:

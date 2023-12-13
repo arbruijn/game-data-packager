@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1990 Sierra Entertainment"
 plugin: scummvm_common
 wiki: King%27s_Quest_V
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_V:_Absence_Makes_the_Heart_Go_Yonder!
 gameid: kq5
 missing_langs: [de,fr,it,ja]
 

@@ -5,6 +5,7 @@ copyright: "\u00a9 1990 Sierra"
 genre: Role Playing
 plugin: scummvm_common
 wiki: Quest_for_Glory_II
+wikipedia: https://en.wikipedia.org/wiki/Quest_for_Glory:_Trial_by_Fire
 
 packages:
   quest-for-glory2-data:

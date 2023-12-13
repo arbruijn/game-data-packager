@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1983, 1984, 1986 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Enchanter_(video_game)
 
 packages:
   enchanter-data:

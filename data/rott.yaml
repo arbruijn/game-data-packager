@@ -10,6 +10,7 @@ engine:
   fedora: rott-registered
   generic: rott
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Rise_of_the_Triad
 
 help_text: |
   The GOG.com & Steam packages don't include

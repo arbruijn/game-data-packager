@@ -4,6 +4,7 @@ franchise: Descent
 copyright: "\u00a9 1995 Parallax Software Corporation"
 engine: d2x-rebirth
 genre: Flight simulator
+wikipedia: https://en.wikipedia.org/wiki/Descent_II
 
 packages:
   descent2-demo-data:

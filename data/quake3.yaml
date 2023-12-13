@@ -11,6 +11,7 @@ engine:
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake_III_Arena
+wikipedia: https://en.wikipedia.org/wiki/Quake_3_Arena
 
 compression: false
 try_repack_from:

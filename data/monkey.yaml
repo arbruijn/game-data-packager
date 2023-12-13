@@ -4,6 +4,7 @@ longname: The Secret of Monkey Island
 copyright: "\u00a9 1990 Lucasfilm Games"
 plugin: scummvm_common
 wiki: The_Secret_of_Monkey_Island
+wikipedia: https://en.wikipedia.org/wiki/The_Secret_of_Monkey_Island
 
 help_text: |
    The Special Edition as sold on Steam & GOG.com is not supported:

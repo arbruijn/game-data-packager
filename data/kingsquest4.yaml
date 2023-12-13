@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1988 Sierra Entertainment"
 plugin: scummvm_common
 wiki: King%27s_Quest_IV
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_IV:_The_Perils_of_Rosella
 gameid: kq4sci
 
 packages:

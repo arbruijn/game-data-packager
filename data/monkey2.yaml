@@ -4,6 +4,7 @@ longname: "Monkey Island 2: LeChuck's Revenge"
 copyright: "\u00a9 1991 Lucasfilm Games"
 plugin: scummvm_common
 wiki: Monkey_Island_2%3A_LeChuck%27s_Revenge
+wikipedia: https://en.wikipedia.org/wiki/Monkey_Island_2:_LeChuck%27s_Revenge
 
 packages:
   monkey-island2-en-data:

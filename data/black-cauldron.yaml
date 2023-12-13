@@ -3,6 +3,7 @@ longname: The Black Cauldron
 copyright: "\u00a9 1986 Sierra"
 plugin: scummvm_common
 wiki: The_Black_Cauldron
+wikipedia: https://en.wikipedia.org/wiki/The_Black_Cauldron_%28game%29
 
 packages:
   the-black-cauldron-data:

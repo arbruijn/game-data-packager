@@ -13,6 +13,7 @@ copyright: "\u00a9 1994 Raven Software"
 
 plugin: doom_common
 wiki: Heretic
+wikipedia: https://en.wikipedia.org/wiki/Heretic_(video_game)
 engine:
   deb: "chocolate-doom (>= 2.2.1-5~) | heretic-engine"
   generic: chocolate-doom

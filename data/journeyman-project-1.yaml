@@ -6,6 +6,7 @@ engine: scummvm (>= 1.6.0)
 plugin: scummvm_common
 gameid: pegasus:pegasus
 wiki: "The_Journeyman_Project:_Pegasus_Prime"
+wikipedia: https://en.wikipedia.org/wiki/The_Journeyman_Project:_Pegasus_Prime
 gog:
   url: journeyman_project_1_pegasus_prime_the
 

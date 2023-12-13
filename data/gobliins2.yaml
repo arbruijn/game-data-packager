@@ -5,6 +5,7 @@ copyright: "\u00a9 1992 Coktel Vision"
 plugin: scummvm_common
 gameid: gob2
 wiki: Gobliins_2
+wikipedia: https://en.wikipedia.org/wiki/Gobliiins
 
 packages:
   gobliins2-data:

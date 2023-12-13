@@ -4,6 +4,7 @@ franchise: Police Quest
 copyright: "\u00a9 1991 Sierra On-Line"
 plugin: scummvm_common
 wiki: Police_Quest_III
+wikipedia: https://en.wikipedia.org/wiki/Police_Quest
 gameid: pq3
 missing_langs: [de]
 

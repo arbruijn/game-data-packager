@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1983 Sierra On-Line"
 plugin: scummvm_common
 wiki: King%27s_Quest
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_I:_Quest_for_the_Crown
 gameid: kq1
 
 packages:

@@ -3,6 +3,7 @@ longname: Future Wars
 copyright: "\u00a9 1990 Delphine Software"
 plugin: scummvm_common
 wiki: Future_Wars
+wikipedia: https://en.wikipedia.org/wiki/Future_Wars
 gameid: fw
 
 packages:

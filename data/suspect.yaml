@@ -2,6 +2,7 @@
 longname: "Suspect: An Interactive Mystery"
 plugin: z_code
 copyright: "\u00a9 1984 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Suspect_(video_game)
 
 packages:
   suspect-data:

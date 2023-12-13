@@ -6,6 +6,7 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: twine:lba
 wiki: Little_Big_Adventure
+wikipedia: https://en.wikipedia.org/wiki/Little_Big_Adventure
 gog:
   url: little_big_adventure
 

@@ -9,6 +9,7 @@ longname: LGeneral
 copyright: "\u00a9 1994 SSI Inc."
 engine: lgeneral
 genre: Strategy
+wikipedia: https://en.wikipedia.org/wiki/Panzer_General
 
 help_text: |
   Data from Panzer General can be downloaded automatically.

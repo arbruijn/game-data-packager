@@ -3,6 +3,7 @@ longname: "Marathon Trilogy"
 copyright: "\u00a9 1994-1996 Bungie Software"
 engine: alephone
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Marathon_(video_game)
 
 packages:
   marathon1-data:

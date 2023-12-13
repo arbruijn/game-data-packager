@@ -3,6 +3,7 @@ longname: "The Elder Scrolls III: Morrowind"
 copyright: "\u00a9 2002-2003 Bethesda"
 engine: openmw
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/The_Elder_Scrolls_III:_Morrowind
 try_repack_from:
 - ~/.local/share/openmw/data
 # A lot of the content is compressed, but not all of it.

@@ -4,6 +4,7 @@ longname: "Conquests of the Longbow: The Legend of Robin Hood"
 copyright: "\u00a9 1992 Sierra"
 plugin: scummvm_common
 wiki: Conquests_of_the_Longbow
+wikipedia: https://en.wikipedia.org/wiki/Conquests_of_the_Longbow:_The_Legend_of_Robin_Hood
 missing_langs: [de]
 
 packages:

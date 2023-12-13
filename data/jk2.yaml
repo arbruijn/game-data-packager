@@ -7,6 +7,7 @@ franchise: "Star Wars: Jedi Knight"
 copyright: "\u00a9 2003 Activision, Inc. / LucasArts, a division of Lucasfilm Entertainment Company Ltd."
 engine: openjk-outcast
 genre: Action
+wikipedia: https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight_II:_Jedi_Outcast
 
 # Like Jedi Academy, there isn't much point in compressing this .deb.
 compression: false

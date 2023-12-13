@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1987 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Stationfall
 
 packages:
   stationfall-data:

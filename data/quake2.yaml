@@ -13,6 +13,7 @@ engine: quake2 | quake2-server
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake_II
+wikipedia: https://en.wikipedia.org/wiki/Quake_II
 
 help_text: |
   For quake2-full-data, you must provide baseq2/pak0.pak and the baseq2/video

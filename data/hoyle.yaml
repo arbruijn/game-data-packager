@@ -3,6 +3,7 @@ longname: "Hoyle's Official Book of Games"
 copyright: "\u00a9 1989-1995 Sierra"
 plugin: scummvm_common
 wiki: Hoyle%27s_Official_Book_of_Games_series
+wikipedia: https://en.wikipedia.org/wiki/Hoyle%27s_Official_Book_of_Games
 genre: Card
 
 packages:

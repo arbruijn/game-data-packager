@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1985 Sierra On-Line"
 plugin: scummvm_common
 wiki: King%27s_Quest_II
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_II:_Romancing_the_Throne
 gameid: kq2
 
 packages:

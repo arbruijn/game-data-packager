@@ -5,6 +5,7 @@ copyright: "\u00a9 1994 Sierra Entertainment"
 plugin: scummvm_common
 engine: scummvm (>= 2.0.0)
 wiki: King%27s_Quest_VII
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_VII:_The_Princeless_Bride
 gameid: kq7
 gog:
   url: kings_quest_7_8

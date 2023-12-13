@@ -7,6 +7,7 @@ copyright: "\u00a9 1997 Lucasfilm Games"
 compression: [-Zgzip, -z1]
 plugin: scummvm_common
 wiki: The_Curse_of_Monkey_Island
+wikipedia: https://en.wikipedia.org/wiki/The_Curse_of_Monkey_Island
 disks: 2
 
 # for upgrade from versions where it was not multilingual

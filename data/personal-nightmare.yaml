@@ -5,6 +5,7 @@ plugin: scummvm_common
 gameid: pn
 genre: Horror
 wiki: Personal_Nightmare
+wikipedia: https://en.wikipedia.org/wiki/Personal_Nightmare
 
 help_text: |
   Manual:

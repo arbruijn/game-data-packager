@@ -2,6 +2,7 @@
 longname: A Mind Forever Voyaging
 plugin: z_code
 copyright: "\u00a9 1985 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/A_Mind_Forever_Voyaging
 
 packages:
   amfv-data:

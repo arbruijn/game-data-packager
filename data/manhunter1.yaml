@@ -4,6 +4,7 @@ longname: "Manhunter: New York"
 copyright: "\u00a9 1988 Evryware"
 plugin: scummvm_common
 wiki: Manhunter
+wikipedia: https://en.wikipedia.org/wiki/Manhunter:_New_York
 gameid: mh1
 
 packages:

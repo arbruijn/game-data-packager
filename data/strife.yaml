@@ -8,6 +8,7 @@ longname: Strife
 copyright: "\u00a9 1996 Rogue Entertainment"
 plugin: doom_common
 wiki: Strife
+wikipedia: https://en.wikipedia.org/wiki/Strife_%28video_game%29
 genre: Role Playing
 engine:
   deb: "chocolate-doom (>= 2.2.1-5~) | strife-engine"

@@ -5,6 +5,7 @@ engine: arx-libertatis
 try_repack_from: [~/.local/share/arx]
 genre: Role Playing
 wiki: http://wiki.arx-libertatis.org/
+wikipedia: https://en.wikipedia.org/wiki/Arx_Fatalis
 
 # http://wiki.arx-libertatis.org/Required_data_files_and_checksums
 

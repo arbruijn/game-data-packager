@@ -3,6 +3,7 @@ longname: Theme Hospital
 copyright: "\u00a9 1997 Bullfrog Productions"
 engine: corsix-th
 genre: Simulation
+wikipedia: https://en.wikipedia.org/wiki/Theme_Hospital
 
 help_text: |
   For the full version, provide a Theme Hospital installation,

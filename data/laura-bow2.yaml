@@ -5,6 +5,7 @@ copyright: "\u00a9 1992 Sierra"
 plugin: scummvm_common
 gameid: laurabow2
 wiki: The_Dagger_of_Amon_Ra
+wikipedia: https://en.wikipedia.org/wiki/The_Dagger_of_Amon_Ra
 
 packages:
   laura-bow2-data:

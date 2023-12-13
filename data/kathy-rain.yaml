@@ -5,6 +5,7 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: kathyrain
 wiki: Kathy_Rain
+wikipedia: https://en.wikipedia.org/wiki/Kathy_Rain
 gog:
   url: kathy_rain
 

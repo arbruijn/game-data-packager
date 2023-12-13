@@ -4,6 +4,7 @@ longname: "The Lost Files of Sherlock Holmes - The Case of the Rose Tattoo"
 copyright: "\u00a9 1996 Electronic Arts"
 plugin: scummvm_common
 wiki: "The_Lost_Files_of_Sherlock_Holmes:_The_Case_of_the_Rose_Tattoo"
+wikipedia: https://en.wikipedia.org/wiki/The_Lost_Files_of_Sherlock_Holmes
 gameid: rosetattoo
 engine: scummvm (>= 1.8.0)
 

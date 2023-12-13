@@ -2,6 +2,7 @@
 longname: "Suspended: Interlogic Science Fiction"
 plugin: z_code
 copyright: "\u00a9 1983 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Suspended
 
 packages:
   suspended-data:

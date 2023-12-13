@@ -8,6 +8,7 @@ longname: Chex Quest (including Chex Quest 2)
 copyright: "\u00a9 1996 Digital Café"
 plugin: doom_common
 wiki: Chex_Quest
+wikipedia: https://en.wikipedia.org/wiki/Chex_Quest
 
 packages:
   chexquest-data:

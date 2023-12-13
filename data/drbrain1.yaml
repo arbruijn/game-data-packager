@@ -4,6 +4,7 @@ franchise: DrBrain
 copyright: "\u00a9 1991 Sierra On-Line"
 plugin: scummvm_common
 wiki: Castle_of_Dr._Brain
+wikipedia: https://en.wikipedia.org/wiki/Castle_of_Dr._Brain
 gameid: castlebrain
 genre: Kids
 missing_langs: [de,es,ja]

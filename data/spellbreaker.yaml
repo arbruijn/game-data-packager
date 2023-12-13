@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1985 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Spellbreaker
 
 packages:
   spellbreaker-data:

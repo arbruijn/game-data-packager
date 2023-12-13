@@ -3,6 +3,7 @@ longname: The Hugo Trilogy
 copyright: "\u00a9 1990-1992 Gray Design Associates"
 plugin: scummvm_common
 wiki: Hugo
+wikipedia: https://en.wikipedia.org/wiki/Hugo%27s_House_of_Horrors
 gog:
   path: 'The Hugo Trilogy'
   url: the_hugo_trilogy

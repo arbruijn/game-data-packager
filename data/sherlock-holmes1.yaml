@@ -4,6 +4,7 @@ longname: "The Lost Files of Sherlock Holmes - The Case of the Serrated Scalpel"
 copyright: "\u00a9 1992 Electronic Arts"
 plugin: scummvm_common
 wiki: "The_Lost_Files_of_Sherlock_Holmes:_The_Case_of_the_Serrated_Scalpel"
+wikipedia: https://en.wikipedia.org/wiki/The_Lost_Files_of_Sherlock_Holmes
 engine: scummvm (>= 1.8.0)
 
 # http://wiki.scummvm.org/index.php/Datafiles#The_Lost_Files_of_Sherlock_Holmes

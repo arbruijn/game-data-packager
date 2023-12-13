@@ -5,6 +5,7 @@ engine: scummvm (>= 2.0.0)
 plugin: scummvm_common
 gameid: titanic:titanic
 wiki: Starship_Titanic
+wikipedia: https://en.wikipedia.org/wiki/Starship_Titanic
 gog:
   url: starship_titanic
 

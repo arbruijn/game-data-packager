@@ -4,6 +4,7 @@ franchise: Space Quest
 copyright: "\u00a9 1986 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_I:_The_Sarien_Encounter
 gameid: sq1
 
 # http://wiki.scummvm.org/index.php/Datafiles#AGI

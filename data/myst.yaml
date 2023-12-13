@@ -5,6 +5,7 @@ copyright: "\u00a9 1993 Brøderbund"
 plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Myst
+wikipedia: https://en.wikipedia.org/wiki/Myst
 try_repack_from:
   - /usr/share/games/myst-masterpiece
 

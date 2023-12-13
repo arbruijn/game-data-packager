@@ -2,6 +2,7 @@
 longname: The Lurking Horror
 plugin: z_code
 copyright: "\u00a9 1987 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/The_Lurking_Horror
 
 packages:
   lurking-horror-data:

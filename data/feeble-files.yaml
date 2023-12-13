@@ -3,6 +3,7 @@ longname: The Feeble Files
 copyright: "\u00a9 1997 Adventure Soft"
 plugin: scummvm_common
 wiki: Feeble_Files
+wikipedia: https://en.wikipedia.org/wiki/The_Feeble_Files
 gameid: feeble
 disks: 4
 missing_langs: [pl]

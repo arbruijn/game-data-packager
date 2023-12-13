@@ -4,6 +4,7 @@ franchise: Indiana Jones
 copyright: "\u00a9 1992 LucasArts"
 plugin: scummvm_common
 wiki: Indiana_Jones_and_the_Fate_of_Atlantis
+wikipedia: https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Fate_of_Atlantis
 gog:
   # also seen with language suffix: "... (French)" or "... French",
   # and the same for German, Italian, Spanish

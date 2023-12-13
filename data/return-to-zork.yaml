@@ -4,6 +4,7 @@ franchise: Zork
 copyright: "\u00a9 1993 Infocom"
 plugin: scummvm_common
 wiki: Return_to_Zork
+wikipedia: https://en.wikipedia.org/wiki/Return_to_Zork
 gameid: rtz
 
 # http://www.thezorklibrary.com/installguides/rtz-scummvm.html

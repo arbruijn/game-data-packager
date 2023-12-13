@@ -3,6 +3,7 @@ franchise: "Icewind Dale"
 longname: "Icewind Dale - Complete"
 copyright: "\u00a9 2000 Interplay Entertainment Corp."
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/Icewind_Dale
 engine: gemrb-icewind-dale
 compression: [-Zgzip, -z1]
 missing_langs: [de,pl,ru]

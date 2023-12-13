@@ -4,6 +4,7 @@ longname: Duke Nukem 3D
 copyright: "\u00a9 1996 3D Realms"
 engine: eduke32
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Duke_Nukem_3D
 
 # http://wiki.eduke32.com/wiki/APT_repository
 

@@ -3,6 +3,7 @@ longname: "Gold Rush!"
 copyright: "\u00a9 1988 MacNeill Computer Company"
 plugin: scummvm_common
 wiki: Gold_Rush
+wikipedia: https://en.wikipedia.org/wiki/Gold_Rush%21
 steam:
   id: 308000
   path: "common/Gold Rush - Classic"

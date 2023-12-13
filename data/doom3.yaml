@@ -5,6 +5,7 @@ franchise: Doom
 try_repack_from: [/usr/local/share/dhewm3]
 engine: dhewm3-doom3
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Doom_3
 
 packages:
   doom3-data:

@@ -3,6 +3,7 @@ longname: "3 Skulls of the Toltecs"
 copyright: "\u00a9 1996 Time Warner"
 plugin: scummvm_common
 wiki: Toltecs
+wikipedia: https://en.wikipedia.org/wiki/3_Skulls_of_the_Toltecs
 
 packages:
   toltecs-data:

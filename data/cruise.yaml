@@ -3,6 +3,7 @@ longname: Cruise for a Corpse
 copyright: "\u00a9 1991 Delphine Software"
 plugin: scummvm_common
 wiki: Cruise_for_a_Corpse
+wikipedia: https://en.wikipedia.org/wiki/Cruise_for_a_Corpse
 
 packages:
   # without copy protection

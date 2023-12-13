@@ -3,6 +3,7 @@ longname: "X-COM: UFO Defense"
 copyright: "\u00a9 1994 MicroProse"
 engine: openxcom
 genre: Tactical
+wikipedia: https://en.wikipedia.org/wiki/UFO:_Enemy_Unknown
 
 packages:
   xcom-ufo-defense-data:

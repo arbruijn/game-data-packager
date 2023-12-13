@@ -4,6 +4,7 @@ franchise: Zork
 copyright: "\u00a9 1996 Activision"
 plugin: scummvm_common
 wiki: Zork_Nemesis
+wikipedia: https://en.wikipedia.org/wiki/Zork_Nemesis
 gameid: znemesis
 disks: 3
 # or 1 DVD

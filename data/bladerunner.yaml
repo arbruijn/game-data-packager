@@ -3,6 +3,7 @@ longname: Blade Runner
 copyright: "\u00a9 1997 Westwood Studios"
 plugin: scummvm_common
 wiki: Blade_Runner
+wikipedia: https://en.wikipedia.org/wiki/Blade_Runner_(1997_video_game)
 missing_langs: [de,es,it,ru]
 # for upgrade from versions where it was not multilingual
 try_repack_from:

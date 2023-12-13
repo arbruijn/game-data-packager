@@ -16,6 +16,7 @@ try_repack_from:
 
 plugin: doom_common
 wiki: Doom_II
+wikipedia: https://en.wikipedia.org/wiki/Doom_II
 
 help_text: |
   Please provide the DOOM2.WAD from Doom 2 version 1.9.

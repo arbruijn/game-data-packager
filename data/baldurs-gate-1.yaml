@@ -3,6 +3,7 @@ franchise: "Baldur's Gate"
 longname: "Baldur's Gate -  The Original Saga"
 copyright: "\u00a9 1998 Bioware"
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/Baldur%27s_Gate
 engine: gemrb-baldurs-gate
 compression: [-Zgzip, -z1]
 missing_langs: [de,pl,ru]

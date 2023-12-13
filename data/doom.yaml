@@ -16,6 +16,7 @@ try_repack_from:
 
 plugin: doom_common
 wiki: Doom
+wikipedia: https://en.wikipedia.org/wiki/Doom_%28video_game%29
 
 help_text: |
   Please provide the DOOM.WAD from either Doom 1.9 (episodes 1-3)

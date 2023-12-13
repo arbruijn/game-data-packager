@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1992 Sierra Entertainment"
 plugin: scummvm_common
 wiki: King%27s_Quest_VI
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_VI:_Heir_Today,_Gone_Tomorrow
 gameid: kq6
 
 packages:

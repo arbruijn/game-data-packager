@@ -3,6 +3,7 @@ longname: "Codename: ICEMAN"
 copyright: "\u00a9 1989 Sierra"
 plugin: scummvm_common
 wiki: "Codename:_ICEMAN"
+wikipedia: https://en.wikipedia.org/wiki/Codename:_ICEMAN
 
 packages:
   iceman-data:

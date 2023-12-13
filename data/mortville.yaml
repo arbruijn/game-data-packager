@@ -4,6 +4,7 @@ copyright: "\u00a9 1987 Lankhor"
 plugin: scummvm_common
 engine: scummvm (>= 1.7.0)
 wiki: Mortville_Manor
+wikipedia: https://en.wikipedia.org/wiki/Mortville_Manor
 missing_langs: [en]
 gameid: mortevielle
 

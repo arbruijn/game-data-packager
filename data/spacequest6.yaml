@@ -6,6 +6,7 @@ plugin: scummvm_common
 engine: scummvm (>= 2.0.0)
 gameid: sq6
 wiki: Space_Quest_6
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_6:_The_Spinal_Frontier
 gog:
   url: space_quest_4_5_6
   game: space_quest_6_roger_wilco_in_the_spinal_frontier

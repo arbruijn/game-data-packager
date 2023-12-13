@@ -4,6 +4,7 @@ franchise: The Legend of Kyrandia
 copyright: "\u00a9 1993 Westwood Studios"
 plugin: scummvm_common
 wiki: "The_Legend_of_Kyrandia:_Book_Two:_Hand_of_Fate"
+wikipedia: https://en.wikipedia.org/wiki/The_Legend_of_Kyrandia
 gameid: kyra2
 
 packages:

@@ -4,6 +4,7 @@ franchise: Ultima
 copyright: "\u00a9 1992-1993 Origin Systems"
 engine: exult
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/Ultima_VII:_The_Black_Gate
 try_repack_from:
 - ~/.exult/
 missing_langs: [de,es,fr]

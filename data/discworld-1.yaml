@@ -4,6 +4,7 @@ franchise: Discworld
 copyright: "\u00a9 1995 TWG"
 plugin: scummvm_common
 wiki: Discworld_1
+wikipedia: https://en.wikipedia.org/wiki/Discworld_%28video_game%29
 gameid: dw
 
 packages:

@@ -5,6 +5,7 @@ copyright: "\u00a9 1980 Sierra"
 plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Mystery_House
+wikipedia: https://en.wikipedia.org/wiki/Mystery_House
 
 
 packages:

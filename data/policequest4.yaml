@@ -4,6 +4,7 @@ franchise: Police Quest
 copyright: "\u00a9 1993 Sierra Entertainment"
 plugin: scummvm_common
 wiki: Police_Quest_IV
+wikipedia: https://en.wikipedia.org/wiki/Police_Quest
 gameid: pq4
 engine: scummvm (>= 2.0.0)
 

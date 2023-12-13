@@ -9,6 +9,7 @@ try_repack_from:
 plugin: scummvm_common
 gameid: maniac
 wiki: Maniac_Mansion
+wikipedia: https://en.wikipedia.org/wiki/Maniac_Mansion
 
 packages:
   maniacmansion-en-data:

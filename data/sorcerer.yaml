@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1984 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Sorcerer_(video_game)
 
 packages:
   sorcerer-data:

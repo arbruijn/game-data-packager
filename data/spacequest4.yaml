@@ -4,6 +4,7 @@ franchise: Space Quest
 copyright: "\u00a9 1991 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest_IV
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_IV:_Roger_Wilco_and_the_Time_Rippers
 gameid: sq4
 missing_langs: [de,es,it,ja]
 

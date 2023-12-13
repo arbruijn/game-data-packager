@@ -2,6 +2,7 @@
 longname: "Starcross: Interlogic Science Fiction"
 plugin: z_code
 copyright: "\u00a9 1982 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Starcross_(video_game)
 
 packages:
   starcross-data:

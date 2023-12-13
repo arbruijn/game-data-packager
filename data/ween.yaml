@@ -3,6 +3,7 @@ longname: "Ween: The Prophecy"
 copyright: "\u00a9 1993 Coktel Vision"
 plugin: scummvm_common
 wiki: The_Prophecy
+wikipedia: https://en.wikipedia.org/wiki/The_Prophecy_(video_game)
 
 packages:
   ween-the-prophecy-en-data:

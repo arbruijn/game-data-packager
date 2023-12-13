@@ -13,6 +13,7 @@ engine: quake | quake-server
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake
+wikipedia: https://en.wikipedia.org/wiki/Quake_(video_game)
 
 help_text: |
   For quake-registered, you must provide id1/pak1.pak or a directory

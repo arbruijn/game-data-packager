@@ -4,6 +4,7 @@ franchise: Space Quest
 copyright: "\u00a9 1989 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest_III
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_III:_The_Pirates_of_Pestulon
 gameid: sq3
 
 missing_langs: [de]

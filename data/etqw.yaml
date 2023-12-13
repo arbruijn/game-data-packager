@@ -6,6 +6,7 @@ engine: etqw | etqw-server
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Enemy_Territory%3A_Quake_Wars
+wikipedia: https://en.wikipedia.org/wiki/Enemy_Territory:_Quake_Wars
 compression: false
 binary_executables: i386
 try_repack_from:

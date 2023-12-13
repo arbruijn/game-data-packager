@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1986 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Ballyhoo_(video_game)
 
 packages:
   ballyhoo-data:

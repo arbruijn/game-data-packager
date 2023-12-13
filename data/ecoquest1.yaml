@@ -4,6 +4,7 @@ franchise: EcoQuest
 copyright: "\u00a9 1991 Sierra Entertainment"
 plugin: scummvm_common
 wiki: EcoQuest
+wikipedia: https://en.wikipedia.org/wiki/EcoQuest
 gameid: ecoquest
 missing_langs: [de,es]
 

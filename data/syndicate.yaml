@@ -5,6 +5,7 @@ try_repack_from: [/usr/share/games/freesynd/data]
 copyright: "\u00a9 1993 Bullfrog Productions"
 engine: freesynd
 genre: Tactical
+wikipedia: https://en.wikipedia.org/wiki/Syndicate_(video_game)
 
 packages:
   syndicate-data:

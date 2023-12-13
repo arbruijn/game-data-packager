@@ -11,6 +11,7 @@ copyright: "\u00a9 1999 Epic Games"
 genre: First-person shooter
 wikibase: http://liandri.beyondunreal.com/
 wiki: Unreal_Tournament
+wikipedia: https://en.wikipedia.org/wiki/Unreal_Tournament
 compress_deb: [-Zgzip, -z4]
 binary_executables: amd64 i386
 gog:

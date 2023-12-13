@@ -4,6 +4,7 @@ copyright: "\u00a9 1996 DreamWorks Interactive"
 plugin: scummvm_common
 engine: scummvm (>= 1.7.0)
 wiki: The_Neverhood
+wikipedia: https://en.wikipedia.org/wiki/The_Neverhood
 
 missing_langs: [ja]
 # released in Japan as Klaymen Klaymen

@@ -2,6 +2,7 @@
 longname: "Deadline: An Interlogic Mystery"
 plugin: z_code
 copyright: "\u00a9 1982 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Deadline_(video_game)
 
 packages:
   deadline-data:

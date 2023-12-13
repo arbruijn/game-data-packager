@@ -2,6 +2,7 @@
 longname: "Border Zone: A Game of Intrigue"
 plugin: z_code
 copyright: "\u00a9 1987 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Border_Zone_(video_game)
 
 packages:
   border-zone-data:

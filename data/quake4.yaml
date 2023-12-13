@@ -9,6 +9,7 @@ steam:
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake_4
+wikipedia: https://en.wikipedia.org/wiki/Quake_4
 compression: false
 binary_executables: i386
 

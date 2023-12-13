@@ -5,6 +5,7 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: stark:tlj
 wiki: The_Longest_Journey
+wikipedia: https://en.wikipedia.org/wiki/The_Longest_Journey
 try_repack_from:
   - /usr/share/games/longest-journey
 

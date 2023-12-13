@@ -4,6 +4,7 @@ gameid: queen
 longname: "Flight of the Amazon Queen"
 copyright: "\u00a9 1995 Interactive Binary Illusion"
 wiki: Flight_of_the_Amazon_Queen
+wikipedia: https://en.wikipedia.org/wiki/Flight_of_the_Amazon_Queen
 help_text: |
   On Debian, if you are interrested in the English version,
   just do "apt install flight-of-the-amazon-queen" instead,

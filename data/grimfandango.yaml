@@ -4,6 +4,7 @@ copyright: "\u00a9 1998 LucasArts Entertainment Company LLC"
 plugin: scummvm_common
 gameid: grim
 wiki: Grim_Fandango
+wikipedia: https://en.wikipedia.org/wiki/Grim_Fandango
 disks: 2
 engine: scummvm (>= 2.5.0)
 

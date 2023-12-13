@@ -4,6 +4,7 @@ franchise: Space Quest
 copyright: "\u00a9 1987 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest_II
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_II:_Vohaul%27s_Revenge
 gameid: sq2
 
 packages:

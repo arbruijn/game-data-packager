@@ -6,6 +6,7 @@ copyright: "\u00a9 1995 Lucasfilm Games"
 compression: [-Zgzip, -z1]
 plugin: scummvm_common
 wiki: Full_Throttle
+wikipedia: https://en.wikipedia.org/wiki/Full_Throttle_(1995_video_game)
 gameid: ft
 missing_langs: [de,es,it,pt_BR]
 # for upgrade from versions where it was not multilingual

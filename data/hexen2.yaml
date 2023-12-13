@@ -9,6 +9,7 @@ franchise: Heretic
 copyright: "\u00a9 1997 Raven Software, id Software, Activision"
 engine: "uhexen2 | hexen2-engine"
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Hexen_II
 
 help_text: |
   The hexen2-data package requires data1/pak0.pak and data1/pak1.pak from

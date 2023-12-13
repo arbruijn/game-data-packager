@@ -3,6 +3,7 @@ longname: Blake Stone Episodes 1&2
 copyright: "\u00a9 1993 JAM Productions"
 engine: bstone
 genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Blake_Stone:_Aliens_of_Gold
 
 help_text: |
   The 'bstone' engine supports all versions of Blake Stone.

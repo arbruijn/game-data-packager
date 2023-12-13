@@ -3,6 +3,7 @@ copyright: "\u00a9 1995 L.K. Avalon"
 longname: Sołtys
 plugin: scummvm_common
 wiki: Soltys
+wikipedia: https://pl.wikipedia.org/wiki/So%C5%82tys_%28gra_komputerowa%29
 
 packages:
   soltys-en-data:

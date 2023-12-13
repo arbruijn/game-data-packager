@@ -3,6 +3,7 @@ longname: "Inherit the Earth: Quest for the Orb"
 copyright: "\u00a9 1994 The Dreamers Guild"
 plugin: scummvm_common
 wiki: Inherit_the_Earth
+wikipedia: https://en.wikipedia.org/wiki/Inherit_the_Earth:_Quest_for_the_Orb
 gameid: ite
 gog:
   url: inherit_the_earth

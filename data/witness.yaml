@@ -2,6 +2,7 @@
 longname: "The Witness: An Interlogic Mystery"
 plugin: z_code
 copyright: "\u00a9 1983 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/The_Witness_(1983_video_game)
 
 packages:
   witness-data:

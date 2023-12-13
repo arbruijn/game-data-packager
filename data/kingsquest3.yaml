@@ -4,6 +4,7 @@ franchise: "King's Quest"
 copyright: "\u00a9 1986 Sierra On-Line"
 plugin: scummvm_common
 wiki: King%27s_Quest_III
+wikipedia: https://en.wikipedia.org/wiki/King%27s_Quest_III:_To_Heir_Is_Human
 gameid: kq3
 
 packages:

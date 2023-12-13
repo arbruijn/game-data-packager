@@ -2,6 +2,7 @@
 longname: "Nord and Bert Couldn't Make Head or Tail of It"
 plugin: z_code
 copyright: "\u00a9 1987 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Nord_and_Bert_Couldn%27t_Make_Head_or_Tail_of_It
 
 packages:
   nord-and-bert-data:

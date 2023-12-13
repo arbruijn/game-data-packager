@@ -13,6 +13,7 @@ try_repack_from:
 - '~/.wine/drive_c/Program Files/Return to Castle Wolfenstein/'
 wikibase: http://wolfenstein.wikia.com/wiki/
 wiki: Return_to_Castle_Wolfenstein
+wikipedia: https://en.wikipedia.org/wiki/Return_to_Castle_Wolfenstein
 
 # Like Jedi Academy, there isn't much point in compressing this .deb.
 compression: false

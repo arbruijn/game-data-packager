@@ -2,6 +2,7 @@
 longname: The Hitchhiker's Guide to the Galaxy
 plugin: z_code
 copyright: "\u00a9 1984 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy_(video_game)
 try_repack_from: [/usr/share/pixmaps]
 
 copyright_notice:

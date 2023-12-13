@@ -5,6 +5,7 @@ copyright: "\u00a9 1989 Sierra"
 plugin: scummvm_common
 gameid: laurabow
 wiki: Laura_Bow:_The_Colonel%27s_Bequest
+wikipedia: https://en.wikipedia.org/wiki/The_Colonel%27s_Bequest
 
 packages:
   laura-bow1-data:

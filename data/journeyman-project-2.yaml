@@ -6,6 +6,7 @@ engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
 gameid: buried:buried
 wiki: "The_Journeyman_Project_2:_Buried_in_Time"
+wikipedia: https://en.wikipedia.org/wiki/The_Journeyman_Project_2:_Buried_in_Time
 gog:
   url: journeyman_project_2
 

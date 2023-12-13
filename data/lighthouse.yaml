@@ -5,6 +5,7 @@ engine: scummvm (>= 2.0.0)
 plugin: scummvm_common
 gameid: sci:lighthouse
 wiki: Lighthouse
+wikipedia: https://en.wikipedia.org/wiki/Lighthouse:_The_Dark_Being
 gog:
   url: lighthouse_the_dark_being
 

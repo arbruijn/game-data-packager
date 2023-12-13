@@ -2,6 +2,7 @@
 longname: "Planescape Torment"
 copyright: "\u00a9 1999 Interplay Productions"
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/Planescape:_Torment
 engine: gemrb-planescape-torment
 compression: [-Zgzip, -z1]
 missing_langs: [de,pl]

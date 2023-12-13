@@ -2,6 +2,7 @@
 longname: "Dune II: Battle for Arrakis"
 copyright: "\u00a9 1992 Westwood Studios"
 genre: Strategy
+wikipedia: https://en.wikipedia.org/wiki/Dune_II
 engine: dunelegacy
 
 # http://dunelegacy.sourceforge.net/website/pakfilelist.html

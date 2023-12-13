@@ -4,6 +4,7 @@ franchise: Space Quest
 copyright: "\u00a9 1993 Sierra"
 plugin: scummvm_common
 wiki: Space_Quest_V
+wikipedia: https://en.wikipedia.org/wiki/Space_Quest_V:_The_Next_Mutation
 gameid: sq5
 
 packages:

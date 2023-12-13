@@ -3,6 +3,7 @@ longname: The Dig
 copyright: "\u00a9 1995 LucasArts"
 plugin: scummvm_common
 wiki: The_Dig
+wikipedia: https://en.wikipedia.org/wiki/The_Dig
 gog:
   # also seen with language suffix: "... (French)" or "... French",
   # and the same for German, Italian, Spanish

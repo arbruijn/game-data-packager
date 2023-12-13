@@ -3,6 +3,7 @@ franchise: "Icewind Dale"
 longname: "Icewind Dale 2"
 copyright: "\u00a9 2002 Interplay Entertainment Corp."
 genre: Role Playing
+wikipedia: https://en.wikipedia.org/wiki/Icewind_Dale_II
 engine: gemrb-icewind-dale-2
 compression: [-Zgzip, -z1]
 missing_langs: [de,fr,pl,ru]

@@ -6,6 +6,7 @@ genre: Role Playing
 plugin: scummvm_common
 engine: scummvm (>= 2.1.0)
 wiki: Quest_for_Glory_IV
+wikipedia: https://en.wikipedia.org/wiki/Quest_for_Glory_IV:_Shadows_of_Darkness
 
 packages:
   quest-for-glory4-data:

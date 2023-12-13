@@ -1,6 +1,7 @@
 ---
 plugin: z_code
 copyright: "\u00a9 1983 Infocom"
+wikipedia: https://en.wikipedia.org/wiki/Infidel_(video_game)
 
 packages:
   infidel-data:
