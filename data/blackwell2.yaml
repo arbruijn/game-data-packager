@@ -4,7 +4,9 @@ franchise: Blackwell
 copyright: "\u00a9 2007 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
-wiki: Blackwell_Unbound
+wiki: Blackwell_series
+# wiki: Blackwell_Unbound does not exist (yet)
+wikipedia: https://en.wikipedia.org/wiki/Blackwell_Unbound
 
 packages:
   blackwell2-data:

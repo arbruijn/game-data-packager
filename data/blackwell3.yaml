@@ -4,7 +4,9 @@ franchise: Blackwell
 copyright: "\u00a9 2009 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
-wiki: The_Blackwell_Convergence
+wiki: Blackwell_series
+# wiki: The_Blackwell_Convergence does not exist (yet)
+wikipedia: https://en.wikipedia.org/wiki/The_Blackwell_Convergence
 
 packages:
   blackwell3-data:

@@ -4,7 +4,9 @@ franchise: Blackwell
 copyright: "\u00a9 2014 Wadjet Eye Games"
 engine: scummvm (>= 2.5.0)
 plugin: scummvm_common
-wiki: The_Blackwell_Epiphany
+wiki: Blackwell_series
+# wiki: The_Blackwell_Epiphany does not exist (yet)
+wikipedia: https://en.wikipedia.org/wiki/The_Blackwell_Epiphany
 
 packages:
   blackwell5-data:
