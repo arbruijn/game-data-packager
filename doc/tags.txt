@@ -24,6 +24,7 @@ help_text: string
 disabled_help_text: string
 wikibase: string (url)
 wiki: string
+wikipedia : string
 oars:
   <key>: string
 

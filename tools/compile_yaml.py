@@ -10,27 +10,11 @@ import sys
 
 from game_data_packager.util import load_yaml
 
-srcdir = os.path.dirname(
-    os.path.dirname(
-        os.path.abspath(__file__)
-    )
-)
-
 
 def main(f: str, out: str) -> None:
     with open(f, encoding='utf-8') as fd:
         data = load_yaml(fd)
     game = os.path.basename(f)[5:].split('.')[0]
-
-    with open(
-        os.path.join(srcdir, 'data', 'wikipedia.csv'),
-        'r', encoding='utf8',
-    ) as csv:
-        for line in csv.readlines():
-            shortname, url = line.strip().split(';', 1)
-            if shortname == game:
-                data['wikipedia'] = url
-                break
 
     v = data.pop('files', None)
     offload = os.path.splitext(out)[0] + '.files'

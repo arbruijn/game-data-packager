@@ -17,7 +17,6 @@ from bs4 import BeautifulSoup
 from game_data_packager.game import load_games
 from game_data_packager.util import AGENT
 
-CSV = 'data/wikipedia.csv'
 denylist = ['compet-n', 'hacx']
 
 try:
@@ -25,21 +24,12 @@ try:
 except IndexError:
     todo = '*'
 
-urls = dict()
-with open(CSV, 'r', encoding='utf8') as f:
-    for line in f.readlines():
-        line = line.strip()
-        if not line:
-            continue
-        shortname, url = line.split(';', 1)
-        urls[shortname] = url
-
 
 def is_wikipedia(href: str) -> bool:
     return bool(href) and "wikipedia" in href
 
 
-def add_wikipedia_to_game_yaml(game: str, url: str) -> bool:
+def add_wikipedia_to_game_yaml(game: str, url: str) -> None:
     print('Add %s to game %s' % (url, game))
     filename = f"data/{game}.yaml"
     with open(filename) as fh:
@@ -65,11 +55,7 @@ for shortname, game in load_games(game=todo, use_vfs=False).items():
         continue
     if shortname in denylist:
         continue
-    if shortname in urls and game.wikipedia is None:
-        add_wikipedia_to_game_yaml(shortname, urls[shortname])
     if not game.wiki:
-        continue
-    if shortname in urls:
         continue
 
     print('processing %s ...' % shortname)
@@ -85,12 +71,6 @@ for shortname, game in load_games(game=todo, use_vfs=False).items():
     for tag in soup.find_all(href=is_wikipedia):
         print('  ' + tag['href'])
         add_wikipedia_to_game_yaml(shortname, tag['href'])
-        urls[shortname] = tag['href']
 
     # break
     time.sleep(1)
-
-# write it back
-with open(CSV, 'w', encoding='utf8') as f:
-    for shortname in sorted(urls.keys()):
-        f.write(shortname + ';' + urls[shortname] + '\n')
