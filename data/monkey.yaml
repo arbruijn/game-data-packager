@@ -30,6 +30,12 @@ packages:
     - midi roms
     - some flac rip
 
+  secret-of-monkey-island-floppy-en-data:
+    better_version: secret-of-monkey-island-en-data
+    provides: secret-of-monkey-island-data
+    install:
+    - assets floppy english
+
   secret-of-monkey-island-floppy-de-data:
     version: "1.1"
     better_version: secret-of-monkey-island-de-data
@@ -69,6 +75,18 @@ groups:
     group_members: |
       8955      305d3dd57c96c65b017bc70c8c7cfb5e monkey.000?de
       4790965   9a70eb103fbd71d24a5d606d27fdc3b2 monkey.001?de
+
+  assets floppy english:
+    group_members: |
+      8357      15e03ffbfeddb9c2aebc13dcb2a4a8f4 000.lfl?en_floppy
+      2264      280f20d081cc7701c38dfdc8b701c58c 901.lfl?en_floppy
+      3335      13a9297cca1b33c4ef9c24ed1dacc64d 902.lfl?en_floppy
+      2019      0c60481ff858c0e8ab136adab5fa5bdc 903.lfl?en_floppy
+      4368      6c99003057f3b84d9fedf7a88dba813b 904.lfl?en_floppy
+      1099338   0c5f3ffb058fab70f1fad885bdcffe4a disk01.lec?en_floppy
+      1114187   e68987c6d06e48ccc91f0161d3cf7631 disk02.lec?en_floppy
+      1181719   cee6499a8d29a92c370bb293c5e0c4ee disk03.lec?en_floppy
+      1046757   8de9e90998a81c3c2b5aabd11d20aa87 disk04.lec?en_floppy
 
   assets floppy german:
     group_members: |
@@ -127,6 +145,15 @@ groups:
       9681311   021535a118b56e222b3497be79a73427 track24.fla
 
 sha1sums: |
+  65e1ba6557eb839a530fb17c97adbef226c17c7b 000.lfl?en_floppy
+  bb4a3b8f2af0c919e2d7b3b01ae3b8837ffd8a6f 901.lfl?en_floppy
+  c72b60b4f58603ef5651d66e708fc5b8fd776f5a 902.lfl?en_floppy
+  8ad3b1901bac27c7d1bf61e55bb43de3d1ddedc1 903.lfl?en_floppy
+  0685377f67a289e70c0fd22435ee6183aa659b74 904.lfl?en_floppy
+  7edae74fe31cbaea137fcc64c1aa81457e661977 disk01.lec?en_floppy
+  61a9619fdd261d6e04a8de4130971bdde1ec2d3e disk02.lec?en_floppy
+  dee3329632adf918941012dd41fd60b040a2f747 disk03.lec?en_floppy
+  d818a83e41dd8f84542a3b263c9fb6aa56daf1d2 disk04.lec?en_floppy
   928c2cb962759e69af2d1fdafb9722b378471a43 000.lfl?de_floppy
   a1275e33074eff49c08f1a61ec9d7efed37e8c9d 901.lfl?de_floppy
   39b5002abaf0072468cb3dea1c20e6142569d3d0 902.lfl?de_floppy
@@ -148,6 +175,15 @@ sha1sums: |
   f6b1eebc4b2d200ec6d3d21d51325d5b48c60252 mt32_pcm.rom
 
 sha256sums: |
+  a31b3955c1c8be2ee36efffd97d7641441cd8717db58539ee88566c5b50e442c 000.lfl?en_floppy
+  0d341d1dfec0399083ef2c274cbb3464e1f1fba16090450f48f9551aabe3a023 901.lfl?en_floppy
+  2b76090dc87fcae88fa1a850adac84e3314713fda193f6c6312822593e285608 902.lfl?en_floppy
+  6b5426627b7e7704779ecf40116c66a6563f036776611d4bc5cd033e985c221c 903.lfl?en_floppy
+  9c90c965b6f110a057cc7524e044984123b3940dcba81c6487abe7388b29a415 904.lfl?en_floppy
+  bfa0d618af787a251dc19ef657795adc54a15dd08599082df16c9052a6711b06 disk01.lec?en_floppy
+  311f4c3c149a667afaaf11797f7a7eff88019690a8d1d0746043ea45ea455515 disk02.lec?en_floppy
+  200cdd63c19fbbc967c0fffa3d5838127ae38f12fe479adc778c7ae6703b583f disk03.lec?en_floppy
+  05be108877a3702a7775ece78d46f4fbd8447b383f77d5599179aa2e1b9d67cb disk04.lec?en_floppy
   c2d8c664028d326385de016b9d781fc0a33917a1de3032b5f2fce1191baa8522 000.lfl?de_floppy
   cf05602bdfea70f0c28f3755d91379b7f9ac5e54bf6a0b1a5451158cf02e3888 901.lfl?de_floppy
   2bdbb2238f0ee473f1903693337569b18fc1e216f3286b23a7336a38536ee3ce 902.lfl?de_floppy
