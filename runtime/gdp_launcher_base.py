@@ -217,6 +217,11 @@ class Launcher:
                 and os.path.exists('/usr/lib/ut99/System64/ut-bin')
             ):
                 self.expand_tokens['UT99System'] = 'System64'
+            elif (
+                os.uname().machine == 'aarch64'
+                and os.path.exists('/usr/lib/ut99/SystemARM64/ut-bin')
+            ):
+                self.expand_tokens['UT99System'] = 'SystemARM64'
             else:
                 self.expand_tokens['UT99System'] = 'System'
 

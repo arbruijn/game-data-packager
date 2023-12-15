@@ -200,11 +200,6 @@ class FullLauncher(Launcher):
 
     def exec_game(self, _unused: Any = None) -> None:
         if self.id == 'ut99' or self.id == 'ut2004':
-            dest = os.path.join(self.dot_directory, 'System64')
-
-            with suppress(FileExistsError):
-                os.symlink('System', dest)
-
             if (
                   self.id == 'ut2004' or
                   self.expand_tokens['UT99System'] == 'System64'
@@ -214,6 +209,18 @@ class FullLauncher(Launcher):
                     '/usr/lib64',
                     '/usr/lib',
                 ]
+                dest = os.path.join(self.dot_directory, 'System64')
+                with suppress(FileExistsError):
+                    os.symlink('System', dest)
+            elif self.expand_tokens['UT99System'] == 'SystemARM64':
+                libdirs = [
+                    '/usr/lib/aarch64-linux-gnu',
+                    '/usr/lib64',
+                    '/usr/lib',
+                ]
+                dest = os.path.join(self.dot_directory, 'SystemARM64')
+                with suppress(FileExistsError):
+                    os.symlink('System', dest)
             else:
                 libdirs = [
                     '/usr/lib/i386-linux-gnu',
