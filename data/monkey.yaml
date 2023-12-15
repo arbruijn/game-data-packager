@@ -20,6 +20,12 @@ packages:
     - midi roms
     - some flac rip
 
+  secret-of-monkey-island-floppy-en-data:
+    better_version: secret-of-monkey-island-en-data
+    provides: secret-of-monkey-island-data
+    install:
+    - assets floppy english
+
   secret-of-monkey-island-de-data:
     provides: secret-of-monkey-island-data
     lang: de
@@ -29,12 +35,6 @@ packages:
     optional:
     - midi roms
     - some flac rip
-
-  secret-of-monkey-island-floppy-en-data:
-    better_version: secret-of-monkey-island-en-data
-    provides: secret-of-monkey-island-data
-    install:
-    - assets floppy english
 
   secret-of-monkey-island-floppy-de-data:
     version: "1.1"
