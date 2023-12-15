@@ -1,12 +1,15 @@
 ---
 copyright: "\xA9 1999 Hasbro Interactive, MicroProse Inc and Chris Sawyer."
+franchise: Roller Coaster Tycoon
 longname: "Roller Coaster Tycoon"
 genre: Simulation
 
 # TODO make these depend on roller-coaster-tycoon2-data
 
+
 packages:
   roller-coaster-tycoon-data:
+    expansion_for_ext: roller-coaster-tycoon2-data
     install:
     - assets base
     - Data/csg1.dat
