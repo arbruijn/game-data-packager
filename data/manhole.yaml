@@ -8,17 +8,18 @@ genre: Kids
 
 packages:
   manhole-ega-data:
-    better_version: manhole-vga-data
+    better_version: manhole-data
     install:
     - manhole.dat
     - music.blk
     - pics.blk
     - snds.blk
 
-  manhole-vga-data:
-    longname: "The Manhole (enhanced)"
+  manhole-data:
+    longname: "The Manhole (New and Enhanced)"
     copyright: "\u00a9 1992 Cyan Worlds"
     gameid: manhole-cd
+    try_repack_from: [/usr/share/games/manhole-vga-data]
     install:
     - manhole.dat?cd
     - manhole.prj
