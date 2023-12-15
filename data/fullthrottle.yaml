@@ -10,9 +10,7 @@ wikipedia: https://en.wikipedia.org/wiki/Full_Throttle_(1995_video_game)
 gameid: ft
 missing_langs: [de,es,it,pt_BR]
 # for upgrade from versions where it was not multilingual
-try_repack_from:
-  - /usr/share/games/full-throttle
-  - /usr/share/games/fullthrottle
+try_repack_from: [$assets/full-throttle, $assets/fullthrottle]
 
 help_text: |
   A demo can be found at these locations:

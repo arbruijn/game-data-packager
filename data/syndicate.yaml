@@ -1,6 +1,6 @@
 ---
 # reference: /usr/share/games/freesynd/data/ref/original_data.crc
-try_repack_from: [/usr/share/games/freesynd/data]
+try_repack_from: [$asset/freesynd/data]
 
 copyright: "\u00a9 1993 Bullfrog Productions"
 engine: freesynd

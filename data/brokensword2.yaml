@@ -8,8 +8,8 @@ wikipedia: https://en.wikipedia.org/wiki/Broken_Sword_II:_The_Smoking_Mirror
 disks: 2
 franchise: Broken Sword
 try_repack_from:
-  - /usr/share/games/brokensword2
-  - /usr/share/games/brokensword2-demo
+  - $assets/brokensword2
+  - $assets/brokensword2-demo
 
 packages:
   brokensword2-demo-en-data:

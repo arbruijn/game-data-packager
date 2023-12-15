@@ -6,8 +6,7 @@ wiki: Blade_Runner
 wikipedia: https://en.wikipedia.org/wiki/Blade_Runner_(1997_video_game)
 missing_langs: [de,es,it,ru]
 # for upgrade from versions where it was not multilingual
-try_repack_from:
-  - /usr/share/games/bladerunner
+try_repack_from: [$assets/bladerunner]
 
 packages:
   bladerunner-en-data:

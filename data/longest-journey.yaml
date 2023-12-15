@@ -6,8 +6,7 @@ plugin: scummvm_common
 gameid: stark:tlj
 wiki: The_Longest_Journey
 wikipedia: https://en.wikipedia.org/wiki/The_Longest_Journey
-try_repack_from:
-  - /usr/share/games/longest-journey
+try_repack_from: [$assets/longest-journey]
 
 packages:
   longest-journey-en-data:

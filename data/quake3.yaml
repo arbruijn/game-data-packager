@@ -16,7 +16,7 @@ wikipedia: https://en.wikipedia.org/wiki/Quake_3_Arena
 compression: false
 try_repack_from:
 # Older versions of g-d-p used this directory
-- /usr/share/games/quake3
+- $assets/quake3
 # The proprietary binaries used this directory by default, and so does
 # ioquake3 upstream
 - /usr/local/games/quake3

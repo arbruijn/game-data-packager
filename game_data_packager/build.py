@@ -2099,6 +2099,7 @@ class PackagingTask:
 
         if search:
             for path in self.game.try_repack_from:
+                path = self.packaging.substitute(path, 'dummy-param')
                 path = os.path.expanduser(path)
                 if os.path.isdir(path) and path not in paths:
                     paths.append(path)

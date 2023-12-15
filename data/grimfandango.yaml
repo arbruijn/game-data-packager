@@ -14,8 +14,7 @@ engine: scummvm (>= 2.5.0)
 # gzip compression is only fractionally smaller than uncompressed.
 compression: false
 # for upgrade from versions where it was not multilingual
-try_repack_from:
-  - /usr/share/games/grimfandango
+try_repack_from: [$assets/grimfandango]
 
 packages:
   grimfandango-en-data:

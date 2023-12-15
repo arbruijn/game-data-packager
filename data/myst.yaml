@@ -6,8 +6,7 @@ plugin: scummvm_common
 engine: scummvm (>= 1.9.0)
 wiki: Myst
 wikipedia: https://en.wikipedia.org/wiki/Myst
-try_repack_from:
-  - /usr/share/games/myst-masterpiece
+try_repack_from: [$assets/myst-masterpiece]
 
 packages:
   myst-masterpiece-en-data:

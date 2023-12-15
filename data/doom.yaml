@@ -11,8 +11,7 @@
 longname: Doom (including Ultimate Doom)
 franchise: Doom
 copyright: "\u00a9 1993 id Software"
-try_repack_from:
-- /usr/share/games/doom3bfg
+try_repack_from: [$assets/doom3bfg]
 
 plugin: doom_common
 wiki: Doom

@@ -12,8 +12,8 @@ disks: 2
 
 # for upgrade from versions where it was not multilingual
 try_repack_from:
-  - /usr/share/games/curse-of-monkey-island
-  - /usr/share/games/curse-of-monkey-island-demo
+  - $assets/curse-of-monkey-island
+  - $assets/curse-of-monkey-island-demo
 help_text: |
   A demo can be downloaded here:
   http://download.cnet.com/The-Curse-of-Monkey-Island-demo/3000-2097_4-10010614.html

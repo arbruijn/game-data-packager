@@ -8,7 +8,7 @@ wikipedia: https://en.wikipedia.org/wiki/Broken_Sword:_The_Shadow_of_the_Templar
 disks: 2
 franchise: Broken Sword
 try_repack_from:
-  - /usr/share/games/brokensword1
+  - $assets/brokensword1
 
 # http://wiki.scummvm.org/index.php/Datafiles#Broken_Sword:_The_Shadow_of_the_Templars
 

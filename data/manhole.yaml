@@ -5,6 +5,7 @@ plugin: scummvm_common
 wiki: The_Manhole
 wikipedia: https://en.wikipedia.org/wiki/The_Manhole
 genre: Kids
+try_repack_from: [$assets/manhole-vga-data]
 
 packages:
   manhole-ega-data:
@@ -19,7 +20,6 @@ packages:
     longname: "The Manhole (New and Enhanced)"
     copyright: "\u00a9 1992 Cyan Worlds"
     gameid: manhole-cd
-    try_repack_from: [/usr/share/games/manhole-vga-data]
     install:
     - manhole.dat?cd
     - manhole.prj
