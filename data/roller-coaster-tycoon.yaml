@@ -1,0 +1,834 @@
+---
+copyright: "\xA9 1999 Hasbro Interactive, MicroProse Inc and Chris Sawyer."
+longname: "Roller Coaster Tycoon"
+genre: Simulation
+
+# TODO make these depend on roller-coaster-tycoon2-data
+
+packages:
+  roller-coaster-tycoon-data:
+    install:
+    - assets base
+    - Data/csg1.dat
+    - Data/css2.dat
+    - Data/game.cfg
+
+  roller-coaster-tycoon-corkscrew-follies-loopy-landscapes-data:
+    copyright: "\xA9 2001 Hasbro Interactive. \xA9 1999 Chris Sawyer."
+    expansion_for: roller-coaster-tycoon-data
+    # Override the install location, as openrct2 assumes the base game files and any expansion pack files are co-installed to the same parent directory
+    install_to: $assets/roller-coaster-tycoon
+    install:
+    - assets expansion packs
+    - Data/csg1i.dat
+    - Data/css17.dat
+
+files:
+  # American English CD-ROM (1999 release with no extension packs) doesn't need any special processing
+  # American English Loopy Landscapes CD-ROM (2001 release, product #04-22215CD1) doesn't need any special processing
+
+  # GOG.com installer
+  setup_rollercoaster_tycoon_deluxe_1.20.015_(17822).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets base
+    - assets expansion packs
+    - Data/csg1.dat?gog
+    - Data/csg1i.dat?cfll_exp
+    - Data/css2.dat?gog
+    - Data/css17.dat?cfll_exp
+    - Data/game.cfg?gog
+
+  # GOG.com installer
+  setup_rollercoaster_tycoon_deluxe_2.1.0.18.exe:
+    unpack:
+      format: innoextract
+    provides:
+    - assets base
+    - assets expansion packs
+    - Data/csg1.dat?gog
+    - Data/csg1i.dat?cfll_exp
+    - Data/css2.dat?gog
+    - Data/css17.dat?cfll_exp
+    - Data/game.cfg?gog
+
+  Data/csg1.dat:
+    alternatives:
+    - Data/csg1.dat?cd
+    - Data/csg1.dat?gog
+
+  Data/csg1i.dat:
+    alternatives:
+    - Data/csg1i.dat?cfll_exp
+
+  Data/csg1i.dat?base:
+    unsuitable: openrct2 only supports importing RCT data from a RCT+CF+LL installer
+
+  Data/css2.dat:
+    alternatives:
+    - Data/css2.dat?cd
+    - Data/css2.dat?gog
+
+  Data/css17.dat:
+    alternatives:
+    - Data/css17.dat?cfll_exp
+
+  Data/css17.dat?base:
+    unsuitable: openrct2 only supports importing RCT data from a RCT+CF+LL installer
+
+  Data/game.cfg:
+    alternatives:
+    - Data/game.cfg?cd
+    - Data/game.cfg?gog
+
+groups:
+  archives:
+    group_members: |
+      471749624 56670abd6b317811dfc7877a6ba4f9a6 setup_rollercoaster_tycoon_deluxe_1.20.015_(17822).exe
+      377709936 c6516a80d361a70fd5866fdd18004c46 setup_rollercoaster_tycoon_deluxe_2.1.0.18.exe
+
+  assets variations:
+    group_members: |
+      23164540  af89d110d115ea810b9868cd5e5c8674 Data/csg1.dat?cd
+      41402869  70fb4d862fc96973566f5388e2ad5c1e Data/csg1.dat?gog
+      613840    229e7a7d7b9a6d1cb7de10a474378d12 Data/csg1i.dat?base
+      1118672   997b9c6a69c77676a0b997fdea1df77b Data/csg1i.dat?cfll_exp
+      3345776   216b124e722c4a9a0af37e9838daa7a4 Data/css2.dat?cd
+      3024264   6bafbeae3136affca00d6adacdae4efb Data/css2.dat?gog
+      2801846   fc8f87d40e7f0263c405656abdb80784 Data/css17.dat?base
+      3908268   71f18e36bdccfd9531093440b710c9d6 Data/css17.dat?cfll_exp
+      25        37d2a31196e834ca716db9114295c608 Data/game.cfg?cd
+      100       793150fd17f4577ce5c92c3332c1176a Data/game.cfg?gog
+
+  assets base:
+    group_members: |
+      4651236   403867677c7fbe8032f4f4edc7255cb2 Data/css1.dat
+      6         440ae799bd5f76c11c2e3e33de7eaca4 Data/css10.dat
+      7023288   1df2c449f1b6fa75d099dd4a95d02fa0 Data/css11.dat
+      6         440ae799bd5f76c11c2e3e33de7eaca4 Data/css12.dat
+      3373390   74be9a6ce21149a7bdaf6e1b34aa2013 Data/css13.dat
+      20783042  67d0f5778835b953ac1ec2cc93b237f1 Data/css14.dat
+      10009312  e8e8db9d8d3e7961e0144da820e8432e Data/css15.dat
+      6         440ae799bd5f76c11c2e3e33de7eaca4 Data/css16.dat
+      1244898   755d5bb1188c745dd953d1d2ab099ea6 Data/css3.dat
+      8139054   b2e0354a11cc8c678b7671d9f247c929 Data/css4.dat
+      7796656   f649abef341a6a090d0a642ef6cdfc81 Data/css5.dat
+      15787850  e30c2cd7cf4aa2e67f8a8777f87af78e Data/css6.dat
+      15331658  03217e73c2a838b96305a3e72fa944a6 Data/css7.dat
+      17503414  3a719dab49f641efa79b64d6a6ad10ce Data/css8.dat
+      7005802   70c6cc983c38cbaed01fdb38a7cf8da3 Data/css9.dat
+      307712    8cf3b0fd1b2d988d9d14ae633fb404e7 Data/kanji.dat
+      318004    a1ab6e73f86034878e8a54e8a354d5ab Data/mp.dat
+      115340    43a54d9d08212b5db254c96ef3f21c65 Data/tutk.dat
+      117720    3cabfdb3f5100f594833268565ea484d Data/tutl.dat
+      99904     94b1b84063b05cc965165379f70a763c Data/tutoriak.dat
+      91212     9979a9dc79be86ece84d1c582c55b514 Data/tutorial.dat
+      252       684f798b96c010fe3cdbc05987c3d6dd Scenarios/SC.IDX
+      295483    9502ee4731630da5d97e0a4e0b821d13 Scenarios/SC10.SC4
+      360061    88d43645ed68e25ad3e24d28c68c41f6 Scenarios/SC11.SC4
+      328994    c05e923a11f1da0986ddbf05d0953e41 Scenarios/SC12.SC4
+      285649    87150c6c04e412b0208d7b8db1997226 Scenarios/SC13.SC4
+      266731    14e53f8d706b1b602e6b43c6a0d103f8 Scenarios/SC14.SC4
+      427325    a3a8024490599ad29601150db3bfa6b5 Scenarios/SC15.SC4
+      278709    50a6a51e06c9e19c809f6d6438300ec7 Scenarios/SC16.SC4
+      296149    f72a3cb4e42405ec38574d0cc3012918 Scenarios/SC17.SC4
+      365008    bd571287e214a860a1a0cb8f0dc47180 Scenarios/SC18.SC4
+      279164    4684f2e2fa29fe6609d4ad87290d0bf9 Scenarios/SC19.SC4
+      285428    e995b986d336cc6d45084b480760080e Scenarios/SC20.SC4
+      288425    0a59e24d29119035e8a12cd7bf19f6e3 Scenarios/SC4.SC4
+      320356    86145b33ca08550b574b95ef44a932c8 Scenarios/SC5.SC4
+      337160    e3665688469185e36d132d120d549e32 Scenarios/SC9.SC4
+      283116    4c992dcbbabd612170ca5b468147e40a Scenarios/sc0.SC4
+      286675    db2630472d335200e26da3987ef7f524 Scenarios/sc1.SC4
+      279983    f6098d1e87a75fcb91c2ffa5111de544 Scenarios/sc2.SC4
+      401665    3fb4a47168de88d4bd632241b9a00133 Scenarios/sc3.SC4
+      270201    a63e9e0c1f1a399aa410d73f4c810904 Scenarios/sc6.sc4
+      363806    4431d485e6b806ef7626ab17dd65118b Scenarios/sc7.sc4
+      310514    68bc84dc8a84ce0ecf561f3bde9aebe0 Scenarios/sc8.sc4
+      279       225297c17298fdcb99201bc120d4aaf7 Tracks/Batflyer.TD4
+      52000     d5f0b109db74b92263263d18b5acebe1 Tracks/Batflyer.TP4
+      288       b94e9b363e5c2830d562508c4741eaa9 Tracks/Big 90.TD4
+      52000     db39d5d62daaa3dfdedb1d7f3d4d45f8 Tracks/Big 90.TP4
+      330       1d0f5029df4e31bde643f3b2e244b9e5 Tracks/Big Bob.TD4
+      52000     71cbdbd68c4b5d63008f757a8fa3be9c Tracks/Big Bob.TP4
+      227       f2e3a5d1a9d1420281f126c32c103583 Tracks/Boomerang.TD4
+      52000     87089c8e97963cfcd70720c0bd3eb97f Tracks/Boomerang.TP4
+      329       8c472820bf72eb5162f11f0879d35b69 Tracks/Corkscrew.TD4
+      52000     f17b3e03ef495106d0e3738cc331eb52 Tracks/Corkscrew.TP4
+      272       bc9f15ce135a717fb6f2232ff98b1cda Tracks/Crazy Caterpillar.TD4
+      52000     e042c2fd19c860d62e580e6463fd85bd Tracks/Crazy Caterpillar.TP4
+      340       c304d9fed316a1eb3df6677bc2d4d191 Tracks/Crazy Vole.TD4
+      52000     900b33fe2898d008f3d44befa5ca94d5 Tracks/Crazy Vole.TP4
+      322       feefa5a421867cccb4092263e78bbaa0 Tracks/Danglefeet.TD4
+      52000     b83e2f9d5ac8d6cdc4d113625a36d2ca Tracks/Danglefeet.TP4
+      267       c9e4cdece18b5347f5c1492056f63e15 Tracks/Demon Drop.TD4
+      52000     bcfa2f439682a6cbeb7a061e598a5101 Tracks/Demon Drop.TP4
+      397       8a181789b3eab0079d23b63f87f00a3d Tracks/Exterminator.TD4
+      52000     e42d4390daabbbfec3d56ad65135af2f Tracks/Exterminator.TP4
+      234       a2679723efcb55cb4fb39bd51b668349 Tracks/Figure 8 Track.TD4
+      52000     f49b93f93fe59a26fd321b25b9465e47 Tracks/Figure 8 Track.TP4
+      351       77be308c2554fb08ad1d73d574e45c80 Tracks/Fizzly.TD4
+      52000     6a51bc4fd725b9980923e4d7dabfbf3a Tracks/Fizzly.TP4
+      323       0613a3c72a515fca2d760d263f50f7bb Tracks/Flight of the Phoenix.TD4
+      52000     c0600e1baa718ba9b18acfd2419749d6 Tracks/Flight of the Phoenix.TP4
+      188       65b5844bf32a769266fd901d4748ef90 Tracks/Force 9.TD4
+      52000     a6f64726c814fa34f45ae4a3bcfabd53 Tracks/Force 9.TP4
+      299       218140a808bdd29a7beefd4058421e0c Tracks/Logger's Revenge.TD4
+      52000     5ff8c71205a17c4067a22ad591693c66 Tracks/Logger's Revenge.TP4
+      367       c525194d7407ac9162756db6eef7065c Tracks/Manic Miner.TD4
+      52000     5a93d5b2b8828b39fe4b39acea554bb0 Tracks/Manic Miner.TP4
+      319       8afa0b1fdc8236ec40177e3a3c02aab1 Tracks/Mega Track.TD4
+      52000     7e5cf21449d7405e20aada9f777a61fc Tracks/Mega Track.TP4
+      276       f92f5a01b6c903e4c9674bd4baf7b3e4 Tracks/Mini Bob.TD4
+      52000     05f7b49bb9e2621ced2bebfcf9886dbe Tracks/Mini Bob.TP4
+      244       dd372b5587abe0a542a6b66a17b86155 Tracks/Mini Cars.TD4
+      52000     f85dfdba1adc0965eb11d954d0d7b16b Tracks/Mini Cars.TP4
+      254       a3471176f2979fd842c8c394ca2cd45b Tracks/Mini Maze.TD4
+      52000     440bba47e0f9602776aff30895065b09 Tracks/Mini Maze.TP4
+      277       8a7e35b68c2f1392b4f0050eefb67cb5 Tracks/Mini Miner.TD4
+      52000     f5ea7b4954f2446719aaf4635906cbf2 Tracks/Mini Miner.TP4
+      405       16956037f70e94415abf6504bd2e6417 Tracks/Mischief.TD4
+      52000     1d686af4bd64e87a2e1b67e2ce7e0506 Tracks/Mischief.TP4
+      325       7a911198e68c68bb81a9a8b08437a094 Tracks/Raging Rocket.TD4
+      52000     aba5f4f75b480dfe449727226bcd4724 Tracks/Raging Rocket.TP4
+      285       8938ad36e60d2ea2123400ac215d8212 Tracks/Red Baron.TD4
+      52000     926a11378f85971513e66bd0635b4b4d Tracks/Red Baron.TP4
+      279       06076271413a411b5922fec2ae7803aa Tracks/Ropey Rapids.TD4
+      52000     50807f145c74822ced9346353910dab8 Tracks/Ropey Rapids.TP4
+      195       27d3811aae3597bf22c5ea9440f88fb4 Tracks/Shuttle Loop.TD4
+      52000     dbf5897ef90f64ce1cfad55b23cdab53 Tracks/Shuttle Loop.TP4
+      324       704499a1ad161cb54a252a6e7ade4b8e Tracks/Spiral Maze.TD4
+      52000     7b84ce62b7d03c94cf7575b4246b8c0b Tracks/Spiral Maze.TP4
+      333       e7b14c0e0a96308365d26dd0e5c863c5 Tracks/Steeplechase.TD4
+      52000     9d8c09e832b67f7810a46b009d6ee813 Tracks/Steeplechase.TP4
+      334       80c2d6a7bd7f17a6f2516f20e0bef493 Tracks/Venom Rail.TD4
+      52000     2ed105661f4b3353170601d99f7d4098 Tracks/Venom Rail.TP4
+      405       d867ce52a22609b4f4aae84c20d4ab4b Tracks/Woodchip.TD4
+      52000     f0e075ec04a5b359923f2d1329be4e9b Tracks/Woodchip.TP4
+
+  assets expansion packs:
+    group_members: |
+      41402869  70fb4d862fc96973566f5388e2ad5c1e Data/csg1.1
+      13955220  ebcd90bd484d2fa511be35d27d60a15f Data/csg2.dat
+      12941058  b174d1d393e6d905de28ce410fe772e3 Data/csg3.dat
+      26958906  d175bd58312f3ba4617d7215e8b7f09b Data/csg4.dat
+      26958906  41c01bcdca4af823c5e4d7cb9b711b61 Data/csg5.dat
+      25229516  629ab64bfd4c53d8d2fb7fadc0a821f3 Data/csg6.dat
+      21724640  b3693791eeb76935875592ca34b59429 Data/csg7.dat
+      23304960  ea8914ffe3b06fc40b03871f5bfaa095 Data/csg8.dat
+      4214806   747f91a53fe74318fa996dc65dfa5c9a Data/css18.dat
+      5071914   b00521710f6dc67957f216dbb3193b63 Data/css19.dat
+      3024264   6bafbeae3136affca00d6adacdae4efb Data/css2.1
+      6135850   b3b087e40cf8707a503dcf9c5c5b2f69 Data/css20.dat
+      4840490   2f061322413e7392c391593ed9026e32 Data/css21.dat
+      5031050   874a756b8358729ca741719fa179da48 Data/css22.dat
+      5533738   05705a5cdd197f4e2047289772cff457 Data/css23.dat
+      6213750   db9cbe563b4f9cdd42b22da3ca492866 Data/css24.dat
+      7590778   a9e3570970e503ebbe7734dea00cb2f5 Data/css25.dat
+      5347430   e513eb5fe3f31d9bebd43a7f29e105c6 Data/css26.dat
+      5210622   9be3ddd9ed7eba2a0b58515a97f5894c Data/css27.dat
+      6559210   463a87bcdb7f91760ac71abd93f58de2 Data/css28.dat
+      7655468   8bda71c8cb22e8332e51eddda646c99a Data/css29.dat
+      5110330   a50fb7d8f800a68ccde7d6b12e489084 Data/css30.dat
+      5755180   b090ac740e6cb2081f6202ccbaafed44 Data/css31.dat
+      5885994   fba8dee6213dc5f9173a61cc49de3648 Data/css32.dat
+      5379884   35aae5fb55fde3e872afd17c76c44b04 Data/css33.dat
+      7015380   6afe87bb28f2b539e3ea68cfeddbbe56 Data/css34.dat
+      5823602   3aa1ee28c1cd9871630f05f5a7da7488 Data/css35.dat
+      4476904   399d697c880cf4e346e8214f446fa9ce Data/css36.dat
+      6651948   98b30a079331e1fd50d36eb84f1c6572 Data/css37.dat
+      5046966   1a72e612029d0de71d0050e053b0f91c Data/css38.dat
+      3765804   c850e8b628926235d5ba11a2548ad84e Data/css39.dat
+      5291306   2b0546fe6203636138b33f28e002c684 Data/css40.dat
+      117108    fa5b52c6d3d01b0d5f78f073f3dab962 Data/tutc2.dat
+      86938     05a8a48913af4b7dcf34cc62a2b04707 Data/tutk2.dat
+      90958     dc93345bc05b4ef39b30484214295340 Data/tutl2.dat
+      918441    21b4ff36facf921e8f230e0d9d869bc1 Scenarios/Alton1.SC4
+      1120381   f2077dcb4b47f5d5dbd389c2b216ef32 Scenarios/Bpb1.SC4
+      354640    15ad1fb6063e486302b48493ff570193 Scenarios/Fort1.SC4
+      798793    e4b6809f4ae1aa3ea887d2f3266c1e87 Scenarios/Heide.SC4
+      267445    80ee25be1898b323bce11f7ddb3bd04f Scenarios/SC22.SC4
+      257470    e4ba54db7ef2552d7c7783cfca651d30 Scenarios/SC23.SC4
+      235091    230987b06818faa2bf7360d02ce47f56 Scenarios/SC24.SC4
+      238438    51c4619224d4d46bbc7bf5c0fe198ee2 Scenarios/SC25.SC4
+      242720    a3e300f775373cf2dbc074bc9a425966 Scenarios/SC26.SC4
+      285967    5f9c084608f44513cb03a456cd19a6ae Scenarios/SC27.SC4
+      385374    aa1fd8bb28f452686f22fc24934fcbd2 Scenarios/SC28.SC4
+      251882    a178c2fa3125a7fb21c6a983d4b8c637 Scenarios/SC29.SC4
+      291372    ab381644c7d4a35d5ceeaadbab0573bb Scenarios/SC30.SC4
+      298587    0864abfe8c1cfbcf15e89660d0ec7990 Scenarios/SC31.SC4
+      259807    649d967fe78ef08a02c7a4404d4950c8 Scenarios/SC40.SC4
+      333223    f7dc763e30e49649f00c8f7ddffaaa27 Scenarios/SC41.SC4
+      326961    177b2663b8497c1c0d37e2fa51af6ab5 Scenarios/SC42.SC4
+      251092    086319d5287c406043105bd1294d4358 Scenarios/SC43.SC4
+      324854    6bfb66ecc3b09bd79ce104462a427b16 Scenarios/SC44.SC4
+      342839    f9e05ed6b3607c40f4943ff2e50a7adb Scenarios/SC45.SC4
+      255571    37aadf98f069982755b2040953222648 Scenarios/SC46.SC4
+      298732    af4b8c07a8fb6c124ce8b1dc8e9d69c5 Scenarios/SC47.SC4
+      325774    9c3d7bb96be28fb71f0c578244696de0 Scenarios/SC48.SC4
+      284460    f1ff9fbc0322aea2cff369faf4f54620 Scenarios/SC49.SC4
+      258134    a421f734a90751173e0e6c7a283f1a15 Scenarios/SC50.SC4
+      436035    829b50039d494801e1c7ccdb1c543b45 Scenarios/SC51.SC4
+      255104    d016c0c1b533e377359581840d3e913e Scenarios/SC52.SC4
+      297679    5c517f1a7657f447efa90801ff0dc379 Scenarios/SC53.SC4
+      257992    20196c1645f70e8ca46fa12bb2e79874 Scenarios/SC54.SC4
+      246648    f7c37589290232c3b284e6419809d510 Scenarios/SC55.SC4
+      294842    ebd15b5f9cc3e1886aa49fc2aa6103a2 Scenarios/SC56.SC4
+      253177    666fdb20cf29f7f2f68fcee58f629481 Scenarios/SC57.SC4
+      278790    4950b9de49ae012de58be81dfb98e1a0 Scenarios/SC58.SC4
+      340355    dbde527bc187a9496519f2c995c85cfb Scenarios/SC59.SC4
+      280116    a907490db0d1d3eeb98d1e5a852e4350 Scenarios/SC60.SC4
+      247580    024b0170f2e8d9e655b5231037f6dfca Scenarios/SC61.SC4
+      273060    98eedc497654ed110d277419b740ea27 Scenarios/SC62.SC4
+      303982    923438a96d22b4c3b2ebdde286be0977 Scenarios/SC63.SC4
+      257648    307614c7c9bdcd5859d9ae66a891369c Scenarios/SC64.SC4
+      306270    8de76896b0d40faeef03c8bb89cc6d2c Scenarios/SC65.SC4
+      265331    b7a1efb9bb1da619e8b932adff5b996e Scenarios/SC66.SC4
+      255212    b6e6ba80a6f58f7765935e431341e10d Scenarios/SC67.SC4
+      304834    0f4df5c8d938c4c194a7f2049180c4e6 Scenarios/SC68.SC4
+      262007    2e6341501edf53d93cfc46d38f1a0afb Scenarios/SC69.SC4
+      254660    8d32a49104bf77554852fd46decc70de Scenarios/SC80.SC4
+      236056    112af90c34a4059a13e0ac9d4183aca4 Scenarios/SC81.SC4
+      241041    a698fad918483f42410a2b77c81c5e97 Scenarios/SC82.SC4
+      286141    bbd5d5773aa609f6a6b4ff88373421cd Scenarios/SC83.SC4
+      227341    0930b16a4ec48a14d5d007f5e3274eab Scenarios/SC84.SC4
+      299252    0216d80922873840bdc13bd8922d50ee Scenarios/SC85.SC4
+      277737    d2212fcbe2cedc458fa77752fa59160e Scenarios/SC86.SC4
+      291545    75c0f075bc61030ddce8a493a3d07e29 Scenarios/SC87.SC4
+      244392    d3af0d79718c303603b054dd7403d347 Scenarios/SC88.SC4
+      246698    e226dcc38eb603622dc2588320a4bc2d Scenarios/SC89.SC4
+      233934    0c31845c436fb09933d4d04083d6a88f Scenarios/SC90.SC4
+      301472    b869fdc41e70b0fad41730dd9549974c Scenarios/SC91.SC4
+      249110    6a33fbf4160cb47bc1231ed089d99236 Scenarios/SC92.SC4
+      293190    e980d9342c231e12b3f7ab8a6b4fe282 Scenarios/SC93.SC4
+      245721    38b7c517f9d8fe078dffbff84a53c10b Scenarios/SC94.SC4
+      281052    85ebd1d48ba375f95cafcd2bbe4448d5 Scenarios/SC95.SC4
+      246407    d9444df7ac5b6020df9bbccfe27accd7 Scenarios/SC96.SC4
+      887461    dcf889aaab92e02a887eb336d175872e Scenarios/SC97.SC4
+      238113    92bbb767f7140729b714baf2249b17c4 Scenarios/SC98.SC4
+      247938    142a4e7a91386372de4ae0e489b18053 Scenarios/SC99.SC4
+      247       8b98e0de5b384e77117077dafedd699e Tracks/Cycle Monorail 1.TD4
+      52000     3878566d546bee86eadeb6b5cc57cbca Tracks/Cycle Monorail 1.TP4
+      360       3cfbee267a12e3c2606da353dd84aa4d Tracks/Flying Coaster 1.TD4
+      52000     bddf281872241f579b7624131ca74504 Tracks/Flying Coaster 1.TP4
+      383       98938d396de9957423bfbf618df78a2e Tracks/Flying Coaster 2.TD4
+      52000     e08c55b84612838c35f3bc70bc6ca72a Tracks/Flying Coaster 2.TP4
+      239       4396cd3a70961b904a645654f5c4d351 Tracks/Heartline Twister 1.TD4
+      52000     e1c5f00aa8955b161b58ce65d63fd4d5 Tracks/Heartline Twister 1.TP4
+      302       35da49062ae4929dcda59f9c3990b2c2 Tracks/Reverser Coaster 1.TD4
+      52000     09cc574191c953e0bc740c5e38db3242 Tracks/Reverser Coaster 1.TP4
+      352       131da6dc588f6f6bb9842d7ac7c281ce Tracks/Side Friction 1.TD4
+      52000     291ff871e3f6f482baca008bcd13fecf Tracks/Side Friction 1.TP4
+      317       5485ddff308d70ce653103b329a9c932 Tracks/Side Friction 2.TD4
+      52000     bb4c7bc6b141c08b9e49bcf3d77da1f2 Tracks/Side Friction 2.TP4
+      331       e84d139f960c322cb87c37466837fec6 Tracks/Steel Mouse 1.TD4
+      52000     105b11573240dec04f2b2b3ea7a92cbc Tracks/Steel Mouse 1.TP4
+      406       e8e39e6b1c58d118d60e5020e66daf33 Tracks/Steel Mouse 2.TD4
+      52000     7d6c5dd98aa19f77b7d1692f737a2d02 Tracks/Steel Mouse 2.TP4
+      394       844ff696f4723801c3f416f4b11cce7a Tracks/Steel Twister 1.TD4
+      52000     17a74edb1386851e4cf815ecfbb23ae6 Tracks/Steel Twister 1.TP4
+      289       1c75a4eb806dc5b51ce1371dc5e6eea3 Tracks/Virginia Reel 1.TD4
+      52000     fa12236ba9ac96d19625702b78c426b1 Tracks/Virginia Reel 1.TP4
+      315       933036b54f68211555d1df0efc9d6f19 Tracks/Virginia Reel 2.TD4
+      52000     6ba0f04972bcbd4f1a7ff2a0899ef818 Tracks/Virginia Reel 2.TP4
+      317       65d587f71fe7a4a74609218355f42a91 Tracks/Virginia Reel 3.TD4
+      52000     cdc206a95b465f86693b36c6b0e573a9 Tracks/Virginia Reel 3.TP4
+      335       d9b66cb742eff8aefd2040c024b70db2 Tracks/Wood Twister 1.TD4
+      52000     ba440f132e80806808603bc0047906ef Tracks/Wood Twister 1.TP4
+      345       b9b426332c38d03888261af2a9446f9c Tracks/Wood Twister 2.TD4
+      52000     a86b1cc7bebb95c2553a30388e3b08ae Tracks/Wood Twister 2.TP4
+
+sha1sums: |
+  e6039a4d2d6ab41525d880e20ab3ad7bb800a0b4 Data/csg1.dat?cd
+  858866a820a22153ad029c810d3c543ab5130af1 Data/csg1.dat?gog
+  4d780fcb994d65fc95d7753aee40f4a5a92bf7da Data/csg1i.dat?base
+  dd2f7e5ddf34f6c5e6ae79f318d4a9174fb25784 Data/csg1i.dat?cfll_exp
+  86a7466dc6d877986484014e1fba4fbf24a79cdf Data/css1.dat
+  e50689e6e9e8d1f3001bfcc3a0da44a7f816c6bc Data/css10.dat
+  e79708ccae5c4485515dbe43042028d0fc3c7c9b Data/css11.dat
+  e50689e6e9e8d1f3001bfcc3a0da44a7f816c6bc Data/css12.dat
+  691d9b4e0eeae6b831a517da84106fd7c45ae576 Data/css13.dat
+  203e626e531dfd323ab8edad5ba086231e9d584a Data/css14.dat
+  45baafa7198c8c4a72923e1e8ffd89c7e35957de Data/css15.dat
+  e50689e6e9e8d1f3001bfcc3a0da44a7f816c6bc Data/css16.dat
+  922a5f99a2738ee1a1005b093db3090d7460edf0 Data/css17.dat?base
+  50ca9972d40e3c946045df714d8fbed2afdf0677 Data/css17.dat?cfll_exp
+  db959841c9c855e3f0fddd2a008c5ffa85431f52 Data/css2.dat?cd
+  ef8d9c463488f13dce4f0d64203d43aca45eb2a5 Data/css2.dat?gog
+  d9719cde814be888f541f4ffeba62b66233bcf87 Data/css3.dat
+  b5f9d627d7daeed6ac202411587d3147b7a5bac9 Data/css4.dat
+  9f8752fee490956187b7fa847bad4916d21a273b Data/css5.dat
+  36305e4990b052124fec9ba40497589105ac9d3b Data/css6.dat
+  024c6216c97366a9b3b6e966359a8766b504d931 Data/css7.dat
+  bfb808d800b04656aa99229f44a846f1d3636cb6 Data/css8.dat
+  ae11f965fe3b83d1cb0d4c997cb698e4dafc3967 Data/css9.dat
+  800e985e958618f85e1b2a2278430629a23e2b77 Data/game.cfg?cd
+  0d3d753b0180fb4bff8cee335f59567759ac76bf Data/game.cfg?gog
+  7002469f15043db30088aa58ed8e41f268ebba97 Data/kanji.dat
+  6bb8c33d5a34448a922bddde8c995662aac3048e Data/mp.dat
+  1699090ec4f7cc44a54cde756c3d51f17e134424 Data/tutk.dat
+  95b801641018ec920fe1a86be2f8d673b4faa5f0 Data/tutl.dat
+  fdbd9fc1718b0398ec090e9d8ec259d93771e6f3 Data/tutoriak.dat
+  a1f6f7a8fad25695ad5f8b063b6c8f661b2c92dc Data/tutorial.dat
+  dd8cec702509085b0e22a27a826f58e1980121d0 Scenarios/SC.IDX
+  b5d14c18f820569da22c44aad2be622beef2e6b3 Scenarios/SC10.SC4
+  03520d2fb30083856c422284e6e1d74413c4c7a6 Scenarios/SC11.SC4
+  16afb1c18a3e64f3923009ada26055de7b4d1c42 Scenarios/SC12.SC4
+  9e1268c21f34d4956d2bbbc028b42c3f4ba3d758 Scenarios/SC13.SC4
+  cacb8e3c14e33984b16ca8fe4158af2bad943626 Scenarios/SC14.SC4
+  a9e3fd70d386f363303719e06b2ac1e313014205 Scenarios/SC15.SC4
+  7d10786b60e1171bda754416002fb0881d49c1bd Scenarios/SC16.SC4
+  843d0ab6177066c8c697a5a6b1dd303393278038 Scenarios/SC17.SC4
+  b34228f0ea6b48367baecf363ae4871a447b795d Scenarios/SC18.SC4
+  a8331df6a9f98109ab4603692033fe93fd3cad7c Scenarios/SC19.SC4
+  17ac2c1f953e5f32957f3f6632f653aa657b45f0 Scenarios/SC20.SC4
+  fec76e0f26df45fb627cc6f1ad6e9eedc9d7ee91 Scenarios/SC4.SC4
+  8d3768011d4dd0bab25487d216f2ece3977d9aa9 Scenarios/SC5.SC4
+  9a4f53723b747bc8061a0081c28c43a40d26b753 Scenarios/SC9.SC4
+  4686d82f7d63de9efefd52d010d99d172aafdbda Scenarios/sc0.SC4
+  0e866d22363254eb41e5692eaff05a51061b7850 Scenarios/sc1.SC4
+  116af07ea3dd3e5aa29d76733831392aaf038a04 Scenarios/sc2.SC4
+  ba5218069c868d1a336a8eb3ba331c3c79245d93 Scenarios/sc3.SC4
+  be7da4d1afeecc05ee959151c0205215583350ea Scenarios/sc6.sc4
+  3a2f6ed752b01da456aadeaeb3a393827f646a0f Scenarios/sc7.sc4
+  2239f3fb69724619b47288fda098e212744a0401 Scenarios/sc8.sc4
+  e4415cfcac0824fc6dd71370bd5d3ac85e990f09 Tracks/Batflyer.TD4
+  4bade55bb6e1be7f2ec4c7127c34c834dec34b30 Tracks/Batflyer.TP4
+  11d4cb84e7478ac43c6b19e751bfee93de9dfe6e Tracks/Big 90.TD4
+  267584f7a1283c80866b9c34ed29bd4b3f89fac4 Tracks/Big 90.TP4
+  f22d3b4350a973c4abe3d290a87014037b155471 Tracks/Big Bob.TD4
+  83123a1853c23b1c843cdb86c16e2281213bb6fd Tracks/Big Bob.TP4
+  d2ce5dbe78bdc2e88b9e419e09015bade7d821ba Tracks/Boomerang.TD4
+  f66526572e65aad5bdd4c2d71d466bfb2df810bf Tracks/Boomerang.TP4
+  9664dd60c47ee407a1d01c05009f34b31af8921c Tracks/Corkscrew.TD4
+  ea9291433758c74870e73d8da179d878b8a940d9 Tracks/Corkscrew.TP4
+  7a49d3297a15a29efe52971253c89ea0fcc28c01 Tracks/Crazy Caterpillar.TD4
+  276a344b4d35007ae5388c656948256e82e4c8a0 Tracks/Crazy Caterpillar.TP4
+  1283c71423de280c3c442ab13baa22d314521fb7 Tracks/Crazy Vole.TD4
+  0a7519a40bb692a43ad5f54d5e7998296bbf9aba Tracks/Crazy Vole.TP4
+  59dfae769533b0652ff4b44025a6b776dbcd9997 Tracks/Danglefeet.TD4
+  4cf2186f3b0080f0b9df8b13d3b23124c1992fc4 Tracks/Danglefeet.TP4
+  1844041cefdfe572c15f9b88ebdd6e580b25f5e9 Tracks/Demon Drop.TD4
+  56c519bb2826d575bba77a0aff17c87861b86f8a Tracks/Demon Drop.TP4
+  9f7f11745aea11a20cf821944ccd3f83331500c7 Tracks/Exterminator.TD4
+  db34355375bc6227b7708b2bf886a93942693b81 Tracks/Exterminator.TP4
+  5a3269b29601ff51af22214068e4457fa28f30cb Tracks/Figure 8 Track.TD4
+  0fdd582a221c676621f2e319b4d9f8055b57bebc Tracks/Figure 8 Track.TP4
+  2cc850f58ae8bb5ed84de4f53df78dc55db03b64 Tracks/Fizzly.TD4
+  f876298a34a9573d35355f1cc721d1b962a1eebe Tracks/Fizzly.TP4
+  3b93f511373b4ff095454cfce5c693dd1b4242a9 Tracks/Flight of the Phoenix.TD4
+  86fe7c866dfad11ac53176618f8945e9c12ecbf7 Tracks/Flight of the Phoenix.TP4
+  99857932a44a0c914e6bb4b5fae214fcea3af09d Tracks/Force 9.TD4
+  8401f345eb71157e1096595dee7c6cc4d8592a24 Tracks/Force 9.TP4
+  119f664f15c201868c10ff8094ef9a3cf09d5cf8 Tracks/Logger's Revenge.TD4
+  6c719fc1b6935ced7c9c4fbca23d08e30255f7c1 Tracks/Logger's Revenge.TP4
+  1d9524b6911cc8e746904c98ba25e90c6376d5cd Tracks/Manic Miner.TD4
+  9c63c113a012b2c4a2b1a4bc74076e50ed319a16 Tracks/Manic Miner.TP4
+  1bb65430fc56b8bd9decffe582b2e07c4cdb43cb Tracks/Mega Track.TD4
+  56b3957523131206e4b9b0c95165aee7cc7bae60 Tracks/Mega Track.TP4
+  1084f5636f88da929eb0827f680d6f207777105b Tracks/Mini Bob.TD4
+  0eff88db19d1610cbef9726ef301ed906caaf98b Tracks/Mini Bob.TP4
+  1f65392d81af6271b47909c3c77024c3e7a23dec Tracks/Mini Cars.TD4
+  8d764981b2aa228fc9012b74bf735962be8996d9 Tracks/Mini Cars.TP4
+  5564149dcce975071cfc736c5167f704203806e2 Tracks/Mini Maze.TD4
+  8e42d55e333cf7f719f9422051d80cda3055bc0f Tracks/Mini Maze.TP4
+  6b2ba26774aa45573be3a09db948c90b1333bae7 Tracks/Mini Miner.TD4
+  270156e0335e148f900f2981f9d8d5bb54044f38 Tracks/Mini Miner.TP4
+  f2b14cbeaf977740f775e35cf164e1179c60feb6 Tracks/Mischief.TD4
+  b8206ead913d12f930e468c11022c3047dc6cc5f Tracks/Mischief.TP4
+  b8c39c9724ba1981ef64c8adc8219aa9e047a418 Tracks/Raging Rocket.TD4
+  3fe1f218feb0822ae4660a7c3b1e66890ad8aee9 Tracks/Raging Rocket.TP4
+  e0f8ce8098a5b06a91c3d88ebbaa4164cc049974 Tracks/Red Baron.TD4
+  a93dc52853243840b90643c586b0f730f14e67be Tracks/Red Baron.TP4
+  5c9f3b2027fe8e47217108c58970a34ce3aa0c6d Tracks/Ropey Rapids.TD4
+  52c04759f35acd7c09b9cf514a979aab36f1f055 Tracks/Ropey Rapids.TP4
+  b9f628ced9eb128f2924f7efcb9ae452ddf181ec Tracks/Shuttle Loop.TD4
+  ecfc50c2310d84f17ff78e91a78ab95a29d980f3 Tracks/Shuttle Loop.TP4
+  bb18d458604d7f2fc1c365a5e039291050e71f84 Tracks/Spiral Maze.TD4
+  3fa760e9657f2a504d91adc0555b6046d99e6847 Tracks/Spiral Maze.TP4
+  e17b52aa8fd43a2d9b0e84a56ef66d68521d012f Tracks/Steeplechase.TD4
+  9b353eaa0cf7f40fe629b791f385f31c22843422 Tracks/Steeplechase.TP4
+  21497e33df67c7c832ce817c5915f55ee5d13298 Tracks/Venom Rail.TD4
+  6f93b9fa40502d05b7d8ec80177fd006c26848e0 Tracks/Venom Rail.TP4
+  207fe9fbecaf6079169e8077e1d2dfe6321d17e9 Tracks/Woodchip.TD4
+  30467e296e95eee962cb61e29aeaa1c0bb20da80 Tracks/Woodchip.TP4
+  858866a820a22153ad029c810d3c543ab5130af1 Data/csg1.1
+  3487580afad7e391c007bcf903c55e0a4db12d61 Data/csg2.dat
+  d68ed274bef86a03b31c78b4e5a32e31059534e2 Data/csg3.dat
+  409206dfd37664984724cc103f6083f21af79da1 Data/csg4.dat
+  68a15e943fc0b2950624671e6a645f0b5ff5d0f7 Data/csg5.dat
+  f65281411ae28a690f2556748d54f1a30cc1a388 Data/csg6.dat
+  703e720ae2d3b871c6bbe396cf2b698087bb942a Data/csg7.dat
+  502e6e91776b1391d485de56de4c2fce2a2ac12a Data/csg8.dat
+  8e13e52c2641220dce89af37eedb999b105c586d Data/css18.dat
+  0a6b9587873c626ac792e050af538e112ec40588 Data/css19.dat
+  ef8d9c463488f13dce4f0d64203d43aca45eb2a5 Data/css2.1
+  2d8d84492bc4547d4d46fb5a10da1110dcd731c8 Data/css20.dat
+  99976c5604176a0d2cd5bf57fbcccd6f7a67c450 Data/css21.dat
+  6a653ae7613de7fd4bc1d228e72f29b1cf1c5b14 Data/css22.dat
+  380ce8866e244b126e7c5a10e8643faa43e9501d Data/css23.dat
+  2860846795991f0b11a5284ec6876a59a5ab7597 Data/css24.dat
+  793c45f9774d4154348e0c6a1887ff952d02ca90 Data/css25.dat
+  029e1ca62e29130d24c3e6cd8cc882f2db06c317 Data/css26.dat
+  c192051bad97587d850678a10e789c5164d86bcb Data/css27.dat
+  0a801e1c1a416487fb1795938c9a771866578a2b Data/css28.dat
+  7560961334765723dc3f2e06c0cb5e3243e1c684 Data/css29.dat
+  b8da1a4532c69f7a48bcf5a885284df8feea7ce7 Data/css30.dat
+  bf8ff46b6ea7ce8450eda6d661bc3354aed76737 Data/css31.dat
+  4308360a44c73718cb06d2811951a77e98e1412d Data/css32.dat
+  3ea87316f8de775e95f65345dd7c7a0e5dd941a9 Data/css33.dat
+  1a1c6bce3ec2b7a92fb472177cb470ce43c46949 Data/css34.dat
+  a585e4cd2c4c3fc16426117c0e8ef6291bbd18c9 Data/css35.dat
+  9283f3474a0b3b255b9db1d3b40f165daffda0b8 Data/css36.dat
+  2ffe9e20bf609945cb10a9863ef08ea3ab70c018 Data/css37.dat
+  74146131148419a8307147cdc139be9db1c6663e Data/css38.dat
+  b1c9551f9ac10e2675c2f3fed808b3537500254b Data/css39.dat
+  0e739d08cd628203c3b2a35a04e622f6186c4b0b Data/css40.dat
+  78d0648d4ad525bcbe6c6b2761b008660be6c274 Data/tutc2.dat
+  cec9b299b9afeabe3a2626ce105f97f3094b9eb3 Data/tutk2.dat
+  aaa98cbb228f81ab2b1be27b42bfa8a7018e7b4a Data/tutl2.dat
+  eef9a8217d143c8d6f2bff3a6b8c6cec633a9fdc Scenarios/Alton1.SC4
+  a0c4813945e0ddc0d9ecbd76b16e87aab6dce293 Scenarios/Bpb1.SC4
+  c9b7af95e076fd6e669947586c455ace7de52e65 Scenarios/Fort1.SC4
+  2d8727a1012efc180951d04c80765e0f71bcd55e Scenarios/Heide.SC4
+  1263b96e3856b339e6077ed3264257a8c48a4ea7 Scenarios/SC22.SC4
+  8fbb97bfff4722b26374f536333ebd288709f1ef Scenarios/SC23.SC4
+  c15c501f19a92c9047a798147f5e4f142cd13509 Scenarios/SC24.SC4
+  74c9c40e32af3d0a17bd12a62888d32d6652b99d Scenarios/SC25.SC4
+  ef15144aebf4aea98fdd6e4beb7f2e07cd1c2437 Scenarios/SC26.SC4
+  e48e978b24a3d6c12819fc97cfea9fe3c9ba36d6 Scenarios/SC27.SC4
+  e3e911f46eba03af2514a17a0cca3a7ff66e489c Scenarios/SC28.SC4
+  549f03c4ec5b0bbdb04406f41682a477fbb096be Scenarios/SC29.SC4
+  39bb7be9a738cde32c3f4f05e6786f53f1441c04 Scenarios/SC30.SC4
+  31748a7e97b9e1adabac0c28314687641207e534 Scenarios/SC31.SC4
+  8361c979b50b99aa7f5fa7a6b2d150ba58fd992e Scenarios/SC40.SC4
+  3874721d364e33fed836c65ad5693e70c441d716 Scenarios/SC41.SC4
+  0a651710d4bd2329c4c2e97e601604151168d857 Scenarios/SC42.SC4
+  2791265de4b480c17fc47e9ea4b220b063d88622 Scenarios/SC43.SC4
+  b0d95d42c6bdc09ba8bfc3d68c6213986647390f Scenarios/SC44.SC4
+  d39844e1a543f48bbf77f0185a56fb894811dc7c Scenarios/SC45.SC4
+  6a71669daf0d3d6334e4943943a45667014e17ca Scenarios/SC46.SC4
+  7978d9bfd756065cd16cf80bcb43112c9c8dc628 Scenarios/SC47.SC4
+  4e1b96399dde80093f237e207b57889934b2635f Scenarios/SC48.SC4
+  bb6aad9aa00241611a9cfcdb9a0edbd643996395 Scenarios/SC49.SC4
+  165ab9fcfdb14f549ede1e2b5d8d34e1d714b86a Scenarios/SC50.SC4
+  faead42bae284955c467171a3437fc63bb283ef6 Scenarios/SC51.SC4
+  db1eaf09d281a25fcba1761848fb1b5974363456 Scenarios/SC52.SC4
+  ec06c0ed8688259cd7f9391d68649de2b34dce25 Scenarios/SC53.SC4
+  0fabe56abe7735df4230fdd160874253f21f5dc9 Scenarios/SC54.SC4
+  8155d21593e92601cddb1f2bcbf3c435a03ec06a Scenarios/SC55.SC4
+  31578590c51346d281dc2b006395aa4e77d30c15 Scenarios/SC56.SC4
+  cc1ad4dc9583fc37ac9e84d69dcd1e7649e17ab9 Scenarios/SC57.SC4
+  c8b39457284c92dd068ea229cc91fcd66dce4d8f Scenarios/SC58.SC4
+  c9b3c5ba7d41fdf4c164928edb0d31602c8f521a Scenarios/SC59.SC4
+  b304ffb23e8a2eb69d021f3a4795159ddeb4fba4 Scenarios/SC60.SC4
+  1b26885ca9bd76768cb975687621493accb68bab Scenarios/SC61.SC4
+  19272ec42b96fad26fd78cf652cc86f89601d803 Scenarios/SC62.SC4
+  65e46be69e2dfaad3c56547cf85356f79ce0c228 Scenarios/SC63.SC4
+  f4f394aa482047486a360df6015df5a6ff0289dd Scenarios/SC64.SC4
+  1ec10b500e8408c23373cfa7937e6d8bde3a6d2c Scenarios/SC65.SC4
+  4189d68c9efbd68e851206639dbecb463dab8b01 Scenarios/SC66.SC4
+  f139ec8b8dca43e47f8621f5594543aca1d9df8b Scenarios/SC67.SC4
+  bfbbd1f23556b9423776eec08b85267a52cb384d Scenarios/SC68.SC4
+  7779eaefe0b4b2848969d9ee03dcd5899747ae26 Scenarios/SC69.SC4
+  983d05dc63b079c45751e590f5785529440d42ef Scenarios/SC80.SC4
+  d963b9446ae80c0a1c6157268116fa2d64c6cf78 Scenarios/SC81.SC4
+  bf717ba113b280d6d55cdc59075b8164f1111bec Scenarios/SC82.SC4
+  a31303c531f9376be66c0b34807c35e902e1b8ee Scenarios/SC83.SC4
+  cabe2c133f019de0e4ca08c878f22c285600bed0 Scenarios/SC84.SC4
+  97e58c9023a2c5b7ee1e81909e2efe704ef23af6 Scenarios/SC85.SC4
+  88194a62c6d3c1ec6a8c3f31f599bdac7e0a87a3 Scenarios/SC86.SC4
+  11877bc3d28e3f73cc8a6e16d3f1e71158bcf89a Scenarios/SC87.SC4
+  ce5259888cdac66c5f502cd5939b02704ecb874c Scenarios/SC88.SC4
+  2b86ac51970db5150ea6842c2a062e80f69d7db7 Scenarios/SC89.SC4
+  e0d714ae2524e7233e59ac3a79940a993f54be04 Scenarios/SC90.SC4
+  2ea2957a0ed1f1748de22333cc1386fdb5ed5d8d Scenarios/SC91.SC4
+  ec0ce3a716d4d7c7820a7bb8a9c523870bd9b342 Scenarios/SC92.SC4
+  0e6ae92fa35e26aace89c25b024bd21b6a9fb93c Scenarios/SC93.SC4
+  d8081925ae4395538d66452e4009c25dcf34def3 Scenarios/SC94.SC4
+  9511744eb111b4496c98a27a1c495b694a1cf4c0 Scenarios/SC95.SC4
+  b9a0ad9e1021e7c54747e12b87a5b3eae29e4a6f Scenarios/SC96.SC4
+  bd23776b2ba7648771597290c269c5c2be545789 Scenarios/SC97.SC4
+  5ca46433569722a579d104a1f77bb4ab50914193 Scenarios/SC98.SC4
+  3f27141b91afc761840792f05c72fb375b26bd51 Scenarios/SC99.SC4
+  dd23b784b865db1bc47721bde61b1d0b6ca9d604 Tracks/Cycle Monorail 1.TD4
+  18fbcdae3c4161d84f9a41a3b4782d0ac51448d1 Tracks/Cycle Monorail 1.TP4
+  12077e9400a1e62862c95e51184b6713f21dff84 Tracks/Flying Coaster 1.TD4
+  11a62e123ebc8bad0d2aa0cc23ec8ad55899a009 Tracks/Flying Coaster 1.TP4
+  62a24a0298928d347107d2fd15d5e105d71ef295 Tracks/Flying Coaster 2.TD4
+  f4aa4a1e2abe5eb2e4d14c36ea693366f641a44a Tracks/Flying Coaster 2.TP4
+  a1c4a4072bcc41c7a2aca2889edce0903e35586c Tracks/Heartline Twister 1.TD4
+  0be7bb4e62bab54bdbe40d48b55df9b31e413dca Tracks/Heartline Twister 1.TP4
+  ce40867f7d279fa291d9fa0f705b81479c3f86a1 Tracks/Reverser Coaster 1.TD4
+  5d8cf75785e3be928492d82a2f5bceb494fd6406 Tracks/Reverser Coaster 1.TP4
+  050047b6568d028ffbeadd0e60be95aed3480c5e Tracks/Side Friction 1.TD4
+  e88b0c418d3877cb95db8457cb6ea066fbab0975 Tracks/Side Friction 1.TP4
+  f66d47db58df90c768821db0739c509271b5068e Tracks/Side Friction 2.TD4
+  644171dc62dccbd77891379c3792abaf7000bfec Tracks/Side Friction 2.TP4
+  49ed9602e5cd6d192f5cb654d2f6d6cc09ae7415 Tracks/Steel Mouse 1.TD4
+  0ac6e4565253fc432a12657961eb55261581b79b Tracks/Steel Mouse 1.TP4
+  49120c54e39a4d6c0633a32baf3f3dbb9b1dc43b Tracks/Steel Mouse 2.TD4
+  d92c22d5ba294ddf182f4bb6424a9f03a925be79 Tracks/Steel Mouse 2.TP4
+  3f66f35004681bd99ae9f4210d6dab1f6ada78ed Tracks/Steel Twister 1.TD4
+  73d11edff231bbb37a1ed95a05ff3e7438d5a065 Tracks/Steel Twister 1.TP4
+  e6e9d72944c530e1854ce7d9f0e61f34d18f4593 Tracks/Virginia Reel 1.TD4
+  043989dee0f50f0d8b92d7086cc3fadac0f526b2 Tracks/Virginia Reel 1.TP4
+  7f7a3996af6cb4fdacca2fd976e571d980c540b3 Tracks/Virginia Reel 2.TD4
+  dd2502aeff5ba37d018ae93475a263bf4200444f Tracks/Virginia Reel 2.TP4
+  45677e3f1373a0973571bad469d118235f5a5049 Tracks/Virginia Reel 3.TD4
+  4296f9e09a89d12cb1d4722dbc392f32de18b058 Tracks/Virginia Reel 3.TP4
+  a0a8be4f886aee2677d74de78f6c8905c38ce974 Tracks/Wood Twister 1.TD4
+  4998ea4bccb01c4428c57a71ea3cdbae3e1cead7 Tracks/Wood Twister 1.TP4
+  a4fe22b1622479e6b9dd8bc3519d3f326ebbde3b Tracks/Wood Twister 2.TD4
+  5fe1a59c9d06cbff4190a5c6773b901222e3633d Tracks/Wood Twister 2.TP4
+  bc8b680e20c48614b768a906d6d179281674357a setup_rollercoaster_tycoon_deluxe_1.20.015_(17822).exe
+  d4abd3f461fc213082e8809de9317293c79ee470 setup_rollercoaster_tycoon_deluxe_2.1.0.18.exe
+
+sha256sums: |
+  43580a8aca2dce07711c8c6321a0f4bb6162556f36da398716df8e2addfba5b1 Data/csg1.dat?cd
+  b16c0fefc5334c022d983857e7529b947a81311101404faa903d13547389aeda Data/csg1.dat?gog
+  98dab0026b43bc173a422b9b62c1fa311cf10c5932acbcc7b1eef7ad3735848e Data/csg1i.dat?base
+  ffe64a26776f4a7a10c2d76a89543e1d408d09b181279056ee4194acf19889ea Data/csg1i.dat?cfll_exp
+  dc18a13e888fb215e630e71e718d909f6d8255a76a681fc28bc247d31eb001b9 Data/css1.dat
+  577aab6e538fbfddc583754cb7e7b49fec0625cb972af3deca8dd5954f091638 Data/css10.dat
+  cb7a310f8ff6bc035157ef9dd6063e0316964f11978cd3e389d8ae992a2c577c Data/css11.dat
+  577aab6e538fbfddc583754cb7e7b49fec0625cb972af3deca8dd5954f091638 Data/css12.dat
+  2d02d1b051c65a77f63c33e9269ddd53f7319dd50da6791031b8c21f7fd56eb0 Data/css13.dat
+  13c9e5cb9d3aaa97ac3511a1d962616f0391ed341924d2543d54be3ba1156006 Data/css14.dat
+  5d88c2e0e07cc9a582d63a55cad3b9533bbf9f2a4f6a006d00d079000b2f4597 Data/css15.dat
+  577aab6e538fbfddc583754cb7e7b49fec0625cb972af3deca8dd5954f091638 Data/css16.dat
+  60808481adcc8c067c6650d19bf4816d6009bf3d9da80026e7c38ef53e262668 Data/css17.dat?base
+  5e9aad762030d352e337ddcb5117c062e9bec2eab0d01906e3306f7ece57855e Data/css17.dat?cfll_exp
+  dac175cf8136922cd2faf55d1efd3fc3cc77a6975798df710dcd1d234184d2db Data/css2.dat?cd
+  220335ac415bcc864387722df3969a69410fba37f418fd118960e17201b3f0e6 Data/css2.dat?gog
+  90be04f6d0faebb19bc7e7ea9f22e1fe81dd21dccbd6ababdbf4a2c6a90f0fd0 Data/css3.dat
+  54a221840162110ce6986dc874ab6b10584cd73f0737dc983a0e9950b8de40b1 Data/css4.dat
+  fbe87a3f13d400da1d84d059348d5562a44f1dd145bca8f5729a1bc5958feff0 Data/css5.dat
+  7573e2a49a578e96e55f358fa8679a5579b60a155c46c6b9b9b906e92dc542e8 Data/css6.dat
+  d90d0a398f150704eb4cbcec1d7620d94a084fd32e94d1e3f79b531be50f9631 Data/css7.dat
+  68812e0522ba6ff2eb6886693d5d39d7c74ebcea8adc03fb471dfbdaf02672f4 Data/css8.dat
+  86ef4d2ffdfff2ed8382c35a169c889d369fa0d80c74086a44b0902fd6d3c1fe Data/css9.dat
+  a90a5b892e4e06ff0f39f7160e42db829de194bacb4db2f42bd0b754e935c2f6 Data/game.cfg?cd
+  087a669531b99171e804d14c93eec1ff96947f520e54e6903ad9cb0d4e88bfb1 Data/game.cfg?gog
+  e44ed972fc6dbe38192b7bd780622705ff19fbf82f6206433cb90f486924d316 Data/kanji.dat
+  189032bb708b3f73f6c8bf324f3d71b2ec92284bcc9fecf729c6d330756499ba Data/mp.dat
+  aed9712135e4b11db877086e3b3501cafa69c00a842ce2671589ae1b02480331 Data/tutk.dat
+  65c83af6cb91a7bdfe7c45393836ba445dde3a55ea79fea77f6e3956e4ce564c Data/tutl.dat
+  92b42902b25d7982eca814bbe1880e7f42fef081b6334f89f74ea67f1dddafdb Data/tutoriak.dat
+  83b39b3e9bc162cdd049fdea061b472433f69b32dc0c328881c6ae1c3846d30d Data/tutorial.dat
+  cc2445201274727c2c64cb798864f2aae72775882a83a3536232bd20c30f1c02 Scenarios/SC.IDX
+  8c6b66851bb841b542c7d1dd4e37a626f237817c52563f6b584b66c5777e0a86 Scenarios/SC10.SC4
+  081685a1d8c610b1d41de8939b72c5900c904b5d25b81fe6e70b5c139cac1209 Scenarios/SC11.SC4
+  3767ef3e2a8524e16cebe29e18148499dd8c91abe049e5f39011037ba41a8065 Scenarios/SC12.SC4
+  fd4c6ee6c27a3831564a67b5edf8fafe7b0ad309e5abb82bff822eecf5548343 Scenarios/SC13.SC4
+  80099be793f965c67ac0106109308e61dbb1d229a52b9797e468aa279c97fee0 Scenarios/SC14.SC4
+  c67e91ee0fac0b377b81f73d3b41eadaf4bfdabd277344091d5b83a4ef4b2b3a Scenarios/SC15.SC4
+  3741c153c0beca5d0b0c66e27447d7deaccbf257f619a8496285ab7095552021 Scenarios/SC16.SC4
+  c14bbb6d24853dfed0ce0dd9388c65117a94a47a313bcef9347ee355851657f5 Scenarios/SC17.SC4
+  938bd22b292ce409827ba221149644d168abb83617e94d754dc1658952d2098e Scenarios/SC18.SC4
+  132f3d8c3659b84a4e4ad588c7981c97e8ec868eb699779330f3419e2d61f075 Scenarios/SC19.SC4
+  7dd2355662f18d27adddff8d4ac2a8738e88344e2ee41803327e79bdfda38cc5 Scenarios/SC20.SC4
+  120cc382d8eb02a6222084ce5a1d34e22ea16ac8e6d33decad62f221993d9263 Scenarios/SC4.SC4
+  5c2bc7bb7548ecd165c5699e4f75ba87c9e8ecd65f2ad2cd123031ed2b883dda Scenarios/SC5.SC4
+  ba94426ecde1d6b375f566b155573e8a1471dcf62c651bafcb751f04f542cd5c Scenarios/SC9.SC4
+  d6bb9e67455afae7f827c5129914a6bb5a94d630c774347ab24def595f8b0949 Scenarios/sc0.SC4
+  287e87db95f51dd1594b7568bbdd22cadece87749216d2f65a6ff3b506018eb3 Scenarios/sc1.SC4
+  83bd798a9755acf3ba8b9fe1ccad5dee3816a5d595ca53ff566882c357dcf733 Scenarios/sc2.SC4
+  40b6a6f516491f903b695362d2d1823039b4019a3b923e690ac8caee4a9fac5a Scenarios/sc3.SC4
+  829abd64d95a646e6a1462b1465588e434e0b1b42d9857308687b7986b558a57 Scenarios/sc6.sc4
+  73d0921f1d49388ffb4deb300c6ebb3920564410c2239580a7d1145fa54c2d4a Scenarios/sc7.sc4
+  815b6f6b626cf178c02cc0e4c75b71bb100cc52a503129d9d5c03c6264e733b8 Scenarios/sc8.sc4
+  24d934bd700ab2af5890b3ceba72b6004760b32b13c566d24b4ec287bbc775ad Tracks/Batflyer.TD4
+  d00652890e5debf67b49546a6e7422ecb5140e6cbf253e8b545cdaac7fad0681 Tracks/Batflyer.TP4
+  4df4421b4c4ed3e31ff71600c84ff9b51ebe26f55c871c4a24e980b01a9dcb34 Tracks/Big 90.TD4
+  fd641100995b7467f35cc2fded91a17118128fbbfb72b12cdb67c968f421e1e4 Tracks/Big 90.TP4
+  d8d994f031726dbdd263c88b9486507a2433ed4a97da50cea9d902bd8d29dfd9 Tracks/Big Bob.TD4
+  d1999de67836450e23d0dd2dcefa7f86a7be06672435a1bd3d2ad53e3ee4939b Tracks/Big Bob.TP4
+  39237f08fb66b671089e05db131eca5aeefc967703b664072764f6f9a0cee211 Tracks/Boomerang.TD4
+  c561163d0c08528aea81bd360063df48836a593aa0157fa2700dcd7fd8e7ec00 Tracks/Boomerang.TP4
+  52fd8ae063a84b8dd3712aa00132036ada33d874dd8fb67402073c51887d10bf Tracks/Corkscrew.TD4
+  45578fcd862993c4a0d709fb7ff6de58514af9722cd48ab74795fab5ed578495 Tracks/Corkscrew.TP4
+  5d017e181cf5e893e525954ed0250dce980b894f51e2bb870a3b80020da2c4aa Tracks/Crazy Caterpillar.TD4
+  cf6ae582c95388f63eb121e296b07bd6d588c296f3a36504d22bca279ca724cd Tracks/Crazy Caterpillar.TP4
+  c20a0f79e7f5d97cd78afc6f56200194f9d21ed52eccee3587bf1582ad394f67 Tracks/Crazy Vole.TD4
+  61717bf3a8b0c7d7aa96ea16fad8517c5e0d4f744e403b369679b697ae2f3c92 Tracks/Crazy Vole.TP4
+  5e88627782419fafbda02a6299a8169162cb8801b064143341c4c6aa73850aaa Tracks/Danglefeet.TD4
+  1919057416fd65b1af5330bb14b58f570ed579c301181d481178d5e4c2ec6b00 Tracks/Danglefeet.TP4
+  4ee89640b6d7c4cc378b9e6dbeab96aa9bdc6746cff0107cbafc4bca769b41f4 Tracks/Demon Drop.TD4
+  fc59ec25a4c2adcf861c5399b9f64b8e082bfe58fdc6df2a25d0ee81941da5e0 Tracks/Demon Drop.TP4
+  ddbfae30ffd554cf3f20117bd2a8a849529f82516998900ac8647abe04e99e27 Tracks/Exterminator.TD4
+  719d2fcead1e857967c5db8f5948b6582bb039eaf03ffd1a4dcea63025f9baa3 Tracks/Exterminator.TP4
+  6825721b36ac527e3ae9deb2ded9077fab46b05acf171e366f75c93adc8ad413 Tracks/Figure 8 Track.TD4
+  cd217888f6cb34a95b414787ee9a8ec4acb6044c7b76e7f59daa80eb0969129a Tracks/Figure 8 Track.TP4
+  764b83c95d47828607a7af7890d070e6e8bbd73508f794b0a25b4e0cecc0e262 Tracks/Fizzly.TD4
+  2ed9a7bc412b98bfb061c3c1e850bddae25d251c209930aa42a64bbab3e08ab7 Tracks/Fizzly.TP4
+  d865124725bfd461836768887d968502ce1b1a31bf11f0ae73e26fd508714d81 Tracks/Flight of the Phoenix.TD4
+  cf8dd268da0b970ba02876c69435b2d465e23d37f86da3a509c9e6810a92c31c Tracks/Flight of the Phoenix.TP4
+  b077801d98b1684a91e2a7e2cdf9b0aa9b6252315c730b76d57e3d552b7cc644 Tracks/Force 9.TD4
+  e319e477215dbda0d31d5750c355e7c947bc16ca3b726062290ad3ec293263e1 Tracks/Force 9.TP4
+  70da9f03491827cbc4c0ea24365dcf5d316edd3c1598a0ef8f1edbf1519d3349 Tracks/Logger's Revenge.TD4
+  d337b6fe60dc04a05ffbdfdfcae8f24a757cd0ebec9cd449855614d927dcdc8a Tracks/Logger's Revenge.TP4
+  07e78999a16414113ca12c4f9186cd2f1e370c9ce163f95cfeb640c55272b1d4 Tracks/Manic Miner.TD4
+  229cdd210aa9f30bd55c3ea0c68d71abe15638b492b71c33e3d971c065c51a73 Tracks/Manic Miner.TP4
+  d243ebd01614d3ba1e6c7e2558acf040cc0eeb40e36a6ab14d0a72a70b3c9d41 Tracks/Mega Track.TD4
+  67fabab774838a3b30dc7ab89741387f07f9c0d6dda2a9e7dfa5c6a02fc01354 Tracks/Mega Track.TP4
+  583ec789d3df9e1652a55f2ea11e87752998822b3ab476d71ec5b82fd83383b5 Tracks/Mini Bob.TD4
+  99e37e408d8f3966f0c9a441f2214d7c2ca3f2423c5f5e23661bda5ba8ae902b Tracks/Mini Bob.TP4
+  c62ad97c1d1d21fac835ea5a762741607f2785b6c206e4327872247e31f97561 Tracks/Mini Cars.TD4
+  f2a6d9a0c2764ed275be0c84b464ab4b4f75d4a1838ebc69ffba807a044365d4 Tracks/Mini Cars.TP4
+  a0482852649c4be8351b97ff9e705e66e6f8d4822f0d1c63a9431d1161143b48 Tracks/Mini Maze.TD4
+  34c0f8449c70d2aa8352c76febba2f412f8a04998bdc1d441fc3ba4a3ce94381 Tracks/Mini Maze.TP4
+  6040fa528015f224b72030e9a5775781b62db6a864056ec9fb817b30ad7839d3 Tracks/Mini Miner.TD4
+  bfade7708d4528083455d9d02c5f29cf3bdfdac995696f716f08d9a208e8709d Tracks/Mini Miner.TP4
+  f8d3bd28dab02241792496cb2eb82814a9a375ec8f8024260d9c61e397c2e22b Tracks/Mischief.TD4
+  614913e596b5f0113e5da11ee901c83999796ed1b4de3d6821db2bde9abd1aa3 Tracks/Mischief.TP4
+  f78e6c8d3df4d7564ed72ce1d845e667cc12f3d92d6fa12ce7b49d5066505b16 Tracks/Raging Rocket.TD4
+  d0e68c5cae60da6c3ee43e1f69564413ffaf25fe9bbfa9fa65ab31e5bf538ecd Tracks/Raging Rocket.TP4
+  818c6e30f4af91a30d3532d907c51abdaf2ee66ed638b6a158472b701ef58673 Tracks/Red Baron.TD4
+  cf3a9125ef8dee5dce8945e3984245c6997f8ab0a3d7a1f1e4b7df56866a935e Tracks/Red Baron.TP4
+  ee0eb32163e2e3ba2f0715bf32e7affe3f74829f6adc1d453f82e60c3a67e173 Tracks/Ropey Rapids.TD4
+  c20675e5dbc49b1a5904c143cf54b6c826bd9998b602f026cfbf79fdbdd30897 Tracks/Ropey Rapids.TP4
+  ab0a06d1caa19a5d6fa3739e3403b75677886572c2c16437148510be0cc2f53e Tracks/Shuttle Loop.TD4
+  ac57cda810af95033150ed9c65491eea2b9866ccb8ac145a80b97214e6fbe2f6 Tracks/Shuttle Loop.TP4
+  372a2ea07e80362e00f023abea442df647e7f08526d07be9611edc99ddecef9e Tracks/Spiral Maze.TD4
+  d91a1c64b0a6fc3480ab5f4e9873a28ca630a6c79ea923883ee2a2e2a66d7414 Tracks/Spiral Maze.TP4
+  8e6b1767f131b85ed015e2c36e83c128ecbc08e5ecb647e6a5c4278b842f065c Tracks/Steeplechase.TD4
+  589a921dfdaff87c88672d0404936f68357f6d62de1fdede08f95dab6be5e679 Tracks/Steeplechase.TP4
+  fbe7049ddea48469a0cb3c721304853d1895677abbca353e6183daf6eda98c6f Tracks/Venom Rail.TD4
+  3f702dc89beca15742dca0aba00ea7ae9892aa303d70b73912afa83fd43bcf1d Tracks/Venom Rail.TP4
+  f49a0f3707d30dbde16e154681d37092ccdce55b07b978be028409b4b12e33e1 Tracks/Woodchip.TD4
+  a4541bdb14ac7c4d75f7dcd8522ed884d64d8d8d8ab551b5cc94b48f703dd254 Tracks/Woodchip.TP4
+  b16c0fefc5334c022d983857e7529b947a81311101404faa903d13547389aeda Data/csg1.1
+  66c4e06fb11790d2a7bce00789fc758c29f5d99a88bcf3ddbc20516225509a26 Data/csg2.dat
+  44284cfcd5c46d76437b646a8dd9e64c7a47c19593b2b2c56a1763ce1f49df56 Data/csg3.dat
+  f924a9d5330d568a3731a15f1c9925317a735be979a4975a0dfc6f7d23e7788e Data/csg4.dat
+  41b03a5fa71e7575f5a40d76cb697f3ee3558ba7977bd61662444ab229109d4b Data/csg5.dat
+  29a3be19bd3398d7055a042058b41a0e562aad52be4f7ab671cce278d028ce22 Data/csg6.dat
+  a66458b14873b749060bbc90e4effff621a1682279c2caa6db3c5c677f749f35 Data/csg7.dat
+  4ef32be99a336d8a1a78f00c2f9de6f2311aaa5b2e37259234e3413068f513e8 Data/csg8.dat
+  66d9a1e14bdd51925d9df3a6507855a6fffefae35cd0a6732b9b93597ecc2d8c Data/css18.dat
+  7821cb6308d2cfc9c7d37d59ff3d7c00a59e08ed9f0fd454ed885c031bdb9895 Data/css19.dat
+  220335ac415bcc864387722df3969a69410fba37f418fd118960e17201b3f0e6 Data/css2.1
+  d6e63a10dac214179a85523e09dc5d0023b28baf3e1dfb2d3dc8142aff6ba956 Data/css20.dat
+  1aa1af992fd1ef42ade5008b0cd7af1b5a22510c80b3ab62607db0e010ba2aa2 Data/css21.dat
+  d6db0123d2cb729a53dd069d66295a70a0836efeb22a95121655cd6225a2e3d3 Data/css22.dat
+  cfb994bebf0475fe5b355cad643ad31422ac49a707232584ebd6938a8cb177dd Data/css23.dat
+  f32b3e6097507275eccac2b17f668fadd222b6c4ea65bceaf4c06b9d715e3db0 Data/css24.dat
+  e18dab99c13fddcc55bad8f9bbfff87990f1b4f277b01f9b242551afbedccd50 Data/css25.dat
+  a56bcf3aa88a06e1d310a90df00e6eb47553c63e9960187291067ff57ad8deb4 Data/css26.dat
+  dd19f1616a284ecaa66a02210acdbedb1673453866f73cb9edd6a93419e87152 Data/css27.dat
+  d562e7b68bd1aa58057aa6f9c2583786276526547fdf4e1a6adea78298e44bb3 Data/css28.dat
+  1a4a9e3c5c72f654c195f791c0cafc32f0b0687974f3f3628c8b3945efccaad9 Data/css29.dat
+  27bb7ed1845b486e9c02d541fae0bc97003185bfea2ada026d6e300f01fd52e8 Data/css30.dat
+  3b68f3f9ebe2c4954809fd8696e9d0a5467116e9f4c84f30e7a72df986f44cad Data/css31.dat
+  a80947ba287de6ebc210c947f4f03a9102fa55f8b33f4d22291fa95a0535325b Data/css32.dat
+  244ed3de1c4c882583675cd64f46d460e58118ed7c64d7b85ac128bf42bae820 Data/css33.dat
+  5d41e3ce38de94672ac10f6a73377ba0ca02f6a672b01f5a415d3612c0997ef2 Data/css34.dat
+  1d51e8429c7b2af1972af004971bc81524db9ae6dd20a0b4ac48d3a6319e5db8 Data/css35.dat
+  cd35496c69b2a437e213b12cab0d61401afc3710ba8d40772c4f6eb98b0bb4b9 Data/css36.dat
+  420f54c23a4cd71d773b6ad3a34858e53fdf9b6ff3cab536381d81e591b616b5 Data/css37.dat
+  6df5cf63b096158a466702c38a30a0cac67da45d1d9f36c546294f9b98d17402 Data/css38.dat
+  93b1fd132a2cb87d9c71dd0d51a0696f81bd943df4f3677babf69058803e60e4 Data/css39.dat
+  07c2388be0e4a1e3224ce70f27e4d2625f199a97e3b601d4474f815affd6fd85 Data/css40.dat
+  d004f362be17951c1ee56dc68507a8f861768cc112e3d48df82935f900cbd95f Data/tutc2.dat
+  f5f460e4fe88bd91b86b3171156c4ce83a7889f82a6fc2c6b7d86c1fb66f337f Data/tutk2.dat
+  d40708baacde6bec33dcc6ed9b6a12bfdfdb836dab132ed738aa4b651f5ef087 Data/tutl2.dat
+  5c95a4ec28579851972547dce4f4f1ca4bb241808baacf33e57c3076d6a40a69 Scenarios/Alton1.SC4
+  608cd8a781cde0ae3604fc291f027f14354396700bc5f22292e3de0272f6fe05 Scenarios/Bpb1.SC4
+  e93677fc42c8b657fddb3c92bfeebcda868c7dd2d2a352f719302778a1c676bd Scenarios/Fort1.SC4
+  5973a6ae5e629cb0f0a62d9383bfd5d63e7ed69669ef055b847cb98ea0aaea01 Scenarios/Heide.SC4
+  4a762ae89bf279dbcaead9e457c21014a9e39eb4a46cf1cbf63304450f9ed050 Scenarios/SC22.SC4
+  678615f0708fce6e04ddc7f0505c3eefcf7a21f78ff4f44f9109c849a5bdd057 Scenarios/SC23.SC4
+  85e061c45cfcd1fd60d5894bd18720a59b226ce306860ad34b05ccafa2332f90 Scenarios/SC24.SC4
+  5cd9fad0626667612c019ef2bc103f5c0f08742c913faa488bd162d30c55f883 Scenarios/SC25.SC4
+  1f313d822204df3153fcd7c80d6396a63271367f06606c9c7525eac5efa41baf Scenarios/SC26.SC4
+  b20304c501d79b657e38a3febccbef1e22dadd2d06855770f2e909332bde465a Scenarios/SC27.SC4
+  59ed89f0821cbf335eb7e662dd560d5601502685d9fe61e0d7c56747f4ac8556 Scenarios/SC28.SC4
+  2d9e0030431174db25ce560b39f7c2578e35192172925bcd15a403bd940cb9d5 Scenarios/SC29.SC4
+  6c4dac2f18d55b4a7f414cd88d30fa30cb22c502cefa131f21984a4e1d836e48 Scenarios/SC30.SC4
+  b19b23b7d9ac1334d62d531dc4940172f2f1a102831797b5ae24eda48b9a6b10 Scenarios/SC31.SC4
+  6c910db1784e999dc582ddc616329b36ce03e37897af07a67a938f16e3923157 Scenarios/SC40.SC4
+  0153987dbf8e1ec665205d7b39aeb4b88cf1f24dcadba61cf352ee22a919fcdb Scenarios/SC41.SC4
+  dea7d69d9f9bf988617a6c8a2bc53892d1741d3bdee7b1690f54d8d58d9048b5 Scenarios/SC42.SC4
+  091ef652806d2f45fc22eec1bff6affecf8da07b43d58276542c33907d76a3dd Scenarios/SC43.SC4
+  dd131b1c6c473809be9d46bbce96c202e0d45fe92cfa5223e413ea11756fc700 Scenarios/SC44.SC4
+  102a1c52853e77b6efd448a44572a862fa440615b4ea9ae5d7fb31c48c96aac9 Scenarios/SC45.SC4
+  86cce25d49ecf906ea70965485547978057518a3b6fda8045a6b5f65fc33a1c7 Scenarios/SC46.SC4
+  61f5247b45417cff7ce7aeff6bc293f2609f7c92c50db297940576d8374dd2ba Scenarios/SC47.SC4
+  01a4eb22613ab47dbd764495d956e2ef65f4ced982526838be0e33174df53f62 Scenarios/SC48.SC4
+  2d865e06a51deccab2c194299cfffe0d6e0d587ec9f89097375d2206cbf2741e Scenarios/SC49.SC4
+  bfbd61f6d22cdc5f2e017935f4e9e5969dece159218a08c695bfd727382cc717 Scenarios/SC50.SC4
+  1f2d3f75c410cad065fa0830c33165162501d63945fa7f61d02046f6f5fb7bb1 Scenarios/SC51.SC4
+  172dab82998192938d871f2a7af2c12aedd843bc8d0ec0ade690fa63e30174b6 Scenarios/SC52.SC4
+  fe61281babdfc19b4d837650eb9d1c31a928d203b1e6a0f978fcdc33d190004f Scenarios/SC53.SC4
+  2fcfee41961831aa3dd7e7a516ad935846318f189019717182e17bf6f554391a Scenarios/SC54.SC4
+  68a69f3c7db661430ce94e23caba7e31d14e822ea13f4ad32e5455c3c26354fa Scenarios/SC55.SC4
+  08f45f21181d91e1635968f018700b3a74308b061bdc9a0acd6b33c9ad95a12a Scenarios/SC56.SC4
+  2b77f9ffd15075a7d523fd6d37528a5d705ce03f87807c3c0291556002855a5d Scenarios/SC57.SC4
+  fa151582fea9b5e3e8b07cd5d352d0e229c0592685aa63e9f10470d29c726c74 Scenarios/SC58.SC4
+  dfe09b4caf8278922fc11e1a53b9bc19d78ffb122a9b84c579a171cd43e88a2f Scenarios/SC59.SC4
+  5f4fd6cb690cd118c36c33a57b9ac27e3820dad37ba93ab87c3ee1b3e44866b2 Scenarios/SC60.SC4
+  0dcee4815ded0995d5b2b675e409eb2d37814194e4c8cea8ce1dbff5b1e9d91b Scenarios/SC61.SC4
+  0844655d058e2f4cb3a8ead6c2a44d0c1b6512a36f36f2c2cbb3a7f313c1ad63 Scenarios/SC62.SC4
+  8e25db401be6e8f4fd7be5f78e17bb1f60198886140bec5200b51a520fd8b302 Scenarios/SC63.SC4
+  9b92c4d8d37db889ad5c7f8cf4c729ea4da333d1ebb79c2f737b2af2a5cc73a6 Scenarios/SC64.SC4
+  40134457121c5acf635333627fa310424eaa5c880f6a54db2314bd170aa9e36e Scenarios/SC65.SC4
+  58df121008524a6def271207b20cb77664dea136514058b04f244c33108427f8 Scenarios/SC66.SC4
+  edba49af1d11b2c84dcdc89e8e7f76fa7c904144c147daada170d7035bf79158 Scenarios/SC67.SC4
+  835ec8bdba3dc4086906126907c022cf42fa0f9cd6ee06221f36aac526ac4ec4 Scenarios/SC68.SC4
+  1ee9f4c0520ff48c866df90931d431694d3727f9f772ffbe680c9f857f0dca2e Scenarios/SC69.SC4
+  92f4b50037a2f85d3fb05ce6a07e27d73c6e61ab2cb5f8b00f5c2f98e95b356c Scenarios/SC80.SC4
+  81b5d869b9e648e6d679c0e3bb7bfbf54b8ef4008873bee0ece9c3a433d0e16b Scenarios/SC81.SC4
+  a033e481196ffb4f07c02dde1bcca2e27afb3d7cf6320421cdb55077707287ed Scenarios/SC82.SC4
+  66ab5d1e8412c94cd6bfa40a664167df7df651d67b90da2a612108212ebc98d3 Scenarios/SC83.SC4
+  0897d3eec21d8fe24f93c75c6601006c6a8424010e706c8a34d7e23fe6c39601 Scenarios/SC84.SC4
+  3b57761c331addff61bcbf89f0f47485785b7808d6545deb1c099863d8e86f08 Scenarios/SC85.SC4
+  a9b22004ef45de8f7dd91688140b4822b346eb7056c9f2dd529669fbdff29ab9 Scenarios/SC86.SC4
+  3fbb7adbe31ddf495720bf63e7a70921b38243b75d9b7996faf693dfd381f4e4 Scenarios/SC87.SC4
+  3811b40ccedb1439e1b3e9a37de104d9a1e2d509459682265a1a169be83fc0fd Scenarios/SC88.SC4
+  32cce5dcb86cf9e7f5b061ee49e737dbb845b46da54792d7b7f33b7a11b0bca1 Scenarios/SC89.SC4
+  94c43db24330bd3453fd1bb5a42402227ad6d5211074401021bd72ef26ce882f Scenarios/SC90.SC4
+  dab0347d7557878be7008df13ed7e0eb3a36facc83da52ecce7b11b2c10fe238 Scenarios/SC91.SC4
+  2e2f0f4fb9e845ba216482f91d46badf4569ec3928d933c15fd68b2124500d79 Scenarios/SC92.SC4
+  1286934695bee6bee94d9111ad4fd52bf61eab501837422c831d427e2f254eda Scenarios/SC93.SC4
+  fddd951983f69a1172a9e81c01e204f6e23776356ea2fe8f7952004a2af0a28e Scenarios/SC94.SC4
+  a9427189aa944e3a7b9bfe9e0c1af4582fce1973a72053f06a771a835c084d55 Scenarios/SC95.SC4
+  e0b66275e40756cf17c743ec53c56ea5096e1f9113317cb6ce92a3e28a61c378 Scenarios/SC96.SC4
+  28ee5e6b08d2b0affb1ef19aa26dc96936d79533be754efcb4975439e34d878b Scenarios/SC97.SC4
+  f0ab06cbdc1d41cd12e30b012d40756004b6f460f7814aa5a985a8e5682322d8 Scenarios/SC98.SC4
+  befbb30c2931de46c2e6f57246bff410b91cab64156aff3bb67793f79edf44b4 Scenarios/SC99.SC4
+  41db77c5b834f53408a55aa03c09d66017280833be2cebbaf78b26f3d537f19d Tracks/Cycle Monorail 1.TD4
+  79a1d2ade0f64db7d87a4342aabb6595ac6b09c638c55eaa0b344fe6df2f16fa Tracks/Cycle Monorail 1.TP4
+  b27c39fcfdc2c12f8af2a727e69aabed5432b3646d23b7a4c7ed82198979ec00 Tracks/Flying Coaster 1.TD4
+  ac1d43e388a2ecdc2c33da8dabc20c518feddaa844b0943f1e26eb6231983d10 Tracks/Flying Coaster 1.TP4
+  17fc2396af118b12f37de2e760e3e774b49aa0bffffd6f86c72dc01a3d6d5eed Tracks/Flying Coaster 2.TD4
+  479d5d1516d6f4fb92b6d996941859ac0e53f339835b8fbfe06a99d677ab5cad Tracks/Flying Coaster 2.TP4
+  8afca5daf4c09d21990ac523a647f6f30aaace5e5dcbd1e4e809b0bd743cb956 Tracks/Heartline Twister 1.TD4
+  ccbb16baed95e5e5a338f65d5fc58eda5e2879f7599fe069064e82fdf431339f Tracks/Heartline Twister 1.TP4
+  1c98dda1f2c9d12c4a270eb3d85d7fc65a6f5da2302434899268e834d900979f Tracks/Reverser Coaster 1.TD4
+  9b1c8c391bf6b6b84e05eabdd01f67d7bf39d1f0daa4a008c9b41f991c9170d4 Tracks/Reverser Coaster 1.TP4
+  ef6ca94409f026aab96df672318780c50a270305970760488801f457d9c78110 Tracks/Side Friction 1.TD4
+  5352085164663ca209d83f35b3bd20807e92e54fc95f62eda993c4a2e92ddbac Tracks/Side Friction 1.TP4
+  46b25968f9480faa099df7c9cd058c52948b78f64a520f3a27a7611fd6114849 Tracks/Side Friction 2.TD4
+  a63e2b4a5ad9a923b048b6ad74bad6389b6676f95b02b37c95b0767856d0b69f Tracks/Side Friction 2.TP4
+  7c2029beaa338deb4774a1ec42ca0b5d12eac7597027cce044ebc399ce270134 Tracks/Steel Mouse 1.TD4
+  053f69ba2623d6936283c2180eda314b19a75a49cc7ced4b01dfb4a36676632b Tracks/Steel Mouse 1.TP4
+  9c4d1a6397442e36948d15eadf16347615389fc8c0f9bdf53a80f9101dd2dc4c Tracks/Steel Mouse 2.TD4
+  910b9c4a39d6dcb40b1bc739c78e403e058330da919b081687a95efcd71dffcd Tracks/Steel Mouse 2.TP4
+  a494d83369ef0d80f3d81e5a4e8f977e907c39b182141375e3a40d9457dfb8a1 Tracks/Steel Twister 1.TD4
+  a35824dca8e04e7ee5063ee35e0de5677447567074771f5c5ca155aa04bfa600 Tracks/Steel Twister 1.TP4
+  615dbf93b6abc5fb09134580981fb6621dc100a15959977ce464154736275a55 Tracks/Virginia Reel 1.TD4
+  6730bd47d107053aa1758a357c4ac58270257decdeb4136a0fd7ef43e993e646 Tracks/Virginia Reel 1.TP4
+  ef8da43cdf342c28c062f586376cb4eddf3ae60141382e58f1c52f38e04a5357 Tracks/Virginia Reel 2.TD4
+  f1832b43db48a0b3949a9af1b1559c6b9f280f64785df170efd04d8aaaf61e3a Tracks/Virginia Reel 2.TP4
+  96b64fbf14223ff69232bd9e0d8709776541ce61e2d74187e969ddf18410fccf Tracks/Virginia Reel 3.TD4
+  9d86b1bdb5a80288eb67502d86c53c8d90e436b11ec12ea541f90646ac426f78 Tracks/Virginia Reel 3.TP4
+  37050afa712d21780ac7b9cd634889be9defe4f746f82c6241df61bde6a11329 Tracks/Wood Twister 1.TD4
+  df6063301cdc826ed080b1132200d16a4b8e4227f5e4097f89ef10af11c1641d Tracks/Wood Twister 1.TP4
+  73ad4efa68d589b5383866bded179b04e71e966f30496d1bd3c235342c2ac9f5 Tracks/Wood Twister 2.TD4
+  17f31d107fffa75105e2bede702b4cf6e4734c88dc8104c2c94dbb92c3352682 Tracks/Wood Twister 2.TP4
+  cc630bcd8bf75bdfc5faaec28ec9d259ae4f90f91278eaedf2f4aaecb341541c setup_rollercoaster_tycoon_deluxe_1.20.015_(17822).exe
+  8a1dad0f59d6034a1c7ce8637a00162f55d269a7879a4477727b17bca6582fcb setup_rollercoaster_tycoon_deluxe_2.1.0.18.exe
+
+...

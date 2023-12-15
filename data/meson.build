@@ -199,6 +199,7 @@ supported_games = [
   'ringworld2',
   'riven',
   'rodney',
+  'roller-coaster-tycoon',
   'roller-coaster-tycoon2',
   'rott',
   'rtcw',
