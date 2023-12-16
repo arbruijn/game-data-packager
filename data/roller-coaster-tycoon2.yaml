@@ -822,8 +822,9 @@ files:
       other_parts: [data1.hdr?cd_base, data2.cab?cd_base]
       groups: ['Minimum']
     provides:
-    - unique assets from cd
+    - unique assets from base cd
     - assets base
+    - Tracks/tracks.idx?cd
     - manual.pdf?cd
 
   # Triple Thrill Pack CD-ROM (2004 release; other identifying information?)
@@ -833,19 +834,21 @@ files:
       other_parts: [data1.hdr?cd_ttp, data2.cab?cd_ttp]
       groups: ['Default_File_Group']
     provides:
-    - unique assets from gog or cd_ttp
+    - unique assets from ttp installer
     - assets base
     - assets expansion packs
-    - manual.pdf?cd
+    - Tracks/tracks.idx?gog
+    - manual.pdf?gog
 
   # GOG.com installer
   setup_rollercoaster_tycoon2_2.0.0.6.exe:
     unpack:
       format: innoextract
     provides:
-    - unique assets from gog or cd_ttp
+    - unique assets from ttp installer
     - assets base
     - assets expansion packs
+    - Tracks/tracks.idx?gog
     - manual.pdf?gog
 
   # GOG.com installer
@@ -853,15 +856,39 @@ files:
     unpack:
       format: innoextract
     provides:
-    - unique assets from gog or cd_ttp
+    - unique assets from ttp installer
     - assets base
     - assets expansion packs
+    - Tracks/tracks.idx?gog
     - manual.pdf?gog
+
+  # TTP Demo exe file from https://openrct2.org/downloads/demo
+  RollerCoasterTycoon2TTP_EN.exe:
+    unpack:
+      format: unrar-nonfree
+    provides:
+    - unique assets from ttp installer
+    - assets base
+    - assets expansion packs
+    - Tracks/tracks.idx?demo
+    - manual.pdf?demo
+
+  # TTP Demo zip file from https://openrct2.org/downloads/demo
+  RollerCoasterTycoon2TTP_EN.zip:
+    unpack:
+      format: zip
+    provides:
+    - unique assets from ttp installer
+    - assets base
+    - assets expansion packs
+    - Tracks/tracks.idx?demo
+    - manual.pdf?demo
 
   manual.pdf:
     alternatives:
     - manual.pdf?cd
     - manual.pdf?gog
+    - manual.pdf?demo
 
   Data/ch.dat:
     alternatives:
@@ -4802,6 +4829,7 @@ files:
     alternatives:
     - Tracks/tracks.idx?cd
     - Tracks/tracks.idx?gog
+    - Tracks/tracks.idx?demo
 
 groups:
   archives:
@@ -4814,12 +4842,21 @@ groups:
       546234248 0cebdf7116ebaafd7f2d18b18c88e0e7 data2.cab?cd_ttp
       519354792 17193922f3cae0e09c0ca21938547a6e setup_rollercoaster_tycoon2_2.0.0.6.exe
       668871064 0a09b235c29e7fe99109eaccf3f0dd87 setup_rollercoaster_tycoon_2_triple_thrill_pack_2.01.043_(17987).exe
+      432650858 ad9d9d7de49485dee0c139e7bb428887 RollerCoasterTycoon2TTP_EN.exe
+      558133459 0eb6dbaa7fbd9098bd53f156220bbf6f RollerCoasterTycoon2TTP_EN.zip
 
   manual:
     doc: true
     group_members: |
       3425160   12b5640815ce2288cd997d6d2b817273 manual.pdf?cd
       7487285   831036f1a0ad3ae87ced8365c8e99ec7 manual.pdf?gog
+      7487209   56ded16ba0e20d17886febab314c154e manual.pdf?demo
+
+  tracks.idx:
+    group_members: |
+      3         a5ea0ad9260b1550a14cc58d2c39b03d Tracks/tracks.idx?cd
+      7170      68b730015c9ff7078815fabea19ba241 Tracks/tracks.idx?gog
+      6801      f50808af4341dbe7ce716a9734c5dd26 Tracks/tracks.idx?demo
 
   assets base:
     group_members: |
@@ -5073,7 +5110,7 @@ groups:
       1596      83d4f61ef0786224155e054762cec4c4 Tracks/Woodworm.TD6
       7292      cb8cb409400afed8d82fc7fbdaaec97c Tracks/X.TD6
 
-  unique assets from cd:
+  unique assets from base cd:
     group_members: |
       189072    5cfb4af2a62f6c5118ea033e8549688c Data/ch.dat?cd
       538272    57c890bd6826b379624dfa7177ac9e92 Data/hang.dat?cd
@@ -5862,9 +5899,8 @@ groups:
       10148     1005c30e0859435fb6031df310d0870a ObjData/WWTW.DAT?cd
       500103    af0e43ceef4b3221eb213056868c71bb ObjData/ZLDB.DAT?cd
       489377    bda86c3ba4c2ba90f953050acd1073bf ObjData/ZLOG.DAT?cd
-      3         a5ea0ad9260b1550a14cc58d2c39b03d Tracks/tracks.idx?cd
 
-  unique assets from gog or cd_ttp:
+  unique assets from ttp installer:
     group_members: |
       585216    bd2482c48982b91f0452716288522bce Data/ch.dat?gog
       437760    933fe8565948a33b2c49d0a2e3674f8e Data/hang.dat?gog
@@ -6653,7 +6689,6 @@ groups:
       10178     057535f3157026df581d9a841ff78e65 ObjData/WWTW.DAT?gog
       500197    5d189d13f885d4cbf21ae337f1fa010d ObjData/ZLDB.DAT?gog
       489467    aa920ae1ecac26b7343972a4ada3522e ObjData/ZLOG.DAT?gog
-      7170      68b730015c9ff7078815fabea19ba241 Tracks/tracks.idx?gog
 
   assets expansion packs:
     group_members: |
@@ -11316,6 +11351,7 @@ sha1sums: |
   dfa83c5deb4063e5f9fd82c100d06fff378080f6 Tracks/X.TD6
   f0aedf295071ed34ab8c6a7692223d22b6a19841 Tracks/tracks.idx?cd
   f7ac994db1254549ffdd017a445476db188f8e14 Tracks/tracks.idx?gog
+  6efa53d817f2a3c0453e5d7ea576455343c75946 Tracks/tracks.idx?demo
   b36557897dd8afc4b9f5af109907232a98afe9fd data1.cab?cd_base
   b31268a2577696ccd3a0983a7742020d66eb7e2e data1.cab?cd_ttp
   79055f57480b16ac0125387d6349d3fe70383a14 data1.hdr?cd_base
@@ -11324,8 +11360,11 @@ sha1sums: |
   84aa9435949f7827cff3d0cb280b0397d76b5ad2 data2.cab?cd_ttp
   f25fa5ab102648d47a3195b152b2cfefddc29ae8 manual.pdf?cd
   413bcf07bc71ebb432d53f7da0bf4ed242b540a9 manual.pdf?gog
+  dea37371f417002d2fac745d1e39ca8fed53f0ec manual.pdf?demo
   070f0b7252e74206d542dcdb32f2477217f26cfa setup_rollercoaster_tycoon2_2.0.0.6.exe
   179a836201f72e9e920d816d271c5393f6aa7c21 setup_rollercoaster_tycoon_2_triple_thrill_pack_2.01.043_(17987).exe
+  951f7d8ead72e7f93d55b339e40b88badd0b51e3 RollerCoasterTycoon2TTP_EN.exe
+  c340b174864b93b116ba4ba37bf71c9a2da4e965 RollerCoasterTycoon2TTP_EN.zip
 sha256sums: |
   09ecbc1bf1dfb5781914eb71777b354586df7d622dd3041cb55d8ee3ea00e02f Data/css1.dat
   577aab6e538fbfddc583754cb7e7b49fec0625cb972af3deca8dd5954f091638 Data/css10.dat
@@ -14568,6 +14607,7 @@ sha256sums: |
   66658d35c13cd70d0bdf5670bc424f4b634e1ee13b7adaeb359ab6cfaba44121 Tracks/X.TD6
   f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04 Tracks/tracks.idx?cd
   f491cefa342e1f660e8430b43192e49d57395bbda633218a5947a83d889d7041 Tracks/tracks.idx?gog
+  2d394d8265d9d864e12347daba338863108845c3085ac47aba34d4d8087a579a Tracks/tracks.idx?demo
   6d8fb57ba09508fffdce8d30344c2b4f0ab78fe40552fa9f761ad17b8ca03b88 data1.cab?cd_base
   c3c4cfe9f488e132a9bbc4eb7b737cc2275eed4cd85b0c6f27ec7dcb5d037373 data1.cab?cd_ttp
   30e25865713fe14e49163a3df338fd24ac7d60d3cbbbb316f676f08e9623e0c0 data1.hdr?cd_base
@@ -14576,7 +14616,10 @@ sha256sums: |
   201c40d0e46ab3618f958fe2910bf30ba64b13cdc99a05e621dbb05c9f00c636 data2.cab?cd_ttp
   2aa16c7c41aac2bc00c196eb0835a53d145c2c76d4bd76f63ad4266a28b5f5ff manual.pdf?cd
   1fa44a8ff7bd962e00ea1a9e1f51ab01b7cb75af07ae0caa933e028345eac62d manual.pdf?gog
+  9c846ed8682e3f1649e9aa15c49f5c54c83972aa82e98aa65c98aee447bb3941 manual.pdf?demo
   a24252ea08ec28f5162c88b0cc5faec9de822db9ebc902350f8af697b2e060bd setup_rollercoaster_tycoon2_2.0.0.6.exe
   251ae92e73cb3786f3251d867b928cff7691da5d4f3df41b884957272e0682b6 setup_rollercoaster_tycoon_2_triple_thrill_pack_2.01.043_(17987).exe
+  0cd76143b34ba0343c9c0f448160d64949464ccea9b260a8467e20b65cb17819 RollerCoasterTycoon2TTP_EN.exe
+  260531143012a39665695385038ce22372ac77289e506c5c1145d50ebd953072 RollerCoasterTycoon2TTP_EN.zip
 
 ...
