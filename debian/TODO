@@ -53,6 +53,18 @@ https://sources.debian.org/src/runescape/0.8-2/src/runescape.sh/
 this looks like something that could be done with GDP + GDP-runtime
 + a new runescape.deb being a thin wrapper on GDP-runtime
 
+----------
+
+Try to recover these additional levels
+
+https://askubuntu.com/questions/36908/numpty-physics-fullscreen-additional-levels-in-a-deb
+
+https://doc.ubuntu-fr.org/numptyphysics
+
+cd /usr/share/numptyphysics/ && sudo wget -r -np -nd -A.nph http://numptyphysics.garage.maemo.org/levels/
+
+(that's not the usual "curl url | sudo bash" ... still scary)
+
 -----------
 
 Bolzplatz2006 was found there:
