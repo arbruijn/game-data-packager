@@ -65,6 +65,10 @@ cd /usr/share/numptyphysics/ && sudo wget -r -np -nd -A.nph http://numptyphysics
 
 (that's not the usual "curl url | sudo bash" ... still scary)
 
+necromancy:
+
+https://web.archive.org/web/20230308155517/http://numptyphysics.garage.maemo.org/levels/
+
 -----------
 
 Bolzplatz2006 was found there:
