@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Sid Meier's Alien Crossfire
+Exec=${bindir}/smacx
+TryExec=${bindir}/smacx
+Icon=smac
+Terminal=false
+Type=Application
+Categories=Game;StrategyGame;
+Keywords=strategy;civilization;tiles;mankind;
+
