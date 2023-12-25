@@ -52,6 +52,17 @@ files:
      - assets english vga
      - 14.lfl?floppy
 
+  setup_indiana_jones_and_the_last_crusade_1.0_(20270).exe:
+    size: 25710784
+    md5: e751021846ac1834a51bb6baf453498e
+    sha1: 438dd57eba8e65665d85d498eaed6c182dbf1d1e
+    sha256: 12525306fdb9f0fba6c31a02e27998a266511f0b3db945881eafdefc854aff67
+    unpack:
+      format: innoextract
+    provides:
+     - assets english vga
+     - 14.lfl?floppy
+
 groups:
   stuff:
     group_members: |
