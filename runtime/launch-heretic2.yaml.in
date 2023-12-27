@@ -1,0 +1,14 @@
+---
+binary_only: true
+limit_gl_extensions: true
+required_files:
+  - base/htic2-0.pak
+  - base/video/intro.mpg
+  - gamei386.so
+  - heretic2
+base_directories:
+  - $assets/heretic2
+  - $prefix/lib/heretic2
+dot_directory: ~/.loki/heretic2
+engine: $prefix/lib/heretic2/heretic2
+argv: +set vid_ref glx +set gl_driver $${dot_directory}/System/libGL.so.1

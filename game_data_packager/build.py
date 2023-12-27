@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import gzip
 import logging
 import os
 import shutil
@@ -1218,6 +1219,17 @@ class PackagingTask:
 
                     orig_time = os.stat(found_name).st_mtime
                     os.utime(tmp, (orig_time, orig_time))
+                    self.use_file(wanted.name, (wanted,), tmp, None)
+                elif fmt == 'gzip':
+                    tmp = os.path.join(
+                        self.get_workdir(), 'tmp', wanted.name,
+                    )
+                    tmpdir = os.path.dirname(tmp)
+                    mkdir_p(tmpdir)
+
+                    with gzip.open(found_name, 'rb') as rf:
+                        with open(tmp, 'wb') as wd:
+                            shutil.copyfileobj(rf, wd)
                     self.use_file(wanted.name, (wanted,), tmp, None)
                 elif fmt in ('tar.*', 'tar.gz', 'tar.bz2', 'tar.xz'):
                     reader = open(found_name, 'rb')
@@ -3067,7 +3079,7 @@ class PackagingTask:
 
         # builtins
         if fmt in (
-            'cat', 'dos2unix',
+            'cat', 'dos2unix', 'gzip',
             'tar.*', 'tar.gz', 'tar.bz2', 'tar.xz',
             'umod', 'zip',
         ):

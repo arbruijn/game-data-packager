@@ -199,8 +199,15 @@ class FullLauncher(Launcher):
             self.id = override_id
 
     def exec_game(self, _unused: Any = None) -> None:
-        if self.id == 'ut99' or self.id == 'ut2004':
-            if (
+        if self.id == 'ut99' or self.id == 'ut2004' or self.id == 'heretic2':
+            if self.id == 'heretic2':
+                symlinks = {'libGL.so.1': 'libGL.so.1'}
+                libdirs = [
+                    '/usr/lib/i386-linux-gnu',
+                    '/usr/lib32',
+                    '/usr/lib',
+                ]
+            elif (
                   self.id == 'ut2004' or
                   self.expand_tokens['UT99System'] == 'System64'
                ):

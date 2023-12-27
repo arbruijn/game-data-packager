@@ -179,6 +179,7 @@ endforeach
 
 foreach game : [
   'descent3',
+  'heretic2',
   'kohan',
   'smac',
   'smacx',
@@ -208,6 +209,7 @@ foreach exe : [
   'descent3',
   'etqw',
   'etqw-dedicated',
+  'heretic2',
   'kohan',
   'openjk',
   'openjk_sp',

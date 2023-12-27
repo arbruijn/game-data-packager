@@ -1,0 +1,1215 @@
+---
+longname: Heretic II
+franchise: Heretic
+copyright: "\u00a9 1999 Loki Software"
+wikipedia: https://en.wikipedia.org/wiki/Heretic_II
+binary_executables: i386
+
+packages:
+  heretic2:
+    empty: true
+    architecture: i386
+    version: "1.06c"
+    depends:
+      - game-data-packager-runtime (>= 77~)
+      - heretic2-bin (>= 1.06c)
+      - heretic2-data (>= 1.06c)
+    symlinks:
+      $bindir/heretic2:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/heretic2.desktop:
+        $assets/game-data-packager-runtime/heretic2.desktop
+      $prefix/share/pixmaps/heretic2.xpm:
+        $assets/heretic2/icon.xpm
+      $prefix/lib/heretic2/base:
+        $assets/heretic2/base
+      $assets/heretic2/base/client_effects.so:
+        $prefix/lib/heretic2/client_effects.so
+      $assets/heretic2/base/gamei386.so:
+        $prefix/lib/heretic2/gamei386.so
+      $assets/heretic2/base/player.so:
+        $prefix/lib/heretic2/player.so
+
+  heretic2-bin:
+    data_type: binaries
+    install_to: usr/lib/heretic2
+    architecture: i386
+    version: "1.06c"
+    install:
+      - patched binaries
+    depends:
+    # The "dynamic" executable is statically linked against an old SDL and requires
+    # vintage stuffs (now removed from Debian) like libesd.so.0.
+    # If we are stuck with that old SDL anyway, let's just use the "static" executable
+    # (and it's not a real static binary, it still links against some sharedlibs)
+      - libc.so.6
+      - libgl1
+      - libX11.so.6
+      - libXext.so.6
+    #  - libsmpeg-0.4.so.0
+    #  - libesd.so.0
+
+  heretic2-data:
+    version: "1.06c"
+    install:
+      - assets on cd
+      - assets in data.tar.gz
+      - patched assets
+      - base/config/PantherXL.cfg.new?106a
+      - loki deathmatch maps
+    doc:
+      - documentation on cd
+      - README.txt?106b
+      - README.txt?106c
+      - README.txt?maps
+
+  heretic2-data-fr:
+    expansion_for: heretic2-data
+    provides: heretic2-translation-data
+    mutually_exclusive: True
+    longname: "Heretic II: traduction française"
+    install_to: $assets/heretic2
+    version: "1.06c"
+    install:
+    - base/french-1.pak
+
+  heretic2-data-de:
+    expansion_for: heretic2-data
+    provides: heretic2-translation-data
+    mutually_exclusive: True
+    longname: "Heretic II: german translation"
+    install_to: $assets/heretic2
+    version: "1.06c"
+    install:
+    - base/german-1.pak
+
+  heretic2-data-it:
+    expansion_for: heretic2-data
+    provides: heretic2-translation-data
+    mutually_exclusive: True
+    longname: "Heretic II: italian translation"
+    install_to: $assets/heretic2
+    version: "1.06c"
+    install:
+    - base/italian-1.pak
+
+  heretic2-data-es:
+    expansion_for: heretic2-data
+    provides: heretic2-translation-data
+    mutually_exclusive: True
+    longname: "Heretic II: spanish translation"
+    install_to: $assets/heretic2
+    version: "1.06c"
+    install:
+    - base/spanish-1.pak
+
+  heretic2-music:
+    DISABLED: proprietary engine only use CDROM; no opensource engine available
+    data_type: vorbis
+    expansion_for: heretic2-data
+    install_to: $assets/heretic2
+    rip_cd:
+      encoding: vorbis
+      filename_format: "music/track%02d.ogg"
+      first_track: 2
+      last_track: 15
+
+files:
+  heretic2-1.06a-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06a-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5348
+    provides:
+      - files in 1.06a patch
+
+  heretic2-1.06b-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06b-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5974
+    provides:
+      - files in 1.06b patch
+
+  heretic2-1.06c-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06c-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5974
+    provides:
+      - files in 1.06c patch
+
+  heretic2-1.06b-french.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06b-french.run
+    unpack:
+      format: tar.gz
+      skip: 5983
+    provides:
+      - base/french-1.pak?gzip
+
+  heretic2-1.06b-german.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06b-german.run
+    unpack:
+      format: tar.gz
+      skip: 5983
+    provides:
+      - base/german-1.pak?gzip
+
+  heretic2-1.06b-italian.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06b-italian.run
+    unpack:
+      format: tar.gz
+      skip: 5985
+    provides:
+      - base/italian-1.pak?gzip
+
+  heretic2-1.06b-spanish.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-1.06b-spanish.run
+    unpack:
+      format: tar.gz
+      skip: 5985
+    provides:
+      - base/spanish-1.pak?gzip
+
+  heretic2-maps-1.0.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/heretic2/heretic2-maps-1.0.run
+    unpack:
+      format: tar.gz
+      skip: 5986
+    provides:
+      - gzip loki deathmatch maps
+
+  data.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - assets in data.tar.gz
+      - superseded assets in data.tar.gz
+
+  base/client_effects.so?106c:
+    install_as: client_effects.so
+  base/gamei386.so?106c:
+    install_as: gamei386.so
+  base/player.so?106c:
+    install_as: player.so
+
+  heretic2?106c:
+    executable: true
+    install_as: heretic2
+
+  heretic2.dynamic?106c:
+    executable: true
+    install_as: heretic2.dynamic
+
+  heretic2.delta?106a:
+    unpack:
+      format: xdelta
+      other_parts:
+        - bin/x86/glibc-2.1/heretic2
+    provides:
+      - heretic2?106a
+
+  heretic2.0?106b:
+    unpack:
+      format: xdelta
+      other_parts:
+        - heretic2?106a
+    provides:
+      - heretic2?106b
+  heretic2.dynamic.0?106b:
+    unpack:
+      format: xdelta
+      other_parts:
+        - heretic2?106a
+    provides:
+      - heretic2.dynamic?106b
+
+  heretic2.0?106c:
+    unpack:
+      format: xdelta
+      other_parts:
+        - heretic2?106b
+    provides:
+      - heretic2?106c
+  heretic2.dynamic.0?106c:
+    unpack:
+      format: xdelta
+      other_parts:
+        - heretic2?106b
+    provides:
+      - heretic2.dynamic?106c
+
+  ref_glx.so.0?106b:
+    unpack:
+      format: xdelta
+      other_parts:
+        - ref_glx.so.new?106a
+    provides:
+      - ref_glx.so?106b
+  ref_glx.so.0?106c:
+    unpack:
+      format: xdelta
+      other_parts:
+        - ref_glx.so?106b
+    provides:
+      - ref_glx.so?106c
+
+  base/config/PantherXL.cfg.new?106a:
+    install_as: base/config/PantherXL.cfg
+
+  base/default.cfg.delta?106a:
+    unpack:
+      format: xdelta
+      other_parts:
+        - base/default.cfg
+    provides:
+      - base/default.cfg?106a
+  base/default.cfg.0?106b:
+    unpack:
+      format: xdelta
+      other_parts:
+        - base/default.cfg?106a
+    provides:
+      - base/default.cfg?106b
+
+  base/client_effects.so?106cgzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/client_effects.so?106c
+
+  base/gamei386.so?106cgzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/gamei386.so?106c
+
+  base/player.so?106cgzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/player.so?106c
+
+  README.txt?106b:
+    install_as: README-1.06b
+  README.txt?106c:
+    install_as: README-1.06c
+  README.txt?maps:
+    install_as: README.maps
+
+  base/french-1.pak?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/french-1.pak
+
+  base/german-1.pak?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/german-1.pak
+
+  base/italian-1.pak?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/italian-1.pak
+
+  base/spanish-1.pak?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/spanish-1.pak
+
+  base/dm.lst?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/dm.lst?maps
+  base/maps/dmbloodfeud.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmbloodfeud.bsp
+  base/maps/dmcitadel.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmcitadel.bsp
+  base/maps/dmdarkness.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmdarkness.bsp
+  base/maps/dmjersey.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmjersey.bsp
+  base/maps/dmlava.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmlava.bsp
+  base/maps/dmlight.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmlight.bsp
+  base/maps/dmoutpost.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmoutpost.bsp
+  base/maps/dmoz.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmoz.bsp
+  base/maps/dmstonehenge.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmstonehenge.bsp
+  base/maps/dmtorture.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmtorture.bsp
+  base/maps/dmtower.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/dmtower.bsp
+  base/maps/rendm.bsp?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/maps/rendm.bsp
+
+groups:
+  misc:
+    group_members: |
+      179259625 e5354163fa794a793e83af826d7ea831 data.tar.gz
+      1536458   01fe35266d2925edf945ff7e9706cfc4 heretic2-1.06a-x86.run
+      2432911   52bf15562a750ec973df6a250a5702e4 heretic2-1.06b-x86.run
+      2179171   3bd08086c91e81a9ff35ecf935516de8 heretic2-1.06c-x86.run
+      6257076   19b8f0ea491c73d2478a33e96ed7e424 heretic2-maps-1.0.run
+
+      35630144  84e4c2e8824a4e381a987a98d75e7c9a heretic2-1.06b-french.run
+      35306589  3d4f6b655f9eb386bf55a0fb56d43de4 base/french-1.pak?gzip
+      43072042  5f81600dd2dacbbd95b5149b5f767c58 base/french-1.pak
+
+      39554520  4b4b87a657966c5dff6e10b407dde584 heretic2-1.06b-german.run
+      39218706  639947cd1b5a7c9a609226b5a3f57adb base/german-1.pak?gzip
+      44840579  b9d980fd2cef091e08c9339bf174a142 base/german-1.pak
+
+      38680272  77168fcee1e8172533c7d7f1ecba60a3 heretic2-1.06b-italian.run
+      38348655  357059a10631c2cd1697358666c70a46 base/italian-1.pak?gzip
+      44209084  703064f32c747ba9ad93de19135026f4 base/italian-1.pak
+
+      37667059  2b264eda390505d0dadd56d3d2890358 heretic2-1.06b-spanish.run
+      37338289  23870322bfe65a719cb9fd169a1df87a base/spanish-1.pak?gzip
+      43868891  feac496706cff0c5985ae9ef47f24977 base/spanish-1.pak
+
+  documentation on cd:
+    group_members: |
+      1203      5a5f154045ae6fba66334940e006b7f8 Manual.html
+      5067      0f23106774b16176b59a1461bebb1d9d README
+      15022     404d0e1457e3363c745eb02a7623b16a README.more
+      12142     783a47101c1a909b09ca12e289c9717b help/controls.html
+      10213     b4f49f3934b5a7eb6556987197b1eef6 help/credits.html
+      19502     dfd9cf8c87e369255364c609e0db493b help/gettingstarted.html
+      1634      fe603d578fbd671ec9158b2ce2fcddd8 help/images/Act sm. Logo blk.GIF
+      1685      1e6017994c39caf040328b1de7bf2590 help/images/Act sm. Logo.GIF
+      1105      e803edc2b99b3d37a499a6bb335b4244 help/images/Bow.GIF
+      12289     b11a6f96434d50154cdfdc3a8d78513f help/images/Carthorian.GIF
+      12574     91471ec3d67fac59a6a2f7a56d83e11c help/images/Corvus.GIF
+      2483      49b60f84c84212d3255263ce159dc718 help/images/Egg.GIF
+      2872      8d7f71c8a1d411804e1df361cb85e38d help/images/Firewall.GIF
+      6003      311b47f5d1e06adae80949990449281d help/images/Ggrokontk.GIF
+      4140      13a8e2b0234dcbb59d8228a770e57f1a help/images/Gorgon.GIF
+      6378      fe0dd59731c7235677ac8a3aa7afbcbc help/images/Guard.GIF
+      9653      b891f4dfb1001a375b5e820846bd7bc6 help/images/Harpy.GIF
+      2912      2c0dc4dc11ebdfc8078234bea446588e help/images/Hellstaff.GIF
+      3366      c99af94c75c4ee072f08235ca8b36baf help/images/HerII.GIF
+      3902      382897c27ebe4164225b91942189953e help/images/Meteor.GIF
+      3112      908e3025d9b2e30e74368d8cd6e4d234 help/images/Myxini.GIF
+      17167     d7ff1f9b6265a95ce001304b0c3b5bd8 help/images/Ogles.GIF
+      5836      5e4eb970142e6acda968a8787afc7a83 help/images/Overlord.GIF
+      2111      a77ce20e9328cbbe01008da572f385af help/images/Phoenix Ammo.GIF
+      5029      1649b9b5b2339206cf4ba252912406c0 help/images/Rat.GIF
+      5031      4d5d77d5b92be758c6fd7ab3c7d0a1e5 help/images/Rvnlogo2.GIF
+      21439     48a88bd7498ecc591d342ff75df7095b help/images/Seraph.GIF
+      6325      ffb0e93497de0dab2ee29bc5d156f38c help/images/Shrine.GIF
+      16423     8a8110a6c7314a7f1796eb1481099927 help/images/Sidhe.GIF
+      1666      6ed1eb5b5a830c2e6100d43f93f872a0 help/images/Sphere.GIF
+      5685      b434afdc719352210c446c47aedba5af help/images/Spreader.GIF
+      14978     d1fdcc6ab3f094ac195768ecee8529a1 help/images/Ssithra.GIF
+      17881     6cf3f32059c8d8db8eaac43cb1c697f5 help/images/Tchekrick.GIF
+      1082      5c2f2b9b862143339acd5629c0a82a23 help/images/acidrainbow.GIF
+      2157      80a6b97170ab48b2da849d8dca0cc048 help/images/bigmana.GIF
+      809       2caeafd473ffd43c319144dd99ba44f3 help/images/bladestaff.GIF
+      2912      4d492948ff90913948cd6414cf801a79 help/images/combomana.GIF
+      1766      291d04933bc3bc43466de9b1702dde5e help/images/fireball.GIF
+      1272      84fdd8b73646e5a0f25030fe9f3efe1c help/images/forceblast.GIF
+      3273      49bfdfcf83f580b9d2a2a637e63a27b9 help/images/hellstaff_ammo.GIF
+      12060     98ee27550dcb7bb79dda9128a3679c05 help/images/hex1.GIF
+      3549      74ef0ce5ff786380659d3837d1ae3e7c help/images/lightning.GIF
+      180260    50a984c98e6f9a8d57e1f6341ea05957 help/images/parchment.GIF
+      2256      bee01b0f4d9520bcbae89c35d00484fc help/images/ring.GIF
+      2033      8bd35bb3905f3ad2f319ad8aef4c9f90 help/images/ripper.GIF
+      1905      0c5b31d3589e891c331c391eb683804a help/images/teleport.GIF
+      41518     dc49e3056fc45cb6774747b367ca8e00 help/journalofsiernan.html
+      13513     2ec772012c9a1d25d8816580f5428ce8 help/multiplayerhelp.html
+      3768      716ddcb5da1fc00aabaed2be9a2cc3b4 help/quickstart.html
+
+  files in 1.06a patch:
+    group_members: |
+      510       6507b861552b58efd496e7b6d30caee4 base/config/PantherXL.cfg.new?106a
+      351       d49e25bac79e63d370d9e143f8c05a1b base/default.cfg.delta?106a
+      1100335   db458c03543fb7f716b87fbd10d97858 heretic2.delta?106a
+      815244    8d1a45594bb04db2d93a9a20e8b367b8 ref_glx.so.new?106a
+
+  files in 1.06b patch:
+    group_members: |
+      5710      c2658df721d4061db1bc960c8157ab49 README.txt?106b
+      179       b06de347a0e4e78ded7afe0734716c55 base/default.cfg.0?106b
+      785070    7db5a4792f7844f09743641be1dab77a heretic2.0?106b
+      723611    ec93d830c5ce48255b5b66ccb6066321 heretic2.dynamic.0?106b
+      60540     542de8878c011c211414a6ac03760cdf ref_glx.so.0?106b
+
+  files in 1.06c patch:
+    group_members: |
+      1611      b59976a24a48ed0986cac6a6073ec424 README.txt?106c
+      143193    adb5542b0e83ebf310c7b915f941d913 base/client_effects.so?106cgzip
+      509154    a1be4fcdcfd15e7efd2151e199652b46 base/gamei386.so?106cgzip
+      57144     f6e961dfc8461c4538f9820c1a0d67b7 base/player.so?106cgzip
+      300598    fd20f383a570141ed4f39554e419c5ce heretic2.0?106c
+      263192    8fe3cf059d75968b3a440ba628cd585c heretic2.dynamic.0?106c
+      44038     bfe12e1f4a15dbec4b3dcc8f3d53b051 ref_glx.so.0?106c
+
+  gzip loki deathmatch maps:
+    group_members: |
+      7120      37fa2123889cfdcaf7eddb84542721d0 README.txt?maps
+      429       bd65619031e9a4b1c02faa6f93b45eb1 base/dm.lst?gzip
+      521210    f03ccf1765d10e692c9bf923c9a74cba base/maps/dmbloodfeud.bsp?gzip
+      429602    b3becec729cd8e95fb6e8a5d27141012 base/maps/dmcitadel.bsp?gzip
+      206278    636164184f8f0cd8bb25e403c642381b base/maps/dmdarkness.bsp?gzip
+      328808    6f8699e64161fddc4381b01bf566b0bd base/maps/dmjersey.bsp?gzip
+      618524    e3291cf540a7018c1c1e58f263443776 base/maps/dmlava.bsp?gzip
+      191550    bb0e939f29df73011958214c1e5be623 base/maps/dmlight.bsp?gzip
+      762293    747086962dda8e647e6597e25cff607c base/maps/dmoutpost.bsp?gzip
+      351967    0ce4b971e54ea2e60ddf173223dc4ea7 base/maps/dmoz.bsp?gzip
+      531753    116a2b4d167e1b203622441fbe3c3978 base/maps/dmstonehenge.bsp?gzip
+      554011    cc2ef5476f0982371b71781b022f8e5a base/maps/dmtorture.bsp?gzip
+      1182270   c4f885e2a8a42701e65d2710f245e662 base/maps/dmtower.bsp?gzip
+      253862    4cd53e5b02c481816faf5f6010fee2d7 base/maps/rendm.bsp?gzip
+
+  loki deathmatch maps:
+    group_members: |
+      872       788a5805b1572b2f98f2f7142503f2c7 base/dm.lst?maps
+      1152540   f42e41fb7549b9e3c4c2c5e0630db538 base/maps/dmbloodfeud.bsp
+      985224    8c53293e1b7688593f8c12cdcb8fa407 base/maps/dmcitadel.bsp
+      574704    5471e11d676db0963c056f189815ab80 base/maps/dmdarkness.bsp
+      710276    830b30e16cba6f4ec286967304970132 base/maps/dmjersey.bsp
+      1315992   b74ae1fff13326e3dd000e01ed8b90e9 base/maps/dmlava.bsp
+      422496    de23ac158323200864319812d92d9f90 base/maps/dmlight.bsp
+      2003376   3815521b661d6897947635db36086b83 base/maps/dmoutpost.bsp
+      804232    2a4f21ee1444425f6fb863f478a038f2 base/maps/dmoz.bsp
+      1197828   6d0248541de736628a20d40279851a2b base/maps/dmstonehenge.bsp
+      1282924   6fcc7157e49acabaad109cbc4ff7010f base/maps/dmtorture.bsp
+      3022516   76762c8ff538430b6c67280fb8f140ad base/maps/dmtower.bsp
+      644980    08df7bc18c16912d9b40039631c5e470 base/maps/rendm.bsp
+
+  patched binaries:
+    group_members: |
+      387920    e04d326b897bc948e91d2841cdf86550 base/client_effects.so?106c
+      1974316   5c1d033e4ece03437ef0b8edf8c6de39 base/gamei386.so?106c
+      228204    2c8ad2ee31f7cff221b0b7c514d2e4d8 base/player.so?106c
+      1285788   970836ef592fc5f735cf215704484db7 heretic2?106c
+      1026140   ea7653f8ef949acf92cd37f679e53b19 heretic2.dynamic?106c
+      291116    f316b97b197cf163bd35cac095b3e38f ref_glx.so?106c
+
+  patched assets:
+    group_members: |
+      6288      987a611789170db240643453204186b6 base/default.cfg?106b
+
+  superseded files from patch 1.06b:
+    group_members: |
+      3376256   a27804c36a6fafb7c3f21509a2cf2ba3 heretic2?106b
+      3130144   dcfb736024f378e12661a1b36cd579e1 heretic2.dynamic?106b
+      291180    fc88f38c5ebc21ed63fa06894f4bd273 ref_glx.so?106b
+
+  superseded files from patch 1.06a:
+    group_members: |
+      3295908   3f6ac71fd1a3fc103a17f551c7f860b6 heretic2?106a
+      6314      9a96dcb592ca0f2f35eee23577abdc4b base/default.cfg?106a
+
+  superseded files on cd:
+    group_members: |
+      528048    6333e8970fb9904327cc2a6035f0806a bin/x86/glibc-2.1/heretic2
+
+  superseded assets in data.tar.gz:
+    group_members: |
+      6373      4c878318b1675ffd348141a287c61248 base/default.cfg
+      576       0707a23f0f8d19db06658e7271d08a95 base/dm.lst
+
+  assets in data.tar.gz:
+    group_members: |
+      121360    d211cf1a75c7cef9438ea50f7a22d867 base/art/symbol.bmp
+      0         d41d8cd98f00b204e9800998ecf8427e base/cinematics/messages.txt
+      195       9130df356068661028c17dea8f86a04f base/coop.lst
+      798       b188755803d6ff0b1be44f327e69b2b2 base/dedicated.cfg
+      75811     de732fa6e448bbb879b0dd9d6b45bdd5 base/demos/loop.hd2
+      261316410 75cd6a0e878f24bb934e640b4d4dd18c base/htic2-0.pak
+      6501      7de457b82b7ff7dc8ab1e3657d5b66b0 base/models/items/defense/tornado/!skin.pcx.m8
+      6320      64bfb88252c97b02fcbc052b8d071831 base/models/items/defense/tornado/tris.fm
+      88421     7d249a37bffd840b392760739cbe9f3a base/players/female/Domino.m8
+      88421     2ae9f06da6001202693ae2c9fab188be base/players/female/DominoDmg.m8
+      88421     1f1b04cefcdad1c083dd4e003377b64c base/players/female/DominoP1Dmg.m8
+      88421     1fc5212ad9f20a590b51e9ebad9badcd base/players/female/DominoP2.m8
+      88421     58875e3509c588c9de1a10b5c21499d6 base/players/female/DominoP2Dmg.m8
+      33808     e964ffb4eae9f16d2c8cc8e0cf6edcfb base/players/female/Domino_i.m8
+      88421     5dea454e70658f0ebfb8e80c8d102af7 base/players/female/Dominop1.m8
+      88421     e965af8105ac30b3254957d007f59a76 base/players/female/Kiera.m8
+      88421     5d5e82cc868a2ff635af9caf5777eee1 base/players/female/KieraDmg.m8
+      88421     85b07b7e7b0cae5cb2096e0b2da6ae39 base/players/female/KieraP1.m8
+      88421     66e34b8f75e70206ecb8ca81c5ae6814 base/players/female/KieraP1Dmg.m8
+      88421     9a639bc72f3d935a1ec247685ccc8a45 base/players/female/KieraP2.m8
+      88421     ed1060e714ec186d6f3125be67fcdf37 base/players/female/KieraP2Dmg.m8
+      33808     e3c09723022c069f6425b53fcf3d07a4 base/players/female/Kiera_i.m8
+      88421     0fef36c966be7066c37534851e812614 base/players/female/Reflect.m8
+      62718     20dbef81437d772301a62954f3d2a917 base/players/female/chokedeath.wav
+      17292     2b127d8e14eb86bb0da4d3907d37db15 base/players/female/cough1.wav
+      21256     41589a505005d2411e3948705ab0c254 base/players/female/cough2.wav
+      27908     eed5e164ff103488c9e534b4090a032a base/players/female/cough3.wav
+      33542     29985956554713b187be7492abf340f0 base/players/female/death1.wav
+      31750     637ceabe37d00a9cfb48dd16f7cac05c base/players/female/death2.wav
+      61262     6f76e013a5536ec1e6362680867efe97 base/players/female/drowndeath.wav
+      5116      bcdd8d52241951427ce86a0dd58450d4 base/players/female/drowning1.wav
+      4658      f400777a762fd7950bbb9b3739ed8091 base/players/female/drowning2.wav
+      10714     3a8c143d3d693f2687074ffb25eadb2f base/players/female/fall.wav
+      29628     49d2a30b46d763e47708cd9e7ad47a74 base/players/female/firedeath.wav
+      51074     1ac0606514f7ab05a21ba4f56ac40a59 base/players/female/gasp1.wav
+      38708     891c672d102ddd4c697b3d4ebd8a6fd9 base/players/female/gasp2.wav
+      14672     e83f79349458e9b6d20f3cb88a224d84 base/players/female/gethealth.wav
+      21700     96548ee2534e6d7809ac290923a09fbc base/players/female/gib.wav
+      9342      1ab6f7aed8c9aadd270ac6b0a9afecc2 base/players/female/grab.wav
+      45196     a11ca63eeb33c4ee02f7cd9d623d7c34 base/players/female/nomana.wav
+      7966      345624c381ab7dfee05169f4baf9460f base/players/female/offwall.wav
+      14554     f031defb0b7f112aa3f365e51652ac61 base/players/female/ow.wav
+      9710      7a5ba6275525ca1d787d4408f0e7edb7 base/players/female/pain1.wav
+      9492      d8604e1eee74a090007f61c2d28a9fdc base/players/female/pain2.wav
+      18460     00c2ab01e93503803b37b30a1b1d504f base/players/female/phew.wav
+      3429692   d6fbbcd14ae33bb4db0c5f0305b2dcf2 base/players/female/tris.fm
+      32908     bc7d7462da7c87906e756fc769feeebe base/players/female/waterresurface.wav
+      88421     d5b5af41248582c9748627eb16d22d80 base/players/male/Amazon.m8
+      88421     fb797281e25275a90e0ac5f1d340c806 base/players/male/AmazonDmg.m8
+      33808     6fe291c7a13be028270235f7c5f7dcb0 base/players/male/Amazon_i.m8
+      88421     6cd9b2063bf114d2e444fd83db5ec644 base/players/male/Brigand.m8
+      88421     b8d4d4e8634ebb4a3047b73012c87e34 base/players/male/BrigandDmg.m8
+      88421     43ec3e7917d3748e286b562a34cfe116 base/players/male/BrigandP1.m8
+      88421     2d875080b2a0c41814a0ed752ca03f26 base/players/male/BrigandP1Dmg.m8
+      88421     35de6584f657558db133506d67ba3310 base/players/male/BrigandP2.m8
+      88421     44ba1c6ceef1c47b7cfefa12248a36df base/players/male/BrigandP2Dmg.m8
+      33808     329457f28d1f292e233232a61d00b30f base/players/male/Brigand_i.m8
+      88421     d771f54be69f8fb9054c5a84a2b61dff base/players/male/Corvus.m8
+      88421     f27095d8146f9da86ce277ac6643b962 base/players/male/CorvusDmg.m8
+      88421     fa55d3c18c745eff8fc3dc944b72a909 base/players/male/CorvusP1.m8
+      88421     95a4618039f8397fa676d288bb8ed92c base/players/male/CorvusP1Dmg.m8
+      88421     0969e7fec9ab0f1fe43cde8bcef1ce42 base/players/male/CorvusP2.m8
+      88421     5cbf969b270e28e273f7d8bff4130bc4 base/players/male/CorvusP2Dmg.m8
+      33808     119c50babdd37cfb0207aa5238aecb62 base/players/male/Corvus_i.m8
+      88421     ee634a7ee7794ce4fc899928db759728 base/players/male/Demon.m8
+      88421     378e438001073d432f934b7ad75cba5b base/players/male/DemonDmg.m8
+      33808     076108b597fde9e62933a73c062436c7 base/players/male/Demon_i.m8
+      3450      f576c2f86e78578f7f66516910c60e9c base/players/male/Grab.wav
+      88421     261e9ddad09a0a3cf70414361f2a14dd base/players/male/Nubian.m8
+      88421     279f062a678b71f79d70124e71be7210 base/players/male/NubianDmg.m8
+      88421     88dfb5dd95b15df7defe61582fe1527c base/players/male/NubianP1.m8
+      88421     85e779a1031fca6d7b54b6bcf54eae1b base/players/male/NubianP1Dmg.m8
+      88421     922075b7d6dd8d9c04552049f0a12b61 base/players/male/NubianP2.m8
+      88421     846f65d682a54d183502c72e61eeb45c base/players/male/NubianP2Dmg.m8
+      33808     53e1eea5a2ef5b7dae50e2a900df783d base/players/male/Nubian_i.m8
+      88421     badd530d9f5036e906894f1249381660 base/players/male/Patchwork.m8
+      88421     c17cabd82df927feed8b955c5ff6fa45 base/players/male/PatchworkDmg.m8
+      33808     97d4a07cebbd8b91215f8c76a46889f2 base/players/male/Patchwork_i.m8
+      88421     6298c0bfacefcdb4e9ff7adf5b82e587 base/players/male/Rogue.m8
+      88421     fc5fb783a575a3635cd46e0bc0ed2e22 base/players/male/RogueDmg.m8
+      88421     c4e4bdee2f65ba91d50c2e13b1f4b484 base/players/male/RogueP1.m8
+      88421     730bcf2b61239334f3e991d7e8628027 base/players/male/RogueP1Dmg.m8
+      88421     43f2db1538cd0929efc6122936bf7907 base/players/male/RogueP2.m8
+      88421     3a701986924ec3cae3b28334a9576968 base/players/male/RogueP2Dmg.m8
+      33808     6fa96d8d53b16c09e6109f94b6a1d0be base/players/male/Rogue_i.m8
+      88421     48f522b4e3010e39d2cf803342345a11 base/players/male/Ronin.m8
+      88421     32f901d34153c47a30dbd348dcca251a base/players/male/RoninDmg.m8
+      33808     c897b65738f32550973540eb96f364f4 base/players/male/Ronin_i.m8
+      88421     63896195cd066c7994764e7cb18c7f77 base/players/male/SirLoin.m8
+      88421     a38599dbbe487ea3394cbfc1fcab60ed base/players/male/SirLoinDmg.m8
+      33808     9c25f25012706a5fea51bbc01fe6a733 base/players/male/SirLoin_i.m8
+      88421     7a8321be3aabaa163ad6b0d5ce311303 base/players/male/SoulTaker.m8
+      88421     26f4856a4c05d04350af82dc92ea3d92 base/players/male/SoulTakerDmg.m8
+      33808     148b2c500e4e4113db2d2472fabb6aac base/players/male/SoulTaker_i.m8
+      88421     0c9619a8d065cc2fe0b630cb12b4850f base/players/male/Spider.m8
+      88421     f6ad47ac1f777e0f65575049c3b63002 base/players/male/SpiderDmg.m8
+      33808     d327f742ec7f892a872b567e2a654269 base/players/male/Spider_i.m8
+      88421     9198ac5e07e4b7befbff41803dfcea23 base/players/male/ThiefKing.m8
+      88421     66b007f724b97de0192a0328f94e635b base/players/male/ThiefKingDmg.m8
+      33808     2383a39219feabd156c785840a716fa5 base/players/male/ThiefKing_i.m8
+      88421     aa42103b94d43eaea96640dc634f2820 base/players/male/Valkyrie.m8
+      88421     185ee345bde0fa90be783d5ca6459043 base/players/male/ValkyrieDmg.m8
+      33808     c414081da9ab104f957f1909bf67a5da base/players/male/Valkyrie_i.m8
+      68156     f3845466e6e3b54d60dde3b771101a20 base/players/male/chokedeath.wav
+      31180     24e1b885cf755411f2f3368f2927c7b5 base/players/male/cough1.wav
+      22300     84b5344ac09326c3674d4c7e52666b90 base/players/male/cough2.wav
+      29480     7b2f2e582dfc54957d958108410739c4 base/players/male/cough3.wav
+      10094     53c1d0d51388dc318fa071e6a4048860 base/players/male/death1.wav
+      25234     5afd1d95f11f2c39dbb22352d500e511 base/players/male/death2.wav
+      32082     b31956a6059f01cdc699f7b4ab166111 base/players/male/drowndeath.wav
+      5262      132f948eea1d3e24623523118310c5e7 base/players/male/drowning1.wav
+      4878      80f72530750461c6747addb2b4e7811c base/players/male/drowning2.wav
+      10612     9d31b6e86ae11db6379e642f9a3fd565 base/players/male/fall.wav
+      79906     c6790f78897d37ffc06b5c5d3421f601 base/players/male/firedeath.wav
+      102426    2a79c0b5f57e3305576f287fab6761f9 base/players/male/gasp1.wav
+      88096     153c1acae4d6e317bf4974ea928ee166 base/players/male/gasp2.wav
+      26306     eb5f64e8b1976458c1674c3b192b624b base/players/male/gethealth.wav
+      21060     9e1df886526de2ea6e7ca6094c11ad54 base/players/male/gib.wav
+      18246     4f47e0ab2ef5aaa45b454d2d5042ddf4 base/players/male/nomana.wav
+      7046      4dd5b26e803464b38cf694a9c38f54dd base/players/male/offwall.wav
+      20938     02f1dd9f0e0f03499dbedd2181923ef6 base/players/male/ow.wav
+      11004     108c13c85aab40db3a655ab59f48b2b3 base/players/male/pain1.wav
+      11900     083931ea906fe064b962e94677b86328 base/players/male/pain2.wav
+      15214     642253413fc2dcc00a4cd7e22fc8b17e base/players/male/phew.wav
+      88421     07d32b30b4e5f0da8b2053d2e1961692 base/players/male/reflect.m8
+      3424428   4633cc6801f36898f0d74ab136ce013e base/players/male/tris.fm
+      68660     247e3dadc584e67b7b970c0532e76ebb base/players/male/waterresurface.wav
+      329       e92cab12dabb8b5aeb56a0aa076c20ba base/user.cfg
+
+  assets on cd:
+    group_members: |
+      5403712   b90b7cc08ec002297a320e06bae6a5eb base/video/bumper.mpg
+      33754768  b92d295e769b2c5a94ee2dbf1bbe12e4 base/video/intro.mpg
+      17743176  9c201601fdd82754068d02a5474a4e60 base/video/outro.mpg
+      2670      4745367b8c71b53aa2323f8cb488add0 icon.bmp
+      2670      4745367b8c71b53aa2323f8cb488add0 icon.xpm
+
+sha1sums: |
+  b300c81019c48d9ca7f63b40ffb618eb35362d71 heretic2-1.06a-x86.run
+  045c567a0e161456fefbe97984fa770a9262f50c heretic2-1.06b-x86.run
+  f3bdba1627111856783ad7d72091c4fcf775177d heretic2-1.06c-x86.run
+  812a0bb86c1c65afae86f58c5d0536a9dcc7351f heretic2-1.06b-french.run
+  dc96ba64a7a257ba01dbfb8ad70ae8a882c1ca7b heretic2-1.06b-german.run
+  d1d87e667eb200a0a61976e9f163b7889178ec79 heretic2-1.06b-italian.run
+  a7b8e31b4a77fa644dfb0a9e7c65c03487686d45 heretic2-1.06b-spanish.run
+  c11a56d45dc991d27c2bba89fb1babedcce4093b heretic2-maps-1.0.run
+  6d8c0b11479e6bac20b7d2ae66dab23832384585 Manual.html
+  bed423d147e4207d5239d66d58bc8bdd20904019 README
+  8fcd0c8486739cceae0e22526b236304aec94219 README.more
+  e026e9b8a2c665c893562affbb04dc89add6aabb base/art/symbol.bmp
+  da39a3ee5e6b4b0d3255bfef95601890afd80709 base/cinematics/messages.txt
+  77a90c90c08d4fea428a7b63d1dafffac3e2ffde base/coop.lst
+  6b08bd41a63ccc7dca5ef73ac9b89f92cde86582 base/dedicated.cfg
+  2c9edef8cab5f241f84de1489c9d8cee0fe2d1fc base/default.cfg
+  aff043e57938bcb40f88da94c5f7c62abdfaa0bf base/demos/loop.hd2
+  cdb7c7e4f4cf2693f3ac4c5cb1287bbcf6c0e3aa base/dm.lst
+  7db87a4c9305c3b3c3d5be39a9da489291792fe0 base/dm.lst?gzip
+  9bab2cea7904bdbdf2939e85b99facb476fb1bb4 base/dm.lst?maps
+  362f64f6a34c9787fa5d0d4823bb841b9a9426de base/maps/dmbloodfeud.bsp
+  d9aa457c5d2f17ab6b2e447ef0a85057fafe7315 base/maps/dmbloodfeud.bsp?gzip
+  f165f671bea0b869f6aedf09b297127e8c2953b3 base/maps/dmcitadel.bsp
+  1dbfcd32a83bf3fbde74a0de696fe714c42b668e base/maps/dmcitadel.bsp?gzip
+  4fe7d359804cd49166e4887911d0206a2fca7fc8 base/maps/dmdarkness.bsp
+  24948a47f8d75e8ddff82f82dfa916745abece94 base/maps/dmdarkness.bsp?gzip
+  b887c8880827ad037b8e67f05af2dca850c23a37 base/maps/dmjersey.bsp
+  c2154fe91163d066e8a72d2a6f754d17b4e23a0b base/maps/dmjersey.bsp?gzip
+  f2875b493344397378972afa4a75009c3aa79989 base/maps/dmlava.bsp
+  552173141a700efa7c2f7bd4a8ef65eaa5ee220f base/maps/dmlava.bsp?gzip
+  33dfc8ce0d4c7089c4abd15a8470cee2dd67ca75 base/maps/dmlight.bsp
+  e4bb5829950840aa1b824cc8d4084ab5bff320ba base/maps/dmlight.bsp?gzip
+  907b7d8d333bee1ac72249992c0ada714a6bc11d base/maps/dmoutpost.bsp
+  b3995128556b87527829cface6cf21fcdb7afce5 base/maps/dmoutpost.bsp?gzip
+  0564a71f506dc9544a3e1ab4603516a54e407f08 base/maps/dmoz.bsp
+  f82fa59c90443dd8506ef2c5a2cf0ce341a54158 base/maps/dmoz.bsp?gzip
+  184493a6ac9ea5526828450d3872c81ba99fcddd base/maps/dmstonehenge.bsp
+  52c54d811af80ecc1b057d777d07b7ac1c5bb8a2 base/maps/dmstonehenge.bsp?gzip
+  6182c72fd6ac0bb55b54837d88b8d102dc6bf07f base/maps/dmtorture.bsp
+  32568e806cf1f3d78ae0d0ab7c34342e50adb851 base/maps/dmtorture.bsp?gzip
+  cce1ca195dc8bf4d720d17c6a20d112290da6df3 base/maps/dmtower.bsp
+  f81be25cdd822a7766e223611d33d87fe0f071ce base/maps/dmtower.bsp?gzip
+  1d0210a3077059f19f3e3e06b47c9714649b8ba0 base/maps/rendm.bsp
+  7043ef6c192762560f06402789d8c62bf63bbb47 base/maps/rendm.bsp?gzip
+  188d76deb64546ece1020d10107b8cd9fcd7c573 base/htic2-0.pak
+  cf7de027e7eacec18620b8866a4a94a5b9c6d334 base/french-1.pak
+  70cd738746f8868fb18959f70b94bcd63c7dff61 base/french-1.pak?gzip
+  7c6cd973c966249bc11b224d64835d0e6f51cbc1 base/german-1.pak
+  4eae721c56e7921acce5c3d367feac5edd85ceae base/german-1.pak?gzip
+  540fe2456013c2e8d7b9cd62796b166c88ffde7c base/italian-1.pak
+  a28b8f2aa4d77b6902582ee07ba7396dc538ff63 base/italian-1.pak?gzip
+  4f1c2bb41e73e82ef16aa58ab42468f09bae0b83 base/spanish-1.pak
+  4f59fc49b303d4d72c906b9781f9ed85a89726c6 base/spanish-1.pak?gzip
+  b3ed865a186eae0511d48c238b52eef60d169c9a base/models/items/defense/tornado/!skin.pcx.m8
+  eb9fe1f0d595fd9a5bc9d180b2c82d1d6c1f167c base/models/items/defense/tornado/tris.fm
+  ad420e21873c26630b69224c74095cccb85fac65 base/players/female/Domino.m8
+  829fbd50d8c610ea178d01d42ac101a421648289 base/players/female/DominoDmg.m8
+  0d6fecb62bce1af8a3cc35eacc9c83e9a80a91c3 base/players/female/DominoP1Dmg.m8
+  e68305849b78a61c40a65b741af9323a5f0cde8e base/players/female/DominoP2.m8
+  6518042dbbed558c094772bee0bb5add020fb862 base/players/female/DominoP2Dmg.m8
+  4948ef493aa157dc693a762c392627b88470bbee base/players/female/Domino_i.m8
+  d9fdcf6b694b4f244d213652fa80f09657a79e61 base/players/female/Dominop1.m8
+  c665d3c6d99009aeeacde4af7330512fd43b88ee base/players/female/Kiera.m8
+  89c8bc7d7d26ed38e73ab788596f65298c549314 base/players/female/KieraDmg.m8
+  70e4aebdcba1b602bd2c2a42789c6f95c1b3f0c4 base/players/female/KieraP1.m8
+  e0419d272e45dec7831baf1318b0ec6a5b0aedeb base/players/female/KieraP1Dmg.m8
+  f26e78ab6dbf36103da7788a1573f4526a8ad19b base/players/female/KieraP2.m8
+  46c4dc9a2ffedccc73e5c953c1e97481fb0aafb0 base/players/female/KieraP2Dmg.m8
+  364f7743bff8a7c17eddf0650df785da9c5689a2 base/players/female/Kiera_i.m8
+  2391f178bf03f258cb13596a124e1d96401ae71d base/players/female/Reflect.m8
+  5f486ab0953836cb92cf4d1c3f59329b884b8d9e base/players/female/chokedeath.wav
+  2d0239c3fa44613769d801bae0bd129553184422 base/players/female/cough1.wav
+  9d8d13e5f6ca3ac124d9840435c062ce158ac717 base/players/female/cough2.wav
+  699200fcf94680627f10c0f4b2ecd6468cf7625a base/players/female/cough3.wav
+  bcda74e0a20e386e05bb2b882f63c465f5cbb2de base/players/female/death1.wav
+  5e4573f57b6d73713eebe48cdb1384db7efb09cf base/players/female/death2.wav
+  e8e0bea14ad70d1ace7f8f7b98deabd225243c9a base/players/female/drowndeath.wav
+  6f328db97435e81cd1c3ad06ee2ee1250db1f693 base/players/female/drowning1.wav
+  207cbfc599e90798bb3e79b30c7601b7c9e5d4f7 base/players/female/drowning2.wav
+  af0d208dbf4147aad9fb46c7d6b69225306092d2 base/players/female/fall.wav
+  f1e2337c4ad0d7503a754af3b3a029a3b967f6a6 base/players/female/firedeath.wav
+  584cfaf15d2622d960438e7b50e7403c151c1e7e base/players/female/gasp1.wav
+  c2379510ef052167fbdfb3ae3e716f88d6293460 base/players/female/gasp2.wav
+  624378919d4adbf1f46857128ce45f6bbd42feb2 base/players/female/gethealth.wav
+  d904c42e7493c734a0abbc08150a3689645c4c86 base/players/female/gib.wav
+  99fe31ea7ddabd82279f36177b3e6bfdc3214789 base/players/female/grab.wav
+  0f55f64c26eb6467a9750ad548d2cdc33f4e5f5b base/players/female/nomana.wav
+  117fae774e56c6da21023e2c512fd4a30cc15ae6 base/players/female/offwall.wav
+  009624173cd14ad47e1e808e90d6c6b7a165e768 base/players/female/ow.wav
+  9931e37a061e53e2f720d2936a70ca094cb0aa3e base/players/female/pain1.wav
+  acac0126700298faca4dfc680fdaeeed24022583 base/players/female/pain2.wav
+  902973c4335a7e21253e97950be31d04c5d4ac3b base/players/female/phew.wav
+  f47fb7a45dafa9eda37b091a69c8c10a464ce044 base/players/female/tris.fm
+  59220d03a074c4fb96e5195437a7e115bdb34c15 base/players/female/waterresurface.wav
+  fb4e1f2543564a60a2cae7c679a6ca2b5cf9cea0 base/players/male/Amazon.m8
+  6cd3d82101f7fd7bdabf6ff05e51c317226eefbd base/players/male/AmazonDmg.m8
+  65c96bbb243f102a491dab06993998c2043b65b5 base/players/male/Amazon_i.m8
+  255f4a1ff6839e5e8c779ddf683186bcc13bd994 base/players/male/Brigand.m8
+  a7343e8d78106458e6920fdb77d25b1bbe4e2086 base/players/male/BrigandDmg.m8
+  b277223799028ce6843bd563a6c80d05e507828d base/players/male/BrigandP1.m8
+  57f368b5c6909c2ecdde0dc2896639e82a1b68a3 base/players/male/BrigandP1Dmg.m8
+  40e9210c1889e8a4a409da7295158958413c3838 base/players/male/BrigandP2.m8
+  f22eb2204053cb59dfc18f4637718d661a6a11d7 base/players/male/BrigandP2Dmg.m8
+  93811f9b2d72cb4c61a1ffb0ffa9f4b4e7b486f4 base/players/male/Brigand_i.m8
+  aeb5da113b2fffae4cc0a837fb86969eff9dce3d base/players/male/Corvus.m8
+  93d5ef6e566112c43cc3c124f0c24c330c352db1 base/players/male/CorvusDmg.m8
+  893a675a5c675cd4f82b8e87e8aa5fb9de3720ac base/players/male/CorvusP1.m8
+  c4a0b871482ac1a0952ba6899ebb834892cc1f4c base/players/male/CorvusP1Dmg.m8
+  bed2523938b5bde6a226660816df6dc19945e841 base/players/male/CorvusP2.m8
+  8d081454b0dcaa73fd8405fd64a5b2cd21b7697e base/players/male/CorvusP2Dmg.m8
+  ec23c724309ba463070582bb51dd27bee8a4885f base/players/male/Corvus_i.m8
+  36f89e5c93b204a194f3dfda3441de303c97d997 base/players/male/Demon.m8
+  e35991dba8124d8da1d1bc8b2d2708cc218b4a0b base/players/male/DemonDmg.m8
+  795cddd1e7cd0b3e032b4e68bcde85e3e79d0dee base/players/male/Demon_i.m8
+  b10324f60190cdea6c877cbe3d833464ea10c886 base/players/male/Grab.wav
+  b8f0e65c107332e4e20f58681bca4caf4651fa15 base/players/male/Nubian.m8
+  5eea00426f83726c98bb8b38f63f5a5f70336bf8 base/players/male/NubianDmg.m8
+  ab93857c65973be882d289ea934e24c25b49f098 base/players/male/NubianP1.m8
+  4d41dccda8a2782cd5c22e0bdd7fbce5ca468d7e base/players/male/NubianP1Dmg.m8
+  0503e1f940c43bd2de0a20bc7789584d9e5ab0b9 base/players/male/NubianP2.m8
+  69348bd96f6f0b2113d46dad43c0b280973bf719 base/players/male/NubianP2Dmg.m8
+  a6ec95f247b6b11b3732d41e6273a487aa720ae4 base/players/male/Nubian_i.m8
+  d6940cb4b415757d0e2cf02bc175678634d92485 base/players/male/Patchwork.m8
+  e41453101c71173e0f0cdccdd2578d8c50c74632 base/players/male/PatchworkDmg.m8
+  f22ab7e68cd1405b059dd0edc68c4d281c4482fa base/players/male/Patchwork_i.m8
+  cbd45733ac7d251c43e8fd30d9908b1bd1a13076 base/players/male/Rogue.m8
+  3d3efaab7635566f4058a852a2fb680e3ae63a5b base/players/male/RogueDmg.m8
+  f50bb333515ab79890e01f8ebcf851e21e37e456 base/players/male/RogueP1.m8
+  ef6cc41ac009c982abfa2c325c6a18b4beb137d5 base/players/male/RogueP1Dmg.m8
+  4a9e7aee9adffd66fae5220bf44562bb585a62f2 base/players/male/RogueP2.m8
+  6de654592da4e7cbb168cb83d06c65184dc49d10 base/players/male/RogueP2Dmg.m8
+  03766dc34a110c0363861045bd847d2301402c29 base/players/male/Rogue_i.m8
+  c63f15c95883aefc6e0d5a77a0030a4b230a8f29 base/players/male/Ronin.m8
+  1c35344030e8e7841457dda1d9add2be1e6469c9 base/players/male/RoninDmg.m8
+  17b0084ef0ed1301d6eea726c7070e78ceb3c21d base/players/male/Ronin_i.m8
+  c3482c40db1a24eaa6c538985ee633bb1324e60e base/players/male/SirLoin.m8
+  8945b68864e6d7250d5938adba4e6f991240b589 base/players/male/SirLoinDmg.m8
+  6c95dfb8522c3fe26f72650f6a91366b889311c4 base/players/male/SirLoin_i.m8
+  d01e65e38bbea9c14317ca6ec3577223dba2d765 base/players/male/SoulTaker.m8
+  2b392d57e74bc422e83cc2a82136e37359b9be3c base/players/male/SoulTakerDmg.m8
+  21dd28eb39b31c542632d34fc1332e985b801734 base/players/male/SoulTaker_i.m8
+  85d8725e4d9f7f5e6848a74d6f4c6cbffc5c1557 base/players/male/Spider.m8
+  7933f4e0f6fc1939a8fd7fbc36112d50836805f3 base/players/male/SpiderDmg.m8
+  ec9ce0660b9e637157fbd49bdc9f79dbfb30cb81 base/players/male/Spider_i.m8
+  40e1964db9e4fb63951726c6c04413a9d26a7d69 base/players/male/ThiefKing.m8
+  a60a0c0db0e3331d446443269bbbb43de16aee21 base/players/male/ThiefKingDmg.m8
+  74ac553ce6c2847e8b908996fa66a97f02d38f81 base/players/male/ThiefKing_i.m8
+  d4f3b1c0b71e65e7fc6621fd569b22387b9ae410 base/players/male/Valkyrie.m8
+  204a03fc9f8a926a0eb42e0654400d8537e3789b base/players/male/ValkyrieDmg.m8
+  bec1626296de6b981c51d79c8714df0a7e3cc7fe base/players/male/Valkyrie_i.m8
+  15102f9564c2f065a24bf8c1afaaf9d552059ced base/players/male/chokedeath.wav
+  8b7cfb0c0ab7a96a1b9ec25019f1117e270a557c base/players/male/cough1.wav
+  6bc4e65a9c7ae270dfaecbfbbf68d2a428615cb3 base/players/male/cough2.wav
+  ffe980f03cabfa1b808809677aaa84f22a162baa base/players/male/cough3.wav
+  88cb880ca221e8182916de8456b9da558645e693 base/players/male/death1.wav
+  b0cd53299caaff34e8000445742d5bf133d592c4 base/players/male/death2.wav
+  5f55ff924ca4ae2b6b90060a891a36a1ea1a5531 base/players/male/drowndeath.wav
+  94470c5c6ff7d268bd138fb4fcee3b5b8cd9dab3 base/players/male/drowning1.wav
+  90df68b6a9a4259e4bcd8e480ce3a069bb93517d base/players/male/drowning2.wav
+  7f15e7ae14c6b4232cdaf4b7f7776b9ceb39553a base/players/male/fall.wav
+  1744f5aa228869cf2383f59aceb335c4d94bc6d3 base/players/male/firedeath.wav
+  4c1b1a1c6ef61bfb42fdfb871d188df5d01f6085 base/players/male/gasp1.wav
+  e3889b6fb6bd34427589d19d83edb4c224606f27 base/players/male/gasp2.wav
+  92a13653c4bf7df49761b2dad2c5351e35d4ddb0 base/players/male/gethealth.wav
+  5189772eba6fd8728f6f258bc55c5bba3baf00f3 base/players/male/gib.wav
+  a42d68b0706bbec20be301ae4fb2ee8699720a13 base/players/male/nomana.wav
+  f4843a7cd7de83a9d09e38d282fbbd4e900a27ea base/players/male/offwall.wav
+  c9eb7277fe90b04ff681f5a4f82ca792f93b5c51 base/players/male/ow.wav
+  f875b6fe9379aa3bb2b208c98715b9af2620f01d base/players/male/pain1.wav
+  238b3cc5761e63b83674155f75ec1b9288f35920 base/players/male/pain2.wav
+  ae832f965aadfd83168b50ef4f18e745b8f49312 base/players/male/phew.wav
+  22b89e264295420939082531d5aa795fe510f31d base/players/male/reflect.m8
+  7c6fd9b0b6b79a799ebe41f81e61147680bad22c base/players/male/tris.fm
+  a35883cba0ef2e4b24cb74e9f36274be1f103950 base/players/male/waterresurface.wav
+  11329391f32cb6e3e21381a4f19b03eb26e884ca base/user.cfg
+  4060f1a0d0ef9c271f00bce9f8c9472c009bd8ba base/video/bumper.mpg
+  18675a33ae7242391d7c476fce17bfeaca503208 base/video/intro.mpg
+  f01cef123c8f8fba444e1ebff328ffc1c82a9c83 base/video/outro.mpg
+  13c9daeca6bcbed7a79a1a87aa51b37a3f993f32 bin/x86/glibc-2.1/heretic2
+  37207481db4191db1f425f7faddd7204b752a8cf data.tar.gz
+  336cb8bc5886dcff98e1e9161aa49a348042e473 help/controls.html
+  0d3f079e5835c98356f656757a47bea09decc7ac help/credits.html
+  71a0d678bc6d3980b860f7562e4bbb23423e0800 help/gettingstarted.html
+  63c2fbb72975139b644257bb41949a9b06305aef help/images/Act sm. Logo blk.GIF
+  1ac3dec4411dfeb6c25c8b3272a946237d983caf help/images/Act sm. Logo.GIF
+  cdeb3114bb2594fb51770ff35c87475a40c0181c help/images/Bow.GIF
+  8382dddba712886aff574c2a99263432a5e1ea17 help/images/Carthorian.GIF
+  fc660c548d7640f265e4bf3908c9eeae43ac5774 help/images/Corvus.GIF
+  f0025d47686dd5416dd1e8a0f87c7f111fdde43a help/images/Egg.GIF
+  96b2e154f4f563c2d8df1f1fccb86071a211dc3a help/images/Firewall.GIF
+  89d7e3b6449c265d5100642fc578356f917a5658 help/images/Ggrokontk.GIF
+  be423d71ea1782c1367f8dd34d26365c73fd9f11 help/images/Gorgon.GIF
+  08e67c7fc2280338a8fc1783ab25c947fa9ee9df help/images/Guard.GIF
+  fcc3b596e9bd6e8fee9aeaf69110581c9e477d77 help/images/Harpy.GIF
+  db2df37efb5dfe674bbe918785f17301c6f5131a help/images/Hellstaff.GIF
+  79364548a3e5f18b4dd3b8d510af46044d68b891 help/images/HerII.GIF
+  81fa32dcf2d393e9b47e54e19dd16d24c46d77ef help/images/Meteor.GIF
+  6a88c6d3131230f0ed946a63ead0bd895404341a help/images/Myxini.GIF
+  56ef4e2b762fdd408a3c1a223e7f3344c6da1cce help/images/Ogles.GIF
+  727a1ae2c4ed48efbe2245ff110fed910f95eabf help/images/Overlord.GIF
+  a801373b13153cef666cd6b4d8816866eee8c500 help/images/Phoenix Ammo.GIF
+  6db8ca3739f0647d0723588027612a9f326cd95c help/images/Rat.GIF
+  6c1f3a228e08240107b541fe7c873e71c51f23ac help/images/Rvnlogo2.GIF
+  4e95e0782ed85a13314e9aa1d38d802ff94cad09 help/images/Seraph.GIF
+  0db01034bfaf8004acae08a294027e0a66d27277 help/images/Shrine.GIF
+  e15fe3dad42a56176b809a45023c0c288e091a22 help/images/Sidhe.GIF
+  cc4e6e8c5dc9ca5d3229aae08371112f4eae3b9b help/images/Sphere.GIF
+  9517607795752b36202af3be9f06dc560b42dea5 help/images/Spreader.GIF
+  31f0493e3d12bdae2f9dfd51bb3df1e2d2bc3cc4 help/images/Ssithra.GIF
+  1d1520ed653e20771225d1b5ce536ca12b2a95b4 help/images/Tchekrick.GIF
+  50edfb69faba38cbfd73395230e67acfd09b2958 help/images/acidrainbow.GIF
+  5c465234feac6b765ec4ad243925630f78d86a5d help/images/bigmana.GIF
+  73626c65ac1f5424941aae72c8ca8f06ce3eb571 help/images/bladestaff.GIF
+  a6942a75b5184f0f91d107d8751b7caeb32330b6 help/images/combomana.GIF
+  e1533269c322603b07af6c357735db91a006970f help/images/fireball.GIF
+  37fb006bb8c3f13fd0a458a2070efa7fb320bb28 help/images/forceblast.GIF
+  b3bd374644bfba360c3498accf04c505297a36a9 help/images/hellstaff_ammo.GIF
+  9aea1d7ec892b45245b5065283e8d633c4ae040b help/images/hex1.GIF
+  6fc458067833a6e77cc03ba55c3bae08e9605793 help/images/lightning.GIF
+  7f5b9496d64226fdb0d6e9b6876756bd92ca0b66 help/images/parchment.GIF
+  a829b3af6dd73b056da40687dbb0289daf7a31b2 help/images/ring.GIF
+  48b3295f1ad4908dd746ec26317d79e0846909ef help/images/ripper.GIF
+  f8084a79dbbda0d882211585b3beb98cb45dd222 help/images/teleport.GIF
+  dc0668a50e3c52fe535ba50a55556f0f4d637b26 help/journalofsiernan.html
+  c41182011832ea30ba0f9416d64aff5b93aae2d7 help/multiplayerhelp.html
+  883da19b71e5a3405b57118073dd23b8c7632eee help/quickstart.html
+  39f2a801a64eb45f0af5cba9e1a1025165f3f8aa icon.bmp
+  39f2a801a64eb45f0af5cba9e1a1025165f3f8aa icon.xpm
+  ac9340bbf7a3ce7c6923c7725252116a9713e1eb README.txt?106b
+  a72999ebdacb26240560dcfe806178d7705fdd31 README.txt?106c
+  4cb28137947405cfd6d1c503b7057184ec50330d README.txt?maps
+  5a2023c5d5b9c5639d00976546c541a01c014ff0 base/config/PantherXL.cfg.new?106a
+  8a9601a7a729dcdd57861769b65858eafde6eee1 base/default.cfg?106a
+  6faa3eaf96f686d58aeeae9d4668705d36d725b8 base/default.cfg?106b
+  957560594048a21b0e65b91e8de6228d3a301614 base/default.cfg.delta?106a
+  5a9e62a809cadd92d0687b26cff24a6e50dd0d78 base/default.cfg.0?106b
+  139cc692b1dab641267775054212fcb84b3d89dd heretic2?106a
+  9cef1e3b441e9488db3ef1120d35acd8fc827db5 heretic2?106b
+  9b2106cf9ca4e91ff6bd52a112889552490f29ed heretic2?106c
+  da94193f61cfaf338c57ef13f5cd38e36bb944b1 heretic2.delta?106a
+  4bf2896165ec9816b1fc59ff67861ec3520bf9d6 heretic2.0?106b
+  c860da1f4b12ffa22d91bb9ec93818299bbdd5c1 heretic2.0?106c
+  bd30962735876fcec52b73139addd49f2002dfc5 heretic2.dynamic?106b
+  8349cc5c684b670bd25258eb57973eaca25a0fd3 heretic2.dynamic?106c
+  13aaef9650626be2901b509897dcb89510038e9c heretic2.dynamic.0?106b
+  1c7e5527a9dcc4a951e52d8759a977ff83e436b8 heretic2.dynamic.0?106c
+  69eaa311f6e928450a0a72006e06adf71ef9d34f ref_glx.so.new?106a
+  f56813bec406a549c145f287e319f5589159a029 ref_glx.so?106b
+  ca8c459caa738a79e1d9a5203e2594d39fff7e03 ref_glx.so?106c
+  288d74465b1630752262873ad4c836fb862bf30f ref_glx.so.0?106b
+  5f0bc2fa3b912ca765c235eb20e81e61d483fde1 ref_glx.so.0?106c
+  4647896d5799adb5af4f805a8b7b25104334edb6 base/client_effects.so?106c
+  fcb729227f07085aee1dfebb63f82061c12c6277 base/client_effects.so?106cgzip
+  2480352fca5db913de5ef811a46ba2deb3e0541e base/gamei386.so?106c
+  13a41d9173fe2669003c2a9431461a0bc02ead2b base/gamei386.so?106cgzip
+  98e59006e0eedfb309f1decfaef1928d3765e2a1 base/player.so?106c
+  aa78c4db743a6644d6ef7a92afbda53c18ef1ad9 base/player.so?106cgzip
+
+sha256sums: |
+  a16f24c1e29d96d3cfab35d196984dd7c498c221f49cb02219086d7e1fddd181 heretic2-1.06a-x86.run
+  34bf184067a0c65534b513889466c6dcaa99ba9ce25d01c076a434316511a5dd heretic2-1.06b-x86.run
+  4a559e92099a909500626cd76fff2486f5acfd6ef4d2c9eeecb67b85f0af1c93 heretic2-1.06c-x86.run
+  037e6aed35e67c7463082ae866ae9aeb64ed6e5e2961911d1784488485f8682f heretic2-1.06b-french.run
+  e1f86bcf416896d40f7a6e3f7e1b4acd986efb9f369b20db5f111f6941acd1b3 heretic2-1.06b-german.run
+  5b88c90196e116f7113df79c3672c60ee6eea75eb5093b3a857150658b9e1bec heretic2-1.06b-italian.run
+  f0040d2b2a0589ad23e47aa3cd1ed92555c47f76cf19d822b1f5ffd15d5520b2 heretic2-1.06b-spanish.run
+  c4dc02af9c426ecaf59ce3a4c487c3e452b430eca1bb0e3a33f98f9d2ac47543 heretic2-maps-1.0.run
+  544edeae4a3d29a1a588d0ef62b9e28acdebaa7e1d264d6e6c89ff16d0101f51 Manual.html
+  77f41f593a88f850d2add4b7ca6da64dea75076ccfe5f5e900d58d08bbb70f34 README
+  889c06ee3ad2fbada847caaf7f8eb2820f796b38557801928c368184fa67b512 README.more
+  c40bd93470a804e038758671d9070046da1de925a8f95e8d3d44eb363f88098d base/art/symbol.bmp
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 base/cinematics/messages.txt
+  cc1f01098f3f158e92b912dcb1117cf918085408a50c4728258a4c5f11bdb428 base/coop.lst
+  16acf8d55cbaeb3f5a6980ec6e43361c9b6c059bd90a06ba50628a06bec8fdeb base/dedicated.cfg
+  663a375df6cc550d012e204cd12886d3f83b20c9e37f06237b10ff541c062d99 base/default.cfg
+  b480d889e1ead2c4e39fe63a6d6955a452b44cc74f98a1d861ba0ff6316bd8b5 base/demos/loop.hd2
+  07fa42b683afedc2841b9f72622686e574c7b633fa43fcad69282592e3e077e6 base/dm.lst
+  323b44825dd4ed56f6be75b998ede8633070a2a363a656efa64410cfe5d8cecf base/dm.lst?gzip
+  5445aa3c31ca0fded00c6769e238ec2ebf5608b553eeb80b1f35a72a28eb7b2d base/dm.lst?maps
+  7afe03a0422d7ca98919d02db4024c9acdcf05a0c611bb12a5f2bd550196011b base/maps/dmbloodfeud.bsp
+  fdefc1c40a1e3ca67a48d3e9b8272011f114c520bc435af532b6eb67f23dd94a base/maps/dmbloodfeud.bsp?gzip
+  b61797509b2a046dc6fd0cbd61c78df2ae6ec0b1c2f7519cac2ec96fad2b7285 base/maps/dmcitadel.bsp
+  d3b833bfc7158865b5043f56e52eb8933fd4d9f5e05b1d3ae8d57e93861c4219 base/maps/dmcitadel.bsp?gzip
+  9e8ff5e483dee32cbc70a4c0d6a2076cde592a0e939002c3e0e294ea08ae01d8 base/maps/dmdarkness.bsp
+  153af64491fe14e26ec1eb69c05096b554832c9c996061abc153042e48a48c3e base/maps/dmdarkness.bsp?gzip
+  f5e906ce63e95e95ea2c1aa9e5e67364d1d04f31aaac63827d0623b490614aa0 base/maps/dmjersey.bsp
+  d417625c3c80c3c2e3b7c2b55004fee7c09096c888bddc022a907f9fc1337f14 base/maps/dmjersey.bsp?gzip
+  3685fb8956d7a0ccca6d91bde343a89419fc11e95ca6d7996b537f4d14f503af base/maps/dmlava.bsp
+  9b624161d11ed23b405ece59295049514bdd89b4e2b698fe686eabb7e38aed7e base/maps/dmlava.bsp?gzip
+  1fb475a51b150ed4758f92f05ce02e9205f35fb792ab067435c44d6d02255e58 base/maps/dmlight.bsp
+  98ec3a1257377813287c947f48b797af2965e9876ce5748335309e639e2034c6 base/maps/dmlight.bsp?gzip
+  5bf3fec5ae8da841556ecd685643d6fadd3bfdcdff782ac5b53eb86f0b61dba4 base/maps/dmoutpost.bsp
+  a34d2c8ca65232dc2075f80c12ab6e2ea30e31a8fe006cce030b7277ef732e28 base/maps/dmoutpost.bsp?gzip
+  d1c63c2c75fbae9f89f0c35472035b7f04a250f30c7812f730962793bb15f913 base/maps/dmoz.bsp
+  0403b0c72d6954ca6bcdcf8f869a2cd8d296de3c2a9e6ec9c3608778606828d0 base/maps/dmoz.bsp?gzip
+  61aa73fe3e1fd9c4b08fc112bc1759a9d7c4484a0226cb9df6d7bc55d5efed81 base/maps/dmstonehenge.bsp
+  15f078864daad0010d65d111e41eed4897a6de1ecbb8b8445dc68604f4c8ddde base/maps/dmstonehenge.bsp?gzip
+  e8904c5256286317b549b87d9078880598a35ce31cda9b8aacfa6ce0221ef157 base/maps/dmtorture.bsp
+  139f18835f9b4b586f68f6147ea968c225af36d99b3b73765db374fc84932d8b base/maps/dmtorture.bsp?gzip
+  e7873a00a86fc7fb68d04cc6ee496e65e16b072fffeda81b98eb63c1529272ed base/maps/dmtower.bsp
+  7389242e2772fd9864041ae68dd10115ddd0f43afd796201c51d3bdadc379021 base/maps/dmtower.bsp?gzip
+  8337d44f954ac8f46a2870a72cc30cb630bb6918d8cd795672b2e47cc33cf260 base/maps/rendm.bsp
+  ab3f7ca1c15058933bc25f49f3146f444c65aa265f6466bedbd81a9a72354d66 base/maps/rendm.bsp?gzip
+  090990aec70fbbdc6baafd91335d4d41a23d5dbf7bc2152e2b403dce28f57113 base/htic2-0.pak
+  f58779b2fe7c80e91bad517e151622fc6350ded4c83035261ab2cdd7d11791ba base/french-1.pak
+  c140bf669052d049ad149f35eece8d01eec3a7061fedc4159734398bbea62364 base/french-1.pak?gzip
+  db97f8623488f13d75d708a9b3e3d61b983778d1546981f293fd38aef9632521 base/german-1.pak
+  7c515171b66397f3161e28ff1d1eefdd76c5be2c910b8bd67635cdb58a2ae185 base/german-1.pak?gzip
+  04a8f9ad7b47876ce28751ded83ee87ddb140f522c5d6fe994e46306aa0c0612 base/italian-1.pak
+  b77911481bf1234a621ada1df53198b88c6ab7d4fdc345868cd29b9f35ba96d5 base/italian-1.pak?gzip
+  54c14c0c611de9c9b00b7a67fc8a5b525239026a26bb8c4d02aad5b66247db40 base/spanish-1.pak
+  1a95511af87dd1dffccceba108f398483e32ec413ce75a32dec1fa30b5afe32a base/spanish-1.pak?gzip
+  5464154ddf6f488ed72e084fdcb4fc42814ffb5de4c8e73e605b98a874190d8c base/models/items/defense/tornado/!skin.pcx.m8
+  3159bcdd5c4e8f1f276b699cc8bf0357609e2c2f7059501daea19e9bd1106701 base/models/items/defense/tornado/tris.fm
+  bc35d739902ce6cbe24eb7ab340852c55b0eb49ae5177970403a1cafe7c98ca1 base/players/female/Domino.m8
+  5772bda22f0ba5f1e89e8d43e8f9fed46aeeb951a640106ca58661a8db993c79 base/players/female/DominoDmg.m8
+  eb4db90dcb3c367ff5761e675bbd59d28ed0c03856e09e20e5669aa39979c621 base/players/female/DominoP1Dmg.m8
+  de2a98eed7ac403030cfcb8455f2a0d88b2fdc2e7da4b387962c4c8b4fe85973 base/players/female/DominoP2.m8
+  37a1623553bb434362aaff292f047e95405561f263b3ce78a65c19b0e7992177 base/players/female/DominoP2Dmg.m8
+  f8afa93cb53844ba4d8a2ff8724262c19a917d93c80b2eb8805ab8cc2362338d base/players/female/Domino_i.m8
+  2924c4cdd98be1d1e7760f143ec9dd534c247abbdc872c5526bd13ea7e1c75c9 base/players/female/Dominop1.m8
+  7555714afa9e67a92a6babb4333d316f8f6c86d21d3c5712385f7e77e170e6de base/players/female/Kiera.m8
+  0ff731d1d0f78b1b33b21aaa4b51e2afd4070ee6183c886946cf1c15a26251aa base/players/female/KieraDmg.m8
+  3253d436c3d75f14edb3fdd39905b586b37b01459b4223bf06c5d8774969405b base/players/female/KieraP1.m8
+  b081490ce484cfa2570c602f5343e6ac6c29b905a72254e18ece8543e4c4d771 base/players/female/KieraP1Dmg.m8
+  45dde32d0bd74ed82ca9312ccde0b3373d884642d8572de83cb24f8b1296664a base/players/female/KieraP2.m8
+  81892cfd68681cbc6e27af18ea6f92b4f6f4087360ce314ebe691623390a7780 base/players/female/KieraP2Dmg.m8
+  3423161742634e084b360a3e2b0fd24cf277078f896cf003b2c9c9f82f912ff1 base/players/female/Kiera_i.m8
+  95b65fe0fea1846cb4e9acac758fd2650456afed3501105a346a0bbc1f048018 base/players/female/Reflect.m8
+  8ae72a1533f4bc2857a42b58f15379d77034c1e2acb679f3f8c2b2d4952c3272 base/players/female/chokedeath.wav
+  6abefcde56fe56ecec91fbcde5bcb5f33f78d3cf574175901d0ab1330396fff3 base/players/female/cough1.wav
+  7e156cf446779c1a440da78cac5bd4b6218e6ea2db2db235eece9adef0a5f17c base/players/female/cough2.wav
+  90e170dc9c79401001e9498e9efc5228718f80678e2af0fbcb67b09d2ac0ba9d base/players/female/cough3.wav
+  2a0fe20b0b28992151f1f5649571b22cbb60f4d3d1c3e43a70b7851c81099796 base/players/female/death1.wav
+  1b1053842802c5c411cf1bf324dd9bc2fb7908ef35feaa5527cc8521f517ecaa base/players/female/death2.wav
+  75be0b5eb77ee1e84eb5290f92c7ba9ee62c0ee8ca6b77f8587f2bd0a9210c76 base/players/female/drowndeath.wav
+  a99974ebf32ea5a864dd987a1e8cb898c7b22acb6c6081e6f2bd1bd832d8aefb base/players/female/drowning1.wav
+  bed3952186554a3664614f520dcb9885972d4419626137b37a939479bb1e2d76 base/players/female/drowning2.wav
+  27135f7351f0e2722881284d8319474905b53e7bf1d2df9854c0c14b30765996 base/players/female/fall.wav
+  74fbba02ba3701af800a65750d15d597a255ae6258df544cf2e8032d90d4eec8 base/players/female/firedeath.wav
+  110dcde18fd5491727ab99fccb7775bb5ddf410c179477e46135b3bc77a6f760 base/players/female/gasp1.wav
+  f8bf6174259f651ff6a59d6b9a28cd8ec7ecf233bf162e6f71975de79479fd9b base/players/female/gasp2.wav
+  9ea3f4e159457f731f7f58fa9d6e5406dec5bfcc6a537adea7f99fb54062d2f9 base/players/female/gethealth.wav
+  4178006c8dba1b7b2c91ee39c3ee1478b1b770c750def65f3064dcb4ae455b50 base/players/female/gib.wav
+  ce46118fe5d5c1dd7f64df42ed6c76e812489d85b91300aa67d160e162ad25af base/players/female/grab.wav
+  0292b349f60640f1963f11241554a8085d92768f3d9cc80beaa9163b6a191cbc base/players/female/nomana.wav
+  09851666355fdf14e8ae970a549a21a1ea3fb5605ab8ab218a59dc8f3d6ec63a base/players/female/offwall.wav
+  2214e7441ab58fa853a52837c1bd8ed7496c2ab15ea4c3e8f3097c23a7ebb587 base/players/female/ow.wav
+  2334a97cb667b56fadc5a5b517f27354ebec511a0d4fc5199bd7220d70d58622 base/players/female/pain1.wav
+  826a1ba99b46c200de42730de94a7405893719d6145bd6eda058fb1ca2e735f5 base/players/female/pain2.wav
+  1b3cc95e2c58c4be89bf73755b8ed997507d855fa60e1639e3b4a62c0cab003d base/players/female/phew.wav
+  1e87dc4113dc96494d2fdb9664279d6081be8782ea9f70bfd83f18eb4fdd90af base/players/female/tris.fm
+  0815f549cc17d44a8ba1572b9f2f0f8a4108ea11a8dbb637f27acec785ade4c1 base/players/female/waterresurface.wav
+  01340a4dc3c443f32ed74d63bcfd376745b7940d3d457e558ae2999a9c838221 base/players/male/Amazon.m8
+  e4ce4bd10dd70067bae41f08beb69ba65460a9cc921a9a1923b8429ffd6fdc21 base/players/male/AmazonDmg.m8
+  38b6ab7fcb6d4d29ffb2feb29e0ee0a73b4fc91044318324706a663e1d9454e9 base/players/male/Amazon_i.m8
+  c08623de1fab77cbe30d48cd273699ee30a71a26dd1ecb48c80427725b0aa55c base/players/male/Brigand.m8
+  d20716ce462b4be60c98581e193b5cdb17a2778f5b9153eb5cd3bd21d9d92bfe base/players/male/BrigandDmg.m8
+  125dd0cc0fe2444492a8eec17f45b9bbd31269177b3144c8f3242820630f91bf base/players/male/BrigandP1.m8
+  4617c3ef1b6afbe3fe190c6fcdcee00d5654c8c52c37b6996f6f29e3762c68b8 base/players/male/BrigandP1Dmg.m8
+  7ffb004ddfeb32d6a9e4341003c779f1d28aea721c38faa5cb3615cf5abe46f6 base/players/male/BrigandP2.m8
+  46a7aa7a638cc46709a7ff34b879ababebe15afd0b138cb8fade4715f129d162 base/players/male/BrigandP2Dmg.m8
+  ed1c8a5248c44c569a39a4d73f7e67b8c587dc3e365b42d75683ae054fd8fe5b base/players/male/Brigand_i.m8
+  83b0e2a81fd4987688c393567c3fd39bec885ba8dbb58b60e8a7081cc79ea153 base/players/male/Corvus.m8
+  668e8cdae6590ee547d5556bd32d94bf400debd842302e8884053d2590fc8573 base/players/male/CorvusDmg.m8
+  91439581254066af955e8ed6465f000f3478da2ca32d10c16f6cba13e92d3611 base/players/male/CorvusP1.m8
+  222f714ec91d587cf7b916b37fdcf64250accf9c5951e2a37e888cea94784f0b base/players/male/CorvusP1Dmg.m8
+  b1a11291562db22247df60efb758d76e2371c051962e0e7a0d147d7a7bbabc83 base/players/male/CorvusP2.m8
+  eae635893e7517502607a51a3e4a3a9b5971b82aa9212c5c35b77b4cdb0be20e base/players/male/CorvusP2Dmg.m8
+  5fca4f943d50c630ca74493ff34d82ac754392dda87d68ac72a961f2d05d99c4 base/players/male/Corvus_i.m8
+  87ff8dbe40838805d37b9ee21151dbd891a2bd75cd51b8d3438c53fd6bd5d85c base/players/male/Demon.m8
+  872591d00aeec9ed8478251b0ef489795fbcf45992d7a0e626070a26d15e8494 base/players/male/DemonDmg.m8
+  010b221cbb0b06d56a617bb06aba5eb3cbf5d435dee359e6dc59331b8f688bb9 base/players/male/Demon_i.m8
+  5085fa74baccd46e6715ad85a69d9fc50fc5beeb40b2dd81594d43521547089a base/players/male/Grab.wav
+  68e16b7ca4101be33efbba11ac393327618933dcaec0bb67aadec345dfdb6d3e base/players/male/Nubian.m8
+  b0e6500881fce72da9c57da873c923dc78d285ed4c804cd8e57f770b390f4340 base/players/male/NubianDmg.m8
+  75292e293f3cb9bed9066f6b5d7111673e63cd669ac07cd8d520017526db9941 base/players/male/NubianP1.m8
+  07a7bdbc788009ae13f3f14506e4759dde2aa8de7fc14f2f62b8ad3703dbddea base/players/male/NubianP1Dmg.m8
+  21d474fec45dac12d7677424d3811e4efc2bbec860d5b97790e529c857eb826b base/players/male/NubianP2.m8
+  5499782bfdb52ba5e08bce897bb6d1e14f43cdd1f6f5b4b85a0607238fb30a60 base/players/male/NubianP2Dmg.m8
+  edfd47c67ad85edf5f67655c0b361c793887ba40807127737306b8ace20f5bcd base/players/male/Nubian_i.m8
+  eb5f89ea15e08b91470acb02715e6d56e6c038ec52b7d368919b05421465ca96 base/players/male/Patchwork.m8
+  8ef5c84421ec055f64a259b77403d02ab8b9574553c0dda852f63097cd8cb3cb base/players/male/PatchworkDmg.m8
+  fdd55d77bbb687a96ed030fd8020bda9a13ab27de11ca43ece380b40f5ff79a1 base/players/male/Patchwork_i.m8
+  3134f914d8c9edee92a0587633cc71de9f504e1405bc07dd988fdcc25dc18529 base/players/male/Rogue.m8
+  562ee7708ee341ab1ba147e5a17f90770da678b3138700a0412652843c7374a7 base/players/male/RogueDmg.m8
+  9991bc21581524d66ab76c84ec1beddfd25cc5204d259c93ea4119d8d84e8837 base/players/male/RogueP1.m8
+  6f98a36ab5c46aa2a8454c38e450a626c84d24e9f1f94576a153762a8c62d124 base/players/male/RogueP1Dmg.m8
+  d9faf4a95d14201a6557af77cdac2afae912a1f24285ecb6055950b49237284e base/players/male/RogueP2.m8
+  959b39f061c15a30b6a2495c06df3094ed7d8715a00971a5d5729bb6b999bb13 base/players/male/RogueP2Dmg.m8
+  eec324d12bc575bef6068282ee431bbdc8bd789126f53703b78b3fd577d4e80f base/players/male/Rogue_i.m8
+  5a339d77e5da3e0048b2e51966a01fef4b4e81e6a7428eba5bfd702c51d2d152 base/players/male/Ronin.m8
+  467cb91522d1ecef75c183c31912cb7f130178025fc6f89ed7cf9dd73ef41be4 base/players/male/RoninDmg.m8
+  e85230647a44aa278d75e47bac21030ffa32241d8e410b9c291585e341f8c6c6 base/players/male/Ronin_i.m8
+  0e0f3cb1f3b1836313c6edf68162f761b9e35b1bc5a3dd6b03b31e9e6c46a070 base/players/male/SirLoin.m8
+  1fa7f71c15f3583adf6ced5af45e16cb0fcf2a0741d8431c71688fa3f2bf86fb base/players/male/SirLoinDmg.m8
+  749e9a8f14da15ce92e6cbf2887a6ef2d452ab1ed931db1b3913d6cb1f640bed base/players/male/SirLoin_i.m8
+  cde2f4dcceab4e8e60f8845175de3aeb7e220e446699c646e433144c42928914 base/players/male/SoulTaker.m8
+  900a171418e2be0ba07da2afb6959c01401ae410c34782c7cb1f39c1e05be853 base/players/male/SoulTakerDmg.m8
+  b597ba3f88f51a62535f11cb620d51e0b21b0f4edd6c2339c00b83dbfc4d74b1 base/players/male/SoulTaker_i.m8
+  b6f5d7466e9dedd0c5abfe03a821f6620679cda6f19ed9d9429b44f80174eda3 base/players/male/Spider.m8
+  c4386d599c41df0409d2fd8f5367f34201af995f301629a90def49b78f92ca39 base/players/male/SpiderDmg.m8
+  cd8b535583c04b1b68d6d6fa0df667cae213cbe4e7d858b6303c1c0ebd33b29c base/players/male/Spider_i.m8
+  1666e9c9101b6bbe83f393c7b974f0e16f5b285abc1f5160d161c02d86c457bc base/players/male/ThiefKing.m8
+  ef0a115ee5264d3988e5c346b16542dc46ebbdd75f7159949d526b484d4da1e0 base/players/male/ThiefKingDmg.m8
+  10a852108f27dae34a3334fa70e7232f464217941f24067caf8b1ae99845f550 base/players/male/ThiefKing_i.m8
+  cf6575a3037292d2a1730ab54613a143b5fc5f5a514157b5bb77edb93f042f0b base/players/male/Valkyrie.m8
+  5a4535dc95a15531b7f87f38f04da4ed85e5efa11fb24c8ccdc2ff05d8672858 base/players/male/ValkyrieDmg.m8
+  9cb52fc504cdf31db3de9bb4414462f4790b5d56333a5a45885cc80af966d5a3 base/players/male/Valkyrie_i.m8
+  1044d749726b6df4db15b723fbd86a387c9e7c18f62fe17690e57d01b447b46e base/players/male/chokedeath.wav
+  e41c260431e551adcad60e5f57618beb6b07cec06d807a71cb87519a8392e30f base/players/male/cough1.wav
+  043d5724b9ce8e079afb9c47da42bd8f24d383d745cf5ed9fb8e7fc7265202a2 base/players/male/cough2.wav
+  51607dcdb307f9b450176d6bef6ff4ebc13693e1fd6f20c45b5a75fb11d14ac0 base/players/male/cough3.wav
+  5ee73d3ecaeb464fe763afe4d4926ddcd6ad2d410e00630deea8dee52aa59352 base/players/male/death1.wav
+  cff49f4b7bf49b5e39bad9251fbec5db45d5baee334031db126b8a6bdf351dde base/players/male/death2.wav
+  5c0f45eb678857c07386b03f4bbea64d21dc7733645363ad0b2a579f6fdcc755 base/players/male/drowndeath.wav
+  70143e585d35f42b9ae0cdc146264d56580aa8c5f5f51203e80af76c8040484b base/players/male/drowning1.wav
+  d2ea3cab1955a5e12a154884c48f5a37852b72030a46604a435d3f51d0a699e5 base/players/male/drowning2.wav
+  459e15a18db132d61a8c2fdbae0c859d3b7f45e4cb00b33fb853603c19e08e52 base/players/male/fall.wav
+  77a2a89b6e4ab7289edcb0c6e6586b4b639b1dff01f17c9f6bc1b7df9782e236 base/players/male/firedeath.wav
+  7cbb5e20e7b075014705aa06759f982e54d31bba498553579697f7ade56d7b38 base/players/male/gasp1.wav
+  cd23ef6e7765792a7cc4dbff576e2d32f7ec2d15be724d9d982d769d55a78f4d base/players/male/gasp2.wav
+  5426bd778af3b4d519c4288f6369d6d403e17eab6c6e5a75ce67c95915233303 base/players/male/gethealth.wav
+  b4d12e9a3ccee512c8887782608b8ebc2612a1521222397487a451fecdb72c13 base/players/male/gib.wav
+  6043d0787668ae28d1b80d155be70688ee2599d7ce4ac9012f64d5d44ad37b07 base/players/male/nomana.wav
+  dcdb58f15a802dcba2d5593c7bc14f5cd36ebd1566cbdb9b39dd05a0bad50134 base/players/male/offwall.wav
+  526dc5bd8016bd62a3d898fadcfe64ce70ce37f72432617b26ce639564e33b77 base/players/male/ow.wav
+  934187a77c418cd88067c324502ecbf1c6885cdee6168b6320034e4fa8bbc871 base/players/male/pain1.wav
+  2180891da85de61c923079dc2a2d54513c2d12743d7994261d8efb1864c4770b base/players/male/pain2.wav
+  5b575f0cedce4d2e79f494a3a7576b530fe2571d02fb8af708dc20c0163388de base/players/male/phew.wav
+  e681bd1afc91f8185bd6877834e070bc100d771a8d0ce66b72159ab82aece6d9 base/players/male/reflect.m8
+  af2c1372884f33ee3960e17578a11c135ae464670e7f27668a3faa9c10670a9a base/players/male/tris.fm
+  27070dea7318c57b337607de01581b5b7f3025369cfea714f1c160ea88db6d1a base/players/male/waterresurface.wav
+  91ee73ebff85cd559d8311e32238d3b254590ee3392c0656597d88ee980f46af base/user.cfg
+  afc1ba255c6f071e0c24f31c432e35e042b3c9b0575ba1f27d8bb86e81ed3e79 base/video/bumper.mpg
+  24bd023003135e870e4fe74e38c3dd0ff04655e354a5ca8bd6d9421236917245 base/video/intro.mpg
+  b3f658afe8d13fbdead6f783be4ec5d2b795f2f526c4ac48b6b93c4fdff91dd8 base/video/outro.mpg
+  3280865175b367cee2b8e5b3434bf47af4818e5924c26a79df16eedf8500d917 bin/x86/glibc-2.1/heretic2
+  563494fc437d6fbdaaf61fc24c786281489cb4412d7bdefe5abce8b8dbffe453 data.tar.gz
+  03fcedbf05e55b2f204ef7c27d5fab6999e6a5a3a93766aa35e84d78181e9659 help/controls.html
+  9a53af785e252bf06ff37e10405d63a17cd6095875e53d29a51de8853694bc48 help/credits.html
+  a4e1286eb4f13eba7fe2dc1ddf28c5b769808b8f3c4c039687e1ac31e75d9f63 help/gettingstarted.html
+  36ed0366e7e3d82d14ae1900ac99dda7be6052c50ce9bab485e7f8a9a13211c5 help/images/Act sm. Logo blk.GIF
+  5b170af0335d3c8589c235e19860446742ca06b46c735515c0fb88f5834fd462 help/images/Act sm. Logo.GIF
+  ee8ddc723127f6fb1e0c87c7fcd8eb8f14b5862921952d49cd08a56a2d1e8d61 help/images/Bow.GIF
+  29a9ebf7e5bf94692a0163fad1c0e54b0b96b85bf5db1955b56b16f13af90d67 help/images/Carthorian.GIF
+  d5988d5911ff7b86be169b54360ec8c5b3909c4fb4adf80dd12483714b8952dd help/images/Corvus.GIF
+  d45bd8b3d384ef1f753982a217ba6cb71d6a6f77a763931a40c1776d89d091ea help/images/Egg.GIF
+  df74651a280337e4c0d0681e354eafbfed9a8794ad6a79b0510cd3290d3ffd88 help/images/Firewall.GIF
+  ceee4d08f63e91ec01c1d52f27b1249188564e63f46a25f8e645e5b2a6f2e6a3 help/images/Ggrokontk.GIF
+  6cf59354735b30b7985741aef042b149b4da48283393c400bdb98cbb1fdab67f help/images/Gorgon.GIF
+  938120ad20d3f93c12c38a89a790a4841b3d99321f46bf3b620429e6c5ffdf1b help/images/Guard.GIF
+  d65551c3f8a2c6ed8bc4f0deb7a240efc86bf05f89810df74b1f89cfc13b917c help/images/Harpy.GIF
+  4c6d0ceace775325d2529bfaca549d50553d4f9b1668ab48d4e6c3f81764b32b help/images/Hellstaff.GIF
+  bdd5d99f75c43994b5883600bc47bb62090fbced87e8dfee22dbbfec7bc45a21 help/images/HerII.GIF
+  d163437af300255104495df25b5b0e943611f22da41d09be76632e7e508de956 help/images/Meteor.GIF
+  12c37362e45425f7bff952e1bb4fc6e8050816d47e3e8367cbad32fd129339ee help/images/Myxini.GIF
+  6a050b0a13e0528e8583061a269ae8fcf2b3f0f501741f7fcab34c82baa3585a help/images/Ogles.GIF
+  f49d50c2efe365e2db0854fd1bc203c8208dc8522952c0f6d82dd3554caa46c8 help/images/Overlord.GIF
+  a36b45394f355d0ebf248cb6e02a42e82a1707c125d5e815d80594e53390c979 help/images/Phoenix Ammo.GIF
+  1137e69d240a5bd143ce3302ce4d551211f26bc5124785d3dc543d83312af22b help/images/Rat.GIF
+  8cf2d7845071386345221d8c9585eec547b34bbad4373a2aef58e92b3c592516 help/images/Rvnlogo2.GIF
+  a1db487afc97ba6f1f4cee7b750a6f1f2237a19dec426b003439319a3c5467ce help/images/Seraph.GIF
+  b9071219001e87cce66e641a30ec89c1b8d5daf7a943e96591c4a51d89213a81 help/images/Shrine.GIF
+  71e42e9446074535a376a75cdafbddf96b0003131a94d5a7933c4c2b8259b430 help/images/Sidhe.GIF
+  36a12a371eff8c868d58d6bb4cd555581966e7c77b0879fccffda42673795efb help/images/Sphere.GIF
+  c6a46b6bea4c9b55192e5b0284a853a2d2ae61a9ea6c223ec35e95a607ea848a help/images/Spreader.GIF
+  7e84369dd032514fd548417dace2740321fecfbbaf396f8406ee69a61f4c0526 help/images/Ssithra.GIF
+  5d24090170c7650bcc779c4e50892f3637d579dd73e03f63735fc999b69ab38c help/images/Tchekrick.GIF
+  478d44a4c7930c79bcadf5b342bb2001abefd119873c89cd3be41335a367cb85 help/images/acidrainbow.GIF
+  c5d7ae57146a02aed04875b754cd6a7a97ee521258905bdf8f42186de0fff693 help/images/bigmana.GIF
+  f2426e395459a45ea09b24433f2c538b09fca2c4117ac4748e503c71f09986d5 help/images/bladestaff.GIF
+  c396b1cb9790dc0e77a86e63a0abe1dbba22896cf59311d001ca5d6b91b73317 help/images/combomana.GIF
+  21b0bb79eb1b54ce6b6e1fcea1f4f73c3489e406bb22acdbf339694fa659f164 help/images/fireball.GIF
+  d462e612f543fbde52047cc1856c6bacaf54209f9580743d95efc929aebbd587 help/images/forceblast.GIF
+  a3a4b505d289ce485a0137d72a6e708ab7901c13c0853dcff7939e1e5b12fd71 help/images/hellstaff_ammo.GIF
+  4e89c31edd99eea34a5cf46391a677ab51e71b12baf725f4945808a206ef660d help/images/hex1.GIF
+  0965f156b924a64fac4dced13eb6860f72ee1256e88898e77e4152b434a2a936 help/images/lightning.GIF
+  d76c17e745666a9f5c830583a0a4c17b458cb8cc2fdbb55874d329e4fd1df3e8 help/images/parchment.GIF
+  b865f976317a09d2a37960c27ea7a49ef7849f491106d469fdedcca26a63f15f help/images/ring.GIF
+  74b7d12e4706476e108a392dae86a66ed4005828391c2ddc02366aa4c79ac85d help/images/ripper.GIF
+  52f3e46fcacfe8e2da5dd1b69fc1b569f2232f2185ac9d8f16a895050a0ab67d help/images/teleport.GIF
+  45da3282d9e174d34a7388859ffa7c562d5f7527a25deb32747da00768fe2ba9 help/journalofsiernan.html
+  b9835b267839c80532feb9603ffc0d6289f296a41990b146425a2806215c7ecd help/multiplayerhelp.html
+  4aa6141194e815d8c6240d2ed2e20626b3af43c736b992d9b8f818d14458664d help/quickstart.html
+  18b2d5da7a7ea559a0f57e9f93428ad15c259320d229f89273d10fc01711d3a7 icon.bmp
+  18b2d5da7a7ea559a0f57e9f93428ad15c259320d229f89273d10fc01711d3a7 icon.xpm
+  b0b94fe0fd85f475aef1a947b07b8056407d24fd740dd0b8fb0cbe823eeb7093 README.txt?106b
+  6cea81011f8ed53c80aa0161c84c9ec00aae043a65b620225e6800341f616d55 README.txt?106c
+  dd109687872765403429e20e06f08a2066ee913e61ea2f8d3c2fe08f22ab7bce README.txt?maps
+  32d8752600cc8cc2587910e8a992f5724f509936a60235d083354b388cf2bff7 base/config/PantherXL.cfg.new?106a
+  c2733d2f45727a675721bad8cd4f34d2b2433d8d2e6d15daf80a48e25ff96653 base/default.cfg?106a
+  a5cc49d7a282c6dafc868d90b9e5f75159e284ac0106f96d59d075e1f13e8b9e base/default.cfg?106b
+  280dff0bdca06c5680f57c853d84a83320e65d3f1b48c5f5090055350646f642 base/default.cfg.delta?106a
+  a854769e49ce49bbb3b9b2eb2ed89107937e9289254647c66d5dc687dbd509cf base/default.cfg.0?106b
+  4bb9a9fff35f05bc4e8eeb5bd1ce3749b3d3a9bce689e1f4612ba26cf408c8ed heretic2?106a
+  c8be65290128d166fa7913baf44e38668124dfcc4b7f31aae518b96953879b34 heretic2?106b
+  3dbe72bba2777eb3ceee4c4b066b674c118b0bec3fb2803af2b47a2352f51ab0 heretic2?106c
+  09784efdd92a265c92d321232426ba2b7574c0475a6ae20d974c5ebd94e194aa heretic2.delta?106a
+  63feb9a2e54b34398a375da5998048d0a4180ca98c47e0e38401d4b0b460db9d heretic2.0?106b
+  b9fe7d6dcfa7b7025c7ee57b0cdc20f68da3f99bb463c0b389703695896ebca7 heretic2.0?106c
+  7c287a74df93a7aa60f1e1f45a583dfda61840a91d15bfd60152bf432ca9fe67 heretic2.dynamic?106b
+  16f07c1a2640205be2c7ab10645f4a98f3f897ae2c31b8c9fd090e4f2556fea6 heretic2.dynamic?106c
+  6feaf01b76a9710995a7c064ab23fb133b362fb71ef5ef102bd715adbfe54f83 heretic2.dynamic.0?106b
+  cbd3797e75c45d8d49350d1c3bc9dadc2cfd4dd08e6e3a04e1aa762a089a41d1 heretic2.dynamic.0?106c
+  1f0545fb7b35d6c52689c4c16a1fdd724f8f58b4dd806c25d31feb9b443cb44c ref_glx.so.new?106a
+  8bdd4a9f9459e0e223fdc1493d00fd1e6fbb2ee21f7c341713bc3575cd2bbfa5 ref_glx.so?106b
+  e5167ab268b9c74211a2c40fa797442c1a1fee1470e1896608c2674f260e55a5 ref_glx.so?106c
+  4ad1c171bb65fa8d09feb7b2d62ae473c9d39b685d8596074468f86ff7cf6391 ref_glx.so.0?106b
+  b4e1fb5e7c3392057739ab4cddc5a39a88760121b517b3ce700167bd4c08fcc7 ref_glx.so.0?106c
+  ea1c4826d56aba51e60493847c14ca61e8cbe93a541510ef2b93413f64fff6a8 base/client_effects.so?106c
+  d70d79229c5eb307cfadb81112a403976ef45946812736770421029f11449148 base/client_effects.so?106cgzip
+  50b2f6b4e34e08c5c75d06b51fe9c779bec2cd7d218eb899794b1ed2b0dff106 base/gamei386.so?106c
+  aaf58318713b16b4e006560971873ae635e5939422a779c25ed37cd28e55fdc5 base/gamei386.so?106cgzip
+  ad8ad32fb9b1cc2318af798db632d09c51f50ea31653fe2aca5ff4ffae121b62 base/player.so?106c
+  9fe1c2a0494e87ea3f54dfe0f1ca21f3b4cb4701f240a23291a2fcdd07972620 base/player.so?106cgzip
+
+...

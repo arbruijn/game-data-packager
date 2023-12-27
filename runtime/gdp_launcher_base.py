@@ -208,6 +208,8 @@ class Launcher:
         logger.debug('Binary-only: %r', self.binary_only)
         self.required_files = force_list(self.data['required_files'])
         logger.debug('Checked files: %r', sorted(self.required_files))
+        self.limit_gl_extensions = self.data.get('limit_gl_extensions', False)
+        logger.debug('Limit_GL_EXTENSIONS: %r', self.limit_gl_extensions)
 
         self.expand_tokens = {}
 
@@ -611,7 +613,8 @@ class Launcher:
             base_directory = None
 
         self.argv = [
-            self.expand(a, base_directory=base_directory)
+            self.expand(a, base_directory=base_directory,
+                        dot_directory=self.dot_directory)
             for a in self.argv
         ]
 
@@ -619,6 +622,10 @@ class Launcher:
             self.argv.insert(0, self.engine)
 
         environ = os.environ.copy()
+
+        if self.limit_gl_extensions:
+            environ['MESA_EXTENSION_MAX_YEAR'] = '2002'       # Mesa
+            environ['__GL_ExtensionStringVersion'] = '17700'  # Nvidia
 
         library_path = self.library_path[:]
 
