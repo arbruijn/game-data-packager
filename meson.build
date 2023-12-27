@@ -178,6 +178,7 @@ foreach game : [
 endforeach
 
 foreach game : [
+  'descent3',
   'smac',
   'smacx',
   'unreal',
@@ -203,6 +204,7 @@ endforeach
 
 foreach exe : [
   'aliens-versus-predator',
+  'descent3',
   'etqw',
   'etqw-dedicated',
   'openjk',

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Descent 3
+Exec=${bindir}/descent3
+TryExec=${bindir}/descent3
+Icon=descent3
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+
