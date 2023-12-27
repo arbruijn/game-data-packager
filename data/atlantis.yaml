@@ -144,6 +144,16 @@ files:
     - hintbook.pdf
     - manual.pdf
 
+  setup_indiana_jones_and_the_fate_of_atlantis_1.0_(20270).exe:
+    unpack:
+      format: innoextract
+    provides:
+    - atlantis.000
+    - atlantis.001
+    - monster.sou
+    - hintbook.pdf
+    - manual.pdf
+
   # Deprecated, .deb are not downloadable anymore
   gog_indiana_jones_and_the_fate_of_atlantis_1.1.0.24.deb:
     unpack:
@@ -333,6 +343,7 @@ size_and_md5: |
   64418812  79e8a5a7013deba805ef62e6501449e6 gog_indiana_jones_and_the_fate_of_atlantis_italian_2.2.0.27.sh
   64408638  c3ae7d498d13350dbafbe0f33fd43b00 gog_indiana_jones_and_the_fate_of_atlantis_spanish_2.2.0.27.sh
   113996288 3c2f6ab56bd95f0168932a4d1feab236 setup_indiana_jones_and_the_fate_of_atlantis_2.1.0.8.exe
+  135601088 ea6270f1ff4f64b3655c4e17d0d1a596 setup_indiana_jones_and_the_fate_of_atlantis_1.0_(20270).exe
   52651368  9421960cb88219dc3012836e3564e245 setup_indiana_jones_and_the_fate_of_atlantis_spanish_2.0.0.7.exe
   52662264  62d7933909d0e7cd2ec078ad045820ee setup_indiana_jones_and_the_fate_of_atlantis_german_2.0.0.7.exe
   52654864  144c1f35cd91ec76b5e85595ca72180f setup_indiana_jones_and_the_fate_of_atlantis_french_2.0.0.7.exe
@@ -373,6 +384,7 @@ sha1sums: |
   1b3a776cb5c4569bc2af3534f3f635efc734e1e2  gog_indiana_jones_and_the_fate_of_atlantis_italian_2.2.0.27.sh
   75a24c1c6165c1e4736877613c2a68e27b979a89  gog_indiana_jones_and_the_fate_of_atlantis_spanish_2.2.0.27.sh
   fdbc92a3337d4bdb54a48b67fed17b63abd0295a  setup_indiana_jones_and_the_fate_of_atlantis_2.1.0.8.exe
+  419976f3a45e0a678364d143cb74b28b4963863a  setup_indiana_jones_and_the_fate_of_atlantis_1.0_(20270).exe
   0b29f7157579bc972caf1fa17dbc2799c56ad5a3  setup_indiana_jones_and_the_fate_of_atlantis_german_2.0.0.7.exe
   908ca503ab1c1e07261afad865f4f53424e5f14e  setup_indiana_jones_and_the_fate_of_atlantis_spanish_2.0.0.7.exe
   11fef77ed6aee83c9fdb93dcf0628099c335e780  setup_indiana_jones_and_the_fate_of_atlantis_french_2.0.0.7.exe
