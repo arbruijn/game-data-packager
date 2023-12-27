@@ -128,6 +128,7 @@ supported_games = [
   'kyrandia1',
   'kyrandia2',
   'kyrandia3',
+  'kohan',
   'labyrinth-of-time',
   'lands-of-lore',
   'larry1',

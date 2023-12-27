@@ -1,0 +1,777 @@
+---
+longname: "Kohan: Immortal Sovereigns"
+copyright: "\u00a9 2001 Loki Software"
+wikipedia: https://en.wikipedia.org/wiki/Kohan:_Immortal_Sovereigns
+binary_executables: i386
+plugin: loki_shim
+
+packages:
+  kohan:
+    empty: true
+    architecture: i386
+    version: "1.3.1"
+    depends:
+      - game-data-packager-runtime (>= 77~)
+      - kohan-bin (>= 1.3.1)
+      - kohan-data (>= 1.3.1)
+    symlinks:
+      $bindir/kohan:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/kohan.desktop:
+        $assets/game-data-packager-runtime/kohan.desktop
+      $prefix/share/pixmaps/kohan.xpm:
+        $assets/kohan/icon.xpm
+      $prefix/lib/kohan/Cinematics:
+        $assets/kohan/Cinematics
+      $prefix/lib/kohan/Maps:
+        $assets/kohan/Maps
+      $prefix/lib/kohan/SAI:
+        $assets/kohan/SAI
+      $prefix/lib/kohan/Kohan.TGW:
+        $assets/kohan/Kohan.TGW
+      $prefix/lib/kohan/Music.TGW:
+        $assets/kohan/Music.TGW
+      $prefix/lib/kohan/Voice.TGW:
+        $assets/kohan/Voice.TGW
+
+  kohan-bin:
+    data_type: binaries
+    install_to: usr/lib/kohan
+    architecture: i386
+    version: "1.3.1"
+    install:
+      - patched binaries
+      - lokishim.zip
+    build_depends:
+      - deb: gcc-multilib
+        rpm: gcc
+      - rpm: glibc-devel.i686
+    depends:
+      - libc.so.6
+      - libSDL-1.2.so.0
+      - libsmpeg-0.4.so.0
+
+  kohan-data:
+    version: "1.3.1"
+    install:
+      - assets on cd
+      - patched assets
+    doc:
+      - documentation on cd
+      - README.txt?131
+
+files:
+  lokishim.zip:
+    download: https://github.com/twolife/lokishim/archive/b1019abf8b4a47feae4e0f6b0d098a67655d08d2.zip
+    install_to: $assets/kohan
+
+  kohan-1.2.0-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/kohan/kohan-1.2.0-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5966
+    provides:
+      - files in 1.2.0 patch
+
+  kohan-1.3.1-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/kohan/kohan-1.3.1-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5966
+    provides:
+      - files in 1.3.1 patch
+
+  kohan?131:
+    executable: true
+    install_as: kohan
+
+  kohan.dynamic?131:
+    executable: true
+    install_as: kohan.dynamic
+
+  kohan.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - bin/x86/kohan
+    provides:
+      - kohan?120
+
+  kohan.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - kohan?120
+    provides:
+      - kohan?131
+
+  kohan.dynamic.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - kohan?120
+    provides:
+      - kohan.dynamic?131
+
+  Kohan.TGW.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - Kohan.TGW
+    provides:
+      - Kohan.TGW?120
+  Kohan.TGW.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - Kohan.TGW?120
+    provides:
+      - Kohan.TGW?131
+
+  SAI/AHRIMAN.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/AHRIMAN.INI
+    provides:
+      - SAI/AHRIMAN.INI?120
+  SAI/AHRIMAN.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/AHRIMAN.INI?120
+    provides:
+      - SAI/AHRIMAN.INI?131
+
+  SAI/ALEXANDER.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/ALEXANDER.INI
+    provides:
+      - SAI/ALEXANDER.INI?120
+  SAI/ALEXANDER.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/ALEXANDER.INI?120
+    provides:
+      - SAI/ALEXANDER.INI?131
+
+  SAI/ANDRAGORAS.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/ANDRAGORAS.INI
+    provides:
+      - SAI/ANDRAGORAS.INI?131
+
+  SAI/ARTABANUS.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/ARTABANUS.INI
+    provides:
+      - SAI/ARTABANUS.INI?120
+  SAI/ARTABANUS.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/ARTABANUS.INI?120
+    provides:
+      - SAI/ARTABANUS.INI?131
+
+  SAI/CAMBYSES.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/CAMBYSES.INI
+    provides:
+      - SAI/CAMBYSES.INI?120
+  SAI/CAMBYSES.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/CAMBYSES.INI?120
+    provides:
+      - SAI/CAMBYSES.INI?131
+
+  SAI/CRAZY_EBEN.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/CRAZY_EBEN.INI
+    provides:
+      - SAI/CRAZY_EBEN.INI?131
+
+  SAI/CYRUS.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/CYRUS.INI
+    provides:
+      - SAI/CYRUS.INI?120
+  SAI/CYRUS.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/CYRUS.INI?120
+    provides:
+      - SAI/CYRUS.INI?131
+
+  SAI/DARIUS.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/DARIUS.INI
+    provides:
+      - SAI/DARIUS.INI?120
+  SAI/DARIUS.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/DARIUS.INI?120
+    provides:
+      - SAI/DARIUS.INI?131
+
+  SAI/DEFAULT.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/DEFAULT.INI
+    provides:
+      - SAI/DEFAULT.INI?120
+  SAI/DEFAULT.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/DEFAULT.INI?120
+    provides:
+      - SAI/DEFAULT.INI?131
+
+  SAI/HAMMURABI.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/HAMMURABI.INI
+    provides:
+      - SAI/HAMMURABI.INI?120
+  SAI/HAMMURABI.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/HAMMURABI.INI?120
+    provides:
+      - SAI/HAMMURABI.INI?131
+
+  SAI/KHAN.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/KHAN.INI
+    provides:
+      - SAI/KHAN.INI?120
+  SAI/KHAN.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/KHAN.INI?120
+    provides:
+      - SAI/KHAN.INI?131
+
+  SAI/MIDAS.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/MIDAS.INI
+    provides:
+      - SAI/MIDAS.INI?120
+  SAI/MIDAS.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/MIDAS.INI?120
+    provides:
+      - SAI/MIDAS.INI?131
+
+  SAI/MITHRIDATES.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/MITHRIDATES.INI
+    provides:
+      - SAI/MITHRIDATES.INI?131
+
+  SAI/NEBUCHADREZZAR.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/NEBUCHADREZZAR.INI
+    provides:
+      - SAI/NEBUCHADREZZAR.INI?120
+  SAI/NEBUCHADREZZAR.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/NEBUCHADREZZAR.INI?120
+    provides:
+      - SAI/NEBUCHADREZZAR.INI?131
+
+  SAI/SARGON.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/SARGON.INI
+    provides:
+      - SAI/SARGON.INI?131
+
+  SAI/XERXES.INI.0?120:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/XERXES.INI
+    provides:
+      - SAI/XERXES.INI?120
+  SAI/XERXES.INI.0?131:
+    unpack:
+      format: xdelta
+      other_parts:
+        - SAI/XERXES.INI?120
+    provides:
+      - SAI/XERXES.INI?131
+
+  README.txt?120:
+    install_as: README-1.2.0
+  README.txt?131:
+    install_as: README-1.3.1
+
+groups:
+  misc:
+    group_members: |
+      1708606   950ea61905bcd65619af3bc3e185f1a2 kohan-1.2.0-x86.run
+      2514383   bc14deb165d29c9144374d8eeba5e04b kohan-1.3.1-x86.run
+      3541      0573964d3eb7920ef423b157c0b6ee7f lokishim.zip
+
+  documentation on cd:
+    group_members: |
+      12827     96b364feee720a7a067cf6273d1b4785 QuickStart.txt
+      6194      dc0462e9c3fbdf0651ef2b0cc94e32a0 README
+      38927     aabea7850dcc295388097950f8146d4f README.Editor
+
+  files in 1.2.0 patch:
+    group_members: |
+      10553     d6a10d78a470feee90db67c41d50e163 README.txt?120
+      280610    ee1cc12363bf0122cf8654fed16106e2 Kohan.TGW.0?120
+      242       b82c9834b8ed8ac4503b141382a9131d SAI/AHRIMAN.INI.0?120
+      293       623d87c833a67dbe410bd285285ed821 SAI/ALEXANDER.INI.0?120
+      287       7f7d09b7e71c9f306632eb334c3498f8 SAI/ARTABANUS.INI.0?120
+      334       7755c58458d30688ef84762797904cce SAI/CAMBYSES.INI.0?120
+      267       4c7f16d22de1b05456e6f76058396946 SAI/CYRUS.INI.0?120
+      288       bd32cf724fc5ac72f833b0c17cec235f SAI/DARIUS.INI.0?120
+      337       9209fcec0893194d3f02afe8dc46d8f9 SAI/DEFAULT.INI.0?120
+      352       6de40dfc9893d4201896b8151d0954db SAI/HAMMURABI.INI.0?120
+      286       dcb689302d09d858b195bc7c78ae5391 SAI/KHAN.INI.0?120
+      210       4136a2bcb892ead704e38c0b464528ae SAI/MIDAS.INI.0?120
+      317       c67e088f967a902e98daf9f8eb6833d1 SAI/NEBUCHADREZZAR.INI.0?120
+      292       56f7d5842b1ede74cf57aae3ada83f88 SAI/XERXES.INI.0?120
+      1083066   8d8db8fc88fadda5e63f289db6294dd3 kohan.0?120
+
+  files in 1.3.1 patch:
+    group_members: |
+      22758     5051b21813392e239f6346c98bc839ee README.txt?131
+      80712     0ab444f64832e51c62080983007183ef Kohan.TGW.0?131
+      1781      815803c27334cf7e91fa383c49a4fff0 SAI/AHRIMAN.INI.0?131
+      1628      cece57f848479ebc1f1248d79d15a17f SAI/ALEXANDER.INI.0?131
+      1483      bc9df884a67dc523d6cf5c95ddc53c30 SAI/ANDRAGORAS.INI.0?131
+      1469      24b3ac2c63d89b5987f1f058e0d53238 SAI/ARTABANUS.INI.0?131
+      1956      26e7539dc1d61b5bba1b7e906f47dc17 SAI/CAMBYSES.INI.0?131
+      692       909c2e9fca56746cda66b769157e7d54 SAI/CRAZY_EBEN.INI.0?131
+      1417      cb3679664e5cfbcc36860a2480ad274b SAI/CYRUS.INI.0?131
+      1530      526ad860c3fbef68825657dbcf063490 SAI/DARIUS.INI.0?131
+      2714      4833ad71794bb55ff2beb78b42b232a6 SAI/DEFAULT.INI.0?131
+      1248      35bb44861f0f2662c88d055a9d2081f5 SAI/HAMMURABI.INI.0?131
+      1731      4a4bd8f154d359f43e716aa9906d1589 SAI/KHAN.INI.0?131
+      2093      a30dd8686efe5329a3f053887c374efa SAI/MIDAS.INI.0?131
+      1190      4004d9d4218fb384b7a5d1e0a0abb82e SAI/MITHRIDATES.INI.0?131
+      1223      f950cb3dbf713c37eb60d622ef771338 SAI/NEBUCHADREZZAR.INI.0?131
+      1040      9d4e4f68a8027ac659b1456525987450 SAI/SARGON.INI.0?131
+      999       e51309d0f68db3f60040d71e8ced1c72 SAI/XERXES.INI.0?131
+      1308282   ac02eaf0f4ad4d180b6c73b2165fe684 kohan.0?131
+      751777    d30ff354ed1455ddf5862394efd42e90 kohan.dynamic.0?131
+
+  patched binaries:
+    group_members: |
+      4813384   b1132b4042e615d5be1c886a7d5aae06 kohan?131
+      3262016   24b67a103768ea41282a636c1a61564a kohan.dynamic?131
+
+  patched assets:
+    group_members: |
+      82462720  dcc1d4d8597c493c7014adbe8fc7014b Kohan.TGW?131
+      8875      5169b013db1529c75fa783887972512f SAI/AHRIMAN.INI?131
+      6814      4acba97986d685fcf826badf79936797 SAI/ALEXANDER.INI?131
+      6587      14c442e78460082197dbec78ebc46e0a SAI/ANDRAGORAS.INI?131
+      7093      81388d9fc20e5957ba9d3e72f34e38e0 SAI/ARTABANUS.INI?131
+      10386     c48d73df5ed09f065b0c67445cb90532 SAI/CAMBYSES.INI?131
+      2102      5fc075df5db0e5fd9912ca22ca92c45e SAI/CRAZY_EBEN.INI?131
+      8913      ce67a8e777804bf6ad06e8f294ec8f8f SAI/CYRUS.INI?131
+      9474      41f035df2c999524e82b2d54c876ba2f SAI/DARIUS.INI?131
+      20852     694701dab8543cf1b15345a5983ae11d SAI/DEFAULT.INI?131
+      5620      f4e196bf98174d0ed84e640e3309b974 SAI/HAMMURABI.INI?131
+      8475      59876a49a7b05e46c409f153080763f8 SAI/KHAN.INI?131
+      13638     ae82d3c260b355cd5dae84a8997b627b SAI/MIDAS.INI?131
+      5586      bbb0c25dd9b6bbd9f8953d2914a312a9 SAI/MITHRIDATES.INI?131
+      5847      8d66cf6c50756dca29ff59f8b7f59656 SAI/NEBUCHADREZZAR.INI?131
+      4324      2ddc08607c8263fd0f453945ac285933 SAI/SARGON.INI?131
+      4275      4fd3adc3cffd7fa60e72aac246e3642a SAI/XERXES.INI?131
+
+  superseded files from patch 1.2.0:
+    group_members: |
+      4484940   94058bed9ca08ec4bfb8f9cb666eeecc kohan?120
+      82419712  efe13cc2377ab70e8b237d321f725f60 Kohan.TGW?120
+      15669     41af7bcacdc5f5656a2bfca811876a88 SAI/AHRIMAN.INI?120
+      10795     a9cc7c44e1e716e8da3dda858d4f2c9a SAI/ALEXANDER.INI?120
+      9870      0958160afc0d39b3a3bd386dbbedf0fb SAI/ARTABANUS.INI?120
+      14165     e9406f09512fbb15dfe10d6d786d5020 SAI/CAMBYSES.INI?120
+      9694      712ac3275c4ffa9a62343979219e5c4e SAI/CYRUS.INI?120
+      10634     5dbaf3cae0c841b2d93ddaf5710acdcb SAI/DARIUS.INI?120
+      21204     fc27b92c57222b32bd4724e968b06bb0 SAI/DEFAULT.INI?120
+      7384      7d85cde61f865139c882ed56d4d633c1 SAI/HAMMURABI.INI?120
+      11177     89597a5777defa77f585b35357eab339 SAI/KHAN.INI?120
+      13957     333df4e1d7de17d774309d7762732162 SAI/MIDAS.INI?120
+      6409      244ed3828e4c0e92ce7954a566b2c529 SAI/NEBUCHADREZZAR.INI?120
+      7973      eca44bd4f7cee2fc0e296b3543d94a73 SAI/XERXES.INI?120
+
+  superseded assets on cd:
+    group_members: |
+      82173952  5581c396b195595e84f2b14840e98fff Kohan.TGW
+      15615     044dff80f249649c9a326325837a3013 SAI/AHRIMAN.INI
+      10715     a31c9daceaeedd381f260fa25cf808a0 SAI/ALEXANDER.INI
+      9661      dbc68c483c869a1295c650e3a367966d SAI/ANDRAGORAS.INI
+      9788      2ab4df15c44cd87fd70f30135b71284b SAI/ARTABANUS.INI
+      14033     729f7c259587f7f271150d662d31128f SAI/CAMBYSES.INI
+      3192      071e33d25f53bc5545893196fb067acb SAI/CRAZY_EBEN.INI
+      9615      f6bf0d89ace116b147cfc3f5364ba8f5 SAI/CYRUS.INI
+      10536     136075bd85148f97fec8722e124f18c5 SAI/DARIUS.INI
+      21102     104f4ccf0b7643a1e58fe3439b5f8563 SAI/DEFAULT.INI
+      7211      f83ed7e5f3862c731583701a56567db9 SAI/HAMMURABI.INI
+      11081     876fb2a5729d908280e4c3cff62cb396 SAI/KHAN.INI
+      13957     fb6e18b0c4dfa16307820f5c93842341 SAI/MIDAS.INI
+      8919      3021ef11ef0b18c3bf2bb4d6a73c7721 SAI/MITHRIDATES.INI
+      6313      bc9bc52780a18b39255cb6897e3e0e43 SAI/NEBUCHADREZZAR.INI
+      6793      7b2f2277fa626f7c9ed33ee31c134346 SAI/SARGON.INI
+      7877      ac12e093fc9a16be384fa6cf1dea042f SAI/XERXES.INI
+
+  superseded binaries on cd:
+    group_members: |
+      4694584   629a146b44d26e88679fa719724d4962 bin/x86/kohan
+
+  assets on cd:
+    group_members: |
+      16500399  e96d4a13cecd2dd888a08c9cb2e9a60c Cinematics/AhrimanDefeat.mpg
+      2449757   817039e5763cc127459ca868628d3391 Cinematics/Best_laid_plans.mpg
+      4772391   d0f280aa9e9fe4f11c4b724589944e67 Cinematics/Betrayal.mpg
+      14349767  a24f0e3f332e96c9cbc7f8035345491e Cinematics/Cataclysm.mpg
+      3663430   885a89e3e4e2eb045a1b5656169f6403 Cinematics/Darius_Defeated.mpg
+      3470012   fea79dcc839a3fbadfa1b283ae71ac72 Cinematics/Dark_Rift.mpg
+      2431117   51c8d5ab4e0a92dc12f3bad0b78c3e30 Cinematics/Garojmok.mpg
+      26270003  70981d9fe1f58b2b18916046aacfa2c3 Cinematics/Intro.mpg
+      2801668   6a3a56f8520359e2e8d3bb3e90ebf425 Cinematics/TimeGate_Logo.mpg
+      203824    d78f8ee03e5b1862ad89c42cc6fa1dd3 Maps/A_River_Runs_Through_It.TGM
+      376384    15be2cda44999ac7b0a1a023702453d9 Maps/Armageddon.TGM
+      454248    692eec57d0c4572b2f55e770e9d4b976 Maps/Crop_Circle.TGM
+      172656    bd823206308b18f604fd710459ee1007 Maps/Devils_Island.TGM
+      259852    b3301b5a1f3166eda0c6c81231d2a9e3 Maps/Dragon_Breeders.TGM
+      287868    a67c3579f2c6dd20d2ad4dd0d90c6e7f Maps/Dragon_Hunt.TGM
+      360228    708605f249a490417c13b8429fc0fde6 Maps/Dragon_Pass.TGM
+      287396    6c78ae70e22b58c7d4de607feb661f07 Maps/Factions.TGM
+      335724    4787e38729aa593bad9eb778bc6ba8fb Maps/Fortress.TGM
+      223028    bcb506bf466df38e763ced4bfea0bd2c Maps/Four_Corners.TGM
+      195072    3d950a7983797243ef9895d92e806e50 Maps/Guard_Force.TGM
+      363252    22bac4dae34ae055f13267bf23e0cbc4 Maps/Jungle_Hub.TGM
+      247388    4f90262ecd73cd76aeb1e238ad7e0f79 Maps/King_Of_The_Hills.TGM
+      579204    c98550e70fda8dc60299e4a6de27700e Maps/Lake_World.TGM
+      291492    700d75048cad7d56936a46eb45606521 Maps/Passages.TGM
+      312612    1ea40ddc4caccb4e2990912def82407d Maps/Rhaksha_Herd.TGM
+      319656    0e56bed1a121f54a0b29c2cd4a630b91 Maps/Six_Valleys.TGM
+      165528    64c6ffd512ee3b0cb2925350df690861 Maps/Stand_Off.TGM
+      439504    19ee55ef31616fc8d741bbac921f9f8b Maps/The_Cragg.TGM
+      240944    e8bf6ebce0bfc5ae155771221952d31f Maps/The_Ford.TGM
+      208448    71076c7078320bee706c441752bbba63 Maps/The_Nexus.TGM
+      247040    36d759d90bafab79aee74090b4951279 Maps/Two_Bridges.TGM
+      163044    7c4131c2b64bd6888821856f67a6df56 Maps/Waterways.TGM
+      289908    4a44332624e9e0dc89a2ab9b1d978b13 Maps/Worlds_Divided.TGM
+      365028    98f67289e4ecf45abca81ee93b578a80 Maps/houses_at_war.tgm
+      229388    7113a0681510590942675a2ebc2ae1aa Maps/water_is_life.tgm
+      142206976 1e003258cedde742917c67eb388244a7 Music.TGW
+      318685184 adf2000072f421e72737ad90374cde1a Voice.TGW
+      3382      6d88e0cafe32ffcbd190c102876ef590 icon.bmp
+      8964      c7a4aba4ee6f34c9bb80bf1b8bb47e17 icon.xpm
+
+
+sha1sums: |
+  00a9c77eb8de4548ea527e2fbe70c7b4342e525b lokishim.zip
+  04bb63b1c7d0c55907a0c02bbba24a4bcb61019b kohan-1.2.0-x86.run
+  c6995ee1ec98cdba763b56de23e42ce4237de52f kohan-1.3.1-x86.run
+  677feb5275c80c11eb6637cc883d98cd5ace8ca9 bin/x86/kohan
+  2268a8add21c3450ec280e11fe33b21b2c7ea070 Cinematics/AhrimanDefeat.mpg
+  7c24a3b9485e33bcbd941dc8844e3336159e6193 Cinematics/Best_laid_plans.mpg
+  c98bcfeef08b9336b68f10f83ec5aa70b4c523f5 Cinematics/Betrayal.mpg
+  6da91a7aa362d74a1c662bf7596926b3b097e11a Cinematics/Cataclysm.mpg
+  2173cfc14a89b4bdbb94a3937afd5a3859e290d7 Cinematics/Darius_Defeated.mpg
+  999e59fe941373d5aa97572154a66ccb7e7307db Cinematics/Dark_Rift.mpg
+  a67e4d2b4139c1a64b7220131780fd2649a0f280 Cinematics/Garojmok.mpg
+  850423900431c9ac5842ebc5383cd34694f2e945 Cinematics/Intro.mpg
+  36e5a73613f123d61dcd7f47c62bba3cc663ee9a Cinematics/TimeGate_Logo.mpg
+  93ca2b082c56625c77188d6e2595877a4dea87ab Kohan.TGW
+  6f58cf4ea98ec76781e4ed885f2e4ebdeec608fa Kohan.TGW?120
+  894aa9cee2201a1832c080d8d9945be7ffd7ae7e Kohan.TGW?131
+  1d9d6b633ab1ce2b856f297be1df588e023cfefc Maps/A_River_Runs_Through_It.TGM
+  1aae0df400324085512fddee9b60532437805176 Maps/Armageddon.TGM
+  643497875c6adb41cb42aa8cf95246e72d129f40 Maps/Crop_Circle.TGM
+  9b3caaaabccf2c74213c23e6ce9c260c95e3b31d Maps/Devils_Island.TGM
+  d1422d84ba8b956dd88e251637fd5f7b962a651f Maps/Dragon_Breeders.TGM
+  698ef61a9f3e9b29f3f96ad25f6c7ca7e51737f1 Maps/Dragon_Hunt.TGM
+  857095d457e3741300a042d66caa363ff1bcd57f Maps/Dragon_Pass.TGM
+  9f583ecf38d9be5c485d89b5773454cf4fe88691 Maps/Factions.TGM
+  d47b8f0bebc8dfc4b315d431f2a33f8ea1bacbbc Maps/Fortress.TGM
+  875a350642d3b853f463935da236bf8d44333af8 Maps/Four_Corners.TGM
+  3fa05cc612356b1930b7b5066d854676e92c9930 Maps/Guard_Force.TGM
+  06a10c74a34713ee727ef335a98487ba2821f77b Maps/Jungle_Hub.TGM
+  78c04d69e24c4664d48214e249e2d33207edce39 Maps/King_Of_The_Hills.TGM
+  8c2625ccbd7da9fedd1054e9c9deff29d67bb25e Maps/Lake_World.TGM
+  05e7ff5b554cc1fed4e36f088da22f16f99f34ca Maps/Passages.TGM
+  8875c0b2aac400b11bcffc12c8e6d54e24440833 Maps/Rhaksha_Herd.TGM
+  6130fc767d1aad6bb7ea8f44c62107b608ff0f26 Maps/Six_Valleys.TGM
+  540501e92c1e0c2074eaad83ef8fdce834a24326 Maps/Stand_Off.TGM
+  2a712c98e7f354442c32a3e82e59ac03dcef49f4 Maps/The_Cragg.TGM
+  a67312af927df4df0044d0e043eb23d897caaf41 Maps/The_Ford.TGM
+  b9a99c8b89d078c8330c3aad5fec65c2c6923817 Maps/The_Nexus.TGM
+  915bbb1032fa98c5da8947591d4e80b9a3805cf9 Maps/Two_Bridges.TGM
+  705f0951d364e88806e7fef08a14819a85f9d5d7 Maps/Waterways.TGM
+  6b5e2ab7f36724e7c90c6b42c031cda2ad38b073 Maps/Worlds_Divided.TGM
+  2f86bc7ff0b389bbaa42411a15cc1d1c18ea3856 Maps/houses_at_war.tgm
+  c4cc8b09cf66fbee27f97c4d648f7f4a2cec948c Maps/water_is_life.tgm
+  5d992f37c12f63916568a34d7ee7e5034aed9ec7 Music.TGW
+  bc6d05490402dbd8e99a3d49596221b7960e24b0 QuickStart.txt
+  5f710c526cf073faf4382ae7720af6e1eb458a90 README
+  759b1bbf1cdf9c34012ba8e7d6d2f704bac3c5b6 README.Editor
+  e0aa5589b80a2d239315fb182dccd73573baac5f SAI/AHRIMAN.INI
+  8e7e6042453fd80712befa6c40481c51605eb398 SAI/ALEXANDER.INI
+  3a985f97c181add72fba6ffadf5a8b7d8f772b4a SAI/ANDRAGORAS.INI
+  f5206d6f51c897441a28e0c774b7db7ea6fbb665 SAI/ARTABANUS.INI
+  71dfef00858eef8b3724777dc5b598940e30c672 SAI/CAMBYSES.INI
+  81a2bfc3225c308dc087e90dc9cbcc3b14d66b50 SAI/CRAZY_EBEN.INI
+  420978542f7dde68564d2c1cf7a95e99011ebed8 SAI/CYRUS.INI
+  72f8403431b6ba544bb427ced2f03b74cf4f68e8 SAI/DARIUS.INI
+  58683972601cf71b9a24f016d4638e512d23264a SAI/DEFAULT.INI
+  e589e4f38f088df85861016f736268c92fd1b829 SAI/HAMMURABI.INI
+  3d739099789234a42700c070f1436e363e330cb0 SAI/KHAN.INI
+  186acc6512bb5c0218bf3be2deab9f42cc092a3c SAI/MIDAS.INI
+  f0f8d3a6480d38eca6054fca5fbec95bb360dc8e SAI/MITHRIDATES.INI
+  e1b9f38fea9349266d6b039c9bacad00e59297dd SAI/NEBUCHADREZZAR.INI
+  6b652e090434adefdf3b9b45ed492a0c6e9bff21 SAI/SARGON.INI
+  be1861d7c71595a7f6a642d415f4bbe77fdad67e SAI/XERXES.INI
+  1fe4e081d111ea3b6fab524ff2fb4f8395a76b7e Voice.TGW
+  e8573d6d1e4cbf197d9ba1cb1b8d083484756faa icon.bmp
+  8f97fe638491d9ba373e9909fb04348ea0245d78 icon.xpm
+  246cda22a0fe0464d89bb539a781beafcc742473 README.txt?120
+  dc0d530b298616b0295b26b1116fe3c86eeb9bdd README.txt?131
+  8981135fe787d8f7d2bf04471e6e2f20cc0d2726 Kohan.TGW.0?120
+  1bc45194d945a23bc099b8cf495f826886ee685e Kohan.TGW.0?131
+  d1eb42675705be75022ff5f25d33dd6298ce5743 SAI/AHRIMAN.INI.0?120
+  baf8aa65fd7e1a1b48165f4dbce14c81ab72bf1d SAI/AHRIMAN.INI.0?131
+  80e6c25ab39e839dac2268b5219cab91410c4833 SAI/ALEXANDER.INI.0?120
+  9ec65faf9f7db46d791efe769e3528e41237ce7d SAI/ALEXANDER.INI.0?131
+  5196dfaa3aea0afb4f8b8c9ae99274950a484717 SAI/ANDRAGORAS.INI.0?131
+  b33e893f2a9dee327b47e7e55c732cb9f00fef4c SAI/ARTABANUS.INI.0?120
+  589446bb47156981873e1341f4d0c59db515cb47 SAI/ARTABANUS.INI.0?131
+  79c19e752240448c8de1cab078c15ff5f11b0edb SAI/CAMBYSES.INI.0?120
+  94c773935926fbd0210416d6a4d9fc7eed14cc76 SAI/CAMBYSES.INI.0?131
+  9b70ed39de3ec87b2ff7faf45e759c691816575a SAI/CRAZY_EBEN.INI.0?131
+  fc8cb36c9eaf9710277eb947036874fa47e58d3b SAI/CYRUS.INI.0?120
+  8f39359a791e9eccc0326adf85f8bb09f1fbc3c0 SAI/CYRUS.INI.0?131
+  0de59aab8cf36f79e61f0024d0a70926c99b2b26 SAI/DARIUS.INI.0?120
+  db09f8aa290b6aa98a19d97c4b43cb47a1b2eb91 SAI/DARIUS.INI.0?131
+  adf94779522bbeb78929414b19f4ecefadc0452f SAI/DEFAULT.INI.0?120
+  f0ff093a10e2bed72f8cac3fab33534f25a77a03 SAI/DEFAULT.INI.0?131
+  75a7d25c1c22ece8ae96f3b640a0f28a6e18060a SAI/HAMMURABI.INI.0?120
+  3dfbf3de81c80642d8519c48a2196f35890fdc25 SAI/HAMMURABI.INI.0?131
+  dc5bf004351689d6b1f1d7f803f1d6b65f171eeb SAI/KHAN.INI.0?120
+  477d41561e15eefa7118b0b1c0ff2a9bb60728e6 SAI/KHAN.INI.0?131
+  ad67d09dbffdda9fa2c6187d67a2b843fad4f0ba SAI/MIDAS.INI.0?120
+  6b18f4b952f75e1bceedd9293f7bab0d3457c2b2 SAI/MIDAS.INI.0?131
+  52b8b7c332d3e2f622e6acd61dccc18d99c1abac SAI/MITHRIDATES.INI.0?131
+  9ab4c0e3b0727eb56b0034c6ee9bab6b36ad4aef SAI/NEBUCHADREZZAR.INI.0?120
+  cacfc3c9f4026912635b79869e2c6bf4370c3431 SAI/NEBUCHADREZZAR.INI.0?131
+  91e18f20fd439046d3cc5a4ae1e14f1b1e168e97 SAI/SARGON.INI.0?131
+  db10d31d166aa20434ec9629bee6f837342869e8 SAI/XERXES.INI.0?120
+  16a5fa70e0fb2f115e6813bc63ff5e35fde21371 SAI/XERXES.INI.0?131
+  47b20c054dcb66acf8f239ef51941642eb74f104 kohan?120
+  29b5885569bd6526f0f2a01986b5f58d2f843761 kohan?131
+  b5799b3c29b6185f0eeda95df1d8cfa2423a3c96 kohan.0?120
+  d46ad1da04a50a27fef08df8a121db5838d7bbee kohan.0?131
+  ecb2ec85f7d26f050a58398bcec1bb5fce1b3ae3 kohan.dynamic?131
+  06a459a3799cfbb1b8a8a76e372aea7ab81328f9 kohan.dynamic.0?131
+  3aff4581665ae25fa0d92fcf5e83343bb9baca75 SAI/AHRIMAN.INI?120
+  47dc2f4f6dc6fe22aabc9bcfe8e0134cc9c56b8d SAI/ALEXANDER.INI?120
+  4409c65bfd536700712a87244939f2498d52dc27 SAI/ARTABANUS.INI?120
+  0d05b97375f4718a4e4c20a16d37f0675865b7c7 SAI/CAMBYSES.INI?120
+  7069ab0c9ee29eb88a2238acb16cc615cbd98de6 SAI/CYRUS.INI?120
+  c53481639da914b116c3979efbca0ba3f501abbf SAI/DARIUS.INI?120
+  8435e76545652751ae980eea0c8e68970e137337 SAI/DEFAULT.INI?120
+  9b08896c8a91c67705902112791e50546217b571 SAI/HAMMURABI.INI?120
+  6596b13be6b24c6d86a39e849127663c2eec3ab6 SAI/KHAN.INI?120
+  b428eb1ff9a03b5b1405d81572a951d8f8ef939e SAI/MIDAS.INI?120
+  5bdc3814a4caf3cfa759ca8b2411cc1ab50c56cf SAI/NEBUCHADREZZAR.INI?120
+  778f435570fda7c12dc04b9139dc6b386d266293 SAI/XERXES.INI?120
+  33784f752d95ad27e4568c486062988f86fff487 SAI/AHRIMAN.INI?131
+  5f8b1393a66f5c80f72cbda3303e00ba66e9b1b1 SAI/ALEXANDER.INI?131
+  f0ba05e2de0c9e516e19c35249c1d997f79dc5d3 SAI/ANDRAGORAS.INI?131
+  ae8caea7f6ce54e182322d5509260e7f1a63982f SAI/ARTABANUS.INI?131
+  b095302448e25608a4df3f4bf037f1f3231bbe06 SAI/CAMBYSES.INI?131
+  272ef86c9ed64cfb2c9e7f7881d84f2d5f164d67 SAI/CRAZY_EBEN.INI?131
+  82998b26d87f8e3f99bede825a6d208aa46b53a7 SAI/CYRUS.INI?131
+  e3e88e0a2f9d6e7c99565d68b6165c5e8449dad2 SAI/DARIUS.INI?131
+  e64c2b158204d2ad4575d125485f2e7795116455 SAI/DEFAULT.INI?131
+  9b21874555dd11ba5156db4948ec49af97ab600b SAI/HAMMURABI.INI?131
+  ead645731580de53af632bd1c0ddc23fd789f0ce SAI/KHAN.INI?131
+  fc9aa53ea4d076e85d4a3d4efdd3331827708ccd SAI/MIDAS.INI?131
+  7e0241ba3451a84bd4e999478e0d204c528f78e5 SAI/MITHRIDATES.INI?131
+  bcb9c709c027be970f1bb15ad58106198a14873d SAI/NEBUCHADREZZAR.INI?131
+  a2ebc311107cb94abeabbfbdf3bfec500f5a2ac4 SAI/SARGON.INI?131
+  a64802aacd38bd7a41f7f8f7f1dc93903fdf9ef1 SAI/XERXES.INI?131
+
+sha256sums: |
+  0146067f941cf153954537cee887ff583cbe564d5b78c7fea5db9917b5bab846 lokishim.zip
+  50b14a24c44b6963606ed531d152631001a8229e2a17f7d62c56785ae39d8879 kohan-1.2.0-x86.run
+  02caa580bd9e9874e3c5b2241f97d2b031c90fa48a11cfee94700b87d8080965 kohan-1.3.1-x86.run
+  5c86cb6f717064b4cd6cdc6ce9d6c14b4bd89bfa173a311f367e25ae0f5c965c bin/x86/kohan
+  60dd444576e18b3c09dc39058de0d61c8e2a5d22ac699849c5b4f201e47c04ef Cinematics/AhrimanDefeat.mpg
+  b07fa7bdf2c6edac027421b01e8668fda16fcb74b53e4bdbbab24ce5d63be504 Cinematics/Best_laid_plans.mpg
+  2d89baa81150c61e04c58bb578832ed22ca6456084cab6d70f4813f58a1da583 Cinematics/Betrayal.mpg
+  31f3032d77ca60635e48397f0aa3bc69346ac173bfc67f8f08f00bd0534b023e Cinematics/Cataclysm.mpg
+  3b3a8fe305702e1ed02edda63ea8c6f21dd4a6a492c2d65fae61b4d740a84209 Cinematics/Darius_Defeated.mpg
+  57fae48057ce472f59f7b23be860451affda09ac23a681670a6649df86e0d62d Cinematics/Dark_Rift.mpg
+  37fe2892ffb37f4171219233e4ac6f894ab11cdce6730b9de8887267c3412a1f Cinematics/Garojmok.mpg
+  5281c4b9cac5e2c9cdf8279357468e6c41abd0f4a1bee3ea74e886abd540f9dc Cinematics/Intro.mpg
+  f8602c15fde6d7ecd6c4f6cf4a940c71a1d4d12fc9caf83df4a37e6bf5d47162 Cinematics/TimeGate_Logo.mpg
+  7eade179c5b55c0040f5362dd2b0b301d973a0b5b4ba3b98487841860e815c2c Kohan.TGW
+  9a09cdb29075170cc5e71a86016df7b142874a935d91b86d56ec654ef0134edd Kohan.TGW?120
+  4f2f47b16b3821c6abb3aa452e34d4c75b24bc5ec97d71a96e1bde19d3d86446 Kohan.TGW?131
+  4ea387b5027db393d3326078cf21dc6cff16cfe897874a09eda74b8b3dee7543 Maps/A_River_Runs_Through_It.TGM
+  2396f9c67a9a568924610fcab28c7e503d4d5a060470c87ca84c67c17d45ba1e Maps/Armageddon.TGM
+  66d4c325d3d242341ae00666a8814678883e14610a45aa4c1d9e40eb32f2889c Maps/Crop_Circle.TGM
+  28296e1c6a6fa1b911801268efdbeb3fcaf9e075b23410414279238d4a6d3034 Maps/Devils_Island.TGM
+  61f1af02cdc1db844cda0fe67e15d653585cd7359820cb61d3410913d07696e4 Maps/Dragon_Breeders.TGM
+  36bbb68b5126bcb613139f450630e4e1102f5549969ff13092d4c58abac39056 Maps/Dragon_Hunt.TGM
+  5bd8ccc1bdaac2b8eaad6fbd917bea635065db7f858bbde76c18815c945299b2 Maps/Dragon_Pass.TGM
+  ac8eec20c3adb37881b48c9940e7d60e342d22ba578159dd4566688d1aa079ae Maps/Factions.TGM
+  8bbb8c5e906130cfed63c10655ce4a5ffac73df6f76f14e8cf7965bed01fab51 Maps/Fortress.TGM
+  60cfd01aeaf88421b5881a65b9e0457a816bc312d03a39de59c12006428a3fe8 Maps/Four_Corners.TGM
+  b96bdfcc8b81ca5cf8b9cd278402175d71127fc256992fbdb960c00afcf19f07 Maps/Guard_Force.TGM
+  898eefda27106eab48d0cbc04a3cd6cf5228d436e1f02609e38e3174475310aa Maps/Jungle_Hub.TGM
+  f36aa70b7338b125bd7188ecc708ea23c483072e1f2cbc97e2973ea8c9a92003 Maps/King_Of_The_Hills.TGM
+  1878a86293676dbeac87118a1818a6a8c52dd564f7e4f56f80cfe998f6b41a4e Maps/Lake_World.TGM
+  4d447392a19ef63ab7e6822195109c34dfc37f9fd782dc9269afbce4c45ec759 Maps/Passages.TGM
+  491cc47adaae5507ae71edf3deed87b1a1444a8b37385c2526ec07c662ce27ef Maps/Rhaksha_Herd.TGM
+  55eab8ea4fb7b8e8cd7af3d99aa170b7a04169e894f1de8f01f8001b1069b8b7 Maps/Six_Valleys.TGM
+  bad46c029fe09a2201c89cf68d44a0f8ec25d7339d10e0c47f13cddb3a8469ca Maps/Stand_Off.TGM
+  90a76933c008a199cba8844083691fa651a3b54f5676b3e883f9dbb47a1f0e1e Maps/The_Cragg.TGM
+  65f7f145c5f83fd1322431decfcc442fb1303814b07bd4fc8ed1dd01d42c71f8 Maps/The_Ford.TGM
+  261bf902c87b172a5517d272b801bcb1f7e9154a8d8a09bb40d73064dbcc0640 Maps/The_Nexus.TGM
+  fe2716b9c69fa3c827759af64dd0664667325ecd172c6a7603177759c2f21d9b Maps/Two_Bridges.TGM
+  cd39fd7c192e4e591f3209c359872cfe0cde6cdf43d3a5d46344930e549fa951 Maps/Waterways.TGM
+  e48de8303f59327a70e6ea5c35c2c1b7b0308acfdc881cc59363bea1e6eb92b4 Maps/Worlds_Divided.TGM
+  5f37b234b350254655742a13b8c98680a71bf6daad47ac8b6fb7015780234f65 Maps/houses_at_war.tgm
+  dec1c9610a69624c3f49e9206c76ac0f39e76c3fc2223fba3459ca8aef64fa5b Maps/water_is_life.tgm
+  fd72200b0dd349f019042507d9bc2f395b282f21736f58b387b2fdad96c728b3 Music.TGW
+  c602c12d8747865e3e6a123729cfddc8c09d39646b8b5392e3470b4cab343609 QuickStart.txt
+  423f34bb2843bad2ddb759ac095afa70b1c65d7dcedcf7fd580be126fed1c2ca README
+  41ea5fe1da50710923773e20226dd856a16cf00a6933f4df9bb18deacc528456 README.Editor
+  90c0b5047deb179ba1853b658c87202f48f85592a6eb4f0c7efcc39933961055 SAI/AHRIMAN.INI
+  534311352fbfce71904a0c778974e5bf97c4def82f9878c74b6b7dd20dcbf2a9 SAI/ALEXANDER.INI
+  e097ead24f4e8d7c408d4a651d302b95de7841cdb2ada3a1a39964a5ab959549 SAI/ANDRAGORAS.INI
+  eb1189c911534474c10fc491f90f650f78ed133df8a748213fa5d9c6f81bf0fd SAI/ARTABANUS.INI
+  ef2b3be671a11439963fe4b2be41dc8fea9e3e4c0ece2ced5ebad74ec2d98d99 SAI/CAMBYSES.INI
+  6a81e0152edc7596a519856710dce5750c987524b3598ec2edcb1c9f7a7d5e3f SAI/CRAZY_EBEN.INI
+  444ee519a70e177ef05af3bb67f7d7ec92b285d10ff01d3964df50147e7e7f84 SAI/CYRUS.INI
+  9a898a18038d958f6ac120e8ccc60870aaf191af17441929187018cb16a643f9 SAI/DARIUS.INI
+  5e0a39466d08671aa498b53f28992c7fc38a6fc0cd80fd9e023efb06de8f9714 SAI/DEFAULT.INI
+  dbbc7d703100287389b0596021a2c2527b46572989c7f07c951d4a06ea134018 SAI/HAMMURABI.INI
+  33d4efc76a2a9587924ffcc8b1ab8ec1104f7e3a74e4d6397e2f08535978bf2b SAI/KHAN.INI
+  2bdd56789df868c19631bbb67dbd75bde65e7ead5df9ba47e79edabe37ac0ed6 SAI/MIDAS.INI
+  63905d3851d75b0f4b1127e55ebdc907c89633890aca25a0970b45a8472f42e0 SAI/MITHRIDATES.INI
+  b969f14308183ce441c99be858f17ed2b4858ff4bc6c18618e05c8feb16a2d96 SAI/NEBUCHADREZZAR.INI
+  289e1584d060d1acb4fcd7b769f6117c92b2e659c1e171087502e54b3f6da316 SAI/SARGON.INI
+  f1e04c82586d3501b1a77a67fd2479cc3486e1fa9e02ac3c191909e2d0b684a3 SAI/XERXES.INI
+  2a241b57b4716699ff834533d3b6129291ed1190748a88d39f07bd62b5a29faa Voice.TGW
+  1473d92f342d3a5adfde22f5d4e00aadec93950d6f9d82fc6813346cbdba5888 icon.bmp
+  61fe35cd4e820323b600d7cbdce3843a9107cfdfb3a39263882353e23cc403f8 icon.xpm
+  016b8b0d5befcf372f489a0b364ca940543e6fefc29d760e86ee7c833d70a626 README.txt?120
+  dbaa6a6ddcc96b016b5dd4ef851a58ebd18427417395032c1cef1a22f8763f7c README.txt?131
+  ff5c148135630a01f740b6e9ef20c1dbf2374df61e42e334304dcf55fe1e06b6 Kohan.TGW.0?120
+  d2ab7b63f36731c72fc3209cfde5b2eabb5183d276481e55f2c6fab8285bd4d2 Kohan.TGW.0?131
+  d7edf02078fc0f2b0483d8cc3a380c4f6cbbecee9b7071d8106dca361e2c0cf1 SAI/AHRIMAN.INI.0?120
+  1a644b94c60eb974d77cf954c43a57f5a508b77f9490c5c90827347fcfb87de7 SAI/AHRIMAN.INI.0?131
+  2b765eb114f0bfbc16adc5ac73c91822134c391455a0d41f768cff27f1ecc7e6 SAI/ALEXANDER.INI.0?120
+  dd105c3b6ddc566bd3ab29b5b88449b54ff22145c50c91fa04771658c8518d9c SAI/ALEXANDER.INI.0?131
+  04dd6658cac0448f67d1a64aa7cddf407afa993d550af8a8ec47f6839751ed03 SAI/ARTABANUS.INI.0?120
+  945b0f20ce2dc0b2ab37ba3f969c8111c444437632f12270372bd2009ebed0bc SAI/ARTABANUS.INI.0?131
+  36caa6dba176d2c777b71ee629412eea7be725234e8c635861a20418e817d998 SAI/ANDRAGORAS.INI.0?131
+  cf800fd0319d19a5160c46c772f5e4532a70b1392f23030b5ddb4c0af088882d SAI/CAMBYSES.INI.0?120
+  32dcbeb7043519121fbeafddbb7070be3b7c539edde31683087fe02f0edba921 SAI/CAMBYSES.INI.0?131
+  b489a40eb6998a4e6a9bf375505b7537e625c7b8e87bc908a77bd936fe65f036 SAI/CRAZY_EBEN.INI.0?131
+  54d091e67ee78b287edd372acc79adafbb6303cf6b9660118fb441f8bd8eaedf SAI/CYRUS.INI.0?120
+  ffc51cf47377bbb1ee1da297a03d57992a2834e551eb55696f105525562ee53b SAI/CYRUS.INI.0?131
+  8ae71ed28c7681cbce69f9d32e68dc0b48dc08a6552915847b34bc22066104c7 SAI/DARIUS.INI.0?120
+  71ba6fe7fff78800b8ff4697ca5d6432ec56f2194e9e56eb6df87ffef624f0d1 SAI/DARIUS.INI.0?131
+  7ee042a9025978869ffe6676ea31f13c49a16692a57bd971637df45cd5d9c4ba SAI/DEFAULT.INI.0?120
+  24fcec863a5ec32935c5a0d900e6688eaeaab1678cac13a9b0e2f461a07bcb3a SAI/DEFAULT.INI.0?131
+  ba4cccfd16804916e55068a1acd95f48dc5f4c53796b1ca30ee8c78a27deb9df SAI/HAMMURABI.INI.0?120
+  6ade16268c28cb48fc4cffb264b25643f96b659eca903c7f3ee7f9d97bb24be8 SAI/HAMMURABI.INI.0?131
+  e0928cd21632b783458d3faa161d6cd71bbca201fd2f0143777148af2def18e4 SAI/KHAN.INI.0?120
+  02c7a85bf80dadfabad3f86bff270a22381084c4b52f67cb33a1097a5a428629 SAI/KHAN.INI.0?131
+  6a01c393c2b6e4ab913765f63ec8fb290b229de1be00b422c785c7d35962f1e0 SAI/MIDAS.INI.0?120
+  be2969c16717603c8f54db8e63f5c474078f37557501fe60bfe3c948dc39a502 SAI/MIDAS.INI.0?131
+  c7e9469cce4ee5d4278580ab46c2a9d180b5e5132f3b23b4315c8610ee558245 SAI/MITHRIDATES.INI.0?131
+  0e7bfef1747c2cdd65e7ab2b8f24653aa154ff55c1bf14441c42df1d6aa6d28a SAI/NEBUCHADREZZAR.INI.0?120
+  e1e2c9e12215f1bee454a42b88c2fc0e2b4953900bdf354bd058563939585924 SAI/NEBUCHADREZZAR.INI.0?131
+  321ae8fc1c74b50300d05fcdd0521589d3a9a6ac379da3644aef405a27a3469c SAI/SARGON.INI.0?131
+  8b2667251a5cedd727e40caad2114e8f937cc0196b612b7d6ad70c4db2efdae3 SAI/XERXES.INI.0?120
+  51e00e9ebf804f0c79dc684f8b21c4816d376d474ca8e91b3f0b5b13f5642e7e SAI/XERXES.INI.0?131
+  b31bd9097854b0bac5ced54a3ba46e815425618ff8511278edf5d7c8a433633b kohan?120
+  b394d9c69c07bd8a38fd76a15f24258aa1c11a4137d0be97ee3974195c2c236a kohan?131
+  1c05dbf163ff7ed40a8f90c7c3dbad05ed8b8cb4e01a051b96a126afe5e526ee kohan.0?120
+  9f1897709c4108a31638d65a983bb992b218139602fea15fbe299aacd73166cf kohan.0?131
+  b4261d3a60f5e1c42b97ea6c4f8c4a96ec96ff08d67f56aff92b81b8a91d8d7c kohan.dynamic?131
+  d74d919e66cae0dfa6a747b610483a7561f7c5e7211e073db95df64343e23026 kohan.dynamic.0?131
+  d12f2e0971c92a280fa52a7e2d42600b9465fa35311cf02be81ce6a450eb0549 SAI/AHRIMAN.INI?120
+  15214f8a2acb4f19d75858efe102ad56144f2222ebe9799a4dc1d0c7b93afa2f SAI/ALEXANDER.INI?120
+  fc714d9cf88573cd67f18603822d7b4cca2f7412a0b7d2e9b228c224b88b13eb SAI/ARTABANUS.INI?120
+  7cf68006f1d7ed7ebf7c6d489a64947890a135c849fc1dba89c8ed8824c8887e SAI/CAMBYSES.INI?120
+  470ef4faa1ee0325a8bfb73428204805972487a685ec8cd25ae86c690a564b4c SAI/CYRUS.INI?120
+  e5afb708d0124deb19314f095cad4e8fc268bc51e73a935c150dae518b0b4078 SAI/DARIUS.INI?120
+  53b8b838bff7f28b18526d69622cc2c3b6ac443d0a6ee29c16df1c2cad5d5f14 SAI/DEFAULT.INI?120
+  32ba0219ffd1bb44293053d099ad9ef785865c1d6c5bccbb6a03cbad0fe8ed77 SAI/HAMMURABI.INI?120
+  31cf28b7a11c2a3cf6732b63b52f5d441faf1b679d50e21d25e15e259baf0ae3 SAI/KHAN.INI?120
+  83598da12d1ddd0bb73ba2a78f0799ef5ac49619306994d6b2722f35fbe4012f SAI/MIDAS.INI?120
+  d42a2e2d3215788d0119f4ec9793ed206770ac8e886192d802071fcfbafa8681 SAI/NEBUCHADREZZAR.INI?120
+  6ffe8ea82c38113f597c2f2310614e4a7a3b728086918fc4e53c58825c8c1be3 SAI/XERXES.INI?120
+  4dbf79183d322dcae13bacd25cfbaa3aa456d625216a66daaa5a24e18b80eb6e SAI/AHRIMAN.INI?131
+  30bdfcfb61cff2ecd9ee11d6711cc40cbda46f8d4daf9475a36e8d66ccd5741a SAI/ALEXANDER.INI?131
+  963c4428c4fa0fab839fd1f29f0d0c833e89673f04905df38e8cc7f8763cdacd SAI/ANDRAGORAS.INI?131
+  a238434eb555a92f1d46ae40f30daf03b4fe8303045c79e77df848747ba51ed5 SAI/ARTABANUS.INI?131
+  3dd9093f999549dbe3e19e19f9ba6800af09439f76bcf7bdb5b2572d70f3bae9 SAI/CAMBYSES.INI?131
+  57199b39c5064d24acd2143f04df406027ed2a7b6f17d48a1004f856aa9d21f9 SAI/CRAZY_EBEN.INI?131
+  8385206d90ecaecebd6392c59558b8055e5942f62d0ae4167c00d42c3a9d913e SAI/CYRUS.INI?131
+  fb985e4478224b6d5fe3541bb22dcf6556903092cc087e1a420f1eb41c7c0148 SAI/DARIUS.INI?131
+  96135fbc727863a4f66592f15674925cc32c0e8eda93b016018dc9b7a8d4558d SAI/DEFAULT.INI?131
+  03f69ae1a15f83e437e36108e9c95c3159e4776eb37f0bafbe9dd6f841d8374d SAI/HAMMURABI.INI?131
+  c7533bb589c0bc27918b41be674cdfe30761ee93f0796ec38465191e25865f71 SAI/KHAN.INI?131
+  e0020c94f232e6c4cdccfb9c6616ab4a3f4773d43216b9996150a18d99df4154 SAI/MIDAS.INI?131
+  b7033541cc5213fd5e029a84b024b7d344cbc767be7a24c5ffddc60995e32a45 SAI/MITHRIDATES.INI?131
+  cbc3ff629cedc58b1b320094eb3f54b133042faa168d54a0785a8d67cc5aef2e SAI/NEBUCHADREZZAR.INI?131
+  bba0d2a659a90b876858f4783cdefaaaeb9c5960d3af450c58bdfd7f63529b09 SAI/SARGON.INI?131
+  6602d03e424c52cb8221dadf6e110e79c39ccff5395884ae84c88bedb29c91d6 SAI/XERXES.INI?131
+
+...

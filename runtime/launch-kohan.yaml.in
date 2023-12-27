@@ -1,0 +1,12 @@
+---
+binary_only: true
+required_files:
+  - Cinematics/Intro.mpg
+  - Kohan.TGW
+  - kohan.dynamic
+base_directories:
+  - $assets/kohan
+  - $prefix/lib/kohan
+dot_directory: ~/.loki/kohan
+library_preload: ["$prefix/lib/kohan/lokishim.so", "libX11.so.6"]
+argv: ["$prefix/lib/kohan/kohan.dynamic"]
