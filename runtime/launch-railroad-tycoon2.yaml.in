@@ -1,0 +1,15 @@
+---
+binary_only: true
+required_files:
+  - data/rt2.pk2
+  - credits2.lng
+  - default2.lng
+  - rt2.dynamic
+base_directories:
+  - $assets/railroad-tycoon2
+  - $prefix/lib/railroad-tycoon2
+dot_directory: ~/.loki/rt2
+library_path: 
+  - $${dot_directory}/System
+library_preload: ["libX11.so.6"]
+argv: ["$prefix/lib/railroad-tycoon2/rt2.dynamic"]

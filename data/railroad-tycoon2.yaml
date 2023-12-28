@@ -1,0 +1,1352 @@
+---
+longname: Railroad Tycoon II
+franchise: Railroad Tycoon
+copyright: "\u00a9 1999 Loki Software"
+wikipedia: https://en.wikipedia.org/wiki/Railroad_Tycoon_II
+binary_executables: i386
+
+packages:
+  railroad-tycoon2:
+    empty: true
+    architecture: i386
+    version: "1.54c"
+    depends:
+      - game-data-packager-runtime (>= 77~)
+      - railroad-tycoon2-bin (>= 1.54c)
+      - railroad-tycoon2-data (>= 1.54c)
+    symlinks:
+      $bindir/railroad-tycoon2:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/railroad-tycoon2.desktop:
+        $assets/game-data-packager-runtime/railroad-tycoon2.desktop
+      $prefix/share/pixmaps/railroad-tycoon2.xpm:
+        $assets/railroad-tycoon2/icon.xpm
+      $prefix/lib/railroad-tycoon2/anim:
+        $assets/railroad-tycoon2/anim
+      $prefix/lib/railroad-tycoon2/data:
+        $assets/railroad-tycoon2/data
+      $prefix/lib/railroad-tycoon2/games:
+        $assets/railroad-tycoon2/games
+      $prefix/lib/railroad-tycoon2/maps:
+        $assets/railroad-tycoon2/maps
+      $prefix/lib/railroad-tycoon2/credits2.lng:
+        $assets/railroad-tycoon2/credits2.lng
+      $prefix/lib/railroad-tycoon2/default2.lng:
+        $assets/railroad-tycoon2/default2.lng
+      $prefix/lib/railroad-tycoon2/hiscore.dat:
+        $assets/railroad-tycoon2/hiscore.dat
+      $prefix/lib/railroad-tycoon2/splash.bmp:
+        $assets/railroad-tycoon2/splash.bmp
+
+  railroad-tycoon2-bin:
+    data_type: binaries
+    install_to: usr/lib/railroad-tycoon2
+    architecture: i386
+    version: "1.54c"
+    install:
+      - patched binaries
+    depends:
+      - libc.so.6
+      - libSDL-1.2.so.0
+      - libsmjpeg-0.2.so.0
+      - libz.so.1
+
+  railroad-tycoon2-data:
+    version: "1.54c"
+    install:
+      - assets on cd
+      - assets in main.tar.gz
+      - assets in maps.tar.gz
+      - patched assets
+    doc:
+      - documentation on cd
+      - documentation in main.tar.gz
+      - README.txt?154c
+
+files:
+  rt2-1.54c-unified-x86.run:
+    download: https://mirrors.dotsrc.org/lokigames/updates/rt2/rt2-1.54c-unified-x86.run
+    unpack:
+      format: tar.gz
+      skip: 5900
+    provides:
+      - files in 1.54c patch
+
+  main.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - assets in main.tar.gz
+      - superseded assets in main.tar.gz
+      - documentation in main.tar.gz
+
+  maps.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - assets in maps.tar.gz
+      - superseded assets in maps.tar.gz
+
+  rt2?154c:
+    executable: true
+    install_as: rt2
+
+  rt2.dynamic?154c:
+    executable: true
+    install_as: rt2.dynamic
+
+  rt2.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - bin/x86/rt2
+    provides:
+      - rt2?154c
+
+  rt2.dynamic.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - bin/x86/rt2
+    provides:
+      - rt2.dynamic?154c
+
+  credits2.lng.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - credits2.lng
+    provides:
+      - credits2.lng?154c
+
+  default2.lng.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - default2.lng
+    provides:
+      - default2.lng?154c
+
+  maps/Brazil.mp2.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - maps/Brazil.mp2
+    provides:
+      - maps/Brazil.mp2?154c
+
+  maps/Seattle Metro.mp2.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - maps/Seattle Metro.mp2
+    provides:
+      - maps/Seattle Metro.mp2?154c
+
+  maps/#08ori~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#08ori~1.map?154c
+
+  maps/#09kni~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#09kni~1.map?154c
+
+  maps/#1020t~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#1020t~1.map?154c
+
+  maps/#11bre~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#11bre~1.map?154c
+
+  maps/#12whe~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#12whe~1.map?154c
+
+  maps/#15whi~1.map?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#15whi~1.map?154c
+
+  maps/#e14camp.mp2?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - maps/#e14camp.mp2?154c
+
+  README.txt?154c:
+    install_as: README-1.54c
+
+groups:
+  archives:
+    group_members: |
+      7680594   7ef4d9e14702f98d324efb1cea3f8b56 rt2-1.54c-unified-x86.run
+      76623069  f237a52c0d64cc7268ed3fc6089f30b2 main.tar.gz
+      12195645  5472485f431863d9f443505cb12e2b69 maps.tar.gz
+
+  files in 1.54c patch:
+    group_members: |
+      2538      7a52c01a51f77e99cec5db7b4bd8830c README.txt?154c
+      280       90fe16295c2eda2f0f02669032f02538 credits2.lng.0
+      328       3a3923089473215e6dbb0e949f08f953 default2.lng.0
+      273991    7e97b9eeb654a7c54fabb26f58652406 maps/#08ori~1.map?gzip
+      263972    7fad1d9298a9f9791a149c4f212a274b maps/#09kni~1.map?gzip
+      311086    814456136020f3c3c49f00f2998da06b maps/#1020t~1.map?gzip
+      183520    a1e16380a292fdcd73e5d0a51c2763c4 maps/#11bre~1.map?gzip
+      327898    9eef45fe2923a19f80d82e92993ff59e maps/#12whe~1.map?gzip
+      222115    b5766092ce18a0615412b020d90f5940 maps/#15whi~1.map?gzip
+      388148    a88aba564052e16797cb03ffd0b005d5 maps/#e14camp.mp2?gzip
+      75345     886062757beb87b38fcb574ab61af05d maps/Brazil.mp2.0
+      66620     73b23f4860778417d4bc9ad8ed70efc6 maps/Seattle Metro.mp2.0
+      1056827   3ea47a4ad30adb52b792b7b154c3a609 rt2.0
+      512811    c76b87b0241d624ca8dfadff7d822602 rt2.dynamic.0
+
+  patched binaries:
+    group_members: |
+      2708356   49b233b93e16682edeb6303af8f8b48e rt2?154c
+      1281436   82eb02bda4e3f744d1a66f39ad592b20 rt2.dynamic?154c
+
+  patched assets:
+    group_members: |
+      3066      3f2a273d6aa872a84b1b9f292606293b credits2.lng?154c
+      161638    4da04e98878ee37a0f12a719eb7f5071 default2.lng?154c
+      1466952   2c285c39d6ecb18f58cb32cead881a3e maps/#08ori~1.map?154c
+      1236183   39077256456371c0d285a80dd35e9ba4 maps/#09kni~1.map?154c
+      1577488   1650337037cd02b9ce13fd0ce776c625 maps/#1020t~1.map?154c
+      844998    4a35142e2547e60148f677685501a25e maps/#11bre~1.map?154c
+      1630597   5671c367bb5250b2cf200bd0afb0ad63 maps/#12whe~1.map?154c
+      1306842   b6a3855822a02799571c2bb5e5c3e5e3 maps/#15whi~1.map?154c
+      1645601   5e3f344bf38c8ee6694f9a3a31b681a7 maps/#e14camp.mp2?154c
+      1482247   ebdb75a4e26dd7f0c64a2003b8648a10 maps/Brazil.mp2?154c
+      1560541   ae5c4fbb17f9209703a0a4170d918655 maps/Seattle Metro.mp2?154c
+
+  assets in main.tar.gz:
+    group_members: |
+      422808    30688b86982a8f9c9fa5306b51a3dcc3 anim/br_01.mjpg
+      518180    247e8c407ab882e5f17926ab30a7ae9c anim/br_02.mjpg
+      691979    39a1c12a43450d5ac58bda0b45a32795 anim/br_03.mjpg
+      572843    249fbbe0bf54760c9b319eaa9234fbfe anim/br_04.mjpg
+      538792    da44f79f0c560e81844ae9f6204ca05e anim/br_05.mjpg
+      583404    546c06062797f9e80aaf8e8f164b4a87 anim/br_06.mjpg
+      718528    b393e8053b9583b04aed66cfade7920a anim/br_07.mjpg
+      440564    c3433e3cb157ad5cb0922af9a2927cb9 anim/br_08.mjpg
+      540601    579e476bdf76755d153bdaed8b84c775 anim/br_09.mjpg
+      499544    ca6ca9aa2fb2935bf02d91027b61e61e anim/ca01.mjpg
+      92488     73a3ada7853475fa2a35cdc0548173e1 anim/ca02.mjpg
+      84328     c8b7a9033f8282f609e7a8e759599f82 anim/ca03.mjpg
+      76312     acf8b65a889f0fed1f29d890d21df900 anim/ca04.mjpg
+      107048    d253d2b2b41a04b0247281af791e5d60 anim/ca05.mjpg
+      146888    0220f5f73675a0e5a6c21bd77b0ae3c8 anim/ca06.mjpg
+      152056    bcd704cc7b2af34571c1f5e6a61f59f5 anim/ca07.mjpg
+      153416    8b6da64b08a9ccd0b7c29fbebfe0dd4c anim/ca08.mjpg
+      247464    f78ec8db8e7c5c6a086042da243968fa anim/ca09.mjpg
+      139544    141fb39f8d1f2e114f3beaeb4e482df7 anim/ca10.mjpg
+      124856    5fe9399b153821280c1dd99f9b892d03 anim/ca11.mjpg
+      184424    ad4ab231e43b8570cbc697e0dd833780 anim/ca12.mjpg
+      81880     419cb45548d825a4e7bc91b7a9ffd92c anim/ca13.mjpg
+      193480    6e93d6c1bd79773461727a01fba5b8f2 anim/ca14.mjpg
+      177320    15f52093f84d05b4e56f216619005681 anim/ca15.mjpg
+      105416    da0f6cc59f61f0402ee6043db87a6cac anim/ca16.mjpg
+      149336    2215cb32a1256b4d3161521e1235f614 anim/ca17.mjpg
+      97928     16d63a326b78ac2444c21b93340035c5 anim/ca18.mjpg
+      24248     cdf2de24dff99df661fcae047585dab4 anim/cabrok01.mjpg
+      32728     b86a5622d5e8b8ecd660d9c31a0ef543 anim/cabrok02.mjpg
+      28232     49ee86d24b7b6a5697cf685fa785178c anim/cabrok03.mjpg
+      30200     97dcda5bb0c594aebcd369827d1f2480 anim/cabrok04.mjpg
+      63112     63f3dbd20cf6f3865a15375c1cf43a7f anim/cabrok05.mjpg
+      54952     a8b177bdcc84aa9a085915cb470d71ae anim/cabrok06.mjpg
+      1077208   e862a0b801e80bf1507a630ba9bb07a7 anim/cae01.mjpg
+      127032    c23f2bc19ab9b432434850b897bc1f09 anim/cae02.mjpg
+      164200    6f33c52703d806f9bccbb885adc48231 anim/cae03.mjpg
+      275576    cd61536af4762d2defc28a6ab0ff4ed4 anim/cae04.mjpg
+      89128     77a89b8f71615cf6714f9d64c4919e7c anim/cae05.mjpg
+      96104     5fc6dee56df9a0b5243179c4e63e6e58 anim/cae06.mjpg
+      467112    21da7091a46123914ab457b177e63f16 anim/cae07.mjpg
+      148552    bd8b0e87eb9a166e425b9087934974d8 anim/cae08.mjpg
+      216968    a38a6932a201219550a71ec8a57076ec anim/cae09.mjpg
+      78184     8dd293ab6a6077f83da831c7fcf6c674 anim/cae10.mjpg
+      127032    2f0dd29c63834584db692ecdd0e5f5d5 anim/cae11.mjpg
+      134856    509712e79477ea910736d713c82f54c3 anim/cae12.mjpg
+      412392    5ecfd849ff695d863b3cfbf025eb153d anim/cae13.mjpg
+      171992    061565e8a9d0139bfd1700d1293a2046 anim/cae14.mjpg
+      213016    d91ea6675b292559d27a579416c9aaf9 anim/cae15.mjpg
+      84056     9a56c226c4c3fd47ea627e08d3c799db anim/cae16.mjpg
+      107528    03fa44925f81010815d3fdd5ea3d643b anim/cae17.mjpg
+      119256    b064d1c0f9f35f4f7e46e3451b4108a0 anim/cae18.mjpg
+      130952    31ec6a17372297d84f99c9bf27ccf532 anim/caepopto.mjpg
+      54952     1b903bb2e06fbaa83304c8334faeab3d anim/cagetst2.mjpg
+      25384     54d9363b3c3f467c09d98ed152a7d520 anim/calookle.mjpg
+      27896     0e6796effdc8d40bee3295b81d6fcde4 anim/calookri.mjpg
+      76040     c927692cabb100693591057986e86aee anim/caloss_1.mjpg
+      69912     4f139e0b985c01e66ab594ebe4fd9e92 anim/caloss_2.mjpg
+      36456     43b3b749f145b7c01aae447015092b87 anim/casnorea.mjpg
+      108808    cfcf3b3c7447e0a472e6d9dd3b9de173 anim/casnores.mjpg
+      97736     50fdf2051014bfbceca4a0449c423939 anim/cawait1.mjpg
+      111400    6320562963d425bc82601e8b2e1df77a anim/cawait2.mjpg
+      80152     1e60f887e1c01aabe714ccb38bbfff6c anim/cawait3.mjpg
+      207176    09039aa29660b8ac908bbb65bd2c741d anim/cawait4.mjpg
+      10717146  71183ac4ceceaaab0531affb18d5bc9a anim/intro_01.mjpg
+      884038    0f41af622365fc480204b8a4b594d28d anim/scenlose.mjpg
+      565097    39cef719a5ae73e026d8c9385801c265 anim/scenwin.mjpg
+      89109209  0933c95684c5309765fd78ce6e7fce61 data/rt2.pk2
+      1304792   ab381b622666ac08b49ee635d626cc3e games/Tutorial.gm2
+      1704      46e30394cc9e3c97976edf7f7df6bb3d hiscore.dat
+      2987      c2d0754a973cdc2ef1162c722a2559a9 icon.xpm
+      2095309   a49713751aae4753abc05774054737b4 maps/Heartland, USA.mp2
+
+  assets in maps.tar.gz:
+    group_members: |
+      1755899   4744144c9098ac9ea6744938fe752d96 maps/Africa After the Flood.mp2
+      1260278   f4e208aef1aa4b2ee7d686ad815a3623 maps/Amaplanca.mp2
+      1598420   3fe23aaa7d8a2b2353c636830e1c8ae5 maps/America After the Flood.mp2
+      1708095   7cd880849a8e0a4eee0d0c537b7b75de maps/Antarctica.mp2
+      2541552   db4a29b35f63f9de0cb90de0fc6657de maps/Australia.mp2
+      969632    254e0a5f12ab5c8179ff1abc35d55dc1 maps/Austria.mp2
+      1180596   fa8ec189c8f0e07ad523f75fead86e22 maps/Britain.map
+      1594917   00450cf18704422329458c65269366a7 maps/Central Europe.mp2
+      1402987   0f1707f3a21f940f46f16eddf1e6ec9d maps/China.map
+      1922360   1953057a60bb00b2366ca87a06f877d2 maps/Eastern Europe.mp2
+      1176794   8eee683e97e457210ee358ac560959a5 maps/Eastern USA.map
+      1661298   732fc12fc8d1a2abb43a121defe342e0 maps/England.mp2
+      1680369   d3c30c7c9ab2b70c573d1bc325b42b4d maps/English Channel.mp2
+      696807    9dd402e1890b9b1c36f743a5b84e240a maps/Euphoria.mp2
+      1237624   a4d31c119c4d75270f5cbc70a24dbaf0 maps/Flying Scottsman.mp2
+      1619587   b6757438017d5ff169e15e3759e20efd maps/France.mp2
+      1619723   e5c1a5165ee93098ca892fc2238ed6ad maps/Germany.mp2
+      1180528   ed08f69be9f346ae1fbaa5b9488e3177 maps/Hail Sevastia.mp2
+      1749479   1e5761f65094bb6d572db4f6df5966ef maps/Italy- All rails lead to Rome.mp2
+      1293691   8022a5c471c76c9cbb8ca4ddeb5ae717 maps/Japan on the move.mp2
+      1337853   a68cd33ec911ef5830946a587e32264e maps/Korea.map
+      583748    c1858875fb02590ed807bdb011710891 maps/Kua'Apuanii.mp2
+      1641469   8819bbe7c474fabfaec762728e7a76e4 maps/Mediterranean Basin.mp2
+      2135747   68c9518209bd2ea80e75b0c754ba0b9d maps/NYC to LA.mp2
+      3133080   1e11551d70cb260cfe44ee2ce22d0410 maps/North America.map
+      1342666   ad0fcc3b81fdfbc28db41369c7bc13e2 maps/Northeast North America.mp2
+      1616719   40c5d4c62c43c864e792f7ea69850369 maps/Pacific Northwest.mp2
+      1704644   58062e9cbf2cdd0215b4f3bdcfb0baf8 maps/Pennsylvania.map
+      2025118   2ffe79295aade4ccdeecab58508fc017 maps/Scandinavia.mp2
+      2336481   e07d56b5eda12a43a95695c0692e4841 maps/South America.map
+      1536182   7c21833eb7bdaf850bddc6db2f9e13ec maps/Southern USA.map
+      1439169   724edfc545c816acac26be36ef66eed5 maps/The Mediterranean.map
+      1172255   79eff7e77d45f8d3f8dca33e023ab63e maps/The Parniath Bridge.mp2
+      2109010   89edc88ca337587c08b1d5ac942485c7 maps/United States.map
+      1368129   59735d0ed44c8e60faf32709d61b89f2 maps/Viva Mexico!.mp2
+      1060707   6a4990fa4363b2be420673226d359252 maps/Western USA.map
+      1170814   83905315209494f86cf343391864d5a5 maps/Wooden Limbs & Iron Muscles.mp2
+
+  assets on cd:
+    group_members: |
+      2735684   75e12e364e4b53a0f65317ee9f8d0e53 anim/cv01.mjpg
+      2244674   91f68559014105e797cc133e820221b4 anim/cv02.mjpg
+      4179957   f46f9c9bb561cfcfe15ba8ada8e7cbcf anim/cv03.mjpg
+      2983744   6b760b0043108ddeb57b52f3c9710fbe anim/cv04.mjpg
+      4220582   4edc3e635d75ed7384fab81b4fcd6246 anim/cv05.mjpg
+      3806417   78cd0320e420baaa0ba8be28536f1746 anim/cv06.mjpg
+      2239002   f90f994008e2ea63c513cae3bf72636e anim/cv07.mjpg
+      3684143   024da84669306e4ec16adc2227d24c77 anim/cv08.mjpg
+      4453506   5eb6fd3c46da708410d4bc04557d0fe8 anim/cv09.mjpg
+      3009368   4fc1a695b2c34ba03aecffa974e78204 anim/cv10.mjpg
+      3494137   fc17dc5ae825ceed354ec6594d40e345 anim/cv11.mjpg
+      2977989   75cfd6bd42ffb6e45e24b68efdc9dc0f anim/cv12.mjpg
+      4704575   0ecd71fbdb6434430676ad211ca113ee anim/cv13.mjpg
+      3263680   880c1c701801f000c25919bcb2a54af4 anim/cv14.mjpg
+      3309841   5558070cb12b4a5370cba8b944f14636 anim/cv15.mjpg
+      2886479   2d27fe8e34ec32b3648fa6be774adfba anim/cv16.mjpg
+      1938733   f3b9dc876918ffc64b6587b9ff34d4a4 anim/cv17.mjpg
+      3752932   3d2659c1e73fb40b2ef2283ff0516a17 anim/cv18.mjpg
+      2298752   20c4349d4e4ef8b5d359f42d5f229964 anim/cve01.mjpg
+      3138855   0e2386f44982817606f32da3850e2fe6 anim/cve02.mjpg
+      3242135   148cc133b3dca14ffcbefa6bd9c49edc anim/cve03.mjpg
+      3011217   452ce23c540e90d59b28948643604789 anim/cve04.mjpg
+      2436509   46a2065bbde3be14ed9076728ee4c47e anim/cve05.mjpg
+      2333931   b4d740c037b2a1431551597f421f417e anim/cve06.mjpg
+      3314170   36bba6e1b840f7a725396dd680fa4d4b anim/cve07.mjpg
+      3011585   9a169007b6061d030127a450e4b887c9 anim/cve08.mjpg
+      2961940   3a3ea7685982252cad49a3b843451a42 anim/cve09.mjpg
+      3245175   f96dd8547484fe90674fa8b670514bcc anim/cve10.mjpg
+      3412150   12258b115e3cac237c8f7cb0ee00ecb1 anim/cve11.mjpg
+      2304123   635170cd5c8f2fa9deb8b35b9d6f5735 anim/cve12.mjpg
+      3700711   3db32ac11459da2d96301d53195fd8d1 anim/cve13.mjpg
+      2721256   ac4582d6ac3cb1c863988aae62a446f8 anim/cve14.mjpg
+      4217731   1e15820ccae64ea238515523b45c26f2 anim/cve15.mjpg
+      2905326   1276d789abf09bf143aa0ba1a9569f4f anim/cve16.mjpg
+      2689038   69680cc5c89bb93331edc21da538de19 anim/cve17.mjpg
+      2789490   cb073b22f6cd357c8ec5373e0753e650 anim/cve18.mjpg
+      3039202   9d919153d8b3c3e6ff7c1c5b409bdc91 anim/cvewin.mjpg
+      3710976   bad9739122e51396692d1b69c8e7a879 anim/cvwin.mjpg
+      2450      dd5b9a09d7e6f49109ad87f5ec7eae58 icon.bmp
+      354082    ce47bd813b0b8e4942fc96f5e83683f1 maps/#01b&o~1.map
+      1191882   7c3dc0753cebbeb68f4784627b9a7be7 maps/#02han~1.map
+      1092114   76a42dd431b4d28192806cf66a925297 maps/#03bri~1.map
+      1088501   f71294cb351ac5550ad1c48830f5afe6 maps/#04sil~1.map
+      960789    2084ac46fb163896ec4428d7803dea8b maps/#05whi~1.map
+      1610289   3533847476721a4f89624d9ce810ae17 maps/#06cro~1.map
+      1193789   40df9c3c8b46fa2e20532f33387bdd9a maps/#07bir~1.map
+      1634237   7429671c5379a3e52c22d1324750627d maps/#13cro~1.map
+      723649    8200713f07d754239c0b8552a98ba0d0 maps/#14sam~1.map
+      1428783   e4e8474670bb70c3e01bcb255e63400c maps/#16chi~1.map
+      1057218   237944d18a0269319c9df3f77850e05d maps/#17dil~1.map
+      1551340   9b83ad762d9ec360c97dd21943f68ed6 maps/#18cap~1.map
+      1634408   e7ad0ef59eb527b9877409d2e2db3ecc maps/#e01camp.mp2
+      1957006   f4365ec8de91286d8a8e731b5ea0110a maps/#e02camp.mp2
+      2186870   85c255e641b41a0ea6fd37b9ccd4df39 maps/#e03camp.mp2
+      982721    148d5514571d2d92bc92b43837b6a6b9 maps/#e04camp.mp2
+      964807    aff543797d6858cf540e0a478825b622 maps/#e05camp.mp2
+      1809958   0c59b115f5bb497e048795aabfa113a2 maps/#e06camp.mp2
+      1638849   54b85b47724d66e9dec0325d98853de0 maps/#e07camp.mp2
+      1574875   6683d321bbc6ed35f7136584782768cd maps/#e08camp.mp2
+      1277226   1d90c50a261bd93a969c3ae1d7046aa9 maps/#e09camp.mp2
+      1182863   12ca3a8d3e22fd09d2a711ae26043326 maps/#e10camp.mp2
+      1350376   d5ace7d863d77c463cd8c33635b675bb maps/#e11camp.mp2
+      1693943   9138069435049204acf8c8cb3854dadb maps/#e12camp.mp2
+      1168372   84e856906ba1d8f9a115af58bdc26076 maps/#e13camp.mp2
+      1763134   bdaa715153e1165b8e72c7cd6ca4ba7c maps/#e15camp.mp2
+      1666802   6e82d8292784e2db3ce610531fcb5e19 maps/#e16camp.mp2
+      1611049   0629dd393885ec74433b42c0f1fd0eaf maps/#e17camp.mp2
+      1719637   2c1df01cc7e350674c49d771d36fdbdb maps/#e18camp.mp2
+      921654    3fe02c194cadca1773d5648a3b4766bf splash.bmp
+
+  superseded binaries on cd:
+    group_members: |
+      2682544   884f063b31c779422c9b2c643b10564e bin/x86/rt2
+
+  superseded assets on cd:
+    group_members: |
+      1466952   9f7bee2b7a8c5e36987d554942e612b9 maps/#08ori~1.map
+      1236183   d5269356624408e1489114a89dbb7d97 maps/#09kni~1.map
+      1577488   e82a001a19f7c5560b22ff92f923774f maps/#1020t~1.map
+      844998    d91e56a1920e9251aa0d224fa39247d1 maps/#11bre~1.map
+      1630597   bf2a20d0751e2d84364748fcabe44dfd maps/#12whe~1.map
+      1306842   92b4e4674fcf8e1c967a8b5c6217f028 maps/#15whi~1.map
+      1645593   247ebdc75d2d5775caafd0aa420411b3 maps/#e14camp.mp2
+
+  superseded assets in main.tar.gz:
+    group_members: |
+      3028      11358cc70e2f7f0e0aade3cfc813f887 credits2.lng
+      161299    337d356802f9d7ee4f7a0030331eea57 default2.lng
+
+  superseded assets in maps.tar.gz:
+    group_members: |
+      1482247   075ae80ef2066a39a6199dfdd1331c24 maps/Brazil.mp2
+      1560541   7ed6dc660cc1edccb5f84c1076df15bd maps/Seattle Metro.mp2
+
+  documentation in main.tar.gz:
+    group_members: |
+      44002     0d2864ca02e5ace6453d41ff9bb3bd5e Editor.txt
+
+  documentation on cd:
+    group_members: |
+      200589    38a338ab3131b23486283eec655f18ce Manual/Appendix_Strategy_Guide.html
+      34291     f6bef3fa2f27f3872d1ca25b064fe159 Manual/Images_SG/04_01f.jpg
+      42796     94251e54df960732dcda9e29a9e288b4 Manual/Images_SG/05Pennsy.jpg
+      40721     0fec670a17117b0e36af719c1706ed72 Manual/Images_SG/05_01.jpg
+      38839     4ea4bc2c37abbb5e61ac1ee16809a77f Manual/Images_SG/05_02.jpg
+      40877     980229e5d413093d074953725b67556f Manual/Images_SG/05_03.jpg
+      29577     a9b90afc7974387736e56fa2bc5b0fd9 Manual/Images_SG/05_04.jpg
+      28818     7d83020d7e3927058d1aff26f7b58f05 Manual/Images_SG/05_05.jpg
+      46311     ca6f4c899368dd775bb322e3b7f1c248 Manual/Images_SG/05_06.jpg
+      33413     3326822644920e6b0413ca58520e5bf0 Manual/Images_SG/05_07.jpg
+      34015     3265936b24d8fbfd26801ab6881fdb69 Manual/Images_SG/05_08.jpg
+      31695     fb2defb01866bf71233703b92805a8dd Manual/Images_SG/05_09.jpg
+      32017     b16ac914456bf52049985310e517223f Manual/Images_SG/05_10.jpg
+      31341     a317f9b2958c876fdd4f6aa22b17ebd0 Manual/Images_SG/05_11.jpg
+      32563     ba322147254b8c38852140437e6b5107 Manual/Images_SG/05_12.jpg
+      32904     dd9148071d4e473c7fa497e52d807c19 Manual/Images_SG/05_13.jpg
+      32134     b560a659ac12693c758aea7c7a71c396 Manual/Images_SG/05_14.jpg
+      23639     4b9a00340ef9c49485634b1cf579ab55 Manual/Images_SG/05_15.jpg
+      85544     f4526ce314e478d4c44e5f0b019b46e6 Manual/Images_SG/06_01f.jpg
+      85304     242d48235a9102749a37100a6f9aaae3 Manual/Images_SG/06_02f.jpg
+      28028     962a0fb1c4fde9637e84aef7fcc58c32 Manual/Images_SG/06_03f.jpg
+      49030     6b1f6254457a4ecf811c65d23d2c0694 Manual/Images_SG/06_04f.jpg
+      74584     fb8168e2cbbdfeea96275020218ac8e8 Manual/Images_SG/06_05f.jpg
+      50630     4f5fcc80aa0ca912399b93b796e127f4 Manual/Images_SG/06_06f.jpg
+      35099     9fcfc0b788658dcc742a2c8fd4e1f9f8 Manual/Images_SG/06_07f.jpg
+      46297     b9f2af47f8f96f39d7ea40de2e7ddfd0 Manual/Images_SG/06_08f.jpg
+      96172     099f36284bc4277ffc92a7e4f72ff31d Manual/Images_SG/06_09f.jpg
+      67086     2dfd82b919e4b1817e85b93bd617df02 Manual/Images_SG/06_10f.jpg
+      97885     598d1e4c7c1ebd9b92b83f003e6a2598 Manual/Images_SG/06_11f.jpg
+      83748     cb6c3e416452588f51247a39ff05e671 Manual/Images_SG/06_12f.jpg
+      80205     469691aba635f279cd5404ece0ee5774 Manual/Images_SG/06_13f.jpg
+      111122    804241484789006ca9b44d6d802a4c28 Manual/Images_SG/06_14f.jpg
+      34424     cd3fb626802ce309d2f65b6cf0b0d39c Manual/Images_SG/06_15f.jpg
+      63907     532ef9629c1ea6967905a214229e38cf Manual/Images_SG/06_16f.jpg
+      80121     c832ed550542d7a4b804a688c5c79303 Manual/Images_SG/06_17f.jpg
+      111518    db95a86c3dd5f6fdc99f3b55a28497a6 Manual/Images_SG/06_18f.jpg
+      79595     0e678ba9b537576b5a4390c722fcb7b2 Manual/Images_SG/06_Namerica.jpg
+      44495     a8f582d4960b599d38ce3437e7debb68 Manual/Images_SG/07_02f.JPG
+      60630     a0eca2d4052da68b796b7fc3ecf46bd7 Manual/Images_SG/07_04f.JPG
+      55151     4aedcb1203644054e97180a113e24312 Manual/Images_SG/07_05f.JPG
+      58733     5067d7fe4c09cd416d84c771a92ac9ce Manual/Images_SG/07_07f.JPG
+      63138     a0869f1a2921e0d0c09653f5c709a576 Manual/Images_SG/07_08f.JPG
+      40741     32c649e72386a3e47feee4d12bc22aba Manual/Images_SG/07_09f.JPG
+      31320     20837c69fe453df6d68a61baa78b89e6 Manual/Images_SG/07_10f.JPG
+      42206     939c555fcd7743174f681e24a1a8dbc4 Manual/Images_SG/07_11f.JPG
+      19024     5bd5741d91740e3fe97415b4d2b86b32 Manual/Images_SG/C1Focus.jpg
+      27217     ee9c53164c9a224fe24cb9c7aa61a355 Manual/Images_SG/C2_01.jpg
+      32938     4d2b5618b482eb09c0fae1f03ff76971 Manual/Images_SG/C2_02.jpg
+      28139     48a4d6187ce1ea1e2c1e76a5142a9a46 Manual/Images_SG/C2_03.jpg
+      28755     2d5556a9d77c8af953b0fd77279c287a Manual/Images_SG/C2_04.jpg
+      16393     9d72075c738fd05cba79e60913cb2e99 Manual/Images_SG/C3_STATION.jpg
+      30128     9b61c01887808e2c831c0cd561df4f80 Manual/Images_SG/C_01_01.jpg
+      29265     0f0d8a40c30a12074bd3184f580d6e13 Manual/Images_SG/C_01_02.jpg
+      30007     d5bc56cb5fe6795b48dbb8683b96a734 Manual/Images_SG/C_01_03.jpg
+      29626     b606eb24436f8093003fe22e34646609 Manual/Images_SG/C_01_04.jpg
+      65360     7f876fea3f5b998e9379fe4ec9463dca Manual/Images_SG/C_01_05.jpg
+      24656     475a8c17ccdc1ce0535671f9cb8133e7 Manual/Images_SG/C_01_06.jpg
+      24255     5eed591eae8a5f1c30c93786439a4ba7 Manual/Images_SG/C_01_07.jpg
+      25679     8e97b19298ca263566bcdbd8aa33f0f7 Manual/Images_SG/C_01_08.jpg
+      19004     6c2216d534c23d1374d55dbff8425d15 Manual/Images_SG/C_01_09.jpg
+      21422     c88af2d5c1051200e6d355c1218d73cc Manual/Images_SG/David_Deen.JPG
+      21367     6da6742090b896d5c59f65023fa35c8d Manual/Images_SG/Frank_Lutz.JPG
+      21002     e658e763947a1471957f9728ad5d1a09 Manual/Images_SG/Franz_Felsl.JPG
+      3160      421db2d9f450313a188fe3d287ea3082 Manual/Images_SG/Image3.gif
+      22912     7af583682e71c321b2445e56273f9721 Manual/Images_SG/Paul_Mullen.JPG
+      27216     defbfb79ff0e09628c74c996ea26380a Manual/Images_SG/Phil_Steinmeyer.JPG
+      66821     3158f16dd5120626ba7025e5048bbdc6 Manual/Images_SG/Strategyguide.jpg
+      23151     09f8181d95bb128990ab5aac814dfa4c Manual/Images_SG/Todd_Bergantz.JPG
+      17090     32cbef2e36439a8563f985a46a5cab98 Manual/Images_SG/sam.jpg
+      4473      f64773f77009d86f5ea176c26bc399f7 Manual/Imagesm/C101_raise_lower.jpg
+      4155      83f47fd1d6d3412333b79773e13ac82e Manual/Imagesm/C102_paint_terrain.jpg
+      4177      b2d462a2e9db708c32fb674456124fa4 Manual/Imagesm/C103_fill_terrain.jpg
+      4501      cec91c7ed960e607b26c489d3cc3a11f Manual/Imagesm/C104_addtrees.jpg
+      4443      2f81b4e5dbe84bd666569ca2983f5957 Manual/Imagesm/C105_territories.jpg
+      4016      95e74e03e93d338522895f376cb91503 Manual/Imagesm/C106_build_new.jpg
+      11140     2593f920c3f4453f63750ab512ef6c70 Manual/Imagesm/C10Mission3.jpg
+      19024     5bd5741d91740e3fe97415b4d2b86b32 Manual/Imagesm/C1Focus.jpg
+      18518     812fae66ae26f957bcfd11664e78f56b Manual/Imagesm/C201.jpg
+      30115     0742852307d87a7e4c655700ca0be44e Manual/Imagesm/C202a.jpg
+      46921     96e2c93e5ff85d886345b49ddee7403d Manual/Imagesm/C205a.jpg
+      44662     b31f2d152d56056924949a337a701a48 Manual/Imagesm/C206a.jpg
+      43705     410a4530a9003d3159c67eb3021eef94 Manual/Imagesm/C207a.jpg
+      38643     c72a93a3a52175703d3259913d93c7f7 Manual/Imagesm/C208a.jpg
+      38020     f7a3379947a141e10b13558fbd1d7c5a Manual/Imagesm/C209new.jpg
+      41169     c68bef1fba876e35a495562ce2f99402 Manual/Imagesm/C210new.jpg
+      48806     18640a98da22ecda0e7eeaa16b96aef1 Manual/Imagesm/C211a.jpg
+      65360     7f876fea3f5b998e9379fe4ec9463dca Manual/Imagesm/C212a.jpg
+      31858     ba59b6684b9d4410f9b03fa1185d2982 Manual/Imagesm/C213new.jpg
+      21549     122289af5cacac180f5bb82e13004aa2 Manual/Imagesm/C214.jpg
+      21282     7f9a08cd2a2a2222a426e82dae19ba20 Manual/Imagesm/C215.jpg
+      17197     676b91ffa4707dc187320d4d51f4c8c9 Manual/Imagesm/C216.jpg
+      10500     02a849e89ec3827301f8058727f78850 Manual/Imagesm/C2TICKER01.jpg
+      27912     ad4e98ebae28eb9cea8ef7a3319578a5 Manual/Imagesm/C2Workers.jpg
+      26223     b3d9efacfe5ebf4159e6f08f3d27dc18 Manual/Imagesm/C301.jpg
+      33070     437df292ac8d8b10bc1b917ec5941bd2 Manual/Imagesm/C303.jpg
+      33207     a9c7689522ecef4fb2c25115c0e98cfc Manual/Imagesm/C304.jpg
+      32824     c06e966406c8f3494ea679221ad10782 Manual/Imagesm/C305.jpg
+      34924     c42d27e038c92caa05e04b092760a216 Manual/Imagesm/C3Ccamp.jpg
+      20179     47f0ef6f10f023b34cb188627fd0b307 Manual/Imagesm/C3Train.jpg
+      44855     c65d12c3dae3364dd46f253d3f7ea59a Manual/Imagesm/C401.call.jpg
+      42693     596ebdfcd779d906ae19f046b0b32836 Manual/Imagesm/C402.jpg
+      3929      8f35620d4efdd382272be316d6c0567e Manual/Imagesm/C404.jpg
+      4525      31ee87fb2feb2d847a783d627482a55a Manual/Imagesm/C405.jpg
+      4250      1bd284391c81335d8ccb04a4f203e7cf Manual/Imagesm/C406.jpg
+      4483      e739725304356ebbba7692a795d94890 Manual/Imagesm/C407.jpg
+      4540      b33b87e7388f7b64419d80cacd290626 Manual/Imagesm/C408.jpg
+      4583      6ff1b15172575e3b7c6463f8a29af16c Manual/Imagesm/C413.jpg
+      4559      687783324010f4f46f3e1579b3a79062 Manual/Imagesm/C416.jpg
+      23934     2aa3805b7cee263608478de96ee687b6 Manual/Imagesm/C417new.jpg
+      38732     af7f2782e78f72fad3a784006ad8bf36 Manual/Imagesm/C418new.jpg
+      4264      313b6b85a2cf2244cfaee37a8dc6278d Manual/Imagesm/C419.jpg
+      16629     c37e30e69db2a815f0358070a2b27103 Manual/Imagesm/C420.jpg
+      34832     fc9a654afeb87161682abf57369c45a5 Manual/Imagesm/C4JAPAN.jpg
+      19841     6e42ceeb67827a910134de0308cb52d7 Manual/Imagesm/C4TGV.jpg
+      20834     0890033822780471a82f6267cdb008cc Manual/Imagesm/C522.jpg
+      36783     08349bc9d7fe76b7c14094e0e7bd6f3d Manual/Imagesm/C5BoBo.jpg
+      26548     2bec56d2d91e7da45aa2e99814b3d06c Manual/Imagesm/C5Trackside.full.jpg
+      41882     cfcdb46f9e24004d4b50e227d257b3dc Manual/Imagesm/C609.jpg
+      65360     7f876fea3f5b998e9379fe4ec9463dca Manual/Imagesm/C610.jpg
+      54760     ab2c7383c370f35cda289814078fd371 Manual/Imagesm/C612.jpg
+      22368     0cd260691a91a9d5a20f009137ccf45b Manual/Imagesm/C6Station.gif
+      25817     12854dee478137bbc941e0070dd02f15 Manual/Imagesm/C6full.jpg
+      30960     3440d403cc80540760862b2f7950616a Manual/Imagesm/C723.jpg
+      31878     9abf3d91d31c7c2a5b027eea880251d2 Manual/Imagesm/C724.jpg
+      31182     51dd0259aaf82e472c233b5522cf6a8b Manual/Imagesm/C725.jpg
+      23511     cd9d9d87bced4e6009ecaa2cad8f6a31 Manual/Imagesm/C7Teddy.jpg
+      4583      cea2c6c69322fd6ea099efe8e7f06d20 Manual/Imagesm/C813.jpg
+      24137     04280ba4f547c2ab7d9425f11a104941 Manual/Imagesm/C814.jpg
+      16652     d6312a98b65b22e80b9189700cddbb47 Manual/Imagesm/C8STATION.jpg
+      16791     9c73c90efb659dc0e2d44fe3807b97e0 Manual/Imagesm/C901.jpg
+      31069     818d52da471d90b5cbb170bcad85f204 Manual/Imagesm/C9FAMOUS.jpg
+      30604     01b1eab95259a1a5da9746a4b6dee192 Manual/Imagesm/C9_01.jpg
+      38145     4768dade14760a4100b57470b75b4533 Manual/Imagesm/C9_03.call.jpg
+      38802     6a607b3f82b8e4778e33db302883aeee Manual/Imagesm/C9_13.jpg
+      23699     cb7643c9ab24121a0cf8e48e7ac708b4 Manual/Imagesm/Image1.gif
+      12617     ca0aee364f4e97690104eb92ff8cb7fb Manual/Imagesm/Image2.gif
+      315437    bc1a2e6c6cecbd595c9bb8433a35d712 Manual/Imagesm/Production2.jpg
+      304246    b80bede8f98ec2cc24c74d93e47c46e7 Manual/Imagesm/RS.jpg
+      147449    706fc90c63be0f2f57f7297d31da1b17 Manual/Imagesm/RS2.jpg
+      36116     7d7219cb3e77a6aaa58d9468ba7bfced Manual/Imagesm/RT2Manual.jpg
+      22724     0d73f61f86ffbf54d2033cced1721a2c Manual/Imagesm/RT2ManualOnly.jpg
+      25112     6249db63658fa97dde097b3c00baae20 Manual/Imagesm/SCBridge4.jpg
+      446194    80521f8fbdf4af0f280e0a35e7fa19de Manual/Imagesm/SCChart.JPG
+      42370     de946036f0883df1ee2d31e2ccaa933a Manual/Imagesm/SCGeocore.jpg
+      42776     7af23a0fc927a0f2c8c4eb8cf6ff95fb Manual/Imagesm/SCMain.jpg
+      60444     3cb6ad883c0a46bb27e11ba6a525ebb1 Manual/Imagesm/SCManual.JPG
+      23703     6edbb7a6e7a3006526e77d75feddc2c4 Manual/Imagesm/SCTracklaying.jpg
+      14432     8f05837a7ba598513bc579d8dd37cd70 Manual/Imagesm/SCdepoting.jpg
+      31839     9b3d87ae2367302f77dc0e7cc46d4da0 Manual/Imagesm/SCtownhouse.jpg
+      258620    b88a2800cc0e28cd2892ea44cc70194b Manual/Manual.html
+      483361    a13ca08ff711046d8c32166b594bf8e8 Manual/Strategy_Guide.html
+      8892      2869d0577bb9fb46dc3d99d65d7c782a README
+
+
+sha1sums: |
+  1de8871ceb23165347ed173155a0d60874fcaf0b rt2-1.54c-unified-x86.run
+  a7866c1f5d57ba1f2e0a27381d776e8f0481b5da README.txt?154c
+  9820f51f4ff909ba85ea60f52c575b047bc44ace credits2.lng.0
+  fec76a85b9496d8d1caaec64b600309bf3494608 default2.lng.0
+  84f5e516b226677351bd5b72d6b983f738e8becb maps/#08ori~1.map?gzip
+  0d33928876332e1db9923345b567976595df0a25 maps/#09kni~1.map?gzip
+  848c917ea4d168c7e35e9b8496bcb0a0a56e585c maps/#1020t~1.map?gzip
+  24a1a9642c6a1ca9660868da28543cc2337a5a64 maps/#11bre~1.map?gzip
+  bf8997c5d458f8cbe120d46c4c464c9469032781 maps/#12whe~1.map?gzip
+  c6af53f2adc86d805d6c3b87e9e79d262ff5364d maps/#15whi~1.map?gzip
+  aa1dc9f39f80c35f3d490026ea6e50170edfade5 maps/#e14camp.mp2?gzip
+  945916435aa3b887e102ac1d69e5618cf4cd6a58 maps/Brazil.mp2.0
+  5b1a5b5df5ef6cc810b5b8220fdd2fd0ed95a38e maps/Seattle Metro.mp2.0
+  8e598bdde980d7acd9f794722276dcd9517e1670 rt2.0
+  36d4a3af54b74911ba4f6683efb430cf126332fc rt2.dynamic.0
+  4be822b0cc282618606826c883ed2c16b64f8ef1 Manual/Appendix_Strategy_Guide.html
+  9e57cb47c84d6a5ec77dc438a0797106ce5cd8a1 Manual/Images_SG/04_01f.jpg
+  1f3454da076e8ade698d514283a9b927190cf18a Manual/Images_SG/05Pennsy.jpg
+  ab6f46c4f2cea624c29808f861d63d65ef6e43f7 Manual/Images_SG/05_01.jpg
+  61a32cf553dbd64cd27b6f1265740a3006f29d0b Manual/Images_SG/05_02.jpg
+  0e42474b68f146c1c33d4d01118b16727b66ef50 Manual/Images_SG/05_03.jpg
+  62568aa2f64f8dd1f41cab0d8df5e33f8011a7e3 Manual/Images_SG/05_04.jpg
+  99dbb6f52738e0c7d60efd681e7cffa8a6001c88 Manual/Images_SG/05_05.jpg
+  c1005895ffac193b74b378c93d611b26f9129ff0 Manual/Images_SG/05_06.jpg
+  0224bd16b6cbfd2443f0d6504b9a2f76b7c778b2 Manual/Images_SG/05_07.jpg
+  bd14f17f4b48732176bf17bc77d5ad8bca5fe068 Manual/Images_SG/05_08.jpg
+  8302bf1b6460ff02a0660b9bd48c4ca2bc8af9f6 Manual/Images_SG/05_09.jpg
+  456dac61dec79687df7d946808b5b9c43ae4da70 Manual/Images_SG/05_10.jpg
+  ac2ce1d00082fb186431fec35947fa5e240e26dc Manual/Images_SG/05_11.jpg
+  3b2ebf67ea2a8ad7d623f77d47db950c3c784011 Manual/Images_SG/05_12.jpg
+  9a7bb2f861d13bc90f48acc0919e34d0039d923c Manual/Images_SG/05_13.jpg
+  4ee51d8c4d4f1a175c5e8ab178ee8fb188dfef7a Manual/Images_SG/05_14.jpg
+  9914b2265dfe6fde86e67a1f5da8890e4cac8545 Manual/Images_SG/05_15.jpg
+  7c267682b012a518ca632bb9fd1ab0754c82fc0b Manual/Images_SG/06_01f.jpg
+  0dc1c0105599973e2d2396ce339e876b7a1c6ad7 Manual/Images_SG/06_02f.jpg
+  03adaff2c09e5cd11fed0717a6b55ca27c68ca4b Manual/Images_SG/06_03f.jpg
+  89ef7c386970cfeb692c7965d83e1a2970a064c0 Manual/Images_SG/06_04f.jpg
+  dca9ee60c6a6a0bd79483d441ae88b8dc44abe8b Manual/Images_SG/06_05f.jpg
+  29d7c45a817c6803e48c9030248733e9f5e77881 Manual/Images_SG/06_06f.jpg
+  e09b3b2678b94c5e14b2f1a4f7524404c2b3476a Manual/Images_SG/06_07f.jpg
+  fd656e748135da7e37e334ae76699b077fa5250e Manual/Images_SG/06_08f.jpg
+  434ccae5bb0d5791f4bef392275a128d39bdbd49 Manual/Images_SG/06_09f.jpg
+  f3d3db9d16b0533038ca3212e40932b8e7c0ce8d Manual/Images_SG/06_10f.jpg
+  c82a27dc94a38a3ad1f21ece570a4817a6649d91 Manual/Images_SG/06_11f.jpg
+  dfc054662ee840bf48f2b5d07426a0012d365f74 Manual/Images_SG/06_12f.jpg
+  851272cfb16c575432a1a67410c01ed1bb95635a Manual/Images_SG/06_13f.jpg
+  3662c039e3f215793cdd58a265051a6d6c462b18 Manual/Images_SG/06_14f.jpg
+  63635821d24f586650f8bad904e78732b99ec669 Manual/Images_SG/06_15f.jpg
+  b2920c7e860b54034ed8d37ff49293b3669015f0 Manual/Images_SG/06_16f.jpg
+  91844313664480a02166bb5d18c02660b61c47ee Manual/Images_SG/06_17f.jpg
+  33c2d4681e71278e39b985b815e76102b21a4730 Manual/Images_SG/06_18f.jpg
+  05945fe67b3d7861de8723481da6461b70c1cbb0 Manual/Images_SG/06_Namerica.jpg
+  cdbbc7952ee61427498d85249c920f1166dba9d1 Manual/Images_SG/07_02f.JPG
+  f8f9ee59875acbcdfad60e9b5ab8129a1bed7fbb Manual/Images_SG/07_04f.JPG
+  3c9bc928ee387e52b23520e70de331ceadd1a16b Manual/Images_SG/07_05f.JPG
+  a5376930f909f54fd735bcf0eae667e62825628b Manual/Images_SG/07_07f.JPG
+  a0f07894fc941a855030622cfa9b66bf9fe09a5a Manual/Images_SG/07_08f.JPG
+  0a3d467164fcde2c7a30690477bdc91063b8a8e6 Manual/Images_SG/07_09f.JPG
+  9b37c825aacd210977edcd98a372667a38ca30d3 Manual/Images_SG/07_10f.JPG
+  e1c921612c51e387cbe8d19be146c5028e7f5665 Manual/Images_SG/07_11f.JPG
+  72b648e5a3c5e6dfe98993a839787013207db60a Manual/Images_SG/C1Focus.jpg
+  41c48caf2c654663a1d7c5e96120d937b0929f4a Manual/Images_SG/C2_01.jpg
+  9730260afcc2f30629eb6d456eb937fce869f1f4 Manual/Images_SG/C2_02.jpg
+  0363cf7e06ff2606ea6fb441ac06f98d5ee4f43d Manual/Images_SG/C2_03.jpg
+  ea8e46677f882372e860067ad0a8f54c51573d04 Manual/Images_SG/C2_04.jpg
+  4bb853b1150b58404bcd8920999f88cfac09c6b4 Manual/Images_SG/C3_STATION.jpg
+  8ecb00a562c9d0b69e054188ab0084bddc31d588 Manual/Images_SG/C_01_01.jpg
+  a509de717a40021341d92470fc5ff3409f5fd9b2 Manual/Images_SG/C_01_02.jpg
+  77547555e03d67137a0ba245a40e858e5d90e875 Manual/Images_SG/C_01_03.jpg
+  ed34537a08c2d7c18a88d866a7cb1ef8bfec9b63 Manual/Images_SG/C_01_04.jpg
+  a49bd105b8aba8fc561027032249b19ef281badb Manual/Images_SG/C_01_05.jpg
+  47351158bcda08aa30ca2fe93e0b56cf710e00c4 Manual/Images_SG/C_01_06.jpg
+  52499a69b52a1165c8585bb2b0350a068d1225fd Manual/Images_SG/C_01_07.jpg
+  d8ddb896b45625015c47276c54270f965d41ae9a Manual/Images_SG/C_01_08.jpg
+  4eab30b92daa60f8a0c5b6ca6088caf920a39134 Manual/Images_SG/C_01_09.jpg
+  d9b600b3e28692cf5b24401c198ab8763092f11f Manual/Images_SG/David_Deen.JPG
+  85b557eea99b9df072a070d79da50095aee1c083 Manual/Images_SG/Frank_Lutz.JPG
+  982416ada5659d2a61e2ec2d19875d7c3411ccac Manual/Images_SG/Franz_Felsl.JPG
+  0ba72ab94eaafaf129ff4f2aa79c50fbd4f18915 Manual/Images_SG/Image3.gif
+  541fda918af495f2b1d309322d4c47c6571dee0f Manual/Images_SG/Paul_Mullen.JPG
+  edc831e0a4cb88812c6bb175f63e78e14a4b259d Manual/Images_SG/Phil_Steinmeyer.JPG
+  ba681c235de77fa1152a35120f685381d5cc7dc9 Manual/Images_SG/Strategyguide.jpg
+  cfd71b04c9a21b0d5cc31652a7ed164287f2b91e Manual/Images_SG/Todd_Bergantz.JPG
+  8d60ea535a8b66f5e33ba29b004e09c63caa86e1 Manual/Images_SG/sam.jpg
+  add086101553c898531e7e38eca70b82245fa021 Manual/Imagesm/C101_raise_lower.jpg
+  e404b47bca74def46001a05863d5e98ff01a2178 Manual/Imagesm/C102_paint_terrain.jpg
+  6a216048dc0edbd35d506ba41ba54d5d72987f04 Manual/Imagesm/C103_fill_terrain.jpg
+  c9b85e2307db1f8436f1ab91d31f2306400fb8a7 Manual/Imagesm/C104_addtrees.jpg
+  6798528722d5f0afb72aef83168fb2bf5b05c682 Manual/Imagesm/C105_territories.jpg
+  4ffe97ffafd2c3e6fda58299c58d210d02946fb3 Manual/Imagesm/C106_build_new.jpg
+  3cd7986ef3b0c56465c543ad1dc8f878331cd018 Manual/Imagesm/C10Mission3.jpg
+  72b648e5a3c5e6dfe98993a839787013207db60a Manual/Imagesm/C1Focus.jpg
+  342ab0639d85c56a1dce33a26a2b8bebbda65ab7 Manual/Imagesm/C201.jpg
+  85371de71d62984ca2ad455e75101ed2a734e3eb Manual/Imagesm/C202a.jpg
+  5d107178467e465f5513061bf59050cd100261ef Manual/Imagesm/C205a.jpg
+  7b83357d5c8f69e8a2da70153018231bfb30bc27 Manual/Imagesm/C206a.jpg
+  3dfc212652af5240d061b158c33f0e6e841a2df7 Manual/Imagesm/C207a.jpg
+  a3bc2bb92e2bff06a66c5dbbb16e4be31f661618 Manual/Imagesm/C208a.jpg
+  2a5f0c04749d1f9443acae456d660838619eb719 Manual/Imagesm/C209new.jpg
+  4b45e8aba415cd5d1c4fab1e590cc9daa1908754 Manual/Imagesm/C210new.jpg
+  dc36fa92e0bdac3844c38b76c145b275b5d60a31 Manual/Imagesm/C211a.jpg
+  a49bd105b8aba8fc561027032249b19ef281badb Manual/Imagesm/C212a.jpg
+  1b5f5611e94caced8f91a0dec2d625ad5f43b15c Manual/Imagesm/C213new.jpg
+  340704a3f8ce7e53bfcdc461a462f403eae21a91 Manual/Imagesm/C214.jpg
+  9d781cbae3e765d8129d890f140ea0bb383379bf Manual/Imagesm/C215.jpg
+  58efc272f1cc878f0133c48b4d8f41ccf22e5612 Manual/Imagesm/C216.jpg
+  0573b84ec46147146c4f1ded0c801d6e007a91f5 Manual/Imagesm/C2TICKER01.jpg
+  f809350a175bf9a477495bc7e3cc08f41c004d06 Manual/Imagesm/C2Workers.jpg
+  aeb54688fdf8e4efdd73b76dba601ecf59825f5c Manual/Imagesm/C301.jpg
+  08f86fafc811ea713c4661585e798fc15f01f667 Manual/Imagesm/C303.jpg
+  2d7b43d30555e1025717304df1b04033d19dd250 Manual/Imagesm/C304.jpg
+  4c9a941b3d96f41e86493b360552e3db026c8437 Manual/Imagesm/C305.jpg
+  045945f83a5bc052b350237a16a0c3e35a812d0d Manual/Imagesm/C3Ccamp.jpg
+  acbb8ecbb8cde853132b251fd30afb597ae31faa Manual/Imagesm/C3Train.jpg
+  53646aca2830fadc16ece224bb402607f581e11e Manual/Imagesm/C401.call.jpg
+  f61db7dc36e64e20d10d5da46ae1a8ddb7014330 Manual/Imagesm/C402.jpg
+  ef9179098a4e597e731d0322928b3ba09f63486a Manual/Imagesm/C404.jpg
+  99a20794ccb9fea64f8843960e5b8095c0448c4c Manual/Imagesm/C405.jpg
+  4775a02e6fcf4bab85d555e1aca4ad2d12a141c9 Manual/Imagesm/C406.jpg
+  874ecd1e5a854ad95d7ba05a251073616e9c86e3 Manual/Imagesm/C407.jpg
+  c6d86e9feb3c36a97f34956949ba8411ae0c07af Manual/Imagesm/C408.jpg
+  347048ce41415a092db2fdac6de0d58cad5623e0 Manual/Imagesm/C413.jpg
+  4d135cb0cf675447ec08a1b3c9208830732f5d2c Manual/Imagesm/C416.jpg
+  801e0829d40fba29d3e5b60266f510825d8b53ff Manual/Imagesm/C417new.jpg
+  647b9d07f84354b28833082cbd1d40906cb5ea6a Manual/Imagesm/C418new.jpg
+  abf8f6a4f5517358425789c0b5c729264abea142 Manual/Imagesm/C419.jpg
+  aa5e29296e6f13f313f382ed3ca31fbe435bdfc0 Manual/Imagesm/C420.jpg
+  621ad5ba169e2fcf68f33519e9ed1d8e0cb96368 Manual/Imagesm/C4JAPAN.jpg
+  2f6b0a40c5ccca36056eb73c76b0c770bf45cf0d Manual/Imagesm/C4TGV.jpg
+  3ef9a48146ec807b15ac5d6c3455a263fbee7f0f Manual/Imagesm/C522.jpg
+  99cdec485f6bba8809f0bb6ecd98f183f34cec8d Manual/Imagesm/C5BoBo.jpg
+  6b252c8db931a904b319a32bd4c82ebaff515655 Manual/Imagesm/C5Trackside.full.jpg
+  8e85d4d72eccc79ff6e3fa7b127ee6c8621ca4a9 Manual/Imagesm/C609.jpg
+  a49bd105b8aba8fc561027032249b19ef281badb Manual/Imagesm/C610.jpg
+  e2177bb200cad1859dce8879735fdf9c3abe3673 Manual/Imagesm/C612.jpg
+  15934da1fffe31173d69810778a4e1d85e4055c2 Manual/Imagesm/C6Station.gif
+  aba000f17d09b97eddd67ec3a319af2016bf0baa Manual/Imagesm/C6full.jpg
+  afb0c1009bb6cb10214f1ae489d198389ac0e9d7 Manual/Imagesm/C723.jpg
+  fd3442fd520a95d6a4d3bfe82ce642f82e71e5a6 Manual/Imagesm/C724.jpg
+  685325a8a1b45315741d4cb3997d6f23b10f4717 Manual/Imagesm/C725.jpg
+  d95116082bc60637e05a905a8ba1b51709a7d1a2 Manual/Imagesm/C7Teddy.jpg
+  9b1c70e6cc6cc986333d41170a69d2ba95e8dd89 Manual/Imagesm/C813.jpg
+  913be2d846beb401b64df294372e25f41ca37ca1 Manual/Imagesm/C814.jpg
+  acf86166bba019d6897783cefe7619a4737c6355 Manual/Imagesm/C8STATION.jpg
+  a803fa2d500914fcd30093f656969c95c0fd975e Manual/Imagesm/C901.jpg
+  c3c5861549cc6c9a40a538e033fe6d80127560c9 Manual/Imagesm/C9FAMOUS.jpg
+  c831e5ad121c3baea01360965ff6739bb22dab43 Manual/Imagesm/C9_01.jpg
+  d47822f1c87ea03adc357c996209188d3ffe3e24 Manual/Imagesm/C9_03.call.jpg
+  02254b274349458ce368c8c7314aca80f39f2e98 Manual/Imagesm/C9_13.jpg
+  9f29b264c2b4a39c219009fa6369adec5ede1d56 Manual/Imagesm/Image1.gif
+  c5f0fceebc3c67bb72917fec5e9beb0f5898ed77 Manual/Imagesm/Image2.gif
+  f9ada790bf264d7ad9024d5d63a405466e1f9b13 Manual/Imagesm/Production2.jpg
+  c95fa27d334a3ae385062418a43f0055068a869a Manual/Imagesm/RS.jpg
+  0178e8f45f8be29b35f6da2d13ea575e51de9998 Manual/Imagesm/RS2.jpg
+  40bdc532fe5a1c85ee13b2ff9084d739e0b742d5 Manual/Imagesm/RT2Manual.jpg
+  0efd43380bfac8996d0c6193c9be2e18ee0bf5b6 Manual/Imagesm/RT2ManualOnly.jpg
+  c0716a3f9e811255ddf3a1f4476a7d1687a14a40 Manual/Imagesm/SCBridge4.jpg
+  92f14fac81437e26de6aef5f8f033dcc4444e0ab Manual/Imagesm/SCChart.JPG
+  f647331f42d76f527bd0d74640923f0f9cfe61ca Manual/Imagesm/SCGeocore.jpg
+  90cac138a95d871e6cf2ecc0dfc0513dbb0f04b2 Manual/Imagesm/SCMain.jpg
+  a8d370448265e6e8613926ecf3552535b9536ea5 Manual/Imagesm/SCManual.JPG
+  fe28584d1125acaac233eb885992052d02f0896a Manual/Imagesm/SCTracklaying.jpg
+  af7fa9d3a92e01deda8e826170782c5317dba2e9 Manual/Imagesm/SCdepoting.jpg
+  1c0329397b894137fc71d27eb1ca2ba504156d3b Manual/Imagesm/SCtownhouse.jpg
+  d462f77b6906a1d1435c0c774e80501124941dff Manual/Manual.html
+  d820c09c6be7250b274d5bdcb5af06d98cd446ea Manual/Strategy_Guide.html
+  072232570721ef711419d37e6986627cec7ba83c Editor.txt
+  192819bf305689fb2419d325506ed5219ac398b8 README
+  32a050558331ea1d702fbe39e34e8d009789c237 anim/br_01.mjpg
+  3c47e512d45f68407e225a7ce520bfd0a4834151 anim/br_02.mjpg
+  24d6a56b4daf3c4c00fb7556865f7c8ace1f1c94 anim/br_03.mjpg
+  d1c5b3e1c9a5539d538f18c34df9406a1e574000 anim/br_04.mjpg
+  d2b7e5e88e5a2aec3f0dd0aadc115599ba0f1dab anim/br_05.mjpg
+  7a379a2a3b1f9143c6755cec3ce3445a0e39e732 anim/br_06.mjpg
+  6192520adcf2849cd8add2fef9218c519eb2a245 anim/br_07.mjpg
+  ce3b6ce3b1d8711f886ed482387471b5ff1bbd47 anim/br_08.mjpg
+  d803869d60578987fe78d5232946cacc5cc1a99c anim/br_09.mjpg
+  f3fdfc4cab54d88a5d185c662131a65743b6be33 anim/ca01.mjpg
+  8b3254d97c35aa6841a3ad65d9ef358fac7eb93d anim/ca02.mjpg
+  d3e046c4ec9b46d33195c1de930bc510fcbfa541 anim/ca03.mjpg
+  6d4dffd78e606d6edcf7981b579646f8867d619d anim/ca04.mjpg
+  4e9e3ff187fb98a043e3bfd7fbf392c7a4e010e5 anim/ca05.mjpg
+  a24dfe655f84438e8965e72c970a45b36eef71b2 anim/ca06.mjpg
+  836071087cddc4a650602f1d05865f4185aaf2c3 anim/ca07.mjpg
+  6f09ef5906e1673948465d2f2d22abadc1e75220 anim/ca08.mjpg
+  6af24320dae018a3f48c53bfdc0ebeece6be2764 anim/ca09.mjpg
+  b0456cf0f867d538ef729f7a7f1d5087a05b9616 anim/ca10.mjpg
+  ce1b949b847ea1320ac094e3c227449515b6b7ee anim/ca11.mjpg
+  4fde1df1265162431e1170cd3760041e28f22cf1 anim/ca12.mjpg
+  5fde088a7f25a7cbbe132b63054c73799c0b0528 anim/ca13.mjpg
+  0f6bde842eac4be4829ec35dfae5db934d03d7a1 anim/ca14.mjpg
+  37c8e8c31baf5d106c76d7c13188e38f7fbe6f05 anim/ca15.mjpg
+  5c295e6ae09b17f0a6e3a156f522efb3202d0ae7 anim/ca16.mjpg
+  503a6d6b0242ee8f726b6924774635801797ab33 anim/ca17.mjpg
+  b452b88ae1209372845698bc89c431e95f3212aa anim/ca18.mjpg
+  b102ea44ef5b48827c8585c82b068ad8ae8dbb38 anim/cabrok01.mjpg
+  3652308f729f26e375b94012363fe294307b2756 anim/cabrok02.mjpg
+  c5552a18309487353a37ba69a2b720ee9840bb20 anim/cabrok03.mjpg
+  ff8b122d8eb68038152d645ea8b43c404bb571ba anim/cabrok04.mjpg
+  945dcd38da3c3a0ed6fa5c2d7444288de89deea7 anim/cabrok05.mjpg
+  976d48a3f7f2436a42d41e201b8f83bb0d962978 anim/cabrok06.mjpg
+  be8c6f0b90a5d1f2311e23b43d3bb2f2fe07c5d0 anim/cae01.mjpg
+  891bf4492c364e54596571808d9069474b8c6e61 anim/cae02.mjpg
+  3b0b46b94a8fa1d9958949483bd55b160f863f94 anim/cae03.mjpg
+  ba38aa4d802be3f47a9940f40fad99ca2c4374b2 anim/cae04.mjpg
+  44ae8db8bc25cc08f143d6487ec47e8b6d6a7287 anim/cae05.mjpg
+  423dea903ecba7a953e7f8e141db45633afc0d99 anim/cae06.mjpg
+  77c39c107bf884832e9a32320a32e32718b67e94 anim/cae07.mjpg
+  fcbc5b8a89758199712d4c69a3329ad78bed5064 anim/cae08.mjpg
+  5a9c7673c16efe204d820bacaf8c4984a820f1c0 anim/cae09.mjpg
+  46f02eb4f653a5c9d4675adbd48db7bd61d81d20 anim/cae10.mjpg
+  d1182d1115197538ff2d09d872108b85d4431473 anim/cae11.mjpg
+  115ee878cfb163e3d90c74804673930b13dc02b4 anim/cae12.mjpg
+  7e9f6cc7c08f1996078b11c4715172ec0553f71e anim/cae13.mjpg
+  0ca0e9c4df93fe4729bfc53831c350185f356ca8 anim/cae14.mjpg
+  b6c8cc6f71ac5ee81682c17d5d80cf014a12ede8 anim/cae15.mjpg
+  21210e0162110a67bd78a7ef3031bf90f6fa1591 anim/cae16.mjpg
+  298154c94236a706d80c2132867af1df52814194 anim/cae17.mjpg
+  4ecac0f9e167aeb7d3afc8c369d25239b9976dd0 anim/cae18.mjpg
+  44ba3cc6e71a79cafa0c2d7f3a944a5c8ac25b88 anim/caepopto.mjpg
+  41e5793d79bd83eccc8608e87bc2cebf24b3953c anim/cagetst2.mjpg
+  9c5ef718c625cc5894124bb4f6f0b948adbf41a9 anim/calookle.mjpg
+  9c9e0c6dfb41d4453dfc14348eb9024786987582 anim/calookri.mjpg
+  9ac93e8dd1148d8d452db761e4f5bc75bae34859 anim/caloss_1.mjpg
+  ae2d655fcbbcd39d854684cd6e6f686e857cc4db anim/caloss_2.mjpg
+  b31b3620b1cd6ef400747b272a5d63e42c23c8a2 anim/casnorea.mjpg
+  943efdc14db8c3083bef1dcd66b5bf56b18a70ec anim/casnores.mjpg
+  394de472c7a3a0066752114c208a180c9926bcbd anim/cawait1.mjpg
+  d0ff8a6b631bdc385a5eda1b872f30e54fe577e0 anim/cawait2.mjpg
+  ac4e2c1326d19d5b460a3a401e4351384fdcff0b anim/cawait3.mjpg
+  a93e8caacacd793ab27720be1bcc58b6db291960 anim/cawait4.mjpg
+  092061c11ebe4f403033f2a0d4717d02611f0f2b anim/cv01.mjpg
+  353cb7e9444cc22c561782bd94c4b5e0b1974bbb anim/cv02.mjpg
+  618efead59057ffe6bc2aef7b8586cac8702e131 anim/cv03.mjpg
+  c5c86a7e346b38b8727ae569e2c8288b812f525f anim/cv04.mjpg
+  7fbd36b93bdc5fc196357aa6033eb96df9a966dc anim/cv05.mjpg
+  ceb9bd866de8b69218620471a0186f200b221350 anim/cv06.mjpg
+  fb7ea5e1d8ddbfb3ce3159a4087264934844fc0b anim/cv07.mjpg
+  42429fa33f37bf2ce14876d542e1a2157ef00b3a anim/cv08.mjpg
+  125d31efeb47c9deff236249fea021bfdc0385a2 anim/cv09.mjpg
+  d151faffccf9d1e0054f43f7769d40cd6496aeec anim/cv10.mjpg
+  3554fef0f0871bdf6513f454c0d73cbaa973b88d anim/cv11.mjpg
+  2525ccaf292c72f5d0a9914b8222b4f24608fe97 anim/cv12.mjpg
+  ba0592d1108d6c79546ac436e13d644b300688bf anim/cv13.mjpg
+  6c1504b4152e3de996ad561ef27b231101e0ea5a anim/cv14.mjpg
+  2f32136bcf4a9cf9261df31b0771baa28f1c6e60 anim/cv15.mjpg
+  16472a5ecf1e0d1b5721ec2ecedfa3c002a4ad56 anim/cv16.mjpg
+  e3c12db4cc11e96a48a655990b21893ce79a302a anim/cv17.mjpg
+  bde7175b3bfb3fb0f34d6df3de0c0797693a8b51 anim/cv18.mjpg
+  ee648a7bbe0a2bbaf613d2c2ccf4c0b879690cff anim/cve01.mjpg
+  2f2f484d5aa1dd62e695a2953ce357b792d47a55 anim/cve02.mjpg
+  1bce60216c7c84d6b955b77b83d25ec5bd03f4ad anim/cve03.mjpg
+  f4f2ee50dde3dfaf6b10abf929ebbfab9359a8b1 anim/cve04.mjpg
+  97fafd939308cbab663b80b33401f199b443558f anim/cve05.mjpg
+  9dab301154f00409665cc14705907355e25b9524 anim/cve06.mjpg
+  98d90a3121d8e7da10ccf7a0732a73baec252c56 anim/cve07.mjpg
+  0322a45a88879ed80931755c61631eefe88d85b0 anim/cve08.mjpg
+  1ba9520135e59d7f7196a2563597c5f6162c2a95 anim/cve09.mjpg
+  2c1ea527625be5ea33affd8b93f83e3276fb6bf6 anim/cve10.mjpg
+  539112c0e6fc4b901b4889958e09c6fc71533cc3 anim/cve11.mjpg
+  ffbd4770b4d47173af7c7f22363ef5ab516e3d88 anim/cve12.mjpg
+  a57df52ce120fc60928602e0e08161d916edfde6 anim/cve13.mjpg
+  88642d2623e2579bfc543f91a71b6481775bc026 anim/cve14.mjpg
+  0c8070989e953518cc3af09046c58356dbef2146 anim/cve15.mjpg
+  a80f92deef9146383bfd1030045ba5d799149719 anim/cve16.mjpg
+  11d6360031d6c87209b36b769e137eb470170db2 anim/cve17.mjpg
+  db5e90ddd8f389acf3451cf3d11828eca37a129d anim/cve18.mjpg
+  f87cb5bcc450ac3e27cb4a54ba21854ef221b64d anim/cvewin.mjpg
+  43893567118252782132748c306fddc62b3a155e anim/cvwin.mjpg
+  edb26a3147a84c3e644fa7c5dcdbcd12331952bd anim/intro_01.mjpg
+  3e4f833769c871008252fef0abdcf59ff10bb2ea anim/scenlose.mjpg
+  e66a89b88b289072412826075152280aacf22718 anim/scenwin.mjpg
+  74553378367144cadc491da7bf6963a06ccebe00 data/rt2.pk2
+  3bbc13d8f3c8a1f0488db781750c3d1f62ed0ae6 games/Tutorial.gm2
+  4ae439b007c32e5bc4a5f50d844452f672d4a409 maps/#01b&o~1.map
+  3069faae0ce57f792e4928592aa9e125ded361bc maps/#02han~1.map
+  cac4248380c918b7fc922e55bb23837789116063 maps/#03bri~1.map
+  4c4dc95259dc2f25a296fd0dcfa3b6909544299e maps/#04sil~1.map
+  318b0cf01ba9d036b8c901c622d1f2c9b3269c92 maps/#05whi~1.map
+  873a8f6078657ad966c967c0bde59369365c8db9 maps/#06cro~1.map
+  9ce301cb1b78024ecfdd4700dc6de2b8e3d43daf maps/#07bir~1.map
+  2e16774219b2681537f16ca91cf22d9822cc8e14 maps/#08ori~1.map
+  b6d4c80e8069ac4c1b4683485c0d5dd8303faf1d maps/#08ori~1.map?154c
+  4ec219d1f72079b6a4d64974b0ec614242ba22ba maps/#09kni~1.map
+  6c5663f9d72e2ff51f4c0eac0c9a2e42bfee5928 maps/#09kni~1.map?154c
+  9f57cf36b1f250da4b78071e8cad518a2ada9fc7 maps/#1020t~1.map
+  472bd30ce365104cbace8074a8007e9eee0a1560 maps/#1020t~1.map?154c
+  71c3438338cbeb927dd287491ec4f31cfdff9ca6 maps/#11bre~1.map
+  07eb5bdf97a03c741cbddccfef09fb0aa42d56fb maps/#11bre~1.map?154c
+  6273813aa19268b5718d8a3d38828ba1b70e6192 maps/#12whe~1.map
+  17795359bee6d4da8b96237e91aa0ca954b54d8e maps/#12whe~1.map?154c
+  b29d2c34ad39b47818fed0a40236cda5176dedfb maps/#13cro~1.map
+  5322398814c42bb5765caf4a9262cd8e4db21fe0 maps/#14sam~1.map
+  72a4e3da6a2ae11e5265d2595b78c30cecb7a3b3 maps/#15whi~1.map
+  75119aa33403b4e7f379d1e6d96add5b9db107d8 maps/#15whi~1.map?154c
+  0115e941501534cbe0cf494b7e07aef3528e2709 maps/#16chi~1.map
+  08b3ef281e93e350a04fc3c69c29da4dc7d09490 maps/#17dil~1.map
+  cfae34dd83ffa013c0d71116e39660cb8b568f9e maps/#18cap~1.map
+  f6c3a08ae97547cbcbde78f6d7b12d8a8bea58ce maps/#e01camp.mp2
+  ca36a362c6d5cba10def10113698865b47fa5ec2 maps/#e02camp.mp2
+  6e0bfedadb7b7ce19590a77aec1017e74c8be3f7 maps/#e03camp.mp2
+  02ba33a71b7df656291eb7f922f541d551461c3e maps/#e04camp.mp2
+  9916ffba56d86393be0b405ebdd118c5c4b2478f maps/#e05camp.mp2
+  fb1c80938c71aac387a7cbac8d18c69762f79eff maps/#e06camp.mp2
+  0881a83ded40722114c33d04e0d4bee1841dfce6 maps/#e07camp.mp2
+  8e6632fb72ac6ebbb4aeb5c2df59523c1f6540bf maps/#e08camp.mp2
+  04a6f478d74550ded6e956556d20ae6277019010 maps/#e09camp.mp2
+  6828b41bcd6c5a68c1cea3b1dc8cdcfc108727dd maps/#e10camp.mp2
+  4103242a36eaff1e38c34dd19dba0e6136a7cae9 maps/#e11camp.mp2
+  4f980afbafefd12176021a2f6633ccc48d5c9596 maps/#e12camp.mp2
+  e9f8c23d183587dc522203c7d8e17b6dcee82c5e maps/#e13camp.mp2
+  5e5e59e469758f130f1b63a0e311f69120d08025 maps/#e14camp.mp2
+  661a334e6c90787074ae96043ed15fff6fb867eb maps/#e14camp.mp2?154c
+  82140973700d60932f591c87b400702b70a74357 maps/#e15camp.mp2
+  42abd2122941f1d2096b8de9781e94a69a45231e maps/#e16camp.mp2
+  1c7fe2755fa03010dad4aa15f954af6bad546d7c maps/#e17camp.mp2
+  013bb588f657a389225d3b5652b21cbc61e12df2 maps/#e18camp.mp2
+  88a6a1469e37c03a384ee9fe1b5974a8a5905143 maps/Africa After the Flood.mp2
+  15be5f542b244d9bd899bf095206d747f8ac28ce maps/Amaplanca.mp2
+  3649e57665eb8c4bc9189dc94ea432587a645a40 maps/America After the Flood.mp2
+  5bb93a7495d0dd85d6a7002972c8371e90f1a11f maps/Antarctica.mp2
+  596c99f39967f32c05bb6fa71ddf09c23012a65b maps/Australia.mp2
+  ad8ccac1383d91b64ea881d55a563e8e389a7597 maps/Austria.mp2
+  3a325256326b53dd535f7c13fb81f07f08a312b0 maps/Brazil.mp2
+  5c55cde7d84a86ca79d137b1b60896ed2b08acee maps/Brazil.mp2?154c
+  90d7edadefd494793d7d9b66067962efbe7b9642 maps/Britain.map
+  45dc1a7b5653b2d32dca5574d6c311ea4dc71302 maps/Central Europe.mp2
+  8319e96ae7e1da13d6ca1760b8cab018fe3cccfa maps/China.map
+  479c5f8bbb041b1adc37bc52c28e7ee824ed081f maps/Eastern Europe.mp2
+  43f5466797e8a0a24fa2fd4f0c8ad020a1e39efb maps/Eastern USA.map
+  345b8ba4d8410673d8efeedec42907e0fcfc694a maps/England.mp2
+  3ca7cfde68d34242dff86d19c0d02bf107fe121c maps/English Channel.mp2
+  6aaba31ed3386a9513dc7d8de31de6dd76dc9492 maps/Euphoria.mp2
+  4abe14eaeedac285c814755e3fddfb522cae313d maps/Flying Scottsman.mp2
+  e738ac23f829823c52ca9bd8b03800a6974a383a maps/France.mp2
+  af995836ddbbdde1bc63af68144cbcbaab84b6d6 maps/Germany.mp2
+  f8105e1423b8902afd3c1250eb91cb1250e9e979 maps/Hail Sevastia.mp2
+  a763c0f69b8a8b35ea34ee78acaa39c11c49792f maps/Heartland, USA.mp2
+  8eca8412261cf57ce13e48274fb3031802a5523a maps/Italy- All rails lead to Rome.mp2
+  7ad40c9fe12b45bab70f6cd0403f7f77797f3d3e maps/Japan on the move.mp2
+  166141d826f23a2e407d3794de2d0014471c5ea2 maps/Korea.map
+  8bb910717f97860346c6c0010583d95aa5c6e3fd maps/Kua'Apuanii.mp2
+  6433e747c842d728e55ce1eb0c4656714e291e05 maps/Mediterranean Basin.mp2
+  dc6e06879a4128754f45dd5d70e569c2537481bc maps/NYC to LA.mp2
+  fa79599d340bc6a795992da5099ba282d8997bed maps/North America.map
+  841e7cdb08584dfeefa2ebab0b892e51c965f135 maps/Northeast North America.mp2
+  43abf0f6e5f53cf24d84ee337c01c43980916948 maps/Pacific Northwest.mp2
+  8463a4d7e49d1394d6b712f66358e79a14d90924 maps/Pennsylvania.map
+  6f4903c22774f3cd212fb80df3b6fd5c37405bfe maps/Scandinavia.mp2
+  e2e38212b1534a37d3f40b93cc3fcc0c17772ef6 maps/Seattle Metro.mp2
+  c1c86ab6d2b2231ca4ba44870de5ff72736159ea maps/Seattle Metro.mp2?154c
+  797dacae677bc8f43303dfd998665344f29040c9 maps/South America.map
+  dd94512efb4f05acf2347724259ec43c8175c0c5 maps/Southern USA.map
+  17ad011432c39a0df6f3cf51d93146007f1ad7f8 maps/The Mediterranean.map
+  b33c193dcccc53541cc257692ee47f821082ec82 maps/The Parniath Bridge.mp2
+  062a95b460fc59d67638973bb4f73f03bdfcbc56 maps/United States.map
+  5a4b20c0218ea6c41096a0adf23784a2213fe0fb maps/Viva Mexico!.mp2
+  fde7055ab064a7cc4ea208c8f52fa3b840e64ccb maps/Western USA.map
+  417c10a96ae00589a22e0acd8dd6c7d7132a9c11 maps/Wooden Limbs & Iron Muscles.mp2
+  c7ab09559dcdba8fd0c289c3acccdc303a44c3ce bin/x86/rt2
+  e63c0d276cff9372e4b801c659aedb230d7bb65e icon.bmp
+  0703ef1c1f789b385d1aa4b1ec9417fe9e836264 main.tar.gz
+  9549839937cbbde120a52e9477ff3c0d4357cf56 maps.tar.gz
+  6bd7c75e06cef8b83958470e27fe2a1fa2484256 credits2.lng
+  f3b55bec7dbe3c2eddcd5025a6669eaec925c9b5 credits2.lng?154c
+  9929a0e0557576f63fb81e52cef2f9cec37d304c default2.lng
+  21311451575e5a95dde178c021bc7f1224bf92f5 default2.lng?154c
+  ec179729e6a3b63cb4f18d5b191aa7872734c6f7 hiscore.dat
+  a5563bf4c25a560498c9f8f8a6ba3573a650d1aa icon.xpm
+  e45a4c1b5a4f63ab5f8136e5f46a98f137306bbf rt2?154c
+  d280691124c24a77249a3f7fa46f3754dd4b160e rt2.dynamic?154c
+  d507eb94fb223e7c48cebbe9763d9a2ce4d4a99a splash.bmp
+
+sha256sums: |
+  3776577c07501fe016c1a6bbf370735d200cc31fe536c7a8cc736222162c6106 rt2-1.54c-unified-x86.run
+  c3c989b5f76de552a5122a6569f53e86a6741f67f08e378b6f6eb0305fe92951 README.txt?154c
+  4a2889418fd7828346239140e41fd76f4215d2c815f755aeb8a6852eafd6ef11 credits2.lng.0
+  bf99d3496096df2bbf838989f3639c38fe35de7e7c4fc715d090108157a384c2 default2.lng.0
+  1aeb045a73cf1ad87c7168a39df97c1d1b2ad4c368d847a0e3b240c56c5cf4bb maps/#08ori~1.map?gzip
+  dd6fa8f10e3ed17a9929f4d10cfc5e5dee077259df9bca53f687f522cfb6eddb maps/#09kni~1.map?gzip
+  cfbde72091c557913e3bb53728834fdb37c5a2dfb68416ceffffb8fb91757ae5 maps/#1020t~1.map?gzip
+  07c798303b6d8af0375567f864250bb940284e4eb394a724fa88ae184aeac9fb maps/#11bre~1.map?gzip
+  27b3da3e753c7cab063cb438f6b4e1351c768d55cd5c8f82abc7f245231b84a6 maps/#12whe~1.map?gzip
+  04c32842e5623526e826029bb10df0a077625c655d5d1d6fbf2f56f799fa8504 maps/#15whi~1.map?gzip
+  e9ee02c120a9af6f9fcf0623ba83974967167d50b2d256e8c1e7590db3594b5e maps/#e14camp.mp2?gzip
+  ad495cf29a8763e045f366d1cee5579881de1218e2553611a3f01ab6b557df52 maps/Brazil.mp2.0
+  8d25ce0e504f7420c63c37c17db6299fab5f93c5170c76e367424daf0285c5aa maps/Seattle Metro.mp2.0
+  362bc7dfab71906a5f7fcf4e53a7e457dee37822dee0b489ec9bfb02de355a20 rt2.0
+  c90d619513953a24e38b30be6d236e35702b1b24184b9d8cbf890b452bc4dfd8 rt2.dynamic.0
+  81f9133138cbe8a66f3726caf76ed3c3b39055e70dcfa09e429b9d3fbe330dba Manual/Appendix_Strategy_Guide.html
+  49746d9d0aec6b0f73f4770da41ef74b73354f5898a44e6933e1b8d7c43953e7 Manual/Images_SG/04_01f.jpg
+  62fbfe8f1296d08cb60b31ce643c2dd592119cd5766f92ad03fb53c50ac7e676 Manual/Images_SG/05Pennsy.jpg
+  7b3770dc45c8eb0a357cc5c218833f542d9ec30f4043b5e329c127763c3877f0 Manual/Images_SG/05_01.jpg
+  92a8e90aba7b71fc42945633b3e0626ebafb8efaec38b6973fcebd46cde2518f Manual/Images_SG/05_02.jpg
+  eea9f3c1c60979e5d11a0bcfbaaca0ecf3859765552274c8fc960142754750c7 Manual/Images_SG/05_03.jpg
+  c2fc5bd432f6663761001263c428d2bff82c3a55d0859f7807a82314ce5298ec Manual/Images_SG/05_04.jpg
+  5023e73d8b3e7a78913b946af042cfd8f50fd8675bbb009dd54f3e8773cbd1a7 Manual/Images_SG/05_05.jpg
+  5d841eb5153e5dbc1a53c2103deafc2fbe57a151d1b84353fe7bdd7b65e3cb07 Manual/Images_SG/05_06.jpg
+  567db52800b43e4f11a4b1e2b05506dc13d0712f872777c7a3ee818bd734aa8d Manual/Images_SG/05_07.jpg
+  8ffe1526f1ca792e8fe7393fe7f7effb133a960d8d9874018c72568618ea4f8c Manual/Images_SG/05_08.jpg
+  76f5aec8d67f7983ed665f842b18c168206ce4cde1dedf8760704fe6355eb066 Manual/Images_SG/05_09.jpg
+  96d677e451c039e88c1bbfa887975049b3123fe6ac995d4372775d08bf5e0c75 Manual/Images_SG/05_10.jpg
+  4e4d3e8ece5dbb1d26ad340347038e87502b8537f5da6ebed5e566cf8da9b997 Manual/Images_SG/05_11.jpg
+  d8ad964de56f6ace7229928cf13735a4e1145ead80b088d176070ad023047b47 Manual/Images_SG/05_12.jpg
+  fe34e454124c269c3b0be33d99a885fbff643035dd2dfb76efe11b98b1af59de Manual/Images_SG/05_13.jpg
+  4ec0ef648995361b31f492711c13105d041dedfa8168c9ccf40fad1bce274cbf Manual/Images_SG/05_14.jpg
+  0834328fa1024cfc45bc50cfa1909f8be4724a402f1ae6ae5ad6ccf1a5637ce3 Manual/Images_SG/05_15.jpg
+  bdc9ca43171977632a122634b74cfa8565da9178731a191689699ddce82f95b8 Manual/Images_SG/06_01f.jpg
+  c3f5459a607f1bf302b275b3b71b3674b99d70ff3a9d8eb2137cc55ad42ca570 Manual/Images_SG/06_02f.jpg
+  29a26c489598699fca66a2b19270b5a58f7369141a3050d8d788287495c6058b Manual/Images_SG/06_03f.jpg
+  6944d5382691d9f298b0c51ad2f489555b12d252532e723cc2851dd29c28cac7 Manual/Images_SG/06_04f.jpg
+  4e9f0ab4a42cec86b022b31b646588a8217cf34dd52ddc0a421deb968510f463 Manual/Images_SG/06_05f.jpg
+  ef9f848ba39d6899516cb11b5bd39509d21c8c903d808c1dbb83076ab98cfd57 Manual/Images_SG/06_06f.jpg
+  60d47a6546ea7825dc9d3493bb7274b9d72d6fa0a92b481e24c6b1df1d197f48 Manual/Images_SG/06_07f.jpg
+  dbaa46570f3f16a7fde9727054a930c2ac4f0bfe48a355cfd5a831d55351ec0b Manual/Images_SG/06_08f.jpg
+  8889c2282df402844a02621197033ae42b54348085f7679505e8ce9fd238f621 Manual/Images_SG/06_09f.jpg
+  3380cac370e4c6bb061b729a92a0169cde0c95e52f01ea84c09d94550dc7da81 Manual/Images_SG/06_10f.jpg
+  d7688778d1631fc7c0de81c17c2a141c071771f5d69e4fc4380585e1ad6bddca Manual/Images_SG/06_11f.jpg
+  97814a9aeabfc4f32f5aeb4269c89a523635095675e1c5659aa6c80192188745 Manual/Images_SG/06_12f.jpg
+  8fea55f8b2521b167506f427488c06b1afef468c65b96c435df2c7db0d75fd11 Manual/Images_SG/06_13f.jpg
+  c39a929e1aebcf339938e039bcedf0fab5f02f27021abad03eb000e7818a44a1 Manual/Images_SG/06_14f.jpg
+  2eaa402eefdc452cb041a8fabb07afab05b985048104d3796a87485d02c6ff17 Manual/Images_SG/06_15f.jpg
+  7d717f4a74adb72d70ca5cb476f8563173530882540d2b92526ff54e6d211029 Manual/Images_SG/06_16f.jpg
+  b2604ba1d09c3318c30c3f2693be4687e1652ff553fdc8f5f95839717187a623 Manual/Images_SG/06_17f.jpg
+  bd5348c3e2fdf8956c99774ab4d444c9dfd69e06c538e1915ea66aa1d5cd976e Manual/Images_SG/06_18f.jpg
+  0226560ce81e32e6f0b325645346a86e2e56508e1ea3c6c098172b490c79d3a9 Manual/Images_SG/06_Namerica.jpg
+  52098a1e64077dc771a23fe11f5e607efa5a29fca5a831903b713063e9d243fb Manual/Images_SG/07_02f.JPG
+  f1d113ba43e710d8743518a939e87192e1f76f1ef4c733d1c1269a1e950bb5e3 Manual/Images_SG/07_04f.JPG
+  b1cffe93da1cec5debeaeda93f38ec8d46fd6778bd12d203ed03f5465d2f67cb Manual/Images_SG/07_05f.JPG
+  8a3441b50b7953734f355905f71f19ae746deffac294ee59a28cdcbb787d7878 Manual/Images_SG/07_07f.JPG
+  0b47b462d77a73d7a570dbfb6c85b0a2642f41c8d44f88c54b2d2b3de01cc970 Manual/Images_SG/07_08f.JPG
+  5ef0658a368d372ed6eed20bc2c19a0ce3832c9ff07b259a10b85c63afc3a00d Manual/Images_SG/07_09f.JPG
+  071b6cd0ac28046be26bd669295c102e45e4b78b011bedd5d876acccc14c3a26 Manual/Images_SG/07_10f.JPG
+  4d48c60133eefbc952803dc5843ce5a8004c20941b2e00a189191e2d3d08f0ac Manual/Images_SG/07_11f.JPG
+  8f269918a0e76a870b5ff50a11d4ec140d02d290b78a50dc4402e524e4522fd4 Manual/Images_SG/C1Focus.jpg
+  5399c251ba5a6de93262cd34047c87ce266e292e3799b8166a8c3782c5610053 Manual/Images_SG/C2_01.jpg
+  1fd60646dff3b1158c7c433b5af62e8f8de25cbf63c3b233faa3cf90f6a2626d Manual/Images_SG/C2_02.jpg
+  c73b5926af1fc7c19ed9b61f879966162415a7950e1be0a0c8f3b7c596d6b6b9 Manual/Images_SG/C2_03.jpg
+  9aa19e5eed0ce755f0291f71823c87431601c49d77816f4d06968fb5765fdb6a Manual/Images_SG/C2_04.jpg
+  d49e8362fc8c8741074b5c285d8d066a5edcba90fe5a06b993b2455bfd8144a1 Manual/Images_SG/C3_STATION.jpg
+  ec048a66836eb25824def2d3beba7258a114adbb6c405b7abb900db2dc92e173 Manual/Images_SG/C_01_01.jpg
+  94ecf4e2e5ad75cdbdb3a714c78ef1936e2914223db846bf39cd02aa47be8dc4 Manual/Images_SG/C_01_02.jpg
+  bca42ec95daca47fe709d207b94c784f6f54578c087076a8c23a325fe3c2064a Manual/Images_SG/C_01_03.jpg
+  b76c154384e4ebec42836474433b38e964318020ae7dd0cd92fff1c3add2a935 Manual/Images_SG/C_01_04.jpg
+  971ee47b38c39e7a6ca21919cbedc07de86b1428f50841001670f9942bf79b11 Manual/Images_SG/C_01_05.jpg
+  5a6ee128973730b9411fea042acf531861b16d8478e1b0912547efbe466c185b Manual/Images_SG/C_01_06.jpg
+  19716cc3e164c3b42d22d632589a61fefcf7dfb5c935f6f1931734ab4c7a940d Manual/Images_SG/C_01_07.jpg
+  948c56c24f1a7c71790646a4797c66563433cb9bd4fe7e89185b1dd6996ac96d Manual/Images_SG/C_01_08.jpg
+  5a1ee47793dfd8487f2645b7e6c736a2b1cdba534d238e5949051e0aa2f1614a Manual/Images_SG/C_01_09.jpg
+  0bd340384eb62a49a185ca29a6141dbd783bb1349c2a3c5be3fe909664646dd7 Manual/Images_SG/David_Deen.JPG
+  23bb0f7d98cdb6a339823fde18b15d1907ec8d98363843bba17f2925aebc034f Manual/Images_SG/Frank_Lutz.JPG
+  5a74f9434791af6f84f1de2fa54e254781e96e50b27178a86a779383ff112bfe Manual/Images_SG/Franz_Felsl.JPG
+  d7778e4a3eb77f9f8e2f6ec9f5c57ec1507e178214ca171ce94104f87890c54b Manual/Images_SG/Image3.gif
+  67d4f4576dd18c924f5fcfb22df3457add96f34d6f60ae42648867a7e233e3a1 Manual/Images_SG/Paul_Mullen.JPG
+  c5102961f666d2bbdd29d6220cefca86e9024448e21af763936aa1a7ec157c8e Manual/Images_SG/Phil_Steinmeyer.JPG
+  0cc5e25acad1f8fcc2b2d5fae203d3fab7f15c32b197271a222ae69670bcdce3 Manual/Images_SG/Strategyguide.jpg
+  fc1d687c75a792b2ced999b73d7bf391795bdc48e67c35f17f21fdbb007a9d14 Manual/Images_SG/Todd_Bergantz.JPG
+  20ac4ac08ca7b9361fcf4ccfdc85665c9b64dff72990817bad73de21e9eec50d Manual/Images_SG/sam.jpg
+  59c65c21c94c4491f5c0107e4cfe5a91c5db762f9a92e9f29a382bb81e0942d6 Manual/Imagesm/C101_raise_lower.jpg
+  f47ef9aeb265fa12d2c6de4d791be5b270248a0aa42165397744e7f376d2f404 Manual/Imagesm/C102_paint_terrain.jpg
+  9ddc38c1e9a93282aacdb9e8726f759f4313b10dfaa379e59f403f987bb85abf Manual/Imagesm/C103_fill_terrain.jpg
+  5fc5a6a698a26f619f343b073cfdb88ca4ffa634f7c83390be7049471e6c6c8a Manual/Imagesm/C104_addtrees.jpg
+  4485a3b3842199896d4583201e7cc26331a39e72463e3f04a7f1f06e3992d9d8 Manual/Imagesm/C105_territories.jpg
+  3a5d51f4c205f68ec4c7019b00621990a020b67fe8c10ef391036c0998feb52e Manual/Imagesm/C106_build_new.jpg
+  a24af9bd2dc589dd475e97a37fc738d9501d2dee4a462320998c5036ef9e36fb Manual/Imagesm/C10Mission3.jpg
+  8f269918a0e76a870b5ff50a11d4ec140d02d290b78a50dc4402e524e4522fd4 Manual/Imagesm/C1Focus.jpg
+  8ea1b45a9a4aa3a1401346eb750bc35286ffb8227808f6ec39687008fe2e3ce0 Manual/Imagesm/C201.jpg
+  3b494b6d875af9411354ed25e95e7e9415f36d8ce6e3eebd79ec938f43fc2a1e Manual/Imagesm/C202a.jpg
+  5bcb35f749358af4cd7c3214e782d6924351497326b19b5c5aa75a88b1bc264c Manual/Imagesm/C205a.jpg
+  0ebf7e9a8c6c8c958299d1c72e33772e847ed073a46489a94347fd95ddc541a8 Manual/Imagesm/C206a.jpg
+  860a240e874c5a18db604d120d5e0ad7d7a066af547484d4729c104ba4ffb29b Manual/Imagesm/C207a.jpg
+  21d7d9a81d66f8335f49629e827747c848ae25f94c4b781353ccdc56d03fc277 Manual/Imagesm/C208a.jpg
+  447c5d8e318d3fd0d9fde855d09b90da22f3758cd8a547474d277bb5898bc102 Manual/Imagesm/C209new.jpg
+  c2b4f996b128c237b9d6a43037ee4d3a26ba7ac9cd583609e5d0e49fa90edca5 Manual/Imagesm/C210new.jpg
+  08470bcdcfc777b31a175ee936c46ebb61b762f6b7faf5054285464fb3d4bdd2 Manual/Imagesm/C211a.jpg
+  971ee47b38c39e7a6ca21919cbedc07de86b1428f50841001670f9942bf79b11 Manual/Imagesm/C212a.jpg
+  11dd1ced6570405ac46c054cfaccd61c8a86dbe0a74d1bfdcdc8c60ebe669514 Manual/Imagesm/C213new.jpg
+  5a0a5a42eb0e164ebcecae7d7241771a2843156c42e0437f9e69cf6eb4453261 Manual/Imagesm/C214.jpg
+  a5a3eec39c70c587c99c28b938979388656128bfdddf37f34f024427f737389a Manual/Imagesm/C215.jpg
+  9cfdd918baffad1eb888aed83367f14a59b182c32df6e3f6258288d1cd4e5b2f Manual/Imagesm/C216.jpg
+  5e79c42af4234499efdc3d348a7a5bb53b078cbe6e43a3e8cca88f32994d24d9 Manual/Imagesm/C2TICKER01.jpg
+  c92ce984d67d5109e3e5af9c9180858be3aa36786e1ae447188ab667286b660e Manual/Imagesm/C2Workers.jpg
+  0b280051a82489336afae4705c7b6ab8c3fb6f0537d165fb7613ccc4f2bebed5 Manual/Imagesm/C301.jpg
+  e6f555d24b026c84dd2d85ed87079b431e89a3967f79ce848cd14c629c96301f Manual/Imagesm/C303.jpg
+  a4a9ccb0aa77dc62c03c3ed6dd8e5321d535d0a81f57712eae8a63891c27e4d0 Manual/Imagesm/C304.jpg
+  c1eefca60471e2bb77490ec1bf564447979641f8edb4a63ab002d52f0e8011a4 Manual/Imagesm/C305.jpg
+  77d56cf9d7b611b1830851751f4bbb366bed81b000a19d4692a058d5e3e0a5be Manual/Imagesm/C3Ccamp.jpg
+  60fac98c1e08feb7ee4bf421cdaaee64a88593bca97b6c6e9b405f4c6090d33c Manual/Imagesm/C3Train.jpg
+  bdcfce1c3ace51dad43d8d8c889045e1856f6f8080f2c171a0cee45b16c1779a Manual/Imagesm/C401.call.jpg
+  26726be1bf4d42b647d44fd62c056b02650412d1406ad052f1dd9f7b8f661a89 Manual/Imagesm/C402.jpg
+  3306b10b45b40f53700a9eea40105ca560be70a0cee20cd961de100cf9846def Manual/Imagesm/C404.jpg
+  0705e5e8538e98eca1adf5523256d01a9be69991388d4cbd6ca5a5520c9db0f8 Manual/Imagesm/C405.jpg
+  bfd7357fcce870d5fef6d01c9a04476506f0f27d34832d0c409017149696a30b Manual/Imagesm/C406.jpg
+  fe2a09e5a57c4f366977a1e89c0dec4d44d03548265de493ca20a9e808d00021 Manual/Imagesm/C407.jpg
+  0f60b979df6984a387b0d5eee6fed5bf8c46925f78084afe18b8fab2d5e72176 Manual/Imagesm/C408.jpg
+  cf3873ae797d45b2736de30b26c7a288db3ac2972ae493d6305c330002a03511 Manual/Imagesm/C413.jpg
+  b83f748369c3c3c32c39b603e0078c8b738a2c0a32cdd8c2dade002c45b89978 Manual/Imagesm/C416.jpg
+  3ade12afc8a424a3416af591d7a6b704ae1ea831a47ca0371c8b35d8fcaaef32 Manual/Imagesm/C417new.jpg
+  25204b5e8236e1e309a53f627eb84cf22913928a36e07ed0eaee2e831bcbe534 Manual/Imagesm/C418new.jpg
+  aa4706f546d0b86758b0960478f12688ed5387b94901ad1f8556c5baea21f17f Manual/Imagesm/C419.jpg
+  da55863ed8a88abccc3ee7cea606a020e7b519c48fd8240c7c1b7427f41ac37c Manual/Imagesm/C420.jpg
+  b3e401432bb1706876545c97143cc8b6a91a31b472a0372b7018fb6d691e03a9 Manual/Imagesm/C4JAPAN.jpg
+  83502a49798b47307ea7eb6014618c64ee5a517c0b07e53cf3499db2b2a0ce64 Manual/Imagesm/C4TGV.jpg
+  0ce867ad5d61ac33a8c46146426cd4dd555ac9b2e79e310f21c942363d3b9f6f Manual/Imagesm/C522.jpg
+  161e290571f403e989cbd0541ebafb69108f97dc64044a6a1ff044546f00ef98 Manual/Imagesm/C5BoBo.jpg
+  1d547e166de56889da820d99bd0dc5d38514eeee17f625e3ff9537c70e21f12a Manual/Imagesm/C5Trackside.full.jpg
+  2c996f3bc13a145a941260611a0e3faef51177cb01949488e9753aebded33ffa Manual/Imagesm/C609.jpg
+  971ee47b38c39e7a6ca21919cbedc07de86b1428f50841001670f9942bf79b11 Manual/Imagesm/C610.jpg
+  0570def2c37e6c7dac13aaf5410dd009bbab0eaa343c23e66d532de99f61fe74 Manual/Imagesm/C612.jpg
+  88f5d68b0c16f3b0e9422aa0d956ef0aca3007fb25cb9b1555a03605a9a52bc0 Manual/Imagesm/C6Station.gif
+  944fddc3c1b4fd2c3685e6278c744cfbc1b58c67a08a3b2ca50a21c0e4cffaa8 Manual/Imagesm/C6full.jpg
+  6c13fa08001aa508ba052f3248f9af560508f9f40bf77e901fa0affddcb6a08a Manual/Imagesm/C723.jpg
+  ed760da1cedd2c478344d2a5e881b9e302b2e820b0b56f15af354bee9f05fa96 Manual/Imagesm/C724.jpg
+  d56dfaa34156178431c641953a99843c138653973855c2bf4c2c47de9c9b4c63 Manual/Imagesm/C725.jpg
+  27dcd1dfbac1b89bc2a9062b9c71353da74a123d44f688ca065b2c707e53b68d Manual/Imagesm/C7Teddy.jpg
+  07f6d8d94571d9fdd3ed7f21b8fd91b80f9da2830a854f62864d8b61eb40550a Manual/Imagesm/C813.jpg
+  8cafd492db315881292553e1a4b04985617bc79c30cc24e6777705ed72013e67 Manual/Imagesm/C814.jpg
+  1692209ffa70cbbfb971e426ce6639d3299d45adb01b504a94e4a00dca6d9128 Manual/Imagesm/C8STATION.jpg
+  d5a739e9f95a6988d80fd59bb88f242fb3a6a56405cb83f2bbd81849ccfae8f5 Manual/Imagesm/C901.jpg
+  8c365fb2e4ae8ae067da65f3122c29a0474c55a1cee3b9428313dc34993cb2e4 Manual/Imagesm/C9FAMOUS.jpg
+  18ad93d79522867116c8e56afe8b9f0480245e1e044086c833305a9327f181a2 Manual/Imagesm/C9_01.jpg
+  7527b0749e59920d152177025c50dfb208987e66c7219f21ede04572b7bff014 Manual/Imagesm/C9_03.call.jpg
+  640775e92a86d7cdaf4a107661b0427f1e57c6cbb38641336a0a201569589491 Manual/Imagesm/C9_13.jpg
+  e903fd364b2adfdc7e55844b45d22308fc257a16fd602833ec3b806a2581f3b8 Manual/Imagesm/Image1.gif
+  9e2c2e95f3a6de3df59c211499e11e0a29c32f6cbe4ca6d4286bce6ebffcb21c Manual/Imagesm/Image2.gif
+  8dadc16602552e346dba377ffa41cfe073a997f2a2649cb4199380f2f6f4e9c0 Manual/Imagesm/Production2.jpg
+  f533b637611836166958929fd49e43cd8a5ce8eb825e29e5c2eecb5994d57e45 Manual/Imagesm/RS.jpg
+  2d90bca32548b5e991907c09c941e21dfe6b195553e54f34107ddbf02d301a07 Manual/Imagesm/RS2.jpg
+  6294c94a9d32ebb2dec10a6f65ef904aad96faaf6ae27045ac2cdf2c04245c42 Manual/Imagesm/RT2Manual.jpg
+  702c5bdc967a9c83afcc46a53029fd1469badcf884a4a1b091a6a46de0887a10 Manual/Imagesm/RT2ManualOnly.jpg
+  87cb3f8db7c62cef3c70359ccd56934fc6414f880d5c59effc67abcb59d712ca Manual/Imagesm/SCBridge4.jpg
+  18705ff05db02292b00d8e55d86c4743b90c6013a79221156d4edf84738e2f3d Manual/Imagesm/SCChart.JPG
+  82041d46a2b317987dfcb4d22692c0aa46cc912ee804b36d5ef3f8fdacbe9890 Manual/Imagesm/SCGeocore.jpg
+  74ed40bbe8f5e91b93f0c660081e0a04db93fcac7229cdc77b2bf104df998ae3 Manual/Imagesm/SCMain.jpg
+  863c4502512b7830ed429b0a3eff73d800fa8928ebf1cc79f2ec38627268902f Manual/Imagesm/SCManual.JPG
+  6e991a74be9a8eec351862ec896508137ac03634cfd075d516e70decf4a4512d Manual/Imagesm/SCTracklaying.jpg
+  05472b0937fc3673425a254b7165534841b016660be1c3d304c77e845998f2d9 Manual/Imagesm/SCdepoting.jpg
+  9bd813dd9d4bf0172455ea6dfc7bf8ff56085560a10dacc2355395cbc4fb143a Manual/Imagesm/SCtownhouse.jpg
+  b62f0c47ce90b5cfdee097f5a0bc10da0782553266b85e9287e5e0bfc2bd1701 Manual/Manual.html
+  3b5fbd42b43f6fa9d09e07e01089bccf6e6feed676ec24f819dfcf99adf702bd Manual/Strategy_Guide.html
+  14e6473aba35aaff041a5dd8a28bc65e2d6179c6ec9a149c30580ba8b51387cf Editor.txt
+  58b42f1fa3211b88fde67d4339d672226f787671d8f9a1f9fa04d85e06f9e98e README
+  3dd6926f6ac6806a8549b46e87f56ef19b54076b5b6d56de1d88b8c08dc97bd5 anim/br_01.mjpg
+  e542cf64b01a4c1bdc151fd66eeb0b9a77f7404dcff8e4664ba6516cf76837aa anim/br_02.mjpg
+  8c10ce0775d2a6649bb6b593495ead6b5a32fadeb31aa4ed60f6b1cba0610838 anim/br_03.mjpg
+  925faab34a1cf12d523cfc38cfad993a85a54d90a430d6e1222aa2b185e6081a anim/br_04.mjpg
+  7721f17e0e32920354527ffc34369ea1046ef99f52f06ff2392e8815e118a114 anim/br_05.mjpg
+  614cfa9d04075b26809a38425be80dae2c0b8caba0ad4d8e16f5fdf6cde7d76e anim/br_06.mjpg
+  163f765764a17042ce20e3780c49af865df41680125aed8e58b82ddb91f3c637 anim/br_07.mjpg
+  7eccc47da555eb0492b468dbd2c47722fb1121130240f4c3f889e0e25151b69a anim/br_08.mjpg
+  d7687819473f61ef141b7b173a8d116ff6a24cae504e2da9bb13f105dbbe04b0 anim/br_09.mjpg
+  bb2addc4875baa68ceaa0a2af0d80701356ff3932e9bbf13254aaae48479015b anim/ca01.mjpg
+  fd374715b9d3518bea8e8dbfd2da3fd03065b555f397f515fa1a8eb8f96ec78a anim/ca02.mjpg
+  24131e72eb1642a525a23c25c12746de9127b8b69b7dda63897e49caa3488917 anim/ca03.mjpg
+  08876ad9dd79e1e029a1d920ee492312275841a700ba136be87fb6b22adf5635 anim/ca04.mjpg
+  12e47bc344adc103b929e1cedd7b41cf9aa4ecd4e01ad836a4050064f480875b anim/ca05.mjpg
+  b473899dc4a4ac78f282060cde8fb669e231ed2f5056f3e228e2f2fece81e6cf anim/ca06.mjpg
+  3371e3d1d8848e0af661d24c99f047e7c1eef2288b8b4ceed61a91475bafc9d5 anim/ca07.mjpg
+  b9b0eed628d95bcb72071e13148426adaad1b6638d903806c52076d0c10efd29 anim/ca08.mjpg
+  1d22f551f7ba7abe96f7da1b83edb4edf9e6c3a47dec5bf1eedfb8f49beaede9 anim/ca09.mjpg
+  df58fb8d819ba02f2f74ee507710cda46a6ee6b8b525cb45da6342b47c6b3c4c anim/ca10.mjpg
+  f77d2a6e701912c0be034e52e4ff5a211e4267301e7719f6862a768c49d8f8d2 anim/ca11.mjpg
+  904b63e961e05b97bc78f1e6b1b0fd1c52d8fa4db669ff4f9b44f249bfefbb53 anim/ca12.mjpg
+  288983d92d2b150b6836ce3009b51439a7e3cee343c93eb792a41c48e8450302 anim/ca13.mjpg
+  5f1182bb6fb03eef883371a4dd6ed36337773d7e1c85ad0a484d596e60d78442 anim/ca14.mjpg
+  deb778c0e63777f988d7a2a79214605e774afb7782116b77cabb3e2a362867cf anim/ca15.mjpg
+  ce0e4ec2d6c79b95282543dfe04b7c726939e75ba87f74e35e4123368b2e935e anim/ca16.mjpg
+  416c936141dc51f4df01034191adfad90d919465384a34666531eecd9b5377e3 anim/ca17.mjpg
+  09638e1ca7f18f3a75dafa59f4ee51b22f62f251914c670e0bbe502449b0ea12 anim/ca18.mjpg
+  2b3cd0b13bf65d4bffa06c67d2845cb41f45a4c2f9b03b79997274a9af71db05 anim/cabrok01.mjpg
+  61aaf5755e673fc22e84d4b52be7c1e633fea3db22027b9e51da78d1dfc33900 anim/cabrok02.mjpg
+  7828fbbabd67a9b89e9dadd695ee735189e7e4b358ee016928aa386a72b3b610 anim/cabrok03.mjpg
+  a4b3d7624d0aae4c2567910b62ca5b6cb2ad5525326e4f1db7baab6ca277784d anim/cabrok04.mjpg
+  5e5ed57dfb58b1d37a45848e246050b0738105fe0e4eb065e3304c911e46321d anim/cabrok05.mjpg
+  5cf83305da874c2bbed177bb7d64e7864a96955b2a9203dfcf48908343a75005 anim/cabrok06.mjpg
+  400621782b5b309d1015c175a985a1c5cb95e71b839dff8033294d15fbf2a907 anim/cae01.mjpg
+  684c7e359f6d876418936b649377ee1df33db5036823b59b2509f9057b291714 anim/cae02.mjpg
+  008fb55ef43dc883ed3880aa411900a37425c789d369ebdff43dc1219905a457 anim/cae03.mjpg
+  fdc550174e90e11fe2eddca48f6a2915bf8d3e6a11417a309978d0b83ecef221 anim/cae04.mjpg
+  50991e20c3e9c19183339934dfab1b98c911aec5f9562d20e19bfbd8797c8494 anim/cae05.mjpg
+  8b67ccdac7e9378b0635b16b2a830b981caeaa1c99172697c86a2a6b636a5cf1 anim/cae06.mjpg
+  57fe03208e0a9940e5d6c5785caba9b85848fbe626da4530a1c108676484ec9e anim/cae07.mjpg
+  a790c64894cc778c5ee2efe0f2e8ff3cef2ac3acb1faed19caa646aed462c3a1 anim/cae08.mjpg
+  bf799bf02a74064341f79c51477414efc62aaa3081ae2718268846944e7b597b anim/cae09.mjpg
+  2372ff799b86afe32a91381a49f3828935f159ac50ffd215cc63188deea47e2d anim/cae10.mjpg
+  767ac29dbc4d4c6dfa9b3a5d0d137416a0fbc0e88b63f84fe7b1cce5a4418be7 anim/cae11.mjpg
+  92494c8c04bfd007c2556aa510919489aff869c17539621b8906dbaa044ac7d5 anim/cae12.mjpg
+  01332e5c9a8a2c72f7e7da287da60c91f41bc98181ee643fec4e8a1ddb3f2886 anim/cae13.mjpg
+  df4ef5e10efe085c4657bd2a01acf41a50d686cc00e7d61126e64a4c3e17f330 anim/cae14.mjpg
+  afde3b1c4029bdd40fc9e929f0011c00fdba4d1a01feece4178a6a9c510e992c anim/cae15.mjpg
+  8ff5ca7384cadc19e0b57f273e9e2d555e2e8bcc4d7631d5ebc2aa89899a26ec anim/cae16.mjpg
+  5446793bc746414a802277bf88b06a24e609e9ed0f87e18cce043941bca543d6 anim/cae17.mjpg
+  08f08236240c034152dd7d0b2470f406f50ce5ba66c830bdf15639a74ea35497 anim/cae18.mjpg
+  a2e6b5b96d4068f833d09fc6d4c1414a55b047511ca07e35c5a80c5ab73a9ce0 anim/caepopto.mjpg
+  5b6502050188a8af03ee171bee328973a01ca4aa16868408b8f3adeaa5220414 anim/cagetst2.mjpg
+  2f959f376d761ad8ca5907d8f2e6fe88c21cae38351c84e498a99e7b838c0e47 anim/calookle.mjpg
+  732a03c96439643f34ebaaa0f92f5773a43b9ba05b811dd5feb2aa47019296b0 anim/calookri.mjpg
+  e79c4281abd18be8130d2d447aff5f91f07f330584a96837ac3b20dde3532b42 anim/caloss_1.mjpg
+  41c908be1edeca361ee2f190e074a41c9012827777c5222debfd2f04137999a8 anim/caloss_2.mjpg
+  3e361e66f2f8a10cc4b2612448a5f8539cb18e97794f710b33b761bc2047f9b7 anim/casnorea.mjpg
+  ec81557d6d2d94e3bd4b2853c4ce5781d8d2ff73ceb7ba608ab7c20055c91c7b anim/casnores.mjpg
+  ee5a890dad58540cdb8ff1a664e3ec3634b2b2a742f9486aa8a5377d0503dc02 anim/cawait1.mjpg
+  eecf43f0cb40f59aef17ff9cec425df067a55fa0783031767a78f200d6093d0f anim/cawait2.mjpg
+  be9a79eb4727fd5eb376916e88bb6f393ef418f509ca2f4839e9a0c25b41aab1 anim/cawait3.mjpg
+  04373d9cd1bc0cb23a744fcfb386889887108112eff2bd195ed8595dbf293eff anim/cawait4.mjpg
+  5b8c1d66c892346c8b9f5e158d737f8a2438778aee5b15d80994a98c22635e08 anim/cv01.mjpg
+  18b7baacd12fdb4f8e1133b90fb7a30c10a2041062874a9ed19368d9e7b4bcb1 anim/cv02.mjpg
+  3a3abef32516827f747c03a1da02d07d211c079628c628de4e9290ee2d86450c anim/cv03.mjpg
+  b0d9ba0a0af414bc3d6b7a948ea59bc0b1f535a26790386dd41c21047d00ffdf anim/cv04.mjpg
+  840df7204ab0f185747d45b7fb5eff3f20c5c4b23d54a54aa5c43f4f57c63fa9 anim/cv05.mjpg
+  d5660fda25635059bf9aa7c00cadaeb48a9438a47a140854f0aaf8a5cef1aa2b anim/cv06.mjpg
+  aeb749a9b858c8a0d596531310719941f2c68995073101996fddcbf051f04284 anim/cv07.mjpg
+  57eb7efe88594f7094f27b615296ee1dad95e6cba194a1fe1bccc99ec78fe1b4 anim/cv08.mjpg
+  d1e502657f698aa6af974e8cb9808260167459bdc0927d167707fcf617281728 anim/cv09.mjpg
+  5ac6ca534c8f5f8b3fb263504835428a7221b3ab4ad97a3d6c5b498ef45ef4c2 anim/cv10.mjpg
+  b2ae81f2cd3071e3045cbc66dbd56dd5d2d2a419009a6543f2e22c5567d53970 anim/cv11.mjpg
+  21573fd6822876ae48029385c7339d61b2bdeaeff3b4b5984f930e0f6732a9ae anim/cv12.mjpg
+  8bdd0adc4d35879757a9aceecb225442539cd85743c7dd76e4b60540a4dd2eca anim/cv13.mjpg
+  a444c514347bccf24b9a88e32f114095805e16a0f5f4444c9c158aa69d353ab5 anim/cv14.mjpg
+  0f91f7a35fd38db201dbd2aa68242c8694e8be63ca22447967faf488de2c99d3 anim/cv15.mjpg
+  a238e7ae964674dd696a17da5e234496cb4b68bb90ea420c5913187cd2d0a07c anim/cv16.mjpg
+  92f5d08a8f16b23ed45e08ce38bb8e4bdfb0f2f783b51ace2acda22fe73195c0 anim/cv17.mjpg
+  c8adf63ae76029a647edf25005f43affe474256baf0cb77f8fa9675d22e3678a anim/cv18.mjpg
+  0af8f8c9c87a978611d1e9494b5736753533eb7f2599a3f23f2c9e257280af81 anim/cve01.mjpg
+  cce6365243ffaf77a1b03cf498ff270f14e1a35001925641f221d4d42b6a59ae anim/cve02.mjpg
+  92f9591e90df3530b089a8df071ba9c38cc39354a9cd78ee7e4310e1b2213e32 anim/cve03.mjpg
+  04abdac8d01e9eaf0106ced1636bd4c5d26155a3e79837662ac1859d0d80d5a9 anim/cve04.mjpg
+  0fefa946c4507bf1343f0214086641c4b06a1180fd435aa9d7b75b559ff963b6 anim/cve05.mjpg
+  df34c5e6507de95248075e6ad11b8afd4e0abac85da48e851d9c0b0fd6d6e0d2 anim/cve06.mjpg
+  5b300dff20162bf2098c1e7e9019fa7c5b21b0abff763adb89a70d8a28a00e26 anim/cve07.mjpg
+  b94110e5cafa28b7b561228953a49bc07fc8cc7d7c07a14b9223fd313365a0e9 anim/cve08.mjpg
+  f4191eac41c2e2572ede9504954fdf676b1703ee628ffd34bad469366923945f anim/cve09.mjpg
+  83082e4fcdafca74bfd682afe98286e3c5c47b549abcb104cfc86162b017602f anim/cve10.mjpg
+  a4674f4a94821954465ff7ee748b8951d3cc0f3fd4bd3b122785b7a526470daf anim/cve11.mjpg
+  05806e3e25abeaef6faf96d65c8d8010ada49e8d4393d9613e1d038379fd0553 anim/cve12.mjpg
+  e98deb8f1e82c9c0e82e2cbc6ab9ead7bb26017dc0941e87280e8e11bf38e8cf anim/cve13.mjpg
+  eb177cfddaa0723adafe8d80bc1c4729d70eca47accd3b80bed1da3220132657 anim/cve14.mjpg
+  eb37af027377a5774c96a7d2ffedfe5b2f437c3a3fe2ec400b2e5df114053d78 anim/cve15.mjpg
+  b3ca9c4cb7d53121ba12f8e4649f4aa4566ea5307d65e28d410d42201d4cbf93 anim/cve16.mjpg
+  748e7e3d6c1c050dd392da5df8bb1f27049181c11c5e9d7d981d74e9de786958 anim/cve17.mjpg
+  599722136ba7ff7bc25d6b9261690a776cddbda323fd0454dd67ae9333a90c63 anim/cve18.mjpg
+  4f4f8d8b63354a07fc739ad55f234ab2cacc1bd3c0127efba95af7be83941a99 anim/cvewin.mjpg
+  8236fbb202c25a280a29d614e1f19a1490121f93f077b73b3dd1e54cdfdf38a3 anim/cvwin.mjpg
+  c24a88329b5bc0840f75b00d24208d188c98eef19a81bfb0d2ffe614a1cc0351 anim/intro_01.mjpg
+  b886917fc3c87fc3b57a146480b41605b66a410f907ba545ca35a3ed58bf9d5c anim/scenlose.mjpg
+  55bba1bda13aa2b5d248f4e71d9879094a0810280608bfe9b86e6521e9ef20d2 anim/scenwin.mjpg
+  a8d4b29be73bde87cacae716b9db03e2a91e9f6ca34003213fde3f323fb81daa data/rt2.pk2
+  303d3d6b5098b1045e8626416e883f846e5267c3e88cb3de4481dcb4baca0d5f games/Tutorial.gm2
+  689f01e15bf184ea8cb13c91b8893aca9ddad2b881df7818ff56306858b4a59e maps/#01b&o~1.map
+  17650bd92f3ec9428ace156c8566a582a9a9b44241ebe83395e756146b3807b2 maps/#02han~1.map
+  6419dbad8960e9c34afd883b816d44a2a8c2864cc371aec5cb33aec8169ba9bd maps/#03bri~1.map
+  7dcc1662a1b19e2f5947318569dd8f1ca2592e64a652148b865c7e19e3a0740b maps/#04sil~1.map
+  1b98766fa762cec916cba42032ce04242e0716a80a8ff8296676df123af5f078 maps/#05whi~1.map
+  1bf012a1a9dab9c5666c4dc836fef183e34d356619eb4609b6713cbe47cdf0d9 maps/#06cro~1.map
+  4642ec91e1ff9d33970b35796b45a9f2bbd1df8b47f2e5c24b7eed6e49020c94 maps/#07bir~1.map
+  e1380163501e0833ba94f7263f143c9a270aaf9a39c9e778df13a09dca8cbf51 maps/#08ori~1.map
+  1c965b3b1ad378e4946f5bbfd0c5a0863b6924cc3a03686eb2f6502ec3f1ffb2 maps/#08ori~1.map?154c
+  f003d70ef770899a37db30d74afdc78492b81c8d6f3743fa1c9e1dfd1dc4de03 maps/#09kni~1.map
+  cb0fd961fbc12f151f6f7489e6b859e47c3e9456c60fb37edb224e215dd65d34 maps/#09kni~1.map?154c
+  2ae725dfdda27feac5d50bf83ea173b80d2442dbef0cbf352f28a9ce460a61f8 maps/#1020t~1.map
+  19903640628a3df42ecc8afd824791e2a20a98b7781d3ab3328fa8c614cabf0f maps/#1020t~1.map?154c
+  28e6dc171a67781e27306ff15d2a8020dcbc66361253d72333d3299765acf72f maps/#11bre~1.map
+  2b1cafa72f5ef68b9dd980e06c7e6ca92650b09affb8aa61472da54dd731f007 maps/#11bre~1.map?154c
+  882c52cddfd980ceef34b068d5ccd2a3042604661c67819d4bbab5ca308ecbfd maps/#12whe~1.map
+  bfaab43a6386ecd1b42388631297dc25a3c4d7694e26073f91c7930b4acff7fc maps/#12whe~1.map?154c
+  5094190c08d4a6c2fd708b86c84d52b187ba41f5852c86357341361241a86cf2 maps/#13cro~1.map
+  96fec416ceb4e1d75a174a5f96101bd923f27454587f537cfc5d10cc8677aecb maps/#14sam~1.map
+  cd99b7149014fe965ecc75e3c7e5f09d94daae2d28334ab61da8e7abbab4eeff maps/#15whi~1.map
+  616bae06245fe83a0e869e62ab03ce92fa0c3b3623535eb783f1b40f947a9e62 maps/#15whi~1.map?154c
+  47f6081067fe92fdbf4d16b5608d15a2908b97fe14c8b4aeda74470d86e7f31d maps/#16chi~1.map
+  47b876f3ccbe83a69041c0d9993293a00e16c7027c527bc273d6b878142563d7 maps/#17dil~1.map
+  28ed38803fdd726327aba8183ef75681f39c3ef22dc315cd2e6902eded7ae203 maps/#18cap~1.map
+  0c4638fddad670921131fc50e55c5b1c6f52121e16178739033d1eb24e152214 maps/#e01camp.mp2
+  a7dd4bc1a68d2cf9a6f193af9ac30e8b8962fecb7365ff0630f341e174007c4e maps/#e02camp.mp2
+  24f7ca1dbf6d1a4d9218690068d266c1cd3d5c85b27a6fc223e7e021578cf8c3 maps/#e03camp.mp2
+  71da9433fc27ea7735d3b837dad910c094cd45bec0409e1f904b05192a213738 maps/#e04camp.mp2
+  b48052f7591332dddb587ff724634d625334129ac560f725c75b1fba5ba0ed65 maps/#e05camp.mp2
+  33b8c4b34ea5bf47155f357334d3c604a463e4d2f09232f00c1c3daee55f1cf1 maps/#e06camp.mp2
+  02e2833ed230d9b90966dd2e92199f15bbe309664dc45329d1ddd62735b93ce3 maps/#e07camp.mp2
+  b63f75a4904a4249f6f90f803da1070bdc1ecd7c9c690406b079d84b7ef26588 maps/#e08camp.mp2
+  0a031508c3e34d9080367e2c781d5b55ccf4dd122f3d3373801e11d7f0e1b8c5 maps/#e09camp.mp2
+  f6dbc64a76fd29577095d9fa41a416754742ba33703ba0366a145592eab10959 maps/#e10camp.mp2
+  f993dbe9a715486ba0530f5b0cb720baa0b34764149bc88b3f217c4acc571dc9 maps/#e11camp.mp2
+  71cd4ef7d3c21442ecf49f0936efa189c101d462013100489c52cdd4f0e64de1 maps/#e12camp.mp2
+  6792744ccc85a9e4f64eab478781c0fbca68d6be82afdcc82f0aab59995ab3fa maps/#e13camp.mp2
+  120ef1b35f545595edfdc3a5ca4977acbf9561e8d7a9a921830e6afbae2b525d maps/#e14camp.mp2
+  7c17d1f4fc834fa70bc7530a6e50979c978b07e98347e91b1ab101c053b9d6d4 maps/#e14camp.mp2?154c
+  3e3aac54e84d7d020e72542d82a85a89dab661b1a9a9af266c9f544c6193fa16 maps/#e15camp.mp2
+  c1d30af1b13f4a8a9e66c1eb807f6803372b3385c9c93d56cd414118fd40f254 maps/#e16camp.mp2
+  4194ee7c620fdbb5fad43492683945abc5c05c8f532f499a3ba25ccebc3488de maps/#e17camp.mp2
+  674faeeb53e62feb35dd290a261b17e827cce8c9787fcb3d9c64b4fe7fbd40aa maps/#e18camp.mp2
+  3378f7b050eeeef37510a201c20d5edef3909a77cbcf6874345aef67950f718e maps/Africa After the Flood.mp2
+  27f46e16c86010d98b524b19be3018a11cabad9e14547ec19189c053f07c1dea maps/Amaplanca.mp2
+  1a0f1ef3276457003bef8cabec1554af3be04e5c7d802980402d35f055c1960b maps/America After the Flood.mp2
+  d2563824bd0ae213e0ed6b9ab0d94524a4fc66b02760b9612fb71ab19791df32 maps/Antarctica.mp2
+  a116b83e3c3a47b61c5be10da9a4644ee4bc2bce6b037ab8c5861cb28e768621 maps/Australia.mp2
+  1496a747aab05724ea99e2737dabc09551633306690628a54be3841922f4a26f maps/Austria.mp2
+  5622462e099c35020aa94dcc299e9ab6a4fd62934cc3f5924d70e18f1caedd42 maps/Brazil.mp2
+  fb25acc983735fa60278f24e46858963ff2593c29328d5048d64b207c3c9efd8 maps/Brazil.mp2?154c
+  93b133ff42c35d5042c150a4c040560229c50d8b999c13ac82eb70f3fa572eff maps/Britain.map
+  42f37a1c99ba550e8f451e7e1e469e645bc6132d9a8b1c87eece693febec1c20 maps/Central Europe.mp2
+  1ff64838e3af2300ec50432401ceefa09147cf622832dbfc557ecae7fd446dcd maps/China.map
+  b1ad1793fee6021b8cf6b9d12e45bfd4def8273b8c9d183c6d9b070ad027c1d8 maps/Eastern Europe.mp2
+  8a242f80b43466a63d729a91315fdb3d20d7f30109b0e022a5d505470373889b maps/Eastern USA.map
+  03fe810069a11c0eded9a05c190e409258154b2e251cbc67e5b3946f1a8a87e7 maps/England.mp2
+  ecfbc8db4574b0ecbb97c1b0c416c4945ef6f6524fe575950acf4772674ea882 maps/English Channel.mp2
+  95d9c7a5fb8de67fe0a325faf65ee96e456a6608af07e5b33a9f99f10816d935 maps/Euphoria.mp2
+  c08b053b99fbee2c991302497e84c847b52436c02f0a6b7682f70dc8f8796ee8 maps/Flying Scottsman.mp2
+  b17c95fa36c849d452ef6d9cc6044965539ef74a083149ec18ea2b30a38b822f maps/France.mp2
+  63c1ebe33895a92a7fe7dc3984e1a2ecde3e2881519da5c2f35a143284ea3a49 maps/Germany.mp2
+  9941ae7e5552f1a81a94735972f9c4def0374a183ddfff69ea5d775e19e99c43 maps/Hail Sevastia.mp2
+  df8e265846634c5e538326bcb1485a98f45d775900522ea815f85a25984abc61 maps/Heartland, USA.mp2
+  e6798afe5d359f16d8d4712a804805feebacc8bdc070aa7ed940931dd80da77a maps/Italy- All rails lead to Rome.mp2
+  5e3d6f3d54b6ad13427db726e1e83ab313cbdfef3e1ab462a24666ba59430b71 maps/Japan on the move.mp2
+  0e0f7b016acebc5915e926b3fb8e65daaa855b5dfdbf3c3b1f8fb07aeed48ab0 maps/Korea.map
+  ec72481201260ae8c93a9b01f253eea190764c23dd687d0f67fedcf8a5574889 maps/Kua'Apuanii.mp2
+  a0537c0ed0bdbc481fb323f203129ce6eaad4c999f4cf4bdb0fc0fcca7ff1540 maps/Mediterranean Basin.mp2
+  52bfb93e1bf7769905c245c23ad16c7257c4924d37ea2fd29fd86e748fff6bc9 maps/NYC to LA.mp2
+  ce4e52606f63ea0854e4d5c8034e5793e628834ab62ffce186acd3757123f5d9 maps/North America.map
+  70b6138419ec6e9f439561b4b489f5ff7836f71da25e1918b317cd361a53a7d8 maps/Northeast North America.mp2
+  46b77a957944176dcabe54015797fa76f2efdafe3bf496c7eb612b531994051e maps/Pacific Northwest.mp2
+  baf3fff19b2e174c08fd80c13a2e2e27ccd4af5dd5239a56852bad243ed7f8e8 maps/Pennsylvania.map
+  0beb8103eccff4e293d4426518d42b995bbab788c700a75d7fcedbbbe2f6b947 maps/Scandinavia.mp2
+  777ed286a722814b38ec4a4e1eff3fb81b2b5f80dd7994857b02f3fb545b34f5 maps/Seattle Metro.mp2
+  ac8b7d420289cbb2aa8f4180665a0589c01b66a990257fb1cd1c92cab1b7bdd1 maps/Seattle Metro.mp2?154c
+  a2ea24a84306f4acc34d5bec622602f63c448f040df41bdfe6e57db686cbeead maps/South America.map
+  50e8dc105f878f1f7544f6789fcad58fc69278f6828967a9294e1b39bbe905ad maps/Southern USA.map
+  a54c825694f8de829250ff0f69c7999d227d0c1ce9307c027a5fbf1a0eb1ad7d maps/The Mediterranean.map
+  effc8d75c5e38373889e61af532d8add081d7a1aa028dbbc2c83df3cd3f37f04 maps/The Parniath Bridge.mp2
+  31ed9b7f24bc6331beb506f10079bd98756cf8325c1f54abe6160633b26749ce maps/United States.map
+  1ca7744d905897e9ace3bca2b68aacc6f9cc86c1a429a342d4fca092a09a3e3b maps/Viva Mexico!.mp2
+  4483ab71bcf6a65a5969d1df26efcc558f79470fae06f35dfe7c4d160ec26cc5 maps/Western USA.map
+  b6379828e0214bc55ddeddc43db031690208f200ecfb01e84ca5b2dfe5acd046 maps/Wooden Limbs & Iron Muscles.mp2
+  d551471b125e379ab6ffb825bebf61fd24ef743a618d935a1d249c4bd5652919 bin/x86/rt2
+  3f2b1e5a0c6b6c5aa60b052044199989ea8f078e97fa4c8f4a03ac165859563c icon.bmp
+  0cf4e2e0fb777e4cdeb32077d53274278525f2a328ad9faa395b96d8bc123887 credits2.lng
+  9c065e228500e87092d365a7e1c275959171801e362f2a11568f85b1ef7b8789 credits2.lng?154c
+  5fb929ff297de5d9401055403d1469758318053050dec40f4dcfb6151b289dfd default2.lng
+  f9e27d5deb517aef6b3cac5076e145dc67c2bd2f821915232a934bb978752d78 default2.lng?154c
+  d81af6d92ec346caec59238bda718df82be0aed32f99c4fb1fb1cb8e69d922ff hiscore.dat
+  4efa6411052129a36b30cbb8e5e7a08d6af4d03e871d83e98bc8ac76ce970264 icon.xpm
+  9a93c30d71f557f941cf2b7316788a82ecc252e4d77373a909e6fc3daeafef27 main.tar.gz
+  2e3a9c7bcfef4ae43865b0fe41a20e5eb320904216501c7b2d6d0d517bed5504 maps.tar.gz
+  d0cc1f73a0efd1215ddf39398d49378b6ef7dbe4bf4d06fae867596baae3632b rt2?154c
+  756753510e5491a7e0567a4aadddbb5a1ee93f08c5bba4612e61296a7b6e8df1 rt2.dynamic?154c
+  41ab500d3cfc881b7a0439f2d3a89dadec259f5651fa5e9b6b43367c52642257 splash.bmp
+
+...

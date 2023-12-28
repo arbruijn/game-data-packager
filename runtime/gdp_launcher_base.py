@@ -272,7 +272,10 @@ class Launcher:
         )
         logger.debug('Base directories: %r', self.base_directories)
 
-        self.library_path = self.data.get('library_path', [])
+        self.library_path = [
+            self.expand(a, dot_directory=self.dot_directory)
+            for a in self.data.get('library_path', [])
+        ]
         logger.debug('Library path: %r', self.library_path)
 
         self.library_preload = self.data.get('library_preload', [])

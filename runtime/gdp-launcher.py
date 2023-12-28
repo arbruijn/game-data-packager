@@ -199,17 +199,15 @@ class FullLauncher(Launcher):
             self.id = override_id
 
     def exec_game(self, _unused: Any = None) -> None:
-        if self.id == 'ut99' or self.id == 'ut2004' or self.id == 'heretic2':
-            if self.id == 'heretic2':
-                symlinks = {'libGL.so.1': 'libGL.so.1'}
-                libdirs = [
-                    '/usr/lib/i386-linux-gnu',
-                    '/usr/lib32',
-                    '/usr/lib',
-                ]
-            elif (
+        if self.id in ['heretic2', 'railroad-tycoon2', 'ut99', 'ut2004']:
+            libdirs = [
+                '/usr/lib/i386-linux-gnu',
+                '/usr/lib32',
+                '/usr/lib',
+            ]
+            if (
                   self.id == 'ut2004' or
-                  self.expand_tokens['UT99System'] == 'System64'
+                  self.expand_tokens.get('UT99System', '') == 'System64'
                ):
                 libdirs = [
                     '/usr/lib/x86_64-linux-gnu',
@@ -219,7 +217,7 @@ class FullLauncher(Launcher):
                 dest = os.path.join(self.dot_directory, 'System64')
                 with suppress(FileExistsError):
                     os.symlink('System', dest)
-            elif self.expand_tokens['UT99System'] == 'SystemARM64':
+            elif self.expand_tokens.get('UT99System', '') == 'SystemARM64':
                 libdirs = [
                     '/usr/lib/aarch64-linux-gnu',
                     '/usr/lib64',
@@ -228,12 +226,6 @@ class FullLauncher(Launcher):
                 dest = os.path.join(self.dot_directory, 'SystemARM64')
                 with suppress(FileExistsError):
                     os.symlink('System', dest)
-            else:
-                libdirs = [
-                    '/usr/lib/i386-linux-gnu',
-                    '/usr/lib32',
-                    '/usr/lib',
-                ]
 
             os.makedirs(
                 os.path.join(self.dot_directory, 'System'),
@@ -247,6 +239,10 @@ class FullLauncher(Launcher):
                     'libSDL-1.2.so.0': 'libSDL-1.2.so.0',
                     'libopenal.so.1': 'openal.so',
                 }
+            elif self.id == 'heretic2':
+                symlinks = {'libGL.so.1': 'libGL.so.1'}
+            elif self.id == 'railroad-tycoon2':
+                symlinks = {'libSDL-1.2.so.0': 'libSDL-1.1.so.0'}
 
             for symlink_src, symlink_dst in symlinks.items():
                 for d in libdirs:
