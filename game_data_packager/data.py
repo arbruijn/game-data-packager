@@ -903,8 +903,8 @@ class Package:
                 self.name
             assert isinstance(self.rip_cd['filename_format'], str), self.name
             self.rip_cd['filename_format'] % 1
-            # we only support Ogg Vorbis for now
-            assert self.rip_cd['encoding'] == 'vorbis', self.name
+            # we only support Ogg Vorbis & MP3 for now
+            assert self.rip_cd['encoding'] in ['vorbis', 'mp3'], self.name
 
             if 'known_rips' in self.rip_cd:
                 assert 'last_track' in self.rip_cd, self.name

@@ -2413,8 +2413,14 @@ class PackagingTask:
             package.rip_cd.get('first_track', 2), cd_device, package.name,
         )
 
-        assert package.rip_cd['encoding'] == 'vorbis', package.name
-        for tool in ('cdparanoia', 'oggenc'):
+        assert package.rip_cd['encoding'] in ['vorbis', 'mp3'], package.name
+
+        encoding_tool = {
+            'mp3': 'lame',
+            'vorbis': 'oggenc',
+        }[package.rip_cd['encoding']]
+
+        for tool in ('cdparanoia', encoding_tool):
             if shutil.which(tool) is None:
                 logger.error(
                     'cannot rip CD "%s" for package "%s": %s is not installed',
@@ -2431,12 +2437,17 @@ class PackagingTask:
             package.rip_cd.get('first_track', 2),
             package.rip_cd.get('last_track', 99) + 1,
         ):
-            track = os.path.join(self.get_workdir(), 'tmp', '%d.ogg' % i)
             if subprocess.call(
                 ['cdparanoia', '-d', cd_device, str(i), tmp_wav],
             ) != 0:
                 break
-            check_call(['oggenc', '-o', track, tmp_wav])
+
+            if encoding_tool == 'oggenc':
+                track = os.path.join(self.get_workdir(), 'tmp', '%d.ogg' % i)
+                check_call(['oggenc', '-o', track, tmp_wav])
+            elif encoding_tool == 'lame':
+                track = os.path.join(self.get_workdir(), 'tmp', '%d.mp3' % i)
+                check_call(['lame', '-V0', tmp_wav, track])
 
             self._add_cd_track(package, i, track)
 

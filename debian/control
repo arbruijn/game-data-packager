@@ -49,6 +49,7 @@ Suggests:
  gdebi | gdebi-kde,
  gir1.2-gdkpixbuf-2.0,
  innoextract,
+ lame,
  lgc-pg,
  lgogdownloader,
  lhasa | jlha-utils | lzh-archiver,

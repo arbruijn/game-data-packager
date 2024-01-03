@@ -63,6 +63,16 @@ packages:
       - documentation in main.tar.gz
       - README.txt?154c
 
+  railroad-tycoon2-music:
+    data_type: music
+    expansion_for: railroad-tycoon2-data
+    install_to: $assets/railroad-tycoon2
+    rip_cd:
+      encoding: mp3
+      filename_format: "music/track%02d.mp3"
+      first_track: 2
+      last_track: 16
+
 files:
   rt2-1.54c-unified-x86.run:
     download: https://mirrors.dotsrc.org/lokigames/updates/rt2/rt2-1.54c-unified-x86.run
