@@ -273,6 +273,9 @@ class Launcher:
         self.library_path = self.data.get('library_path', [])
         logger.debug('Library path: %r', self.library_path)
 
+        self.library_preload = self.data.get('library_preload', [])
+        logger.debug('Library preload: %r', self.library_preload)
+
         self.working_directory = self.expand(
             self.data.get('working_directory', None),
         )
@@ -623,6 +626,9 @@ class Launcher:
             library_path.append(environ['LD_LIBRARY_PATH'])
 
         environ['LD_LIBRARY_PATH'] = ':'.join(library_path)
+
+        if len(self.library_preload) > 0:
+            environ['LD_PRELOAD'] = ':'.join(self.library_preload)
 
         if self.args.print_backtrace:
             self.argv[:0] = [

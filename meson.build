@@ -178,6 +178,8 @@ foreach game : [
 endforeach
 
 foreach game : [
+  'smac',
+  'smacx',
   'unreal',
   'unreal-gold',
   'ut2004',
@@ -217,6 +219,8 @@ foreach exe : [
   'quake4-dedicated',
   'serious-sam-tfe',
   'serious-sam-tse',
+  'smac',
+  'smacx',
   'unreal',
   'unreal-gold',
   'ut2004',

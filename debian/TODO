@@ -13,32 +13,36 @@ sold by Loki Software around year 2000.
 This list comes from http://www.liflg.org/?catid=6
 & http://www.liflg.org/?catid=7 .
 
-http://www.gentoo-wiki.info/HOWTO_Running_Old_Loki_Games
+https://www.improbability.net/loki/
 
 ankh
 civilization: call to power
 cube
 devastation
 docking station
-eric's ultimate solitaire
+eric's ultimate solitaire (statically linked with an old GTK1.2 and SDL)
 heavy gear II
-heavy metal: fakk2
-heretic II   (https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=heretic2)
+heavy metal: fakk2 (statically linked with an old SDL)
+heretic II (statically linked with an old SDL) (https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=heretic2)
+heroes of might and magic 3
 freespace    (but we have FreeSpace 2)
 jagged alliance 2
 kingpin
 kohan: immortal sovereigns
 machinarium  (flash based...eeek)
 medal of honor
-myth II: soulblighter
+mindrover (statically linked with an old SDL)
+myth II: soulblighter (modern installer & updates: https://projectmagma.net/downloads/)
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)
 no gravity (https://wiki.debian.org/Games/Suggested#No_Gravity)
 racer
 railroad tycoon II
-sid meier's alpha centauri
+rune
+shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 simcity 3000 (http://ubuntuforums.org/showthread.php?t=1300658)
-sin
+sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 soldier of fortune
+tribes 2
 
 https://github.com/lutris/asgard/ :
 "Run Loki Games and other Linux classic games

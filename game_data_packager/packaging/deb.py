@@ -62,8 +62,11 @@ class DebPackaging(PackagingSystem):
                   }
     RENAME_PACKAGES = {
             'libSDL-1.2.so.0': 'libsdl1.2debian',
+            'libSDL_mixer-1.2.so.0': 'libsdl-mixer1.2',
+            'libSDL_ttf-2.0.so.0': 'libsdl-ttf2.0-0',
             'libgcc_s.so.1': 'libgcc1',
             'libjpeg.so.62': 'libjpeg62-turbo | libjpeg62',
+            'libsmpeg-0.4.so.0': 'libsmpeg0',
             'libz.so.1': 'zlib1g',
     }
 
