@@ -906,6 +906,14 @@ class Package:
             # we only support Ogg Vorbis & MP3 for now
             assert self.rip_cd['encoding'] in ['vorbis', 'mp3'], self.name
 
+            if self.description is None:
+                self.description = "This package contains the soundtrack, " \
+                                   "copied from the CD-ROM\n"
+                if self.rip_cd['encoding'] == 'vorbis':
+                    self.description += "and encoded in Ogg Vorbis."
+                else:
+                    self.description += "and encoded in MP3."
+
             if 'known_rips' in self.rip_cd:
                 assert 'last_track' in self.rip_cd, self.name
 
