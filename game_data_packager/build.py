@@ -2223,10 +2223,11 @@ class PackagingTask:
                 hf = HashedFile.from_file(icon_name, opened)
                 opened.close()
         for package in packages:
-            icon_name = self.get_extra_icon_name(package)
-            wf = self.game.files[icon_name]
-            assert package.optional_files is not None
-            package.optional_files.add(wf)
+            if package.data_type not in ('music', 'documentation'):
+                icon_name = self.get_extra_icon_name(package)
+                wf = self.game.files[icon_name]
+                assert package.optional_files is not None
+                package.optional_files.add(wf)
         if hf is not None:
             assert hf.md5
             md5set = self.game.known_md5s.get(hf.md5, set())
