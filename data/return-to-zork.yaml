@@ -28,13 +28,29 @@ packages:
     - rtzcd_red_or_dat
     - rtzcd.prj
     - videos
-    optional:
-    - gog.com music
     doc:
     - encyclopedia_frobozzica.pdf
     - manual.pdf
     license:
     - license.txt
+
+  return-to-zork-music:
+    data_type: music
+    aliases: [music]
+    expansion_for: return-to-zork-data
+    install_to: $assets/return-to-zork
+    replaces: return-to-zork-data (<< 77~)
+    rip_cd:
+      encoding: vorbis
+      filename_format: "rtz_%02d.ogg"
+      first_track: 2
+      last_track: 26
+      symlinks:
+      - filename_format: "track%d.ogg"
+        offset: -1                              # CD track 2 -> track1.ogg
+      known_rips:
+      - filename_format: "music/rtz_%02d.ogg"   # referring to the GOG.com versions
+        offset: 0                               # CD track 2 -> rtz_02.ogg
 
 files:
   rtzcd_red_or_dat:
@@ -81,82 +97,6 @@ files:
     provides:
     - rtzcd.prj
     - videos
-
-  # rename cd music files for scummvm to find
-  music/rtz_02.ogg:
-    install_as: track1.ogg
-
-  music/rtz_03.ogg:
-    install_as: track2.ogg
-
-  music/rtz_04.ogg:
-    install_as: track3.ogg
-
-  music/rtz_05.ogg:
-    install_as: track4.ogg
-
-  music/rtz_06.ogg:
-    install_as: track5.ogg
-
-  music/rtz_07.ogg:
-    install_as: track6.ogg
-
-  music/rtz_08.ogg:
-    install_as: track7.ogg
-
-  music/rtz_09.ogg:
-    install_as: track8.ogg
-
-  music/rtz_10.ogg:
-    install_as: track9.ogg
-
-  music/rtz_11.ogg:
-    install_as: track10.ogg
-
-  music/rtz_12.ogg:
-    install_as: track11.ogg
-
-  music/rtz_13.ogg:
-    install_as: track12.ogg
-
-  music/rtz_14.ogg:
-    install_as: track13.ogg
-
-  music/rtz_15.ogg:
-    install_as: track14.ogg
-
-  music/rtz_16.ogg:
-    install_as: track15.ogg
-
-  music/rtz_17.ogg:
-    install_as: track16.ogg
-
-  music/rtz_18.ogg:
-    install_as: track17.ogg
-
-  music/rtz_19.ogg:
-    install_as: track18.ogg
-
-  music/rtz_20.ogg:
-    install_as: track19.ogg
-
-  music/rtz_21.ogg:
-    install_as: track20.ogg
-
-  music/rtz_22.ogg:
-    install_as: track21.ogg
-
-  music/rtz_23.ogg:
-    install_as: track22.ogg
-
-  music/rtz_24.ogg:
-    install_as: track23.ogg
-
-  music/rtz_25.ogg:
-    install_as: track24.ogg
-
-  music/rtz_26.ogg:
-    install_as: track25.ogg
 
   rtzcd.dat?it_1.2:
     unsuitable: The Italian version is not yet supported by Game-Data-Packager, please provide details
