@@ -18,11 +18,21 @@ packages:
     install:
     - 000.lfl_provider
     - VGA assets
-    - cdda.sou
     - disk01.lec
     doc:
     - book_of_patterns.pdf
     - manual.pdf
+    rip_cd:
+      encoding: vorbis
+      filename_format: "loom_cd_track_%d.ogg"
+      first_track: 2
+      last_track: 2
+      symlinks:
+      - filename_format: "track%d.ogg"
+        offset: -1                         # CD track 2 -> track1.ogg
+      alternatives:
+        gog:
+        - 'cdda.sou'
 
   loom-ega-data:
     provides: loom-data
