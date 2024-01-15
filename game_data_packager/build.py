@@ -644,8 +644,13 @@ class PackagingTask:
 
             if package.rip_cd:
                 cd_tracks = self.cd_tracks.get(package.name, {})
+                alternatives = package.rip_cd.get('alternatives', {})
+                alt_files = sum(alternatives.values(), [])
 
-                if 'last_track' in package.rip_cd:
+                if any([True for alt in alt_files if alt in cd_tracks]):
+                    logger.debug('... yes (CD audio alternative found)')
+                    deactivated = False
+                elif 'last_track' in package.rip_cd:
                     first_track = package.rip_cd.get('first_track', 2)
                     last_track = package.rip_cd['last_track']
                     filename_format = package.rip_cd['filename_format']
@@ -734,7 +739,32 @@ class PackagingTask:
 
         result = FillResult.COMPLETE
 
-        if package.rip_cd and 'last_track' in package.rip_cd:
+        # For CD rips that have alternative files (e.g. ScummVM
+        # re-releases) look for that alternative before attempting to
+        # locate or rip CD tracks
+        rip_cd_alternatives_result = FillResult.UNDETERMINED
+        if package.rip_cd and 'alternatives' in package.rip_cd:
+            for altname, fileset in package.rip_cd['alternatives'].items():
+                status_set = FillResult.UNDETERMINED
+                for file in fileset:
+                    if file in self.found:
+                        status_set = FillResult.COMPLETE
+                    else:
+                        status_set = FillResult.IMPOSSIBLE
+                        break
+                if status_set == FillResult.COMPLETE:
+                    rip_cd_alternatives_result = FillResult.COMPLETE
+                    rip_cd_altset = altname
+                    break
+
+        if rip_cd_alternatives_result == FillResult.COMPLETE:
+            logger.debug('Found all alternatives CD tracks for %s',
+                         package.name)
+            for file in package.rip_cd['alternatives'][rip_cd_altset]:
+                logger.debug(' using %s', self.found[file])
+                self.cd_tracks.setdefault(package.name, {})[file] \
+                    = self.found[file]
+        elif package.rip_cd and 'last_track' in package.rip_cd:
             first_track = package.rip_cd.get('first_track', 2)
             last_track = package.rip_cd['last_track']
             filename_format = package.rip_cd['filename_format']
@@ -1777,7 +1807,10 @@ class PackagingTask:
             # XXX: this doesn't handle lgeneral or other externally generated
             # files
             if package.rip_cd:
-                exts.add('.ogg')
+                if package.rip_cd['encoding'] == 'vorbis':
+                    exts.add('.ogg')
+                elif package.rip_cd['encoding'] == 'mp3':
+                    exts.add('.mp3')
 
             install_to = self.packaging.substitute(
                 package.install_to, package.name,
@@ -2479,6 +2512,14 @@ class PackagingTask:
                     'Also using for %s track %d', other_name, their_number)
                 other = self.game.packages[other_name]
                 self._add_cd_track(other, their_number, filename)
+
+        if 'symlinks' in package.rip_cd:
+            for s in package.rip_cd['symlinks']:
+                full_path = os.path.join(package.install_to,
+                                         s['filename_format'])
+                symlink = full_path % (number + s.get('offset', 0))
+                package.symlinks[symlink] = os.path.join(package.install_to,
+                                                         install_as)
 
     def prepare_packages(
         self,
