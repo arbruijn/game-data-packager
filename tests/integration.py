@@ -23,7 +23,18 @@ from game_data_packager.version import (FORMAT, GAME_PACKAGE_VERSION)
 
 class IntegrationTestCase(unittest.TestCase):
     def setUp(self) -> None:
-        pass
+        if 'GDP_BUILDDIR' in os.environ:
+            self.builddir = os.environ['GDP_BUILDDIR']
+        else:
+            self.builddir = os.path.join(os.getcwd(), 'out')
+
+        if not os.path.exists(os.path.join(self.builddir, 'meson-info')):
+            subprocess.check_call([
+                os.environ.get('MAKE', 'make'),
+                'out/tests/changelog.gz',
+                'out/tests/copyright',
+                'out/tests/vfs.zip',
+            ])
 
     def test_scummvm(
         self,
@@ -54,18 +65,10 @@ class IntegrationTestCase(unittest.TestCase):
             with open(os.path.join(tmp, 'in', 'booklet.pdf'), 'wb') as writer:
                 writer.write(b'this is not a PDF either\n')
 
-            if 'GDP_BUILDDIR' in os.environ:
-                builddir = os.environ['GDP_BUILDDIR']
-            else:
-                builddir = os.path.join(os.getcwd(), 'out')
-
-            if not os.path.exists(os.path.join(builddir, 'meson-info')):
-                subprocess.check_call([
-                    os.environ.get('MAKE', 'make'),
-                    'out/tests/changelog.gz',
-                    'out/tests/copyright',
-                    'out/tests/vfs.zip',
-                ])
+            # Also create the alternative music file for this testing round
+            with open(os.path.join(tmp, 'in', 'music.blob'), 'wb') as writer:
+                for i in range(512):
+                    writer.write(K)
 
             package_names = [
                 'gdptest-doc',
@@ -76,7 +79,7 @@ class IntegrationTestCase(unittest.TestCase):
             doc_version = GAME_PACKAGE_VERSION
 
             env = os.environ.copy()
-            env['GDP_PKGDATADIR'] = os.path.join(builddir, 'tests')
+            env['GDP_PKGDATADIR'] = os.path.join(self.builddir, 'tests')
 
             if 'GDP_UNINSTALLED' in os.environ:
                 argv = [
@@ -127,10 +130,15 @@ class IntegrationTestCase(unittest.TestCase):
                     tmp, 'out',
                     'gdptest6-svga-data_%s_all.deb' % data_version,
                 )
+                music_deb = os.path.join(
+                    tmp, 'out',
+                    'gdptest6-music_%s_all.deb' % data_version
+                )
 
                 self.assertTrue(os.path.isfile(doc_deb))
                 self.assertTrue(os.path.isfile(vga_deb))
                 self.assertTrue(os.path.isfile(svga_deb))
+                self.assertTrue(os.path.isfile(music_deb))
 
                 blob = subprocess.check_output(
                     ['dpkg-deb', '-f', doc_deb],
@@ -208,6 +216,35 @@ class IntegrationTestCase(unittest.TestCase):
                     description)
                 self.assertIn('Published by: nobody', description)
 
+                blob = subprocess.check_output(
+                    ['dpkg-deb', '-f', music_deb],
+                )
+                meta = debian.deb822.Deb822(blob)
+
+                self.assertEqual(meta.get('Package'), 'gdptest6-music')
+                self.assertEqual(
+                    meta.get('Version'), '1.000.000+' + GAME_PACKAGE_VERSION)
+                self.assertEqual(meta.get('Priority'), 'optional')
+                self.assertEqual(meta.get('Section'), 'local/games')
+                self.assertEqual(meta.get('Architecture'), 'all')
+                self.assertEqual(meta.get('Multi-Arch'), 'foreign')
+                self.assertEqual(meta.get('Depends'), 'gdptest6-data')
+                self.assertEqual(meta.get('Recommends'), None)
+                self.assertEqual(meta.get('Breaks'), None)
+                self.assertIn(
+                    'game music for',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Genre: Adventure',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Game: A ScummVM test vaguely resembling '
+                    'Leisure Suit Larry 6',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Published by: nobody',
+                    meta.get('Description'))
+
                 contents = subprocess.check_output(
                     ['dpkg-deb', '--contents', doc_deb],
                     text=True,
@@ -265,6 +302,29 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertIn(
                     './usr/share/games/gdptest6-svga/1M.0\n', contents)
 
+                contents = subprocess.check_output(
+                    ['dpkg-deb', '--contents', music_deb],
+                    universal_newlines=True,
+                )
+                self.assertIn(
+                    './usr/share/doc/gdptest6-music/changelog.gz\n', contents)
+                self.assertIn(
+                    './usr/share/doc/gdptest6-music/copyright\n', contents)
+                self.assertIn(
+                    './usr/share/games/gdptest6/music.blob\n', contents)
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_2.ogg\n',
+                    contents
+                )
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_3.ogg\n',
+                    contents
+                )
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_4.ogg\n',
+                    contents
+                )
+
             elif FORMAT == 'deb' and install:
                 completed = subprocess.run(
                     [
@@ -301,6 +361,147 @@ class IntegrationTestCase(unittest.TestCase):
 
                 assert os.environ.get('GDP_TEST_DESTRUCTIVE', '')
                 run_as_root(['dpkg', '--purge'] + package_names, gain_root)
+
+            if 'GDP_TEST_ALL_FORMATS' in os.environ:
+                for f in 'arch deb rpm'.split():
+                    subprocess.check_call(
+                        argv + ['--target-format', f],
+                        env=env,
+                    )
+
+    def test_scummvm_existing_music(self):
+        with TemporaryDirectory(prefix='gdptest.') as tmp:
+            os.mkdir(os.path.join(tmp, 'in'))
+            os.mkdir(os.path.join(tmp, 'out'))
+
+            with open(os.path.join(tmp, 'in', 'gdptest6_cd_track_2.ogg'),
+                      'wb') as writer:
+                writer.write(b'CD Track 2, length 2:30\n')
+
+            with open(os.path.join(tmp, 'in', 'gdptest6_cd_track_3.ogg'),
+                      'wb') as writer:
+                writer.write(b'CD Track 3, length 1:15\n')
+
+            with open(os.path.join(tmp, 'in', 'gdptest6_cd_track_4.ogg'),
+                      'wb') as writer:
+                writer.write(b'CD Track 4, length 3:25\n')
+
+            data_version = '1.000.000+' + GAME_PACKAGE_VERSION
+            doc_version = GAME_PACKAGE_VERSION
+
+            env = os.environ.copy()
+            env['GDP_PKGDATADIR'] = os.path.join(self.builddir, 'tests')
+
+            if 'GDP_UNINSTALLED' in os.environ:
+                argv = [
+                    os.path.join(
+                        os.environ.get('GDP_BUILDDIR', 'out'),
+                        'run-gdp-uninstalled',
+                    )
+                ]
+            else:
+                argv = ['game-data-packager']
+
+            argv.extend([
+                '-d', os.path.join(tmp, 'out'),
+            ])
+
+            argv = argv + [
+                '--no-compress',
+                'scummvm',
+                '--no-download',
+                '--no-search',
+                os.path.join(tmp, 'in'),
+            ]
+
+            # stdout=2 is effectively 2>&1
+            subprocess.check_call(argv, env=env, stdout=2)
+
+            if FORMAT == 'deb':
+                import debian.deb822
+
+                doc_deb = os.path.join(
+                    tmp, 'out', 'gdptest-doc_%s_all.deb' % doc_version)
+                vga_deb = os.path.join(
+                    tmp, 'out',
+                    'gdptest6-data_%s_all.deb' % data_version)
+                svga_deb = os.path.join(
+                    tmp, 'out',
+                    'gdptest6-svga-data_%s_all.deb' % data_version,
+                )
+                music_deb = os.path.join(
+                    tmp, 'out',
+                    'gdptest6-music_%s_all.deb' % data_version
+                )
+
+                self.assertFalse(os.path.isfile(doc_deb))
+                self.assertFalse(os.path.isfile(vga_deb))
+                self.assertFalse(os.path.isfile(svga_deb))
+                self.assertTrue(os.path.isfile(music_deb))
+
+                blob = subprocess.check_output(
+                    ['dpkg-deb', '-f', music_deb],
+                )
+                meta = debian.deb822.Deb822(blob)
+
+                self.assertEqual(meta.get('Package'), 'gdptest6-music')
+                self.assertEqual(
+                    meta.get('Version'), '1.000.000+' + GAME_PACKAGE_VERSION)
+                self.assertEqual(meta.get('Priority'), 'optional')
+                self.assertEqual(meta.get('Section'), 'local/games')
+                self.assertEqual(meta.get('Architecture'), 'all')
+                self.assertEqual(meta.get('Multi-Arch'), 'foreign')
+                self.assertEqual(meta.get('Depends'), 'gdptest6-data')
+                self.assertEqual(meta.get('Recommends'), None)
+                self.assertEqual(meta.get('Breaks'), None)
+                self.assertIn(
+                    'game music for',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Genre: Adventure',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Game: A ScummVM test vaguely resembling '
+                    'Leisure Suit Larry 6',
+                    meta.get('Description'))
+                self.assertIn(
+                    'Published by: nobody',
+                    meta.get('Description'))
+
+                contents = subprocess.check_output(
+                    ['dpkg-deb', '--contents', music_deb],
+                    universal_newlines=True,
+                )
+                self.assertIn(
+                    './usr/share/doc/gdptest6-music/changelog.gz\n', contents)
+                self.assertIn(
+                    './usr/share/doc/gdptest6-music/copyright\n', contents)
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/music.blob\n', contents)
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_1.ogg\n',
+                    contents
+                )
+                self.assertIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_2.ogg\n',
+                    contents
+                )
+                self.assertIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_3.ogg\n',
+                    contents
+                )
+                self.assertIn(
+                    './usr/share/games/gdptest6/gdptest6_cd_track_4.ogg\n',
+                    contents
+                )
+                self.assertIn(
+                    './usr/share/games/gdptest6/track1.ogg -> ', contents)
+                self.assertIn(
+                    './usr/share/games/gdptest6/track2.ogg -> ', contents)
+                self.assertIn(
+                    './usr/share/games/gdptest6/track3.ogg -> ', contents)
+                self.assertNotIn(
+                    './usr/share/games/gdptest6/track4.ogg -> ', contents)
 
             if 'GDP_TEST_ALL_FORMATS' in os.environ:
                 for f in 'arch deb rpm'.split():
