@@ -3,6 +3,7 @@ longname: Indiana Jones and the Fate of Atlantis
 franchise: Indiana Jones
 copyright: "\u00a9 1992 LucasArts"
 plugin: scummvm_common
+gameid: 'scumm:atlantis'
 wiki: Indiana_Jones_and_the_Fate_of_Atlantis
 wikipedia: https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Fate_of_Atlantis
 gog:
