@@ -69,9 +69,12 @@ packages:
     install_to: $assets/railroad-tycoon2
     rip_cd:
       encoding: mp3
-      filename_format: "music/track%02d.mp3"
+      filename_format: "rt2_cd_track_%02d.mp3"
       first_track: 2
       last_track: 16
+      symlinks:
+        - filename_format: "music/track%02d.mp3"
+          offset: 0
 
 files:
   rt2-1.54c-unified-x86.run:

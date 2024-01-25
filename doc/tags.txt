@@ -6,7 +6,7 @@ compression: bool/list of strings (=argv)
 aliases: list
 engine: string
 plugin: string
-gameid: string (scummvm,residualvm)
+gameid: string (scummvm)
 genre: string
 steam:
   id: int
@@ -66,7 +66,18 @@ packages:
       id: int
       path: string
     rip_cd:
+      encoding: vorbis|mp3
+      filename_format: string
       first_track: int
+      last_track: int
+      symlinks:
+        filename_format: string
+        offset: int
+      known_rips:
+        filename_format: string
+        offset: int
+      alternatives:
+        <name>: list
     symlinks:
     # methods for listing needed files
     install: list

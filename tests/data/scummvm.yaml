@@ -35,6 +35,22 @@ packages:
     install:
       - booklet.pdf
 
+  gdptest6-music:
+    expansion_for: gdptest6-data
+    install_to: $assets/gdptest6
+    version: '1.000.000'
+    rip_cd:
+      encoding: vorbis
+      filename_format: "gdptest6_cd_track_%d.ogg"
+      first_track: 2
+      last_track: 4
+      symlinks:
+        - filename_format: 'track%d.ogg'
+          offset: -1                         # CD track 2 -> track1.ogg
+      alternatives:
+        gog:
+        - music.blob
+
 files:
   booklet.pdf:
     install_to: $pkgdocdir
@@ -52,5 +68,8 @@ groups:
   documentation: |
     18        d6b51e59f0c72bfd033c1cac4751efd1 manual.pdf
     25        0b6ea18e1593530423c681e55eb2a393 booklet.pdf
+
+  musicbundle: |
+    524288    59071590099d21dd439896592338bf95 music.blob
 ...
 

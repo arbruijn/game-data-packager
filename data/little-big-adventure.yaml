@@ -15,27 +15,57 @@ packages:
     langs: [en, de, es, fr, it]
     install:
       - assets
-      - music flac
       - video
-      - lba.cfg
       - lba_gri.hqr
+    optional:
+      - lba.cfg
     doc:
       - manual.pdf
       - readme.txt
     license:
       - licenses
+    rip_cd:
+      encoding: mp3
+      filename_format: "lba_cd_track_%d.mp3"
+      first_track: 2
+      last_track: 10
+      symlinks:
+      - filename_format: "track%d.mp3"
+        offset: -1                              # CD track 2 -> track1.mp3
+      known_rips:
+      - filename_format: "music/track_%02d.mp3" # the GOG.com versions
 
 files:
-  # GOG.com installer (Windows)
   setup_little_big_adventure_1.0_(28186).exe:
+    # This GOG version contains a CD image of the original game.
+    # (LBA.DAT is a cue sheet and LBA.GOG contains the raw image data.)
+    # Although ScummVM can identify the GOG version via LBA.GOG [1], it currently
+    # (version 2.5.1) does not seem to be able to use the CD image's content, as
+    # it neither plays the movies nor the CD music tracks.
+    # The ISO image contains the *.fla video files that are missing from the GOG
+    # installer, but lacks the *.vox sound files that are only included in the
+    # GOG installer.
+    unsuitable: This version is not supported by Game-Data-Packager
     provides:
       - assets
-      - cd image
+      - cd image 28186
       - lba.cfg?gog
       - lba_gri.hqr?gog
       - manual.pdf
       - readme.txt?gog
       - licenses
+    unpack:
+      format: innoextract
+
+  setup_twinsens_little_big_adventure_classic_3.2.3.2_(61767).exe:
+    provides:
+      - assets
+      - cd image 61767
+      - lba_gri.hqr?gog
+      - manual.pdf
+      - licenses
+      - music gog
+      - video
     unpack:
       format: innoextract
 
@@ -58,32 +88,17 @@ groups:
   archives:
     group_members: |
       438657152 43d4926dc8a56a95800e746ac9797201 setup_little_big_adventure_1.0_(28186).exe
+      591504584 4d8c79ab2daa1de6dfedc9ce5799ff1b setup_twinsens_little_big_adventure_classic_3.2.3.2_(61767).exe
 
-  # The GOG version contains a CD image of the original game.
-  # (LBA.DAT is a cue sheet and LBA.GOG contains the raw image data.)
-  # Although ScummVM can identify the GOG version via LBA.GOG [1], it currently
-  # (version 2.5.1) does not seem to be able to use the CD image's content, as
-  # it neither plays the movies nor the CD music tracks.
-  #
-  # The contained ISO image and audio tracks can be extracted with bchunk like
-  # follows:
-  #
-  #   $ bchunk -w LBA.GOG LBA.DAT track_
-  #
-  # The ISO image contains the *.fla video files that are missing from the GOG
-  # installer, but lacks the *.vox sound files that are only included in the
-  # GOG installer.
-  # In order for ScummVM to be able to use the extracted audio tracks, they
-  # need to be converted to either FLAC or Ogg Vorbis and their file names need
-  # to follow a certain scheme [2].
-  #
-  # [1] https://github.com/scummvm/scummvm/blob/7fa0835be7d12b1115f5f572f0d22c4ef57f7fc3/engines/twine/detection.cpp#L431-L478
-  # [2] https://github.com/scummvm/scummvm/blob/7fa0835be7d12b1115f5f572f0d22c4ef57f7fc3/doc/docportal/use_scummvm/game_files.rst#cd-audio
-  #
-  cd image:
+  cd image 28186:
     group_members: |
-      438       5f682c302f4f54136e0c7101cf4c6806 lba.dat
+      438       5f682c302f4f54136e0c7101cf4c6806 lba.dat?28186
       380666496 7ee4e229c66b69480d16e6280a1af603 lba.gog
+
+  cd image 61767:
+    group_members: |
+      438       a4a5dea7b916b0e8bc11fe8348a6dd77 lba.dat?61767
+      380666496 7ee4e229c66b69480d16e6280a1af603 lba.dot
 
   misc:
     group_members: |
@@ -145,18 +160,17 @@ groups:
       923434    a502206198f9a4993998e3453facf661 vox/fr_010.vox
       1970953   6528544bd4945de2bbf2e72384ec596e vox/fr_gam.vox
 
-  # The audio tracks from the CD image converted to FLAC.
-  music flac:
+  music gog:
     group_members: |
-      17256080  64eb9f20678251b21171e5b95b2b137e track_01.flac
-      15729305  7b236fbdeeef9eb9852761829356edef track_02.flac
-      14133787  f5b6aa17ea52cdb8948adb5d8704d82d track_03.flac
-      15148776  22dfdf027bde0688ba0d7f6b93960520 track_04.flac
-      14692313  66400dcd024661ab8ca975ebc3468b6f track_05.flac
-      6862493   40d0890c2e20947ca5cc9de00d6d023a track_06.flac
-      18051774  776970c81c470594f42e4404b288d44f track_07.flac
-      10433818  dd28ca2d38937e6cd403af25cf77f560 track_08.flac
-      22709140  026997d139a50af3b078ab3352b92f5d track_09.flac
+      5186261   134de5f8f13f8aafee8c5c3e74cdf25d music/track_02.mp3
+      4550514   015974f4d606e3ce909b948f68c4b76d music/track_03.mp3
+      3978468   1f8c825fe96217407a103edd6b87eae1 music/track_04.mp3
+      4399752   5f2ea9f176af7881a383915559fa7cc7 music/track_05.mp3
+      4314320   b2e26f27855eb3997b6c7970274810e1 music/track_06.mp3
+      2563169   1f9165b786c753713ec4461cb6add020 music/track_07.mp3
+      5843135   5cd4da246ae8358effeae9567ce4a017 music/track_08.mp3
+      2573833   f7cfd042242fa6994950db6c104b3897 music/track_09.mp3
+      6299750   24354f88b5393127c389bbcc70660370 music/track_10.mp3
 
   video:
     group_members: |
@@ -243,7 +257,9 @@ sha1sums: |
   cf70497226209126e4e2711401513aa8fcb5f581 invobj.hqr
   f9a721d3684d48749c4332e8b7b667499fba8ab4 lba.cfg?cd
   ecca0e691383d61eefbc32be486b3dfeca85b237 lba.cfg?gog
-  82a15a7b84e7babe62f413ab9b583ab5707089d6 lba.dat
+  82a15a7b84e7babe62f413ab9b583ab5707089d6 lba.dat?28186
+  fa141a9e56f9f1a9f818e5ce889be93ae931d333 lba.dat?61767
+  833fe93d9fba5b83d44b4807ca14e3bf0f777459 lba.dot
   833fe93d9fba5b83d44b4807ca14e3bf0f777459 lba.gog
   eea55d055ca18a9fbb2987b43caa8a4c7d3da19e lba_bll.hqr
   d7b794ca011a8d198828a284b967eca5cba516f2 lba_brk.hqr
@@ -252,6 +268,15 @@ sha1sums: |
   2391637ba2621e56bf50256c3fbc5b7af76bb024 manual.pdf
   fff2b27e95d5333d652fbd4bcab6cf9c90da2147 midi_mi.hqr
   72deca406a0c263502119883e77318c6719f24a9 midi_sb.hqr
+  2c040204292d11de304fcf7edea2d803cbd8c513 music/track_02.mp3
+  b56e0407be86003d6101c2f979ddfc3275b7214d music/track_03.mp3
+  5619fc0fb19d577da7dd3860ca5d92c5e1c29061 music/track_04.mp3
+  70bbab6e43aa03e1f934b8cd84f4ab9e3a03dd51 music/track_05.mp3
+  b76a2062188cab545c6370e254f23aa24614f49a music/track_06.mp3
+  131daddf74e8ca1d31bde6f0686ef1f635540510 music/track_07.mp3
+  588cbaaed4989cd9343fcd2c8b057211f36b9f34 music/track_08.mp3
+  de5799803718d129482078649f5acdb848097395 music/track_09.mp3
+  063e6769b084ec02cbb85482af48a53104e76cf1 music/track_10.mp3
   762e2f778117245f769172422b790d4c64832c87 readme.txt?cd
   6626b59c9cd620f39f33f4b7a422c7bfec92bd5d readme.txt?gog
   f693fb8ad48f1da2aa58939829010d94310d0959 relent.exe
@@ -259,6 +284,7 @@ sha1sums: |
   cb21aa97e2bdce4d8030922cfbaa5d124c2b7b8b samples.hqr
   1b203108dce6e4a73e4659e38cf077f25943ea79 scene.hqr
   89944ab876b33dc776f7ba6700d70e51b0212949 setup_little_big_adventure_1.0_(28186).exe
+  1b1894abfd40b83489653895df4cfb996a42bede setup_twinsens_little_big_adventure_classic_3.2.3.2_(61767).exe
   53972d0c8a0980f72a848188980e2214e3aad760 sprites.hqr
   80f1a6482809d7f8038c3a4c48d214eb406d6bf4 text.hqr
   481c72ec286df0869634348742cbae3e3be5ae48 vox/de_000.vox
@@ -337,7 +363,9 @@ sha256sums: |
   fb43cd0f57de15b7a2f13745a7900b3c471a817dc1e998cae152a43968cd42cb invobj.hqr
   156a1d9391ad5957dc37c3fb74a323c87415b772985812654e1bdaa96394cf21 lba.cfg?cd
   6759ac3b429527332c6f3544506e6343cca318701bdd36c3123ee65f7f7be3b4 lba.cfg?gog
-  131e4947c77f85141fbf45731fd64112b0115141ab3580edb23252c148e3bbb7 lba.dat
+  131e4947c77f85141fbf45731fd64112b0115141ab3580edb23252c148e3bbb7 lba.dat?28186
+  0055035b8a1b146eaf1e6d9fd3a7baf5bdae9df8c06167b822e8eb90ad686ab2 lba.dat?61767
+  1d3a8b4260b268bebe2951d8266009fb353f1d0ae43dad566717400eb38c89bd lba.dot
   1d3a8b4260b268bebe2951d8266009fb353f1d0ae43dad566717400eb38c89bd lba.gog
   e4f101ca3a746d27376cb171fc3c790c0ae0e991426f5321677eff3c8ac59f4c lba_bll.hqr
   26cfb2564b81488fde887bf25b3c94159c0e933e4ab63175cd4ca6493b0ff13e lba_brk.hqr
@@ -346,6 +374,15 @@ sha256sums: |
   3cda6c01fc77bb7fb732eb554ca1c97d618eb7d7b48d431c25121765db4245e2 manual.pdf
   f7dbc4f5d852558aaf5e37a9407cbcf5ea1c1c4342cdb8467de0f01581418239 midi_mi.hqr
   0076e3f41aa082e6950ad497762a2a5df69d046a5b82c6141dabed1c4324bda4 midi_sb.hqr
+  25246b655786ac6564f7bf63e734634eff1f24b28ff1120187dce5b5fd0285eb music/track_02.mp3
+  2c494cefe3669c6752ded4baf10cce0bd45e97f694fb47487cb3f62c7303df2e music/track_03.mp3
+  5655bc7d7d7d292bb2ccc6b22a814c1519b3b8324a7856ca6f75cc048faa00d4 music/track_04.mp3
+  0218163bfc44795043673c792fabb0a873e1d68ce0459fa6b63314391f183397 music/track_05.mp3
+  2b1bf52404d97b4f6d16b03cf7941e4effc4a8016486ba018a54441c1983fbc1 music/track_06.mp3
+  1f8a580a6fbc51876afbc15b54cb8d48f0ee5ad9339a311ed32153750d6e3584 music/track_07.mp3
+  1da503c8f634d2728870463b6aedb9aec03cc75fa5294e186971daed88042076 music/track_08.mp3
+  0f2ec9fa335dd05c0854f9eab8d0a88fe431256fd26e337e2849e15aa2549d9a music/track_09.mp3
+  587abc216229ba8ee3e1ca067a03ddf4152f923d112c0513a1254444ea79e6f8 music/track_10.mp3
   c7370748eb904ddc0bb93c08e2705b708ad5021dae0f1c74c12e8ed509c7ef7a readme.txt?cd
   fa2a5200ec7e5554067cded79449bddc8f030272cdff404ea9d696c474cb45b6 readme.txt?gog
   7bb02e35f5811c38223adeceb6602a9141a1838a981da7561153424c4d867fcf relent.exe
@@ -353,6 +390,7 @@ sha256sums: |
   28fb96895d8177cdce2d52cb4b0d6112ae0a79346ffac321781d98cd98b290c2 samples.hqr
   a320c359fd41ef2b1be93f885a840615c316c83be50e5e81e90f93dbb647c859 scene.hqr
   b7b9cd7d2e79bc385fc1591b5f63f1de83f9c843e97c8441b9fdc32c815e2835 setup_little_big_adventure_1.0_(28186).exe
+  d94c785f50b133664902b845246c77f4acb0f6eae7254493bca758f9b2ef8605 setup_twinsens_little_big_adventure_classic_3.2.3.2_(61767).exe
   425f7486a652085b04ed5ca2c214475255015f20764d7476117b6bac4a9e9780 sprites.hqr
   ec60aa7323a2e8daa270bda71db9db1dff4062b2048c37dc7ff9f6c641667cd2 text.hqr
   0e807d183bad6af7b7d6e68ee450b37fc0102f2187f220657cb6e790c3b6a2ac vox/de_000.vox

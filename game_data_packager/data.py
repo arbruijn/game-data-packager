@@ -895,8 +895,6 @@ class Package:
             self.version = data['version'] + '+' + GAME_PACKAGE_VERSION
 
         if 'rip_cd' in data:
-            self.data_type = 'music'
-
             assert isinstance(self.rip_cd.get('first_track', 2), int), \
                 self.name
             assert isinstance(self.rip_cd.get('last_track', 99), int), \
@@ -906,7 +904,10 @@ class Package:
             # we only support Ogg Vorbis & MP3 for now
             assert self.rip_cd['encoding'] in ['vorbis', 'mp3'], self.name
 
-            if self.description is None:
+            if self.name.endswith('-music'):
+                self.data_type = 'music'
+
+            if self.name.endswith('-music') and self.description is None:
                 self.description = "This package contains the soundtrack, " \
                                    "copied from the CD-ROM\n"
                 if self.rip_cd['encoding'] == 'vorbis':
@@ -934,6 +935,18 @@ class Package:
                     assert isinstance(v, int)
                     tracks[int(k)] = v
                 self.rip_cd['reuse']['tracks'] = tracks
+
+            if 'alternatives' in self.rip_cd:
+                for altname, fileset in self.rip_cd['alternatives'].items():
+                    assert isinstance(altname, str), self.name
+                    assert isinstance(fileset, list), self.name
+
+            if 'symlinks' in self.rip_cd:
+                for symlink in self.rip_cd['symlinks']:
+                    assert 'filename_format' in symlink, self.name
+                    assert 'offset' in symlink, self.name
+                    symlink['filename_format'] % 1
+                    assert isinstance(symlink.get('offset'), int), self.name
 
         elif self.section == 'doc':
             self.data_type = 'documentation'
