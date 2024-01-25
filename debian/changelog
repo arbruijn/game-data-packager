@@ -2,29 +2,46 @@ game-data-packager (77) UNRELEASED; urgency=medium
 
   * New features:
     - extract the bundled icon from GOG games [Sébastien Noel]
+      (Closes: #1051856)
   * New games:
     - Alex4: this game was first thought to be GPL licensed
              and wholy packaged as such in Debian;
              but in the end it's only the engine part,
              the data is merely "freeware" (see #1035043) [adetiste]
     - Detective Gallo [Dennis Menschel]
+    - Descent 3 [Sébastien Noel]
     - Flashback [adetiste]
+    - Heretic 2 [Sébastien Noel]
+    - Kohan: Immortal Sovereigns [Sébastien Noel]
     - Pushover [adetiste]
+    - Railroad Tycoon 2 [Sébastien Noel]
     - Roller Coaster Tycoon 2 (and 1) [Mathias Gibbens]
+    - Sid Meier's Alpha Centauri [Sébastien Noel]
     - Tomb Raider 1 [adetiste]
     - Unreal Tournament 2004 [Sébastien Noel]
   * New versions:
     - Darkforces: add French version [Sébastien Noel]
     - Doom3: add 'Classic Doom' & 'The Lost Mission'
              expansions [Sébastien Noel]
+    - Indiana Jones and the Fate of Atlantis,
+      Indiana Jones and the Last Crusade:
+      add support for latest GOG releases [Mathias Gibbens]
     - Jazz Jackrabbit: add support for new GOG.com archive [fabian]
+    - Loom: add support for CD version [Sébastien Noel]
     - Quake2: add support for "Zaero" mission pack
               (Closes: #800503) [Sébastien Noel]
+    - Return To Zork: add support for CD version [Sébastien Noel]
+    - Unreal Tournament (1999): update to version 469d [Sébastien Noel]
+    - The Secret of Monkey Island, Indiana Jones and the Last Crusade:
+      add English EGA floppy version [Mathias Gibbens]
   * Bug fixes:
     - fix TypeError when gdp prints warnings [Anatoliy Gunya]
     - fix html docs file names in quake2-groundzero-data [Anatoliy Gunya]
     - fix Readme.html path in Quake 3 documentation [Anatoliy Gunya]
     - fix broken symlinks in quake3-team-arena-data [Anatoliy Gunya]
+    - fix gameid for Indiana Jones and the Fate of Atlantis [Sébastien Noel]
+      (Closes: #1059449)
+    - fix unbuildable "Little Big Adventure" package [Sébastien Noel]
   * Internal changes:
     - d/rules: trim using new execute_after_* syntax [adetiste]
     - add more type annotations to Python code [adetiste]
@@ -32,6 +49,8 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - gdp_launcher_base: use os.EX_* instead of magic numbers [adetiste]
     - doom_common: remove prboom-plus on Debian and add crispy-doom
       as alternative engine on some expansions. [Sébastien Noel]
+    - add support for symlinks with offset to CD ripping code
+      [Sébastien Noel]
 
  -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2023 12:40:05 +0100
 
