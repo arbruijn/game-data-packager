@@ -106,6 +106,15 @@ files:
     provides:
       - files in 1.4.0b patch
 
+  README.mercenary:
+    download: https://mirrors.dotsrc.org/lokigames/updates/descent3/mercenary-1.0.run.txt
+
+  d3merc.pkg:
+    unpack:
+      format: d3pkg
+    provides:
+      - mercenary assets
+
   data.tar.gz:
     unpack:
       format: tar.gz
@@ -310,6 +319,7 @@ files:
 groups:
   misc:
     group_members: |
+      330722370 f5d331b3666768b0254a31840d9ae642 d3merc.pkg
       8065846   2aafce69125ca67a4187d0cce8c37d60 data.tar.gz
       4863053   b62e6873c45acea7ab9451f820373509 shared.tar.gz
       2736956   252e242e57e15a9afab7d6fd69f562ae descent3-1.4.0a-x86.run
@@ -435,7 +445,6 @@ groups:
       155417956 7f5fb6d0c590c1c7bc92c538e774499f movies/level1.mve
       32122472  aec189ec8949862e6205fa72f63035de movies/level5.mve
 
-  # TODO: find how to extract theses files from 'd3merc.pkg'
   mercenary assets:
     group_members: |
       212406907 6074b2472abd8300ea84d5cd94a44909 merc.hog
@@ -474,6 +483,7 @@ sha1sums: |
   8c57db4fdf8bed7e0f96bdb9f21864ee5709e9e0 Dedicated.cfg
   9d96baaf11dea67015c626f817084699a0af5db6 d3.hog
   78fb84e890a3f7c0d5696ccca0bf7e4ef2a7a9f0 d3-linux.hog
+  0488cdc83626ef4a85b17dd68435572f9c7d761c d3merc.pkg
   7ee4b0f38e9b5c94206e227f545ae1469ee72561 data.tar.gz
   efaee1a0b21b12bfda8c3b356c76dbf8d20ef89f demo/Secret2.dem
   66928e6cbb59c3a3bce606959ef4a865fe04e642 demo/empty
@@ -587,6 +597,7 @@ sha256sums: |
   a1b541a492dfccb6f260e6a07faf5ba70bfe86e019784eabc856431d6bf073e3 Dedicated.cfg
   a0f1cb2c1a73da828a5fd4e80d6544b63da04e177dc2b894d9e6418296bc24c6 d3.hog
   1da986ac20e0ef99107bfaa7efe2df4ba5efb7c71f572a88def60a3c012218f3 d3-linux.hog
+  6fded1c7ed4137611a1b79c42dbc5bfad53ce50b82a50310c8032bab35e2d456 d3merc.pkg
   b8f757b8aa518e1dad02432429a5919b5ff33189560a108b3db36962d5090e4e data.tar.gz
   fb319919b1e67d150f9549f6ebdc9e060bd91246320c4a64b2535fd4d410f3d7 demo/Secret2.dem
   dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563 demo/empty

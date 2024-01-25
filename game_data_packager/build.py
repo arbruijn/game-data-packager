@@ -33,6 +33,7 @@ from .packaging import (
 )
 from .paths import (DATADIR)
 from .unpack import (TarUnpacker, ZipUnpacker)
+from .unpack.d3pkg import (D3Pkg)
 from .unpack.innoextract import (InnoSetup)
 from .unpack.umod import (Umod)
 from .util import (
@@ -1548,6 +1549,22 @@ class PackagingTask:
                             ] + to_unpack,
                             cwd=tmpdir,
                         )
+                    self.consider_file_or_dir(tmpdir, provider=provider)
+                elif fmt == 'd3pkg':
+                    logger.debug(
+                        'Extracting %r from %s', to_unpack, found_name,
+                    )
+                    tmpdir = os.path.join(
+                        self.get_workdir(), 'tmp', provider_name + '.d',
+                    )
+                    mkdir_p(tmpdir)
+
+                    with D3Pkg(os.path.abspath(found_name)) as unpacker:
+                        unpacker.extractall(tmpdir)
+
+                    # this format doesn't store a timestamp, so the extracted
+                    # files will instead inherit the archive's timestamp
+                    recursive_utime(tmpdir, os.stat(found_name).st_mtime)
                     self.consider_file_or_dir(tmpdir, provider=provider)
                 elif fmt == 'cat':
                     self.cat_files(package, provider, wanted)
@@ -3090,7 +3107,7 @@ class PackagingTask:
 
         # builtins
         if fmt in (
-            'cat', 'dos2unix', 'gzip',
+            'cat', 'd3pkg', 'dos2unix', 'gzip',
             'tar.*', 'tar.gz', 'tar.bz2', 'tar.xz',
             'umod', 'zip',
         ):
