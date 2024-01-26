@@ -369,7 +369,7 @@ class IntegrationTestCase(unittest.TestCase):
                         env=env,
                     )
 
-    def test_scummvm_existing_music(self):
+    def test_scummvm_existing_music(self) -> None:
         with TemporaryDirectory(prefix='gdptest.') as tmp:
             os.mkdir(os.path.join(tmp, 'in'))
             os.mkdir(os.path.join(tmp, 'out'))
