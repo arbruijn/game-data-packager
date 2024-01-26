@@ -44,7 +44,8 @@ engines = get_engines()
 
 def get_tools() -> set[str]:
     '''Recommended & Suggests tools that may be in contrib'''
-    pass
+    tools: set[str] = set()
+    return tools
 
 
 cache = apt.Cache()
