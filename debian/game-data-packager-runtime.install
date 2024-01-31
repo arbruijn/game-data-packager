@@ -33,6 +33,8 @@ usr/share/games/game-data-packager-runtime/launch-wolfsp.json
 usr/share/games/game-data-packager-runtime/missing-data.txt
 usr/share/games/game-data-packager-runtime/scummvm/*.desktop
 usr/share/games/game-data-packager-runtime/descent3.desktop
+usr/share/games/game-data-packager-runtime/dhewm3-cdoom.desktop
+usr/share/games/game-data-packager-runtime/dhewm3-d3le.desktop
 usr/share/games/game-data-packager-runtime/heretic2.desktop
 usr/share/games/game-data-packager-runtime/kohan.desktop
 usr/share/games/game-data-packager-runtime/railroad-tycoon2.desktop

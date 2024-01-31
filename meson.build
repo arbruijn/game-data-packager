@@ -198,6 +198,8 @@ endforeach
 
 foreach game : [
   'descent3',
+  'dhewm3-cdoom',
+  'dhewm3-d3le',
   'heretic2',
   'kohan',
   'railroad-tycoon2',

@@ -7,7 +7,6 @@
 
 from __future__ import annotations
 
-import configparser
 import glob
 import logging
 import os
@@ -45,6 +44,7 @@ class Doom3Task(PackagingTask):
         assert package is not None
         if package.name in (
             'doom3-classic-data',
+            'doom3-the-lost-mission-data',
         ) and (
             self.packaging.get_architecture()
             != self.builder_packaging.get_architecture()
@@ -77,14 +77,6 @@ class Doom3Task(PackagingTask):
         libname = {
             'doom3-classic-data': 'cdoom',
             'doom3-the-lost-mission-data': 'd3le',
-        }[package.name]
-        base_game = {
-            'doom3-classic-data': 'base',
-            'doom3-the-lost-mission-data': 'd3xp',
-        }[package.name]
-        desktop_description = {
-            'doom3-classic-data': 'Classic DOOM³',
-            'doom3-the-lost-mission-data': 'DOOM³: The Lost Mission',
         }[package.name]
 
         # Build & install the mod lib
@@ -124,35 +116,11 @@ class Doom3Task(PackagingTask):
         ])
 
         # Desktop file
-        appdir = os.path.join(destdir, 'usr/share/applications')
-        mkdir_p(appdir)
-
-        desktop = configparser.RawConfigParser()
-        desktop.optionxform = lambda option: option     # type: ignore
-        desktop['Desktop Entry'] = {}
-        entry = desktop['Desktop Entry']
-        entry['Name'] = desktop_description
-        entry['GenericName'] = desktop_description
-        entry['TryExec'] = 'dhewm3'
-        entry['Exec'] = 'dhewm3 +set fs_game {} +set fs_game_base {}'.format(
-                                             libname, base_game)
-        entry['Icon'] = 'doom3.png'
-        entry['Terminal'] = 'false'
-        entry['Type'] = 'Application'
-        entry['Categories'] = 'Game'
-        entry['Keywords'] = 'doom3,game,First-Person-Shooter'
-
-        per_package_state.lintian_overrides.add(
-            'desktop-command-not-in-package {} '
-            '[usr/share/applications/{}-{}.desktop]'.format(
-                'dhewm3', 'dhewm3', libname,
-            )
-        )
-        with open(
-            os.path.join(appdir, '%s-%s.desktop' % ('dhewm3', libname)),
-            'w', encoding='utf-8',
-        ) as output:
-            desktop.write(output, space_around_delimiters=False)
+        appdir = 'usr/share/applications'
+        symlinkdir = '$assets/game-data-packager-runtime'
+        symlinksrc = os.path.join(symlinkdir, 'dhewm3-%s.desktop' % libname)
+        symlinkdest = os.path.join(appdir, 'dhewm3-%s.desktop' % libname)
+        package.symlinks[symlinkdest] = symlinksrc
 
 
 GAME_DATA_SUBCLASS = Doom3GameData
