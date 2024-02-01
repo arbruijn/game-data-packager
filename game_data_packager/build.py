@@ -2402,6 +2402,7 @@ class PackagingTask:
             ready,
             compress=getattr(args, 'compress', True),
             destination=destination,
+            download=getattr(args, 'download', True),
         )
 
         rm_rf(os.path.join(self.get_workdir(), 'tmp'))
@@ -2925,6 +2926,7 @@ class PackagingTask:
         ready: Iterable[Package],
         destination: str,
         compress: bool,
+        download: bool,
     ) -> set[str]:
         packages = set()
 
@@ -2945,7 +2947,11 @@ class PackagingTask:
                     self.package_architectures.get(package.name, 'all'),
                 )
             )
-            per_package_state = PerPackageState(package, per_package_dir)
+            per_package_state = PerPackageState(
+                                    package,
+                                    per_package_dir,
+                                    download
+                                )
             self.__fill_dest_dir(per_package_state)
 
             # only compress if the caller says we should, the YAML

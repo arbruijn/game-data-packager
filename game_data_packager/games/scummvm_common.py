@@ -11,6 +11,8 @@ import configparser
 import logging
 import os
 import subprocess
+import urllib.error
+import urllib.request
 from collections.abc import (Iterable, Iterator)
 from typing import (Any, TYPE_CHECKING)
 
@@ -119,6 +121,60 @@ class ScummvmTask(PackagingTask):
                             if os.path.isdir(path):
                                 yield path
 
+    def download_icon(
+        self,
+        per_package_state: PerPackageState
+    ) -> str | None:
+        '''this is "Fair Use", the user already owns the game assets'''
+        scummvm_toc = 'https://raw.githubusercontent.com/' + \
+                      'scummvm/scummvm-icons/master/TOC.md'
+
+        package = per_package_state.package
+        dest_icon = os.path.join(self.get_workdir(), package.name + '.png')
+        gameid = package.gameid or self.game.gameid
+        dlfilename = None
+
+        if not per_package_state.download:
+            return None
+
+        if ':' in gameid:
+            splited = gameid.split(':')
+            dlfilename = '%s-%s.png' % (splited[0], splited[1])
+        else:
+            try:
+                response = urllib.request.urlopen(scummvm_toc)
+            except urllib.error.HTTPError:
+                logger.warning("Can't download %s", scummvm_toc)
+                return None
+
+            for line in response.read().decode('utf-8').split("\n"):
+                if f"| {gameid} " in line:
+                    splited = (line.split('|'))
+                    splited = [s.strip() for s in splited]
+                    if splited[1] == "✅":
+                        dlfilename = '%s-%s.png' % (splited[2], splited[3])
+                    else:
+                        dlfilename = '%s.png' % splited[2]
+                    break
+
+        if dlfilename is None:
+            logger.debug("Can't find an icon to download for '%s'", gameid)
+            return None
+
+        url = 'https://raw.githubusercontent.com/' + \
+              'scummvm/scummvm-icons/master/icons/%s' % dlfilename
+        try:
+            logger.debug("Downloading icon %s", url)
+            response = urllib.request.urlopen(url)
+        except urllib.error.HTTPError:
+            logger.warning("Can't download %s", url)
+            return None
+
+        with open(dest_icon, 'wb') as w:
+            w.write(response.read())
+
+        return dest_icon
+
     def fill_extra_files(
         self,
         per_package_state: PerPackageState
@@ -156,6 +212,7 @@ class ScummvmTask(PackagingTask):
                       os.path.join(
                           DATADIR,
                           self.game.shortname.strip('1234567890') + '.png'),
+                      self.download_icon(per_package_state),
                       ):
             if from_ and os.path.exists(from_):
                 mkdir_p(pixdir)
