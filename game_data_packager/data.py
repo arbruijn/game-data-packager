@@ -750,6 +750,7 @@ class Package:
                 'component',
                 'copyright',
                 'copyright_notice',
+                'data_type',
                 'description',
                 'disks',
                 'empty',
