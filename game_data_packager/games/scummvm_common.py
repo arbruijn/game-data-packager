@@ -15,10 +15,11 @@ from collections.abc import (Iterable, Iterator)
 from typing import (Any, TYPE_CHECKING)
 
 from ..build import (PackagingTask)
-from ..data import (Package)
+from ..data import (Package, PackageRelation)
 from ..game import (GameData)
 from ..paths import DATADIR
 from ..util import (mkdir_p)
+from ..version import (GAME_PACKAGE_VERSION)
 
 logger = logging.getLogger(__name__)
 
@@ -130,10 +131,25 @@ class ScummvmTask(PackagingTask):
 
         if package.type not in ('demo', 'full') and not package.gameid:
             return
+        if package.data_type == 'binaries':
+            return
+        if package.name.endswith('-music'):
+            return
+        if package.name.endswith('-video'):
+            return
 
-        icon = package.name
+        assert package.name.endswith('-data'), package.name
+
+        package.relations['recommends'].append(
+            PackageRelation(
+                'game-data-packager-runtime (>= %s~)' % GAME_PACKAGE_VERSION
+            )
+        )
+
+        icon = package.name[0:len(package.name)-len('-data')]
         pixdir = os.path.join(destdir, 'usr/share/pixmaps')
         for from_ in (self.locate_steam_icon(package),
+                      os.path.join(pixdir, self.get_extra_icon_name(package)),
                       os.path.join(DATADIR, package.name + '.png'),
                       os.path.join(DATADIR, self.game.shortname + '.png'),
                       os.path.join('/usr/share/pixmaps', icon + '.png'),
@@ -146,13 +162,15 @@ class ScummvmTask(PackagingTask):
                 install_data(from_, os.path.join(pixdir, '%s.png' % icon))
                 break
         else:
-            png_name = self.get_extra_icon_name(package)
-            if os.path.exists(os.path.join(pixdir, png_name)):
-                icon = png_name[:-4]
-            else:
-                icon = 'org.scummvm.scummvm'
+            svgdir = '/usr/share/icons/hicolor/scalable/apps'
+            symlinkdir = '$assets/game-data-packager-runtime'
+            symlinksrc = os.path.join(symlinkdir, 'scummvm.svg')
+            symlinkdest = os.path.join(svgdir, '%s.svg' % icon)
+            package.symlinks[symlinkdest] = symlinksrc
+            from_ = symlinkdest
 
         assert from_ is not None
+
         from_ = os.path.splitext(from_)[0] + '.svgz'
         if os.path.exists(from_):
             svgdir = os.path.join(
@@ -161,75 +179,12 @@ class ScummvmTask(PackagingTask):
             mkdir_p(svgdir)
             install_data(from_, os.path.join(svgdir, '%s.svgz' % icon))
 
-        appdir = os.path.join(destdir, 'usr/share/applications')
-        mkdir_p(appdir)
+        appdir = 'usr/share/applications'
 
-        desktop = configparser.RawConfigParser()
-        desktop.optionxform = lambda option: option     # type: ignore
-        desktop['Desktop Entry'] = {}
-        entry = desktop['Desktop Entry']
-        entry['Name'] = package.longname or self.game.longname
-        assert type(self.game.genre) is str
-        entry['GenericName'] = self.game.genre + ' Game'
-        entry['TryExec'] = 'scummvm'
-        entry['Icon'] = icon
-        entry['Terminal'] = 'false'
-        entry['Type'] = 'Application'
-        entry['Categories'] = (
-            'Game;%sGame;' % self.game.genre.replace(' ', '')
-        )
-        gameid = package.gameid or self.game.gameid
-        install_to = self.packaging.substitute(package.install_to,
-                                               package.name)
-        if len(package.langs) == 1:
-            entry['Exec'] = 'scummvm -p %s %s' % (
-                    os.path.join('/', install_to), gameid)
-            per_package_state.lintian_overrides.add(
-                'desktop-command-not-in-package {} '
-                '[usr/share/applications/{}.desktop]'.format(
-                    'scummvm', package.name,
-                )
-            )
-        else:
-            pgm = package.name[0:len(package.name)-len('-data')]
-            entry['Exec'] = pgm
-            bindir = self.packaging.substitute(
-                self.packaging.BINDIR, package.name,
-            )
-            bindir = os.path.join(destdir, bindir.strip('/'))
-            assert bindir.startswith(destdir + '/'), (bindir, destdir)
-            mkdir_p(bindir)
-            path = os.path.join(bindir, pgm)
-            if 'en' not in package.langs:
-                package.langs.append('en')
-            with open(path, 'w') as f:
-                f.write('#!/bin/sh\n')
-                f.write('GAME_LANG=$(\n')
-                f.write(
-                    "echo $LANGUAGE $LANG en | tr ': ' '\\n' | cut -c1-2 | "
-                    "while read lang\n"
-                )
-                f.write('do\n')
-                for lang in package.langs:
-                    f.write(
-                        '[ "$lang" = "%s" ] && echo $lang && break\n' % lang
-                    )
-                f.write('done\n')
-                f.write(')\n')
-                f.write('if [ "$GAME_LANG" = "en" ]; then\n')
-                f.write('  exec scummvm -p %s %s\n' % (
-                    os.path.join('/', install_to), gameid))
-                f.write('else\n')
-                f.write('  exec scummvm -q $GAME_LANG -p %s %s\n' % (
-                    os.path.join('/', install_to), gameid))
-                f.write('fi\n')
-            os.chmod(path, 0o755)
-
-        with open(
-            os.path.join(appdir, '%s.desktop' % package.name),
-            'w', encoding='utf-8',
-        ) as output:
-            desktop.write(output, space_around_delimiters=False)
+        symlinkdir = '$assets/game-data-packager-runtime/scummvm'
+        symlinksrc = os.path.join(symlinkdir, '%s.desktop' % icon)
+        symlinkdest = os.path.join(appdir, '%s.desktop' % icon)
+        package.symlinks[symlinkdest] = symlinksrc
 
 
 GAME_DATA_SUBCLASS = ScummvmGameData

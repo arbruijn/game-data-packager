@@ -104,7 +104,7 @@ make_vfs_zip = [
   '@OUTPUT@',
 ] + vfs_files
 
-custom_target(
+vfs_zip = custom_target(
   'vfs.zip',
   build_by_default : true,
   command : make_vfs_zip,
@@ -112,6 +112,25 @@ custom_target(
   output : 'vfs.zip',
   install : true,
   install_dir : pkgdatadir,
+)
+
+make_scummvm_runtime_data = [
+  'env',
+  'PYTHONPATH=' + meson.project_source_root(),
+  python,
+  files('tools/make-runtime-scummvm-data.py'),
+  '@INPUT@',
+  '@OUTPUT@',
+]
+
+custom_target(
+  'launch_scummvm.zip',
+  build_by_default : true,
+  command : make_scummvm_runtime_data,
+  input : vfs_zip,
+  output : ['launch_scummvm.zip', 'scummvm'],
+  install : true,
+  install_dir : runtimedir,
 )
 
 custom_target(

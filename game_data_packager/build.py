@@ -1977,6 +1977,8 @@ class PackagingTask:
                 fullname = os.path.join(file_install_to, install_as).strip('/')
                 per_package_state.md5sums[fullname] = md5
 
+        self.fill_extra_files(per_package_state)
+
         for symlink, real_file in package.symlinks.items():
             symlink = self.packaging.substitute(
                 symlink, package.name, install_to=install_to,
@@ -2030,8 +2032,6 @@ class PackagingTask:
                         copy_from, copy_to,
                     ]
                 )
-
-        self.fill_extra_files(per_package_state)
 
     def look_for_engines(
         self,

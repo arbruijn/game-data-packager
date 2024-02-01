@@ -184,7 +184,10 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertEqual(meta.get('Architecture'), 'all')
                 self.assertEqual(meta.get('Multi-Arch'), 'foreign')
                 self.assertEqual(meta.get('Depends'), None)
-                self.assertEqual(meta.get('Recommends'), 'scummvm')
+                self.assertEqual(
+                    meta.get('Recommends'),
+                    'game-data-packager-runtime (>= %s~), '
+                    'scummvm' % GAME_PACKAGE_VERSION)
                 self.assertIn('Genre: Adventure', description)
                 self.assertIn(
                     'Game: A ScummVM test vaguely resembling '
@@ -207,7 +210,10 @@ class IntegrationTestCase(unittest.TestCase):
                 self.assertEqual(meta.get('Architecture'), 'all')
                 self.assertEqual(meta.get('Multi-Arch'), 'foreign')
                 self.assertEqual(meta.get('Depends'), None)
-                self.assertEqual(meta.get('Recommends'), 'scummvm')
+                self.assertEqual(
+                    meta.get('Recommends'),
+                    'game-data-packager-runtime (>= %s~), '
+                    'scummvm' % GAME_PACKAGE_VERSION)
                 self.assertEqual(meta.get('Breaks'), 'scummvm (<< 2.0.0~)')
                 self.assertIn('Genre: Adventure', description)
                 self.assertIn(
@@ -265,7 +271,7 @@ class IntegrationTestCase(unittest.TestCase):
                     text=True,
                 )
                 self.assertIn(
-                    './usr/share/applications/gdptest6-data.desktop\n',
+                    './usr/share/applications/gdptest6.desktop -> ',
                     contents,
                 )
                 self.assertIn(
@@ -286,7 +292,7 @@ class IntegrationTestCase(unittest.TestCase):
                     text=True,
                 )
                 self.assertIn(
-                    './usr/share/applications/gdptest6-svga-data.desktop\n',
+                    './usr/share/applications/gdptest6-svga.desktop -> ',
                     contents)
                 self.assertIn(
                     './usr/share/doc/gdptest6-svga-data/changelog.gz\n',
