@@ -104,15 +104,18 @@ packages:
     - base/spanish-1.pak
 
   heretic2-music:
-    DISABLED: proprietary engine only use CDROM; no opensource engine available
-    data_type: vorbis
+    DISABLED: proprietary engine only use CDROM; no opensource engine available (yet?)
+    data_type: music
     expansion_for: heretic2-data
     install_to: $assets/heretic2
     rip_cd:
       encoding: vorbis
-      filename_format: "music/track%02d.ogg"
+      filename_format: "heretic2_cd_track_%02d.mp3"
       first_track: 2
       last_track: 15
+      symlinks:
+        - filename_format: "music/track%02d.ogg"
+          offset: 0
 
 files:
   heretic2-1.06a-x86.run:
