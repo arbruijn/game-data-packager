@@ -6,22 +6,13 @@ engine: freespace2
 compression: false
 disks: 3
 
-# FS2.bmp & mod.ini
-try_repack_from: [usr/share/games/freespace2-open/packages/freespace2-data-gog/debian]
-
-# https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-data-gog/debian/install
-# http://homepage.ntlworld.com/karajorma/FAQ/hotu.html
-# http://ubuntuforums.org/archive/index.php/t-2064726.html
-# http://www.herdprotect.com/setup_freespace2_2.0.0.8.exe-f98af31596b7f4ef1c624775e6c37a2eb4f8ffd2.aspx
+try_repack_from: [usr/share/games/freespace2-open/]
 
 # https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-data-volition/debian/files_sha1.txt
-# 4710fc11af7089bfdf01218da69845eac153e2cd *FS2OGGcutscenepack.vp
-# a6f049c72e7a6883e6f612207ebd53c8f97c2384 *multi-mission-pack.vp
-# 9ac4f3620e69ec5a5c038c279cbd2b169f34b9dc *multi-voice-pack.vp
-
-# TODO: include those 2 mods here
-# https://salsa.debian.org/onlyjob/freespace2/-/tree/master/debian/packages/freespace2-mod-fsport/debian
-# https://salsa.debian.org/onlyjob/freespace2/-/tree/master/debian/packages/freespace2-mod-mediavps/debian
+# What are those files ? Why aren't they required for the old "freespace2-data-gog" package ?
+#   4710fc11af7089bfdf01218da69845eac153e2cd *FS2OGGcutscenepack.vp
+#   a6f049c72e7a6883e6f612207ebd53c8f97c2384 *multi-mission-pack.vp
+#   9ac4f3620e69ec5a5c038c279cbd2b169f34b9dc *multi-voice-pack.vp
 
 copyright: "\u00a9 1999 Volition, Inc."
 packages:
@@ -41,13 +32,6 @@ packages:
     - stu_fs2.vp
     - FS2.bmp
     - mod.ini
-
-    TO_CHECK:
-    - data3/a.vp
-    - data/players/hud_1.hcf
-    - data/players/hud_2.hcf
-    - data/players/hud_3.hcf
-
     license:
     - GOG_EULA.txt
     doc:
@@ -67,11 +51,165 @@ packages:
   freespace2-ogg-video:
     expansion_for: freespace2-data
     longname: "FreeSpace 2 - cutscenes in OGG format"
+    better_version: freespace2-orig-video
     install_to: $assets/freespace2-open/data/movies
     install:
     - ogg movies
     replaces:
     - freespace2-video
+
+# https://salsa.debian.org/onlyjob/freespace2/-/tree/master/debian/packages/freespace2-mod-mediavps/debian
+# TODO: find out what is required ("2014" vs "4.7.x") and where to download
+#  freespace2-mod-mediavps:
+#    expansion_for: freespace2-data
+#    install_to: $assets/freespace2-open/MediaVPs
+#    version: "4.7.2"
+#    longname: "FreeSpace 2 - high resolution Media VPs"
+#    description: |
+#      The MediaVPs are a set of files that add new & enhanced art, graphics
+#      and effects to the Freespace 2 engine. These enhancements will apply
+#      to the original FreeSpace 2 campaign, or any campaigns based on it.
+#      
+#      Note that these are not a replacement for the retail Freespace 2 data files.
+#    install:
+
+  freespace2-mod-fsport:
+    expansion_for: freespace2-data
+    install_to: $assets/freespace2-open/fsport
+    version: "3.7.3"
+    replaces:
+      - freespace2-mod-fsport-campaign-greatwar
+      - freespace2-mod-fsport-cbani
+      - freespace2-mod-fsport-music
+      - freespace2-mod-fsport-video
+    longname: "FreeSpace2 - 'FreeSpace - The Great War' campaign"
+    description: |
+      Original "Descent: FreeSpace – The Great War" 1998 campaign and
+      "Descent: FreeSpace – Silent Threat" expansion campaign by Volition.
+      
+      A fourteen-year war between the Terran and Vasudan species leads into
+      something far more sinister. This is the story of the Great War.
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport3_7.7z
+      - contents of fsport-missions.7z
+      - contents of sparky_hi_fs1.7z
+      - contents of stu_fs1.7z
+      - contents of fsport-hi_res.zip
+      - contents of odeon_fs1.zip
+      - contents of tango_fs1.zip
+      - contents of tango_hi1_fs1.zip
+      - contents of tango_hi2_fs1.zip
+      - contents of tango_hi3_fs1.zip
+      - contents of tango_hi4_fs1.zip
+      - contents of tango_hi5_fs1.zip
+      - contents of warble_fs1.zip
+
+# https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-mod-fsport/debian/rules?ref_type=heads#L48
+# TODO: find out what is required ("2014" vs "4.7.x") and where to download
+#  freespace2-mod-fsport-mediavps:
+#    install_to: $assets/freespace2-open/fsport
+#    expansion_for: freespace2-mod-fsport
+#    version: "4.7.0"
+#    replaces: freespace2-mod-fsport-mediavps-music
+#    depends: freespace2-mod-mediavps
+#    install:
+
+  freespace2-mod-fsport-silentthreat-reborn:
+    expansion_for: freespace2-mod-fsport
+    install_to: $assets/freespace2-open/fsport-silentthreat
+    replaces:
+      - freespace2-mod-fsport-campaign-silentthreat
+    longname: "FreeSpace2 - 'Silent Treat: Reborn' campaign"
+    description: |
+      Flagship community-developed campaign. It is a complete re-imagining
+      of the original Silent Threat campaign, featuring new missions as well as
+      rewrites of the old missions, with an expanded and improved storyline.
+      
+      As the Great War rages on, you've been commissioned by Galactic Terran
+      Intelligence for special intelligence operations. Your objectives are
+      to contain the Shivan onslaught and preserve the fragile Terran-Vasudan
+      alliance. But a series of suspicious events cloud the GTI's spotless
+      record. Is the GTI setting you up or are the Shivans spreading their
+      evil rage?
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport-str.7z
+      - contents of fsport-str-voice.7z
+      - contents of odeon_str_480.7z
+
+  freespace2-mod-fsport-awakenings:
+    DISABLED: broken with current engine and/or current fsport version
+    expansion_for: freespace2-mod-fsport
+    install_to: $assets/freespace2-open/fsport-awakenings
+    replaces:
+      - freespace2-mod-fsport-campaign-awakenings
+    longname: "FreeSpace2 - 'Awakenings' campaign"
+    description: |
+      Community-developed campaign "Awakenings".
+      
+      Three years after the destruction of the original Lucifer, the GTA
+      begins to rebuild their systems while fighting the Shivans and the
+      Hammer of Light.
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport-awakenings.7z
+      - contents of fsport-awakenings-voice.zip
+
+  freespace2-mod-fsport-cardinalspear:
+    DISABLED: broken with current engine and/or current fsport version
+    expansion_for: freespace2-mod-fsport
+    install_to: $assets/freespace2-open/fsport-cardinalspear
+    replaces:
+      - freespace2-mod-fsport-campaign-cardinalspear
+    longname: "FreeSpace2 - 'Cardinal spear' campaign"
+    description: |
+      Community-developed campaign "Cardinal spear".
+      
+      In the tenth year of war against the Vasudans, humanity had
+      attempted one last desperate strike to end the war outright - a spear
+      in the dark. The Cardinal Fleet had been laid ruin, and the crew of
+      the GTD Agamemnon was being hunted by a Vasudan general. It was too
+      late for victory, but not too late for vengeance...
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport-cardinalspear.7z
+      - contents of fsport-cardinalspear-voice.zip
+
+  freespace2-mod-fsport-destinyofpeace:
+    expansion_for: freespace2-mod-fsport
+    install_to: $assets/freespace2-open/fsport-destinyofpeace
+    replaces:
+      - freespace2-mod-fsport-campaign-destinyofpeace
+    longname: "FreeSpace2 - 'Cardinal spear' campaign"
+    description: |
+      Community-developed campaign "Destiny of peace".
+      
+      Seven months have passed since the destruction of the Lucifer.  With
+      the war over and the Terran-Vasudan alliance flourishing, the need for
+      new GTA pilots has declined. As a gifted young pilot, this disappoints
+      you. The only job you could land was busting speeders at GTA outposts.
+      You begin to feel like you're never going to get your chance to live
+      your dream. Things are about to change...
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport-destinyofpeace.7z
+      - contents of fsport-destinyofpeace-voice.zip
 
 files:
   fs2_ogg.zip:
@@ -93,9 +231,9 @@ files:
     - sparky_hi_fs2.vp
     - stu_fs2.vp?gog
     - warble_fs2.vp
-#    - hud_1.hcf
-#    - hud_2.hcf
-#    - hud_3.hcf
+    - hud_1.hcf
+    - hud_2.hcf
+    - hud_3.hcf
 
   setup_freespace_2_1.20_v2_(33372).exe:
     other_parts:
@@ -104,7 +242,6 @@ files:
       format: innoextract
     provides:
     - assets
-    - GOG_EULA.txt
     - root_fs2.vp?1.20
     - stu_fs2.vp?gog
     - INTRO.MVE?gog
@@ -145,12 +282,19 @@ files:
     - refcard.pdf
     - freddocs
 
-  # these should be shipped in/handled by freespace2 package
+  # these 2 should be shipped in/handled by freespace2 package
   mod.ini:
     download: https://game-data-packager.debian.net/freespace2/mod.ini
     distinctive_name: false
   FS2.bmp:
     download: https://game-data-packager.debian.net/freespace2/FS2.bmp
+
+  hud_1.hcf:
+    install_as: data/players/hud_1.hcf
+  hud_2.hcf:
+    install_as: data/players/hud_2.hcf
+  hud_3.hcf:
+    install_as: data/players/hud_3.hcf
 
   tango1_fs2.vp:
     distinctive_name: false
@@ -168,6 +312,154 @@ files:
     - INTRO.MVE?steam
     - INTRO.MVE?gog
 
+  fsport3_7.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport3_7.7z
+    provides:
+      - contents of fsport3_7.7z
+    unpack:
+      format: 7z
+  fsport-missions.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-missions.7z
+    provides:
+      - contents of fsport-missions.7z
+    unpack:
+      format: 7z
+  sparky_hi_fs1.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/sparky_hi_fs1.7z
+    provides:
+      - contents of sparky_hi_fs1.7z
+    unpack:
+      format: 7z
+  stu_fs1.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/stu_fs1.7z
+    provides:
+      - contents of stu_fs1.7z
+    unpack:
+      format: 7z
+  fsport-hi_res.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-hi_res.zip
+    provides:
+      - contents of fsport-hi_res.zip
+    unpack:
+      format: zip
+  odeon_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/odeon_fs1.zip
+    provides:
+      - contents of odeon_fs1.zip
+    unpack:
+      format: zip
+  tango_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_fs1.zip
+    provides:
+      - contents of tango_fs1.zip
+    unpack:
+      format: zip
+  tango_hi1_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_hi1_fs1.zip
+    provides:
+      - contents of tango_hi1_fs1.zip
+    unpack:
+      format: zip
+  tango_hi2_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_hi2_fs1.zip
+    provides:
+      - contents of tango_hi2_fs1.zip
+    unpack:
+      format: zip
+  tango_hi3_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_hi3_fs1.zip
+    provides:
+      - contents of tango_hi3_fs1.zip
+    unpack:
+      format: zip
+  tango_hi4_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_hi4_fs1.zip
+    provides:
+      - contents of tango_hi4_fs1.zip
+    unpack:
+      format: zip
+  tango_hi5_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/tango_hi5_fs1.zip
+    provides:
+      - contents of tango_hi5_fs1.zip
+    unpack:
+      format: zip
+  warble_fs1.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/warble_fs1.zip
+    provides:
+      - contents of warble_fs1.zip
+    unpack:
+      format: zip
+
+  fsport-str.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-str.7z
+    provides:
+      - contents of fsport-str.7z
+    unpack:
+      format: 7z
+  fsport-str-voice.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-str-voice.7z
+    provides:
+      - contents of fsport-str-voice.7z
+    unpack:
+      format: 7z
+  odeon_str_480.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/odeon_str_480.7z
+    provides:
+      - contents of odeon_str_480.7z
+    unpack:
+      format: 7z
+
+  fsport-awakenings.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-awakenings.7z
+    provides:
+      - contents of fsport-awakenings.7z
+    unpack:
+      format: 7z
+  fsport-awakenings-voice.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-awakenings-voice.zip
+    provides:
+      - contents of fsport-awakenings-voice.zip
+    unpack:
+      format: zip
+
+  fsport-cardinalspear.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-cardinalspear.7z
+    provides:
+      - contents of fsport-cardinalspear.7z
+    unpack:
+      format: 7z
+  fsport-cardinalspear-voice.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-cardinalspear-voice.zip
+    provides:
+      - contents of fsport-cardinalspear-voice.zip
+    unpack:
+      format: zip
+
+  fsport-destinyofpeace.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-destinyofpeace.7z
+    provides:
+      - contents of fsport-destinyofpeace.7z
+    unpack:
+      format: 7z
+  fsport-destinyofpeace-voice.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-destinyofpeace-voice.zip
+    provides:
+      - contents of fsport-destinyofpeace-voice.zip
+    unpack:
+      format: zip
+
+  mod.ini.without-mediavps?fsport-awakenings:
+    install_as: mod.ini
+
+  mod.ini.without-mediavps?fsport-cs:
+    install_as: mod.ini
+
+  mod.ini.without-mediavps?fsport-dop:
+    install_as: mod.ini
+  mod.without-mediavps.ini?fsport-str:
+    install_as: mod.ini
+
 groups:
   assets: |
     # The animations for the tech room. Probably the file you'll miss the least
@@ -184,6 +476,10 @@ groups:
     260563452 2a47bdf14860071cf0196d92e9ee7c2f sparky_fs2.vp
     25386260  f7f346e4c0339ba38cff4d9d4dc663f3 tangoa_fs2.vp
     85907413  532fc3f8b68f19b062c18dafc67bc966 tangob_fs2.vp
+
+    1929      504eeec3f2faa4730adccee9f4c81937 hud_1.hcf
+    1951      a2d7a6638eda4c9060cb7dd47f2de64b hud_2.hcf
+    1956      9a01349a2adeacef564103ce6dc2be49 hud_3.hcf
   default: |
     # Contains the voice files.
     173166260 ab98302b0a5b3dd348ac4c21ddfb1291 stu_fs2.vp?steam
@@ -191,10 +487,6 @@ groups:
 
     86070     faa4c82b1aa0d3cf5427207e10150711 FS2.bmp
     231       ae38dac595cff5f6a45a92dfe55e90f2 mod.ini
-    1929      504eeec3f2faa4730adccee9f4c81937 data/players/hud_1.hcf
-    1951      a2d7a6638eda4c9060cb7dd47f2de64b data/players/hud_2.hcf
-    1956      9a01349a2adeacef564103ce6dc2be49 data/players/hud_3.hcf
-    23        ede2896e36717d76e188ba060c84f978 data3/a.vp
 
     5573029   42bc56a410373112dfddc7985f66524a root_fs2.vp?1.0
     6404494   0d9fd69acfe8b29d616377b057d2fc04 root_fs2.vp?1.20
@@ -346,6 +638,100 @@ groups:
     22847     d2a39de47049b00fdfdeaf7c47cf628b freddocs/wings-editor.gif
     1143      0f874cbdc6a2859520232d5d981327fb freddocs/zoom.gif
 
+  fsport archives: |
+    42112778  cf94905a073f025f0fc2fdb5cfdaff6f fsport3_7.7z
+    6616775   31a81ef6f35a41fe73aac0a9ec01a199 fsport-hi_res.zip
+    846942    4b878f01a9d93e16876e115e75b9d870 fsport-missions.7z
+    160633565 1b460153b688e43f038d9e1c3a46ce11 odeon_fs1.zip
+    109705319 eaab1113c8cbd5c2dfeedc1b70f8855a sparky_hi_fs1.7z
+    67756102  8fd9d6ba6c7eea38c6d1818e2a7a292a stu_fs1.7z
+    132151880 b99384087b4d331dc9cd634bb31b14fe tango_fs1.zip
+    135509827 bbf6a0217f50dfd6286022397bf415c4 tango_hi1_fs1.zip
+    133313352 2eb088dc12b3f5c0e08551a56831cb90 tango_hi2_fs1.zip
+    144369580 109fe60cdf115b55395d7182e3c3a908 tango_hi3_fs1.zip
+    183706604 7654cf94d65a389f97223ad7a15352d7 tango_hi4_fs1.zip
+    192930255 95f6de6f6d8320a3b61d47a3e6dd28f6 tango_hi5_fs1.zip
+    52637908  3fe4bbbe46291efc0e1bd07c8c19b6af warble_fs1.zip
+
+    1385841   1f0e1c3d3711bdb57d8df8c40b6bfbf6 fsport-str.7z
+    261189350 1dcaa6f48828a843462a156c48a26713 fsport-str-voice.7z
+    118320493 0847b180d6b2e0ae4eb46668bd99bcf2 odeon_str_480.7z
+
+    497377    b0b58d8e4520256e41a33d9b7406cb93 fsport-awakenings.7z
+    19442285  913efff899775616e2708f406325cb4d fsport-awakenings-voice.zip
+
+    20949188  f585fe6e69dd0a817350eca1b7abdfc9 fsport-cardinalspear.7z
+    17137410  b37baca554293857e0652f11d2c878f2 fsport-cardinalspear-voice.zip
+
+    427382    eefbeda813f74c8d034e69c827172d59 fsport-destinyofpeace.7z
+    32867074  52b0775d88312f54faba78d683366470 fsport-destinyofpeace-voice.zip
+
+  contents of fsport3_7.7z: |
+      86072     4847c234f664de8f2f01be1257494c04 fsport.bmp
+      101532925 5cad1019083f619f9a82480e6c6ad1bc fsport3_7.vp
+      43894     1704863d920c2602e5af714ae33e29a7 fsport_small.bmp
+      374       1418629476e0ebb63ff5787ca27f65b7 mod.ini?fsport
+  contents of fsport-missions.7z: |
+      12878342  80af1c1cb163f79a1b41448da7c8b7e1 fsport-missions.vp
+  contents of sparky_hi_fs1.7z: |
+      231586023 0910eb1f1d9e780d63b8f29b083640dd sparky_hi_fs1.vp
+  contents of stu_fs1.7z: |
+      117383579 9b60a48079878f5cbc6b719ddf6f7c98 stu_fs1.vp
+  contents of fsport-hi_res.zip: |
+      12812007  5a7f76cab6c9350819ae7ad706363f84 fsport-hi_res.vp
+  contents of odeon_fs1.zip: |
+      160890376 5780510f694f037382fba87ad1dfaa2c odeon_fs1.vp
+  contents of tango_fs1.zip: |
+      252540394 d7275748847d224780dc3d6daa07d079 tango_fs1.vp
+  contents of tango_hi1_fs1.zip: |
+      247496103 76b3e97848c0201b748ed0c146aacbe3 tango_hi1_fs1.vp
+  contents of tango_hi2_fs1.zip: |
+      241054482 6b9c600369a0307f0f4254ee44d37efa tango_hi2_fs1.vp
+  contents of tango_hi3_fs1.zip: |
+      328825073 ea498b04dd662fad8f99b9596245c801 tango_hi3_fs1.vp
+  contents of tango_hi4_fs1.zip: |
+      339667420 85f118a4f01a0715513da8b4e8c92810 tango_hi4_fs1.vp
+  contents of tango_hi5_fs1.zip: |
+      349616014 2d6d24a9c5bc071af01a3153a17c71b6 tango_hi5_fs1.vp
+  contents of warble_fs1.zip: |
+      62291880  d849815eaa0a868d443b9f8272deaba0 warble_fs1.vp
+
+  contents of fsport-str.7z: |
+      86070     bd4d7a79935734925c8248c87f117132 fsport-str.bmp
+      7423235   3c3f21ace8083ba86e018b3cc112baee fsport-str.vp
+      43894     285d776e9f66433d9abdf2f150c5a600 fsport-str_small.bmp
+      #744       e0523764bb585dbb69fc36a33a66d831 mod.ini?fsport-str
+      #745       b48e9c690d07ca60f97f94779cc195c4 mod.mediavps_2014.ini?fsport-str
+      #742       4d2bfbda8bfc0f2977dbb32bc2776282 mod.mediavps_3612.ini?fsport-str
+      678       fc4a3fb18ce8e5bf2260bb8335abd3d3 mod.without-mediavps.ini?fsport-str
+  contents of fsport-str-voice.7z: |
+      362423740 5ef435bdf41fb37e2967b0c5f5e54b9a fsport-str-voice.vp
+  contents of odeon_str_480.7z: |
+      92223379  7f6428d7c89d555081af7b75171202f0 str_endgame.ogg
+      26043176  bc34391127ed3fa666ba350f24775bba str_intro.ogg
+
+  contents of fsport-awakenings.7z: |
+      4285633   c8ebe3a8267baf8053e5c2dcfe14a338 fsport-awakenings.vp
+      #432       a00fccd533fe53a71c3182b28d9a6e9c mod.ini?fsport-awakenings
+      355       005b5bf20587f0abb4b70546754d7361 mod.ini.without-mediavps?fsport-awakenings
+  contents of fsport-awakenings-voice.zip: |
+      30167102  4635df269ac567e764bbcc4463f1f0ed fsport-awakenings-voice.vp
+
+  contents of fsport-cardinalspear.7z: |
+      86070     ab0a09aafabfb6e9ac9f518196806d97 CardinalSpear.bmp
+      73927286  405eb3e2f8bd88a4c52f41acf875ad42 fsport-cardinalspear.vp
+      #646       b206a5605c8a08f9af4def2b0da9b815 mod.ini?fsport-cs
+      564       3973c9ceb0fe3c4f19d3bb1e67cec37a mod.ini.without-mediavps?fsport-cs
+  contents of fsport-cardinalspear-voice.zip: |
+      44571191  b54b197e36b01d5a45d6dcf6adca769c fsport-cardinalspear-voice.vp
+
+  contents of fsport-destinyofpeace.7z: |
+      2898324   b947a9ca1bda0e6a7e368b2b0f5e2c67 fsport-destinyofpeace.vp
+      #635       28a250843163ff4711c9c171731b29c6 mod.ini?fsport-dop
+      602       206afefd369835b6c9373f6ec1243e7a mod.ini.without-mediavps?fsport-dop
+  contents of fsport-destinyofpeace-voice.zip: |
+      87897563  5925d396cd01a1c0d5fbe12ac93453b1 fsport-destinyofpeace-voice.vp
+
 sha1sums: |
   24b0341a883711e761389e7a45a3155549ff8a83  data1.cab
   bd56370d3b1cb089141d7703cf630be75caf35a2  data1.hdr
@@ -467,9 +853,9 @@ sha1sums: |
   db08965bc0725c35750edbb0cb7b62577f2e8097  freddocs/wing-positions.gif
   dd0194c853a709cbd9538c54bab40ef47dd4fed1  freddocs/wings-editor.gif
   355fb72435594abae46ecf6e1315cd58c8dccb71  freddocs/zoom.gif
-  1e775c3804bd124c6c3578fad9bc0157af910e9f  data/players/hud_1.hcf
-  2991ac9667133b738c534d3ab858845af04ab45a  data/players/hud_2.hcf
-  cd72148a94f04d9ffc2213504c8428caf0aba6e1  data/players/hud_3.hcf
+  1e775c3804bd124c6c3578fad9bc0157af910e9f  hud_1.hcf
+  2991ac9667133b738c534d3ab858845af04ab45a  hud_2.hcf
+  cd72148a94f04d9ffc2213504c8428caf0aba6e1  hud_3.hcf
   3d2d64b07b6e4c36c06f1d9311819a0ad2116d12  COLOSSUS.MVE
   277ca9364cf4d3bb30429780ea236113c0b2ac13  INTRO.MVE?steam
   e5b81fbd2f792ae7ecbf12e65e4925c383d77cc9  INTRO.MVE?gog
@@ -482,7 +868,6 @@ sha1sums: |
   867011f05fdf78ef4820a5be7498806316888995  MONO2.MVE
   7a2abb00317d184679f102e0a7b0535063292b81  MONO3.MVE
   51c849295f95b276893f32833cc9a4bebae486c5  MONO4.MVE
-  c5ca04633a5737f35b759e09d8fcf4ed9f53ef3b  data3/a.vp
   b884d92d7c4b6c6e62782108f7c99c688dc1f5a4  tangob_fs2.vp
   97a320ff6273187fc986c015372e9e0ca7e38618  refcard.pdf
   62e90f7af060dd57521a85a509f0faa8f27d3c3d  smarty_fs2.vp
@@ -505,6 +890,68 @@ sha1sums: |
   d81c47ecefe4d96aae2ec7f50c92724bd4078684  mono2.ogg
   4e4ee85e293f95c1fc735cc96f349245f6863ebf  mono3.ogg
   994c2087d6bb6d913e04a17292573a7a0bc298e9  mono4.ogg
+
+  9db7fe944701d3236367f4ee9e756a5aec6612af CardinalSpear.bmp
+  3411bc9fadcfb1d5b295bdd4d0d63d1c9d939dc9 fsport.bmp
+  19cd8c65fbb0e4673ef6ff448137ad04233db241 fsport_small.bmp
+  844bbbc3bcdedb77e39b7cd690cd7eaafcf28fb1 fsport3_7.7z
+  cd70513480b0e617bc2355b45aa8c705eb3ff2a3 fsport3_7.vp
+  c354012f80062c5e191767170559c2a8aab28ffa fsport-awakenings.7z
+  0cc611b5370e0359451ee964ca0888caa08e1cfe fsport-awakenings.vp
+  b18817dd42057d1ff84cbf7ebed8d61637e81bc6 fsport-awakenings-voice.vp
+  1546b3a9d68947316d51f5241444caf8c0f038f2 fsport-awakenings-voice.zip
+  c5c67c5499ead38044dfacd61ea38963a22a99d1 fsport-cardinalspear.7z
+  87867f5f74ef84e6c8024c7a62f4c03bd16babcf fsport-cardinalspear.vp
+  9e02c4abc61926c02150bc103e113951c945d8d5 fsport-cardinalspear-voice.vp
+  71bf807f517ca2f75ccdaac840cb0d0d9490a773 fsport-cardinalspear-voice.zip
+  8a024875eadbf85e1b8df5376f48791bde780a4b fsport-destinyofpeace.7z
+  e519881c0c985c385000544a2ffe00172601ee05 fsport-destinyofpeace.vp
+  0f65279d3f052a7d6938c8be6545c0b31db4808a fsport-destinyofpeace-voice.vp
+  bae6741977505fa3ce66c2cce5cd41003b6998fb fsport-destinyofpeace-voice.zip
+  c867c30d65be822c5d53706de28fabf284c8f2a6 fsport-hi_res.vp
+  ea21282e784bd95343c41205a611880cf1e58a1b fsport-hi_res.zip
+  50cc9c0c5c645b8ffcbfba8fecea87fd0a54bf32 fsport-missions.vp
+  626e4a0aa416daf9b9cdf9f30512824ed48761a5 fsport-missions.7z
+  e351f1ab86bd4c70b4e45f70cf582a6a7420ad1f fsport-str.bmp
+  d975e4e9fa3e83bd34a027b25a25ca1f78e30f4e fsport-str_small.bmp
+  690a9c5f06f582e58be773394f294ee63279857a fsport-str.7z
+  d48c58ca1072c90f5bb88ade504e012b759a6118 fsport-str.vp
+  d55b3798d0b23b481f03883da2525ce97d32a9c1 fsport-str-voice.7z
+  8257d9057d8ba0b74ebb169ff213ce6e1a174845 fsport-str-voice.vp
+  a6143d217d58229254bea8a4cb97cc202f200ed9 odeon_fs1.vp
+  0a46adc21aeada66594791a3ba9f23ed5b58b86b odeon_fs1.zip
+  ac0b814d7add99b8ccf3901f3ee2a7a34cad9fd5 odeon_str_480.7z
+  a07e92211561d226832c1aac5be96b7a5566646a sparky_hi_fs1.vp
+  2a9c2e8255e04fb993a3b948ebb499e703353d1a sparky_hi_fs1.7z
+  44d8b4c77c1bf021bd59e2e53aa916d39d699736 str_endgame.ogg
+  dc2dfbca965dc6236700e113ec8da10d4a06bb19 str_intro.ogg
+  109cc83bb7f4ed7b7d124f7543cdeeae6122df3b stu_fs1.vp
+  59ee180b6220c539e94513416b5baed88df3ab11 stu_fs1.7z
+  36ab3edb3a7696a0ef80a7d6d4b3dd07d8ccac82 tango_fs1.vp
+  fa554ffcc6b1eff1462ad1ffa3348e654d3fac79 tango_fs1.zip
+  af09cc710841d717dcdfd7ecc517d8247022682c tango_hi1_fs1.vp
+  a6cbbf3c8e38ddf7236967316fee67d975539c72 tango_hi1_fs1.zip
+  c1cc35a3ae1c64266c35605fc036322148167c8d tango_hi2_fs1.vp
+  a4648a9c9d0bf597ac6f4583fdbde8d4fa8522ac tango_hi2_fs1.zip
+  348394c9a0461dcf4df10fea993a2cf9429a2239 tango_hi3_fs1.vp
+  ace959b14b8c15cf7b08da46e53da501bbfbbf23 tango_hi3_fs1.zip
+  d68db62670eb3cb5082bb6ee078942768436483b tango_hi4_fs1.vp
+  37b9b0f6451a47e13f119a0e7b9eb3213240fa74 tango_hi4_fs1.zip
+  8eb6d7ecc9eb94667b87a5121b42b55557fd723b tango_hi5_fs1.vp
+  5a1588c8c1d1aa7ddb9f8b0cb11490f5a159458b tango_hi5_fs1.zip
+  96ee5ff49bec044deb7781a0b7be366fd62070bc warble_fs1.vp
+  9d93cae57cfe4ec9c8af5e437a5a4fdf844df682 warble_fs1.zip
+  9e51d3b91ae8854ba90767b2291f8284047fab7e mod.ini?fsport
+  #4b6e575929f14eed1ada204d7569e03b6293838e mod.ini?fsport-awakenings
+  #565b891661b0c1560642dc0c8ae5feea2033e8b9 mod.ini?fsport-cs
+  #813f8796552f8f461716b1294377f7be43c19b4e mod.ini?fsport-dop
+  #97749b9f45058daecf1aab83e798f8230ec2862c mod.ini?fsport-str
+  6f2231e64e83b292776dff4702ab9557cc04016f mod.ini.without-mediavps?fsport-awakenings
+  738916d242a8305a504026ea6837af11fc46dc5e mod.ini.without-mediavps?fsport-cs
+  d2e543ad1f11947db8740440c874060a43c498dc mod.ini.without-mediavps?fsport-dop
+  #a4544a0b00c14c5c16777e5596aa82f8275a137a mod.mediavps_2014.ini?fsport-str
+  #82c0d1b7672ab00816745ac0a3d4f7167d8a25db mod.mediavps_3612.ini?fsport-str
+  bfc0e4770dafffe08ccdf5ab0c7e28791f56613e mod.without-mediavps.ini?fsport-str
 sha256sums: |
   60b9b7f1a7126e4dc59c39b665229dbcbe69128a9a86bfc861ebdd0b05965efe  data1.cab
   7e61a97cb889c1e06342ab50c584051a71e262f9bc1b77a1066960042919ace7  data1.hdr
@@ -625,9 +1072,9 @@ sha256sums: |
   57856e0cfc1d7e871fef0e6a4cc03bc95a9877b1b742f5255694cd381defb179  freddocs/wing-positions.gif
   ea9c24189c7fbbfa2c95e6138151db3f41394d54c9c61180b893c8dbc38ec0f8  freddocs/wings-editor.gif
   a224c8aa9f8f08c6efa29e189abb7be2433344f71b978c7da9fdb6cd8eff4630  freddocs/zoom.gif
-  408ff6e17cd9881322943665d56c2672735a75e938d701f1d270e2fd5bcc70cf  data/players/hud_1.hcf
-  44d9cd1f8a7769c3b0593ce9da7149fc1b3821436a14b3791c10478c1b082feb  data/players/hud_2.hcf
-  538f15f911a007ae9d5f08af3810895370c2e136b1ae1e532bf59f0dd13cf885  data/players/hud_3.hcf
+  408ff6e17cd9881322943665d56c2672735a75e938d701f1d270e2fd5bcc70cf  hud_1.hcf
+  44d9cd1f8a7769c3b0593ce9da7149fc1b3821436a14b3791c10478c1b082feb  hud_2.hcf
+  538f15f911a007ae9d5f08af3810895370c2e136b1ae1e532bf59f0dd13cf885  hud_3.hcf
   e449cfa1a6ccbe900d57f0c1cff247ba7615af83bab885b2c6c9df94fcd8cd5b  COLOSSUS.MVE
   a879e350e7000434710c2fc11edede17171255111a90543040a9c562bbb0f674  INTRO.MVE?steam
   ab2eae1a1c9a7bd93ee159b314008f4b14ac69a0c66ab4538a112fa009fb34b6  INTRO.MVE?gog
@@ -640,7 +1087,6 @@ sha256sums: |
   ace50e10bb579599a3504d5b20b8daba4a81d363f4d0dae6eb572ce341740376  MONO2.MVE
   358c0034164e102103c6a782b4ebce22c9c2f872c4624d9365b9e9ecf683c662  MONO3.MVE
   c287d10f610a221ce717abf687f94c37ba84030b4636049d34800655d88df267  MONO4.MVE
-  0ec9e3b09463330947c797fa7cbfdc66d93eca616ef5bb469ca1f66eb305998d  data3/a.vp
   13a2af6bce3643416ff46734d38b25a7836a0816aa065cc0bed4eef8efb3eba3  tangob_fs2.vp
   dc5ab8fa07366e3f0e5a5fa42a0ace680a2af63b07f5e1013277731405f420c1  refcard.pdf
   3307d19f06fba6ca57b3982aca077e23c1b8344791d2974ccfd54dc3cf16dd9a  smarty_fs2.vp
@@ -663,5 +1109,67 @@ sha256sums: |
   a602ad49fd85a3b521b7089cd9c755fd9e9ca100b6e3f1910374913413084754  mono2.ogg
   a61fea1a523285fd5ec0b759b5b0f2126b33047162825d6272d44f2d3ae7edae  mono3.ogg
   f918d2ed5e60af9944ff1642a01c7f2b38005322c818a48ddffec81327696463  mono4.ogg
+
+  b290c5fb37c40332a392fcd1813cb179f7817d5151a009901a6c71d22cccf1a2 CardinalSpear.bmp
+  0de2faf4ab0142a72097c7fc3088df76cbfc6a2be3a199b3e28b58e8b6752120 fsport.bmp
+  cfdb4d7406350359087929f324d32e5d784e950f5cb240ec4603a50c39c94c6d fsport_small.bmp
+  54846e5ba33a6693d32c953f7ac0de03410d07f841d1b2dcd5775ed2edb67655 fsport3_7.7z
+  f141d0b3b366866d18dc2b5bef45042782ec53210f194183528281250f3706ba fsport3_7.vp
+  7d4ccfa5996e69d702d0c4c2c9f24de300b549451d59c924018c359784923469 fsport-awakenings.7z
+  12945845f37fa98f62e815b615280a5687cb85512966070540e21df359355e7a fsport-awakenings.vp
+  9faebb56b798cde51f66615b877c7f40f48f8fb4b9dce14ce8fcb066dadfc53b fsport-awakenings-voice.vp
+  61c0ef858e1609118e1de2a7c914009ce41a8498fd56701db780392acdb23058 fsport-awakenings-voice.zip
+  d12885db9b5c990ddb3f6ea576a77e814a43580946cbb7e8574ab270da608b53 fsport-cardinalspear.7z
+  7e86209b3777fa072d83c61a64281c44e66b2aa13846185ffd1213da7b9815e9 fsport-cardinalspear.vp
+  693da78d20ba4d613c96c2afb327ac1aea7f0da50b587df723ea9cbfab772425 fsport-cardinalspear-voice.vp
+  274fce5fbff0a280d24b75cdf1a2314c4909df79f9d211c367518eb597aecd99 fsport-cardinalspear-voice.zip
+  c11a550a0c8cca1cabb2134d58498819c8465d8dfcde5d1750c0e7cec1a95967 fsport-destinyofpeace.7z
+  b28a53e50071fbfafd770dbd3fab2868046a0fa8d718136d815bc097254ad34f fsport-destinyofpeace.vp
+  eb61860d169caf39ceb870d30abeb4e699f3a06e8ed8933db62771496494dbc8 fsport-destinyofpeace-voice.vp
+  ba34ee70dbad15767fb540967c82c164befbf7f9fc01d66a4f71b40ce4cd5c87 fsport-destinyofpeace-voice.zip
+  cd2251326bc3174bfba262d3bf87b4a5789db702b5ea971dde41e9b587b3caf9 fsport-hi_res.vp
+  55f78207d4f4b9a754233ba9ea4b829055b80573337456fb0bda7e1fc7ce2eff fsport-hi_res.zip
+  cb1f52f33ab5c4e99e3174a603e298eb850144d6a5ece24a9f79cd6fb5776f8b fsport-missions.vp
+  8a852f587b058e54960c57333de13542aa9b1f46f8539f18301ca3bd2e6e61b9 fsport-missions.7z
+  d77377129d447eaa0e31ae870b960117858fcde1f75b46609b9affe36dc508dd fsport-str.bmp
+  916b81ecc91ea30b0a5f011830a09e777793c888953d7cc81c0e15073c726e9c fsport-str_small.bmp
+  f073e81eab1254d34361f7b6945e92f15cbf33766a28e0af37873ebdcfb80cf8 fsport-str.7z
+  8ba8f1dfd832a09b127fe7bd778b78ce842b1219a12cb6bca7f6ebb349b45a64 fsport-str.vp
+  dbad572661f5822dcbe077a21780f9a477d47f1d2477deb092d0ba9c768c7c37 fsport-str-voice.7z
+  a893bd3a9791cc29d9e7fa4ddae449f1cd899296a892985ae9c2972ea82c41d0 fsport-str-voice.vp
+  ee3b202f5b2429e0271287a8ab62c9b7006771c0545b1ef7af5a498d895f6ec6 mod.ini?fsport
+  #c136d0d15b3303f8c3f4b6d7edf09b344f44b707fbafe0be47baaf3bbe08daca mod.ini?fsport-awakenings
+  #0c7d29060ccb894dcc3b3b338f9745a8f721875ca06d40be331ee012b21f35ce mod.ini?fsport-cs
+  #a7cd7ccd91f94634474141eb85eba08c95a0471144cdee4fdb5d07e0be3a1788 mod.ini?fsport-str
+  #ee652dacd97511ee7529c9aaaebd6426a6de0db7c2057866d364b0319d5bcd61 mod.ini?fsport-dop
+  a191836562b3062f45134af3a74feba01544001ee1742ddef04e584ce3c82469 mod.ini.without-mediavps?fsport-awakenings
+  6905682dff6c3b6b8153af826ec4fd398345e3109ce1954b8ad8708cacb3d862 mod.ini.without-mediavps?fsport-cs
+  00298b56015ecc8ab69b2d4868e110f5e8106d2e60008d2e3f03e2942424d16a mod.ini.without-mediavps?fsport-dop
+  #ef66139ac1f4208bb709283ddc510ddcad2d142f390236e23b76ec2b5afb5cd0 mod.mediavps_2014.ini?fsport-str
+  #5c7cf60c82102bf555621bc147b96f0610627dd0fcb095fe3422fc68d78dee29 mod.mediavps_3612.ini?fsport-str
+  0689c3ead5ed68ff156ddc45d39f4f70c71784464de4f70f4917ce291a1f8587 mod.without-mediavps.ini?fsport-str
+  05a1c3089ed6390b407568f8014ca9d619dd95730825fe48a595e6dbea505bf5 odeon_fs1.vp
+  e3ea303b0686abe3ec5f4f5f0f3da119e5fabc2e98ec41888dd3ee0a653e6ddf odeon_fs1.zip
+  de59bbd5c8d3480ca351802ed46fbe30d38da9a4fe6e5d9d438c5c38cc36e267 odeon_str_480.7z
+  d8d62d3f9e0a61071c6ea2f79240d48067a99cd3012d128c0996afeddb2131b7 sparky_hi_fs1.vp
+  3dee99f1ccdfc11bf308c130ec7c26c30351d578e3509efcc38cb2879228de48 sparky_hi_fs1.7z
+  54d4cd828976a74998f222793c3212c21bdd21d39da0ca9b8d7238b61b800197 str_endgame.ogg
+  7148e74d566fbe5d8c9eaf8e313833dbc898ac64a11516b956c4b504f2232da1 str_intro.ogg
+  0f36156d16f324af27d4f99448593d9531665c7fffc3524befc8e3b25a331ff4 stu_fs1.vp
+  f657ef8ba47056d26d69ae0a68b1f9e2b37c32ca4af7b053c799c3b1286939ce stu_fs1.7z
+  7fe625626fbd979f378e9393b3343a0195267bf51a66da8e15343b401e34a2e3 tango_fs1.vp
+  f16f427b9330804aebac89746d4a2be3ab149e05b7bca3695a514c33cdbde2a0 tango_fs1.zip
+  2dba936503a18307a4eeb3d257426f540d5cadf20bff6d225167810ec89696aa tango_hi1_fs1.vp
+  9e300d53845236c54e56bd9a188d17718313f522a1c4d2554de49a79e9847cfc tango_hi1_fs1.zip
+  ffa5bf9bcfe39ab4caa3eb68ba3a991314842352aa2d2b4b84d0674e43cd726b tango_hi2_fs1.vp
+  b15fab3d3bfe3a2b760cb0f9188622ff6513c9cf953a8da45aa62e2295746f4b tango_hi2_fs1.zip
+  882e47c243aaf5383d4d56131882a73a64b36da3e7371496bfff8325b30f0fcf tango_hi3_fs1.vp
+  094fbcc25006f1f46e9c19a06b0073384e6b0e15e5935231bdd89672429b6515 tango_hi3_fs1.zip
+  6d6444d9082faa068592002eb2ad239a7b2871f92e4f1a5e0a9cf1111893b494 tango_hi4_fs1.vp
+  cfd92227f925b4c51c52f04ddf1fcdc5e72d30bae84d10f44d84d5da1ea811df tango_hi4_fs1.zip
+  38ea8ea6cdb241a627baea7efc66fa879f23938b7ac9fe3f551afa7a8abf1348 tango_hi5_fs1.vp
+  7178370ba921e15963e2437c652d5fef0252a406f5ac565e218dd779cfe110bf tango_hi5_fs1.zip
+  f1df9643fbf123651d2d723732981ea408dbdcd83b55316f20869f7a1105da22 warble_fs1.vp
+  5e14c96ccfbb2e382a8b464694e5ad370b50c99489ecc8021617f5f6722c77c9 warble_fs1.zip
 ...
 
