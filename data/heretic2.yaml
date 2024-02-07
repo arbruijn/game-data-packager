@@ -110,7 +110,7 @@ packages:
     install_to: $assets/heretic2
     rip_cd:
       encoding: vorbis
-      filename_format: "heretic2_cd_track_%02d.mp3"
+      filename_format: "heretic2_cd_track_%02d.ogg"
       first_track: 2
       last_track: 15
       symlinks:
