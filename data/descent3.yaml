@@ -67,6 +67,7 @@ packages:
 
   descent3-data:
     version: "1.4.0b"
+    disks: 2
     install:
       - assets on cd
       - assets in data.tar.gz
