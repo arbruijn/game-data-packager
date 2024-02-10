@@ -51,7 +51,7 @@ class DebPackaging(PackagingSystem):
     PACKAGE_MAP = {
                   'id-shr-extract': 'dynamite',
                   'lha': 'lhasa',
-                  '7z': 'p7zip-full',
+                  '7z': '7zip',
                   'unrar-nonfree': 'unrar',
                   'zoom': 'zoom-player',
                   'doom': 'doom-engine',
