@@ -16,6 +16,7 @@ import shutil
 import string
 import sys
 import traceback
+import zipfile
 from typing import (Any, overload)
 
 from gdp_launcher_version import GAME_PACKAGE_VERSION
@@ -194,19 +195,14 @@ class Launcher:
 
         self.set_id()
 
-        self.data = json.load(
-            open(
-                '%s/launch-%s.json' % (RUNTIME_BUILT, self.id),
-                encoding='utf-8',
-            ),
-        )
+        self.load_launch_data()
 
         self.game = self.data.get('game', self.id)
         self.package = self.data.get('package', self.id)
         self.binary_only = self.data.get('binary_only', False)
         self.cdkey = self.data.get('cdkey', None)
         logger.debug('Binary-only: %r', self.binary_only)
-        self.required_files = force_list(self.data['required_files'])
+        self.required_files = force_list(self.data.get('required_files', []))
         logger.debug('Checked files: %r', sorted(self.required_files))
         self.limit_gl_extensions = self.data.get('limit_gl_extensions', False)
         logger.debug('Limit_GL_EXTENSIONS: %r', self.limit_gl_extensions)
@@ -294,7 +290,7 @@ class Launcher:
         if 'languages' in self.data:
             for lang in self.data.get("languages").get('choices'):
                 lang_to_add = False
-                if lang in self.data.get("languages").get('checks'):
+                if lang in self.data.get("languages").get('checks', []):
                     f = self.data.get("languages").get('checks').get(lang)
                     for p in self.base_directories:
                         if os.path.exists(os.path.join(p, f)):
@@ -393,6 +389,21 @@ class Launcher:
 
     def set_id(self) -> None:
         pass
+
+    def load_launch_data(self) -> None:
+        launch_path = '%s/launch-%s.json' % (RUNTIME_BUILT, self.id)
+
+        if os.path.exists(launch_path):
+            self.data = json.load(open(launch_path, encoding='utf-8'))
+        else:
+            launch_path = 'launch-%s.json' % (self.id)
+            zip_path = '%s/launch_scummvm.zip' % (RUNTIME_BUILT)
+            with zipfile.ZipFile(zip_path, 'r') as zf:
+                files = zf.namelist()
+                if launch_path in files:
+                    self.data = json.load(zf.open(launch_path))
+                else:
+                    raise RuntimeError(f"Can find launch data for {id=}")
 
     def expand(self, path: str, **kwargs: str | None) -> str:
         expand_tokens: dict[str, str | None] = {}

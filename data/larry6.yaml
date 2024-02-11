@@ -8,7 +8,7 @@ copyright: "\u00a9 1993 Sierra On-Line"
 plugin: scummvm_common
 wiki: Leisure_Suit_Larry_6
 wikipedia: https://en.wikipedia.org/wiki/Leisure_Suit_Larry_6:_Shape_Up_or_Slip_Out%21
-gameid: lsl6-cd
+gameid: lsl6
 genre: Adult Humor
 oars:
   sex-themes: intense
@@ -16,7 +16,7 @@ oars:
 packages:
   larry6-data:
     version: '1.000.000'
-    gameid: lsl6-cd
+    gameid: lsl6
     gog:
       url: leisure_suit_larry
       game: leisure_suit_larry_6_vga_shape_up_or_slip_out

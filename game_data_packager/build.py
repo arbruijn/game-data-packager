@@ -1977,6 +1977,8 @@ class PackagingTask:
                 fullname = os.path.join(file_install_to, install_as).strip('/')
                 per_package_state.md5sums[fullname] = md5
 
+        self.fill_extra_files(per_package_state)
+
         for symlink, real_file in package.symlinks.items():
             symlink = self.packaging.substitute(
                 symlink, package.name, install_to=install_to,
@@ -2030,8 +2032,6 @@ class PackagingTask:
                         copy_from, copy_to,
                     ]
                 )
-
-        self.fill_extra_files(per_package_state)
 
     def look_for_engines(
         self,
@@ -2402,6 +2402,7 @@ class PackagingTask:
             ready,
             compress=getattr(args, 'compress', True),
             destination=destination,
+            download=getattr(args, 'download', True),
         )
 
         rm_rf(os.path.join(self.get_workdir(), 'tmp'))
@@ -2925,6 +2926,7 @@ class PackagingTask:
         ready: Iterable[Package],
         destination: str,
         compress: bool,
+        download: bool,
     ) -> set[str]:
         packages = set()
 
@@ -2945,7 +2947,11 @@ class PackagingTask:
                     self.package_architectures.get(package.name, 'all'),
                 )
             )
-            per_package_state = PerPackageState(package, per_package_dir)
+            per_package_state = PerPackageState(
+                                    package,
+                                    per_package_dir,
+                                    download
+                                )
             self.__fill_dest_dir(per_package_state)
 
             # only compress if the caller says we should, the YAML

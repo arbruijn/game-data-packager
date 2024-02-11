@@ -35,6 +35,7 @@ class PerPackageState:
         self,
         package: Package,
         per_package_dir: str,
+        download: bool,
     ) -> None:
         self.package = package
 
@@ -52,6 +53,9 @@ class PerPackageState:
         self.destdir = os.path.join(per_package_dir, 'DESTDIR')
 
         self.lintian_overrides = set(package.lintian_overrides)
+
+        # Flag from CLI, usefull for plugins
+        self.download: bool = download
 
 
 class PackagingSystem(metaclass=ABCMeta):

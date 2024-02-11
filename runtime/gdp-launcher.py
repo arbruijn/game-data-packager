@@ -404,9 +404,9 @@ class FullLauncher(Launcher):
             # Closing the window without clicking on "Play"
             sys.exit(0)
 
-        self.argv.append(self.data.get("languages").get('arg'))
+        self.argv.insert(1, self.data.get("languages").get('arg'))
         assert selected_language
-        self.argv.append(selected_language)
+        self.argv.insert(2, selected_language)
 
     def write_confirm_binary_only_stamp(self) -> None:
         assert type(self.warning_stamp) is str

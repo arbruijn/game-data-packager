@@ -24,6 +24,7 @@ packages:
       - licenses
 
   journeyman-project-2-exe-24-32:
+    data_type: binaries
     longname: "The Journeyman Project 2: Buried in Time - EXE (truecolor, Win95)"
     provides: journeyman-project-2-exe
     install_to: $assets/journeyman-project-2
@@ -31,6 +32,7 @@ packages:
       - exe-24-32
 
   journeyman-project-2-exe-8-32:
+    data_type: binaries
     longname: "The Journeyman Project 2: Buried in Time - EXE (256-color, Win95)"
     provides: journeyman-project-2-exe
     install_to: $assets/journeyman-project-2
