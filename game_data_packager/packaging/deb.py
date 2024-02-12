@@ -350,10 +350,15 @@ class DebPackaging(PackagingSystem):
                 package.engine or game.engine,
                 package.name)
 
-        if engine and '>=' in engine:
-            engine, ver = engine.split(maxsplit=1)
-            ver = ver.strip('(>=) ')
-            dep['breaks'].add('%s (<< %s~)' % (engine, ver))
+        if engine:
+            engine_noversion = []
+            for e in engine.split(' | '):
+                if '>=' in e:
+                    e, ver = e.split(maxsplit=1)
+                    ver = ver.strip('(>=) ')
+                    dep['breaks'].add('%s (<< %s~)' % (e, ver))
+                engine_noversion.append(e)
+            engine = ' | '.join(engine_noversion)
 
         # We only 'recommends' & not 'depends'; to avoid
         # that GDP-generated packages get removed
