@@ -197,6 +197,7 @@ foreach game : [
 endforeach
 
 foreach game : [
+  'civctp',
   'descent3',
   'dhewm3-cdoom',
   'dhewm3-d3le',
@@ -229,6 +230,7 @@ endforeach
 
 foreach exe : [
   'aliens-versus-predator',
+  'civctp',
   'descent3',
   'etqw',
   'etqw-dedicated',

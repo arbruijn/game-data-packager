@@ -33,6 +33,7 @@ supported_games = [
   'catabyss',
   'chex',
   'chivalry',
+  'civctp',
   'comi',
   'compet-n',
   'cruise',

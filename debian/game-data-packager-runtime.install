@@ -11,6 +11,7 @@ usr/share/games/game-data-packager-runtime/gdp_launcher_base.py
 usr/share/games/game-data-packager-runtime/gdp_launcher_version.py
 usr/share/games/game-data-packager-runtime/launch_scummvm.zip
 usr/share/games/game-data-packager-runtime/launch-aliens-versus-predator.json
+usr/share/games/game-data-packager-runtime/launch-civctp.json
 usr/share/games/game-data-packager-runtime/launch-descent3.json
 usr/share/games/game-data-packager-runtime/launch-heretic2.json
 usr/share/games/game-data-packager-runtime/launch-kohan.json
@@ -32,6 +33,7 @@ usr/share/games/game-data-packager-runtime/launch-wolfmp.json
 usr/share/games/game-data-packager-runtime/launch-wolfsp.json
 usr/share/games/game-data-packager-runtime/missing-data.txt
 usr/share/games/game-data-packager-runtime/scummvm/*.desktop
+usr/share/games/game-data-packager-runtime/civctp.desktop
 usr/share/games/game-data-packager-runtime/descent3.desktop
 usr/share/games/game-data-packager-runtime/dhewm3-cdoom.desktop
 usr/share/games/game-data-packager-runtime/dhewm3-d3le.desktop

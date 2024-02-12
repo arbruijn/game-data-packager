@@ -1,0 +1,15 @@
+---
+binary_only: true
+required_files:
+  - ctp_data/default/videos/ca001a.mpg
+  - ctp_data/default/graphics/tiles/gtset555.til
+  - civctp.dynamic_fixed
+base_directories:
+  - $assets/civctp
+  - $prefix/lib/civctp
+fake_cdrom_path: $assets/civctp/music
+dot_directory: ~/.loki/civctp
+library_path:
+  - $prefix/lib/civctp
+library_preload: ["lokishim.so"]
+argv: ["$prefix/lib/civctp/civctp.dynamic_fixed"]

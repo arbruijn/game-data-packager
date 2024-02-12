@@ -16,31 +16,28 @@ This list comes from http://www.liflg.org/?catid=6
 https://www.improbability.net/loki/
 
 ankh
-civilization: call to power
 cube
 devastation
 docking station
 eric's ultimate solitaire (statically linked with an old GTK1.2 and SDL)
-heavy gear II
+heavy gear II (requires glib 1.2, removed from Debian in 2009)
 heavy metal: fakk2 (statically linked with an old SDL)
-heroes of might and magic 3
-freespace    (but we have FreeSpace 2)
+heroes of might and magic 3 (but we have VCMI to replace it)
+freespace (but we have FreeSpace2 and the 'fsport' mod to replace it)
 jagged alliance 2
 kingpin
-kohan: immortal sovereigns
 machinarium  (flash based...eeek)
-medal of honor
+medal of honor (https://github.com/openmoh/openmohaa isn't ready yet)
 mindrover (statically linked with an old SDL)
 myth II: soulblighter (modern installer & updates: https://projectmagma.net/downloads/)
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)
 no gravity (https://wiki.debian.org/Games/Suggested#No_Gravity)
 racer
-railroad tycoon II
 rune
 shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
-simcity 3000 (http://ubuntuforums.org/showthread.php?t=1300658)
+simcity 3000 (http://ubuntuforums.org/showthread.php?t=1300658 ; requires an old glibc with LinuxThreads)
 sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
-soldier of fortune
+soldier of fortune (blocked by https://github.com/libsdl-org/sdl12-compat/issues/322)
 tribes 2
 
 https://github.com/lutris/asgard/ :
