@@ -81,6 +81,7 @@ packages:
         $assets/game-data-packager-runtime/ut99.desktop
 
   ut99-bin:
+    data_type: binaries
     architecture: amd64 arm64 i386
     multi_arch: same
     install_to: usr/lib/ut99

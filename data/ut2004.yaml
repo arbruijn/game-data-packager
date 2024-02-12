@@ -35,6 +35,7 @@ packages:
         $assets/game-data-packager-runtime/ut2004.desktop
 
   ut2004-bin:
+    data_type: binaries
     architecture: amd64
     multi_arch: same
     install_to: usr/lib/ut2004
