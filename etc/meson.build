@@ -13,6 +13,7 @@ install_data(
   'idgames-mirrors',
   'idstuff-mirrors',
   'lgeneral-mirrors',
+  'lokigames-mirrors',
   'oldunreal-mirrors',
   'rtcw-mirrors',
   'spear-of-destiny-mirrors',

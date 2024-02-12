@@ -92,7 +92,9 @@ files:
     install_to: $assets/descent3
 
   descent3-1.4.0a-x86.run:
-    download: https://mirrors.dotsrc.org/lokigames/updates/descent3/descent3-1.4.0a-x86.run
+    download:
+      lokigames-mirrors:
+        path: updates/descent3
     unpack:
       format: tar.gz
       skip: 5847
@@ -100,7 +102,9 @@ files:
       - files in 1.4.0a patch
 
   descent3-1.4.0b-x86.run:
-    download: https://mirrors.dotsrc.org/lokigames/updates/descent3/descent3-1.4.0b-x86.run
+    download:
+      lokigames-mirrors:
+        path: updates/descent3
     unpack:
       format: tar.gz
       skip: 5961
