@@ -204,6 +204,7 @@ foreach game : [
   'kohan',
   'railroad-tycoon2',
   'smac',
+  'smacpack',
   'smacx',
   'unreal',
   'unreal-gold',

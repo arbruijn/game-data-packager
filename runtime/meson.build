@@ -120,6 +120,12 @@ install_data(
   rename : program_prefix + 'doom2-masterlevels',
 )
 
+install_data(
+  'smacpack.py',
+  install_dir : runtimedir,
+  install_mode : 'rwxr-xr-x',
+)
+
 meson.add_install_script(
   meson.project_source_root() / 'tools' / 'meson-install-multiple-copies.sh',
   version_py,

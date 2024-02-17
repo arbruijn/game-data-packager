@@ -9,21 +9,22 @@ plugin: loki_shim
 packages:
   smac:
     empty: true
-    architecture: i386
     version: "6.0a"
     depends:
       - game-data-packager-runtime (>= 77~)
-      - smac-bin (>= 6.0a)
+      - python3-pil
+      - python3-sdl2
+      - smac-bin:i386 (>= 6.0a)
       - smac-data (>= 6.0a)
     symlinks:
       $bindir/smac:
         $assets/game-data-packager-runtime/gdp-launcher
+      $bindir/smacpack:
+        $assets/game-data-packager-runtime/smacpack.py
       $bindir/smacx:
         $assets/game-data-packager-runtime/gdp-launcher
-      $prefix/share/applications/smac.desktop:
-        $assets/game-data-packager-runtime/smac.desktop
-      $prefix/share/applications/smacx.desktop:
-        $assets/game-data-packager-runtime/smacx.desktop
+      $prefix/share/applications/smacpack.desktop:
+        $assets/game-data-packager-runtime/smacpack.desktop
       $prefix/share/pixmaps/smac.xpm:
         $assets/smac/icon.xpm
       $prefix/lib/smac/data:

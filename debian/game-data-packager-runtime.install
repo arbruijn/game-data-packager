@@ -39,6 +39,8 @@ usr/share/games/game-data-packager-runtime/heretic2.desktop
 usr/share/games/game-data-packager-runtime/kohan.desktop
 usr/share/games/game-data-packager-runtime/railroad-tycoon2.desktop
 usr/share/games/game-data-packager-runtime/smac.desktop
+usr/share/games/game-data-packager-runtime/smacpack.py
+usr/share/games/game-data-packager-runtime/smacpack.desktop
 usr/share/games/game-data-packager-runtime/smacx.desktop
 usr/share/games/game-data-packager-runtime/unreal-gold.desktop
 usr/share/games/game-data-packager-runtime/unreal.desktop
