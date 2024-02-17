@@ -264,7 +264,7 @@ class SMACPack():
 
 
 if __name__ == "__main__":
-    os.environ['SDL_VIDEO_WAYLAND_WMCLASS'] = 'smac'
-    os.environ['SDL_VIDEO_X11_WMCLASS'] = 'smac'
+    os.environ['SDL_VIDEO_WAYLAND_WMCLASS'] = 'smacpack'
+    os.environ['SDL_VIDEO_X11_WMCLASS'] = 'smacpack'
     smackpack = SMACPack()
     sys.exit(smackpack.run())
