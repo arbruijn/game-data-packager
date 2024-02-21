@@ -19,6 +19,7 @@ from game_data_packager.packaging import (
     PackagingSystem,
     get_native_packaging_system,
 )
+from game_data_packager.util import mkdir_p
 
 
 def write_desktop_file(
@@ -58,7 +59,7 @@ def main(vfs_zip: str, outfile: str, desktop_subdir: str) -> None:
     with suppress(FileNotFoundError):
         os.unlink(outfile)
 
-    os.mkdir(desktop_subdir)
+    mkdir_p(desktop_subdir)
     packaging = get_native_packaging_system()
     games = load_games(use_vfs=vfs_zip)
 
