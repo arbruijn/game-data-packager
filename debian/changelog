@@ -10,6 +10,7 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - Alex4: this game was first thought to be GPL licensed and wholly
       packaged as such in Debian; but in fact it's only the engine part,
       and the data is merely "freeware" (see #1035043) [adetiste]
+    - Civilization: Call to Power [Sébastien Noel]
     - Detective Gallo [Dennis Menschel]
     - Descent 3 [Sébastien Noel]
     - Flashback [adetiste]
@@ -53,7 +54,6 @@ game-data-packager (77) UNRELEASED; urgency=medium
       [Sébastien Noel]
     - Heretic, Hexen, Strife: fix invalid Breaks in packages generated with
       v76 [Sébastien Noel]
-    - heretic2-music: ensure uniqueness of rip_cd filename [Sébastien Noel]
     - correct data_type for various packages that contain
       executables [Sébastien Noel]
   * Debian packaging:
