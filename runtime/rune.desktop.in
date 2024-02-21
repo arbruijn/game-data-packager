@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Rune
+Exec=${bindir}/rune
+TryExec=${bindir}/rune
+Icon=rune
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;

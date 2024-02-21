@@ -33,7 +33,6 @@ myth II: soulblighter (modern installer & updates: https://projectmagma.net/down
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)
 no gravity (https://wiki.debian.org/Games/Suggested#No_Gravity)
 racer
-rune
 shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 simcity 3000 (http://ubuntuforums.org/showthread.php?t=1300658 ; requires an old glibc with LinuxThreads)
 sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)

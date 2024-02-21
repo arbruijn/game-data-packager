@@ -284,7 +284,7 @@ class FullLauncher(Launcher):
                     os.remove(target)
 
                 for base in self.base_directories:
-                    if ini == 'System/UT2004.ini':
+                    if ini in ['System/Rune.ini', 'System/UT2004.ini']:
                         source = os.path.join(base, 'System/Default.ini')
                     else:
                         source = os.path.join(base, ini)

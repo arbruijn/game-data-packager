@@ -1,0 +1,694 @@
+---
+longname: Rune
+copyright: "\u00a9 2001 Loki Software"
+genre: Action-adventure
+wikipedia: https://en.wikipedia.org/wiki/Rune_(video_game)
+binary_executables: i386
+
+packages:
+  rune:
+    empty: true
+    version: "1.07"
+    depends:
+      - game-data-packager-runtime (>= 78~)
+      - rune-bin:i386 (>= 1.07)
+      - rune-data (>= 1.07)
+    symlinks:
+      $bindir/rune:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/rune.desktop:
+        $assets/game-data-packager-runtime/rune.desktop
+      $prefix/share/pixmaps/rune.xpm:
+        $assets/rune/icon.xpm
+
+  rune-bin:
+    data_type: binaries
+    install_to: usr/lib/rune
+    architecture: i386
+    version: "1.07"
+    install:
+      - binaries on cd
+    build_depends:
+      - gcc
+    depends:
+      - libc.so.6
+      - libgl1
+      - libSDL-1.2.so.0
+    symlinks:
+      usr/lib/rune/System/ucc:
+        usr/lib/rune/System/ucc-bin
+      usr/lib/rune/System/Core.so:
+        usr/lib/rune/System/Core.so.dynamic
+
+  rune-data:
+    version: "1.07"
+    install:
+      - assets on cd
+      - assets in data.tar.gz
+      - patched assets
+    doc:
+      - documentation on cd
+      - documentation in data.tar.gz
+    license:
+      - License.txt
+
+#  rune-hov-data:
+#    expansion_for: rune-data
+#    longname: Rune - Halls Of Valhalla
+#    description: |
+#      Rune - Halls Of Valhalla is a multiplayer expansion pack for Rune.
+#      It features two new multiplayer game modes and more than 30 new levels.
+#    version: "1.08"
+#    install:
+#      - hov assets
+#      - hov patched assets
+#    doc:
+#      - README-HOV
+
+files:
+  data.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - assets in data.tar.gz
+      - documentation in data.tar.gz
+
+  System/rune-bin:
+    executable: true
+    install_as: System/rune-bin
+
+  System/ucc-bin:
+    executable: true
+    install_as: System/ucc-bin
+
+  rune-107-fix.tar.bz2:
+    download: https://icculus.org/~ravage/rune/rune-107-fix.tar.bz2
+    unpack:
+      format: tar.bz2
+    provides:
+      - RMenu.int?1.07fix
+      - RMenu.u?1.07fix
+
+  RMenu.int?1.07fix:
+    install_as: System/RMenu.int
+
+  RMenu.u?1.07fix:
+    install_as: System/RMenu.u
+
+groups:
+  misc:
+    group_members: |
+      13433     de0820f4a0f80f2c2a7e9b7b29206887 License.txt
+      494896503 2ea1d5b0ebac4846e7ff35cd30d4d493 data.tar.gz
+      880620    f0b642fa3275f7f5391d19682e70ad2c rune-107-fix.tar.bz2
+
+  documentation on cd:
+    group_members: |
+      628       41a742c82210cc14c2e6a32af59c3561 CREDITS
+      1395      f7a7ea7baf00c7d1a2ec83545b9062ac Legal.txt
+      5418      985a7ded3dd6a330a67c1473f8d9b5c4 README
+
+  documentation in data.tar.gz:
+    group_members: |
+      22177     86d2db2a67e002195d7555c667f7b8d3 ReleaseNotes.txt
+
+  patched assets:
+    group_members: |
+      24073     77166f2cbb475e4c483a12a4717c710a RMenu.int?1.07fix
+      1530393   0e7be99328fb69767b5163be1b4f6a69 RMenu.u?1.07fix
+
+  binaries on cd:
+    group_members: |
+      602128    e4822cc9ce81ecfeee4159729d7a0ced System/ALAudio.so
+      1051516   929b756f22a9e24cbc511a72265f6c21 System/Core.so.dynamic
+      1395900   d7fb1c6acb632a395eaf277f0d8c5f28 System/Core.so.static
+      126648    405424c5ac3882f53fe44ac4b6c22b7e System/Editor.so
+      2316108   75ed4743ca866972b2f89964758e00a1 System/Engine.so
+      115660    822dfef6186e7051aceff2bf53382756 System/Fire.so
+      67700     5228b16fce4373a092ef53a5df06514e System/GlideDrv.so
+      287492    868ecef76f2cd3f24dd04ce36fa68d9e System/IpDrv.so
+      143176    5eeb5b263d406a5fc9c5410f836a718a System/OpenGLDrv.so
+      377016    fd54c2691b45a2c18b1a55c73782851a System/Render.so
+      48916     8a0abe17eeaf5048c5bfe37af39679c5 System/RuneI.so
+      72576     35f75c4b108927d09ec4b20c8e250a7f System/SDLDrv.so
+      257704    c5d64d7eb7c3d07dd038afe15168e5b1 System/SDLSoftDrv.so
+      82848     880089ccf3dfca06fd5d9f0dbddbcb4d System/UWeb.so
+      #352292    dcb1dde7e2e9c7556ecc7436e6f76353 System/libSDL-1.2.so.0
+      119920    1e8d687f202e4d4065220782a6ec0405 System/rune-bin
+      119656    76768db53f24ad27d6ebfdb8974e3b7d System/ucc-bin
+
+  assets in data.tar.gz:
+    group_members: |
+      482878    d6b359b70110b2547a37d9bec4bfed65 Maps/Asgard.run
+      3002428   101e6811f5b53eebde416e9c3d3edd5b Maps/BeetleFly.run
+      1684042   d7b1dacc4c84f574458cfb62900c9c40 Maps/DM-AcidChamber.run
+      147094    438503918beaee119c286b4fe47f1854 Maps/DM-Coliseum.run
+      264464    74404ca3fb704233fac5af5a5aaaf5d8 Maps/DM-Hel.run
+      1096150   8253a32ef58371daef8cbe0b82cd20fa Maps/DM-Hildir.run
+      337882    9fcc82807f98cb78a5f5eb94e47dda3a Maps/DM-LavaPit.run
+      428185    8a84dd7267910af34b3f18db3cb660ae Maps/DM-Ruins.run
+      946248    e31adbaa59d47ba66e66fdc872cb74b3 Maps/DM-Thorstadt.run
+      2544097   afbd94a695395d17d0732a58981aaf12 Maps/DeepUnder1Odin.run
+      1434111   64b45ad317fdaa6c9df370b23ef61ad0 Maps/DeepUnder1OdinB.run
+      3050061   0643d9ba6ffe1e90b0c71f1e9859f08f Maps/DeepUnder3.run
+      2575307   31ff22428c1dd3973274a46619a7426d Maps/DeepUnder4.run
+      4756718   b8068cfa7a83a386ed66c2645db1afd9 Maps/Dwarf1wwheel.run
+      6895799   2686545aca69415d97315aaf89f72287 Maps/DwarfMap2.run
+      4078381   2e4a45abfb4625da1288b8663e262cf4 Maps/DwarfMap3A.run
+      2632045   041b009f4093b34ad65da9e627adcd5e Maps/DwarfMap3B.run
+      2707627   d52760ed9007a65e756ec20ad363e7f2 Maps/DwarfMap5A.run
+      3050173   66025b78287cbcd8c0bf7a285a2baa77 Maps/DwarfMap5B.run
+      6132116   3f66160b6e3e0a2ee740293d6c81100c Maps/DwarfMap6DarkDwarf.run
+      4162750   9610f91040558ab0a1069bc37cecde96 Maps/DwarfTrans.run
+      118553    9bd98f631be8f7ebf3074609525b0c20 Maps/Entry.run
+      1866986   d12ad06319c554812e98f1e369d64985 Maps/Goblin1.run
+      2393221   7fd95ace3c7d5d6d39f7036f255a3e26 Maps/Goblin2.run
+      1629627   c3ca6a580c493879f093ae653cfa0975 Maps/Hel1.run
+      2593033   876688101f999efe17d970dd38b79f96 Maps/Hel1a.run
+      4042742   006deb617eb747092a0ad7ca74e10c1f Maps/Hel1a2.run
+      4659736   df26db9eb79f20918157456575acf728 Maps/Hel1b.run
+      4742383   1fc62b0b7113fc52b06d6c81a773f30b Maps/Hel3a.run
+      3734980   5d4b4e69c056d04a5f038e1c76fd279c Maps/Hel3b.run
+      2148590   85d11def7f9942d9cafaf01cc4195814 Maps/HelLift.run
+      2045402   6227d6619ee8973b0d0a67da5032b058 Maps/Hell2End.run
+      3713451   f9939986779c1eb7f9abf0b0a08f68e4 Maps/Loki1.run
+      2716564   6ae63ae673baf1d998f025ece75b483b Maps/Loki1A.run
+      3410914   eb6dafe2b70e05cef9854992ffda3dbe Maps/Loki2.run
+      4048820   e16ffcd3e83f494d3e986c30aace7901 Maps/Loki3a.run
+      2950609   1f441dd8eb4309078414774c9c6d4f8d Maps/Loki3b.run
+      3420953   c454b6345a38980b10722a6599dbc89c Maps/Mountain1.run
+      5979583   f4a11e63f6c9d3f15666b2144a8338db Maps/Mountain2.run
+      833647    adaa2159e5e4a8864fc16d4444605938 Maps/RagnarVillage.run
+      3302511   968e28348ea2f0de87454565dc63a103 Maps/RagnarVillage2.run
+      2747306   2d3b06d049e3a96ac582ce9dfad4d5f0 Maps/SailingShip.run
+      2098687   1fada7e9888a485726cf9b55f9abc47d Maps/SinkingShip.run
+      1418637   bfb0c0713d1bb76180e52119084d8f40 Maps/SinkingShip2.run
+      3665878   0dbcf33dcdf4740a0ed0349f34b35a21 Maps/THORmap3.run
+      2204261   6fc702a9ee7fe58370aa479bdafc2262 Maps/THORmap5A.run
+      3166102   008cd0131e029adfaf15f997834df2fa Maps/THORmap5B.run
+      3800911   a6bd8a63f4c5f96a5954b3f91e8ba1f3 Maps/THORmap6Loki.run
+      3866446   d6e766bf97474e3ac22fea01533c6338 Maps/Thor1.run
+      5473392   d2cc7faf23fbbbb6667e2b91df396816 Maps/ThorApproach.run
+      2834270   47457fb037099f074f7a972fc353d176 Maps/ThorMap4A.run
+      3296594   e0e3a19700976ec5f89c8469ff1b39aa Maps/ThorMap4B.run
+      855307    c7b4fc9241e59f38c696581f77a87763 Maps/TrialPit.run
+      1377610   09b908f9f8040506268e69b319f4a9d4 Maps/VillageRuin.run
+      150614    8da87e92a6130cfa20dc4ae19dade176 Maps/intro.run
+      4431371   a1cbdbaeefa1e4f9b4a0d2fc85ed1cf7 Maps/loki-maze.run
+      21239275  413205aa73fb3162b9ea7e61e0bd7642 Meshes/Players.ums
+      12476262  d42663cc4662231c5c8360a5e09afe81 Meshes/creatures.ums
+      3898399   0f8142260127839b42ee6dea74dcdca3 Meshes/objects.ums
+      1272456   93aefeb52d956cd1d7e81f5f0b5672b5 Meshes/plants.ums
+      2537081   51ecbe07a94ff51e49c310ad46821b3e Meshes/weapons.ums
+      80087413  d6289a93ff85898ae2a01c5688f81d09 Sounds/CreaturesSnd.uax
+      5340948   c513991e593e25f2bc2bd7b377ba5237 Sounds/DoorsSnd.uax
+      44434729  e039ab0b2a88b1b8d6013282a3185076 Sounds/EnvironmentalSnd.uax
+      2438765   3dfaf6438ff83c49d31ef7aa128a3398 Sounds/FootstepsSnd.uax
+      23259282  9aed49706192672d42bb090315c26f5b Sounds/MurmurSnd.uax
+      35460107  1ef5a6f41b60bb01a8b02fcaeb176f92 Sounds/MusicalSnd.uax
+      11437760  57386e440e54ce772ffddff80301ddf0 Sounds/OtherSnd.uax
+      67326210  48cc6cdcb360cb9fbb957af2415cb03c Sounds/SongSnd.uax
+      91888839  4a0a1ba40389ba7714adf2d9f0227601 Sounds/VoiceOverSnd.uax
+      18373609  32279848161f2967fb240815a0b6c1d0 Sounds/WeaponsSnd.uax
+      3408      a70cf0e2f6df2e15a11579981620db9f System/Core.int
+      59154     35e3eeeeac1dc97794373e4b999949d0 System/Core.u
+      6354      8c5c4c6bda51286ad42aef60709260e1 System/DefUser.ini
+      13492     90e40d780ac46e2d859d3298ec7dfa72 System/Default.ini
+      3673      2ebbd0b11187fdfc8086c1410e94e64c System/Editor.int
+      99392     1ce5a1497d1137c09615bd603a9ecd9b System/Editor.u
+      5180      211b463231d5b07b50c52341fc934563 System/Engine.int
+      3023870   da1a36fa8064364363d2a95a0b2070d5 System/Engine.u
+      15122     479c47eedc82843ad3700490c204f4e0 System/Fire.u
+      446       382f31c700d0d0c2c0513c27b6583246 System/GlideDrv.int
+      31218     5c363a150e82aaddfec886a712d33bcf System/Imports.u
+      1151      7d3db5d587751253bfd9df81b38d8098 System/IpDrv.int
+      20158     6cb1705af289c2837cd9952600d4d218 System/IpDrv.u
+      301       d4c726ec842b95e4d4ba62ad81ec3526 System/IpServer.int
+      30716     f89f0a408c28c5d4308f21b8dec14cf7 System/IpServer.u
+      99        6df875a50debbebdd3ec889282cd08c7 System/JunModel.int
+      800891    08428395357910fc298e3715c9c6e26d System/JunModel.u
+      363       5aa26ce80436740bbd5c757d7691484d System/License.int
+      593       00decbefa03bf4e94ef2c8a044f02696 System/OpenGLDrv.int
+      63        857fe7ab0ef5000f9d9c00f6c524ad08 System/RBrowser.int
+      12229     b4076d66721ff320943075c65da41ede System/RBrowser.u
+      87        f0ff8ffd4fc195ea746ab9b26fc696fa System/Rune.int
+      8652      9de42e46df448b4208ac9d4c4be918ac System/RuneI.int
+      2589567   1055e34f73f573d82d46df3a3336fa83 System/RuneI.u
+      192       153a1150791a21fac09cdd0351ae3989 System/RuneServerAdmin.int
+      94231     3b824f3046ef5e690842313ef8c4c5bb System/RuneServerAdmin.u
+      520       63f292bd4e0bb40bdc3e70eea4a35876 System/SDLDrv.int
+      344       11e99774ce32e50e8c8db21bc425733a System/SDLSoftDrv.int
+      4184      8958d09bbf05694bdba352fc639d9722 System/Startup.int
+      4915      5fc0ffb3b4d1f5e0e79f433e8b858dcc System/UBrowser.int
+      325094    4d721bc8e6f6dcffa1e785b2bc72e86e System/UBrowser.u
+      131       147bfa58c678217b7ddbc5b720f2dee7 System/UWeb.int
+      28242     9250d01def53f336f8e1b005b1f7ab98 System/UWeb.u
+      265       c0c1740c37cac7c3c94a622b0ed45ee2 System/UWindow.int
+      657228    509652877520e6c8b0ef138850cec02e System/UWindow.u
+      2794985   1a79daf69ea41f029dd9968b92729870 Textures/Aquaduct.utx
+      33919     6ab2f988deefceb83d3715b93e7eb2b9 Textures/BloodFX.utx
+      2431217   711d78b3bef594d2c78a60de14114100 Textures/Brckston.utx
+      558207    aa7e04b415aff3370cb7cd8709c21dc9 Textures/Breakage.utx
+      2218070   71696ad3c5fea9099b2dedc9b38219cf Textures/Fluid.utx
+      36480     601ae4aca3c9783dba93bce3d78b99f3 Textures/FogOuts.utx
+      3127900   575dd5fc15846e11311fad2c559ea2b0 Textures/GREGTEXTURE.utx
+      2467010   a3b7f126387b7aecf43faceea32b7e37 Textures/Goblin.utx
+      9311208   6920ce311d21d989a3894efdcfce8a3b Textures/GothicDwarf.utx
+      9697074   d11fcb15beda651eb07f3e076e4e755f Textures/Hell.utx
+      2199653   b72b430cb22b77729dc2c7fde2b6ef25 Textures/MetalDwarf.utx
+      2108024   f8ba0cb86426d906c098f1a4612c01ed Textures/Metals.utx
+      1523856   13f98a9a0ef9f343a5eec17786a753b5 Textures/MickScenes.utx
+      2755064   d35ffee496b4654805b9a39ff2b6b4f4 Textures/Organic.utx
+      1465094   347cb90cb70dcd2e04da3e46db8609e5 Textures/OrganicDecor.utx
+      265344    a62f1229d8d7cf694c61303ed2aa89de Textures/Ornate.utx
+      1616020   f58ac276c3292ea912ae5dbad6867236 Textures/RUNESTONES.utx
+      2248120   6e7ee797a653772972e4e5e45288bb9b Textures/Rag_2.utx
+      8443514   87883bcca45d862983e8cd66457a2097 Textures/Rock.utx
+      896576    df55b8a9024dd973194077dbcd05b4ff Textures/RuneFX.utx
+      553676    eaf437110156a4935b210327666d538f Textures/RuneFX2.utx
+      4228627   21f99013649c05e17a184ed64feeeba2 Textures/Sky.utx
+      2453591   8015d8c9b1b8123b06bd8a7f1876de1c Textures/Snowice.utx
+      978344    04dc8504219f1ac7c0cafa248293543a Textures/Statues.utx
+      2924429   2c4efa1c68f84ddf0f28fdaa15fa4826 Textures/Tedd.utx
+      1755486   1946438d72273e920802ae845333d991 Textures/UWindowFonts.utx
+      2374355   65d2a6b1e1cabaa4cd1208f3b18ec40e Textures/UnderAncient.utx
+      2361419   f8ee7567c6bc434b1f690fbcbd6e11ee Textures/VikingShips.utx
+      9301948   bc33e51d58880f787627017724a1125c Textures/Village.utx
+      3955077   42eff99af2a978c3771959b31f651497 Textures/Wood.utx
+      2249909   00c05a056de5c0c5edc1790d3a1c4c9c Textures/aGREGTEXTURE.utx
+      345       5b62a7467688ebcdc59a3ae316e77758 Web/current.uhtm
+      322       0f3fa8ee9a49a24822123a91bb9c56cf Web/current_console.uhtm
+      270       d71e41d07fecc038d91eda63712905da Web/current_console_log.uhtm
+      485       36ec75746927d76707561860295feec8 Web/current_console_send.uhtm
+      585       433560969ca4516860f65c440a114ec7 Web/current_game.uhtm
+      881       a0b89b14198f83f75dc2acada90214ad Web/current_menu.uhtm
+      1299      ed2cafcbe06c58462300282d8ee86626 Web/current_mutators.uhtm
+      1049      36a6c727ef5e39abd7db6951dab19d65 Web/current_players.uhtm
+      345       5b62a7467688ebcdc59a3ae316e77758 Web/defaults.uhtm
+      1642      5bef68aa6fd1848bf45be8860a3542a9 Web/defaults_bots.uhtm
+      480       1fbea5e0b31b612105f62090c35000c1 Web/defaults_ippolicy-d.uhtm
+      393       d1616b8e90d230a87345697cafaf835a Web/defaults_ippolicy-f.uhtm
+      277       f059349fad1069234a90a295df76fd91 Web/defaults_ippolicy-h.uhtm
+      1912      3ef8bf345fd468db7ebe2ef3cccf1268 Web/defaults_maps.uhtm
+      1626      09b7d0ac4e440c152707468da314dfae Web/defaults_menu.uhtm
+      1086      1a721d2eaa390970efe8e94d0cf3f222 Web/defaults_rules.uhtm
+      1689      4967826820fa144c82cc8b7b6074f280 Web/defaults_server.uhtm
+      972       752c47017c8e89abf109d710c8c32ded Web/defaults_settings.uhtm
+      29288     426fe984aecf420d12c687a1bd21bbca Web/images/RuneLogo.bmp
+      761       c186892b5a314613e07b87c21507996f Web/menu.uhtm
+      190       438d4f46673f228625d4ad26c5ad3bdd Web/message.uhtm
+      360       0e83758ff319cbbe5b1fb2f5e296157b Web/root.uhtm
+
+  superseded assets in data.tar.gz:
+    group_members: |
+      22983     edeca5643089fd4494044a35f09eeae7 System/RMenu.int
+      1515215   997605da02cef66ddec88e15ed5b1645 System/RMenu.u
+
+  assets on cd:
+    group_members: |
+      6966      a169aa2978081e2c52852db611bdf728 icon.bmp
+      8948      b1a8f54a77eed867a1b1cc4d78735f25 icon.xpm
+
+
+sha1sums: |
+  7ec3fa591bf96e1bf5950403a1af68d3fa374a76 CREDITS
+  2a9aedb11622f796ac4cf67692df295baa0db71f Legal.txt
+  132bb679c7eec86ecbc3b6baedde1671b635d564 License.txt
+  9072d5c9304bcde091f9964ba57db5dff3300a8e Maps/Asgard.run
+  77e5c81720bb24fa7173bdde6f4e23b4ea65200a Maps/BeetleFly.run
+  24e6449eef034532e82538e33ef994320d386c23 Maps/DM-AcidChamber.run
+  3030463d3504e48fb1a73baf96de11f5e1595cb9 Maps/DM-Coliseum.run
+  d04dea532a889f263c7384ced80b253ac48402b7 Maps/DM-Hel.run
+  57ac7f7040fdecb3d53c167fa06af7a76036d857 Maps/DM-Hildir.run
+  da161131f9011ae3867de88424ee7a27ac776128 Maps/DM-LavaPit.run
+  ec8cae85ac93e998c1386527a058be758c0f9c57 Maps/DM-Ruins.run
+  02833219e1a04ec5719396e4d917e7b7755cb3b4 Maps/DM-Thorstadt.run
+  2fc5eaa156d677406367f4e60fd229c18aa0e867 Maps/DeepUnder1Odin.run
+  668bdf12b6829ea800fadb3f98e56ec2a7af7e1d Maps/DeepUnder1OdinB.run
+  282fcfbb8816b3348bfe0ba0fa42c9c4e4457f4f Maps/DeepUnder3.run
+  46071cd620bad75a24de4fcad1b35fb60eb37624 Maps/DeepUnder4.run
+  a1a8d7dbc40a375a72c9e3798681fff985d8fa48 Maps/Dwarf1wwheel.run
+  e413f46df8d5e66a0263ebb5a45f55520a0bfc8f Maps/DwarfMap2.run
+  0cf9cac78bc378e2eda2fc001c6e17fd940ecf85 Maps/DwarfMap3A.run
+  672ed14eac6b827f6891ad49ec84825ba7bf8051 Maps/DwarfMap3B.run
+  d2d736c0ad92937fa13aa372b62986e91cbac6ad Maps/DwarfMap5A.run
+  bdb0e23224e1b49aa5e718dc72a885f2ed182594 Maps/DwarfMap5B.run
+  d9914cd04a2bd616a92f8b3982bade7e72ac3adc Maps/DwarfMap6DarkDwarf.run
+  895006d6fe7d6db4329b423b23e4ff8db7145a9a Maps/DwarfTrans.run
+  387fd2e88e4a36eb42da3d8a1d1ed7c99565bc51 Maps/Entry.run
+  169fff08588b2c1d9a404c9592a51be966795ce8 Maps/Goblin1.run
+  a8f5ab9faac92af45732e63ae31909617d4a72df Maps/Goblin2.run
+  f088928e1c228e8142162c7f5ec5b15778654505 Maps/Hel1.run
+  b56e5391b7dc5205cde85d9b4b7939db62363da4 Maps/Hel1a.run
+  d878176ad92156ae9590e6dbf4c8830e7231a6a7 Maps/Hel1a2.run
+  413701cd79d68430dd7eb54defa81eb9e3dd2b83 Maps/Hel1b.run
+  f6a4e05d4669b79702ead04522980d1e7d3dae34 Maps/Hel3a.run
+  4329b397a69a00355f95575d5174603e8595c069 Maps/Hel3b.run
+  82f4207477aa49c31ae57d7a51849956f7fff144 Maps/HelLift.run
+  2c9be3d3850390c6269afe7611974c60582fe6ae Maps/Hell2End.run
+  c448c9ac2d21a207e227e5fe6e0ae71857feac69 Maps/Loki1.run
+  1ca8f2322f282d8a1325e313a9de30fee249e94b Maps/Loki1A.run
+  2d9be5efa252d5c98832c41b57c986a163b9bc5a Maps/Loki2.run
+  212c28e4c054119744d7066b3691179098a0b0eb Maps/Loki3a.run
+  cf30d33f103e43094b6ef9b71ab0a5d5e04fed04 Maps/Loki3b.run
+  642df3bd229b14c409782b94f740ea4743efa673 Maps/Mountain1.run
+  174871ce02276d68bd3d49bd543c03cfe2dec3e9 Maps/Mountain2.run
+  e3d4f425767097a35cd2217084fc820351adcc75 Maps/RagnarVillage.run
+  c3e8137aa998883a5cd25ec414d1717c2ede3d61 Maps/RagnarVillage2.run
+  b95f248b165ffb45ba2fb7ca5b1705535567d61b Maps/SailingShip.run
+  9407db3c29805f6fb89a50e3b8192f349a2ac354 Maps/SinkingShip.run
+  fcf9c4905753385f48b99c9f85c8f944eeda8b1e Maps/SinkingShip2.run
+  4d2e79eb9be20014323650bbadd3f822b04ec6d6 Maps/THORmap3.run
+  9fdc648c758e6efeaa79bad7c5e4a97aaa423136 Maps/THORmap5A.run
+  efa1c2eb88878e04b33233d876b6fec5abc65cb4 Maps/THORmap5B.run
+  9c2fb0d46b3674b165d0588d5c54e799aebb4ef7 Maps/THORmap6Loki.run
+  1554d90828ed79285802578b9f76d1bf88cd87d0 Maps/Thor1.run
+  9c02a3d3e7fbea6206566acd3e041b0f4eab1f46 Maps/ThorApproach.run
+  0fcf20b00039508170bb576b4048a2c0a39d4cb1 Maps/ThorMap4A.run
+  88d3fbc67e37738cc843c27e5656f5de0f0a1a5e Maps/ThorMap4B.run
+  915d4a5c707cde4ea07616a4337e3fe3c03419db Maps/TrialPit.run
+  8ef5413521b59420a71417a86bae21148e02f502 Maps/VillageRuin.run
+  d4308e677ba76b103e20014c529b38472917f399 Maps/intro.run
+  e90944d4783493a23ccece352836225c1e2bbc87 Maps/loki-maze.run
+  f6a4d1bfb8d8ac1b0d900f46ab0ffe1f8ab9d2de Meshes/Players.ums
+  536490821c7f3413bd15a3e02bda1680f1c6ada7 Meshes/creatures.ums
+  99b2ba10d4b103d4ab197033aafdafd43727575c Meshes/objects.ums
+  fff966208ce70d7587a88b15a418f71c6c1148e6 Meshes/plants.ums
+  9f00fd7a18e20f9fded303c7dc4d14926af000ae Meshes/weapons.ums
+  bf6fd897a257c1b3ab760d72ca74316dedd48536 README
+  92acb5a6aa66d243a360966cc0002e1699ffb3e5 ReleaseNotes.txt
+  6e02d11b04645500944c14539a47d439ac0ae6fa Sounds/CreaturesSnd.uax
+  c922f44b6bb23780aae0cc2a7c4cb3320e0684ac Sounds/DoorsSnd.uax
+  ba1a1d256c47d56bdbecefdcdec273f932de03a9 Sounds/EnvironmentalSnd.uax
+  1a1d87637210ef301f7717750aed6e2642d4057e Sounds/FootstepsSnd.uax
+  2b0c461ed62d0f5793ae6f0826d5da1f03ca611f Sounds/MurmurSnd.uax
+  598d0ba5dd902acad328abb8e07012881bc42e8d Sounds/MusicalSnd.uax
+  0888b76b3bfe7d816d42b68014b4e874acb6b3d3 Sounds/OtherSnd.uax
+  a37d5b6c83675d78764659c2dcfce9050a3ec55d Sounds/SongSnd.uax
+  721f39e9e44917fe0dfec45d0727c1cd1a0e283d Sounds/VoiceOverSnd.uax
+  771afa0eef1d086f159050513eb6b4d418aaf017 Sounds/WeaponsSnd.uax
+  fc6bc5cfdbabca591dbf43bf15644a76fd080010 System/ALAudio.so
+  05e357f5291344a5d48e26ba95c65d897ac887c5 System/Core.int
+  811585cf9344d3dc273199324c4dbb73812a8920 System/Core.so.dynamic
+  3accdf462fe7a100e271bbeccdbfbc8b091a65c6 System/Core.so.static
+  855ddda943e614473ad4d07707745eededf61e16 System/Core.u
+  d116f7c2a3e1f021903e41e8fe610108cbf2238a System/DefUser.ini
+  393d6ed56d0a9a5606f9d419ac7828a4142446c4 System/Default.ini
+  d169c6c47277a5768a4c7baa3b7969fbc3e5abf6 System/Editor.int
+  fd54d3168fc9b4560d411f351b3756c07fd91643 System/Editor.so
+  c30e4d5dbbe39a84b9ff3e032b4d69c435c41fb4 System/Editor.u
+  afeb1e94587cca14af3e83a81e081078d4192d70 System/Engine.int
+  e6d8060bb4816f64e5f80e80b78462187561202c System/Engine.so
+  aab076f1dba6fbb4708a27b30924f7b98f8597a9 System/Engine.u
+  14f0f695d76cec127a55b7ec8be2732acc7e41dd System/Fire.so
+  01625bda5c19f05173542d181f95d26e943d9dfb System/Fire.u
+  e9207bc350e42ba7bcc5a7fbdf8c8f554c4c726b System/GlideDrv.int
+  f892147cfae07dac6d559f36acce582bce0b4817 System/GlideDrv.so
+  eae970c174bafd4a0ee2a9aff64fb91d16d435a4 System/Imports.u
+  146ab4285e0f47afda8c5076f3a401562ab75378 System/IpDrv.int
+  f8ba558520341ad0d0aaae3d0a8ad29cd35654ee System/IpDrv.so
+  db4f4b4399a000c5ad7369ea51960dc8e9e41864 System/IpDrv.u
+  eadf1edad310ed24d8bb49333a4cad75cc3d77b8 System/IpServer.int
+  0b6b32a353349b7d1013052e1b2188b2e9acf8a3 System/IpServer.u
+  947bfc4af0b2d1eeff0f96098f367fcf7ae99324 System/JunModel.int
+  ebf314ddb93e5d8bcfbbd0dfa8ea30f79127d843 System/JunModel.u
+  912221251e42131987d11dbc4427f884f2118d2b System/License.int
+  76767b55b042db9fea4d7b38116d80b42b2b586c System/OpenGLDrv.int
+  8d3ed888a01bc32e04f427285d4fd5514d669dd4 System/OpenGLDrv.so
+  294020571a9a2473bba1658d49d12fc291f26d88 System/RBrowser.int
+  c690cd9baf0225adec8e5f849bbaa1f6f944ff17 System/RBrowser.u
+  59d18017df584a785ae72af9db24f133eda74844 System/RMenu.int
+  1fc41115539dad53ce0fa4ec0d006158251a03ba System/RMenu.u
+  7fecbcdcb9a8b2fa17914fe0cf874d6a0d4c87ef System/Render.so
+  f16793444ec2af4475b9af358e3003acdd998375 System/Rune.int
+  378dde8206ce6d1ab149be55996a970be0338950 System/RuneI.int
+  c673af2771b9edbeebaa6fb4273b5e520fb3bf30 System/RuneI.so
+  8109dce2d38053ae5dcae8637bbb787120854e3f System/RuneI.u
+  9d0b1b1b8349a4f1907113dc5edb009dc9fc8ba4 System/RuneServerAdmin.int
+  a0fa0eb1a158473a8c24d2c917c2573fca1339ea System/RuneServerAdmin.u
+  fd7905636834cd19ba6cb7e493f33001fac9e0de System/SDLDrv.int
+  37d9da381320b33225360a5abc30521d9eac4ddb System/SDLDrv.so
+  db6f62ed592778d4356e6bf84ae9e1aa7b0ddde8 System/SDLSoftDrv.int
+  9b442133559966095cb1658ab48db6db2cdc8384 System/SDLSoftDrv.so
+  d3e4efb0ea9f1e15fb81424651c058b0f2ef9aff System/Startup.int
+  8e06a6e43284fae2bd433afeb973fc65fe69f924 System/UBrowser.int
+  69db70d2b52a756c2ef8bbfed49ffbe513116bfe System/UBrowser.u
+  774451bcca248fb8a81fc99b12ed8efd94410a43 System/UWeb.int
+  05be380c1b8d2647c11730ea3f6ffd014150778f System/UWeb.so
+  f5fefa6267180fcdc531888b395ff5f7ae108676 System/UWeb.u
+  782037af9b302cf10593a85041c240c13b35b493 System/UWindow.int
+  d8a8d3d536809be71a988b21c41ccc10520ecaab System/UWindow.u
+  #08f8ddced27698242dd9fd91911a8716e068823c System/libSDL-1.2.so.0
+  ff2c772f50cdd9212876d9c6f468544920804d06 System/rune-bin
+  dd10dc7088a52ad627c02cc67b6a8c1a87f94a60 System/ucc-bin
+  d9cd838a426cf44229f37dce5e7d68e8a74b4fe8 Textures/Aquaduct.utx
+  d6bc6943cf256a5e4fee0b7de83b52bc2de1e4cc Textures/BloodFX.utx
+  1fbe00f0ceafb7396711a8650db165368bc0a81d Textures/Brckston.utx
+  ab905072fead7f6cd7d0d70456dac1f79a1b7741 Textures/Breakage.utx
+  2d2fd5c9da92569b48699d218e462f3f75d8c5ac Textures/Fluid.utx
+  3c99739b8023474532fb5116f0829da979fdda4a Textures/FogOuts.utx
+  6144327b56c4f4fd720671f83471b31b7267e47a Textures/GREGTEXTURE.utx
+  f7b1fcbcd70c45feb52283b25d707cd7639c74ed Textures/Goblin.utx
+  7b1b0df600b643d1812820db1c0365722c0ab082 Textures/GothicDwarf.utx
+  1cc8e5686d237e51b8fb042e394f02867ff81a11 Textures/Hell.utx
+  751c370846d6705552f254a159dc3fda9b3da247 Textures/MetalDwarf.utx
+  d1981890c7aa06ecf7610f56c0e9f7b54554b52e Textures/Metals.utx
+  b0a9f03e855c769c7ce1fc3284a8add1da8dd659 Textures/MickScenes.utx
+  5abe887f5339395266513a1c287806fbe8c2fb38 Textures/Organic.utx
+  adf52f45c4e386c9ddc8ebba40d435fb6cac05a8 Textures/OrganicDecor.utx
+  3e5aa00e906baa24dde627838d3c1cd2fed08e05 Textures/Ornate.utx
+  d6abd41dfd3369b29b1b195ed23b1facb7834b25 Textures/RUNESTONES.utx
+  805e3714f26456b2537d4efe74683eb4ea5939a1 Textures/Rag_2.utx
+  393bfd73fe274fa6da99e59bffa91e07ec45787e Textures/Rock.utx
+  fbb589635396d95323b0ef4b2f216c8144af379b Textures/RuneFX.utx
+  4069a154a4c7c295a991a9090dbe1e19e5385c20 Textures/RuneFX2.utx
+  dc4d3066c53f2c8beee075766c22fd1a16fa9bce Textures/Sky.utx
+  96b60a70beeace68442577e45c4397f40f558dd0 Textures/Snowice.utx
+  dd24c944dde464b90f623d6b6769c5ea2cdaac49 Textures/Statues.utx
+  4a6bddefee24c13bbec141fc65e148d147351f6d Textures/Tedd.utx
+  ff56c001f7b0e7de9037731b29ae38e9f56a150a Textures/UWindowFonts.utx
+  52efaf5fb098bf3d453dfeca5f2f5e0876b682db Textures/UnderAncient.utx
+  5d1cd2d87d8afc8bddd96ec5e4a89aa2c0163e1d Textures/VikingShips.utx
+  7b81aa08fd06caf4d068d96f252b75ef0344a009 Textures/Village.utx
+  61748b347e1d0e48095d7d4a257564c97462be5f Textures/Wood.utx
+  1bddf2eeab8cf6ef506e0e9e166f9a2420b5aa23 Textures/aGREGTEXTURE.utx
+  caf6aa6b57902e07cd548af7de18edf887d75559 Web/current.uhtm
+  70cb9c303da7357996c3ec16dd510e37d802f174 Web/current_console.uhtm
+  3c596d0ca74b2690913c97305f115103ad515d5c Web/current_console_log.uhtm
+  704bbf02fe7358793168db58f3cddd231a38df6d Web/current_console_send.uhtm
+  880eec74d1c10482d53172b44c1c6ffaa8dd325c Web/current_game.uhtm
+  accbde3b36ac046ec0f5eacc3ea654fca4e6dac4 Web/current_menu.uhtm
+  6a43b8a4103be6b041f9fa49ba9b863dca315e75 Web/current_mutators.uhtm
+  38f2734bb466f8d1f653707a5b15ca68b0976164 Web/current_players.uhtm
+  caf6aa6b57902e07cd548af7de18edf887d75559 Web/defaults.uhtm
+  1bec31efdb614496bad4cdd3b5c6f06ee4e6f992 Web/defaults_bots.uhtm
+  05d09a887a4ac6e7d7f23962a777a03d54b7c570 Web/defaults_ippolicy-d.uhtm
+  03dafa70cc46d7eba4e92a9bac278720605e17d1 Web/defaults_ippolicy-f.uhtm
+  29b6f2a5a16faea6838e1af628c3413ca730e4e3 Web/defaults_ippolicy-h.uhtm
+  12fd6c4f97e1403d69ef4be4ff75768f9a7d34a2 Web/defaults_maps.uhtm
+  eb605d8a6a21c8dea6edddabcd38dc54c0b01d6c Web/defaults_menu.uhtm
+  2637be39f1a7c444796322cb76161bab58f41604 Web/defaults_rules.uhtm
+  db151f0ff08a830a94cb99f1f76ee0aa4b5b7581 Web/defaults_server.uhtm
+  f2ba2d8e842a94e63592489b7f02410014efdfde Web/defaults_settings.uhtm
+  c0d165af3061d6c379d8a4bd302d11672ba29633 Web/images/RuneLogo.bmp
+  60ec21e6384f822399fc4d96e3e4e090e4c564d5 Web/menu.uhtm
+  3f4bb97cda8f0853b5b30a6e6179d6b4c20e57ca Web/message.uhtm
+  5b7094afb326105947c412b2882b23c8b3d3528b Web/root.uhtm
+  8433e0e5f06274ce0b333ec750094ea8e9ea8265 data.tar.gz
+  a5202fb04456bbb70b50d021f1ae61bd085b99ac icon.bmp
+  d539d9bdba95a192de45e70a83b65e6d1a0b5dbf icon.xpm
+  a089c5fe6b41bac65c9dea0191fa0c7c71733b98 rune-107-fix.tar.bz2
+  820c3cff937afe9c59eb1e323bdf3919b0ff8a55 RMenu.int?1.07fix
+  50043856415dd8bed7199b1ef1f238bc8438ee29 RMenu.u?1.07fix
+
+sha256sums: |
+  db264c00485711162e4af9e0508a371005e7344e941578b447dd05bd059fd292 CREDITS
+  bd2e32e44761bd8d733c71b5b4379dc4690f202ddf886bcb90ba4b4acdf56716 Legal.txt
+  8bdd5f1ce373f362e28c8217e66f27c92d5864adcc6bea115301c5d13337c5b7 License.txt
+  6819e22f911ab215713320a75a5401daa2fbe111e9126849d1260b88a271736b Maps/Asgard.run
+  4f3ad9fdee1fc913aa46760d5c985c3c2a5e6a264d95d11fc40631823460845f Maps/BeetleFly.run
+  5a7ae555fb323c61ee92d9e83765e30c93b69d067f40fe995bc6b4c78c5385ea Maps/DM-AcidChamber.run
+  8635436312a31d39deab9d7dac595192b1ddf2f6eaa259cf3cb5d68e02382b5b Maps/DM-Coliseum.run
+  468c68748373e37ee78cbca2a7af209e9faf9ccc7b0c413f9c50980b41730cf8 Maps/DM-Hel.run
+  128bc0b3660c5680285d7eb44444098825cf6b7d38681cbdda71fa1ff69101fd Maps/DM-Hildir.run
+  2a9cc62e32f360b598605d3fbdebacb9e05f671d55e03ab390269380db0e1415 Maps/DM-LavaPit.run
+  f1e47efb75c5a643c6a02bcf0369f67c256796d680044012b86bd2a493bba747 Maps/DM-Ruins.run
+  f7635f3ee1bde69d64da2efa64be613a3ba2fef83ab416213516bc4c9a4c6140 Maps/DM-Thorstadt.run
+  d1e86db8a642a22168265056beaf2015c141fb4408044acc8179f9f7df2a91d1 Maps/DeepUnder1Odin.run
+  50b2be7a4591ed42b8ca6e48fe233850b2fcf6cdd7af9c7611546409e48fefe5 Maps/DeepUnder1OdinB.run
+  bab39a24d37429304beaac8c65a01b63206607fc10cbc10212e72c53e1515326 Maps/DeepUnder3.run
+  1cc6f5421c667d8510327baf08029ee61dcc7a4bc2dc85be88e117142578289d Maps/DeepUnder4.run
+  a8f3294eec8692bcc15b733bffd004ecbc8d46fd7fe6f8b84d79bf062331f558 Maps/Dwarf1wwheel.run
+  510c42a120b382a69342c96f1c1d25e85a999e9f5bb388999b9dda489b773ffe Maps/DwarfMap2.run
+  0b91febbea62b5befa4b95943c5fe684ec06fd73c55c9db7e80ecca1ce014cb0 Maps/DwarfMap3A.run
+  66fdf8a3127806338e18a45ad42261c77cfede66c68284806953399ce4c77055 Maps/DwarfMap3B.run
+  28787197f64cb143c7d99aa95798e84ed5afc19af7b9702b2f0e6d3ecc51cb42 Maps/DwarfMap5A.run
+  0ad98cd1d282214694ac90e14ec882a405111b349af3a4955aabe7ea680bcea8 Maps/DwarfMap5B.run
+  40e2d4858d818e49f09ae083ec06a6a4cbac34da397c5a7b9a7329d9273c754b Maps/DwarfMap6DarkDwarf.run
+  aedcff5ad63df8a00538b54790510df932098b7083de71346f27e86b4f03681b Maps/DwarfTrans.run
+  734bad69160f5308e5ae0fe091ae70fb762950d6bd40365182f886b3676042a8 Maps/Entry.run
+  be64784d4340a8edc20a40b7b1e9f85e7ef2907916d79d266842b74e36c19146 Maps/Goblin1.run
+  aea758bf2f32b361669728bdc9909e793da3df5b555efb80f4e7a332c99770fd Maps/Goblin2.run
+  d5d2a6db76805fadf0d66e38fd307baf08f093b6154188bb4e92a823ae1dc540 Maps/Hel1.run
+  33e4e298c3d525feffa1557a4afafd820fcbcb707bd9e0de22568a95a8689d68 Maps/Hel1a.run
+  1da1fbc22474d699b8357d872138288797d7fd5cce3c02ea81ad94c052319b74 Maps/Hel1a2.run
+  109fc4cbdba47626bd04b61d7c62a0503efb27d47d97400927075a299b341ba6 Maps/Hel1b.run
+  e1b391e5c7ca756de2d74642458ca105c7730779744448038d9c9a37eee34421 Maps/Hel3a.run
+  d1eae657bf163006303c864bbd1a9ccb203fd558f053cbfe2fd05d3e6fe3e4f9 Maps/Hel3b.run
+  860e2295a7f30e8efbc80559145d39454957877cebbc63b97dff211ef05891ac Maps/HelLift.run
+  2a6e6fd1e1fe7be2c54bdf6fa904575633eb7aff61d4b2379e015569aa01c35f Maps/Hell2End.run
+  05b48909f10ca90fdfa1190594e6fda404ca4f7498048c40928b3af4bc29c613 Maps/Loki1.run
+  5e45f9e408f84d1d0e93333cb4e3960f1e0d9ab1312fba3a1ee5b54d054f4f62 Maps/Loki1A.run
+  e677afdcef5ed3a0ffe730accf52919c892fb491af012a83aa8e45ca17199d76 Maps/Loki2.run
+  f2c9d590f80d1ce2291b36dc4619caa6ec54c87c94aa4f47f1015105700a4f90 Maps/Loki3a.run
+  3af25ebce82f76ce009f9cbdc388c6181ae8d09e4a55f4596d99237218960acc Maps/Loki3b.run
+  31ee677eeaa9f49a7b4408e21a1fb9cc29136291a56b9b7ef3fb7b36436abae4 Maps/Mountain1.run
+  1ca54f4317c7a3ed98d447f1d391f5cc399b1a18f363a5310708ce87b9d605f2 Maps/Mountain2.run
+  12912fdcb0d9df70431e0455b2fb7d592bb6e24adc5329db10de6c746d1adb09 Maps/RagnarVillage.run
+  18c276478d06b16aac8ef32d3cf3a6897f7fdd52e8892a0cc2469be76231836e Maps/RagnarVillage2.run
+  97ebec14dfbb078a1da2a0c6307a95738295c6a189bfb7c5517fb69871d1937d Maps/SailingShip.run
+  a43985e3da1d7b2c0e9a1d8ddbf2f998c3fbf967886616958ef4ee20c785853a Maps/SinkingShip.run
+  7bc1068f8c47e68f1b0d1000ec930bee92981db806a5373650ed1029327d6f68 Maps/SinkingShip2.run
+  0b28043ccda3c8456d05e3a289c7df2f5e7b08c1eea3a67110229864dc01130a Maps/THORmap3.run
+  afac22c2f2e59032c4065185f6190c77333080ee6b70f55d8102de03663e9366 Maps/THORmap5A.run
+  a556aa1fca6942e039c3fe0fbcca5bbe580df6d74e7985dec4cc2ceb2fec9b74 Maps/THORmap5B.run
+  efe6eb9373ae9b96df27661ccbb2b71ad3093fb7c3d46cfe0d1512027e99b076 Maps/THORmap6Loki.run
+  365684e14cbfd767f69a12c85c301d02e5de826eb8b80b2e8d14deef63964244 Maps/Thor1.run
+  9ebb05547f75e3591eab5a52459af01db1bab05d3e4ddd62a27db14a91816344 Maps/ThorApproach.run
+  e04087abdab6776016b69c75fafd779455802e38cd85ff39939ddd2eb23ccd2a Maps/ThorMap4A.run
+  ecf188aa3d44961d99deb062e0aaa839153dc7f310a8fdcdfa4de0e006aee4e1 Maps/ThorMap4B.run
+  f6dd07067bfa692528d7086d1a5c1d171c552f208c7005ddba314a457979aeec Maps/TrialPit.run
+  c6d459a82daeff86ec1e392e834971e20976cd860095ebf31402675c4f6533ad Maps/VillageRuin.run
+  6ba89059d0b99c81ad70fd8e8a84944dab081acfc0e6ca23af095507290cec3d Maps/intro.run
+  00a1c3d91a932ee21810b9e109d6ac5f4511ad5019e445835702a9d377ae9f40 Maps/loki-maze.run
+  efc7e2ae001ac6c267c64d7710ecca1b0f81e5344d3a19568fd93a5ea9c9d770 Meshes/Players.ums
+  9676f7bf62cf37f3d5f7036b5b99da5712dd4614460fbabe3889ce9d1c562dec Meshes/creatures.ums
+  e12d6f421dbcc6f87b048b18cf2732c6c93bc46d018b95ea7a0dfd81601ffaa0 Meshes/objects.ums
+  fc2f8b65ef5d0fd7f9a9665aa14955e6450c4bf0fddb982e188570f30c6279e6 Meshes/plants.ums
+  0194f312d38ff1ee5db8a1402705c90761e7903fe00752b6977712ba4c8f52c8 Meshes/weapons.ums
+  ab3b839ff3ad40260b9494ec8dceb04967e2843b2c4219e7b0d90fe64e81f9cb README
+  ddeba783ae41a6692d9faf3d68db3370772261aa8abb7ae3f8e7afd8e3e743b4 ReleaseNotes.txt
+  ef0aec6c78297a6e28865802e5f4e1d80bdff02706910464ad872434233de301 Sounds/CreaturesSnd.uax
+  a2e4ed93916748dc0327b59e8ece0daca89912e942df374d4de2b25ac7bf04b6 Sounds/DoorsSnd.uax
+  a8b1854f2f2e6600ecaf49706e38c1ba782dca52f4de2b071265848cbd3f3176 Sounds/EnvironmentalSnd.uax
+  c4215edcff18d58da6e5bdaebc0df2d88ec9adc831811f4ef68d1e75e3294c05 Sounds/FootstepsSnd.uax
+  b3cbb64792a8b534d239939025b4053c32b703d91c49459145379b5b71a644f3 Sounds/MurmurSnd.uax
+  38e820f4b92c18ea313c7a97e33e8f5e92d9389b4e0586fce630d659419a4651 Sounds/MusicalSnd.uax
+  3e6e787d5fa5d2c7e36ea2a9a6dbceeb9d9ae0099f5e202f7545f719eb30657f Sounds/OtherSnd.uax
+  0a9b64be37ce95f961e6bd780d3dca9ef87c1d5a8bc95ebe7cea38249182affc Sounds/SongSnd.uax
+  dba367d4551c8658888d17806f4c3aa669e0bb695c4b0d847d5d1374768d6c48 Sounds/VoiceOverSnd.uax
+  48edd43ab9b10a87d1590fba5975f04bc87736bcb920f541b32d0e633136d752 Sounds/WeaponsSnd.uax
+  6c1065d434ceeaffadb7c73047d7ba2da52a55d05e4d9688645ef2ce334bdbdd System/ALAudio.so
+  705aa7beafbf106c3f4ee140945208d046a87696ee6349a327eeb49b29014826 System/Core.int
+  c9bff98d2508d794779b9f65ade3821c6d15a40542d9b82459e49cfcca7c9a28 System/Core.so.dynamic
+  a42f34fc122685eeed8545f1ad1c66491d1890b95e6436772508686e2261505a System/Core.so.static
+  9f4463566b1011f028aeb8fe1e37e30b67b1a5e57c742b6f502473597391afac System/Core.u
+  b7471d55eb209247440c7805716e34388671dbe35a12d5d7a4ba3586988145e8 System/DefUser.ini
+  ab4f0b39a84d1bd19a2942c103a6bf0a646efd66c9406f6ac70965c6b8355708 System/Default.ini
+  502a713bd5b4227a9d7366f7020a164a655cb07c1ce68541a86e4b102b97baa5 System/Editor.int
+  3636332fd39b4889a350a7353807b535496dfbc159c0986be248ed4b47cda09d System/Editor.so
+  957cc7259c76adbfae51378e88a2c8b21c3b48b9a5ff0869b2d88a98421365a3 System/Editor.u
+  e112739372a934007696c3043c9748ff0d56a9b71022c8db7cbb2fc7113443db System/Engine.int
+  1a225da7b31dfb68cd7bf5745be28e9852d36508480b7313b5785f60e48d2c98 System/Engine.so
+  c158f72fe8b39785bbaa0d1e255326c33cee20c9d69b4183aeedcf388ad01cc6 System/Engine.u
+  633d560c218586c25232e845a73cc458850513724f44086d56c7d96785eab600 System/Fire.so
+  d0e1b703821022ed9d00a455ec4916c8126b7c45df8c8a8e44b1599dd055d234 System/Fire.u
+  fc544d27a5bc04a7df80876bbf11cdb96a499e299eab28e4b70edc27f0726508 System/GlideDrv.int
+  656c1fb8fd9fcc676c6847364072b44cd6a7a1c2af24415b8c36a5a36901108e System/GlideDrv.so
+  f6426da6ba2ca342ad43e5dfc7cb9d476ddcf83915c5857da85aca87453a75bf System/Imports.u
+  888033202dbacd68dff1f4e66e18ddcab277f33b9d46040ac68e9958763402c2 System/IpDrv.int
+  e32d6afc31da83fb5211184954c5cd7d57e3c1cacf16847d58b10491539a44a1 System/IpDrv.so
+  f96fea10b62c3b614021d78e979c7a757886ecf457d6a8ecd1eabe56b7e7cb58 System/IpDrv.u
+  ee3ae6a5e272926ce3837e994278db064f6c9c9cad34f8e8aaeffe026d38e6fb System/IpServer.int
+  c1acdf3ae43c4a8ebca517a46c85db35085152b9fa4399733c1504dfbc5a2f02 System/IpServer.u
+  71e46f44d2450005a38fb3118ab43abf364aeb4ff3bdc5af46905502a0e1cddd System/JunModel.int
+  83a5843bf542fc3b2139c37e8edcce3f5538ac66bdc5d710d095a493ed3bfbd1 System/JunModel.u
+  b499d1eb30654949073f6994e7d06eedfeec27c7a0db6eb5fc6320d88c4726c6 System/License.int
+  bc047f597c07a5e336a6d93643752dd033e963df40c204033711e6ee98d24bd3 System/OpenGLDrv.int
+  27994abb004d7d7b9e46c39ae51e7a0fec4bfcca6d02b683607a8df2e6152d4a System/OpenGLDrv.so
+  d75575396444e4b320853f638fbab3dd66a47ce70b94ca9d912404ab60733b2f System/RBrowser.int
+  878131a0a8bbc81009b129c26ae379de4a4176968865dba87d54f9b005c57784 System/RBrowser.u
+  a54130e59efe5f73fc9e931f4c7a5583296798eaa01262c091101062482fadad System/RMenu.int
+  1084aa6ef688e83949021103aafae7ff55225f9b02d70b2f6cd962b9adbaea9b System/RMenu.u
+  f6d64971ff551e4f698717b2e62b3948f2e5ab568d6f1dab41cbb1f015e5d896 System/Render.so
+  91c8551d16ce5f217bad55b970a2a11ad05c2c0eb90ca8dd91f9caa7527d76e6 System/Rune.int
+  2aa9d72b60c10c57693e45f9d31cd872c86a4db535ea1ed421bba7b3d3dc65af System/RuneI.int
+  3749706fad2ac1e6c4a1baf3b489e125c22c2e39e0a7395bf72fbde64617538f System/RuneI.so
+  d98045797c5e90e3fcfa61186f70dc5418bb0e2e3fd7f53970c07521fab0b384 System/RuneI.u
+  855cfd3f31f8f932b4bf249a658965af88068831452c93a44bc5428c826e439b System/RuneServerAdmin.int
+  5323d4479c6fe22c746dfb70bbe46bb142a7abad99dc65856f63ab04ac868481 System/RuneServerAdmin.u
+  acd31f7d009c068ac0e697faad272f79b7ae9f99d7677a3c259fc885d51163a8 System/SDLDrv.int
+  b29d6bfd145365d62a53745a33162a532137d08311c308e9b3a2b78aeb678ed1 System/SDLDrv.so
+  f64941342ec2a0795d1145d23e833984d09250a8b00dfb5381aaf4d49907bbd7 System/SDLSoftDrv.int
+  810cd5161081171efb156d1eb2077650f86e57272c582bca80417453fcf1b742 System/SDLSoftDrv.so
+  45bb0a0962244ce85e15b2ab4ef650d70efa4d438617494150679c5593ac65bc System/Startup.int
+  8f33e51cd015d1d3cf62ad59ab1cff0fe8c4e0d5efefca7904def11f8e09d4c8 System/UBrowser.int
+  0e593b88706ae8e950c0eb1d36bf123becc40abc00cfd12919e4025a925c3955 System/UBrowser.u
+  7bac44475f6e958be83d66872e415038ee329a4d2299cc882ca6ee568d366b1d System/UWeb.int
+  d522962cf43affb3c0dffd2f405589587b89e47a46df80010a04c994fa91725c System/UWeb.so
+  975b61ae1d02b336f2ecc20efef21da03941c4bb5de909f72bf22b8019528513 System/UWeb.u
+  7aae2332e43e13225d7e35ecb304e2353b6e4556778e0adad4ffd3d9da6b3adb System/UWindow.int
+  82263b7c047c8f5dd5ca027e17731a867b9e68ec3a08c956ba9c2d34c7961c76 System/UWindow.u
+  #59aa3fe1c2d91f7cfcfaf5cefd621132d9af0073170864dc7e7ec291f7e95064 System/libSDL-1.2.so.0
+  f111e3f453445a50d1201f336641bcdce00950880d138825f11ac01dbfe6a92b System/rune-bin
+  9fb3a8b7157ecab50a3c951b2f409e7b1e39fb206071126a028f370a70ccda67 System/ucc-bin
+  ff5897acc0c34d435e37c79c5a557a8867a4cf5eb4e6cefc508e68fe69c06f7c Textures/Aquaduct.utx
+  6bc58e687510b35020166c06299a6b8f7f1defc1be8273247494e25d5acd746a Textures/BloodFX.utx
+  14bc921d040bf5d0ff12d69f1845ccc1a6a98243ae860303b04481f9bd2d269c Textures/Brckston.utx
+  bdee4158149b36d43a6d847cf594fd8ee0c8156c97ea38dee032a5f200660e72 Textures/Breakage.utx
+  bac554daaf847c7d0286ef64c5f4a8199a324adeb942e6597975a3f9472adb12 Textures/Fluid.utx
+  4e336825e5078c1b411dec084dfc276459a6a0c084ca45bc2ee42697aa6f5751 Textures/FogOuts.utx
+  3e9c0959dd062b4098b865461f52b9152da61d761479f5ae6d27dbb78ccc5c70 Textures/GREGTEXTURE.utx
+  67cefbb0505647a0edd437e186338d1cfdb3817249a9d8cf90d45b02591379c8 Textures/Goblin.utx
+  d51a23a73b87fbf9583b6f2bb89d23850b7e906e98822c9547f7c5e4acb9bbe3 Textures/GothicDwarf.utx
+  25ec1097bf0f70a1cd1c521e5eb4248cb9f03fa7f689428f78cb52b21d0bc07f Textures/Hell.utx
+  f6db6d47e28585f79e5029ca063cf05b8f615b40b312da39d42037a9c472e1c6 Textures/MetalDwarf.utx
+  73f6178314be2498d5c2615c61f187ef0c6fda8f4a275b69a2845c82f8d1095e Textures/Metals.utx
+  589804f3c162e0a2f444400f873898d825bd5781675fe86f0d6582e7bd2ceaf1 Textures/MickScenes.utx
+  87aceee6635165edc4cdb86038eb051651f6a4b0d56207d259734fdc9c5efb7d Textures/Organic.utx
+  624e0161abdbf0888ef7c343b1da88e2f0667a9971ec68005ff7628009f37930 Textures/OrganicDecor.utx
+  b396aa4333ccf5b0432d0cf138d58b8efb38ffc4c4ffd548516ddae6addfe3ff Textures/Ornate.utx
+  6711c9261f3adc4d0c6fa2186fe599e7cec68d1eea63861dfdbf97c4d8048080 Textures/RUNESTONES.utx
+  860b7639bf0955270b919fe7dc90158b54538b24169590da78cb6fafdce94265 Textures/Rag_2.utx
+  814a6b2641bd113171e2de3d282373aca35c3bc300be63685320ffb0237455db Textures/Rock.utx
+  d504e1923d1000968c86b146764cccf40fc0d59ab43c14bfbbc05c5bb3ae4e19 Textures/RuneFX.utx
+  c88a485b10408cda496f67fa331ace888b4226633a0007761c448e33ebe0a021 Textures/RuneFX2.utx
+  6f8c4f879baa5143c82e63da76b2f37f42abe2a85fb036e78d9559131aca0023 Textures/Sky.utx
+  01cc71342ec1bc32ef2ff91f958cb6252b04929a4ff769fa09e3bd913e07e939 Textures/Snowice.utx
+  21e2d63555339fd804d9c6e8fd1cd072b4cdec8c49a3b531a674922c41c21c26 Textures/Statues.utx
+  7caabc18c0c933b834d91ce20bfa8d1dec3148bc3abb3167be6dacd7a332cf39 Textures/Tedd.utx
+  ab6eb4a9a3bb070c39d3d41f2063ed0e43f0e0f472a8b2423fc6a7734c3dcb61 Textures/UWindowFonts.utx
+  152fa9a52cde3247b70c163c520f5423077858a0cc21edca8e812906d34b2db5 Textures/UnderAncient.utx
+  569b0102222b75f67c869a51d697d1456e72fcd595b2087dab731aca35fb2cfd Textures/VikingShips.utx
+  5a20787de86c51c57964b8f01b4730519431deb1b75ce3f9d644a80fa401e8d8 Textures/Village.utx
+  9c8d281bcd12908bb0e9b271a25ef154cc093f8d098d989cbcfd5cdb96cdb297 Textures/Wood.utx
+  7623efc86a021e07dcc9f8efc8cf4912f260492678653e4c4dea315339d60ea6 Textures/aGREGTEXTURE.utx
+  0d550127b40bcc32ffa22fdcbe5b3c86f812ce82c2dc33036792637e3c6464d1 Web/current.uhtm
+  fda56fd2c0e7d7b51179a3fd26b2b529fec1d2d08235fa4e3967dc5917aa6eb3 Web/current_console.uhtm
+  3dd6e31c1273072497c441e916874094fd206b7ba3dfef8aaa1f344d6dab6bcd Web/current_console_log.uhtm
+  66a225f4aa3f91c20d2b55ee0c736821df68953131d0142835b9482e94cd11de Web/current_console_send.uhtm
+  8ded57eae4f435e4572161cadbbc6dedd2ee3e5c06d9e88fb978129ac250d797 Web/current_game.uhtm
+  c7034d2a2df3f7fe117c7d73f5aa3e4f92e722b338c490c8465fca59fb998626 Web/current_menu.uhtm
+  6dab2b737824cd751ab6c98c46baf7d87d6cd0ffa91e4a5d60c0a40b01be4e2e Web/current_mutators.uhtm
+  84d4af9f51180aad19fa74b0a9ad2a6bcca196477eb7f20dd13d803b916979c8 Web/current_players.uhtm
+  0d550127b40bcc32ffa22fdcbe5b3c86f812ce82c2dc33036792637e3c6464d1 Web/defaults.uhtm
+  ac752ced08ad37a57dc1fc43f2b39f7682de369a6e49de9dca5fc78361c6d683 Web/defaults_bots.uhtm
+  7dbbeddec6bbff31ac1c2fb5e3a8151b97c05584126609506a82bfc8faa358db Web/defaults_ippolicy-d.uhtm
+  cc14dcbbc4f05f1c252de976c1891254d1afa1701997015704d1af4b200084c6 Web/defaults_ippolicy-f.uhtm
+  5a6d3ecf41ed9fac6804bb719a35381c2c0dab9b935ae254528038a6be9ddc5c Web/defaults_ippolicy-h.uhtm
+  3ee8082d619249b7c5d9cdbd5e64ad5ee39dd549ba686dfbf97d51508b6fa53d Web/defaults_maps.uhtm
+  bcee03542ad7216b1d8d0eb921e9acd1af8ebef9cd912e49ad170c1cabdc6a7f Web/defaults_menu.uhtm
+  303b3438b84368edd4c6389b022f59aee069ba31ffb1d3a0b5ffab711dca095f Web/defaults_rules.uhtm
+  0b3b65434b20dc0c70924a98c2608b2ebc285af6eda29a59a2828f0351f3ddcc Web/defaults_server.uhtm
+  f67aae57bf26819c2caff327eb3202a5a3b40d35f5960069e33a011913d8bfa6 Web/defaults_settings.uhtm
+  939691c2855ae64a927ad025068f16f11a9e4c6fc3713de09c33456be6969d0c Web/images/RuneLogo.bmp
+  bf40293a1584e6c96a28ae28a598d4768e8dd473fe0c9ed330d60045b2824d0e Web/menu.uhtm
+  bb349d2b815408af9b62681ca6de7fd5ddbb1521228ffa81a1dbb0da73fad28b Web/message.uhtm
+  527d45ffd6fd62f8da4d0af56edee04307bd360ba5ae0e68f5f81a7cf416d6e0 Web/root.uhtm
+  95ce4fa9c3556bb6cbd09680f3c8ef2908f555d5d97619c78edbf443a88d0f33 data.tar.gz
+  34a88823e24502dd233f28f305985acee485921208b0158a5ca966dfe04da45a icon.bmp
+  80aaa5933075b6e5010b45ed2048cbff1975d4c84254422e940505c2cab0a35e icon.xpm
+  72a4e841868620cd18deb815da3c8fca7aaa00bc84e1fab6365ab20a93b61577 RMenu.int?1.07fix
+  280c6a989b01172f3f3802a710d57d0ea5dfa7fa21a1f6cbc2751f45e4be3224 RMenu.u?1.07fix
+  dd31076f171616f7146b8241eedae60a3b0aef7313a64ef07fd8e53d1df20b79 rune-107-fix.tar.bz2
+...

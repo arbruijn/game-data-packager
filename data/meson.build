@@ -208,6 +208,7 @@ supported_games = [
   'roller-coaster-tycoon2',
   'rott',
   'rtcw',
+  'rune',
   'sam-and-max',
   'seastalker',
   'serious-sam-tfe',
