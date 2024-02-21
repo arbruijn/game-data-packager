@@ -16,4 +16,4 @@ Restrictions: allow-stderr, build-needed
 
 Tests: destructive
 Depends: @builddeps@, game-data-packager, pkexec | policykit-1, python3-gi, sudo, zip
-Restrictions: allow-stderr, build-needed, isolation-container, needs-sudo
+Restrictions: allow-stderr, build-needed, isolation-machine, needs-sudo
