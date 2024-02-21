@@ -52,6 +52,8 @@ game-data-packager (77) UNRELEASED; urgency=medium
       plugin to gdp-runtime, so that bugs in the .desktop files can
       be fixed without rebuilding the non-distributable packages
       [Sébastien Noel]
+    - heretic, hexen, strife: fix invalid Breaks in packages generated with
+      v76 [Sébastien Noel]
     - heretic2-music: ensure uniqueness of rip_cd filename [Sébastien Noel]
     - correct data_type for various packages that contain
       executables [Sébastien Noel]
