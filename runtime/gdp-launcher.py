@@ -199,51 +199,40 @@ class FullLauncher(Launcher):
             self.id = override_id
 
     def exec_game(self, _unused: Any = None) -> None:
-        if self.id in ['heretic2', 'railroad-tycoon2', 'ut99', 'ut2004']:
+        library_symlinks = self.data.get('library_symlinks', {})
+        if 'destination_subdirectory' in library_symlinks:
+            dest_subdir = library_symlinks.get('destination_subdirectory')
+            os.makedirs(
+                os.path.join(self.dot_directory, dest_subdir),
+                exist_ok=True,
+            )
+
+            arch = library_symlinks.get('arch', 'native')
             libdirs = [
                 '/usr/lib/i386-linux-gnu',
                 '/usr/lib32',
                 '/usr/lib',
             ]
             if (
-                  self.id == 'ut2004' or
-                  self.expand_tokens.get('UT99System', '') == 'System64'
-               ):
+              (arch == 'native' and os.uname().machine == 'x86_64') or
+              arch == 'amd64'
+              ):
                 libdirs = [
                     '/usr/lib/x86_64-linux-gnu',
                     '/usr/lib64',
                     '/usr/lib',
                 ]
-                dest = os.path.join(self.dot_directory, 'System64')
-                with suppress(FileExistsError):
-                    os.symlink('System', dest)
-            elif self.expand_tokens.get('UT99System', '') == 'SystemARM64':
+            elif (
+              (arch == 'native' and os.uname().machine == 'aarch64') or
+              arch == 'arm64'
+              ):
                 libdirs = [
                     '/usr/lib/aarch64-linux-gnu',
                     '/usr/lib64',
                     '/usr/lib',
                 ]
-                dest = os.path.join(self.dot_directory, 'SystemARM64')
-                with suppress(FileExistsError):
-                    os.symlink('System', dest)
 
-            os.makedirs(
-                os.path.join(self.dot_directory, 'System'),
-                exist_ok=True,
-            )
-
-            if self.id == 'ut99':
-                symlinks = {'libmpg123.so.0': 'libmpg123.so'}
-            elif self.id == 'ut2004':
-                symlinks = {
-                    'libSDL-1.2.so.0': 'libSDL-1.2.so.0',
-                    'libopenal.so.1': 'openal.so',
-                }
-            elif self.id == 'heretic2':
-                symlinks = {'libGL.so.1': 'libGL.so.1'}
-            elif self.id == 'railroad-tycoon2':
-                symlinks = {'libSDL-1.2.so.0': 'libSDL-1.1.so.0'}
-
+            symlinks = library_symlinks.get('symlinks', {})
             for symlink_src, symlink_dst in symlinks.items():
                 for d in libdirs:
                     f = os.path.join(d, symlink_src)
@@ -251,7 +240,7 @@ class FullLauncher(Launcher):
                     if os.path.exists(f):
                         dest = os.path.join(
                             self.dot_directory,
-                            'System',
+                            dest_subdir,
                             symlink_dst,
                         )
 
@@ -260,6 +249,16 @@ class FullLauncher(Launcher):
 
                         os.symlink(f, dest)
                         break
+
+        if self.id in ['ut99']:
+            if self.expand_tokens.get('UT99System', '') == 'System64':
+                dest = os.path.join(self.dot_directory, 'System64')
+                with suppress(FileExistsError):
+                    os.symlink('System', dest)
+            elif self.expand_tokens.get('UT99System', '') == 'SystemARM64':
+                dest = os.path.join(self.dot_directory, 'SystemARM64')
+                with suppress(FileExistsError):
+                    os.symlink('System', dest)
 
         # Edit before copying, so that we can detect whether this is
         # the first run or not

@@ -13,6 +13,10 @@ dot_directory: ~/.utpg
 old_dot_directories:
   - ~/.loki/ut
 working_directory: "$prefix/lib/ut99/$${UT99System}"
+library_symlinks:
+  destination_subdirectory: System
+  symlinks:
+    libmpg123.so.0: libmpg123.so
 library_path: ["$prefix/lib/ut99/$${UT99System}"]
 argv: ["$prefix/lib/ut99/$${UT99System}/ut-bin", "-log"]
 symlink_into_dot_directory:

@@ -10,5 +10,10 @@ base_directories:
   - $assets/heretic2
   - $prefix/lib/heretic2
 dot_directory: ~/.loki/heretic2
+library_symlinks:
+  arch: i386
+  destination_subdirectory: System
+  symlinks:
+    libGL.so.1: libGL.so.1
 engine: $prefix/lib/heretic2/heretic2
 argv: +set vid_ref glx +set gl_driver $${dot_directory}/System/libGL.so.1
