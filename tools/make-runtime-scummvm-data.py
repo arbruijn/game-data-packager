@@ -100,7 +100,13 @@ def main(vfs_zip: str, outfile: str, desktop_subdir: str) -> None:
                 if len(langs) > 1:
                     launcher['languages'] = {'choices': langs, 'arg': '-q'}
 
-                archive.writestr(launcher_path, json.dumps(launcher))
+                info = zipfile.ZipInfo(launcher_path)
+                archive.writestr(
+                    info,
+                    json.dumps(launcher),
+                    compress_type=zipfile.ZIP_DEFLATED,
+                    compresslevel=9,
+                )
 
 
 if __name__ == '__main__':
