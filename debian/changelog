@@ -3,6 +3,9 @@ game-data-packager (77) UNRELEASED; urgency=medium
   * New features:
     - extract the bundled icon from GOG games [Sébastien Noel]
       (Closes: #1051856)
+    - optionally download an icon from the scummvm-icons repository
+      for ScummVM games [Sébastien Noel]
+    - use configurable mirrors for old Loki games [Sébastien Noel]
   * New games:
     - Alex4: this game was first thought to be GPL licensed
              and wholy packaged as such in Debian;
@@ -23,6 +26,8 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - Darkforces: add French version [Sébastien Noel]
     - Doom3: add 'Classic Doom' & 'The Lost Mission'
              expansions [Sébastien Noel]
+    - Freespace 2: add support for the "fsport" mod, notably the ability
+      to play Freespace 1 missions [Sébastien Noel]
     - Indiana Jones and the Fate of Atlantis,
       Indiana Jones and the Last Crusade:
       add support for latest GOG releases [Mathias Gibbens]
@@ -41,7 +46,18 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - fix broken symlinks in quake3-team-arena-data [Anatoliy Gunya]
     - fix gameid for Indiana Jones and the Fate of Atlantis [Sébastien Noel]
       (Closes: #1059449)
+    - fix gameid for Leisure Suit Larry 6 [Sébastien Noel]
     - fix unbuildable "Little Big Adventure" package [Sébastien Noel]
+    - ScummVM games and Doom 3: move desktop files for mods from the
+      plugin to gdp-runtime, so that bugs in the .desktop files can
+      be fixed without rebuilding the non-distributable packages
+      [Sébastien Noel]
+    - heretic2-music: ensure uniqueness of rip_cd filename [Sébastien Noel]
+    - correct data_type for various packages that contain
+      executables [Sébastien Noel]
+  * Debian packaging:
+    - add a Doom mini-policy [Sébastien Noel]
+    - transition from p7zip-full to 7zip (Closes: #1063580) [adetiste]
   * Internal changes:
     - d/rules: trim using new execute_after_* syntax [adetiste]
     - add more type annotations to Python code [adetiste]
@@ -52,7 +68,7 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - add support for symlinks with offset to CD ripping code
       [Sébastien Noel]
 
- -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2023 12:40:05 +0100
+ -- Simon McVittie <smcv@debian.org>  Wed, 21 Feb 2024 10:02:45 +0000
 
 game-data-packager (76) unstable; urgency=medium
 
