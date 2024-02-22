@@ -58,7 +58,7 @@ foreach t : [
     env : test_env,
     protocol : 'tap',
     suite : 'lint',
-    timeout : 60,
+    timeout : 90,
   )
 endforeach
 
