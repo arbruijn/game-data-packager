@@ -16,7 +16,7 @@ steam:
 
 packages:
   the-labyrinth-of-time-data:
-    gameid: lab-win
+    gameid: "lab:lab"
     install:
     - game assets
     optional:
