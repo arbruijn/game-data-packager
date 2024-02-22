@@ -4,7 +4,7 @@ copyright: "\u00a9 1993 Westwood Studios"
 plugin: scummvm_common
 wiki: Lands_of_Lore
 wikipedia: https://en.wikipedia.org/wiki/Lands_of_Lore:_The_Throne_of_Chaos
-gameid: lol
+gameid: "kyra:lol"
 genre: Role Playing
 
 missing_langs: [es,it]
@@ -286,7 +286,6 @@ packages:
 
   lands-of-lore-floppy2-fr-data:
     longname: "Lands Of Lore - The Throne of Chaos (floppy/fr)"
-    gameid: lol-fr
     better_version: lands-of-lore-data
     provides: lands-of-lore-floppy-data
     lang: fr
