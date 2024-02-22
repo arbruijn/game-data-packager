@@ -819,7 +819,7 @@ files:
   data1.cab?cd_base:
     unpack:
       format: unshield
-      other_parts: [data1.hdr?cd_base, data2.cab?cd_base]
+      other_parts: ['data1.hdr?cd_base', 'data2.cab?cd_base']
       groups: ['Minimum']
     provides:
     - unique assets from base cd
@@ -831,7 +831,7 @@ files:
   data1.cab?cd_ttp:
     unpack:
       format: unshield
-      other_parts: [data1.hdr?cd_ttp, data2.cab?cd_ttp]
+      other_parts: ['data1.hdr?cd_ttp', 'data2.cab?cd_ttp']
       groups: ['Default_File_Group']
     provides:
     - unique assets from ttp installer
