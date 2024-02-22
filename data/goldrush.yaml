@@ -2,6 +2,7 @@
 longname: "Gold Rush!"
 copyright: "\u00a9 1988 MacNeill Computer Company"
 plugin: scummvm_common
+gameid: "agi:goldrush"
 wiki: Gold_Rush
 wikipedia: https://en.wikipedia.org/wiki/Gold_Rush%21
 steam:
