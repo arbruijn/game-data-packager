@@ -19,6 +19,8 @@ packages:
       - Help/BonusPackReadme.txt
       - Help/ReadMe.int.txt
       - Manual.pdf
+    optional:
+      - System/Unreal.ico
     install:
       - UT2004 assets
       - ut2004.png
@@ -107,6 +109,7 @@ groups:
       19050      488d29b30ebdabb152bdf64188bd3eb1 Help/ReadMe.int.txt?steam
       3382295    c2facaad74ce31f4ca84370c3532c4d4 Manual.pdf?ece
       53935994   c26e068f260db79ac3a8f17fc2f702f8 Manual.pdf?steam
+      24070      fa30c7ab4ccb77f7da789689a55b2cb1 System/Unreal.ico
 
   required amd64 binaries in 3369-2:
     architecture: amd64
@@ -754,7 +757,6 @@ groups:
       13317     02425602e908050baa9a32105e9eb9d1 System/UTV2004s.u
       127       535cb63be233451269b8d944fab4e5c1 System/UWeb.int
       35219     6116413e82bb2ac4d33ec4da9c40ce68 System/UWeb.u
-      24070     fa30c7ab4ccb77f7da789689a55b2cb1 System/Unreal.ico
       168       936f1425201b6fc08e334caf4ad4c7ac System/UnrealEd.int
       16345     19889324d6db28cbfc5c163779c8613e System/UnrealEd.u
       612       e3be04041b50e92806c095d9b782880d System/UnrealEdTips.ini
