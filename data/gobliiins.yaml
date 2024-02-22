@@ -2,7 +2,7 @@
 franchise: Gobliiins
 copyright: "\u00a9 1991 Coktel Vision"
 plugin: scummvm_common
-gameid: gob1
+gameid: "gob:gob1"
 wiki: Gobliiins
 wikipedia: https://en.wikipedia.org/wiki/Gobliiins
 
@@ -47,7 +47,6 @@ packages:
     lang: en
     demo_for: gobliiins-en-data
     provides: gobliiins-demo-data
-    gameid: gob
     install:
     - intro.stk?demo
     - disk1.stk?demo
@@ -57,7 +56,6 @@ packages:
     lang: fr
     demo_for: gobliiins-fr-data
     provides: gobliiins-demo-data
-    gameid: gob1-demo-fr
     install:
     - intro.stk?demo_fr
     - disk1.stk?demo_fr
