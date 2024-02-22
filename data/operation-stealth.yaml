@@ -2,6 +2,7 @@
 longname: Operation Stealth
 copyright: "\u00a9 1990 Delphine Software"
 plugin: scummvm_common
+gameid: "cine:os"
 wiki: Operation_Stealth
 wikipedia: https://en.wikipedia.org/wiki/Operation_Stealth
 engine: scummvm (>= 2.2.0)
@@ -9,7 +10,6 @@ engine: scummvm (>= 2.2.0)
 packages:
   operation-stealth-en-data:
     provides: operation-stealth-data
-    gameid: os-us
     install:
     - egoubase
     - egoubase.pal
@@ -69,7 +69,6 @@ packages:
   operation-stealth-fr-data:
     lang: fr
     provides: operation-stealth-data
-    gameid: os-fr
     install:
     - egoubase?fr
     - errmess.dat?fr
