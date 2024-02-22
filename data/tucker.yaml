@@ -9,7 +9,6 @@ packages:
   bud-tucker-fr-data:
     lang: fr
     provides: bud-tucker-data
-    gameid: tucker-fr
     install:
     - french data
 
