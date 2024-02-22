@@ -6,6 +6,7 @@ longname: "Zork: Grand Inquisitor"
 franchise: Zork
 copyright: "\u00a9 1997 Activision"
 plugin: scummvm_common
+gameid: "zvision:zgi"
 wiki: "Zork:_Grand_Inquisitor"
 wikipedia: https://en.wikipedia.org/wiki/Zork:_Grand_Inquisitor
 disks: 2
@@ -48,7 +49,6 @@ help_text: |
 packages:
   zork-grand-inquisitor-data:
     engine: scummvm (>= 1.8.0)
-    gameid: zgi-win
     depends:
       - deb: fonts-liberation
     gog:
