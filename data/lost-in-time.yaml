@@ -4,7 +4,7 @@ copyright: "\u00a9 1993 Coktel Vision"
 plugin: scummvm_common
 wiki: Lost_in_Time
 wikipedia: https://en.wikipedia.org/wiki/Lost_in_Time_%28video_game%29
-gameid: lit
+gameid: "gob:lit"
 
 packages:
   lost-in-time-data:
@@ -30,7 +30,7 @@ packages:
   lost-in-time-floppy1-fr-data:
     better_version: lost-in-time-data
     longname: "Lost in Time - Part 1"
-    gameid: lit2-win-fr
+    gameid: "gob:lit1"
     lang: fr
     install:
     - commun.stk
@@ -46,7 +46,7 @@ packages:
   lost-in-time-floppy2-fr-data:
     better_version: lost-in-time-data
     longname: "Lost in Time - Part 2"
-    gameid: lit2-win-fr
+    gameid: "gob:lit2"
     lang: fr
     install:
     - commun.stk
