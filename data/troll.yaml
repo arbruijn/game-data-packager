@@ -2,6 +2,7 @@
 longname: "Troll's Tale"
 copyright: "\u00a9 1984 Sierra"
 plugin: scummvm_common
+gameid: "agi:troll"
 wiki: Troll%27s_Tale
 wikipedia: https://en.wikipedia.org/wiki/Troll%27s_Tale
 
