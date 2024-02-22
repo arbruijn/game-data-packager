@@ -21,7 +21,6 @@ packages:
     - rtz.prj
 
   return-to-zork-data:
-    gameid: rtz-cd
     gog:
       url: return_to_zork
     install:
