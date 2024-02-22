@@ -3,23 +3,18 @@ franchise: The Lost Files of Sherlock Holmes
 longname: "The Lost Files of Sherlock Holmes - The Case of the Serrated Scalpel"
 copyright: "\u00a9 1992 Electronic Arts"
 plugin: scummvm_common
+gameid: sherlock-logo
 wiki: "The_Lost_Files_of_Sherlock_Holmes:_The_Case_of_the_Serrated_Scalpel"
 wikipedia: https://en.wikipedia.org/wiki/The_Lost_Files_of_Sherlock_Holmes
 engine: scummvm (>= 1.8.0)
 
-# http://wiki.scummvm.org/index.php/Datafiles#The_Lost_Files_of_Sherlock_Holmes
 # https://github.com/scummvm/scummvm/blob/master/engines/sherlock/detection_tables.h
-
-help_text: |
-  This game is currently heavily Work-In-Process in Scummvm GIT.
-  Use this generated .deb package only for testing.
 
 missing_langs: [de,es]
 
 packages:
   sherlock-holmes1-en-data:
     provides: sherlock-holmes1-data
-    gameid: sherlock-logo
     install:
     - chess.pth
     - journal.lbv
@@ -97,7 +92,6 @@ packages:
     - res60.rrm
 
   sherlock-holmes1-en-alt1-data:
-    gameid: sherlock-logo-1
     provides: sherlock-holmes1-data
     install:
     - chess.pth
@@ -176,7 +170,6 @@ packages:
     - res60.rrm?alt
 
   sherlock-holmes1-en-alt2-data:
-    gameid: sherlock-logo-2
     provides: sherlock-holmes1-data
     install:
     - chess.pth
