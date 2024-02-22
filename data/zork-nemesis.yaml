@@ -14,7 +14,6 @@ help_text:
 
 packages:
   zork-nemesis-data:
-    engine: scummvm (>= 1.8.0)
     depends:
       - deb: fonts-liberation
     gog:

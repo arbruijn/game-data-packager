@@ -6,7 +6,6 @@ plugin: scummvm_common
 gameid: sherlock-logo
 wiki: "The_Lost_Files_of_Sherlock_Holmes:_The_Case_of_the_Serrated_Scalpel"
 wikipedia: https://en.wikipedia.org/wiki/The_Lost_Files_of_Sherlock_Holmes
-engine: scummvm (>= 1.8.0)
 
 # https://github.com/scummvm/scummvm/blob/master/engines/sherlock/detection_tables.h
 

@@ -4,7 +4,6 @@ copyright: "\u00a9 1992 Access Software"
 plugin: scummvm_common
 wiki: "Amazon:_Guardians_of_Eden"
 wikipedia: https://en.wikipedia.org/wiki/Amazon:_Guardians_of_Eden
-engine: scummvm (>= 1.8.0)
 
 missing_langs: [es]
 

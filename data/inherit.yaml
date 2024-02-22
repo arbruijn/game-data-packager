@@ -41,7 +41,6 @@ packages:
     - manual.pdf
 
   inherit-the-earth-de-data:
-    engine: scummvm (>= 1.8.0)
     lang: de
     provides: inherit-the-earth-data
     steam:

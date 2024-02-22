@@ -3,7 +3,6 @@ franchise: Myst
 longname: Riven
 copyright: "\u00a9 1997 Cyan, Inc. and Ubi Soft Entertainment"
 plugin: scummvm_common
-engine: scummvm (>= 1.9.0)
 wiki: Riven
 wikipedia: https://en.wikipedia.org/wiki/Riven
 

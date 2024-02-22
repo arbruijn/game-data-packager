@@ -2,7 +2,6 @@
 longname: The Labyrinth of Time
 copyright: "\u00a9 1993 Terra Nova Development"
 plugin: scummvm_common
-engine: scummvm (>= 1.8.0)
 wiki: The_Labyrinth_of_Time
 
 gog:

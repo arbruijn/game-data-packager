@@ -5,7 +5,6 @@ copyright: "\u00a9 1994 Tsunami Games"
 plugin: scummvm_common
 wiki: Return_to_Ringworld
 wikipedia: https://en.wikipedia.org/wiki/Ringworld#Games
-engine: scummvm (>= 1.7.0)
 
 packages:
   ringworld2-data:
