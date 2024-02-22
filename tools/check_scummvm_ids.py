@@ -34,7 +34,8 @@ for gameid in scummvm_ids:
 scummvm_ids3: set[str] = set()
 for gameid, count in scummvm_ids2.items():
     if count > 1:
-        print('discarding non-discriminating id: %s' % gameid)
+        # print('discarding non-discriminating id: %s' % gameid)
+        pass
     else:
         scummvm_ids3.add(gameid)
 
@@ -54,7 +55,7 @@ def get_gdp_ids() -> set[str]:
 
 
 gdp_ids = get_gdp_ids()
-print(gdp_ids)
+# print(gdp_ids)
 
 print("Unknown game id's:")
-print(gdp_ids - scummvm_ids3)
+print(sorted(gdp_ids - scummvm_ids3))
