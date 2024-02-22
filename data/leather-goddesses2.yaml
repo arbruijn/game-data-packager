@@ -3,7 +3,7 @@ franchise: Leather Goddesses of Phobos
 longname: "Leather Goddesses of Phobos 2: Gas Pump Girls Meet the Pulsating Inconvenience from Planet X!"
 copyright: "\u00a9 1992 Infocom"
 plugin: scummvm_common
-gameid: lgop2
+gameid: "made:lgop2"
 wiki: Leather_Goddesses_of_Phobos_2
 wikipedia: https://en.wikipedia.org/wiki/Leather_Goddesses_of_Phobos_2:_Gas_Pump_Girls_Meet_the_Pulsating_Inconvenience_from_Planet_X!
 missing_langs: [de,es]
@@ -17,7 +17,6 @@ packages:
   leather-goddesses2-fr-data:
     provides: leather-goddesses-data
     lang: fr
-    gameid: lgop2-fr
     install:
     - assets french
 
