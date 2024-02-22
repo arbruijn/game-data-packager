@@ -31,7 +31,7 @@ def load_yaml() -> dict[str, Game]:
         datadir=os.environ.get('GDP_BUILDDIR', 'out')
     ).items():
         game.load_file_data()
-        if game.wikibase != 'http://wiki.scummvm.org/index.php/':
+        if game.wikibase != 'https://wiki.scummvm.org/index.php/':
             continue
         assert game.wiki, name
 
