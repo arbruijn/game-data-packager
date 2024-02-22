@@ -16,7 +16,9 @@ packages:
   ut2004-data:
     version: "3369"
     doc:
-      - documentation in ece
+      - Help/BonusPackReadme.txt
+      - Help/ReadMe.int.txt
+      - Manual.pdf
     install:
       - UT2004 assets
       - ut2004.png
@@ -52,6 +54,16 @@ packages:
 
 
 files:
+  Manual.pdf:
+    alternatives:
+      - Manual.pdf?ece
+      - Manual.pdf?steam
+
+  Help/ReadMe.int.txt:
+    alternatives:
+      - Help/ReadMe.int.txt?ece
+      - Help/ReadMe.int.txt?steam
+
   ut2004.png:
     download: https://cdn2.steamgriddb.com/file/sgdb-cdn/icon/be4b74cc626578c5fbed9a26c481d8cb.png
 
@@ -88,9 +100,13 @@ groups:
     group_members: |
       81077      0b724695762a3a5ac2100b96eca77f64 ut2004.png
 
-  documentation in ece:
+  documentation:
     group_members: |
-      3382295    c2facaad74ce31f4ca84370c3532c4d4 Manual.pdf
+      4780       56419f675278cbcdbb0602a68cb7530b Help/BonusPackReadme.txt
+      19775      555931e2f2288f4f9d82f28f1c6c1a35 Help/ReadMe.int.txt?ece
+      19050      488d29b30ebdabb152bdf64188bd3eb1 Help/ReadMe.int.txt?steam
+      3382295    c2facaad74ce31f4ca84370c3532c4d4 Manual.pdf?ece
+      53935994   c26e068f260db79ac3a8f17fc2f702f8 Manual.pdf?steam
 
   required amd64 binaries in 3369-2:
     architecture: amd64
@@ -151,8 +167,6 @@ groups:
       242379    c6c22c2c02cfcf3809c640d5961094c6 ForceFeedback/ifeel.ifr
       243826    738ed7f7dda4243445f901a6599c2486 ForceFeedback/joystick.ifr
       229543    71ee0b78f6ae75a6b12dd10c96c71043 ForceFeedback/other.ifr
-      4780      56419f675278cbcdbb0602a68cb7530b Help/BonusPackReadme.txt
-      19775     555931e2f2288f4f9d82f28f1c6c1a35 Help/ReadMe.int.txt
       221236    22e4cebbe3aa9fcc95b5b2fed5380d22 Help/UT2004Logo.bmp
       56751     d9ab3f5784cfe156c575f55797fd8dee KarmaData/Alien.ka
       50011     e0f575f3d19bfaa0d88bd5891fb23961 KarmaData/Bot.ka
@@ -1697,7 +1711,8 @@ sha1sums: |
   7f9efc345630917e6bb5cc3b10c319017bb1d49c ForceFeedback/joystick.ifr
   f8b647c9b1dbb510698b608e6ff1ca7452e708bd ForceFeedback/other.ifr
   102d6816484f76dc844fd703ec891955ef777a81 Help/BonusPackReadme.txt
-  a57845f4aedea33abd15379f592e489f99d545b0 Help/ReadMe.int.txt
+  a57845f4aedea33abd15379f592e489f99d545b0 Help/ReadMe.int.txt?ece
+  3119fff198017dfca5a6439de7c2c382416e52b5 Help/ReadMe.int.txt?steam
   eace9f617461643e2f282d4378ff0844c1bce5f3 Help/UT2004Logo.bmp
   6ba68605bfdc7bc88cf297d4bda4486063af4608 KarmaData/Alien.ka
   f44dd231e641081fe19b35b301f429984ff07ee8 KarmaData/Bot.ka
@@ -3188,7 +3203,8 @@ sha1sums: |
   f31516826a4ed91e70d1a526007d0f54906643a6 System/DefUser.ini
   e6cd828c182a9874a9238c9d383f972307444300 System/Default.ini
   f31516826a4ed91e70d1a526007d0f54906643a6 System/User.ini
-  db263ad4e580f018b5a489b9256fb2675a053132 Manual.pdf
+  db263ad4e580f018b5a489b9256fb2675a053132 Manual.pdf?ece
+  e2949ab72abd8f11c5dac44e643af2d1a9d04170 Manual.pdf?steam
 sha256sums: |
   3571134c54496cd962bcbd1d4073bb0cb82333f4fc6c935adaebfddd6c9c9898 Animations/2K4_NvidiaIntro.ukx
   468d86d8e1e9df996ac27009d5d028f86f0dbe58ee89022a79621b9d896ef6e4 Animations/AS_VehiclesFull_M.ukx
@@ -3242,7 +3258,8 @@ sha256sums: |
   266098e7772a7f2c28882adfa72802b17d18ed9a59d90d2b2d342cdf4662fc88 ForceFeedback/joystick.ifr
   d915bb24cf2ac27e7bbd325fe230a001215810e7a75de49636b2435cd96d23ea ForceFeedback/other.ifr
   150cf0664fcf5961d683097ac87960fb0551e94de48d69e76ef8e8c52b71e770 Help/BonusPackReadme.txt
-  d5e41f03b7686db95aae7106d8b20756f5b82f66ee3e3f1d26f9bc9e4b48e168 Help/ReadMe.int.txt
+  d5e41f03b7686db95aae7106d8b20756f5b82f66ee3e3f1d26f9bc9e4b48e168 Help/ReadMe.int.txt?ece
+  5be4e21c954407f92a8f5646eb7e3573a0146d16bbaa7ab42f42922fd4747abc Help/ReadMe.int.txt?steam
   9378df65035fb41cd14a330896a5de9876d2a43a81f6293d72827a071c7e65fe Help/UT2004Logo.bmp
   5ccde2ceacf4d74df2ad2048c5915f393a784430b626b74292195fa4918940c8 KarmaData/Alien.ka
   614b9de3bbfe16871a3e60549d14592374660a44b8036c186ef8e1ba1444e213 KarmaData/Bot.ka
@@ -4733,6 +4750,7 @@ sha256sums: |
   260b5f7c28b48697a5f7f459f134db8961d39cd077db16cec5657885ce41e507 System/DefUser.ini
   224392838464fd1356d2b1637f455f1f8b58db8aed4b608cc6480dd43ccde2f7 System/Default.ini
   260b5f7c28b48697a5f7f459f134db8961d39cd077db16cec5657885ce41e507 System/User.ini
-  111d87d9385db2836de557fbd6f43ff0d7b74f4c043d23293210b1b43896b571 Manual.pdf
+  111d87d9385db2836de557fbd6f43ff0d7b74f4c043d23293210b1b43896b571 Manual.pdf?ece
+  bb54ef9141d1afa4ae69430eb3442b3257d70563f6ff3f16afd2d6822c2e7fd5 Manual.pdf?steam
 
 ...
