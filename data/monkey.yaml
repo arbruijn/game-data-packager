@@ -3,6 +3,7 @@ franchise: Monkey Island
 longname: The Secret of Monkey Island
 copyright: "\u00a9 1990 Lucasfilm Games"
 plugin: scummvm_common
+gameid: "scumm:monkey"
 wiki: The_Secret_of_Monkey_Island
 wikipedia: https://en.wikipedia.org/wiki/The_Secret_of_Monkey_Island
 
@@ -29,7 +30,6 @@ packages:
   secret-of-monkey-island-de-data:
     provides: secret-of-monkey-island-data
     lang: de
-    gameid: monkey-de
     install:
     - assets german
     optional:
@@ -47,7 +47,6 @@ packages:
   secret-of-monkey-island-fr-data:
     provides: secret-of-monkey-island-data
     lang: fr
-    gameid: monkey-fr
     install:
     - assets french
     optional:
@@ -57,7 +56,6 @@ packages:
   secret-of-monkey-island-it-data:
     provides: secret-of-monkey-island-data
     lang: it
-    gameid: monkey-it
     install:
     - assets italian
     optional:
