@@ -98,7 +98,7 @@ def main(vfs_zip: str, outfile: str, desktop_subdir: str) -> None:
                                           launcher['argv'],
                                           package.name,
                                         )
-                if len(langs) > 1:
+                if len(langs) > 1 and gameid != 'nippon':
                     launcher['languages'] = {'choices': langs, 'arg': '-q'}
 
                 info = zipfile.ZipInfo(launcher_path)
