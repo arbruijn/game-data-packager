@@ -10,7 +10,6 @@ missing_langs: [de,en_US,fr]
 
 packages:
   discworld2-cd-en-gb-data:
-    gameid: dw2-gb
     lang: en_GB
     provides: discworld2-data
     install:
