@@ -139,6 +139,13 @@ class DoomTask(PackagingTask):
             )
             return
 
+        if package.name in ('hexen-wad', 'hexen-demo-wad'):
+            title_lumps = ('M_HTIC',)
+            add_transparency = True
+        else:
+            title_lumps = ('DMENUPIC', 'TITLEPIC', 'INTERPIC')
+            add_transparency = False
+
         try:
             wad_file = os.path.join(
                 destdir,
@@ -149,7 +156,7 @@ class DoomTask(PackagingTask):
             )
             wad_obj = WAD(wad_file)
             lump_obj = None
-            for lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
+            for lump in title_lumps:
                 try:
                     lump_obj = wad_obj.graphics[lump]
                     break
@@ -158,7 +165,13 @@ class DoomTask(PackagingTask):
             else:
                 return
 
-            im = lump_obj.to_Image()
+            if add_transparency:
+                top_left = lump_obj.to_pixels()[0]
+
+                if top_left is not None:
+                    lump_obj.palette.tran_index = top_left
+
+            im = lump_obj.to_Image(mode='RGBA')
             w, h = im.size
             # maintain the proper 1.2:1 pixel aspect ratio
             im = im.resize((5 * w, 6 * h), Image.NEAREST)
