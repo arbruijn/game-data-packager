@@ -22,7 +22,6 @@ packages:
   sherlock-holmes2-es-data:
     provides: sherlock-holmes2-data
     lang: es
-    gameid: rosetattoo-es
     install:
     - shared assets
     - spanish version
