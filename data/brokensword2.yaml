@@ -16,7 +16,6 @@ packages:
     demo_for: brokensword2-en-data
     provides: brokensword2-demo-data
     replaces: brokensword2-demo-data
-    gameid: sword2demo
     install:
     - demo
     optional:
