@@ -5,11 +5,12 @@ copyright: "\u00a9 1998 Adventure Soft"
 plugin: scummvm_common
 wiki: Simon_the_Sorcerer_Puzzle_Pack
 genre: Board
-gameid: puzzle
+gameid: "agos:puzzle"
 
 packages:
   simon-puzzle-pack-data:
     longname: "NoPatience"
+    gameid: "agos:puzzle"
     install:
     - assets
     doc:
@@ -22,7 +23,7 @@ packages:
   simon-puzzle-pack-jumble-data:
     expansion_for: simon-puzzle-pack-data
     longname: "Jumble"
-    gameid: jumble
+    gameid: "agos:jumble"
     install_to: $assets/simon-puzzle-pack
     install:
     - Gjumble
@@ -30,7 +31,7 @@ packages:
   simon-puzzle-pack-swampy-data:
     expansion_for: simon-puzzle-pack-data
     longname: "Swampy Adventures"
-    gameid: swampy
+    gameid: "agos:swampy"
     install_to: $assets/simon-puzzle-pack
     install:
     - Gswampy
@@ -38,7 +39,7 @@ packages:
   simon-puzzle-pack-dimp-data:
     expansion_for: simon-puzzle-pack-data
     longname: "Demon in my Pocket"
-    gameid: dimp
+    gameid: "agos:dimp"
     install_to: $assets/simon-puzzle-pack
     install:
     - Gdimp
