@@ -59,7 +59,7 @@ Suggests:
  python3-gi,
  python3-omg,
  python3-pil,
- steam,
+ steam-installer | steam-launcher,
  steamcmd,
  unace-nonfree,
  unar,
