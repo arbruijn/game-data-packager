@@ -44,9 +44,10 @@ game-data-packager (77) UNRELEASED; urgency=medium
     - fix html docs file names in quake2-groundzero-data [Anatoliy Gunya]
     - fix Readme.html path in Quake 3 documentation [Anatoliy Gunya]
     - fix broken symlinks in quake3-team-arena-data [Anatoliy Gunya]
-    - fix gameid for Indiana Jones and the Fate of Atlantis [Sébastien Noel]
+    - ScummVM games: fix many game IDs [Sébastien Noel, adetiste]
       (Closes: #1059449)
-    - fix gameid for Leisure Suit Larry 6 [Sébastien Noel]
+    - ScummVM games: remove versioned dependencies on ancient ScummVM 1.x
+      [adetiste]
     - fix unbuildable "Little Big Adventure" package [Sébastien Noel]
     - ScummVM games and Doom 3: move desktop files for mods from the
       plugin to gdp-runtime, so that bugs in the .desktop files can
@@ -54,11 +55,13 @@ game-data-packager (77) UNRELEASED; urgency=medium
       [Sébastien Noel]
     - Heretic, Hexen, Strife: fix invalid Breaks in packages generated with
       v76 [Sébastien Noel]
+    - Hexen: extract a better icon [smcv]
     - correct data_type for various packages that contain
       executables [Sébastien Noel]
   * Debian packaging:
     - add a Doom mini-policy [Sébastien Noel]
     - transition from p7zip-full to 7zip (Closes: #1063580) [adetiste]
+    - Replace Suggests: steam with steam-installer|steam-launcher [smcv]
   * Internal changes:
     - d/rules: trim using new execute_after_* syntax [adetiste]
     - add more type annotations to Python code [adetiste]
@@ -68,8 +71,9 @@ game-data-packager (77) UNRELEASED; urgency=medium
       as alternative engine on some expansions. [Sébastien Noel]
     - add support for symlinks with offset to CD ripping code
       [Sébastien Noel]
+    - increase a test timeout [adetiste]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 21 Feb 2024 10:02:45 +0000
+ -- Simon McVittie <smcv@debian.org>  Fri, 23 Feb 2024 13:15:03 +0000
 
 game-data-packager (76) unstable; urgency=medium
 
