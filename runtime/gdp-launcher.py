@@ -38,7 +38,7 @@ else:
 
 class LanguageCodes(enum.StrEnum):
     cz = 'Czech'
-    de = "German"
+    de = 'German'
     en = 'English'
     es = 'Spanish'
     fr = 'French'
@@ -250,7 +250,7 @@ class FullLauncher(Launcher):
                         os.symlink(f, dest)
                         break
 
-        if self.id in ['ut99']:
+        if self.id == 'ut99':
             if self.expand_tokens.get('UT99System', '') == 'System64':
                 dest = os.path.join(self.dot_directory, 'System64')
                 with suppress(FileExistsError):
@@ -284,8 +284,8 @@ class FullLauncher(Launcher):
                     os.remove(target)
 
                 for base in self.base_directories:
-                    if ini == "System/UT2004.ini":
-                        source = os.path.join(base, "System/Default.ini")
+                    if ini == 'System/UT2004.ini':
+                        source = os.path.join(base, 'System/Default.ini')
                     else:
                         source = os.path.join(base, ini)
 
