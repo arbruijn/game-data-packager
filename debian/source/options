@@ -2,4 +2,5 @@ tar-ignore=.git
 tar-ignore=.mypy_cache
 tar-ignore=.ruff_cache
 tar-ignore=__pycache__
+tar-ignore=_build
 tar-ignore=out
