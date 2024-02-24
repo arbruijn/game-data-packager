@@ -68,6 +68,7 @@ foreach t : [
   'integration',
   'rpm',
   'umod',
+  'version',
 ]
   test(
     t,
