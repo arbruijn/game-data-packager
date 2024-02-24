@@ -68,6 +68,7 @@ version_py = custom_target(
     files('game_data_packager/version.py'),
     '--distro=' + get_option('distro'),
     '--format=' + get_option('format'),
+    '--version=' + meson.project_version(),
   ],
   output : 'version.py',
   install : true,

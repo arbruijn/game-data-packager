@@ -20,11 +20,16 @@ with open(os.path.join(srcdir, 'debian', 'changelog'), encoding='utf-8') as fd:
         from debian.changelog import Changelog
     except ImportError:
         GAME_PACKAGE_VERSION = fd.readline().split('(', 1)[1].split(')', 1)[0]
+        if '-' in GAME_PACKAGE_VERSION:
+            GAME_PACKAGE_VERSION, GAME_PACKAGE_RELEASE = (
+                GAME_PACKAGE_VERSION.rsplit('-', 1)
+            )
+        else:
+            GAME_PACKAGE_RELEASE = ''
     else:
-        cl = Changelog(fd, strict=False)
-        GAME_PACKAGE_VERSION = str(cl.full_version)
-
-GAME_PACKAGE_RELEASE = ''
+        cl = Changelog(fd, strict=False, max_blocks=1)
+        GAME_PACKAGE_VERSION = cl.upstream_version or ''
+        GAME_PACKAGE_RELEASE = cl.debian_revision or ''
 
 details = {}
 if os.path.isfile('/etc/os-release'):
@@ -64,11 +69,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--distro', default='')
     parser.add_argument('--format', default='')
-    parser.add_argument('release', nargs='?', default='')
+    parser.add_argument('--version', default='')
+    parser.add_argument('--release', default='')
     args = parser.parse_args()
 
     if args.release:
         GAME_PACKAGE_RELEASE = args.release
+
+    if args.version:
+        GAME_PACKAGE_VERSION = args.version
 
     if args.format:
         FORMAT = args.format
