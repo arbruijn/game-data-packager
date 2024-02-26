@@ -32,6 +32,7 @@ game-data-packager (77) unstable; urgency=medium
       Indiana Jones and the Last Crusade:
       add support for latest GOG releases [Mathias Gibbens]
     - Jazz Jackrabbit: add support for new GOG.com archive [fabian]
+      (Closes: #1055088)
     - Loom: add support for CD version [Sébastien Noel]
     - Quake2: add support for "Zaero" mission pack (Closes: #800503)
       [Sébastien Noel]
