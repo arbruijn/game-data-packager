@@ -224,7 +224,7 @@ files:
       - main/autoexec.cfg?empty
 
   iortcw-1.42b-linux-x86.zip:
-    download: https://docs.google.com/uc?export=download&id=0ByCRmO4G6HOoRWNjaS04VTlMbWc
+    download: https://github.com/iortcw/iortcw/releases/download/1.42b/iortcw-1.42b-linux-x86.zip
     provides:
     - main/hiquality.cfg
     - main/mp_bin0.pk3
