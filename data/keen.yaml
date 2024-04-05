@@ -16,6 +16,7 @@ packages:
     copyright: "\u00a9 1990 Id Software, Inc."
     install:
     - keen 1 assets
+    - KEEN1.EXE
 
   keen2-data:
     gog:
@@ -24,6 +25,7 @@ packages:
     copyright: "\u00a9 1991 Id Software, Inc."
     install:
     - keen 2 assets
+    - KEEN2.EXE
 
   keen3-data:
     gog:
@@ -36,6 +38,7 @@ packages:
     - egalatch.ck3
     - level10.ck3
     - level13.ck3
+    - KEEN3.EXE
 
   ## Lost episode ##
   keen-dreams-data:
@@ -55,6 +58,7 @@ packages:
     - audio.ck4
     - egagraph.ck4
     - gamemaps.ck4
+    - KEEN4E.EXE
 
   keen5-data:
     gog:
@@ -65,6 +69,7 @@ packages:
     - audio.ck5
     - egagraph.ck5
     - gamemaps.ck5
+    - KEEN5E.EXE
 
   keen6-data:
     longname: "Commander Keen: Aliens Ate My Babysitter"
@@ -74,6 +79,7 @@ packages:
     - cgagraph.ck6
     - egagraph.ck6
     - gamemaps.ck6
+    - KEEN6.EXE
 
 files:
   1keen.zip:
@@ -88,6 +94,7 @@ files:
       format: id-shr-extract
     provides:
     - keen 1 assets
+    - KEEN1.EXE?v1.31
 
   setup_commander_keen_1.4_(42493).exe:
     unpack:
@@ -96,6 +103,8 @@ files:
     - keen 1 assets
     - keen 2 assets
     - keen 3 assets
+    - keen 1-3 exe v1.31
+    - keen 4-5 exe v1.4
     - egalatch.ck3?gog
     - level10.ck3?gog
     - level13.ck3?gog
@@ -105,6 +114,34 @@ files:
     - audio.ck5
     - egagraph.ck5?1.43d
     - gamemaps.ck5?1.43d
+
+  KEEN1.EXE:
+    alternatives:
+    - KEEN1.EXE?v1.31
+    # TODO: v1.32, v1.34
+
+  KEEN2.EXE:
+    alternatives:
+    - KEEN2.EXE?v1.31
+    # TODO: v1.32
+
+  KEEN3.EXE:
+    alternatives:
+    - KEEN3.EXE?v1.31
+    # TODO: v1.32
+
+  KEEN4E.EXE:
+    alternatives:
+    - KEEN4E.EXE?v1.4
+
+  KEEN5E.EXE:
+    alternatives:
+    - KEEN5E.EXE?v1.4
+
+  KEEN6.EXE:
+    alternatives:
+    - KEEN6.EXE?v1.4
+    # TODO: v1.5
 
   # egalatch.ck3 from GOG is different
   egalatch.ck3:
@@ -178,6 +215,7 @@ files:
     - audio.ck4
     - egagraph.ck4?1.43d
     - gamemaps.ck4
+    - KEEN4E.EXE?v1.4
 
 # Data below covers:
 # - Commander Keen 4, version 1.4 (EGA only, from 3D Realms and
@@ -193,9 +231,19 @@ groups:
       592887    1470ba6a18df1b315380b194b28a7a27 4keen14.zip
       729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
       659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
+      107719    766662c97cce42da838f0efe9782c6f0 KEEN6.EXE?v1.4
 
   gog archives: |
       14465576  7aa427c367531ab3e2fcdd3c50ad6495 setup_commander_keen_1.4_(42493).exe
+
+  keen 1-3 exe v1.31: |
+      51190     8b2b1f335bb49e0b81ad66af582de2ef KEEN1.EXE?v1.31
+      58335     ebb6a4a7df66063510996ebacc527fa7 KEEN2.EXE?v1.31
+      61599     441f21f7b045a8446f8067bb84afb75d KEEN3.EXE?v1.31
+
+  keen 4-5 exe v1.4: |
+      105108    56de6f7f48300a0774e194f7ed98811d KEEN4E.EXE?v1.4
+      106417    075194c6617abf14e07cd78ea44e3266 KEEN5E.EXE?v1.4
 
   keen 1 assets: |
       15568     b1e632ee0483b66c2f1dff487547753b egahead.ck1
@@ -332,6 +380,12 @@ sha1sums: |
   14b054d4c0752aba4f7651998b85f446114bd235 gamemaps.ck6?1.4
   27f9dd03e99176eede3ccf65a06260a5d91da96b gamemaps.ck6?1.5
   bf9ceef2215d7fe8269724ab6114b182d273b7ae setup_commander_keen_1.4_(42493).exe
+  fb7165424202cf436c23c54b695a919d5df1e241 KEEN1.EXE?v1.31
+  86f3eba358a827bf939fa3389f8753f092514fd1 KEEN2.EXE?v1.31
+  a25da3f27eeb8995da103bdaa8c939c2b02c33ee KEEN3.EXE?v1.31
+  2a674822b9b5a3383114e3a3d97a98836e8e6cf1 KEEN4E.EXE?v1.4
+  f427d1d32397cd566829898cc488be9fabf42bfb KEEN5E.EXE?v1.4
+  1429606444a71196657763ad57aa00f76d6390fc KEEN6.EXE?v1.4
 
 sha256sums: |
   2fa260d48a1c7710c819e89594fff727ba6bc3e42065b5d8cedeccea256c2983 4keen14.zip
@@ -355,5 +409,11 @@ sha256sums: |
   518e4179039e307430c419386ba5fc55ff49b2844aeec27de8eb4b1e9409b3b8 gamemaps.ck6?1.4
   50dfc40a055076c3d4aca3d8335e7291759f1e8416bd2086d0cff2a52a90d8d3 gamemaps.ck6?1.5
   1c5322e3bc9e5c6be1295e981a310e47b1113d987e6be2720fe975c149b4cf41 setup_commander_keen_1.4_(42493).exe
+  8b3f829f7eeab18a7fbf9d539967e9ae9c856258aa78efc0531fa922df71c4a2 KEEN1.EXE?v1.31
+  01a05a1584c4245dbf14b4de74bcc10205d4b0944b891ad9b24d01a33f93b966 KEEN2.EXE?v1.31
+  ce240fee9e23e0c359492ce3d247a29cd2309b1b9822d0267e587df5838c9047 KEEN3.EXE?v1.31
+  bdbb46746e02c0dddcba9b24fa464c26cc7e3514a3b3931267c8c17b9fb9c405 KEEN4E.EXE?v1.4
+  77f687268be09763d139a1226a0f4eec191e62181299ff466d54fc232670cf57 KEEN5E.EXE?v1.4
+  f1b19d231eb3ba84c90c724b25607adcf4a245d58677a023e2cece127410b943 KEEN6.EXE?v1.4
 
 ...
