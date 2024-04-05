@@ -1,0 +1,329 @@
+---
+longname: Soldier of Fortune
+copyright: "\u00a9 2000 Loki Software"
+genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Soldier_of_Fortune_(video_game)
+binary_executables: i386
+
+packages:
+  soldier-of-fortune:
+    empty: true
+    version: "1.06a"
+    depends:
+      - game-data-packager-runtime (>= 78~)
+      - soldier-of-fortune-bin:i386 (>= 1.06a)
+      - soldier-of-fortune-data (>= 1.06a)
+    symlinks:
+      $bindir/soldier-of-fortune:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/soldier-of-fortune.desktop:
+        $assets/game-data-packager-runtime/soldier-of-fortune.desktop
+      $prefix/share/pixmaps/soldier-of-fortune.xpm:
+        $assets/soldier-of-fortune/sof.xpm
+      $prefix/lib/soldier-of-fortune/base/pak0.pak:
+        $assets/soldier-of-fortune/base/pak0.pak
+      $prefix/lib/soldier-of-fortune/base/pak1.pak:
+        $assets/soldier-of-fortune/base/pak1.pak
+      $prefix/lib/soldier-of-fortune/base/pak2.pak:
+        $assets/soldier-of-fortune/base/pak2.pak
+      $prefix/lib/soldier-of-fortune/kver.pub:
+        $assets/soldier-of-fortune/kver.pub
+
+  soldier-of-fortune-bin:
+    data_type: binaries
+    install_to: usr/lib/soldier-of-fortune
+    architecture: i386
+    version: "1.06a"
+    install:
+      - patched binaries
+    depends:
+      - libc.so.6
+      - libgl1
+      - libSDL-1.2.so.0
+
+  soldier-of-fortune-data:
+    version: "1.06a"
+    install:
+      - assets on cd
+      - assets in paks.tar.gz
+      - base/pak2.pak
+    doc:
+      - README?final
+      - README.105
+      - README.106
+      - README.txt?106a
+
+files:
+  sof-1.06a-cdrom-x86.run:
+    download:
+      lokigames-mirrors:
+        path: updates/sof
+    unpack:
+      format: tar.gz
+      skip: 5900
+    provides:
+      - files in 1.06a patch
+
+  binaries.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - binaries on cd
+
+  paks.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - assets in paks.tar.gz
+
+  sof-bin?106a:
+    executable: true
+    install_as: sof-bin
+
+  README.txt?106a:
+    install_as: README.106a
+
+  README.105?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - README.105
+
+  README.106?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - README.106
+
+  base/pak2.pak?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/pak2.pak
+
+  libopenal-0.0.so?gzip:
+    unpack:
+      format: gzip
+    provides:
+      - libopenal-0.0.so?106a
+
+  README.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - README?cd
+    provides:
+      - README?final
+
+  base/gamex86.so.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - base/gamex86.so
+    provides:
+      - base/gamex86.so?106a
+
+  base/player.so.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - base/player.so
+    provides:
+      - base/player.so?106a
+
+  libTitan.so.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - libTitan.so
+    provides:
+      - libTitan.so?106a
+
+  liboasnd.so.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - liboasnd.so
+    provides:
+      - liboasnd.so?106a
+
+  ref_gl.so.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - ref_gl.so
+    provides:
+      - ref_gl.so?106a
+
+  sof-bin.0:
+    unpack:
+      format: xdelta
+      other_parts:
+        - sof-bin
+    provides:
+      - sof-bin?106a
+
+groups:
+  misc:
+    group_members: |
+      22928437  ab5aa49149bc9aa645029557fcb7f40d sof-1.06a-cdrom-x86.run
+      7179297   45a90fab4d820edac7050c46f70beb07 binaries.tar.gz
+      461463660 2893dcbb20b088f25dc7116ab1cabb82 paks.tar.gz
+      6798      680e078fdcbbe4c614989eef2442e918 README?cd
+      6675      6eb0749e7b92a69688dc230a3b2a095c README?final
+      1319      ed5a6e8ddd7750639a3a27bf7193f170 README.105
+      1945      f1529cb08d69025b8cb3db2f60df5b54 README.106
+
+  assets on cd:
+    group_members: |
+      816       f489a27400fce7f8cb0e4e51701c921a kver.pub
+      1291      599d38384c5c42f3b7611ce35ea6b8ba sof.xpm
+
+  assets in paks.tar.gz:
+    group_members: |
+      705830241 17c96b05bbfb1f3d7358eee97a908a7f base/pak0.pak
+      20517183  f3e346b36a66b7a78ea842172f7c4728 base/pak1.pak
+
+  binaries on cd:
+    group_members: |
+      3178436   5c00add65efe8e3c14835131533cc3d3 base/gamex86.so
+      281041    c3739905cb5afca4fa1c4ca9ac2b8f73 base/player.so
+      889643    b3be3fc21f8b3b1fb2bea9050c21f4fb libSDL-1.1.so.0?cd
+      25232014  29b6e22580811735659dfbbfd95cb286 libTitan.so
+      164818    d6efb328b382d0540db080dee729e03b liboasnd.so
+      168155    e051a8583c7b7afb86d9c47d4c4fb329 libopenal.so
+      722307    3aa16e8407367a5071276dde7a2de5ea ref_gl.so
+      2782531   fd5db3898550599842a4ed3dbcb67ab3 sof-bin
+
+  patched assets:
+    group_members: |
+      48998098  13973d81fadf52b9ea97c13e8f2d4d25 base/pak2.pak
+
+  patched binaries:
+    group_members: |
+      2813456   bdaf7ba8a36f18e2a4b58a51ab5d2b60 base/gamex86.so?106a
+      155976    af29be5b4f8e367f7e01422387e14c9d base/player.so?106a
+      6128720   a439f377c44d4ede2df5de85fcf8a397 libTitan.so?106a
+      67328     0a89b8adbbb65b42577ea97f1da8f4f9 liboasnd.so?106a
+      196716    fdffe5345028aacba1a701f4e19f630b libopenal-0.0.so?106a
+      366344    c16e5922dca25957fdf4aa3a53c5baa0 ref_gl.so?106a
+      2454708   4125880ea123a7474279adeb05cd8fca sof-bin?106a
+
+  unwanted patched binaries:
+    group_members: |
+      341304    0a246fc3fded83ab6624729b664a8e96 libSDL-1.1.so.0?106a
+
+  unwanted scripts:
+    group_members: |
+      1168      ad635ece6dbaef32e5a675d0c3a91c48 sof
+      1259      83e2bdf698670a764f0799e3e15ab960 sof?106a
+
+  files in 1.06a patch:
+    group_members: |
+      238       2ca840bace659923cfc60e130a47411e README.0
+      699       2555e2122b869d960587a29325b07ed1 README.105?gzip
+      1006      773f290011b737b6c79aed64617d0df0 README.106?gzip
+      2571      a5e665928ada7ea964d77af28322e3f1 README.txt?106a
+      584841    9844690a767e807b2190887b5ae482dd base/gamex86.so.0
+      19752826  a208fd7b2b52e5c9b3406ed0217882a7 base/pak2.pak?gzip
+      37352     8b8ee6045a7079f109d4b9521a64ec72 base/player.so.0
+      135288    981325f92b43352726f7081827504cf3 libSDL-1.1.so.0?gzip
+      1076787   cd8045f26fa54ca33a398c72af3e637f libTitan.so.0
+      18684     20d80eb6c00b8d8122017fd16a832718 liboasnd.so.0
+      80033     cc0b3cc3578e766a3b58781eae326512 libopenal-0.0.so?gzip
+      66854     1b6da62e160448a1e51fb42413d1ccb0 ref_gl.so.0
+      279       aa57239e2b299fb58d2ddd9612966610 sof.0
+      452308    0e1ac45c3240f5a4ee6fabeec98be5b5 sof-bin.0
+
+sha1sums: |
+  62422aec95e353b2a43fb77779e54ad555c493b7 README?cd
+  dcb1ac113756f200eb0622af560f0309ef881e3c README?final
+  01bb10c4d9f212d69019c6a4bd17ee833ed83e6d README.0
+  82dac95534c253fa017aa276e8fc088625b425e7 README.105
+  626156cbd7f75ef04b8b9a29b394291b1c4ad5b1 README.105?gzip
+  290fcb4a6ad624b1c4adacdc3826141eec4cbd94 README.106
+  1da4362c5dcb5ca6c7f36e995081b7504cadca22 README.106?gzip
+  2a20500b7398dccee3b5c4be1a502a6ebe96421e README.txt?106a
+  e474263950f528b6d8a2b6fbb6e66d0e113968a4 binaries.tar.gz
+  0066f390507cf91bd10c7a170389036d778d4a9b kver.pub
+  43d24d2fd8e898976528f72cb76b7c16e1339a92 paks.tar.gz
+  e3f9c90d1cddadc9eacfb74bcfaae376e3ea7192 sof.xpm
+  3a27b49d3a1abebfe3f34437e51a3b8e60d2f689 base/gamex86.so
+  4b9f8bed36d4ab1465683767c6b017d851d1648a base/gamex86.so.0
+  bba8cea8502f28dd8741433b1d532b4590803326 base/gamex86.so?106a
+  84fbb6ea8f69280a3179b22c20019e0e7ff7a1a0 base/pak0.pak
+  4b9a2a594516b1ffa984d07efe25b14d84fb7a32 base/pak1.pak
+  66dae4fc4f0081c021ec4bb347a61c3be353f437 base/pak2.pak?gzip
+  34ccaf99d41577df1ea7df2d022dae03194004ce base/pak2.pak
+  ec990f54b88c72ffd6715dadfb8b62230fd17b31 base/player.so
+  e1f095265613e47de0310c6c0cc998eac5c339b2 base/player.so.0
+  804309f782be3881946c48ab6eae2c4470f50487 base/player.so?106a
+  e474263950f528b6d8a2b6fbb6e66d0e113968a4 binaries.tar.gz
+  11bb34eb12ba248732adbe354ddbe8636c7ba8d3 libSDL-1.1.so.0?106a
+  53513a60664b2c46b9cf8e89dacd172041a9b490 libSDL-1.1.so.0?gzip
+  d568ee782c02f386ed85ee6206be71a1f5797aed libSDL-1.1.so.0?cd
+  bc5eac24855badca667251e43523c494016e4fb2 libTitan.so
+  b28581019c5a0d207166b6487008d476942f41a8 libTitan.so.0
+  3f62ed4dd53bb826457e378b8e75ce6ef750fda5 libTitan.so?106a
+  0e261b65fb87300598c84b7669022c1abb442217 liboasnd.so
+  2f5200f882a90379d743a8b43f339f648ce3c582 liboasnd.so.0
+  0492c00989e4bd90aae92160c689f524457185ee liboasnd.so?106a
+  0f40b4d9bbbfcbe784d4539f3d4ccaea8a3d8495 libopenal.so
+  423364cf611779782dde2ae9d0576737e86748e0 libopenal-0.0.so?106a
+  f42a10f6cc8b0915eff0277959c86d279ca1187c libopenal-0.0.so?gzip
+  91096ad44d7ca88de718551b98bf6bab4243a278 ref_gl.so
+  38cafc2f4ada87762d0610bcd59179419d3c8519 ref_gl.so.0
+  b0abc60f4d991e8511572eb2251bfd7ae7e505cd ref_gl.so?106a
+  1845d2b98ea265931626949355b5b76cb295b0f2 sof
+  68ccc89ecd55a6fe7938583ad6ebbc7ee422ba6b sof.0
+  7129f5e37b5c8565abec925d867c289a8c84573f sof?106a
+  4f1b15008ae98e0434567b88b9bd76ed4dda1007 sof-bin
+  bc3515fa2f43876488297aa69ec8e8e6a38b58ec sof-bin.0
+  4321a53f033a0dab4c2c6684bb3f54ee86f11fa1 sof-bin?106a
+
+sha256sums: |
+  6f637787014dc8862254c93901124d4b9bf36c7fffad1e46e4190377009dce99 README?cd
+  3b943ac473689a4c52de0af3bca768894a94c6ca63ddbdcd17b08b7ec67c44a7 README?final
+  eaff83ed7b72cbf30ce0419718b082c73d72c504874a32e533c539f3bf97a4c0 README.0
+  a1396668c28bee0ebd428d5aa5e25f01b842e65fa6d90133472a78f7fdd2b983 README.105
+  8600f1390b6d66987d24aad36ce1220b30dd52c1c3b2060709b711bf349c523b README.105?gzip
+  5398ce82a349bd3d5d566b86388bcae7ef2c3ee9da9ab7ee1dda7790413e716e README.106
+  f5024a3c2156635a5ef59ccbf41fa47d037d4ee29e5d8e18e37783371e228783 README.106?gzip
+  538b6b269cf9563a4db841b8cb9aae8ace127199850a6972932424009b09754a README.txt?106a
+  977f92f02436929fffc06c8379bf2faeacf9d1394cdf39c4456e2806b5e8a6b5 binaries.tar.gz
+  f7c6956084acebb7fb2b991eecfb3c2c394fa5ce63f8b4100042291fe6e045b0 kver.pub
+  0fbd9bdc6f12a9c7909fdf057bae8d97cf7468f07e09f2b876aee9f25a558dfb paks.tar.gz
+  30151e61622aa364af783931b57703cb75d90908fbc679e62ee870c6f468e7df sof.xpm
+  366bc8b22e23d74f077c25125bfb41ab02c331898d41e5c973b1f7910c6a2d9b base/gamex86.so
+  93e1885545d18f8a58b94fdafb7b33412426165a387182aa1dcd35254d94c8f8 base/gamex86.so.0
+  c05fa68419b86ab57d8ee93f2079e637a221517b0e7b5b52ec78b9235d09f741 base/gamex86.so?106a
+  cee948e435d9495800021dd7db6a8a1dba71f8fa94713a3f70ceede8c956be35 base/pak0.pak
+  46a4027c830060f405833c3ee8e1c1ab6400449f817deb8dae6d577082645a5e base/pak1.pak
+  6ffa1be5a1ba6b7a972d5e69138bca25b4c55275d797f8d729c43417fbe90ebb base/pak2.pak?gzip
+  9ce98e8d59f93fe01987ec2a4d969b214b00c19a205ff39b08e1f96599bfcc97 base/pak2.pak
+  f41cb0ecba5e1eaf96562707decf461c291cda6d74a4adb21d323de4fca42cb7 base/player.so
+  f641ec53a45703cceed215fa41d37c92791c980831d2a91e2179fecea79fc2ab base/player.so.0
+  8be68b33be6fb7a34acaea4a9912aaf93a43c7216b5f8675713eaf8fc1f99e08 base/player.so?106a
+  977f92f02436929fffc06c8379bf2faeacf9d1394cdf39c4456e2806b5e8a6b5 binaries.tar.gz
+  7d35538dbaf16b171d56fa3753a633c1048b83eb4f7d86ae1264650c5a3de780 libSDL-1.1.so.0?106a
+  87a8f897da1ceefd1a2b2baedfae2c9ad42aff1de8796c55473ad9b954d18116 libSDL-1.1.so.0?gzip
+  ff3a67f15ca7c81c106ff44bd9e547bf471124d68b4687609e5b1f6383f67bea libSDL-1.1.so.0?cd
+  30f709d2fb84f3746f95012d857a706b72f620e299457f89851ec33741cdaa05 libTitan.so
+  15af5627c179d1682a95ff1b4b3ea6168facaebb0cc96a0bb35c4e4802950f09 libTitan.so.0
+  27a7b32e79e76c96b7a221bd6d9dfd87c300f5660227fd7bfc204ba7d43fab90 libTitan.so?106a
+  4c01b815c624c581bb1896cd2cb20e317798b8543e8e6b40643024ff514b41b7 liboasnd.so
+  be12db2bd284a1ac8c2567765143d7979f838f86767c09dff2aa7675c1607ded liboasnd.so.0
+  97f4508f0fbaf75b5151889aec71cab57b7df0e4cc5a4f71113093ad503a6ae0 liboasnd.so?106a
+  c1614173f5a5f56f1d2350e1227aa4c253d5303bdb9dfaacbb10d476ff6d3b01 libopenal.so
+  5593769d4ac8619cd23c2279b5bc11d1d87833911258c4ab1130025a83f0fea3 libopenal-0.0.so?106a
+  7bfd49d175b13b7e9791f8c3fe081793bcf42404f571e7bcaa15427b3c28cf6d libopenal-0.0.so?gzip
+  872a5481097cd425c8111016f38ae69d13dd44aea24e30adb5b6c76841066f28 ref_gl.so
+  67f28099278fd31fc8358e01b6506891cd40ff2c288841ed3460020718d11f02 ref_gl.so.0
+  a0bd2d0f97fc730d2083a2813c164eedd4c8d237ab41f5f63667f5395f977e51 ref_gl.so?106a
+  c577b4c71faa3e5d7f7b9ccca9efaed2bb5860bdb9acf0784a6ed6a4dd5f84f4 sof
+  b8aded1fa72dcb463171268cc649dba1d5ab1de6040669ac3c4c21311a3f8688 sof.0
+  e70821456a3a9377674af9bd0eda37e35138dc2bfae19af96ba8a2a4732d5f0e sof?106a
+  82ff3765aca3c9c9c61ddcc03e892d6cd11d21e563022fe4db02f4a1be9584b7 sof-bin
+  34499469808b9fc580d0e850b866e9d0f4030663e6c484957c1946a6bdec6d27 sof-bin.0
+  07e7dbaf0c27fb00b178a3c32cd7c3a8d6b39c433219155e141d6ed75dfa446a sof-bin?106a
+...

@@ -1,0 +1,23 @@
+---
+binary_only: true
+limit_gl_extensions: true
+required_files:
+  - base/pak0.pak
+  - sof-bin
+base_directories:
+  - $assets/soldier-of-fortune
+  - $prefix/lib/soldier-of-fortune
+dot_directory: ~/.loki/sof
+library_symlinks:
+  arch: i386
+  destination_subdirectory: System
+  symlinks:
+    libSDL-1.2.so.0: libSDL-1.1.so.0
+library_path:
+  - $${dot_directory}/System
+  - $prefix/lib/soldier-of-fortune
+library_preload: 
+  - $prefix/lib/soldier-of-fortune/ref_gl.so
+  - $prefix/lib/soldier-of-fortune/liboasnd.so
+  - libX11.so.6
+argv: ["$prefix/lib/soldier-of-fortune/sof-bin"]

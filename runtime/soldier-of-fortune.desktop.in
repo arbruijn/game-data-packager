@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Soldier of Fortune
+Exec=${bindir}/soldier-of-fortune
+TryExec=${bindir}/soldier-of-fortune
+Icon=soldier-of-fortune
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+Keywords=first person shooter;fps;3d;

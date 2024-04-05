@@ -644,6 +644,7 @@ class Launcher:
         if self.limit_gl_extensions:
             environ['MESA_EXTENSION_MAX_YEAR'] = '2002'       # Mesa
             environ['__GL_ExtensionStringVersion'] = '17700'  # Nvidia
+            environ['SDL12COMPAT_SYNC_TO_VBLANK'] = '1'
 
         library_path = self.library_path[:]
 

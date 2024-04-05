@@ -226,6 +226,7 @@ supported_games = [
   'simon-puzzle',
   'slater',
   'smac',
+  'soldier-of-fortune',
   'soltys',
   'sorcerer',
   'spacequest1',

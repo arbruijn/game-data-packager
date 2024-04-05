@@ -36,7 +36,6 @@ racer
 shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 simcity 3000 (http://ubuntuforums.org/showthread.php?t=1300658 ; requires an old glibc with LinuxThreads)
 sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
-soldier of fortune (blocked by https://github.com/libsdl-org/sdl12-compat/issues/322)
 tribes 2
 
 https://github.com/lutris/asgard/ :
