@@ -98,10 +98,17 @@ def owned_steam_games(
 
     return STEAM_GAMES
 
+def get_steam_vdf() -> str | None:
+    for p in ['~/.steam/debian-installation/config/loginusers.vdf',
+              '~/.steam/config/loginusers.vdf']:
+        path = os.path.expanduser(p)
+        if os.path.isfile(path):
+           return path
+    return None
 
 def get_steam_id() -> str | None:
-    path = os.path.expanduser('~/.steam/config/loginusers.vdf')
-    if not os.path.isfile(path):
+    path = get_steam_vdf()
+    if path is None:
         return None
     with open(path, 'r', ) as data:
         for line in data.readlines():
@@ -112,8 +119,8 @@ def get_steam_id() -> str | None:
 
 
 def get_steam_account() -> str | None:
-    path = os.path.expanduser('~/.steam/config/loginusers.vdf')
-    if not os.path.isfile(path):
+    path = get_steam_vdf()
+    if path is None:
         return None
     with open(path, 'r', ) as data:
         for line in data.readlines():
