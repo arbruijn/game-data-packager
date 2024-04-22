@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 try:
-    from omg import WAD
+    from omg import WAD, lump, palette
     from PIL import Image
     have_omg = True
 except ImportError:
@@ -139,13 +139,6 @@ class DoomTask(PackagingTask):
             )
             return
 
-        if package.name in ('hexen-wad', 'hexen-demo-wad'):
-            title_lumps = ('M_HTIC',)
-            add_transparency = True
-        else:
-            title_lumps = ('DMENUPIC', 'TITLEPIC', 'INTERPIC')
-            add_transparency = False
-
         try:
             wad_file = os.path.join(
                 destdir,
@@ -156,22 +149,41 @@ class DoomTask(PackagingTask):
             )
             wad_obj = WAD(wad_file)
             lump_obj = None
-            for lump in title_lumps:
-                try:
-                    lump_obj = wad_obj.graphics[lump]
-                    break
-                except KeyError:
-                    continue
+
+            if 'heretic' in package.name or 'hexen' in package.name:
+                if 'deathkings' in package.name:
+                    pal_obj = WAD(
+                        os.path.join(
+                            self.packaging.substitute(
+                                package.install_to, package.name,
+                            ),
+                            'hexen.wad',
+                        )
+                    )
+                else:
+                    pal_obj = wad_obj
+
+                lump_obj = lump.Graphic(
+                    palette=palette.Palette(
+                        colors=pal_obj.data['PLAYPAL'].data,
+                    )
+                )
+                lump_obj.from_raw(
+                    data=wad_obj.data['TITLE'].data,
+                    width=320, height=200,
+                )
             else:
+                for title_lump in 'DMENUPIC', 'TITLEPIC', 'INTERPIC':
+                    try:
+                        lump_obj = wad_obj.graphics[title_lump]
+                        break
+                    except KeyError:
+                        continue
+
+            if lump_obj is None:
                 return
 
-            if add_transparency:
-                top_left = lump_obj.to_pixels()[0]
-
-                if top_left is not None:
-                    lump_obj.palette.tran_index = top_left
-
-            im = lump_obj.to_Image(mode='RGBA')
+            im = lump_obj.to_Image()
             w, h = im.size
             # maintain the proper 1.2:1 pixel aspect ratio
             im = im.resize((5 * w, 6 * h), Image.NEAREST)
