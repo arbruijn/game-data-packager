@@ -196,6 +196,12 @@ files:
   Track02.ogg:
     look_for: [Track02.ogg,homm2_01.ogg]
 
+  CYLOGO.SMK:
+    look_for: [CYLOGO.SMK,nwclogo.smk]
+
+  NWCLOGO.SMK:
+    look_for: [NWCLOGO.SMK,cylogo.smk]
+
   Track03.ogg:
     look_for: [Track03.ogg,homm2_02.ogg]
 
