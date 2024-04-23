@@ -2572,7 +2572,6 @@ class PackagingTask:
         for package in packages:
             gog_id = self.game.gog_download_name(package)
             steam_id = package.steam.get('id') or self.game.steam.get('id')
-            print(steam_id, download, search, shutil.which('steamcmd'))
             if self.fill_gaps(
                 package,
                 requested=(everything or package in requested_packages),
