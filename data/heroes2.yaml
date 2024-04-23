@@ -109,6 +109,12 @@ files:
     - ogg music
     - manual.pdf?gog
 
+  homm_2_ost_flac.zip:
+    unpack:
+      format: zip
+    provides:
+    - flac music
+
   homm2.gog:
     unpack:
       format: unar
@@ -318,6 +324,126 @@ files:
 
   Track43.ogg:
     look_for: [Track43.ogg,homm2_42.ogg]
+
+  Track02.flac:
+    look_for: [Track02.flac,Heroes of Might and Magic II OST - 02 - Battle I.flac]
+
+  Track03.flac:
+    look_for: [Track03.flac,Heroes of Might and Magic II OST - 03 - Battle II.flac]
+
+  Track04.flac:
+    look_for: [Track04.flac,Heroes of Might and Magic II OST - 04 - Battle III.flac]
+
+  Track05.flac:
+    look_for: [Track05.flac,Heroes of Might and Magic II OST - 05 - Town - Sorceress.flac]
+
+  Track06.flac:
+    look_for: [Track06.flac,Heroes of Might and Magic II OST - 06 - Town - Warlock.flac]
+
+  Track07.flac:
+    look_for: [Track07.flac,Heroes of Might and Magic II OST - 07 - Town - Necromancer.flac]
+
+  Track08.flac:
+    look_for: [Track08.flac,Heroes of Might and Magic II OST - 08 - Town - Knight.flac]
+
+  Track09.flac:
+    look_for: [Track09.flac,Heroes of Might and Magic II OST - 09 - Town - Barbarian.flac]
+
+  Track10.flac:
+    look_for: [Track10.flac,Heroes of Might and Magic II OST - 10 - Town - Wizard.flac]
+
+  Track11.flac:
+    look_for: [Track11.flac,Heroes of Might and Magic II OST - 11 - Terrain - Lava.flac]
+
+  Track12.flac:
+    look_for: [Track12.flac,Heroes of Might and Magic II OST - 12 - Terrain - Wasteland.flac]
+
+  Track13.flac:
+    look_for: [Track13.flac,Heroes of Might and Magic II OST - 13 - Terrain - Desert.flac]
+
+  Track14.flac:
+    look_for: [Track14.flac,Heroes of Might and Magic II OST - 14 - Terrain - Snow.flac]
+
+  Track15.flac:
+    look_for: [Track15.flac,Heroes of Might and Magic II OST - 15 - Terrain - Swamp.flac]
+
+  Track16.flac:
+    look_for: [Track16.flac,Heroes of Might and Magic II OST - 16 - Terrain - Ocean.flac]
+
+  Track17.flac:
+    look_for: [Track17.flac,Heroes of Might and Magic II OST - 17 - Terrain - Dirt.flac]
+
+  Track18.flac:
+    look_for: [Track18.flac,Heroes of Might and Magic II OST - 18 - Terrain - Grass.flac]
+
+  Track19.flac:
+    look_for: [Track19.flac,Heroes of Might and Magic II OST - 19 - Scenario Defeat.flac]
+
+  Track20.flac:
+    look_for: [Track20.flac,Heroes of Might and Magic II OST - 20 - Exploration I.flac]
+
+  Track21.flac:
+    look_for: [Track21.flac,Heroes of Might and Magic II OST - 21 - Exploration II.flac]
+
+  Track22.flac:
+    look_for: [Track22.flac,Heroes of Might and Magic II OST - 22 - Archibald Theme.flac]
+
+  Track23.flac:
+    look_for: [Track23.flac,Heroes of Might and Magic II OST - 23 - Puzzle Map.flac]
+
+  Track24.flac:
+    look_for: [Track24.flac,Heroes of Might and Magic II OST - 24 - Roland Theme.flac]
+
+  Track25.flac:
+    look_for: [Track25.flac,Heroes of Might and Magic II OST - 25 - 26 - 27 - Exploration III.flac]
+
+  Track28.flac:
+    look_for: [Track28.flac,Heroes of Might and Magic II OST - 28 - End Turn.flac]
+
+  Track29.flac:
+    look_for: [Track29.flac,Heroes of Might and Magic II OST - 29 - Hero Victory.flac]
+
+  Track30.flac:
+    look_for: [Track30.flac,Heroes of Might and Magic II OST - 30 - Hero Defeat.flac]
+
+  Track31.flac:
+    look_for: [Track31.flac,Heroes of Might and Magic II OST - 31 - Exploration - Pyramid.flac]
+
+  Track32.flac:
+    look_for: [Track32.flac,'Heroes of Might and Magic II OST - 32 - Exploration - Magic Well, Oracle.flac']
+
+  Track33.flac:
+    look_for: [Track33.flac,Heroes of Might and Magic II OST - 33 - Exploration IV.flac]
+
+  Track34.flac:
+    look_for: [Track34.flac,Heroes of Might and Magic II OST - 34 - Exploration - Desert Tent.flac]
+
+  Track35.flac:
+    look_for: [Track35.flac,'Heroes of Might and Magic II OST - 35 - Exploration - Wagon, Magic Garden.flac']
+
+  Track36.flac:
+    look_for: [Track36.flac,Heroes of Might and Magic II OST - 36 - Exploration - Demon Cave.flac]
+
+  Track37.flac:
+    look_for: [Track37.flac,Heroes of Might and Magic II OST - 37 - Exploration - Skill  Exp Gain.flac]
+
+  Track38.flac:
+    look_for: [Track38.flac,Heroes of Might and Magic II OST - 38 - Exploration - Attribute Gain.flac]
+
+  Track39.flac:
+    look_for: [Track39.flac,'Heroes of Might and Magic II OST - 39 - Exploration - Observation Tower, Graveyard.flac']
+
+  Track40.flac:
+    look_for: [Track40.flac,Heroes of Might and Magic II OST - 40 - Exploration - Lighthouse.flac]
+
+  Track41.flac:
+    look_for: [Track41.flac,Heroes of Might and Magic II OST - 41 - Exploration V.flac]
+
+  Track42.flac:
+    look_for: [Track42.flac,Heroes of Might and Magic II OST - 42 - Main Theme.flac]
+
+  Track43.flac:
+    look_for: [Track43.flac,Heroes of Might and Magic II OST - 43 - Scenario Victory.flac]
 
 groups:
   archives:
@@ -611,6 +737,7 @@ groups:
       13056962  dea79414a542e11723374fbf004c642f manual.pdf?gog
       3262004   2b1de039971c77e60f980de5dee9e748 manual.pdf?alt
       1196      f7befd0e88b94e5ce4482639ad0a1a00 license.txt
+      350318438 8cc70ab949cb4db194a1655355d25539 homm_2_ost_flac.zip
 
   ogg music:
     group_members: |
@@ -1032,6 +1159,8 @@ sha1sums: |
   535ee2ed1fe1a714e5a9b49a18ccb0ce1c2648cf homm2_08.ogg?sw
   1dfbd79c9b7c76ff7799dbecbd9f3466b9b4acb3 homm2_09.ogg?sw
 
+  bfe6af5da18135efa116fd732fb1beafe54f2877 homm_2_ost_flac.zip
+
 
 sha256sums: |
   12048c8b03875c81e69534a3813aaf6340975e77b762dc1b79a4ff5514240e3c h2demo.zip
@@ -1358,6 +1487,7 @@ sha256sums: |
   210774ce50e7fe8babf7f364a3b4322adb93abaac50904392f1bab294b88898b homm2_08.ogg?sw
   efde2ad53b89c5559f1cba123a17b71832f91652cacffa1bc0d779843be4dae5 homm2_09.ogg?sw
 
+  d5fb450f365ebf0698d59025305971f9fc0a6601df792affba183391beb777be  homm_2_ost_flac.zip
 
 flacsums: |
   18c6c024eef20babb7713232eccaf594 Track02.flac
