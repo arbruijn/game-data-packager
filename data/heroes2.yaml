@@ -199,14 +199,16 @@ files:
     - manual.pdf?gog
     - manual.pdf?alt
 
-  Track02.ogg:
-    look_for: [Track02.ogg,homm2_01.ogg]
-
+  # The names of nwclogo.smk and cylogo.smk are mixed up in the windows version.
+  # cylogo.smk should be named NWCLOGO.SMK and vice versa.
   CYLOGO.SMK:
     look_for: [CYLOGO.SMK,nwclogo.smk]
 
   NWCLOGO.SMK:
     look_for: [NWCLOGO.SMK,cylogo.smk]
+
+  Track02.ogg:
+    look_for: [Track02.ogg,homm2_01.ogg]
 
   Track03.ogg:
     look_for: [Track03.ogg,homm2_02.ogg]
