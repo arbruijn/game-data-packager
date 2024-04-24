@@ -1057,7 +1057,7 @@ def do_flacsums(destdir: str, lower: bool) -> None:
             )
             md5 = md5.rstrip().split('=')[1]
             assert file not in md5s or md5s[file] == md5, \
-                   "got differents md5's for %s.wav|flac" % file
+                   "got different md5's for %s.wav|flac" % file
             md5s[file] = md5
             done_wav += 1
         if ext == '.flac':
@@ -1069,7 +1069,7 @@ def do_flacsums(destdir: str, lower: bool) -> None:
             )
             md5 = md5.rstrip()
             assert file not in md5s or md5s[file] == md5, \
-                   "got differents md5's for %s.wav|flac" % file
+                   "got different md5's for %s.wav|flac" % file
             md5s[file] = md5
             done_flac += 1
 

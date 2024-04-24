@@ -42,7 +42,7 @@ and let CD4 *mounted* in the drive.
 
 It's important to first mkdir '/tmp/cd1 /tmp/cd2 /tmp/cd3' because for some
 games there are different files across the disks with the same name that
-would be overwriten.
+would be overwritten.
 
 If /tmp/ is on a tmpfs and you don't have something like 16GB of RAM,
 you'll likely need to store the files somewhere else.
@@ -1053,7 +1053,7 @@ class GameData:
                 assert package.install_files or package.rip_cd, \
                     package.name
 
-            # check internal depedencies
+            # check internal dependencies
             for demo_for_item in package.demo_for:
                 assert demo_for_item in self.packages, demo_for_item
 

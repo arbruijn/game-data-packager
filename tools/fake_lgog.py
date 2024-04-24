@@ -24,7 +24,7 @@ parser.add_argument('--game', type=str)
 args = parser.parse_args()
 
 assert args.directory, 'Must specify --directory'
-assert args.game, 'Must specifiy --game'
+assert args.game, 'Must specify --game'
 
 game = args.game.lstrip('^').rstrip('$')
 

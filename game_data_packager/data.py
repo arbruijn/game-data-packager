@@ -658,7 +658,7 @@ class Package:
         # longname
         self.short_description: str | None = None
 
-        # This optional value will overide the game global copyright
+        # This optional value will override the game global copyright
         self.copyright: str | None = None
 
         # A blurb of text that is used to build debian/copyright
@@ -693,7 +693,7 @@ class Package:
         self.origin: dict[str, Any] = {}
         self.url_misc: str | None = None
 
-        # overide the game engine when needed
+        # override the game engine when needed
         self.engine: str | None = None
 
         # expansion's dedicated Wiki page, appended to GameData.wikibase

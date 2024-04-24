@@ -2691,7 +2691,7 @@ class PackagingTask:
         if not possible:
             raise NoPackagesPossible()
 
-        # this fancy algorithm will be overiden by '--package' argument
+        # this fancy algorithm will be overridden by '--package' argument
         if not log_immediately:
             # this check is done before the language check to avoid to end up
             # with simon-the-sorcerer1-fr-data +

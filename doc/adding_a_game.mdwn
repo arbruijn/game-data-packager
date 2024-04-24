@@ -44,7 +44,7 @@ which should get you easily started.
 * `shortname`: string: the short name of the game, such as `quake3`.
 * `longname`: string: the "marketing name" of the game, such as Quake
   III Arena.
-* `copyright`: string: © <year_of_first_release> <developper/publisher>
+* `copyright`: string: © <year_of_first_release> <developer/publisher>
   This should match the title screen of the game, if any.
 * `engine`: string: package name that contain the program needed to run the game.
 * `genre`: the game genre
@@ -105,7 +105,7 @@ a mapping from unique name to a mapping:
 * `install_as`: string: when installing this file in a package, use this name
   instead of its own. The default is to remove the variant marker, if any
   (`?` followed by anything).
-* `install_to`: string: overide location where to install this file.
+* `install_to`: string: override location where to install this file.
   The special value $pkgdocdir will be expanded to
   usr/share/doc/<package_name>, and $pkglicensedir will be expanded to
   usr/share/doc/<package_name> or usr/share/licenses/<package_name>
@@ -141,7 +141,7 @@ to mapping:
   Quake III Team Arena for Quake III Arena.
 * `install`: list of strings: unique names of known files or alternative
   sets to install
-* `engine`: let you overide the engine in special cases
+* `engine`: let you override the engine in special cases
 * `activated_by`: Some expansions are free-to-download, but not all users
   will want them. List their most important/distinctive/large files here,
   and the expansion will only be downloaded if game-data-packager finds

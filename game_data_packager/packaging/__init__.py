@@ -54,7 +54,7 @@ class PerPackageState:
 
         self.lintian_overrides = set(package.lintian_overrides)
 
-        # Flag from CLI, usefull for plugins
+        # Flag from CLI, useful for plugins
         self.download: bool = download
 
 

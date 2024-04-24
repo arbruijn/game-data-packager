@@ -226,7 +226,7 @@ html.write(''' {
 <img src="../proposed-logo.png" height="64" width="64"
  alt="Debian Games Team logo">
 <h2>List of games supported by <code>game-data-packager</code> in git</h2>
-This is an automaticaly generated list of games supported by the
+This is an automatically generated list of games supported by the
 upcoming release.<br>
 Please visit the
 <a href="http://wiki.debian.org/Games/GameDataPackager">Wiki</a>

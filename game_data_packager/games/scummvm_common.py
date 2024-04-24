@@ -138,8 +138,8 @@ class ScummvmTask(PackagingTask):
             return None
 
         if ':' in gameid:
-            splited = gameid.split(':')
-            dlfilename = '%s-%s.png' % (splited[0], splited[1])
+            parts = gameid.split(':')
+            dlfilename = '%s-%s.png' % (parts[0], parts[1])
         else:
             try:
                 response = urllib.request.urlopen(scummvm_toc)
@@ -149,12 +149,12 @@ class ScummvmTask(PackagingTask):
 
             for line in response.read().decode('utf-8').split("\n"):
                 if f"| {gameid} " in line:
-                    splited = (line.split('|'))
-                    splited = [s.strip() for s in splited]
-                    if splited[1] == "✅":
-                        dlfilename = '%s-%s.png' % (splited[2], splited[3])
+                    parts = (line.split('|'))
+                    parts = [s.strip() for s in parts]
+                    if parts[1] == "✅":
+                        dlfilename = '%s-%s.png' % (parts[2], parts[3])
                     else:
-                        dlfilename = '%s.png' % splited[2]
+                        dlfilename = '%s.png' % parts[2]
                     break
 
         if dlfilename is None:

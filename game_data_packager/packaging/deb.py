@@ -377,7 +377,7 @@ class DebPackaging(PackagingSystem):
             dep['recommends'].add(engine)
 
         if package.expansion_for:
-            # check if default heuristic has been overriden in yaml
+            # check if default heuristic has been overridden in yaml
             for p in dep['depends']:
                 if package.expansion_for == p.split()[0]:
                     break
@@ -404,7 +404,7 @@ class DebPackaging(PackagingSystem):
         # Shortcut: if A Replaces B, A automatically Conflicts B
         dep['conflicts'] |= dep['replaces']
 
-        # keep only strongest depedency
+        # keep only strongest dependency
         dep['recommends'] -= dep['depends']
         dep['suggests'] -= dep['recommends']
         dep['suggests'] -= dep['depends']
