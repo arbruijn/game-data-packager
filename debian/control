@@ -493,7 +493,7 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
- libasound2,
+ libasound2t64,
  libgcc-s1 | libgcc1,
  libgl1,
  libsdl1.2debian,
