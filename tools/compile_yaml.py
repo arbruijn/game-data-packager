@@ -79,7 +79,12 @@ def main(f: str, out: str) -> None:
                                 not line.startswith('#') and
                                 not line.startswith('.')):
                             has_members = True
-                            writer.write(' '.join(line.split()))
+                            parts = line.split()
+                            fpath = line.removeprefix(parts[0]).strip()
+                            fpath = fpath.removeprefix(parts[1]).strip()
+                            line_to_write = \
+                                parts[0] + ' ' + parts[1] + ' ' + fpath
+                            writer.write(line_to_write)
                             writer.write('\n')
                 elif isinstance(members, list):
                     for m in members:
