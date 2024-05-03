@@ -1,4 +1,4 @@
-game-data-packager (78) UNRELEASED; urgency=medium
+game-data-packager (78) unstable; urgency=medium
 
   * New games:
     - Rune (i386 binary-only) [Sébastien Noel]
@@ -19,7 +19,7 @@ game-data-packager (78) UNRELEASED; urgency=medium
     - Switch quake4 dependency from libasound2 to libasound2t64
       (Closes: #1070016) [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 03 May 2024 09:53:05 +0100
+ -- Simon McVittie <smcv@debian.org>  Fri, 03 May 2024 10:29:21 +0100
 
 game-data-packager (77) unstable; urgency=medium
 
