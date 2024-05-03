@@ -1,3 +1,14 @@
+game-data-packager (79) UNRELEASED; urgency=medium
+
+  * Bug fixes:
+    - Unreal: Clean up dead links [smcv]
+    - Unreal: Account for variation between GOG and Steam [smcv]
+  * Debian packaging:
+    - Remove /etc/game-data-packager/oldunreal-mirrors on upgrade,
+      no longer useful [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Fri, 03 May 2024 12:36:52 +0100
+
 game-data-packager (78) unstable; urgency=medium
 
   * New games:
