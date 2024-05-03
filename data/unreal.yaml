@@ -360,11 +360,17 @@ files:
       - assets from setup_unreal_gold_2.0.0.6.exe
       - unwanted files from setup_unreal_gold_2.0.0.6.exe
       - Unreal Gold documentation
-      - Manual/Manual.pdf
+      - Manual/Manual.pdf?gog
       - EULA.txt?gog
     unpack:
       format: innoextract
+
   Manual/Manual.pdf:
+    alternatives:
+      - Manual/Manual.pdf?gog
+      - Manual/Manual.pdf?steam
+
+  Manual/Manual.pdf?gog:
     look_for: [Manual/Manual.pdf,unreal_manual.pdf]
 
   Help/lin_convenience_libs.tar.bz2:
@@ -2374,7 +2380,7 @@ groups:
       2092      ba2fc9dd7f22928f414aa25f71b24a2d System/Window.int
       183538    ce4c252d2997765325989d7d31784da4 Textures/MenuGr.utx?gog
       1703045   f1007ab505ed15aab6e8ac84478032f2 Textures/UGoldCredits.utx?gog
-      9928277   4f63d99e35e12115764d75e8702bb291 Manual/Manual.pdf
+      9928277   4f63d99e35e12115764d75e8702bb291 Manual/Manual.pdf?gog
 
   # Unreal, complete version, Infogrames "Replay" brand. UNREPCREGB/DVD
   "documentation from smcv's Unreal CD":
@@ -2815,6 +2821,11 @@ groups:
       233997336 e19566e9bbda7029efcc179b8dd39d61 setup_unreal_gold_2.0.0.6.exe
       7339520   82fdf3a8e9194c859d47f5e7119fab4d unrealpatch225f.exe
 
+  Steam documentation:
+    doc: True
+    group_members: |
+      9742087   24fb9d8b24e333609c62b4326b88cebb Manual/Manual.pdf?steam
+
 sha1sums: |
   0f83fb302e8ae271191f7acc935bce80bd62c270 DM-Cybrosis.unr
   fc5d911612a3e4dd3941d3d3112e01c5c18b2423 DM-Letting.unr
@@ -2870,7 +2881,8 @@ sha1sums: |
   ec3e2b3e0c1ecc10fb61999c16d68756812f5c5e Help/lin_convenience_libs.tar.bz2
   adee50a054fdd5d357257128dd158d0244e92634 Help/us.gif
   #bde91b75ab4d62a3e6b7b4be00d02d23ee390916 Launch Unreal Gold.lnk
-  4fe4229410e9aa1b5b87333030688a51dc89cbfd Manual/Manual.pdf
+  4fe4229410e9aa1b5b87333030688a51dc89cbfd Manual/Manual.pdf?gog
+  4e57cc0c7a43a2c3edfbae6fadf35b72c4fe7746 Manual/Manual.pdf?steam
   #46b64bc7c71b9d0cc8a6f9fdabb49a90c89ffc33 Maps/Bluf224c.rra
   46b64bc7c71b9d0cc8a6f9fdabb49a90c89ffc33 Maps/Bluff.unr
   402a78e5c406627b346f7d238e180ddd192e3fc4 Maps/Ceremony.unr
@@ -4577,7 +4589,8 @@ sha256sums: |
   c333a6eb4aed0dce280d340752402798540daf80fa5ad93475dec56d3ff5d7f3 Help/lin_convenience_libs.tar.bz2
   6cd4ceb4de2d6abe4c39b08bfa568380626e248e00dbeb835c1821d40f28ee28 Help/us.gif
   #384d27afb8d2de9aed3326e0b04639df5bcdbdd592b138af840eb4ac6e035a59 Launch Unreal Gold.lnk
-  66ea78a8958a1b89d966edc49d08b31cd19695990d5c954421951ef2fe34701f Manual/Manual.pdf
+  66ea78a8958a1b89d966edc49d08b31cd19695990d5c954421951ef2fe34701f Manual/Manual.pdf?gog
+  2eddad76e2e95c2933d344a2c10bf29865c7e4c87e1721eafaf08277ac466e97 Manual/Manual.pdf?steam
   #8024c6d695d96e24c4b5282dea587584b3c49a8ce618ad6dbf1fa29ec5128378 Maps/Bluf224c.rra
   8024c6d695d96e24c4b5282dea587584b3c49a8ce618ad6dbf1fa29ec5128378 Maps/Bluff.unr
   0cf6c643fb0fcf9e5f29fff596b9945cfe0c84750a2e1cd3e6a725f4f1e7de7b Maps/Ceremony.unr
