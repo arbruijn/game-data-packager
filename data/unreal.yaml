@@ -2821,6 +2821,10 @@ groups:
       233997336 e19566e9bbda7029efcc179b8dd39d61 setup_unreal_gold_2.0.0.6.exe
       7339520   82fdf3a8e9194c859d47f5e7119fab4d unrealpatch225f.exe
 
+  Steam content:
+    group_members: |
+      537589    cec3cd229a121758e28a405df45794fc Textures/Credits.utx?steam
+
   Steam documentation:
     doc: True
     group_members: |
@@ -4427,6 +4431,7 @@ sha1sums: |
   4290e57d2b029dba45fbba6a127f08e55b1f49b0 Textures/Castle1.utx?rtnp
   7937c4bef3fe54dfac7921bc52db0f2b409587cc Textures/ChizraEFX.utx
   3231955b3e11f54bb92accd6a0f668fc615afd4e Textures/Credits.utx
+  70fd4f561b310e1043dc2c3205a04cdf6051d6c1 Textures/Credits.utx?steam
   b4e303c4e1980d1b649c9f017f3fd8aa805bfd28 Textures/Crypt.utx
   408d7c9f91a6b39099339a36776e3dee7eef8e63 Textures/DMeffects.utx
   f2b2260428f5685c1201fc2d9f52c4cc5ae54820 Textures/DecayedS.utx?unreal
@@ -6138,6 +6143,7 @@ sha256sums: |
   22c7a4697d75e6abd825702272a230cff0d2571dea47e0c4c7427248dc7c2c0b Textures/Castle1.utx?rtnp
   d7449727eafad3c57e2d98299dc820942d83c0cf10ca5ee4d97104ac29950986 Textures/ChizraEFX.utx
   e9b2af74b01f23947383ba3c93f85721d822eb2db3a39cf573f0d2a1a1f5f74a Textures/Credits.utx
+  38ade355d0c69e67e4c735b303e28a8fcbac33a32a92699e4736ab3709459a85 Textures/Credits.utx?steam
   c7d1581b42ebd1f489db39937a49007df707968207fb393873f620277639b5a5 Textures/Crypt.utx
   f016bd131892fac0e205956ad71228b3f26cca070e1c088fd7108f4197a0b5ae Textures/DMeffects.utx
   eaf77e6320477a589bf9c05be572537a3df144105d3ae3186546ca405924d797 Textures/DecayedS.utx?unreal
