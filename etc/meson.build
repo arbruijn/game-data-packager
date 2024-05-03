@@ -14,7 +14,6 @@ install_data(
   'idstuff-mirrors',
   'lgeneral-mirrors',
   'lokigames-mirrors',
-  'oldunreal-mirrors',
   'rtcw-mirrors',
   'spear-of-destiny-mirrors',
   'theme-hospital-mirrors',

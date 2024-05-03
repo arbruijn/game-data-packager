@@ -1,3 +1,4 @@
 rm_conffile /etc/game-data-packager/quake3-mirrors 72~
 rm_conffile /etc/game-data-packager/freebsd-ports-distfiles-mirrors 72~
 rm_conffile /etc/game-data-packager/hacx-mirrors 72~
+rm_conffile /etc/game-data-packager/oldunreal-mirrors 79~

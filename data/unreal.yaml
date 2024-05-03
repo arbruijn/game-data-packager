@@ -392,9 +392,7 @@ files:
     download: https://web.archive.org/web/20151228165838if_/https://forums.unrealtournament.com/attachment.php?attachmentid=21605&stc=1
 
   UnrealGoldPatch227i.7z:
-    download:
-      oldunreal-mirrors:
-        path: .
+    download: https://unreal.ut-files.com/index.php?dir=Patches/227Patch/&file=UnrealGoldPatch227i.7z
     provides:
       - UnrealGoldPatch227i.exe
     unpack:
@@ -421,9 +419,7 @@ files:
       format: umod
 
   UnrealClassicPatch227i.7z:
-    download:
-      oldunreal-mirrors:
-        path: .
+    download: https://unreal.ut-files.com/index.php?dir=Patches/227Patch/&file=UnrealClassicPatch227i.7z
     provides:
       - UnrealClassicPatch227i.exe
     unpack:
@@ -545,7 +541,7 @@ files:
       - Help/ReadMe.txt?RtNPPatch
 
   UnrealRtNPPatch.exe:
-    download: http://www.unrealtexture.com/Unreal/Downloads/Patches/GamePatches/UnrealRtNPPatch.exe
+    download: https://unreal.ut-files.com/index.php?dir=Patches/GamePatches/&file=UnrealRtNPPatch.exe
     provides:
       - UnrealRtNPPatch assets
       - UnrealRtNPPatch patches
