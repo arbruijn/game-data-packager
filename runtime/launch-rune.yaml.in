@@ -9,10 +9,6 @@ base_directories:
   - $assets/rune
 dot_directory: ~/.loki/rune
 working_directory: "$prefix/lib/rune/System"
-library_symlinks:
-  destination_subdirectory: System
-  symlinks:
-    libSDL-1.2.so.0: libSDL-1.2.so.0
 argv: ["$prefix/lib/rune/System/rune-bin", "-log"]
 symlink_into_dot_directory:
   - System
