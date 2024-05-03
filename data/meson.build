@@ -210,6 +210,7 @@ supported_games = [
   'rtcw',
   'rune',
   'sam-and-max',
+  'sc3u',
   'seastalker',
   'serious-sam-tfe',
   'serious-sam-tse',
