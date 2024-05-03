@@ -1,7 +1,9 @@
 game-data-packager (79) UNRELEASED; urgency=medium
 
   * Bug fixes:
-    - Unreal: Clean up dead links [smcv]
+    - Return to Castle Wolfenstein: Update to iortcw 1.51c, cleaning up
+      dead download links in the process [Dmitry Baryshkov]
+    - Unreal: Clean up dead download links [smcv]
     - Unreal: Account for variation between GOG and Steam [smcv]
   * Debian packaging:
     - Remove /etc/game-data-packager/oldunreal-mirrors on upgrade,
