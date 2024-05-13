@@ -12,8 +12,8 @@ All of these are already implemented, and should be kept.
   xdialog)
   - complex shell scripts are a pain to keep maintainable
 
-* All logic is in `game-data-packager.deb` or a future
-  `game-data-packager-runtime.deb`, not in the .deb that g-d-p produces
+* All logic is in `game-data-packager-runtime.deb`,
+  not in the .deb that g-d-p produces
   - the logic might have bugs which we want to fix
   - we can rely on being able to update g-d-p itself via normal Debian
     mechanisms
@@ -42,7 +42,8 @@ All of these are already implemented, and should be kept.
 
 * Optionally constructs a symbolic link farm from one or more system-wide
   search directories
-  - this is required for Unreal 1
+  - this is required for Unreal Engine 1 based games
+    (Unreal 1, Unreal Tournament 1999 & 2004, Rune)
 
 * If constructing a symlink farm, can copy selected files instead of
   linking them
@@ -57,7 +58,7 @@ All of these are already implemented, and should be kept.
 
 All of these are already implemented, and it would be nice to keep them.
 
-* Game metadata is also in `g-d-p.deb` or `g-d-p-runtime.deb`,
+* Game metadata are `game-data-packager-runtime.deb`,
   so we can fix its bugs
   - As currently implemented, it's in an extra section in
     /usr/share/games/g-d-p/unreal-gold.desktop
@@ -73,9 +74,7 @@ All of these are already implemented, and it would be nice to keep them.
 * Errors while launching the game are displayed in the GUI
 
 * Does not import from `game_data_packager` and does not rely
-  on the YAML/JSON, or only relies on a defined subset (tbd)
-  - this means we can consider splitting out
-    `game-data-packager-runtime.deb` in future
+  on the YAML/JSON, only relies on a defined subset (like launch_scummvm.zip)
 
 * GUI is done with a modern toolkit that supports Wayland, etc.,
   and has nice Python bindings
@@ -90,6 +89,9 @@ All of these are already implemented, and it would be nice to keep them.
   - this may seem rather backwards, but there's some value in having
     a tool like g-d-p shared between multiple games instead of each game
     inventing its own
+
+* A language selector, for games that support multiple languages but don't
+  provide a graphical way to select it in their menu.
 
 TODO
 ----
