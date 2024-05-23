@@ -58,6 +58,9 @@ class AssertVersionMatches(unittest.TestCase):
                 "you're doing"
             )
 
+        if 'ubuntu' in str(changelog.version):
+            self.skipTest("this test is skipped on Ubuntu and derivatives")
+
         self.assertEqual(
             changelog.upstream_version,
             GAME_PACKAGE_VERSION,
