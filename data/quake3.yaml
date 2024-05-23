@@ -444,6 +444,8 @@ files:
 
   Help/Readme.html?win:
     look_for: [Help/Readme.html,Help/Readme.htm]
+  Help/Readme.html?linux:
+    look_for: [Help/Readme.html,Help/Readme.htm]
   Help/Readme.html?team:
     look_for: [Help/Readme.html,Help/Readme.htm]
 
