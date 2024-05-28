@@ -10,8 +10,6 @@ to see whether these could still work on a modern system):
 These are old native ports like the ones
 sold by Loki Software around year 2000.
 
-https://www.improbability.net/loki/
-
 ankh
 cube
 devastation
@@ -19,24 +17,22 @@ docking station
 eric's ultimate solitaire (statically linked with an old GTK1.2 and SDL)
 heavy gear II (requires glib 1.2, removed from Debian in 2009)
 heavy metal: fakk2 (statically linked with an old SDL)
-heroes of might and magic 3 (but we have VCMI to replace it)
+heroes of might and magic 3 (we have VCMI to replace it (but VCMI can't use the assets from the Loki version))
 freespace (but we have FreeSpace2 and the 'fsport' mod to replace it)
 jagged alliance 2
-kingpin
+kingpin (doesn't use SDL, sound doesn't work with osspd)
 machinarium  (flash based...eeek)
 medal of honor (https://github.com/openmoh/openmohaa isn't ready yet)
 mindrover (statically linked with an old SDL)
 myth II: soulblighter (modern installer & updates: https://projectmagma.net/downloads/)
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)
 no gravity (https://wiki.debian.org/Games/Suggested#No_Gravity)
+postal (Loki version is statically linked with an old SDL - a new native SDL2 based Linux version is available for free on Steam)
+prey (idtech4 based game - https://icculus.org/prey/ ; need to find a way to unpack this mojosetup elf file)
 racer
 shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
-tribes 2
-
-https://github.com/lutris/asgard/ :
-"Run Loki Games and other Linux classic games
- on modern systems with Docker." -> needs review
+tribes 2 (masterserver have been down for years)
 
 ----------
 
