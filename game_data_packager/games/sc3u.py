@@ -9,7 +9,6 @@ from __future__ import annotations
 import glob
 import logging
 import os
-import shutil
 import subprocess
 from typing import (TYPE_CHECKING)
 from zipfile import ZipFile
@@ -100,24 +99,6 @@ class SC3UShim(PackagingTask):
             os.path.join(unpackdir, expect_dir, 'sc3u-nptl.so'),
             os.path.join(install_dir, 'sc3u-nptl.so'),
         ])
-
-        # Use patchelf to correct dependencies
-        for b in ['sc3bat', 'sc3u']:
-            fixed_bin = os.path.join(unpackdir, f'{b}.dynamic_fixed')
-            shutil.copyfile(
-                os.path.join(install_dir, f'{b}.dynamic'),
-                fixed_bin
-            )
-
-            subprocess.check_call([
-                'patchelf', '--replace-needed',
-                'libSDL-1.1.so.0', 'libSDL-1.2.so.0', fixed_bin
-            ])
-
-            subprocess.check_call([
-                'install', '-s', '-m755', fixed_bin,
-                os.path.join(install_dir, f'{b}.dynamic_fixed'),
-            ])
 
 
 GAME_DATA_SUBCLASS = SC3UGameData
