@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Heavy Gear II
+Exec=${bindir}/heavy-gear2
+TryExec=${bindir}/heavy-gear2
+Icon=heavy-gear2
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;

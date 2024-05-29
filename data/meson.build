@@ -94,6 +94,7 @@ supported_games = [
   'grimfandango',
   'hacx',
   'hank',
+  'heavy-gear2',
   'heretic',
   'heretic2',
   'heroes2',

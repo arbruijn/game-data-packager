@@ -1,0 +1,21 @@
+---
+binary_only: true
+required_files:
+  - anet/udplan.so
+  - credit.txt
+  - hg2stub
+  - shell/movies/intro.mpg
+base_directories:
+  - $assets/heavy-gear2
+  - $prefix/lib/heavy-gear2
+dot_directory: ~/.loki/hg2
+working_directory: $prefix/lib/heavy-gear2
+library_symlinks:
+  arch: i386
+  destination_subdirectory: System
+  symlinks:
+    libSDL-1.2.so.0: libSDL-1.1.so.0
+    libSDL_mixer-1.2.so.0: libSDL_mixer-1.0.so.0
+library_path:
+  - $${dot_directory}/System
+argv: ["$prefix/lib/heavy-gear2/hg2"]

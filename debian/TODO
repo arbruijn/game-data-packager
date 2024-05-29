@@ -15,7 +15,6 @@ cube
 devastation
 docking station
 eric's ultimate solitaire (statically linked with an old GTK1.2 and SDL)
-heavy gear II (requires glib 1.2, removed from Debian in 2009)
 heavy metal: fakk2 (statically linked with an old SDL)
 heroes of might and magic 3 (we have VCMI to replace it (but VCMI can't use the assets from the Loki version))
 freespace (but we have FreeSpace2 and the 'fsport' mod to replace it)
