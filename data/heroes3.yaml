@@ -7,7 +7,7 @@ franchise: Heroes of Might and Magic
 longname: Heroes of Might and Magic III
 genre: Strategy
 wikipedia: https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_III
-engine: vcmi
+engine: vcmi (>= 1.0.0)
 try_repack_from: [~/.local/share/vcmi]
 disks: 2
 
@@ -35,7 +35,6 @@ packages:
     - Data/Video.vid?gog
     - Data/Heroes3.snd
     optional:
-    - contents of core.zip
     - Data/Heroes3-cd2.snd
 
   homm3-fr-data:
@@ -49,7 +48,7 @@ packages:
     - assets common
     - assets french
     optional:
-    - contents of core.zip
+    - assets french new gog
 
 files:
   #http://www.celestialheavens.com/viewpage.php?id=565
@@ -70,13 +69,6 @@ files:
   Data/Heroes3-cd2.snd:
     look_for: [Data/Heroes3.snd, Heroes3-cd2.snd]
 
-  core.zip:
-    download: http://download.vcmi.eu/core.zip
-    unpack:
-      format: zip
-    provides:
-    - contents of core.zip
-
   setup_homm_3_complete_4.0_(10665).exe:
     unpack:
       format: innoextract
@@ -93,6 +85,26 @@ files:
     provides:
     - assets common
     - assets french
+
+  setup_heroes_of_might_and_magic_3_complete_4.0_(28740).exe:
+    other_parts: [setup_heroes_of_might_and_magic_3_complete_4.0_(28740)-1.bin]
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets english
+    - Data/H3ab_spr.lod?gog
+    - Data/Video.vid?gog
+    - Data/Heroes3.snd?concatenated
+
+  setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740).exe:
+    other_parts: [setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740)-1.bin]
+    unpack:
+      format: innoextract
+    provides:
+    - assets common
+    - assets french
+    - assets french new gog
 
   Data/Heroes3.snd:
     alternatives:
@@ -129,10 +141,13 @@ files:
 
 groups:
   archives: |
-    2243829   18170b8d757074a462f8a2b6fa646ed9 core.zip
     973162040 0c97452fc4da4e8811173f21df873fab setup_homm_3_complete_4.0_(10665).exe
     967891752 6c3ee33a531bd0604679581ab267d8a3 setup_homm_3_complete_french_4.0_(10665).exe
     110524563 49343f4fc8c5820c28f4bc8c39a2e149 heroes_3_complete_demo.sit
+    1005040617 4285d54f27c40e815905c7069b6f9f84 setup_heroes_of_might_and_magic_3_complete_4.0_(28740)-1.bin
+    822520     8dcd6c4a8c72c65a6920665e28245c57 setup_heroes_of_might_and_magic_3_complete_4.0_(28740).exe
+    824960     be4b59590146299dbe77bda7a4ea4178 setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740).exe
+    997305870  88b71e0fd44e5be1ad6791e74120c61c setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740)-1.bin
 
   demo assets: |
     126278    3ba8d66f908c00c61714a44f5af95414 music/Win Battle?demo
@@ -393,6 +408,10 @@ groups:
     14064     7c3496591bcf76d3b70ac8ee157ac6e5 Maps/Wings of War.h3m
     45663     c8e3f89ddc8dfcafce807947115c9e82 Maps/Xathras Prize.h3m
 
+  assets french new gog: |
+    26370     bce57df114e4cf83834adc197085cbe3 Maps/Buried Treasure.h3m
+    22022     85d63089f7c0d7fb5f28aba3759db0c5 Maps/Resource War Allied.h3m?fr
+
   assets french: |
     45608940  df18b02e8e2534118753ec994acf7ec3 Data/H3ab_bmp.lod?fr
     1480964   8eb2eb5db7e5966df5d042be0170f1bd Data/h3abp_bm.lod
@@ -563,73 +582,14 @@ groups:
     14174     043be75a8bf8660bbbc48460ca218db9 Maps/Wings of War.h3m?fr
     45685     bf3c81f14133abf9c04a8a4522b45ace Maps/Xathras Prize.h3m?fr
 
-  contents of core.zip: |
-    23481     76ae56250ad643e7fcf3e1fc505c5c29 Mods/vcmi/Data/AdRollvr1024.pcx
-    20935     4a10f1ca0cb5a357d5f9fae809918c4f Mods/vcmi/Data/AdRollvr1280.pcx
-    30995     01fb45aaaad5354f08657ecb40eca5be Mods/vcmi/Data/AdRollvr1366.pcx
-    33083     6f0846dbfc3c6aea580a2c64293e0630 Mods/vcmi/Data/AdRollvr1440.pcx
-    15577     9a0ca899d9b034d97c6178d9ba6c1cfa Mods/vcmi/Data/AdRollvr1600.pcx
-    25147     7fb3e33cb4ffd349925582e22dab2462 Mods/vcmi/Data/AdRollvr1680.pcx
-    32826     b7190363a17498d16cca4807d799c48b Mods/vcmi/Data/AdRollvr1920.pcx
-    243691    b5af88b0da072fca5ba2274f38c0c1c2 Mods/vcmi/Data/AdvMap1024x600.pcx
-    221119    ebf0fbdf252c4d80435f348a7773c4c1 Mods/vcmi/Data/AdvMap1024x768.pcx
-    310824    76376faa725403d79bed0040aeb64eda Mods/vcmi/Data/AdvMap1280x1024.pcx
-    252314    675358086154c177508a8104b59346a2 Mods/vcmi/Data/AdvMap1280x800.pcx
-    292178    416dd016a2e2e42f5d477190389fa90d Mods/vcmi/Data/AdvMap1280x960.pcx
-    238746    700da078fd3d4cda20ae74c242f3998c Mods/vcmi/Data/AdvMap1366x768.pcx
-    289459    60d71de111bb11fc1345391fa755cdd0 Mods/vcmi/Data/AdvMap1440x900.pcx
-    389454    4d1ef32b6aabe68df52cede5623371ef Mods/vcmi/Data/AdvMap1600x1200.pcx
-    356159    a3c85cbf4d6e00a2a2caed2788261215 Mods/vcmi/Data/AdvMap1680x1050.pcx
-    385471    7893b484afa454a137ceafb88767ec42 Mods/vcmi/Data/AdvMap1920x1080.pcx
-    216116    b449fe8639b729ae7c7381fece2241f7 Mods/vcmi/Data/CommWin1.pcx
-    250240    8ac22570110c65d1a554db69fee8643e Mods/vcmi/Data/CommWin2.pcx
-    284313    1494279fa886d26abc4c2ee27d5e59f4 Mods/vcmi/Data/CommWin3.pcx
-    175661    a59843aebc275084718394b8de13ff3a Mods/vcmi/Data/CreWin1.pcx
-    210422    24418311a7179bde4e82b7ba71cc8075 Mods/vcmi/Data/CreWin2.pcx
-    243155    2edf2b3a452e46eb329b83ef3e4aecfc Mods/vcmi/Data/CreWin3.pcx
-    279316    91dcba58affb78be0d0170f74c0d4d47 Mods/vcmi/Data/CreWin4.pcx
-    211525    2c623b8cd41154130244dafca3edd8ff Mods/vcmi/Data/OvCast5.pcx
-    228864    aaf3e489c35cbcfc2e0430e0a48d6cdf Mods/vcmi/Data/OvCast6.pcx
-    245973    78d702067f1cb0737d28069dab7472c5 Mods/vcmi/Data/OvCast7.pcx
-    263348    67d90a3932c8966c113da0b8e9627813 Mods/vcmi/Data/OvCast8.pcx
-    294670    fb6b9b8d165a4b937746c4fd73dbb46f Mods/vcmi/Data/QuestLog.pcx
-    4826      b310f9458326c5e758ab22cb9cc4d53c Mods/vcmi/Data/StackQueueBgBig.pcx
-    2980      afefc87e9d9c012a21d64df64f428583 Mods/vcmi/Data/StackQueueBgSmall.pcx
-    32312     30d54e6d799a97936b15aa4b61fe2a45 Mods/vcmi/Data/ZResBar1024.pcx
-    39027     69c3f30236bfcc1b4d2ee1656ac18567 Mods/vcmi/Data/ZResBar1280.pcx
-    42213     2471707ad94577e4fb74e8a443519cba Mods/vcmi/Data/ZResBar1366.pcx
-    44629     e79a5e1de080ce7ece6eb2914132da14 Mods/vcmi/Data/ZResBar1440.pcx
-    48755     5369458dc8f92242b5543c8a3d042143 Mods/vcmi/Data/ZResBar1600.pcx
-    51491     f0d96d471ecf7b76ec00dcda4d606a5c Mods/vcmi/Data/ZResBar1680.pcx
-    59657     9c89573a0ed5895a5abfda52daf38eee Mods/vcmi/Data/ZResBar1920.pcx
-    8012      31cafcff999fe0e1242345af4be076e0 Mods/vcmi/Data/zvs/Lib1.res/Catapult.bmp
-    8012      e9887e074d14fddbdeb2c25f16152476 Mods/vcmi/Data/zvs/Lib1.res/ChargeImmune.bmp
-    8012      ab25c8ebd4b33f2ba927a6ab6a3982b0 Mods/vcmi/Data/zvs/Lib1.res/DrainLife.bmp
-    8012      423f1abe8770f61406266265499d8666 Mods/vcmi/Data/zvs/Lib1.res/Healer.bmp
-    8012      3d6c75595e71d3da57e208aab3d24a24 Mods/vcmi/Data/zvs/Lib1.res/MagicDamper.bmp
-    8012      a1477ddcf5da14ae19af38b69ed0349d Mods/vcmi/Data/zvs/Lib1.res/ManaChannel.bmp
-    8012      45d2107c62da16f824d41f5aeb364ce9 Mods/vcmi/Data/zvs/Lib1.res/ManaDrain.bmp
-    8012      26a0496e173f9e355fbc85171481bde3 Mods/vcmi/Data/zvs/Lib1.res/RandomBoost.bmp
-    8012      a3e7d92a2d9e710389b9f03c70a9153b Mods/vcmi/Data/zvs/Lib1.res/RiseDemons.bmp
-    8012      220c4e80c49d586967b755a6194119df Mods/vcmi/Data/zvs/Lib1.res/ThreeHeaded.bmp
-    18793     1742fc9d55c0f1b6d822265af4366d71 Mods/vcmi/Maps/VCMI_Tests_2011b.h3m
-    9956      26ca425e831927bec3c9ab6024ccb9ba Mods/vcmi/Sprites/IAM002L.DEF
-    9956      8a89964008098230c853799352743675 Mods/vcmi/Sprites/IAM003L.DEF
-    9956      40247eea343874e2f7cccc0b9e783f16 Mods/vcmi/Sprites/IAM004L.DEF
-    9956      dde502a80eee63ef1008feb77258d27c Mods/vcmi/Sprites/IAM005L.DEF
-    9956      c6a53603f72abb10766a6864b5c3effa Mods/vcmi/Sprites/IAM006L.DEF
-    9956      765bb3799dc588b8b6632cdde71027c2 Mods/vcmi/Sprites/IAM007L.DEF
-    9956      92a7de18af671934bcad2ec707e03004 Mods/vcmi/Sprites/IAM008L.DEF
-    9956      ae5c9f3a73704eab91fde0a67aba2d68 Mods/vcmi/Sprites/IAM009L.DEF
-    9956      65cb8912f071b54157490c722017303c Mods/vcmi/Sprites/IAM010L.DEF
-    9956      37215a9a10a28ad14894b6014f6b8cb8 Mods/vcmi/Sprites/IAM011L.DEF
-    10847     11f5613843adeabec4178f8404ede95c Mods/vcmi/Sprites/SYSOB12.DEF
-    9016      bf59164f6b2f4a9486c0becdcb4d4a20 Mods/vcmi/Sprites/chftke.def
-
 sha1sums: |
   7cf1ecec73e8c2f2c2619415cd16749be5641942  setup_homm_3_complete_4.0_(10665).exe
   7e5a737c51530a1888033d188ab0635825ee622f  setup_homm_3_complete_french_4.0_(10665).exe
   7c970cec5706af93f2c17c851ee82b2de54f5d53  heroes_3_complete_demo.sit
+  66646a353b06417fa12c6384405688c84a315cc1  setup_heroes_of_might_and_magic_3_complete_4.0_(28740).exe
+  c624e2071f4e35386765ab044ad5860ac245b7f4  setup_heroes_of_might_and_magic_3_complete_4.0_(28740)-1.bin
+  072f1d4466ff16444d8c7949c6530448a9c53cfa  setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740).exe
+  9b6b451d2bd2f8b4be159e62fa6d32e87ee10455  setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740)-1.bin
 
   b1039b86a60759ca360eed43a21c156f8c50ad4d  Data/H3ab_ahd.snd
   bbbdb74ce8d5a73bd257771783c3dcac6fa1f9ee  Data/H3ab_ahd.vid
@@ -807,6 +767,7 @@ sha1sums: |
   8554ab3ac418ff2507cf4a300da40f5413c091a8  Maps/Reclamation.h3m
   be625905296d9a42e425cf3a435bd6d7eb43ed66  Maps/Rediscovery.h3m
   69221d39a8e65641eb524da5d7e8db3acb0041f8  Maps/Resource War Allies.h3m
+  83a2e8e0328abcdf131784802e187a0aa9689a0e  Maps/Resource War Allied.h3m?fr
   f02f6d946df911a17820e63a79e36bdcf6e4a146  Maps/Resource War.h3m
   a725398c18746d06c7dd24628321f7eccbc9f80e  Maps/Rise of the Phoenix Allied.h3m
   f4c503e7b2f4a2ee553e748963d2a632c5b73c87  Maps/Rise of the Phoenix.h3m
@@ -857,68 +818,11 @@ sha1sums: |
   01c58fad36219086362ce0a5d89acf12386ab3bd  Maps/Wings of War.h3m
   351d3d328b5e73b390cbec491d1242fdba83b342  Maps/Xathras Prize.h3m
 
-  b7d9eee0f5343be159cba502ff20117d8c5082f9  core.zip
-  4af2e3a776850fab4d110b661dd6b9aff0e38ef2  Mods/vcmi/Data/AdRollvr1024.pcx
-  942b07725c6c7d7716dbb4ae7f28771be91f14c4  Mods/vcmi/Data/AdRollvr1280.pcx
-  bf02cf89c01351d7c2b5f0cd42cf332044b16b96  Mods/vcmi/Data/AdRollvr1366.pcx
-  4ed316a2f3fabd1fa7af1bec3de348762da50734  Mods/vcmi/Data/AdRollvr1440.pcx
-  6f0c562dd415b5daf1d4927b7f3059963e01904e  Mods/vcmi/Data/AdRollvr1600.pcx
-  a76110f7d41d283423ce93ee639905718cb478b0  Mods/vcmi/Data/AdRollvr1680.pcx
-  3d29cea32a738c55973199613b104e3cfa205590  Mods/vcmi/Data/AdRollvr1920.pcx
-  3f5d64e784a7217e06e6529ed0c373c209d6f2f2  Mods/vcmi/Data/AdvMap1024x600.pcx
-  8546475b2d32cc5ffb9c3053c6074e8e9123f6a5  Mods/vcmi/Data/AdvMap1024x768.pcx
-  5b4d3df50258addf122d88d04fe98df6da77194c  Mods/vcmi/Data/AdvMap1280x1024.pcx
-  d76c7c183a0469d0db51e614011840c7febc8252  Mods/vcmi/Data/AdvMap1280x800.pcx
-  6c03ac368c0aa3423e1b74a377c4004e363b5d4d  Mods/vcmi/Data/AdvMap1280x960.pcx
-  dc1735a482e8540e1d07f33042ccef09f563a8fa  Mods/vcmi/Data/AdvMap1366x768.pcx
-  b6573f6145e3bea2b3163255b9f6bc8b14c979f2  Mods/vcmi/Data/AdvMap1440x900.pcx
-  5c0042ced59fbabf399083ccd9fd910b4ff1052f  Mods/vcmi/Data/AdvMap1600x1200.pcx
-  7d987671316b069a2678f834355d9babe846e963  Mods/vcmi/Data/AdvMap1680x1050.pcx
-  ce24993ab38bcadf3ae5246abf0b7ef6712a0089  Mods/vcmi/Data/AdvMap1920x1080.pcx
-  07ca7795de69544bd3ec219f7b4ee1142870f184  Mods/vcmi/Data/CommWin1.pcx
-  d27302755837ed98cc56314873d3c429eefe4411  Mods/vcmi/Data/CommWin2.pcx
-  8431b7fd20940637da133a1ab0ed38c4222ea381  Mods/vcmi/Data/CommWin3.pcx
-  1512c811892bed926acb5d6b11ec2e9101507a65  Mods/vcmi/Data/CreWin1.pcx
-  75aa8826030a60d52c9546e68efe3b985a39876a  Mods/vcmi/Data/CreWin2.pcx
-  3e4c1dc96509cac872b13f929959d429139a7733  Mods/vcmi/Data/CreWin3.pcx
-  82db0cfc38fba21b157d59c38119cb5fdee0cea0  Mods/vcmi/Data/CreWin4.pcx
-  02e0fbd80e2c4ad66956de6289609b9469d433ef  Mods/vcmi/Data/OvCast5.pcx
-  c32d5ddcad7adbf5397e22bffd797ddfff7ebfb4  Mods/vcmi/Data/OvCast6.pcx
-  ff78448ba90229d24d4fd91f6946361b911bf274  Mods/vcmi/Data/OvCast7.pcx
-  40aa99dcf00efcb9c3665af6a7e734ffb8748331  Mods/vcmi/Data/OvCast8.pcx
-  756920281b189ed4f7d64549497ee127c9a8080a  Mods/vcmi/Data/QuestLog.pcx
-  b6d92662587f5b87473d673213f4afbb08152023  Mods/vcmi/Data/StackQueueBgBig.pcx
-  6f3733d2611d0ffbc04ad1a18b1c40f69657d81f  Mods/vcmi/Data/StackQueueBgSmall.pcx
-  8a18e3826fdf1705ecab22e193f7dbd99a1f4ee8  Mods/vcmi/Data/ZResBar1024.pcx
-  2db7bb954a386fe585189078cb68f69a65c30f9d  Mods/vcmi/Data/ZResBar1280.pcx
-  db10068de45f67cc3f3da267a0d3e053228b0219  Mods/vcmi/Data/ZResBar1366.pcx
-  f7b7477b9c92790ddcb9e17ffa17742602a1ae7c  Mods/vcmi/Data/ZResBar1440.pcx
-  4af8a1638936e4b62428bf00d4a7ae701f8cba5a  Mods/vcmi/Data/ZResBar1600.pcx
-  4d902c642ed7d08662a0db42f55a27d953cd2080  Mods/vcmi/Data/ZResBar1680.pcx
-  1615c9338df8aba16d4e05bdb64977fffc41671d  Mods/vcmi/Data/ZResBar1920.pcx
-  330133f1421916465fa5184219917c775d6a0c77  Mods/vcmi/Data/zvs/Lib1.res/Catapult.bmp
-  4982ad547d58868237152ff00975ddbc741613a9  Mods/vcmi/Data/zvs/Lib1.res/ChargeImmune.bmp
-  760583bd9544c41674df90a556d68fa5efa4f193  Mods/vcmi/Data/zvs/Lib1.res/DrainLife.bmp
-  1f47a3ce65875a2ab1993a60e19c8fc65146ffd8  Mods/vcmi/Data/zvs/Lib1.res/Healer.bmp
-  8d91bcebf99b18340be833a63a04182e520796c6  Mods/vcmi/Data/zvs/Lib1.res/MagicDamper.bmp
-  3b2d2873bf337c63e96d87bb1f0ffb89a3bc7142  Mods/vcmi/Data/zvs/Lib1.res/ManaChannel.bmp
-  fb165b2a50dd685cdb2fe9714c856c0dab074868  Mods/vcmi/Data/zvs/Lib1.res/ManaDrain.bmp
-  882251fdee69d5cf1bd62b10174e18094b2f0aaa  Mods/vcmi/Data/zvs/Lib1.res/RandomBoost.bmp
-  793067bc55bd1fa462af63f6301e8d434a6f70ae  Mods/vcmi/Data/zvs/Lib1.res/RiseDemons.bmp
-  80f8f376b0d1062ae06d08d9684ac27a2f763dae  Mods/vcmi/Data/zvs/Lib1.res/ThreeHeaded.bmp
-  fbbc96e50120b4ef3375a04679672fdea95444aa  Mods/vcmi/Maps/VCMI_Tests_2011b.h3m
-  32b79cd39c085a5fedb53df53d8b0e8385fb6849  Mods/vcmi/Sprites/IAM002L.DEF
-  6e4263172ae4c34138b02e2be327fc8233d350c1  Mods/vcmi/Sprites/IAM003L.DEF
-  1d6ce360680c9fc4eea2417e5d1c226cdff8e812  Mods/vcmi/Sprites/IAM004L.DEF
-  fe4c9c603723f76538cc127a536e8ef7aed32721  Mods/vcmi/Sprites/IAM005L.DEF
-  1f400a0600343c932041098675c481f93cc8ab90  Mods/vcmi/Sprites/IAM006L.DEF
-  ad7bdde6da204ce3581aacdf21a5528c8496d266  Mods/vcmi/Sprites/IAM007L.DEF
-  6837648484c224679cac8fd473bc8c19a9376bba  Mods/vcmi/Sprites/IAM008L.DEF
-  bf08c348af1134659566fb3d24141edfd301659f  Mods/vcmi/Sprites/IAM009L.DEF
-  3f2180b31bad1f2cb32254b0574f9c89eab306aa  Mods/vcmi/Sprites/IAM010L.DEF
-  4dba57b92803d239a62887741671664fccebd892  Mods/vcmi/Sprites/IAM011L.DEF
-  195ca64a5b24e11c3327cafa4f39230b5ad5ad19  Mods/vcmi/Sprites/SYSOB12.DEF
-  2212d012e95db45bc78129a5b523a1c7800bf337  Mods/vcmi/Sprites/chftke.def
+sha256sums: |
+  eaf75707911b16850ec770a551c59e594abba60c7a879fb0c171fc442b1299b3 setup_heroes_of_might_and_magic_3_complete_4.0_(28740).exe
+  044f62c74067188ec0e52fb0db460109bcd23951acb9cfd424267a22c0f0d4f1 setup_heroes_of_might_and_magic_3_complete_4.0_(28740)-1.bin
+  2de752e972ddf1e28ffbbe057bf3a843066012d49d840355b3623deeb6d93188 setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740).exe
+  a45a6376b21e74b70f98aa67e72795a3007d4afc020ee9206eff647894438f7f setup_heroes_of_might_and_magic_3_complete_4.0_(french)_(28740)-1.bin
 ...
 
 # vim:set sw=2 sts=2 et:
