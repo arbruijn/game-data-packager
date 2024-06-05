@@ -1,0 +1,111 @@
+---
+longname: Homeworld
+copyright: "\u00a9 1999 Relic Entertainment"
+genre: Real-time strategy
+wikipedia: https://en.wikipedia.org/wiki/Homeworld
+franchise: Homeworld
+
+help_text: |
+  To play this game, you need to install the HomeworldSDL
+  engine, which is not currently available in Debian.
+
+packages:
+  homeworld-data:
+    install:
+    - original assets
+    - Update.big
+    optional:
+    - movies
+
+files:
+  si_homeworld_update_105.exe:
+    download: https://www.homeworldaccess.net/infusions/downloads/downloads.php?file_id=35
+    unpack:
+      format: unzip
+    provides:
+    - Update.big
+
+groups:
+    1.05update: |
+      2080256   3244ac7a45f578f74d6332ac36b48f83 si_homeworld_update_105.exe
+      347674    616a71c471dc2767ad1cf072616b5d14 Update.big
+
+    original assets: |
+      58163592  d1c1198cec7b74475cb297721ff5bd1e HW_Comp.vce
+      104221448 b5e235f9a80e792cea33324af512d163 HW_Music.wxd
+      62223400  d67272595f896ef36a7861a5801df481 Homeworld.big
+
+    movies: |
+      15724208  3592eb1187f6831f224a6bb26b719cff Movies/00_01.bik
+      3722096   353a2b7b757688c1dc5bda38a4a9a789 Movies/01_02.bik
+      4843716   7a1e5ba1e988e6920aa115a3860b69e1 Movies/02_03.bik
+      6405284   cd5cc9e20141cb65c38191ef4beb4318 Movies/03_04.bik
+      3643084   a091d97266a151f08cbaec3878c4f7ea Movies/04_05.bik
+      4502136   a37eef47553d685a7d536aa7bbd4cf42 Movies/05_06.bik
+      2324280   5461935cb11ea9f6c2779f71184d57c4 Movies/06_07.bik
+      3001484   1e7817b21a8fdf1602c2480f1f0cbb85 Movies/07_08.bik
+      5936252   51a73c4135d30946222e2f7b752e3aff Movies/08_09.bik
+      3001324   badf9d93eee83591eade4260f6084767 Movies/09_10.bik
+      1950104   6e784fd879bd5c3115ad3f717820dab1 Movies/10_11.bik
+      894036    a3753c8cf4ff1bb3b8baea6db19efbb4 Movies/11_12.bik
+      3501348   b11d851efc91773a5bb0698b3d27fb8c Movies/12_13.bik
+      2200744   344614d8a0468bd6d164ab5b2fe2d8ca Movies/13_14.bik
+      2394252   22d65ba5e45ad41175153b5b2926716b Movies/14_15.bik
+      2080932   93225f2f8bcf6c520987fc201b77c16d Movies/15_16.bik
+      18823588  05ec54331c3156a16df377842208c1b5 Movies/16_17.bik
+      3001716   c5313fb1caa5aa062b68ad316444a4d1 Movies/relicintro.bik
+      1600908   6f03f94cbdec614baef082bf2b763d62 Movies/sierra.bik
+
+sha1sums: |
+  1f54219c0f138b0c2f23f62ebbbf92fa5f160f99 si_homeworld_update_105.exe
+  c351387c5ac4d4c568641d9e0ecc38bff5c61bd8 HW_Comp.vce
+  bb7aa99f1f3f5f41e440c03cb29396d372ead137 HW_Music.wxd
+  62867447e614c0cc18cf023cecfa7b2bfe410a6c Homeworld.big
+  5c2a7998e84e9ea6337a6f8eb26b1e807afb1345 Movies/00_01.bik
+  e5210a629213f9f932f26ca8d2a464b9968d6186 Movies/01_02.bik
+  6bb70c6387a7c3543b535812cef2db9230270476 Movies/02_03.bik
+  dd354a33367c37c128af54b43e771381d0165511 Movies/03_04.bik
+  d362d57f92b1014cd5682d2370b8ad1d9aa3516b Movies/04_05.bik
+  87dbab566a324f75d2e29b18f172637189943645 Movies/05_06.bik
+  9bd8e8bb00ac5d08a3b32474271568c13d959c37 Movies/06_07.bik
+  a24eb2b4213b888ff5dfdd73fcc2c3ebc7f0371a Movies/07_08.bik
+  594992112e1a575232f430a5215e9040327fd468 Movies/08_09.bik
+  962c654439565f67a3e012bbb69a981086ba9b44 Movies/09_10.bik
+  b12266a561db6d4941702b0b9740cca24b62019c Movies/10_11.bik
+  c32a206f51c27f91ec38d6f011366ddc515a0918 Movies/11_12.bik
+  53ab73ad1fd88253c2ca4cd03a7c74fe34ac181a Movies/12_13.bik
+  b0e59395b36caef62b3d2d48c6bc87096b4170f9 Movies/13_14.bik
+  ff3aa7a6d48cdf9233b8de7f7eea97bf3e8fc0e7 Movies/14_15.bik
+  68788e7d73851a820af153aabfa6e8490bf2a0df Movies/15_16.bik
+  1fa52a3df416225958ee9b65e79ad4379bfc4243 Movies/16_17.bik
+  fb25f5e24072be46659cc84ed30c237db53045c6 Movies/relicintro.bik
+  d52a0f9b830c78cb129f8c7701bbf229676e24bb Movies/sierra.bik
+  c0d89cc9879fefeb6f4b9309e3b118cdf3311a77 Update.big
+
+sha256sums: |
+  43a114935eeca78b160dc00088f6fae8abe651320ba18f283632dd22397eb7c0 si_homeworld_update_105.exe
+  15c4b988adb09b0969b0dc288b21ddc10ca9d42a2064d15b46b53dcf02fc2e44 HW_Comp.vce
+  b909c2cdbc8c8db67be168f6005bf8e8facaa9857263b16d186c824a0c4eed4f HW_Music.wxd
+  af9dcc06e3f99404334a0a8ec17e399876080e85feb5b47858382dc715136040 Homeworld.big
+  3c730a4d212150010584c1fa88359ea4dc0fc25db572d752e2d68dd03c680c60 Movies/00_01.bik
+  cd85296ce6b5327a2f34ba28fdac466abcaa1827bf11e84b19ab6a1aed31be4d Movies/01_02.bik
+  c140f290898b24b2b8392883f978a8ed3266272b74d14fd2fd204502bbd9728e Movies/02_03.bik
+  34a1969a5aec2499b5717fe393e203dd03aff1eb2360fdddf7657c9c7bfc7d80 Movies/03_04.bik
+  6769a9e3bd0d61f2b66913e7476cb5de4d0568f53c155f77f1738dbb07bc9366 Movies/04_05.bik
+  75f48e7865c0793aeacbfe527e2260eb7b41694eed39583a21d9c574b9d560c0 Movies/05_06.bik
+  ade5064598e331dcd5c7feca3cc265dfe571445545834f684fed60c6a16d081d Movies/06_07.bik
+  c2ebbc956753738469275d09b92f8e7e8f4c8d51ce77073bbfc987a7aeaf191b Movies/07_08.bik
+  1b456e62054c1dea143295b26b4c4b0d91c24f82cb3a4fed636fb0295c27d100 Movies/08_09.bik
+  ce13e2b3beb2cb0578ab625f10083caf2b3c589139ab0ae7b9ea653e9444efd5 Movies/09_10.bik
+  5f9f8a431e4633930d4a955409d1ca46f10f51f027b211ef8537cb25e6a58846 Movies/10_11.bik
+  de61bb3be34e348fda7482bf604f79f444f5a9994a2433e91134e4cd7d6a1713 Movies/11_12.bik
+  8aba5c8f62edb903e4d8cf7a41b0a2b428f372d8a46957ba78590a65975f1629 Movies/12_13.bik
+  cff382439a6fb97b912275567936d45345842c5eec86cbed55f96626aea1aba3 Movies/13_14.bik
+  ee398293dde22d9a574d8051fca559b5ee26246b118b757cb0d38e632338f3c7 Movies/14_15.bik
+  0b1a830038c960eb87a5b9501e023bcea240a762cce04ff896daef2c18270519 Movies/15_16.bik
+  deebfdf579cccd40e0359c213b754037a8e1e63a26484879d86a52b260d5c5dd Movies/16_17.bik
+  001bcaed11d306115480b81f982ce3c4bdf657eca2148744d2748717aae3fa0a Movies/relicintro.bik
+  30eb5c3c5d67775dd999dc41dcb6577b22779f94ab72e8a13e595d1e422f13d4 Movies/sierra.bik
+  c71b07758ee7696b3a19c1d75c946cbd68830e03b30cd3c2888f2f6d22b7c976 Update.big
+
+...

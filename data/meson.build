@@ -103,6 +103,7 @@ supported_games = [
   'hexen',
   'hhgg',
   'hollywood-hijinx',
+  'homeworld',
   'hopkins',
   'hoyle',
   'hugo',
