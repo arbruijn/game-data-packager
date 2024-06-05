@@ -1,6 +1,13 @@
 game-data-packager (79) UNRELEASED; urgency=medium
 
+  * New games:
+    - Heavy Gear II (i386 binary-only) [Sébastien Noel]
+    - Homeworld [Sébastien Noel]
+    - SimCity 3000 (i386 binary-only) [Sébastien Noel]
+  * New versions:
+    - Heroes of Might and Magic 3: Handle latest GOG releases
   * Bug fixes:
+    - Commander Keen series: Include original executables [Sébastien Noel]
     - Return to Castle Wolfenstein: Update to iortcw 1.51c, cleaning up
       dead download links in the process [Dmitry Baryshkov]
     - Unreal: Clean up dead download links [smcv]
