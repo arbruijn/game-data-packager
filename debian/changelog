@@ -8,6 +8,8 @@ game-data-packager (79) UNRELEASED; urgency=medium
     - Heroes of Might and Magic 3: Handle latest GOG releases
   * Bug fixes:
     - Commander Keen series: Include original executables [Sébastien Noel]
+    - Morrowind: Install Morrowind.esm correctly [Plasma (David Paul)]
+      (Closes: #1073972)
     - Return to Castle Wolfenstein: Update to iortcw 1.51c, cleaning up
       dead download links in the process [Dmitry Baryshkov]
     - Unreal: Clean up dead download links [smcv]

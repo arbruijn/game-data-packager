@@ -218,8 +218,8 @@ files:
 
   Morrowind.esm?en:
     alternatives:
-      - Morrowind.bsa?en_goty
-      - Morrowind.bsa?en_1.0
+      - Morrowind.esm?en_goty
+      - Morrowind.esm?en_1.0
 
   Morrowind.ini?en:
     distinctive_name: false
