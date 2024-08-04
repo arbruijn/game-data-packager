@@ -1243,10 +1243,11 @@ class PackagingTask:
                     tmpdir = os.path.dirname(tmp)
                     mkdir_p(tmpdir)
 
-                    rf = open(found_name, 'rb')
-                    contents = rf.read()
-                    wd = open(tmp, 'wb')
-                    wd.write(contents.replace(b'\r\n', b'\n'))
+                    with open(found_name, 'rb') as reader:
+                        contents = reader.read()
+
+                    with open(tmp, 'wb') as binary_writer:
+                        binary_writer.write(contents.replace(b'\r\n', b'\n'))
 
                     orig_time = os.stat(found_name).st_mtime
                     os.utime(tmp, (orig_time, orig_time))
@@ -1258,9 +1259,9 @@ class PackagingTask:
                     tmpdir = os.path.dirname(tmp)
                     mkdir_p(tmpdir)
 
-                    with gzip.open(found_name, 'rb') as rf:
-                        with open(tmp, 'wb') as wd:
-                            shutil.copyfileobj(rf, wd)
+                    with gzip.open(found_name, 'rb') as gz_reader:
+                        with open(tmp, 'wb') as binary_writer:
+                            shutil.copyfileobj(gz_reader, binary_writer)
                     self.use_file(wanted.name, (wanted,), tmp, None)
                 elif fmt in ('tar.*', 'tar.gz', 'tar.bz2', 'tar.xz'):
                     reader = open(found_name, 'rb')
