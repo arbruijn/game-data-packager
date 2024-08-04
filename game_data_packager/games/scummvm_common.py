@@ -130,8 +130,11 @@ class ScummvmTask(PackagingTask):
                       'scummvm/scummvm-icons/master/TOC.md'
 
         package = per_package_state.package
+        assert isinstance(package, ScummvmPackage), package
+        game = self.game
+        assert isinstance(game, ScummvmGameData), game
         dest_icon = os.path.join(self.get_workdir(), package.name + '.png')
-        gameid = package.gameid or self.game.gameid
+        gameid = package.gameid or game.gameid
         dlfilename = None
 
         if not per_package_state.download:
