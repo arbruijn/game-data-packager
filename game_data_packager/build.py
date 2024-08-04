@@ -327,9 +327,6 @@ class PackagingTask:
                     logger.debug('... not a distinctive name, ignoring')
                     return False
 
-            self._log_not_any_of(path, size, hashes, found, candidates)
-            return False
-
         if hashes is None:
             with open(path, 'rb') as fd:
                 hashes = HashedFile.from_file(
@@ -339,6 +336,10 @@ class PackagingTask:
         assert hashes.md5 is not None
         assert hashes.sha1 is not None
         assert hashes.sha256 is not None
+
+        if not remaining:
+            self._log_not_any_of(path, size, hashes, found, candidates)
+            return False
 
         for wanted in remaining:
             if not wanted.skip_hash_matching and not hashes.matches(wanted):
