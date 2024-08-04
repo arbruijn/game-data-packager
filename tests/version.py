@@ -7,6 +7,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from typing import Any
 
 
 TOP_SRCDIR = Path(__file__).resolve().parent.parent
@@ -29,7 +30,7 @@ class AssertVersionMatches(unittest.TestCase):
             GAME_PACKAGE_RELEASE,
         )
 
-        contents = {}
+        contents: dict[str, Any] = {}
 
         if 'GDP_BUILDDIR' in os.environ:
             TOP_BUILDDIR = Path(os.environ['GDP_BUILDDIR']).resolve()

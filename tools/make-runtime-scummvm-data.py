@@ -11,6 +11,7 @@ import sys
 import zipfile
 
 from contextlib import suppress
+from typing import Any
 
 from game_data_packager.data import Package
 from game_data_packager.game import load_games
@@ -91,7 +92,7 @@ def main(vfs_zip: str, outfile: str, desktop_subdir: str) -> None:
                 langs = package.langs
 
                 launcher_path = 'launch-%s.json' % pgm
-                launcher = {}
+                launcher: dict[str, Any] = {}
                 launcher['argv'] = 'scummvm -p %s %s' % \
                                    (package.install_to, gameid)
                 launcher['argv'] = packaging.substitute(
