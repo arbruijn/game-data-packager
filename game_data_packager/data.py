@@ -942,6 +942,9 @@ class Package:
                     assert isinstance(altname, str), self.name
                     assert isinstance(fileset, list), self.name
 
+                    for rip_cd_alt_file in fileset:
+                        assert isinstance(rip_cd_alt_file, str), self.name
+
             if 'symlinks' in self.rip_cd:
                 for symlink in self.rip_cd['symlinks']:
                     assert 'filename_format' in symlink, self.name

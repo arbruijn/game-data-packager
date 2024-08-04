@@ -646,8 +646,11 @@ class PackagingTask:
 
             if package.rip_cd:
                 cd_tracks = self.cd_tracks.get(package.name, {})
-                alternatives = package.rip_cd.get('alternatives', {})
-                alt_files = sum(alternatives.values(), [])
+                alternatives: dict[str, list[str]] = package.rip_cd.get(
+                    'alternatives',
+                    {},
+                )
+                alt_files: list[str] = sum(alternatives.values(), [])
 
                 if any([True for alt in alt_files if alt in cd_tracks]):
                     logger.debug('... yes (CD audio alternative found)')
