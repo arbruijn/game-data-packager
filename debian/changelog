@@ -3,15 +3,16 @@ game-data-packager (80) UNRELEASED; urgency=medium
   * New games:
     - ...
   * New versions:
-    - ...
+    - ut2004: Add another variant of Manual.pdf [smcv]
   * Bug fixes:
-    - ...
+    - quake3: Automatically unpack Team Arena patches from patch tarball,
+      fixing a regression in v77 [smcv]
   * Debian packaging:
     - ...
   * Internal changes:
     - ...
 
- -- Simon McVittie <smcv@debian.org>  Sun, 04 Aug 2024 18:26:54 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 04 Aug 2024 18:30:12 +0100
 
 game-data-packager (79) unstable; urgency=medium
 
