@@ -305,6 +305,7 @@ files:
         path: quake3/linux
     provides:
       - patch pk3s
+      - patch pk3s ta
     md5: c71fdddccb20e8fc393d846e9c61d685
     sha1: 802d84af0d515db50a496c4c55d1f1c4f40a9239
     sha256: c36132c5556b35e01950f1e9c646235033a5130f87ad776ba2bc7becf4f4f186
