@@ -1,4 +1,4 @@
-game-data-packager (79) UNRELEASED; urgency=medium
+game-data-packager (79) unstable; urgency=medium
 
   * New games:
     - Heavy Gear II (i386 binary-only) [Sébastien Noel]
@@ -6,6 +6,7 @@ game-data-packager (79) UNRELEASED; urgency=medium
     - SimCity 3000 (i386 binary-only) [Sébastien Noel]
   * New versions:
     - Heroes of Might and Magic 3: Handle latest GOG releases
+      [Sébastien Noel]
   * Bug fixes:
     - Commander Keen series: Include original executables [Sébastien Noel]
     - Morrowind: Install Morrowind.esm correctly [Plasma (David Paul)]
@@ -17,8 +18,10 @@ game-data-packager (79) UNRELEASED; urgency=medium
   * Debian packaging:
     - Remove /etc/game-data-packager/oldunreal-mirrors on upgrade,
       no longer useful [smcv]
+  * Internal changes:
+    - Fix various mypy warnings [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 03 May 2024 12:36:52 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 04 Aug 2024 15:48:42 +0100
 
 game-data-packager (78) unstable; urgency=medium
 
