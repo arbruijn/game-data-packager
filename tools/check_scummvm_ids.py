@@ -8,6 +8,8 @@ import os
 import subprocess
 
 from game_data_packager.game import load_games
+from game_data_packager.games.scummvm_common import (ScummvmGameData,
+                                                     ScummvmPackage)
 
 
 def get_scummvm_ids() -> set[str]:
@@ -47,8 +49,10 @@ def get_gdp_ids() -> set[str]:
     ).items():
         if game.wikibase != 'https://wiki.scummvm.org/index.php/':
             continue
+        assert isinstance(game, ScummvmGameData), game
         game.load_file_data()
         for package in game.packages.values():
+            assert isinstance(package, ScummvmPackage), package
             gameid = package.gameid or game.gameid
             games.add(gameid)
     return games
