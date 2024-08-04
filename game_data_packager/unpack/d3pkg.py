@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
+from collections.abc import Collection
 from types import TracebackType
 
 from . import (SimpleUnpackable)
@@ -88,7 +89,11 @@ class D3Pkg(SimpleUnpackable):
     def extractall(
         self,
         outdir: str,
+        members: Collection[str] | None = None,
     ) -> None:
+        # TODO: The members hint is ignored, we only support extracting
+        # everything
+
         reader = open(self.path, 'rb')
 
         for entry in self.files:
