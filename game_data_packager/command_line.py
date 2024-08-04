@@ -31,8 +31,9 @@ logger = logging.getLogger(__name__)
 class TerminalProgress(ProgressCallback):
     def __init__(
         self,
-        interval: float = 0.2,
         info: str | None = None,
+        *,
+        interval: float = 0.2,
     ) -> None:
         """Constructor.
 
