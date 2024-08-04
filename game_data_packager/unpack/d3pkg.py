@@ -34,7 +34,7 @@ class D3Pkg(SimpleUnpackable):
     def __init__(self, path: str) -> None:
         self.path = path
         self.n_files = 0
-        self.files = []
+        self.files: list[D3Entry] = []
         self._parse_archive()
 
     def __enter__(self) -> D3Pkg:
