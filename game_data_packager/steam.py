@@ -294,6 +294,7 @@ def run_steam_meta_mode(
             ready,
             compress=getattr(args, 'compress', True),
             destination=destination,
+            download=getattr(args, 'download', True),
         )
         rm_rf(os.path.join(task.get_workdir(), 'tmp'))
 
