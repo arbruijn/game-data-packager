@@ -60,6 +60,7 @@ files:
     alternatives:
       - Manual.pdf?ece
       - Manual.pdf?steam
+      - Manual.pdf?soldout
 
   Help/ReadMe.int.txt:
     alternatives:
@@ -109,6 +110,7 @@ groups:
       19050      488d29b30ebdabb152bdf64188bd3eb1 Help/ReadMe.int.txt?steam
       3382295    c2facaad74ce31f4ca84370c3532c4d4 Manual.pdf?ece
       53935994   c26e068f260db79ac3a8f17fc2f702f8 Manual.pdf?steam
+      66101114   feaac21481b7df506f9d21247e4a2a9c Manual.pdf?soldout
       24070      fa30c7ab4ccb77f7da789689a55b2cb1 System/Unreal.ico
 
   required amd64 binaries in 3369-2:
@@ -3207,6 +3209,7 @@ sha1sums: |
   f31516826a4ed91e70d1a526007d0f54906643a6 System/User.ini
   db263ad4e580f018b5a489b9256fb2675a053132 Manual.pdf?ece
   e2949ab72abd8f11c5dac44e643af2d1a9d04170 Manual.pdf?steam
+  5ad5c6a6f586a0eb38917aeef3e69acf33684fde Manual.pdf?soldout
 sha256sums: |
   3571134c54496cd962bcbd1d4073bb0cb82333f4fc6c935adaebfddd6c9c9898 Animations/2K4_NvidiaIntro.ukx
   468d86d8e1e9df996ac27009d5d028f86f0dbe58ee89022a79621b9d896ef6e4 Animations/AS_VehiclesFull_M.ukx
@@ -4754,5 +4757,6 @@ sha256sums: |
   260b5f7c28b48697a5f7f459f134db8961d39cd077db16cec5657885ce41e507 System/User.ini
   111d87d9385db2836de557fbd6f43ff0d7b74f4c043d23293210b1b43896b571 Manual.pdf?ece
   bb54ef9141d1afa4ae69430eb3442b3257d70563f6ff3f16afd2d6822c2e7fd5 Manual.pdf?steam
+  69034902b8b682efa20bba749c25331a6be8e1da8d2872cab1b8aa39ce9fb0d8 Manual.pdf?soldout
 
 ...
