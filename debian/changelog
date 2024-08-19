@@ -1,10 +1,11 @@
 game-data-packager (80) UNRELEASED; urgency=medium
 
   * New games:
-    - ...
+    - Doom 1: SIGIL II, brand new episode by Romero [Sébastien Noel]
   * New versions:
     - ut2004: Add another variant of Manual.pdf [smcv]
   * Bug fixes:
+    - Doom 1: merge data & music for Sigil 1 packages [Sébastien Noel]
     - quake3: Automatically unpack Team Arena patches from patch tarball,
       fixing a regression in v77 [smcv]
   * Debian packaging:
