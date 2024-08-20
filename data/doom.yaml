@@ -89,6 +89,8 @@ packages:
 
   doom-sigil-wad:
     expansion_for: doom-wad
+    better_version: doom-sigil-full
+    mutually_exclusive: True
     component: non-free
     longname: "Doom: SIGIL (Episode 5)"
     copyright: "\u00a9 2019 John Romero"
@@ -105,19 +107,24 @@ packages:
     license:
     - sigil.txt
 
-  doom-sigil-music:
-    expansion_for: doom-sigil-wad
+  doom-sigil-full:
+    expansion_for: doom-wad
+    provides: doom-sigil-wad
+    mutually_exclusive: True
+    conflicts: doom-sigil-music
+    replaces: doom-sigil-music
     component: non-free
-    longname: "Doom: SIGIL (MP3 soundtrack for Episode 5)"
+    longname: "Doom: SIGIL (Episode 5 with MP3 soundtrack)"
     copyright: "\u00a9 2019 Buckethead"
     wiki: SIGIL
     engine:
       deb: crispy-doom (>= 5.6.1)
       fedora: crispy-doom (>= 5.6.1)
     main_wads:
-      sigil_shreds.wad:
-        args: -iwad doom.wad -file sigil.wad %s
+      sigil.wad:
+        args: -iwad doom.wad -file %s sigil_shreds.wad
     install:
+    - sigil.wad
     - sigil_shreds.wad
     activated_by:
     - sigil_shreds.wad
@@ -126,6 +133,8 @@ packages:
 
   doom-sigil-compat-wad:
     expansion_for: doom-wad
+    better_version: doom-sigil-compat-full
+    mutually_exclusive: True
     component: non-free
     longname: "Doom: SIGIL (Episode 3 replacement)"
     copyright: "\u00a9 2019 John Romero"
@@ -142,24 +151,46 @@ packages:
     license:
     - sigil.txt
 
-  doom-sigil-compat-music:
-    expansion_for: doom-sigil-compat-wad
+  doom-sigil-compat-full:
+    expansion_for: doom-wad
+    provides: doom-sigil-compat-wad
+    mutually_exclusive: True
+    conflicts: doom-sigil-compat-music
+    replaces: doom-sigil-compat-music
     component: non-free
-    longname: "Doom: SIGIL (MP3 soundtrack for Episode 3 replacement)"
+    longname: "Doom: SIGIL (Episode 3 replacement with MP3 soundtrack)"
     copyright: "\u00a9 2019 Buckethead"
     wiki: SIGIL
     engine:
       deb: dsda-doom | crispy-doom | boom-engine
       fedora: prboom-plus
     main_wads:
-      sigil_shreds_compat.wad:
-        args: -iwad doom.wad -file sigil_compat.wad %s
+      sigil_compat.wad:
+        args: -iwad doom.wad -file %s sigil_shreds_compat.wad
     install:
+    - sigil_compat.wad
     - sigil_shreds_compat.wad
     activated_by:
     - sigil_shreds_compat.wad
     license:
     - sigil.txt
+
+  doom-sigil2-wad:
+    expansion_for: doom-wad
+    component: non-free
+    longname: "Doom: SIGIL II (Episode 6)"
+    copyright: "\u00a9 2023 John Romero"
+    wiki: SIGIL_II
+    engine:
+      deb: crispy-doom (>= 7)
+      fedora: crispy-doom (>= 7)
+    install:
+    - sigil2.wad
+    activated_by:
+    - sigil2.wad
+    - sigil_ii_v1_0.zip
+    license:
+    - sigil2.txt
 
 files:
   # full version
@@ -235,6 +266,14 @@ files:
     - sigil_compat_v1_21.wad?1.21
     - sigil_v1_21.txt?1.21
 
+  sigil_ii_v1_0.zip:
+    download: https://romero.com/s/SIGIL_II_V1_0.zip
+    unpack:
+      format: zip
+    provides:
+    - sigil_ii_v1_0.wad
+    - sigil_ii_v1_0.txt
+
   sigil.txt:
     alternatives:
     - sigil.txt?1.0
@@ -262,6 +301,24 @@ files:
     look_for:
       - sigil_v1_21.wad
       - sigil.wad
+
+  sigil2.txt:
+    alternatives:
+    - sigil_ii_v1_0.txt
+
+  sigil_ii_v1_0.txt:
+    look_for:
+      - sigil_ii_v1_0.txt
+      - sigil2.txt
+
+  sigil2.wad:
+    alternatives:
+      - sigil_ii_v1_0.wad
+
+  sigil_ii_v1_0.wad:
+    look_for:
+      - sigil2.wad
+      - sigil_ii_v1_0.wad
 
   sigil_compat.wad:
     alternatives:
@@ -291,6 +348,8 @@ groups:
       4161      25fe608528d58a34c3e6ec24f0469ff3 sigil.txt?1.0
       4915      dbc3cf6c1bad234b2aa292010d84e740 sigil.txt?1.1
       5030      b9f7622bc7cf7b0c3f67274d74b0f4ce sigil_v1_21.txt?1.21
+      3586      122b0992e23ed6a917995dc142c9abae sigil_ii_v1_0.txt
+
   archives:
     group_members: |
       20575712  98a065ca917fc5ac021621098a2f80cd setup_the_ultimate_doom_2.0.0.3.exe
@@ -301,6 +360,7 @@ groups:
       220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
       3250888   a8a21362cc0e4edb3b3a0648723d47fd sigil_v1_21.zip
       3251831   7c65b3de2c3f705bec55843be005fa31 sigil_v1_21.zip?repacked
+      2012026   f4fc701967692eeeed355561db897d30 sigil_ii_v1_0.zip
 
   iwads:
     group_members: |
@@ -342,6 +402,7 @@ groups:
       4634157   573f3f178c76709f512089ed15484391 sigil_compat_v1_21.wad?1.21
       162146269 b424dcf46ae55a496c34ac37cce32646 sigil_shreds.wad
       162146269 343faa815928c58faa08939a4502d5d2 sigil_shreds_compat.wad
+      5632323   d0442f5a75f2faef3405c09a0c3acc58 sigil_ii_v1_0.wad
 
 sha1sums: |
   7742089b4468a736cadb659a7deca3320fe6dcbd doom.wad?1.9
@@ -382,10 +443,16 @@ sha1sums: |
   42a5034d76a4effb4a26194dbb90d6ee859e8374 sigil_shreds_compat.wad
   2eadbf82dc03e4aab9403ef7137a2c1007547328 sigil_v1_21.zip
   0bc3df9ffde079892f3ff41d677b0ba3cd06e233 sigil_v1_21.zip?repacked
+  b69e087c9a82b4d23785db491e330c15de6b6839 sigil_ii_v1_0.txt
+  ad2c6e8367afbeef74e9e09b6b1e4da88c0576b4 sigil_ii_v1_0.wad
+  b085aeeece7a6a68f4a8b0b5d111f2a973ade860 sigil_ii_v1_0.zip
   25ee2add05d70d1343cb0b54fd0200ae6574609b doom bible.pdf
 
 sha256sums: |
   ac7a507845c9c703e07950a6ec1f076a931f99c3112721d0956bcea780a34fda sigil_v1_21.zip?repacked
+  7c6dab2977c157311d945fb2afa7f8a27399d9a5040e768a82a506a333733f4a sigil_ii_v1_0.txt
+  9cadd239ea960ad40eeb655757941313cc8cb4f5f1c07a701ac986be4710a359 sigil_ii_v1_0.wad
+  41741ce797e6faf9ebd0e3d577b5eaf9a648b64d850fbd741c1b9c28d8461017 sigil_ii_v1_0.zip
 
 ...
 # vim:set sw=2 sts=2 et:
