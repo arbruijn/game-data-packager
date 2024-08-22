@@ -3,7 +3,7 @@
 
 project(
   'game-data-packager',
-  version : '79',
+  version : '80',
   meson_version : '>= 0.61.0',
   default_options : [
     'warning_level=3',
@@ -199,7 +199,6 @@ endforeach
 
 foreach game : [
   'civctp',
-  'descent3',
   'dhewm3-cdoom',
   'dhewm3-d3le',
   'heavy-gear2',
@@ -237,7 +236,6 @@ endforeach
 foreach exe : [
   'aliens-versus-predator',
   'civctp',
-  'descent3',
   'etqw',
   'etqw-dedicated',
   'heavy-gear2',

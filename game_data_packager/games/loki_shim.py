@@ -65,7 +65,6 @@ class LokiShim(PackagingTask):
 
         if package.name not in (
             'civctp-bin',
-            'descent3-bin',
             'kohan-bin',
             'smac-bin',
         ):
