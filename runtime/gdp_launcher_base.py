@@ -183,7 +183,7 @@ class Launcher:
             help='arguments for the launched game',
         )
         self.args, rest = parser.parse_known_args(argv)
-        self.args.arguments.extend(rest)
+        self.args.arguments[:0] = rest
 
         if self.args.id == 'launcher':
             parser.print_help()
