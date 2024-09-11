@@ -5,7 +5,10 @@ game-data-packager (80) UNRELEASED; urgency=medium
   * New versions:
     - ut2004: Add another variant of Manual.pdf [smcv]
   * Bug fixes:
+    - launcher: Don't reorder arguments [Sébastien Noel]
     - Doom 1: merge data & music for Sigil 1 packages [Sébastien Noel]
+    - descent3: drop old binary-only Loki port, the engine is now free
+      under GPL-3+ [Sébastien Noel]
     - quake3: Automatically unpack Team Arena patches from patch tarball,
       fixing a regression in v77 [smcv]
   * Debian packaging:
@@ -13,7 +16,7 @@ game-data-packager (80) UNRELEASED; urgency=medium
   * Internal changes:
     - ...
 
- -- Simon McVittie <smcv@debian.org>  Sun, 04 Aug 2024 18:30:12 +0100
+ -- Simon McVittie <smcv@debian.org>  Wed, 11 Sep 2024 18:12:56 +0100
 
 game-data-packager (79) unstable; urgency=medium
 
