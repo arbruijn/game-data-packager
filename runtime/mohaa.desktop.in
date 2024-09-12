@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Medal of Honor: Allied Assault
+Exec=${bindir}/mohaa --quiet
+Icon=openmohaa
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+Keywords=first person shooter;fps;3d;mohaa;

@@ -21,7 +21,6 @@ freespace (but we have FreeSpace2 and the 'fsport' mod to replace it)
 jagged alliance 2
 kingpin (doesn't use SDL, sound doesn't work with osspd)
 machinarium  (flash based...eeek)
-medal of honor (https://github.com/openmoh/openmohaa isn't ready yet)
 mindrover (statically linked with an old SDL)
 myth II: soulblighter (modern installer & updates: https://projectmagma.net/downloads/)
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)

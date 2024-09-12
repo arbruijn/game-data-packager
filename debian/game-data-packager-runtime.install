@@ -17,6 +17,7 @@ usr/share/games/game-data-packager-runtime/launch-civctp.json
 usr/share/games/game-data-packager-runtime/launch-heavy-gear2.json
 usr/share/games/game-data-packager-runtime/launch-heretic2.json
 usr/share/games/game-data-packager-runtime/launch-kohan.json
+usr/share/games/game-data-packager-runtime/launch-mohaa.json
 usr/share/games/game-data-packager-runtime/launch-openjk.json
 usr/share/games/game-data-packager-runtime/launch-openjk_sp.json
 usr/share/games/game-data-packager-runtime/launch-openjkded.json
@@ -43,6 +44,9 @@ usr/share/games/game-data-packager-runtime/dhewm3-d3le.desktop
 usr/share/games/game-data-packager-runtime/heavy-gear2.desktop
 usr/share/games/game-data-packager-runtime/heretic2.desktop
 usr/share/games/game-data-packager-runtime/kohan.desktop
+usr/share/games/game-data-packager-runtime/mohaa.desktop
+usr/share/games/game-data-packager-runtime/mohaa-breakthrough.desktop
+usr/share/games/game-data-packager-runtime/mohaa-spearhead.desktop
 usr/share/games/game-data-packager-runtime/railroad-tycoon2.desktop
 usr/share/games/game-data-packager-runtime/rune.desktop
 usr/share/games/game-data-packager-runtime/sc3bat.desktop

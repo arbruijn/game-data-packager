@@ -160,6 +160,7 @@ supported_games = [
   'manhunter2',
   'maniacmansion',
   'marathon',
+  'mohaa',
   'monkey2',
   'monkey',
   'moo1',
