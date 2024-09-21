@@ -2,6 +2,7 @@ game-data-packager (80) UNRELEASED; urgency=medium
 
   * New games:
     - Doom 1: SIGIL II, brand new episode by Romero [Sébastien Noel]
+    - Medal of Honor: Allied Assault [Sébastien Noel]
   * New versions:
     - ut2004: Add another variant of Manual.pdf [smcv]
   * Bug fixes:
@@ -16,7 +17,7 @@ game-data-packager (80) UNRELEASED; urgency=medium
   * Internal changes:
     - ...
 
- -- Simon McVittie <smcv@debian.org>  Wed, 11 Sep 2024 18:12:56 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 21 Sep 2024 17:45:21 +0100
 
 game-data-packager (79) unstable; urgency=medium
 
