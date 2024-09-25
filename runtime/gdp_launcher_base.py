@@ -191,7 +191,7 @@ class Launcher:
 
         self.id: str = self.args.id
         self.name: str = self.id
-        self.expansion_name: str | None = None
+        self.expansion_name: str | None = self.args.expansion
 
         self.set_id()
 

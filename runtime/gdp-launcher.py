@@ -177,8 +177,6 @@ class FullLauncher(Launcher):
         )
         logger.debug('Icon: %s', self.icon_name)
 
-        self.expansion_name = self.args.expansion
-
         try:
             override_id = self.keyfile.get_string(
                 GLib.KEY_FILE_DESKTOP_GROUP,
