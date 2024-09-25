@@ -245,6 +245,7 @@ foreach exe : [
   'heretic2',
   'kohan',
   'mohaa',
+  'mohaa-server',
   'openjk',
   'openjk_sp',
   'openjkded',

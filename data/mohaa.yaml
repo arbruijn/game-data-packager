@@ -20,7 +20,7 @@ packages:
     install:
       - mohaas assets
     symlinks:
-      $assets/mohaa/mohaa-spearhead: usr/games/mohaa
+      $assets/mohaa/mohaa-spearhead: $bindir/mohaa
 
   mohaa-breakthrough-data:
     expansion_for: mohaa-data
@@ -29,7 +29,7 @@ packages:
     install:
       - mohaab assets
     symlinks:
-      $assets/mohaa/mohaa-breakthrough: usr/games/mohaa
+      $assets/mohaa/mohaa-breakthrough: $bindir/mohaa
 
 groups:
   mohaa assets:
