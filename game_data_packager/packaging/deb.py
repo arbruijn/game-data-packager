@@ -572,10 +572,15 @@ class DebPackaging(PackagingSystem):
 
         return False
 
-    def get_libdir(self) -> str:
-        return os.path.join('lib', check_output(
-            ['dpkg-architecture', '-q', 'DEB_BUILD_MULTIARCH']
-        ).strip().decode('ascii'))
+    def get_libdir(self, arch: str) -> str:
+        dpkg_multiarch = {
+            'amd64': 'x86_64-linux-gnu',
+            'armel': 'arm-linux-gnueabi',
+            'armhf': 'arm-linux-gnueabihf',
+            'arm64': 'aarch64-linux-gnu',
+            'i386': 'i386-linux-gnu',
+        }.get(self.get_architecture(arch))
+        return '/'.join((self.PREFIX, 'lib', dpkg_multiarch))
 
 
 def get_packaging_system(

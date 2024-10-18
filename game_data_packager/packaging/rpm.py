@@ -338,11 +338,11 @@ class RpmPackaging(PackagingSystem):
             + package.version + '-' + release + '.' + arch + '.rpm'
         )
 
-    def get_libdir(self) -> str:
-        if os.uname().machine == 'x86_64':
-            return 'lib64'
+    def get_libdir(self, arch: str) -> str:
+        if self.get_architecture(arch) in ('amd64', 'arm64'):
+            return '/'.join((self.PREFIX, 'lib64'))
         else:
-            return 'lib'
+            return '/'.join((self.PREFIX, 'lib'))
 
 
 # XXX: dnf is written in python3 and has a stable public api,

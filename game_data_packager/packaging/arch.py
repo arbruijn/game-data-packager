@@ -259,9 +259,6 @@ class ArchPackaging(PackagingSystem):
         rm_rf(destdir)
         return outfile
 
-    def get_libdir(self) -> str:
-        return 'lib'
-
 
 def get_packaging_system(
     distro: str | None = None,
