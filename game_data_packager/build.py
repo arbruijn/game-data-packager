@@ -1990,6 +1990,7 @@ class PackagingTask:
             )
             real_file = self.packaging.substitute(
                 real_file, package.name, install_to=install_to,
+                libdir=self.packaging.get_libdir(package.architecture)
             )
 
             symlink = symlink.strip('/')

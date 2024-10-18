@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Prey
+Comment=First-person shooter from Human Head and 3D Realms
+Exec=${bindir}/prey
+TryExec=${bindir}/prey
+Icon=prey
+Terminal=false
+Type=Application
+Categories=Game;
+Keywords=first person shooter;fps;3d;

@@ -192,6 +192,7 @@ supported_games = [
   'policequest2',
   'policequest3',
   'policequest4',
+  'prey',
   'primordia',
   'pushover',
   'quadrilateralcowboy',

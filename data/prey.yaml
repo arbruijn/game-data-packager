@@ -1,0 +1,256 @@
+---
+longname: Prey (2006)
+copyright: "\u00a9 2006-2008 Human Head Studios"
+genre: First-person shooter
+wikipedia: https://en.wikipedia.org/wiki/Prey_(2006_video_game)
+compression: false
+binary_executables: i386
+
+packages:
+  prey-bin:
+    data_type: binaries
+    install_to: $prefix/lib/prey
+    architecture: i386
+    version: "1.4.119"
+    description: |
+      This package contains the proprietary binary-only executables for Prey.
+    depends:
+      - game-data-packager-runtime (>= 81~)
+      - prey-data
+      - libc.so.6
+      - libgcc_s.so.1
+      - libopenal.so.1
+      - libstdc++5
+      - libSDL-1.2.so.0
+    suggests:
+      - prey-pb-bin
+    install:
+      - linux binaries
+    license:
+      - license files
+    symlinks:
+      $bindir/prey:
+        $assets/game-data-packager-runtime/gdp-launcher
+      $prefix/share/applications/prey.desktop:
+        $assets/game-data-packager-runtime/prey.desktop
+      $prefix/share/pixmaps/prey.png:
+        $assets/prey/prey.png
+      # DT_NEEDED on './libSDL-1.2.so.0', the symlink needs to be there
+      $prefix/lib/prey/libSDL-1.2.so.0:
+        $libdir/libSDL-1.2.so.0
+      $prefix/lib/prey/openal.so:
+        $libdir/libopenal.so.1
+      # The bundled implementation is some horrible shell script, and the
+      # one provided by gdp-runtime can open URLs on the host system from
+      # inside a Flatpak.
+      $prefix/lib/prey/openurl.sh: $assets/game-data-packager-runtime/gdp-openurl
+
+  prey-data:
+    version: "1.4.119"
+    langs:
+      - en
+      - de
+      - es
+      - fr
+      - it
+    description: |
+      This package contains the commercial data files for Prey.
+    license:
+      - license files
+    doc:
+      - readme files
+    install:
+      - dvd data
+      - linux assets
+
+  prey-pb-bin:
+    short_description: Prey PunkBuster binaries
+    description: |
+      This package contains the optional PunkBuster component of the
+      proprietary binary-only executables for Prey.
+    install_to: $prefix/lib/prey
+    architecture: i386
+    version: "1.4.119"
+    depends:
+      - prey-bin
+      - libc.so.6
+    install:
+      - pb binaries
+    license:
+      - pb license files
+
+files:
+  prey:
+    executable: true
+  prey.x86:
+    executable: true
+  preyded:
+    executable: true
+  preyded.x86:
+    executable: true
+
+  prey-installer-02192009.bin:
+    download: https://icculus.org/prey/downloads/prey-installer-02192009.bin
+    unpack:
+      format: zip
+      skip: 191392
+    provides:
+      - linux assets
+      - linux binaries
+      - license files
+      - readme files
+      - pb binaries
+      - pb license files
+
+  english.cfg:
+    install_as: base/default.cfg
+
+groups:
+  archives: |
+      45447932  f2d8ec21b5d082b516774f62a8bb6e97 prey-installer-02192009.bin
+
+  dvd data: |
+      310998499 4bff754ac14a4d9037b05b68189c0a78 base/pak000.pk4
+      302809611 84c9ba4c9004810d7809d319f88fc48f base/pak001.pk4
+      476183237 f224cf553d1d5d3c052588b231201951 base/pak002.pk4
+      307817095 e0616223c004d1168630eb72f0001f3d base/pak003.pk4
+      286719959 4bfc3535f9716884f0d2035669804611 base/pak004.pk4
+
+  linux assets: |
+      1689      23aed61d6a32af4a62bdd97e7131247a english.cfg
+      1697374   885d7117d55f2242cdba3b2e665842b7 base/game00.pk4
+      2722496   e60bd8170112a6546aeb24d14f0bc098 base/game01.pk4
+      5885875   4dc3de25f17507e84b946d67f328d574 base/game02.pk4
+      1683408   62b243839cbeabec70285617ddb824bc base/game03.pk4
+      13057     cc569f954663739ec7e07bb308472374 base/guis/assets/icculusdotorg.tga
+      8791      21ab0bd30159c1c925a1233600f7ea8d base/guis/credits.gui
+      32584     87354f936ff8ca382d1848ce72650e13 base/guis/mainmenu/mainmenu_creditcontent.guifragment
+      9251      a35540d7dcc94a7595c594eb344a2039 base/guis/mainmenu/mainmenu_credits.guifragment
+      235058    a7ab4b767f24d355bac5f03aa22f45d8 base/pak005.pk4
+      18855657  bb180f9df643de2a70fe233366dcb864 base/pak006.pk4
+      19746     8da7fc40a507fdecbb8ea290c49f04f6 base/pak020.pk4
+      6850847   a88e4eeb00634c9893e2ba06b195fd8f base/pak040.pk4
+      26404     dcba3bf42d7c6acb8b64f24b3e4f7038 prey.png
+
+  linux binaries: |
+      6538240   6190d9a7147859fad4f72b994388e9a1 base/gamex86.so
+      7704      7825077b28d9e85b2d20ff734620e48f libNvidiaVidMemTest.so
+      1342      05837d1f52e48c61ceebfd0b1442a366 prey
+      4007876   ba31c33c5a23df88f1c03626936f0387 prey.x86
+      1378      c9bfde8e7ffa68dd05bb6c05941b4c5f preyded
+      3838668   758566f4ef315937841a3176cf5a0389 preyded.x86
+
+  license files: |
+      11502     332ccd8740b8fea0e08ccf1db537515d prey_license.txt
+      13150     a018c4e4705a6e428a868f95dbf15e90 prey_license_de.txt
+      14292     c4f1bee858a6acac97eb7546c3a39d60 prey_license_es.txt
+      14765     e5883e9754a3bbb8534b71415386c79e prey_license_fr.txt
+      14393     429ea5cb5f8ca1615e55af4f23cfe546 prey_license_it.txt
+
+  readme files: |
+      702       8ce38cce32b1566067e56965c8e05b44 prey_readme.txt
+      508       1d68f85d2baaa7a951e8882e5d33f169 prey_readme_de.txt
+      804       766497a5728fdf11c2f45e6975f218c2 prey_readme_es.txt
+
+  pb binaries: |
+      29168     597d774c7389ea9ac1a5c2b8742ceb19 pb/pbag.so
+      1254724   dd4312374dfcfd4a23a07d5b953db7f6 pb/pbcl.so
+      2408548   05f6c4068f68056b29f16d14569ad66b pb/pbsv.so
+
+  pb license files: |
+      5525      678d5bc2dee0b37ac1f114e6e13781ce punkbuster_license.txt
+      6237      c1a78efc5e424e56aa36def6a439fefb punkbuster_license_de.txt
+      6081      05e5b8fac2fc856ab08b75f65ba71c2b punkbuster_license_es.txt
+      6469      10eb5e3f2b890c7708e3e842f76c07de punkbuster_license_fr.txt
+      5780      c635c3ccabe0ced2807f90fff8b42c18 punkbuster_license_it.txt
+
+
+sha1sums: |
+  300b72a613fa996b955b7f64c313067a0b0ddfb2 prey-installer-02192009.bin
+  19364663959b049f4d069df6457627826d48a870 english.cfg
+  3555f8c1ab93a7337bc6760bdd01ca67813c4311 base/game00.pk4
+  6aba27767ffd5adc021397f37fcbda57345cf39b base/game01.pk4
+  08e1c499d0fc136036d45a84753582f6f06a14f3 base/game02.pk4
+  87274d72f64606d0ce4eb292fc9eac925ff25686 base/game03.pk4
+  369f2061baf77c57750d9e286cf32abd89d83b26 base/guis/assets/icculusdotorg.tga
+  b3c282e2a4f266b7837cae1fc6aa83e5abea1f85 base/guis/credits.gui
+  61b416c95c793241d1dda2c168d2d3e1bb1a397b base/guis/mainmenu/mainmenu_creditcontent.guifragment
+  0b15258614f8cb5feca3e2e1e2af7cbd2a681b7e base/guis/mainmenu/mainmenu_credits.guifragment
+  1b71412eb34b49c5e78d502268a11364103078c0 base/pak000.pk4
+  c1951e0ab8370fa6bed33c1556ced810dccbf666 base/pak001.pk4
+  f47ca67e8a9803b3636d15b6cf74c4fe9284b2ab base/pak002.pk4
+  b6ec3f8843e3f0f8a215f42db180e10206699677 base/pak003.pk4
+  491a1fa9721e0bd253b68457e22e18b40a2689af base/pak004.pk4
+  bc3af29cec41a936615abfc516460d7d1eff5b67 base/pak005.pk4
+  922350d996c0e027558a5a5a3f75521adddaed87 base/pak006.pk4
+  b86b7aa127dd82ef691559074af746d381371b14 base/pak020.pk4
+  c89632a5e992f748fb6388f7091dd2611c8c4173 base/pak040.pk4
+  692aa2932ead4f49db605bc75871b92f9be02801 base/gamex86.so
+  2b07b2a65807f658dc0ac795da5278fba1c57211 pb/pbag.so
+  3ef08e452fb34d675fbc131dfac63e8291809fa0 pb/pbcl.so
+  c2e3f0c98b9cd72f46a420dda8b22ecf82467bfd pb/pbsv.so
+  210b282a7469749fe77bd7cfaa063cd29a2d72e4 libNvidiaVidMemTest.so
+  ec04936057a6a73692a10a2400e276755b64efd4 prey
+  24dc9b63ca6a6063c61a371f98f28c0ff9833293 prey.x86
+  df28b971a253b975817d41a95726aeb30ad96f2c preyded
+  01d97ca1fe25ff2a50a1814d867d2d5657551cb3 preyded.x86
+  45ae705037150dfb5085064c54ecf3cff029455d prey.png
+  58b68ddae0ea6ebd61fa0d5c4c97569cb0d98e79 prey_license.txt
+  16bbc3f5200f5016856ae855f46986010e640be7 prey_license_de.txt
+  308054e1b79ed1a351b5836873e22f49418cee96 prey_license_es.txt
+  d35062b41092faba7e930f5cb3cb171518b45e27 prey_license_fr.txt
+  ff85d7444e74ace37619986500014348a4134081 prey_license_it.txt
+  2e537543075c6558e14f9223c2a6f3c9d96422e5 prey_readme.txt
+  902b83597d5c5d777b3c19649bd855cecf31fe72 prey_readme_de.txt
+  437c21ade88465626d33a6acb76978de3b0ed827 prey_readme_es.txt
+  77b8f890968b98bc01186f43fdbb52bc2f2ef52d punkbuster_license.txt
+  ec8106105ff1489f43e961825da9918da8187c24 punkbuster_license_de.txt
+  d96fd240b6b7760b646d571e0bc69f1ef72d2a7c punkbuster_license_es.txt
+  9d653cac56ac999d8f69dd37da8df9946873b2be punkbuster_license_fr.txt
+  6ee547fccea4fc7f0cbe776d349124e34440c83e punkbuster_license_it.txt
+
+sha512sums: |
+  b3d06fc51afbb5dc88d7e0f9d5267cd9d171edf9d18c84c5f66c8172da74b357 prey-installer-02192009.bin
+  1bd8a206d76094c6dc11bf5e722cdeb40606b0442b40d0649b414521e5c799f6 english.cfg
+  0ade3bc689fc09ccb192b1b6f84c8f4310af1f0f11fe95259a8b27c9263d65f4 base/game00.pk4
+  7c57dbc187aea7f68634ca36788bf6777bbecb4dfd439f881d5af4e0de78cc7e base/game01.pk4
+  b030124688e7a2e54f7255474ab36f7baba9ce543e77c5df4e46d39415bab15a base/game02.pk4
+  2857f454152ab9752fb41bf1a528aac90badd1c48116868603356f1b64f3551a base/game03.pk4
+  5566221af73984fb0ebc80f3e21ae107f408d8d125c47dd8a29010651085dcb0 base/guis/assets/icculusdotorg.tga
+  a9ac103cabe71fdfbe7c342112c0f9017536b42bd086bed1f2fbd18486581d1a base/guis/credits.gui
+  db7c75f533c6534f4690a7a695080a99daac87f85ea65816192181af4ae5ee6e base/guis/mainmenu/mainmenu_creditcontent.guifragment
+  57a32e3363c1d9b9259ad25ffe6a5585e2ffaa3492ae5c5c0841621236559ab9 base/guis/mainmenu/mainmenu_credits.guifragment
+  8a144c16940566e24c713803cdf8d184084f651187fdeae5d32556e63fbc6bba base/pak000.pk4
+  03ca667995eb797020febdc92972520833462fea276c36ec82126a7d363be73a base/pak001.pk4
+  1693ca311f0c918552fee06602c3028690e152d407cf12f5890eabd0f73eedac base/pak002.pk4
+  c74c1237300dbffe4d97fdb4f4913bdaf5d0ff033c438ef9e2627249a6a8988a base/pak003.pk4
+  bacc73f7788a74cf1470713931ff73310007055423d273b8e48c85444ef61c00 base/pak004.pk4
+  e0e3028a27645c48ba4df56a1c7a4b25632c34636083964a89801a1a9247c4e7 base/pak005.pk4
+  62e24c83f65bf7bea645401b36b99d293cfe83452ac90421b3bdfa61f06390f4 base/pak006.pk4
+  42032ad815e9072ff2c96ea0d103108f5863174e1249a50995f88de9ae028f99 base/pak020.pk4
+  dd5dc9ed4f1c969aa7ef696f97113bf31e2699fa663c444487a019eb7d5f3041 base/pak040.pk4
+  51937da3d03525f98e1991c98cea3ab480dac9196a2c589e40c8963a2905f706 base/gamex86.so
+  f5c17fe9bd34395bdee3bfc0e012155a7736cc6ce7768861a6a3753964f6c6c7 pb/pbag.so
+  974cc0be468c6bf146fc2f2ef051838b35ce1834fb07b8a8419c9675017467ce pb/pbcl.so
+  6d743c007271374cbd559d67d9f28f7448188b65107c94abe3f1534b3afcf493 pb/pbsv.so
+  435c0522293705ecef2408e4636422dd34a4ac409556cda9c536009cb478a344 libNvidiaVidMemTest.so
+  af13982b6645a23dc60fad1dbeb21645f7deb745bd8eae59057c0440bd988f05 prey
+  ece4e5ef11e4db100f50e9e61d42891d2087a322a9b2430a5c771fd145f96068 prey.x86
+  b39791448b075287515c54654a6f344e305db21e6d7ae5d0c5a14d87a26e33a7 preyded
+  88017c868b9a40ae34a63509ec5dfaceaa3d7dc43ad862b2997e79a4c4763114 preyded.x86
+  2d8c05e17f6eaaf89b428b072533fec748001875fdcf5e552cac2e81c41a5fea prey.png
+  301dadba2f9cce26b9ffe591c523232211271cc34506759d5f563274a7136c76 prey_license.txt
+  7b25654d16012fab2224e1633031850611eddf2bde618774636356ea02f4e482 prey_license_de.txt
+  81e4b5053f5da328de4648d75b217c21166aecbbd062b71dca38a2539d8e87ec prey_license_es.txt
+  47a370fec74643d6c1082e98fdfedad8c8fe388745035b70aceac9334805a398 prey_license_fr.txt
+  49a6e54233fc2f2472b1029faf0adad46761bf8ab969876f6033ab4be7603cc1 prey_license_it.txt
+  7e5a1b7c0c3adb27f4da038b4be1cdd0096d5b3c247496684c77eb7ef0451cd7 prey_readme.txt
+  e16a0e69e7bd44a334c51e90568b46f0d1821fdcd8c89ee3f0a5de25c1a1019d prey_readme_de.txt
+  a42071e9345cf8d1c4d340198252de10d6dc0273e635cce853d54882de3ee34f prey_readme_es.txt
+  61f207e22334f352376c22ff1ee2e524c647de3516e1c1812382ef39fbb5c48a punkbuster_license.txt
+  99005398901f09eb28f5c05364d522b701f8f3c022eecc7de6d34a11b9d0976f punkbuster_license_de.txt
+  e1816664625c0261b39c94518c3bbfd7463920dcdd1bd8cf4d5fe8800a846928 punkbuster_license_es.txt
+  a61ef59688ceb356074d78cd54612d2efd04979d78f04cc753a5f3944186107a punkbuster_license_fr.txt
+  0a37732215f48d2bfe06a224e3a9714d49f43b5c49da80718d5d3379a6b0cb59 punkbuster_license_it.txt
+
+...

@@ -3,7 +3,7 @@
 
 project(
   'game-data-packager',
-  version : '80',
+  version : '81',
   meson_version : '>= 0.61.0',
   default_options : [
     'warning_level=3',
@@ -207,6 +207,7 @@ foreach game : [
   'mohaa',
   'mohaa-breakthrough',
   'mohaa-spearhead',
+  'prey',
   'railroad-tycoon2',
   'rune',
   'sc3bat',
@@ -250,6 +251,7 @@ foreach exe : [
   'openjk_sp',
   'openjkded',
   'openjo_sp',
+  'prey',
   'quake',
   'quake-server',
   'quake2',

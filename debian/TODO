@@ -26,7 +26,6 @@ myth II: soulblighter (modern installer & updates: https://projectmagma.net/down
 neverwinter nights (https://doc.ubuntu-fr.org/neverwinter_nights)
 no gravity (https://wiki.debian.org/Games/Suggested#No_Gravity)
 postal (Loki version is statically linked with an old SDL - a new native SDL2 based Linux version is available for free on Steam)
-prey (idtech4 based game - https://icculus.org/prey/ ; need to find a way to unpack this mojosetup elf file)
 racer
 shogo: mobile armor division (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)
 sin (binary encrypted on cd, need a provided util based on GTK1.2 to decrypt, after validating cdkey)

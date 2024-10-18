@@ -23,6 +23,7 @@ usr/share/games/game-data-packager-runtime/launch-openjk.json
 usr/share/games/game-data-packager-runtime/launch-openjk_sp.json
 usr/share/games/game-data-packager-runtime/launch-openjkded.json
 usr/share/games/game-data-packager-runtime/launch-openjo_sp.json
+usr/share/games/game-data-packager-runtime/launch-prey.json
 usr/share/games/game-data-packager-runtime/launch-railroad-tycoon2.json
 usr/share/games/game-data-packager-runtime/launch-rune.json
 usr/share/games/game-data-packager-runtime/launch-serious-sam-tfe.json
@@ -48,6 +49,7 @@ usr/share/games/game-data-packager-runtime/kohan.desktop
 usr/share/games/game-data-packager-runtime/mohaa.desktop
 usr/share/games/game-data-packager-runtime/mohaa-breakthrough.desktop
 usr/share/games/game-data-packager-runtime/mohaa-spearhead.desktop
+usr/share/games/game-data-packager-runtime/prey.desktop
 usr/share/games/game-data-packager-runtime/railroad-tycoon2.desktop
 usr/share/games/game-data-packager-runtime/rune.desktop
 usr/share/games/game-data-packager-runtime/sc3bat.desktop
