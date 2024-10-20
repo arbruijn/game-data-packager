@@ -12,7 +12,7 @@ import os
 import stat
 import subprocess
 from collections.abc import (Iterable)
-from typing import (TYPE_CHECKING)
+from typing import (List, IO, TYPE_CHECKING)
 
 try:
     from debian.deb822 import Deb822
@@ -572,15 +572,77 @@ class DebPackaging(PackagingSystem):
 
         return False
 
-    def get_libdir(self, arch: str) -> str:
-        dpkg_multiarch = {
-            'amd64': 'x86_64-linux-gnu',
-            'armel': 'arm-linux-gnueabi',
-            'armhf': 'arm-linux-gnueabihf',
-            'arm64': 'aarch64-linux-gnu',
-            'i386': 'i386-linux-gnu',
-        }.get(self.get_architecture(arch))
-        return '/'.join((self.PREFIX, 'lib', dpkg_multiarch))
+    def _parse_table_file(self, fd: IO[str]) -> Iterable[List[str]]:
+        for line in fd:
+            line = line.rstrip()
+            if not line or line.startswith("#"):
+                continue
+            yield line.split()
+
+    def _load_dpkg_tables(
+        self,
+        path: str = '/usr/share/dpkg'
+    ) -> tuple[dict, dict, dict]:
+        cputable_path = os.path.join(path, 'cputable')
+        ostable_path = os.path.join(path, 'ostable')
+        tupletable_path = os.path.join(path, 'tupletable')
+
+        assert os.path.exists(cputable_path)
+        assert os.path.exists(ostable_path)
+        assert os.path.exists(tupletable_path)
+
+        cpu_fd = open(cputable_path, encoding='utf-8')
+        os_fd = open(ostable_path, encoding='utf-8')
+        tuple_fd = open(tupletable_path, encoding='utf-8')
+
+        cputable = {}
+        for row in self._parse_table_file(cpu_fd):
+            cputable[row[0]] = tuple(row[1:])
+        cpu_fd.close()
+
+        ostable = {}
+        for row in self._parse_table_file(os_fd):
+            ostable[row[0]] = tuple(row[1:])
+        os_fd.close()
+
+        cpu_list = list(cputable.keys())
+        archtable = {}
+        for row in self._parse_table_file(tuple_fd):
+            dpkg_tuple = row[0]
+            dpkg_arch = row[1]
+            if '<cpu>' in dpkg_tuple:
+                for cpu_name in cpu_list:
+                    debtuple_cpu = dpkg_tuple.replace('<cpu>', cpu_name)
+                    dpkg_arch_cpu = dpkg_arch.replace('<cpu>', cpu_name)
+                    archtable[dpkg_arch_cpu] = debtuple_cpu.split('-', 3)
+            else:
+                archtable[dpkg_arch] = dpkg_tuple.split('-', 3)
+        tuple_fd.close()
+
+        return (cputable, ostable, archtable)
+
+    def _dpkg_arch_to_multiarch(self, arch: str) -> str:
+        cputable, ostable, archtable = self._load_dpkg_tables()
+
+        debtuple = archtable[arch]
+        abi = debtuple[0]
+        libc = debtuple[1]
+        os = debtuple[2]
+        cpu = debtuple[3]
+
+        assert cpu in cputable
+        assert f'{abi}-{libc}-{os}' in ostable
+        gnutriplet = '-'.join((
+                             cputable[cpu][0],
+                             ostable[f'{abi}-{libc}-{os}'][0]
+                         ))
+        return gnutriplet.replace('i686', 'i386')
+
+    def get_libdir(self, package_arch: str) -> str:
+        multiarch = self._dpkg_arch_to_multiarch(
+                        self.get_architecture(package_arch)
+                    )
+        return f'/usr/lib/{multiarch}'
 
 
 def get_packaging_system(

@@ -82,10 +82,7 @@ class Doom3Task(PackagingTask):
         # Build & install the mod lib
         packaging = get_native_packaging_system()
         assets_dir = packaging.substitute(package.install_to, package.name)
-        lib_dir = packaging.substitute(
-            '$libdir', package.name,
-            libdir=packaging.get_libdir(package.architecture)
-        )
+        lib_dir = packaging.get_libdir(package.architecture)
         install_all_dir = os.path.join(destdir, assets_dir[1:], libname)
         install_arch_dir = os.path.join(destdir, lib_dir[1:], 'dhewm3')
         unpackdir = os.path.join(
