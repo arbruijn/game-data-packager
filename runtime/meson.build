@@ -65,6 +65,7 @@ install_data(
   'confirm-binary-only.txt',
   'missing-data.txt',
   'quakeX.missing-data.txt',
+  'rbdoom3bfg.missing-data.txt',
   install_dir : runtimedir,
 )
 

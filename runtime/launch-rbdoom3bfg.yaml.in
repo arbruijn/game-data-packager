@@ -1,0 +1,10 @@
+---
+required_files:
+  - base/_common.resources
+  - base/_sound_pc.resources
+  - base/maps/mars_city1.resources
+  - base/video/intro/introloop.bik
+base_directories:
+  - $assets/doom3bfg
+  - ~/.local/share/rbdoom3bfg
+argv: ["$bindir/rbdoom3bfg"]

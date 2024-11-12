@@ -261,6 +261,7 @@ foreach exe : [
   'quake4',
   'quake4-dedicated',
   'railroad-tycoon2',
+  'rbdoom3bfg',
   'rune',
   'sc3bat',
   'sc3u',
