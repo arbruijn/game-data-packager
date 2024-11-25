@@ -1,0 +1,77 @@
+---
+longname: Thimbleweed Park
+copyright: "\u00a9 2017 Terrible Toybox"
+engine: scummvm (>= 2.9.0)
+plugin: scummvm_common
+gameid: 'twp'
+wiki: Thimbleweed_Park
+wikipedia: https://en.wikipedia.org/wiki/Thimbleweed_Park
+gog:
+  url: "thimbleweed_park"
+compression: false
+
+packages:
+  thimbleweed-park-data:
+    langs: [en,de,es,fr,it,ru]
+    install:
+      - ThimbleweedPark.ggpack1
+      - ThimbleweedPark.ggpack2
+    optional:
+      - ThimbleweedPark.ggpack3
+
+files:
+  setup_thimbleweed_park_1.0.958_(19287).exe:
+    unpack:
+      format: innoextract
+    provides:
+      - ThimbleweedPark.ggpack1
+      - ThimbleweedPark.ggpack2
+
+  setup_ransome_unbeeped_1.0.958_(19287).exe:
+    unpack:
+      format: innoextract
+    provides:
+      - ThimbleweedPark.ggpack3
+
+  thimbleweed_park_en_1_0_958_19330.sh:
+    unpack:
+      format: zip
+    provides:
+      - ThimbleweedPark.ggpack1
+      - ThimbleweedPark.ggpack2
+
+  thimbleweed_park_ransome_unbeeped_en_1_0_957_18970.sh:
+    unpack:
+      format: zip
+    provides:
+      - ThimbleweedPark.ggpack3
+
+groups:
+  default: |
+      502661439 b36fc5f41d44c6193baf467ca582755a ThimbleweedPark.ggpack1
+      453114000 255583eea342aa43061bfe2a47414ebd ThimbleweedPark.ggpack2
+      69935773  e7abb4b7716846e14ab36562583529f0 ThimbleweedPark.ggpack3
+      75697976  1ec309254c175de59824cf66f8ddde6e setup_ransome_unbeeped_1.0.958_(19287).exe
+      985728456 55c4b85189333626fc9090a5c0aff2e0 setup_thimbleweed_park_1.0.958_(19287).exe
+      960150077 2803fd41a66c1163f02b61bb6ff286ab thimbleweed_park_en_1_0_958_19330.sh
+      70822692  575d861569991bd75ccba11fdd4873ac thimbleweed_park_ransome_unbeeped_en_1_0_957_18970.sh
+
+sha1sums: |
+  d1bb0269e5f755c41eb9728d07b3ea4a2a431f9b ThimbleweedPark.ggpack1
+  3504a3e8c66fdc2907569c9fd5eee8898cfc4bb9 ThimbleweedPark.ggpack2
+  2e853f75eabfba53918d3af831a83eebe89394e5 ThimbleweedPark.ggpack3
+  98324790876725303376e24986f70776935a1f7d setup_ransome_unbeeped_1.0.958_(19287).exe
+  db951dd1c65531725d679c40eab9b9ba9b556e27 setup_thimbleweed_park_1.0.958_(19287).exe
+  797b62ca7dcb725724b55e72fbb9c6651e67822b thimbleweed_park_en_1_0_958_19330.sh
+  78a75e8bdac20b214bd602521c7fd1bb421ec208 thimbleweed_park_ransome_unbeeped_en_1_0_957_18970.sh
+
+sha256sums: |
+  a6fb27f14ae1a8b80fbd4a92e4aff11a40df2c81079c8cc77b1e6b0f4f00b5e8 ThimbleweedPark.ggpack1
+  734c15005c3bc93e2869f250fcc6517990cfcc46ef4c4a4eb4d48fff329d30c3 ThimbleweedPark.ggpack2
+  c507572af6868ae44e1b29aa3da1b179d8e91fd7477d62ac01f62ab3083a519c ThimbleweedPark.ggpack3
+  4bacace1fdb0cf81dc8b1b5556cc694a864c67323c794c6bf86cdf111f84d285 setup_ransome_unbeeped_1.0.958_(19287).exe
+  bde9483719ca17ad6a8d874bc2fd05cd64ba755105bd9a87c90bf2378bf7b4d3 setup_thimbleweed_park_1.0.958_(19287).exe
+  675f1db827d7788abc05146650fa07c22612cef60de1400e81692672de302290 thimbleweed_park_en_1_0_958_19330.sh
+  1667893c209475c3df44e8a5a8a4b37fe269d5c6c3240bc8b7a97e85c7a1d4b1 thimbleweed_park_ransome_unbeeped_en_1_0_957_18970.sh
+
+...

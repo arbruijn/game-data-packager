@@ -2,6 +2,7 @@ game-data-packager (81) UNRELEASED; urgency=medium
 
   * New games:
     - Prey (2006)
+    - Thimbleweed Park
   * Bug fixes:
     - civctp: fix Categories and Keywords in desktop file
   * Launcher:

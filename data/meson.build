@@ -255,6 +255,7 @@ supported_games = [
   'teenagent',
   'tentacle',
   'theme-hospital',
+  'thimbleweed-park',
   'toltecs',
   'tombraider1',
   'tony',
