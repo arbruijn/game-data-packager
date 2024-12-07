@@ -218,6 +218,7 @@ supported_games = [
   'seastalker',
   'serious-sam-tfe',
   'serious-sam-tse',
+  'settlers2',
   'sfinx',
   'shadow-warrior',
   'shardlight',
