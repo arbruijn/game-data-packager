@@ -1,15 +1,20 @@
 game-data-packager (81) UNRELEASED; urgency=medium
 
   * New games:
-    - Prey (2006)
-    - Thimbleweed Park
+    - Prey (2006) [Sébastien Noel]
+    - The Settlers II [adetiste]
+    - Thimbleweed Park [Sébastien Noel]
   * Bug fixes:
-    - civctp: fix Categories and Keywords in desktop file
+    - civctp: fix Categories and Keywords in desktop file [Sébastien Noel]
   * Launcher:
-    - add support for the MOHAA dedicated server
-    - add support for RBDOOM-3-BFG
+    - add support for the MOHAA dedicated server [Sébastien Noel]
+    - add support for RBDOOM-3-BFG [Sébastien Noel]
+  * Debian packaging:
+    - d/salsa-ci.yml:
+      + Update to the salsa-ci-team's current recommendation [smcv]
+      + Disable piuparts, not reliable for contrib packages [Sébastien Noel]
 
- -- Sébastien Noel <sebastien@twolife.be>  Thu, 17 Oct 2024 14:36:25 +0200
+ -- Simon McVittie <smcv@debian.org>  Sun, 15 Dec 2024 12:01:22 +0000
 
 game-data-packager (80) unstable; urgency=medium
 
