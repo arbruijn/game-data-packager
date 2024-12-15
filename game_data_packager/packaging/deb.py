@@ -621,7 +621,8 @@ class DebPackaging(PackagingSystem):
                 for cpu_name in cpu_list:
                     debtuple_cpu = dpkg_tuple.replace('<cpu>', cpu_name)
                     dpkg_arch_cpu = dpkg_arch.replace('<cpu>', cpu_name)
-                    archtable[dpkg_arch_cpu] = debtuple_cpu.split('-', 3)
+                    if dpkg_arch_cpu not in archtable:
+                        archtable[dpkg_arch_cpu] = debtuple_cpu.split('-', 3)
             else:
                 archtable[dpkg_arch] = dpkg_tuple.split('-', 3)
         tuple_fd.close()
