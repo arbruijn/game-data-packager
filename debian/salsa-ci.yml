@@ -1,10 +1,10 @@
+---
 # Copyright 2018-2023 Collabora Ltd.
 # Copyright 2023 Simon McVittie
 # SPDX-License-Identifier: FSFAP
 
 include:
-  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/salsa-ci.yml
-  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/pipeline-jobs.yml
+  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/recipes/debian.yml
 
 variables:
   SALSA_CI_COMPONENTS: "main contrib non-free"
