@@ -582,7 +582,14 @@ class DebPackaging(PackagingSystem):
     def _load_dpkg_tables(
         self,
         path: str = '/usr/share/dpkg'
-    ) -> tuple[dict, dict, dict]:
+    ) -> tuple[
+        # Debian name: (GNU name, config.guess regex, bits, endian)
+        dict[str, tuple[str, str, str, str]],
+        # Debian name: (GNU name, config.guess regex)
+        dict[str, tuple[str, str]],
+        # Debian architecture: (ABI, libc, kernel, CPU)
+        dict[str, tuple[str, str, str, str]],
+    ]:
         cputable_path = os.path.join(path, 'cputable')
         ostable_path = os.path.join(path, 'ostable')
         tupletable_path = os.path.join(path, 'tupletable')
