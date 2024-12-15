@@ -22,6 +22,48 @@ class DebTestCase(unittest.TestCase):
     def setUp(self) -> None:
         pass
 
+    def test_multiarch(self) -> None:
+        archs = [
+            ('amd64', 'x86_64-linux-gnu'),
+            ('arm64', 'aarch64-linux-gnu'),
+            ('armel', 'arm-linux-gnueabi'),
+            ('armhf', 'arm-linux-gnueabihf'),
+            ('i386', 'i386-linux-gnu'),
+            ('mips64el', 'mips64el-linux-gnuabi64'),
+            ('ppc64el', 'powerpc64le-linux-gnu'),
+            ('riscv64', 'riscv64-linux-gnu'),
+            ('s390x', 's390x-linux-gnu'),
+            ('alpha', 'alpha-linux-gnu'),
+            ('hppa', 'hppa-linux-gnu'),
+            ('hurd-amd64', 'x86_64-gnu'),
+            ('hurd-i386', 'i386-gnu'),
+            ('loong64', 'loongarch64-linux-gnu'),
+            ('m68k', 'm68k-linux-gnu'),
+            ('powerpc', 'powerpc-linux-gnu'),
+            ('ppc64', 'powerpc64-linux-gnu'),
+            ('sh4', 'sh4-linux-gnu'),
+            ('sparc64', 'sparc64-linux-gnu'),
+            ('x32', 'x86_64-linux-gnux32'),
+        ]
+
+        for role in 'BUILD', 'HOST', 'TARGET':
+            if (
+                f'DEB_{role}_ARCH' in os.environ
+                and f'DEB_{role}_MULTIARCH' in os.environ
+            ):
+                archs.append((
+                    os.environ[f'DEB_{role}_ARCH'],
+                    os.environ[f'DEB_{role}_MULTIARCH'],
+                ))
+
+        for arch, expected in archs:
+            dp = DebPackaging(arch)
+            self.assertEqual(
+                dp.get_libdir(arch),
+                f'/usr/lib/{expected}',
+                f'expected {arch} -> {expected}',
+            )
+
     def test_rename_package(self) -> None:
         dp = DebPackaging()
 
