@@ -1,0 +1,1770 @@
+---
+longname: Postal 1
+franchise: Postal
+copyright: "\u00a9 1997 Running with Scissors"
+wikipedia: https://en.wikipedia.org/wiki/Postal_(video_game)
+gog:
+  url: "postal_classic_and_uncut"
+steam:
+  id: 232770
+  path:
+  - "common/POSTAL1"
+
+# https://runningwithscissors.com/the-original-postal-has-been-made-open-source/
+# https://github.com/classiccoding/postal-1-open-source/
+
+packages:
+  postal1-data:
+    doc:
+      - POSTAL1 - documentation
+    install:
+      - POSTAL1 - assets
+      - POSTAL.INI
+      - res/credits.txt
+      - res/game/22050_16.sak
+      - res/levels/postal_plus_realms.ini
+
+    optional:
+      - POSTAL1 - optional assets
+
+files: 
+  POSTAL.INI:
+    alternatives:
+      - POSTAL.INI?gog
+      - POSTAL.INI?steam
+
+  res/credits.txt:
+    alternatives:
+      - res/credits.txt?gog
+      - res/credits.txt?steam
+
+  res/game/22050_16.sak:
+    alternatives:
+      - res/game/22050_16.sak?gog
+      - res/game/22050_16.sak?steam
+
+  res/levels/postal_plus_realms.ini:
+    alternatives:
+      - res/levels/postal_plus_realms.ini?gog
+      - res/levels/postal_plus_realms.ini?steam
+
+  gog_postal_classic_and_uncut_2.1.0.3.sh:
+    unpack:
+      format: zip
+    provides:
+      - POSTAL1 - assets
+      - POSTAL1 - gog assets
+
+groups:
+  POSTAL1 - misc:
+    group_members: |
+      147551738 6b8316bd38d1deb1ca589ffc605a7ec5 gog_postal_classic_and_uncut_2.1.0.3.sh
+
+  POSTAL1 - gog assets:
+    group_members: |
+      2584      9e2a3f5e3ffe675a80cbfafbab646f06 POSTAL.INI?gog
+      4429      c60993ded7939ac6518988e3e97c604b res/credits.txt?gog
+      85256934  e4615dea236b27c7d9c897ea7d1c7d7e res/game/22050_16.sak?gog
+      24379     9b0431650083d4ab74d97d06bc75081a res/levels/postal_plus_realms.ini?gog
+
+  POSTAL1 - steam assets:
+    group_members: |
+      3266      96f73b9dd6b1bb8139a7d18ff3cb728f POSTAL.INI?steam
+      4815      4b9134f26167f9b7ac953eadbae10a28 res/credits.txt?steam
+      106090492 0134d1b48b44305223d33b734028d20a res/game/22050_16.sak?steam
+      25250     cd430e34569190e0b3ff666a8af5c86e res/levels/postal_plus_realms.ini?steam
+
+  POSTAL1 - assets:
+    group_members: |
+      308278    bcc2c6a605dd57ffe618f1b296e1f4b5 res/cutscene/abstract.bmp
+      65817     7de73e39dd0f9381dd8a1c87a3373550 res/cutscene/abstract.mlp
+      308278    b4ad2306d4372194f8723e9827f9b22b res/cutscene/baboon.bmp
+      65817     a6d5d1a5d3ff0aa03b79493206360f9e res/cutscene/baboon.mlp
+      308278    0db47e79ec8542337ff23e41f14fb9ba res/cutscene/bluehead.bmp
+      65817     260ef93bf1a08963a8e8a5da943f0734 res/cutscene/bluehead.mlp
+      308278    7767e2f058928ed42a1c619213b845c9 res/cutscene/corridor.bmp
+      65817     e14483a897ca8ac076e1c52856d45818 res/cutscene/corridor.mlp
+      308278    fd8a63002ebf346abcd390c2e10f89e5 res/cutscene/dblood.bmp
+      65817     eaabe3cf203913c0aa40d7c5ce894045 res/cutscene/dblood.mlp
+      308278    68189d3cbc06b6e062aaf965d483f1d3 res/cutscene/dholo.bmp
+      65817     0de8e8b046ab70139a0737cf87f24105 res/cutscene/dholo.mlp
+      308278    01e293369c629ff1d07cb063ed2dae55 res/cutscene/dredeye.bmp
+      65817     e295ca90b324b0431cb50c6296a210b1 res/cutscene/dredeye.mlp
+      308278    efc4b11ccad0e2db18f65554e8b97794 res/cutscene/fdoor.bmp
+      65817     f0a64c5b57d5967332b9bdce40738404 res/cutscene/fdoor.mlp
+      308278    993f3dd581ffbb1fc09da3cff9681400 res/cutscene/flash.bmp
+      65817     b16141633197dcae4f0b4e1be490325c res/cutscene/flash.mlp
+      308278    a721cd5f6e420f491b81acaf5f4da785 res/cutscene/forest.bmp
+      65817     2d9633701d8dd4c99409d228a17b1881 res/cutscene/forest.mlp
+      308278    fb6bc4529de3d178d840f0f9be4f5812 res/cutscene/glassguy.bmp
+      65817     0877a00bfaf7640e1b7101c5e937acf2 res/cutscene/glassguy.mlp
+      308278    847583df02ac6f34b8ee4bd487f1d9f5 res/cutscene/guy.bmp
+      65817     9900a89453ddc7cecadf1a20630e48d4 res/cutscene/guy.mlp
+      308278    ff05c703698559d996f726425c49311d res/cutscene/hellbrth.bmp
+      65817     c0789f01fb69573f01a1b1d790ba503e res/cutscene/hellbrth.mlp
+      308278    811fd90b31db5cebaa22734086bc8ca0 res/cutscene/jacketbg.bmp
+      65817     4fb3d95f24832063d01caa08a6863e63 res/cutscene/jacketbg.mlp
+      308278    37e095b8afb5b2e3bd663ad4a66a498e res/cutscene/maskfire.bmp
+      65817     327cbf1bc77b0bea3ac82e48e1385fa5 res/cutscene/maskfire.mlp
+      308278    69407ab26db08954c1320caf88b5c3de res/cutscene/monster.bmp
+      65817     1bcb8be71b35c97cd16e978a5f26a263 res/cutscene/monster.mlp
+      308278    b0579bbe902a64bc9e76566d1b872427 res/cutscene/pit.bmp
+      65817     a65b3fc0aa77a1b35cbe80fdba34ebc6 res/cutscene/pit.mlp
+      308278    aef754edda2adfbe997c0f6a027540a0 res/cutscene/real2.bmp
+      65817     8caebb6370a926e7c933ad26205c93da res/cutscene/real2.mlp
+      308278    32d4615bdc2891eaebf3a16bf167d645 res/cutscene/red2.bmp
+      65817     537fa24bde66be8c57d932bd84584e04 res/cutscene/red2.mlp
+      705       8b1c521aff84c1c31fb8620b92abfdf6 res/cutscene/script.txt
+      308278    61d048da6fb80728e132cc684ccaeb78 res/cutscene/texbeast.bmp
+      65817     cfb1b32d7f4dcc38fd8901955bf7bead res/cutscene/texbeast.mlp
+      308278    445ad2ad5eecd50bd7a0b64df4d100b8 res/cutscene/texteeth.bmp
+      65817     e3f25f1c013a2edd5fe92fc353ebd57d res/cutscene/texteeth.mlp
+      308278    434c7c55786edd6085407925099fa7d7 res/cutscene/torture2.bmp
+      65817     13c4a6bf1c82874ae25fe117c53f69df res/cutscene/torture2.mlp
+      308278    a46a1cb812929086d59dab02cf75e4f7 res/cutscene/tossle.bmp
+      65817     9cc5e25fd04622249d96ddefb046d93e res/cutscene/tossle.mlp
+      308278    eb77acd09b0d713979876eb61956a840 res/cutscene/ttlmorex.bmp
+      65817     11578bc41668f8b2242bb16864a8361e res/cutscene/ttlmorex.mlp
+      308278    e3cbad634390289d49c276ff0ebf4102 res/cutscene/war.bmp
+      65817     0710e23455fe90a6ac6fa59a29d8fca8 res/cutscene/war.mlp
+      18474     1d4369e8c4d559d9124cae329037fdd6 res/demos/default0.dmo
+      18739     5c870d2dac02f28647269b312d15dbc1 res/demos/default1.dmo
+      16541     7363c42166e6c8588db5de8630fcecff res/demos/default2.dmo
+      2175      6b3a3150e9a86e40aeda4059e13176d8 res/demos/default3.dmo
+      16823     8b91f53641a9cac4e6c326583b9b6435 res/editor/attribs.gui
+      785       bdf5fc31e36479ce1d6f38da240452e8 res/editor/ball.gui
+      1779      afea645da6991960b5d7f419bde7d1c9 res/editor/band.gui
+      4601      281c31d448d3693461318b7c8c59ca77 res/editor/barrel.gui
+      1649      33294fed04da7a96afd12a4bd35b5884 res/editor/bouy.gui
+      733       4edd61590f42b534668a7bc7475c5abd res/editor/bouy_pop.gui
+      522       d1c29803582b37f0cfbae2b7f73727ca res/editor/bouy_rs.gui
+      759       27231388f56c30cf32518af8111f9c93 res/editor/camera.gui
+      1088      8741411611d455fdd9e7ff9a323428af res/editor/cameras.gui
+      3591      8b13772cf19750e455e773ff20ec9919 res/editor/clock.gui
+      1334      c955e374f3507f46d171f36dae2b1b60 res/editor/cursbase.bmp
+      1334      501117e9aec00ff6cc530f519fb34476 res/editor/curstip.bmp
+      527       ccb6b2c9bcb8693d5bd12a2491511139 res/editor/demon.gui
+      7910      6de0919f6c4efdfd76c81bc9a771c241 res/editor/dispense.gui
+      1334      1c985a300e4b3fdde6f157b41fa32544 res/editor/down.bmp
+      1533      dec81c7dff43b3d6ddabcf41228359ab res/editor/editanim.gui
+      283       268057230e54afcf59541f8837b81b25 res/editor/editdude.gui
+      7697      7b3cc135ef8feed0fcb407b926c8a732 res/editor/edithood.gui
+      10281     7aedd0881832001ac3b7683f0a232564 res/editor/editor.txt
+      40236     f4dc5cca6b70bd8132604a500a51cd5b res/editor/editpile.gui
+      1088      cad929c092042b34b5afe185c9900ec9 res/editor/flag.gui
+      694       3f6f195eea983f4ef5c4bbc53a07528a res/editor/flagbase.gui
+      1542      0e6fb909b23724d820ac699735f1d84a res/editor/grenader.gui
+      582       90ce6f25488ffcf6351ed1980b398afd res/editor/guis.gui
+      728       3d57949e4aa28c68c85c4c8b9f352569 res/editor/info.gui
+      2373      791c8dae3988ee3fb1662c0d25097799 res/editor/item3d.gui
+      908       0e2aa52fabd2bb4f0b691edfaa222e79 res/editor/ladder.gui
+      1058      defaf4a6f3bfe027cdca86f5367fa531 res/editor/layers.gui
+      274       0a0208d102f5db1d0dbfc8a96f144470 res/editor/map.gui
+      1959      2319a301b16f03949d4d21be43199d34 res/editor/mine.gui
+      926       6be5eb642b647e4c815af8a32890069d res/editor/navnets.gui
+      721       40f10263d1b5f3b4a5578c4e7c008ec3 res/editor/network.gui
+      13068     f228f5fb68b8b31be938d9521c4e0864 res/editor/person.gui
+      1067      e4680c84cbd84ba2bd9963ec31398f25 res/editor/pickobj.gui
+      1550      1adb2e67202e84f4ae5e80a2750e3ba5 res/editor/powerup.gui
+      3453      f5293df2eaed47ad5b103a5ea1e89f0b res/editor/realm.gui
+      837       367cfe212f6f2c1446c35a2509550231 res/editor/realmbar.gui
+      1380      4a3dcd2687fea26f7f69ef6765a7e332 res/editor/rktman.gui
+      3156      f6d86a40512209fe6bb9b505082aa9e2 res/editor/sentry.gui
+      4718      2857e5d6d48e8137f8bbf38bde39ec12 res/editor/sndrelay.gui
+      24102     8f79413531044934d6dc2395e93f60be res/editor/sound.gui
+      1161      95265a9e79b74cc44707778133695df5 res/editor/stats.gui
+      2372      f5303f06f07cc4900a1e45b2561652e1 res/editor/texedit.gui
+      512       bf619eac0cdf3f68d496ea9344137e8b res/editor/tmprealm.rgn
+      1334      1ccf7f8b531adfaba52a51ea9965a954 res/editor/up.bmp
+      401       debdbbfab09756fd08db29d05878fa44 res/editor/warp.gui
+      58648     b28c52571a5a1fe65a7e68996fdc4d9b res/fonts/_smash.fnt
+      73533     8503f0588ab2b937533929a21a267125 res/fonts/smash.fnt
+      12659     e1b0d60913e9a12cf857c954c9fb59d4 res/fonts/smsmash.fnt
+      36238     cbc35750472fcb4735a59986cc702147 res/fonts/system1.fnt
+      9538213   7c56cae28eaaac2e98b9f16a0e9d37f4 res/game/game.sak
+      7009176   b3c478392c79142be5e276f67ce43def res/hoods/afb.sak
+      4915919   7535060abc74b3a2c4bc5a20cd965c6b res/hoods/bridge.sak
+      3832399   455716fd36d973ad303c8bb50ec38506 res/hoods/chafb.sak
+      3546930   ccc35b0356f642ba40c64c002980544d res/hoods/chbridge.sak
+      3708007   e5834e4003d8e8ae0acd2e66ef620ac1 res/hoods/consite.sak
+      3855594   e16f3767f4180f02429063419935e9f6 res/hoods/equake.sak
+      2644899   04f1a207973e8ac286e11bb67f3a5822 res/hoods/ezmart.sak
+      4025027   6aa031c849a83a0ed050449b52f2b6d3 res/hoods/farm.sak
+      3946361   085d2db5080e642b9402335eb4173ef8 res/hoods/ghetto.sak
+      4454409   df3d5737be810b74386b60b3c47c2e94 res/hoods/homer.sak
+      1832419   14749df94ab44c1993b72a67a104ad96 res/hoods/hovel.sak
+      5826982   56ce6a1b5f808fde39ebe01a0d41f72a res/hoods/indust.sak
+      4923869   ceb57a1b2a15056df248b62a9fec6445 res/hoods/mine.sak
+      3119891   4b9a916a666244fc4dd89cae9a068dec res/hoods/model.sak
+      4386853   2014d84caa4f741b3432b0afb7e0dcc2 res/hoods/newcity.sak
+      9039511   9870ece4703794aa1757ad12d8d30044 res/hoods/parade.sak
+      7144586   75c866bfb4e985de5cff77e9a4fafbb1 res/hoods/park.sak
+      4820150   cec7b606449ac313fee484b6483d37ca res/hoods/resort.sak
+      6328633   edb9c9d35d13efe3bb3b4f93ac7aedb4 res/hoods/salvage.sak
+      2362766   d2215ee972bfe0fa51758c2eb2b9e297 res/hoods/school.sak
+      3006809   b841e3c55437f99410b37e55a5964a15 res/hoods/shanty.sak
+      4423479   a4d066bffcbaf9997bc254423bad5229 res/hoods/skirts.sak
+      4421139   a30bca56dfcd63f6f4ac30e27169aee9 res/hoods/trailer.sak
+      5728901   cd8f2ed2f87d9aecd97411ad8c48c5b5 res/hoods/train.sak
+      5226585   876f055977a22d1781f62986cbe31abe res/hoods/truck.sak
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/afbouys.rgn
+      61100     2cca2a9e7c3c06ff3d4cff8ffc89976c res/levels/bouynets/afbouys.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/brigbouy.rgn
+      49103     818fca3ec8cc04e07e8f6861ccc9fcfe res/levels/bouynets/brigbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/citybouy.rgn
+      34039     ce0872b99136a9062187cab2050d71c0 res/levels/bouynets/citybouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/conbouys.rgn
+      26563     639e0e5bdbf0439c3e8bbd6ecbdcf0ac res/levels/bouynets/conbouys.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/farmbouy.rgn
+      24404     3bf573a212f7638b2ccd369adacc6a2a res/levels/bouynets/farmbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/ghetbouy.rgn
+      29396     c5d40229b0d3697cbbca644854df3090 res/levels/bouynets/ghetbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/homebouy.rgn
+      35427     0e7c044277f6f933439f0ff471180229 res/levels/bouynets/homebouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/indubouy.rgn
+      59100     5d37abdf6490fe1a351d39f415eae5bc res/levels/bouynets/indubouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/minebouy.rgn
+      30283     e78cff75276d9b4916ac87077936b3d8 res/levels/bouynets/minebouy.rlm
+      6074      0346d8908bb1d1084482d0dfde843c4f res/levels/bouynets/parabouy.rgn
+      161969    3d49684a643a5c4cce4f2a0a31d7ed6f res/levels/bouynets/parabouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/parkbouy.rgn
+      64303     96068628d941cfd3f1d2b3692b23803c res/levels/bouynets/parkbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/salvbouy.rgn
+      41369     d31ae08c1300d8cce97cebc189d20557 res/levels/bouynets/salvbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/skirbouy.rgn
+      34951     7405f2e712041c9501e908c529d449a5 res/levels/bouynets/skirbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/traibouy.rgn
+      62822     f2caeca661f8d5ef48fb0330ed37f934 res/levels/bouynets/traibouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/tralbouy.rgn
+      31535     1c398d496cd1fe3a40cb2af5a7399d36 res/levels/bouynets/tralbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/bouynets/trukbouy.rgn
+      37352     177e3b3a35919407d1db8f85fd0f895f res/levels/bouynets/trukbouy.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/coop/coafb.rgn
+      90085     d8aab73c2832476f6eb470e42d8e9a9d res/levels/coop/coafb.rlm
+      15378     f0dfe7afd127b3234c81e8f8b01c9278 res/levels/coop/cobridge.rgn
+      371969    c090b621ccb1f4ca3aaa638f8434488a res/levels/coop/cobridge.rlm
+      21630     f591467657e7e41de9ff861036172aaf res/levels/coop/cocity.rgn
+      520847    8280b88f95ad85f2573795aaa9a26ce8 res/levels/coop/cocity.rlm
+      1470      df2d42009079f766f1f986466973487b res/levels/coop/coconsit.rgn
+      56733     377626d224fd0c73f60fcdfd25766e9f res/levels/coop/coconsit.rlm
+      18687     73b2a9d9000ef61ed4750f182902bc3b res/levels/coop/coequake.rgn
+      505945    dc00666b5b165a7396797b53dd9a1e06 res/levels/coop/coequake.rlm
+      13429     6538c583467aff07079d2756a158874f res/levels/coop/coezmart.rgn
+      403494    313d5a6123429ff483d57921c20343bd res/levels/coop/coezmart.rlm
+      1941      5aab22b71acb43730bb04f3712cf12e9 res/levels/coop/cofarm.rgn
+      70613     2a0e54611f69dcca22ff5f66fc2bd692 res/levels/coop/cofarm.rlm
+      9294      fea56a3df31372eb18810fe5837c03d2 res/levels/coop/coghetto.rgn
+      300836    b50d590ea214cf71931738c7841094ce res/levels/coop/coghetto.rlm
+      3792      b75c033ba253eb2f0d96ab1475876e55 res/levels/coop/cohome.rgn
+      141649    a7ebf2f5969ab52530a611ea2e5c731d res/levels/coop/cohome.rlm
+      5577      9f950a884f580925559b9e3e58adfb1f res/levels/coop/coindust.rgn
+      170168    44781bbb1fbca3e3128168696d8494cb res/levels/coop/coindust.rlm
+      24686     9df87da32c778820af1ca2e55ef7fed2 res/levels/coop/coparade.rgn
+      504526    9fc0313be395605ff9a0aa6395aab700 res/levels/coop/coparade.rlm
+      9987      67bb8c2deb9d0d35acebb859dea46ae3 res/levels/coop/copark.rgn
+      266349    9f0befbc035ee9a42c662719f8f227f9 res/levels/coop/copark.rlm
+      9746      4cfc3193cc4f7d98895d445262878cdd res/levels/coop/coresort.rgn
+      283474    c48d47f92f8bbf76d9d9d87cd8af1322 res/levels/coop/coresort.rlm
+      11329     116738bb2950e14fd1b97b80bdadf1e8 res/levels/coop/cosalvag.rgn
+      321289    0bd0317621756cab0527f8ad80d2a15f res/levels/coop/cosalvag.rlm
+      11047     d5b71d62ea0612e567e45d0ef558ef02 res/levels/coop/coshanty.rgn
+      318049    0799d976bfa41c253d074ea802f596b2 res/levels/coop/coshanty.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/coop/coskirts.rgn
+      80980     f1cc3a04dec09aa6d9b15f49e4f00875 res/levels/coop/coskirts.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/coop/cotrailr.rgn
+      128335    c46c843f28deb8bfab906ad668e89553 res/levels/coop/cotrailr.rlm
+      35160     7a6a6af0498d3ed69558414661ddae2b res/levels/coop/cotrain.rgn
+      803412    0c17ad41cf76f3b57bce39ab48fc6907 res/levels/coop/cotrain.rlm
+      14410     59e71d6c5df3db4f1b330057439fc8af res/levels/coop/cotruck.rgn
+      299609    ed2a5da4bb9bb1e0283287c68c8d8c3f res/levels/coop/cotruck.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/capflag/chbridge.rgn
+      28410     f3a26a2aecf0a287a9347a1404ac0000 res/levels/gauntlet/capflag/chbridge.rlm
+      10233     a071862b407f66b4b63ffa7334c87860 res/levels/gauntlet/capflag/ghetflag.rgn
+      312941    ddd8bac8cf69f7f479c995784743d609 res/levels/gauntlet/capflag/ghetflag.rlm
+      5605      6638409e0fdf1543caa3986702201062 res/levels/gauntlet/capflag/homeflag.rgn
+      170825    f94dc10fc65ee34ce7b58dc876f5739c res/levels/gauntlet/capflag/homeflag.rlm
+      9557      4bcab0448373be61bcd681171e69eb25 res/levels/gauntlet/capflag/salvflag.rgn
+      276022    94c5df41a29c1dc939bdd4d9767b251e res/levels/gauntlet/capflag/salvflag.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/gauntlet/capflag/skirtflg.rgn
+      76507     bdcdb04f4fc25dd5b91cd7182e0fabfe res/levels/gauntlet/capflag/skirtflg.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/gauntlet/capflag/tlrflag.rgn
+      124889    854cb9e08c28eead8d4fe9752eca5410 res/levels/gauntlet/capflag/tlrflag.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/checkpt/conflag.rgn
+      27854     84e9e6e314c9efa3cda025436979564c res/levels/gauntlet/checkpt/conflag.rlm
+      10233     a071862b407f66b4b63ffa7334c87860 res/levels/gauntlet/checkpt/getall.rgn
+      314842    eae0f160c4f0be1ecc7892366b4a60f4 res/levels/gauntlet/checkpt/getall.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/checkpt/minerun.rgn
+      36370     718f7223ffcb979758a6761a9965f81c res/levels/gauntlet/checkpt/minerun.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/checkpt/sentpara.rgn
+      87225     845141b4b51a3c1fae85099558acd036 res/levels/gauntlet/checkpt/sentpara.rlm
+      13324     94c90d35521449c83937b6b6e56ee6d3 res/levels/gauntlet/checkpt/trkflag.rgn
+      262057    adc607ba0b89ec8ac862501b81365687 res/levels/gauntlet/checkpt/trkflag.rlm
+      15378     f0dfe7afd127b3234c81e8f8b01c9278 res/levels/gauntlet/goal/bridge25.rgn
+      363579    a13bb8f393f6525cfaa71286e149fc30 res/levels/gauntlet/goal/bridge25.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/gauntlet/goal/flamer40.rgn
+      124711    bffd604df42d7c1e969ece90ba96f818 res/levels/gauntlet/goal/flamer40.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/gauntlet/goal/kill30.rgn
+      76064     9739b52fd7012f96832260d0e162a84c res/levels/gauntlet/goal/kill30.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/goal/mine30.rgn
+      35117     eb2895e74895c28c650c0c475a093da0 res/levels/gauntlet/goal/mine30.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/goal/minefire.rgn
+      34415     f67e37650eeb0d50ba4005e2026a62ec res/levels/gauntlet/goal/minefire.rlm
+      24019     d8f876a464b6e26aa344fcbb9b9beb34 res/levels/gauntlet/goal/pow30.rgn
+      580549    b95d713286a614203bb0fe63cdbc638a res/levels/gauntlet/goal/pow30.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/timed/afbtime.rgn
+      83150     2e279b0fad658ed43e02b05d5e991b0e res/levels/gauntlet/timed/afbtime.rlm
+      21630     f591467657e7e41de9ff861036172aaf res/levels/gauntlet/timed/cityslay.rgn
+      516807    3e84baf5d2f0fb89a558b3f55e2f2c1b res/levels/gauntlet/timed/cityslay.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/gauntlet/timed/eznfast.rgn
+      14334     146c9544d2d0740cca1943bb37734fae res/levels/gauntlet/timed/eznfast.rlm
+      1941      5aab22b71acb43730bb04f3712cf12e9 res/levels/gauntlet/timed/farmtime.rgn
+      66085     d8a520f3c49983a9cd159db62c36bc05 res/levels/gauntlet/timed/farmtime.rlm
+      9987      67bb8c2deb9d0d35acebb859dea46ae3 res/levels/gauntlet/timed/parkattk.rgn
+      258875    07508f28eab92b0e8c114c0135dc7bd6 res/levels/gauntlet/timed/parkattk.rlm
+      11329     116738bb2950e14fd1b97b80bdadf1e8 res/levels/gauntlet/timed/salvtime.rgn
+      314192    7ba3987f157f0f1735d26a45e39d7145 res/levels/gauntlet/timed/salvtime.rlm
+      3792      b75c033ba253eb2f0d96ab1475876e55 res/levels/multi/cohome.rgn
+      137390    8314d62bf062d2b41c6c297e79c23020 res/levels/multi/cohome.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/kfconsit.rgn
+      27573     6a67a900fac1f910d21b8c1e162dd45c res/levels/multi/kfconsit.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/kftrain.rgn
+      36255     3e554448dc02878108cf466a43ea98d8 res/levels/multi/kftrain.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpafb.rgn
+      24154     187d840e275b9ce1e29e9e3fcd53a946 res/levels/multi/mpafb.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpbridge.rgn
+      42739     ffb469fb2109d475aea94c9bc62b7271 res/levels/multi/mpbridge.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpcity.rgn
+      27335     34f6df5e574187978ff7e5a10741e3f3 res/levels/multi/mpcity.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpconsit.rgn
+      21866     8f13427db8eb1ccb1566be5e5945815a res/levels/multi/mpconsit.rlm
+      1420      f0e02e974ea0d847b6509808509acd59 res/levels/multi/mpequake.rgn
+      60578     aa6d995c8473509f5a3b67e33ed1ee41 res/levels/multi/mpequake.rlm
+      5070      148a9b6646d1c4d93cf2ea33b352f854 res/levels/multi/mpezmart.rgn
+      164322    c3cd424a8ab502711af0eb8ca33e9e0b res/levels/multi/mpezmart.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpfarm.rgn
+      21534     3b5633deee5552543d057b15359283e5 res/levels/multi/mpfarm.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpghetto.rgn
+      18911     fe86ce9591956ee959eb0e1c919881dd res/levels/multi/mpghetto.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mphome.rgn
+      31724     7a49941327836546f2022266b29fc132 res/levels/multi/mphome.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpindust.rgn
+      28180     cf2c52eddcd1b2aa20cebe05593eeafa res/levels/multi/mpindust.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpparade.rgn
+      42944     6b9662885a146a8ed801048ec1e5b5eb res/levels/multi/mpparade.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mppark.rgn
+      36826     5359f08843c3e5a6ed5e386a34e3a11f res/levels/multi/mppark.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpresort.rgn
+      43751     c1b05d9e54374c24b16c18b18e12059c res/levels/multi/mpresort.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpsalvag.rgn
+      37035     6f3746eec483fb7b56b903ec19de6392 res/levels/multi/mpsalvag.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpschool.rgn
+      12574     1d3789d08ae95a461413a5cdd01410ba res/levels/multi/mpschool.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpshanty.rgn
+      22869     0eee2c2ebb0bc828161586b80412fb82 res/levels/multi/mpshanty.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mpskirts.rgn
+      27322     ed1bdcf899f3902173a8a0c4a9ffdea6 res/levels/multi/mpskirts.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mptraile.rgn
+      29003     9429bd0331bbd087eee216643bf4d821 res/levels/multi/mptraile.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mptrain.rgn
+      29348     6afe97fdbc7aa2cda5f6ee76658922a6 res/levels/multi/mptrain.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/multi/mptruck.rgn
+      37044     c1ad8c6348beecea6147df4a0aa6e418 res/levels/multi/mptruck.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/easy/eafb.rgn
+      79767     a61f6a897cab6b27f0e010e457aab477 res/levels/single/easy/eafb.rlm
+      15378     f0dfe7afd127b3234c81e8f8b01c9278 res/levels/single/easy/ebridge.rgn
+      360605    9e996777057ca455da9e88efe6c34212 res/levels/single/easy/ebridge.rlm
+      21630     f591467657e7e41de9ff861036172aaf res/levels/single/easy/ecity.rgn
+      514794    4ad21b674f73c93c393e190d119bd907 res/levels/single/easy/ecity.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/easy/econsite.rgn
+      31293     3fa34e334bbf96a5132d00fb89b60bab res/levels/single/easy/econsite.rlm
+      15326     223a93f56a180e6295dd158b64fe8c9c res/levels/single/easy/eequake.rgn
+      427563    ae05a58d5b767f223ff5313b97e0d0d4 res/levels/single/easy/eequake.rlm
+      12639     d52422ea05b6484cf2f171c4d4ff0d6d res/levels/single/easy/eezmart.rgn
+      377693    024325985997302af7a44a0b792a4628 res/levels/single/easy/eezmart.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/easy/efarm.rgn
+      29135     6fb6827609824db9e5e6643ba448c229 res/levels/single/easy/efarm.rlm
+      10233     a071862b407f66b4b63ffa7334c87860 res/levels/single/easy/eghetto.rgn
+      309518    0d7fb32c7b920c99009602d72ac89a71 res/levels/single/easy/eghetto.rlm
+      3792      b75c033ba253eb2f0d96ab1475876e55 res/levels/single/easy/ehome.rgn
+      136487    7b662692ba70bd962a70d663143904ef res/levels/single/easy/ehome.rlm
+      4688      5ebd76c04714241ef838f58be937df99 res/levels/single/easy/eindust.rgn
+      142870    f8efbab808b7fdc7bde78b7f261d2404 res/levels/single/easy/eindust.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/easy/emine.rgn
+      33668     3e2bffa0d5b6ec43930fad8d489875f2 res/levels/single/easy/emine.rlm
+      22726     a7334b187b21f141735e32bc3b6121fb res/levels/single/easy/eparade.rgn
+      401685    42545f39038c942d25fb2141c47973db res/levels/single/easy/eparade.rlm
+      13209     cb50b285ef36aa9cbcdb846e0c5f0437 res/levels/single/easy/epark.rgn
+      282196    4f782cb46ebaf1ea5c316f8b36fc3225 res/levels/single/easy/epark.rlm
+      8985      50f01ee7757fd29996e8554e52ed35c6 res/levels/single/easy/eresort.rgn
+      263487    f8974334012f07d1f8a09110ccbd57b5 res/levels/single/easy/eresort.rlm
+      7251      985d3bdd1d058601cceaac6662026c01 res/levels/single/easy/esalvage.rgn
+      226881    706f42d8e5ef2e813f7ced7560c0d5e0 res/levels/single/easy/esalvage.rlm
+      12944     f18de9ddba05f404c2c4969871073536 res/levels/single/easy/eshanty.rgn
+      361096    cfed6dfde86d86e1e4e4af89595bcc78 res/levels/single/easy/eshanty.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/single/easy/eskirts.rgn
+      74003     d44dd2a92440103bb121e07fe47df517 res/levels/single/easy/eskirts.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/single/easy/etrailr.rgn
+      122761    00789e5696516bffb5ab97c2999753bf res/levels/single/easy/etrailr.rlm
+      24019     d8f876a464b6e26aa344fcbb9b9beb34 res/levels/single/easy/etrain.rgn
+      578142    5305efd346a96c72c57f174689d923d7 res/levels/single/easy/etrain.rlm
+      13324     94c90d35521449c83937b6b6e56ee6d3 res/levels/single/easy/etruck.rgn
+      264961    6d1634dac83ef3d9808961e0d5e0d19e res/levels/single/easy/etruck.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/hard/hafb.rgn
+      83525     d895d94c85a854f691299259734cd8a3 res/levels/single/hard/hafb.rlm
+      15378     f0dfe7afd127b3234c81e8f8b01c9278 res/levels/single/hard/hbridge.rgn
+      363579    aff2e70f1fa09c53d1e3f5bd0af02741 res/levels/single/hard/hbridge.rlm
+      21630     f591467657e7e41de9ff861036172aaf res/levels/single/hard/hcity.rgn
+      516186    a6cd37b4be7aa338fdfd14a110b56174 res/levels/single/hard/hcity.rlm
+      1470      df2d42009079f766f1f986466973487b res/levels/single/hard/hconsite.rgn
+      51691     3fd4c4ac790219055bd82b12d5801c25 res/levels/single/hard/hconsite.rlm
+      18687     73b2a9d9000ef61ed4750f182902bc3b res/levels/single/hard/hequake.rgn
+      503729    a7bafb93fdea901863307f4d5f7bcf1b res/levels/single/hard/hequake.rlm
+      13429     6538c583467aff07079d2756a158874f res/levels/single/hard/hezmart.rgn
+      400004    f20eb6427a7f8c185df3018d46ee5df8 res/levels/single/hard/hezmart.rlm
+      1941      5aab22b71acb43730bb04f3712cf12e9 res/levels/single/hard/hfarm.rgn
+      65408     77b08b78f892b5dc4b7ba90b921b014c res/levels/single/hard/hfarm.rlm
+      10233     a071862b407f66b4b63ffa7334c87860 res/levels/single/hard/hghetto.rgn
+      312763    37f3e05089f67b1bd4e142809dee0d2a res/levels/single/hard/hghetto.rlm
+      5090      b16410594d5715811b39ed9a7478f8d5 res/levels/single/hard/hhome.rgn
+      170014    979a24df63f9aaebb6391f05b0ecaa61 res/levels/single/hard/hhome.rlm
+      5577      9f950a884f580925559b9e3e58adfb1f res/levels/single/hard/hindust.rgn
+      162877    b6c8dff5b92269e09b6b1f0832d84edf res/levels/single/hard/hindust.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/hard/hmine.rgn
+      35117     8ab67575eb07df77666629431d093276 res/levels/single/hard/hmine.rlm
+      25958     af3d830a10b6f9ba155e2d9dc1196620 res/levels/single/hard/hparade.rgn
+      523143    f04349a18b7b7aed7d8b65b29cb5cab4 res/levels/single/hard/hparade.rlm
+      9987      67bb8c2deb9d0d35acebb859dea46ae3 res/levels/single/hard/hpark.rgn
+      260548    65dd5078ba1e8d7619e1d165dbfe4257 res/levels/single/hard/hpark.rlm
+      9746      4cfc3193cc4f7d98895d445262878cdd res/levels/single/hard/hresort.rgn
+      279628    9d094000f31945016fe06549b0529c31 res/levels/single/hard/hresort.rlm
+      11329     116738bb2950e14fd1b97b80bdadf1e8 res/levels/single/hard/hsalvage.rgn
+      314417    76c86f0fbb88f9b33428ff0bde39c8fa res/levels/single/hard/hsalvage.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/hard/hschool.rgn
+      15480     4e48c72ea1f1e439dd9b76dc68d367df res/levels/single/hard/hschool.rlm
+      13224     1a043b3122dbe7afb96222fd0f8a32e8 res/levels/single/hard/hshanty.rgn
+      377437    752d78fdecf9a19827e099c2d85927f0 res/levels/single/hard/hshanty.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/single/hard/hskirts.rgn
+      76329     9f74aa21c02ae056ed43340624afccd7 res/levels/single/hard/hskirts.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/single/hard/htrailr.rgn
+      124711    5438df63f85007cec1c9b3b888afdeaf res/levels/single/hard/htrailr.rlm
+      24019     d8f876a464b6e26aa344fcbb9b9beb34 res/levels/single/hard/htrain.rgn
+      580249    9279cec04c0931660fd3b612dbdb4489 res/levels/single/hard/htrain.rlm
+      13324     94c90d35521449c83937b6b6e56ee6d3 res/levels/single/hard/htruck.rgn
+      266440    fc5048b47f742f00a9812b73964a505f res/levels/single/hard/htruck.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/hard/tschool.rgn
+      16232     9a93f45804e35f575cde2c679b48a609 res/levels/single/hard/tschool.rlm
+      1965      e43e9f421d043ffae5066c9a572e1471 res/levels/single/index.rdx
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/medium/mafb.rgn
+      83231     74e0c78e88439353b5a0709fa06e1433 res/levels/single/medium/mafb.rlm
+      15378     f0dfe7afd127b3234c81e8f8b01c9278 res/levels/single/medium/mbridge.rgn
+      361546    f725d7c735c90ef89f0750b92b4db070 res/levels/single/medium/mbridge.rlm
+      21630     f591467657e7e41de9ff861036172aaf res/levels/single/medium/mcity.rgn
+      515840    685ee6535d4e6ca3943f3deac203f445 res/levels/single/medium/mcity.rlm
+      1145      29760463c3b700737e6c0dccbe51bbbf res/levels/single/medium/mconsite.rgn
+      52860     7160c52d5bbfb00dc7039a52c05306b8 res/levels/single/medium/mconsite.rlm
+      17151     f04e24830178514838cdd2d03d06f385 res/levels/single/medium/mequake.rgn
+      473340    03fd835330848db35a79b02dccfd65b6 res/levels/single/medium/mequake.rlm
+      12639     d52422ea05b6484cf2f171c4d4ff0d6d res/levels/single/medium/mezmart.rgn
+      378108    634baad8b2ad892ca2435770a1881355 res/levels/single/medium/mezmart.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/medium/mfarm.rgn
+      29756     f886bed7cd3a06df413bc63d6cdd3110 res/levels/single/medium/mfarm.rlm
+      10233     a071862b407f66b4b63ffa7334c87860 res/levels/single/medium/mghetto.rgn
+      311923    c69ce7a4439c1a2b01dbb678c5f0012d res/levels/single/medium/mghetto.rlm
+      3870      bd588297a07b6f47e4e71489f3403f24 res/levels/single/medium/mhome.rgn
+      142246    7b3436fbb7e1622b5dd5392c88678192 res/levels/single/medium/mhome.rlm
+      5577      9f950a884f580925559b9e3e58adfb1f res/levels/single/medium/mindust.rgn
+      162436    e585e217345e898fdb64de76526d2146 res/levels/single/medium/mindust.rlm
+      512       bf619eac0cdf3f68d496ea9344137e8b res/levels/single/medium/mmine.rgn
+      34415     adf328ecb9ca426f401740c7dee0ef36 res/levels/single/medium/mmine.rlm
+      23243     5efc9f64859a03664ae883cad84c8f0b res/levels/single/medium/mparade.rgn
+      422925    a471d8fe0ec415d2e5675406556430dc res/levels/single/medium/mparade.rlm
+      9987      67bb8c2deb9d0d35acebb859dea46ae3 res/levels/single/medium/mpark.rgn
+      259791    a46d41b1e4b4fff1de0668b5dceb6df8 res/levels/single/medium/mpark.rlm
+      9746      4cfc3193cc4f7d98895d445262878cdd res/levels/single/medium/mresort.rgn
+      277600    41b7fb442efc79b3242b64bfa0e01d1d res/levels/single/medium/mresort.rlm
+      7251      985d3bdd1d058601cceaac6662026c01 res/levels/single/medium/msalvage.rgn
+      226768    c7b2e0e4abaa073807d3d7203b0fd713 res/levels/single/medium/msalvage.rlm
+      13028     ec1bcdaf3d3540c61c505d5e7ee1c937 res/levels/single/medium/mshanty.rgn
+      361647    f44d8377b8e3fabf4e365375d3b6894a res/levels/single/medium/mshanty.rlm
+      1637      332c515a83c61bf8f9146bdfdd6fbcdb res/levels/single/medium/mskirts.rgn
+      75102     a4187918c64ebc73486d03ea1aec9f5f res/levels/single/medium/mskirts.rlm
+      3111      e8f2a4374cfd0dbaf27957b326cbaf75 res/levels/single/medium/mtrailr.rgn
+      123561    38cee8f3271e9c7a67b64678c7c65d7a res/levels/single/medium/mtrailr.rlm
+      24019     d8f876a464b6e26aa344fcbb9b9beb34 res/levels/single/medium/mtrain.rgn
+      578914    5ba188ca0d662d3fa9a42d7ef366aba9 res/levels/single/medium/mtrain.rlm
+      13324     94c90d35521449c83937b6b6e56ee6d3 res/levels/single/medium/mtruck.rgn
+      265851    3f69b2a20f01f13494cedcee314ade2d res/levels/single/medium/mtruck.rlm
+      3223      9be314dc40e872be54edec11a47c0535 res/logics/beserk.lgk
+      1871      8741a2c1c28d419a934241bba073185d res/logics/bouy.lgk
+      86        9260a378d445be3bfd91a7206f137018 res/logics/child.lgk
+      2319      6db161e041dabc549e833445bf7f14eb res/logics/default.lgk
+      2379      4ef6db8c4415fa70c6687f1e6d7547ff res/logics/fodder.lgk
+      202       72787fd638427ea5eb47719aa51fd63e res/logics/guard.lgk
+      2203      8ef8986a8b3643250113ae23ce58e8c6 res/logics/helper.lgk
+      2542      34b315d56f47bcbdee27277123da08f0 res/logics/lurkfar.lgk
+      2542      18e9883a6680782c135a0477ecae509b res/logics/lurkmed.lgk
+      64        30cf3c0a750f46839d0a1f23ac566bf6 res/logics/panic.lgk
+      2781      bfc530b8bcf6a023ae164a8d28c8c226 res/logics/pop_only.lgk
+      4913      ec025206e7aa6947bbf8bcfc75eacedb res/logics/popout.lgk
+      83        5d4e2b7d445249ccc559359bf4fa426e res/logics/protest.lgk
+      111       363483bab85d138223743423797235ef res/logics/queenbee.lgk
+      2542      18e9883a6680782c135a0477ecae509b res/logics/srfoddr.lgk
+      83        acea11fe392b9b01b5b5c796e922d815 res/logics/standvic.lgk
+      6405      bc47bb78e35ca21ce87e150ad0ef2158 res/logics/test3.lgk
+      4405      cbb24deb3b95f891678baa48be42b7cc res/logics/tpopout.lgk
+      82        7955d0b0096c99b24381a7ffa4c02ae2 res/logics/victim.lgk
+      0         d41d8cd98f00b204e9800998ecf8427e res/res.sak
+      2206      54f34f870c7c616b8ba4c63baf7b49a9 res/shell/browser.gui
+      116       07f8bf587d17e74129f3bb06c5281dfd res/shell/chat.gui
+      116       07f8bf587d17e74129f3bb06c5281dfd res/shell/chatin.gui
+      3310      86e93841e3e29a9f3bcb1dd813d631d6 res/shell/client.gui
+      27540     9f7606324ad4ccd58854ccb428bcfcec res/shell/server.gui
+      7329667   1f9f91c891081d2f359e795f7e939e1e res/shell/shell.sak
+      307772    27bc57f2f1619bb908696d00d29e6223 title/logo2.bmp
+
+  POSTAL1 - optional assets:
+    group_members: |
+      308278    e0e63666997ab73edfa737ddfd4f5ee5 res/cutscene/osaka-1.BMP
+      65817     3ad120d43494cecec02f1f24a796e712 res/cutscene/osaka-1.mlp
+      308278    ff52de5c567d982fc555cc8406861ae4 res/cutscene/tokyo-1.BMP
+      65817     3a181a62274aa8c3726b22539605d774 res/cutscene/tokyo-1.mlp
+      3989135   39d48c5a42ab74ac96ac369c18ee090a res/hoods/mpafb.sak
+      4915040   5ac4d929ec060bd629d1b8c48f521d7a res/hoods/mpbridge.sak
+      4386835   f6729a5eebfda3424b187f0632e4f560 res/hoods/mpcity.sak
+      3545882   020f0054e76532b63c8b9d0e7dba9132 res/hoods/mpconsit.sak
+      3630474   61dc0618090006e6e26709c98ab872ad res/hoods/mpfarm.sak
+      3146670   aaa5c00623dfcd259194f12c7df32d97 res/hoods/mpghetto.sak
+      4454459   c6045d488104f07cda028422c1c6684f res/hoods/mphome.sak
+      3911301   629964685755c8da5aa4b491fb0f02be res/hoods/mpindust.sak
+      5823401   b6ba126b6a05ae79ac0ada63e9ea1009 res/hoods/mpparade.sak
+      5136496   a89a7356d5c46757bdfd38ae80a7f256 res/hoods/mppark.sak
+      5404885   aee4ffba37d7a2d141682d4c68a6f15c res/hoods/mpsalvag.sak
+      2362850   a3229883bbcfef26421179a47ecb6bb0 res/hoods/mpschool.sak
+      3788102   3413c0bb1a5ea0aa667fe53ea7632dd9 res/hoods/mpskirts.sak
+      4421193   15c3e2eca846b36f207bda8ec07b8f21 res/hoods/mptraile.sak
+      3699158   35daac413ca8fc6eda9263f04d9f78a8 res/hoods/mptrain.sak
+      5227325   d72e434e5469b85cff4b11403c377125 res/hoods/mptruck.sak
+      6427773   23a9bd2053b9a169f19cee39e2b713a9 res/hoods/osaka.sak
+      8588127   a274ae423328d04513d8ee8977cc131a res/hoods/tokyo.sak
+      18587     a299e11a866c9416d3d29b3a882dfca5 res/levels/single/easy/eOsaka.rgn
+      420771    05519397f36f011fa88b1ed761a9124e res/levels/single/easy/eOsaka.rlm
+      5678      9c27c57d5778bd15a09325b2333db32d res/levels/single/easy/eTokyo.rgn
+      230887    5b940cce6008a6942ed0175c8208db3f res/levels/single/easy/eTokyo.rlm
+      18587     a299e11a866c9416d3d29b3a882dfca5 res/levels/single/hard/hOsaka.rgn
+      422975    d49b6d2e3d548df586a4a32880ed7563 res/levels/single/hard/hOsaka.rlm
+      5678      9c27c57d5778bd15a09325b2333db32d res/levels/single/hard/hTokyo.rgn
+      232989    3485a9de86be3978cc1c092bb6623a05 res/levels/single/hard/hTokyo.rlm
+      18587     a299e11a866c9416d3d29b3a882dfca5 res/levels/single/medium/mOsaka.rgn
+      421784    4d442575c72e6cad2486f77dac32db30 res/levels/single/medium/mOsaka.rlm
+      5678      9c27c57d5778bd15a09325b2333db32d res/levels/single/medium/mTokyo.rgn
+      232357    d1ab39cb2f01f5929101a9c325edc118 res/levels/single/medium/mTokyo.rlm
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/abstract.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/baboon.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/bluehead.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/corridor.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/dblood.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/dholo.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/dredeye.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/fdoor.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/flash.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/forest.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/glassguy.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/guy.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/hellbrth.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/jacketbg.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/maskfire.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/monster.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/osaka-1.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/pit.bmp
+      257078    425d3e21c2bb6b3496c4b705d87108a0 res/unicorn/postal.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/real2.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/red2.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/texbeast.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/texteeth.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/tokyo-1.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/torture2.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/tossle.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/ttlmorex.bmp
+      308278    17fcc5d77d317bab28995ef2ccc833b4 res/unicorn/war.bmp
+      109221717 9eb3652782767dae9d6ec91498e6c09b res/game/22050j16.sak
+      7658132   f775c3a2801370a898f40611279d193b res/xmas/new22050_16.sak
+      856979    5ebae7c307e7d20473c1b5c3437e3123 res/xmas/newgame.sak
+      14246     48ce240021c905aeb440d1a335eab11c res/xmas/newgame.script
+      4386      a396926ac257028d6c79dffd10d79dc3 res/xmas/newsound.script
+
+  POSTAL1 - documentation:
+    doc: true
+    group_members: |
+      684       4e0f848ab5cb3b803f310324458af76a Help/Library/styles.xml
+      652       1b66c7990b2d9a7e75b6995902e9d4a1 Help/editor/appendix.htm
+      1393      309f72d2c275b05ace450389505702ca Help/editor/finishing.htm
+      7598      71e59197e21967e080a72812adc1b4ea Help/editor/hints.htm
+      12120     744f36e227fb7f5989dc1f7567e7b281 Help/editor/initial.htm
+      15435     7994b180b38e95f2010319c1e2c6ed80 Help/editor/logic_values.htm
+      11797     efd9c73c56bbaa11ed685e4fc432860e Help/editor/objects.htm
+      22294     275e35289dc691d75d813dc1267ee2df Help/editor/people.htm
+      76175     93c474b651aed6fe7a27321481d610a0 Help/editor/sounds.htm
+      8285      38e860248bfbfb15ddf6d4c819aeaa3e Help/editor/starting.htm
+      6595      d70fc399eaebe20c7aa52ca2430147c2 Help/editor/windows.htm
+      95        875f3cd3a44b91be0c4c48662332aef0 Help/images/_notes/dot.gif.mno
+      142       e8fe41c34361f7238cada76616d01d0f Help/images/_notes/title.gif.mno
+      49        bdbbaec963a13ccb4241cb02e4c3d394 Help/images/dot.gif
+      27300     8f85a11e30886817a060ab4319236868 Help/images/dot.png
+      2651      a2b4ddc1eea7e949350715cc4ebe314c Help/images/title.gif
+      34708     82dd259a7f9f2a971525aaef332d4226 Help/images/title.png
+      629       2c58160a9f65eb8642af744c295b8736 Help/index.htm
+      6362      b473c04d6ace4a7d3bcf896c2e860850 Help/install/directx.htm
+      3725      075ac01cf178ad22c722bde56d9e2dd5 Help/install/drivers.htm
+      24201     a8662c4948364d5c553643c99c405350 Help/install/errors.htm
+      9495      447e1bb6698673c9cc44805094af173c Help/install/install.htm
+      1597      6d5b590acbf0df11433c991c76ad76a0 Help/install/reinstall.htm
+      1254      35f2b8a4f7ece78e7df79ae6686da537 Help/install/requirements.htm
+      2953      f9fe27746e838b9f1b040da7c5f1019f Help/nav/faq.htm
+      1159      a7ad4080261a6242e07aea06a10d5321 Help/nav/toc.htm
+      3245      fc67077d0a748f230b03d71dfde92627 Help/nav/toc01.htm
+      3087      69ea5e16b0fc19acaf55a47cda828f41 Help/nav/toc02.htm
+      2553      96151642239778d674c4daa867816801 Help/nav/toc03.htm
+      1902      3680f18ac17a30bba6045c7fafd7dbfc Help/nav/toc04.htm
+      3999      5c0dd6fe6466210013969200a3c5ca90 Help/nav/toc05.htm
+      412       6a5a3f2b6f53366fc51fef1bbdeb313d Help/nav/topbar.htm
+      1971      52b66b3e95825f4461fe661a9bf89d3d Help/nav/welcome.htm
+      12792     157ed4b9213cb6ed46797094624bd819 Help/play/controls.htm
+      1909      eec1d3dd1b9e5d4ef7052579ad627ae9 Help/play/display_settings.htm
+      7838      4489a3c9b2b241a82b751fec991a6029 Help/play/hosting.htm
+      1592      dd6bbea81f4cf92deb7db14b7fc468bc Help/play/joining.htm
+      8985      0c9e10aa6e624a5c9c59ef8124a9aea9 Help/play/levels.htm
+      32901     4bdaa47e29b38074e662784c20767786 Help/play/menus.htm
+      2392      d17b3bb0f94dc792d79c969df4360a7e Help/play/multiplayer.htm
+      4993      eca6e7f7f49b838c56aa0fe3f6079278 Help/play/newbie.htm
+      2472      ea699dd96a577141c9d9b8526deb3def Help/play/starting.htm
+
+sha1sums: |
+  9fddd94e8da4c4ec9f764c1ad9a90c8a50fb2a33 gog_postal_classic_and_uncut_2.1.0.3.sh
+  980dcc674c2c4acb8c6ea6fee3198c6a2202c989 Help/Library/styles.xml
+  ecdea030349fa8217c4c9b14ba2c209ae267538e Help/editor/appendix.htm
+  0b62fd975f0e126629f9d50360c62c8b7510e950 Help/editor/finishing.htm
+  563e1fc143000741a51499a910071537a430cd49 Help/editor/hints.htm
+  73b33090687e228dac6b4c62bc7ccae19724ada7 Help/editor/initial.htm
+  683cd3c648a4af71271396a06ffef71b7f3f4082 Help/editor/logic_values.htm
+  46c2efcabc485930fec17bfffd408677c33eca95 Help/editor/objects.htm
+  5e9a4891587863e926bbf3efe98cdbc72026764e Help/editor/people.htm
+  c4aa438c45d85fc949d19968b4158e0eb0979d47 Help/editor/sounds.htm
+  e5d9ab62805b32e4868464963809941a5d643ac8 Help/editor/starting.htm
+  156a0c591ed4cb9b652c16b9c651576fef8faa68 Help/editor/windows.htm
+  75c933635b3a498814b138ddb07ca6de7fd0ce80 Help/images/_notes/dot.gif.mno
+  556f39506ae0917716a785a3225fd95a6b487fe9 Help/images/_notes/title.gif.mno
+  90a93bee5ad89af69a84ea5004b99305bd8f4fea Help/images/dot.gif
+  6a389e120b14a088e446161f47fe9539a644470d Help/images/dot.png
+  5d93cd162e096a626b1dff6ef20410142c5b1d2c Help/images/title.gif
+  14f0194327c14f3343e2752185cd91d4d230595e Help/images/title.png
+  5fafc1b4278032c57414edf34c78e5f56b454999 Help/index.htm
+  df24a84c7bca8506a305e57409fcbe3d060aab1e Help/install/directx.htm
+  b8e7db3caac2af7fb557a25f96cb47f5e374a18a Help/install/drivers.htm
+  24f813de6b6d03ba4130e7bfa9f9931172b655ac Help/install/errors.htm
+  c27ed12a55d107875bdeb4d037f70ce096b7197d Help/install/install.htm
+  a5831418d503c51e3847269899ba55e9719e26f4 Help/install/reinstall.htm
+  b9e4dbdee3c118d8017151826defafdb6fdc3385 Help/install/requirements.htm
+  9b0632f949c1846aaa996f3600c1ec5f3d99aada Help/nav/faq.htm
+  8ba028cc3a6df0b27f13dde196d349af4316b885 Help/nav/toc.htm
+  e7e5dc7841714449fe790a5fba11d36022cf6aee Help/nav/toc01.htm
+  9d37fd7cd58287a2a98df9b35daa96689b4af317 Help/nav/toc02.htm
+  8002c6753fab8d893d2e57cb05e67ea57ccaa7c9 Help/nav/toc03.htm
+  11af0214076ed23402921a23c64d0dce454e844b Help/nav/toc04.htm
+  99f2d3c0802ffe895226f4474f3dfe5eac865131 Help/nav/toc05.htm
+  831b521298dff9bc8a1db4b1a35eee671a87b080 Help/nav/topbar.htm
+  42d16a971c7f0fc21d0d13a4136d9d7d569c8c1d Help/nav/welcome.htm
+  deef77eefffcc1868d8336962f6fb3a2aee5b695 Help/play/controls.htm
+  3356f1172e881ce03a1a0c204e5f9529ad2a01ef Help/play/display_settings.htm
+  b781938e37ca31ac22cd6ebb4b376f4594250fd0 Help/play/hosting.htm
+  ddb220b3ae3c77b412003e2a5b7c12797268ea39 Help/play/joining.htm
+  fd01c91a64d2df0ed62fc22e42d8981bb7927f86 Help/play/levels.htm
+  dfd51f9007fb0d6f25df9de3caaf7b309be61e8a Help/play/menus.htm
+  a6acbc7b2f9dca5281b9dcded155b4ad404c39ad Help/play/multiplayer.htm
+  fe9c108bbaa9657dea20a54a58b362c8e93a583d Help/play/newbie.htm
+  253cdc5f51a163aa2d32775a58290f1b9735d418 Help/play/starting.htm
+  a791fbf72c5410c3ed1324befa2e56eff5c3ee75 POSTAL.INI?gog
+  b2551b55b8694205c99d14d4fb1efe8ba7f6f9b2 POSTAL.INI?steam
+  4c2242deebc0fc180e92801142dd3411f56ba75c res/credits.txt?gog
+  e822ebd4460a3affd9bb00b4d27382a003a3b463 res/credits.txt?steam
+  9789d091e80ec84bed164e44970077b0f24c43bd res/cutscene/abstract.bmp
+  c04288c92ef6c2349e351b738c99b591cbd1329d res/cutscene/abstract.mlp
+  c652182c33769c3a1f9bf44f95e2117c5b303d15 res/cutscene/baboon.bmp
+  da63b5dac34ea29484a57741c8029b98de81dfe3 res/cutscene/baboon.mlp
+  d55b2ba3b0304a3ed22b4aa1ecd9ab6679745905 res/cutscene/bluehead.bmp
+  45787ea7fe25313f297aec6d86d18a4fc56fbf2d res/cutscene/bluehead.mlp
+  d3fbd5c2cfc9bd3a4739e1fcb6c110c5874871ca res/cutscene/corridor.bmp
+  b1f18b7f467c048a34e49a9c0cd6e78a09b10933 res/cutscene/corridor.mlp
+  706344ee3cf5e3a9ff0d11d13c6322d7e4328281 res/cutscene/dblood.bmp
+  a092fd10b6e3d25f093dcb2e3dd1bafab69972bf res/cutscene/dblood.mlp
+  881c6a067a71261623025857bcf4646f8a3d8344 res/cutscene/dholo.bmp
+  f22560ede44659643dac57958c557fc26ceab8cf res/cutscene/dholo.mlp
+  9668c2c8014d84c9f344711f00db300c8a741cce res/cutscene/dredeye.bmp
+  88aa8cc68fe193a4de2e709a677819210e7b028b res/cutscene/dredeye.mlp
+  f384d679ee155ec9626df72051d85478a677b64b res/cutscene/fdoor.bmp
+  e556a03694233e5e843e8ece8e207bd25a8c400e res/cutscene/fdoor.mlp
+  d7eeb3d9623ce7cbcf02174e43c0730fa5e331f1 res/cutscene/flash.bmp
+  ad7563f221f17ecdba5d7ffaa8cb8cb48b8a2e50 res/cutscene/flash.mlp
+  bd2f3435410ff378fc0515a7b851d647baa72abb res/cutscene/forest.bmp
+  c0101ce80c8c5225571411607a071a5208377740 res/cutscene/forest.mlp
+  a517b28fe46e6493817b52bbe8764aeae49c8200 res/cutscene/glassguy.bmp
+  a94306d103110f7ecd72cfb32d49426beeeb31e1 res/cutscene/glassguy.mlp
+  f3ad6c8482a789c3416d4e7ae7b089bfa4afd5ff res/cutscene/guy.bmp
+  b93ce6ea3c8a5fa8395d0e4a0f73d2c02ab620d6 res/cutscene/guy.mlp
+  52130441be4b7062b8203cdde158edeb37167397 res/cutscene/hellbrth.bmp
+  5ac48b9a1066e972a512d901fd70b93ee46a7c59 res/cutscene/hellbrth.mlp
+  d1785f0b3afc8f3bb6c99eaa1424fb888801dc52 res/cutscene/jacketbg.bmp
+  0450fa6508c84900f897141be262ad991ea20188 res/cutscene/jacketbg.mlp
+  0e4afbb4ef35c7a40b25a8e718b10e827e403d00 res/cutscene/maskfire.bmp
+  968be8087e1c7079f3ba4eb2be6bf631c98ec672 res/cutscene/maskfire.mlp
+  14702063f772cac2ab237b10a014cb643bb62042 res/cutscene/monster.bmp
+  94e1bb02eba0008edca9cbd301aa55aeea89e442 res/cutscene/monster.mlp
+  ba6970c526474ace7dff5ab056eebb3b9c67d2c3 res/cutscene/osaka-1.BMP
+  2301739438d7e67a90dcf418e38116574eabf3f9 res/cutscene/osaka-1.mlp
+  d31e4a6b28d31fb8e7ac03c3e1b2b73141cc79d6 res/cutscene/pit.bmp
+  90f4d49badcdd412ac044994c0f57062b6ca9b06 res/cutscene/pit.mlp
+  6c177f0d85cc135ec6edbc1ef02a2d3153f6ae25 res/cutscene/real2.bmp
+  d659aba6410b822d263088c7d0e872d86ed4a719 res/cutscene/real2.mlp
+  53a0b78ccc334dbdf8939eac656bc92215d44986 res/cutscene/red2.bmp
+  ef7c539de0eec5b1e1620a1593bc715b933bd1ca res/cutscene/red2.mlp
+  9e57b627d1a18f3d066a7953959d77cba4686736 res/cutscene/script.txt
+  8115df83ef1a1a3319c34c23855bf8ae199037fd res/cutscene/texbeast.bmp
+  43d56bab9da8db45144914efad33f3691a416493 res/cutscene/texbeast.mlp
+  f7bdf83e69e61d8108184cd728261af79f9597b0 res/cutscene/texteeth.bmp
+  dab0ba98ce1f77deb925bd6525b49e401c73f460 res/cutscene/texteeth.mlp
+  fcaf36b20a2312904d768e64ace0193799b832df res/cutscene/tokyo-1.BMP
+  76591147865e3f94d2f20774617aa58ddcf5d49b res/cutscene/tokyo-1.mlp
+  4247407367afb68c5e9845a59496f23767b30522 res/cutscene/torture2.bmp
+  d240fadcc9666cce3109b164719e70b15438127f res/cutscene/torture2.mlp
+  3f0eb9e7c0f33d87b8a0a78aedb5c568db3879e1 res/cutscene/tossle.bmp
+  ec01eab0ab9e5e3de0e9749ba5b9413e3ac5aebb res/cutscene/tossle.mlp
+  e8580433878fbc07732d3eea5bf58b7670b9695b res/cutscene/ttlmorex.bmp
+  8810d0035cc1fd84e00e787b24628f8ef1415f03 res/cutscene/ttlmorex.mlp
+  712183a82f32036017c2841acdba5d2718c702e8 res/cutscene/war.bmp
+  33530d6c3a120954905e7d9784b5b7fcb6dea4ff res/cutscene/war.mlp
+  d074360d360acfac02410c0eb61736ee40529aac res/demos/default0.dmo
+  c93abe0f4073a4bfe45385d378bceb78213a618e res/demos/default1.dmo
+  9439d43e54c13e4f0b04fc337bd94793477ef7e3 res/demos/default2.dmo
+  adfd981b624ab76dd767c866edc0ef3def49d0ce res/demos/default3.dmo
+  9bfb7c8d4d330754bcc3ee2f3c7d1ce1db37f6c3 res/editor/attribs.gui
+  aa2f23b102a62dcac2597e5915c01e8f59805fd1 res/editor/ball.gui
+  002573a282afa850199b253576aa27dfd60fac95 res/editor/band.gui
+  0c8434720df8b8aa5af769bcb0dc74e80735593c res/editor/barrel.gui
+  b2f7543e55fd2f08512582eb5931dc625ec1a06e res/editor/bouy.gui
+  c3604dc1a4602bb8d3c5de47e8d8bb63df6cc21d res/editor/bouy_pop.gui
+  40a745fcad31c0b71f4c7a5e877b7d17857531c0 res/editor/bouy_rs.gui
+  995e3841bc42a8828dcee4b028d08a72b47bdc83 res/editor/camera.gui
+  c1117edbc0f04f1cde182593206f4d0df1fc6de3 res/editor/cameras.gui
+  df530b939d948f0e0676749aec23add1d5879bf0 res/editor/clock.gui
+  44b5e78c4fe48ebc7763b0fb894cd3d12fce1f20 res/editor/cursbase.bmp
+  dca8a3592f3505f8a24ea7177fb857cfd1682d3a res/editor/curstip.bmp
+  e797a656b99907c02b0956498420c5bad0638bfd res/editor/demon.gui
+  ce6d6be5ba395e8cdbbf93072c2abaebebbc328e res/editor/dispense.gui
+  7ddf4a4b3ace8e0248b56bdad4d36c2157ccd498 res/editor/down.bmp
+  74244403b42072a78ab6e0544028cf05a3b507b3 res/editor/editanim.gui
+  f5ef35afa990550a4c67addf717904e2827d9b24 res/editor/editdude.gui
+  7d2ce777c366b4e948aa5815f53b1540dac731d0 res/editor/edithood.gui
+  a76f5fb57a2ea52138cf53ce964fce0c9a5b2bee res/editor/editor.txt
+  ee0edea408bb34b9d43d3f53c0285ad5aeef556b res/editor/editpile.gui
+  d4becfb8be314137eb0b88586b62b59baaa43baa res/editor/flag.gui
+  4c4e5f371c3e9763f7d3aa2513c844cd84096297 res/editor/flagbase.gui
+  c74f106910ae8389abbff3d23e3d74c625038e5d res/editor/grenader.gui
+  b5bfe7fcd944378d6cbf3e9091d0a7fb67cc79d4 res/editor/guis.gui
+  d33108fab205f773aa7c6d7d0df3f4fb1e3b9950 res/editor/info.gui
+  f22c319951adf08f4c0e27dfd6e5898d1ee03866 res/editor/item3d.gui
+  fd2260cb38ece7f07335886d548c1a8df9fb4765 res/editor/ladder.gui
+  81f7caff00a51a9c7eeb5bc6950b0b46cdb82c08 res/editor/layers.gui
+  8f78651eae53fc57f9706e7fda66290c17113c7e res/editor/map.gui
+  c2862ed7cf381ec745f45962f5505864b03b268e res/editor/mine.gui
+  681e01061ef8477f10037255b2766577c537f39e res/editor/navnets.gui
+  d157d0f3d1e11a9ad06f9c7a658e9d1cb3573b93 res/editor/network.gui
+  e50a335384e17e7e3cfa3b7a009ea5e334ac8f10 res/editor/person.gui
+  bf154faf2adf925a6ed13e3981148258450773f8 res/editor/pickobj.gui
+  8cd1ed45922646a3837fdccbaefe0c42817893de res/editor/powerup.gui
+  825cf8218447d38a7d3b752ff69a35a8855dbb78 res/editor/realm.gui
+  45319cfc030771b9ca8296fdc497af3a7fec6a5d res/editor/realmbar.gui
+  5cd387e92f113eda9ca1168771de547d7a097460 res/editor/rktman.gui
+  0eeaf868df139568b433be169624df86260ccaf1 res/editor/sentry.gui
+  4763adbbc5ef18f7353c79d90c3e751b26a26dfc res/editor/sndrelay.gui
+  921818f907a520de463d20128ca74dd338be6564 res/editor/sound.gui
+  c28359cd4744b575f934e3aa775d3ca3b52145ad res/editor/stats.gui
+  80ae3048e7db627cae1da165dcec25622711db5d res/editor/texedit.gui
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/editor/tmprealm.rgn
+  c1df936c899a6eea3358e240a81b148ae81df00b res/editor/up.bmp
+  6928a9bc6d6c7680a30d6b554bbf331d6804dcec res/editor/warp.gui
+  dfb4d09fd3adb28919f89085ee87033ad9c76379 res/fonts/_smash.fnt
+  a9f23c5c440c48b57ce54d11e1c008b02b26936c res/fonts/smash.fnt
+  4905fb411cbeaca8d46f648f76aa1acea10846a1 res/fonts/smsmash.fnt
+  24b87a6b6ad0ca1787db803bfa1d0c3456c90418 res/fonts/system1.fnt
+  1bc84d5a37b50a38d8ccd18a87abefd9e3e9ab79 res/game/22050_16.sak?gog
+  845433b68df026302e1ea20c0d5036af5555ad44 res/game/22050_16.sak?steam
+  99189522dab770d22a9d5bdfc5a240e9d05946ce res/game/22050j16.sak
+  7308b9683671334f59f908a1345003f78349fbc6 res/game/game.sak
+  a26b83d9b4bc8c2b6ca36fdd0ffa9a5967ba6803 res/hoods/afb.sak
+  9f5e93522b70296146b60c97246b78d1091eda77 res/hoods/bridge.sak
+  49c1759b8f7a464843372f4542474cc4f24e22c5 res/hoods/chafb.sak
+  86b8204c25f24d2b6c53fe9eb7e1a0676d697b65 res/hoods/chbridge.sak
+  912fe4c2dc0d9af2d28b1695d1dca6f9ba6bfab9 res/hoods/consite.sak
+  a76a96e32f7d7d6ad9b5d15188c9e1d584ab143c res/hoods/equake.sak
+  6219f6094c9ee84e09831e8e90c15764c763b386 res/hoods/ezmart.sak
+  9512c59b00efa9c418790f7128880d30d5ccd0aa res/hoods/farm.sak
+  bc338e86bdc49b1eb57e8709ef4858b7f6dd1352 res/hoods/ghetto.sak
+  64425e998b4fc9bf748befc2b3f89d86ef0fc51f res/hoods/homer.sak
+  1032ede2e45c8ba33a99a15261ecda6094c6a2a7 res/hoods/hovel.sak
+  9d39f4d0c2a4137c5d126fdd8a03fd68693aaec6 res/hoods/indust.sak
+  a4da72a77d14479f11618b9288695b75b767ba37 res/hoods/mine.sak
+  94d23b6a2ca66ee738242180bc30df4ba27d8b98 res/hoods/model.sak
+  d71feda83b497bbda993d66345eba74365bc09df res/hoods/mpafb.sak
+  ff6379f8b0ef8859de27fed63c65b04746674687 res/hoods/mpbridge.sak
+  142f4c28d01de91568c93a603e34b37c181cc204 res/hoods/mpcity.sak
+  3dc6d4a47893c8be72dff85fd7418b67080d4a77 res/hoods/mpconsit.sak
+  7768fa333086521887a003d6a6560bc10b622306 res/hoods/mpfarm.sak
+  7a55e0f6739f50ac8753dba0121d01bfc198af51 res/hoods/mpghetto.sak
+  3108eefedce4daa8c9bcb8bd88b1bddb78410b0b res/hoods/mphome.sak
+  60696c49c63358d0da4c78b7d37c66acac70fea7 res/hoods/mpindust.sak
+  23cdf781ece03ca48529b33dc502ea35ed7d72ee res/hoods/mpparade.sak
+  d7a40bea69792c7c924e8e272cb257d913d495df res/hoods/mppark.sak
+  f53a62624c3bbbfe70851f52cbb226594e84be42 res/hoods/mpsalvag.sak
+  17da6198a643c89359ea0bfad1de2e1039869493 res/hoods/mpschool.sak
+  a1f60e2131e841820f5a5df820992ff2644a578e res/hoods/mpskirts.sak
+  166a2dcec25a6cdf39a35ac1763de25ace92282b res/hoods/mptraile.sak
+  974eb2ad3b38293c955b073982b955814abb0840 res/hoods/mptrain.sak
+  05cb6473c35756528b6d6f0f39783bc55ab9df49 res/hoods/mptruck.sak
+  443ef2c1c9626a092ddc758dc6e1606460522302 res/hoods/newcity.sak
+  4987bd8fd5dbabd8de2fc405d00e1c7005ae16e1 res/hoods/osaka.sak
+  e285cacb8d96b99f203b697fb6dd537378e3e682 res/hoods/parade.sak
+  d7a783dbece4212605ef794e1dec9bb7fc7b4530 res/hoods/park.sak
+  124128e6ebf883e280c269486b5544ae1f5eb7eb res/hoods/resort.sak
+  a9bfd824517314544cbd77123dc15e9909773b62 res/hoods/salvage.sak
+  5198798d68e323b9e8682b211c8cd19f90f68ac1 res/hoods/school.sak
+  fa741d19c17730e2d37bb72bcdc68276c8449fdd res/hoods/shanty.sak
+  f43c5bb43308abe190dc09f1d513a31db2be03f4 res/hoods/skirts.sak
+  20c0aea0bb8199bc0119224afe377187957d352c res/hoods/tokyo.sak
+  6eb06ae81207936e71bbd8d90e730af50b8ee432 res/hoods/trailer.sak
+  ceba3acc3517ae9977ae140043d5c9b2dbebe190 res/hoods/train.sak
+  acb275838a850367e6909038470d12f4b0d4699a res/hoods/truck.sak
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/afbouys.rgn
+  52c192777a9bbd123f9258b3f05b14ac559afe1a res/levels/bouynets/afbouys.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/brigbouy.rgn
+  170103f30834b23074b8824b597eb9ab61c917bd res/levels/bouynets/brigbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/citybouy.rgn
+  2c2f5c059ba1300c89821ac940fd72b6269cf13b res/levels/bouynets/citybouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/conbouys.rgn
+  55a6f0d751e79cc75ed1339fdb8763b928c02bf1 res/levels/bouynets/conbouys.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/farmbouy.rgn
+  3ee9dc1d0c8ace02772f5091d087f5ded8dece3f res/levels/bouynets/farmbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/ghetbouy.rgn
+  13198207da28ac3c1ec7a6e8c819cff168836db8 res/levels/bouynets/ghetbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/homebouy.rgn
+  ac7cb5e9c331c7556c59ba0236c10a5c99c4de5c res/levels/bouynets/homebouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/indubouy.rgn
+  ed016dac65294e54fe2967ded773be196ba39d24 res/levels/bouynets/indubouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/minebouy.rgn
+  2239e411bf5c67107582af163e74789f8eaae203 res/levels/bouynets/minebouy.rlm
+  a2838f62fa735c262d5eb7be91cb437cf730eaba res/levels/bouynets/parabouy.rgn
+  2a00b9ea2fb414514343a69c64e3154ff3fdfb32 res/levels/bouynets/parabouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/parkbouy.rgn
+  a82483f11d271e608d285c545dd5ccc704d8e2db res/levels/bouynets/parkbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/salvbouy.rgn
+  1b4a109905c408dd7713f03dc5b6895482452744 res/levels/bouynets/salvbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/skirbouy.rgn
+  fb03bfc68c827ea124de5089b4703dfac7af4b0e res/levels/bouynets/skirbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/traibouy.rgn
+  096b3f64ec3c758c047dd67f7eb47369d557f9fd res/levels/bouynets/traibouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/tralbouy.rgn
+  7d11a6ffcdf0a7ae117bdf10ac374231c777de00 res/levels/bouynets/tralbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/bouynets/trukbouy.rgn
+  c66d26b001ea266dd2a646b3bf21f6be992cb7a5 res/levels/bouynets/trukbouy.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/coop/coafb.rgn
+  0ed1b82ad2875a9ac30153847db6ee00f12d24ac res/levels/coop/coafb.rlm
+  2310209082e63c336fafb3da540cf6771c5839d4 res/levels/coop/cobridge.rgn
+  d5c9d871003cf4d9e580564761c9ab8d163b29f7 res/levels/coop/cobridge.rlm
+  edc1fc2195d3b80f50451d9621bf65d050b0a910 res/levels/coop/cocity.rgn
+  eaa027dead93492caf1faac64130108dd0c6810d res/levels/coop/cocity.rlm
+  821a4a41f7eabc00b938a86b1b6f11d0d9bb5808 res/levels/coop/coconsit.rgn
+  7cefd5225a4aad4223211f0925df71c359f6e6a1 res/levels/coop/coconsit.rlm
+  de9dc7196fb697425ec16a45475d97b5e08f439a res/levels/coop/coequake.rgn
+  6bf7fb07d796025a8b7baed5adfc46a698f647e5 res/levels/coop/coequake.rlm
+  7b31eed7a265fc7ea9053337d3c21dfe7d6dbf48 res/levels/coop/coezmart.rgn
+  f0f8deeeb11eb2b649df2ac10039e53be17fe886 res/levels/coop/coezmart.rlm
+  e71bc292dc352192bda6fab517ed04ac34271f19 res/levels/coop/cofarm.rgn
+  8f62dfe4e525d7f638dc2f635e3fbc82da51c100 res/levels/coop/cofarm.rlm
+  c7851a92c37637c067abdaa2bcdd7f2cb04446b9 res/levels/coop/coghetto.rgn
+  a04666e2e8f00973cbbacd11f02481882c249f49 res/levels/coop/coghetto.rlm
+  52efd038a5136af768abed29dbcaf4f448300168 res/levels/coop/cohome.rgn
+  c45d691b916578ba3ae9ad33799c598b2e36bd62 res/levels/coop/cohome.rlm
+  2a79690dd54aadf8348be42fa5513b0fa4f4846d res/levels/coop/coindust.rgn
+  4ecd4f710ff216f092472cf3c5a5d160cc4c617e res/levels/coop/coindust.rlm
+  231f15c8fd6b5adaf95940a79523acfa8f9fe8a9 res/levels/coop/coparade.rgn
+  7928523498b6dc62d106fb85401cd35223f0c031 res/levels/coop/coparade.rlm
+  284b2094dce6a4acc6e675bfbeac1369a5a82068 res/levels/coop/copark.rgn
+  93622842ffbabaa5607d68b7ac09c145f216d40d res/levels/coop/copark.rlm
+  098550fba02a4078d7395f6380216c711e8f26ef res/levels/coop/coresort.rgn
+  3b8724e5d94c8c305a4f4c0e4f654c922ed5c81d res/levels/coop/coresort.rlm
+  8754f9b3a6ab6a276ceda1332e75e8eae00fc9b1 res/levels/coop/cosalvag.rgn
+  a979b57f64a6b5801a6221abae3aa58a806bf198 res/levels/coop/cosalvag.rlm
+  5bdeec06e005646211c1ccb0dfcb0d1cfca9ad49 res/levels/coop/coshanty.rgn
+  42ddac1097dda41114eb6200685d2acb559a3d6a res/levels/coop/coshanty.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/coop/coskirts.rgn
+  168ab1ac76a8cf4d1de59eef4e8342ce23ccf063 res/levels/coop/coskirts.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/coop/cotrailr.rgn
+  8cca1eb63ca3cca4e29fea866b68dd39a9a7f1ca res/levels/coop/cotrailr.rlm
+  bbe6c387380beb274c99f9c6626bf34ff1306109 res/levels/coop/cotrain.rgn
+  8371f1e9d439f00d5332d28f8856709cdbce9bfe res/levels/coop/cotrain.rlm
+  385e8b318f9fe111522755e3e4b15401a157a851 res/levels/coop/cotruck.rgn
+  27a4c67374c1ed0f679c100713f32e570978b7ce res/levels/coop/cotruck.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/capflag/chbridge.rgn
+  60d1a53c953c4d698051e1f2d1025930e0fdea51 res/levels/gauntlet/capflag/chbridge.rlm
+  2301f55eed11819b7e53491fd6466c0f0f36c165 res/levels/gauntlet/capflag/ghetflag.rgn
+  6dfe1015122913e9c58018149abf80ae86ffdf03 res/levels/gauntlet/capflag/ghetflag.rlm
+  51358854661677a18e17012c8c07e3950bba3028 res/levels/gauntlet/capflag/homeflag.rgn
+  73feab00d7f73731ec29aa67b8bca64383472ecf res/levels/gauntlet/capflag/homeflag.rlm
+  5f061af05cbb27caa55a7ff1d50649bf4bd8ef4f res/levels/gauntlet/capflag/salvflag.rgn
+  84b1f0a2a21af37f3d3e89eb16730e091d734617 res/levels/gauntlet/capflag/salvflag.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/gauntlet/capflag/skirtflg.rgn
+  a1726393b521f19f55d51482ff301d22343b8fca res/levels/gauntlet/capflag/skirtflg.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/gauntlet/capflag/tlrflag.rgn
+  12c5c2ed4acb3c52f5e3b6e931a3e3701875a70c res/levels/gauntlet/capflag/tlrflag.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/checkpt/conflag.rgn
+  7ee827b1f24db51112d858755a6706e448313a7b res/levels/gauntlet/checkpt/conflag.rlm
+  2301f55eed11819b7e53491fd6466c0f0f36c165 res/levels/gauntlet/checkpt/getall.rgn
+  debf7d695e170df1b1bcc7268a7d0f94935426ef res/levels/gauntlet/checkpt/getall.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/checkpt/minerun.rgn
+  795c7d2403b300e018266348f75543afd78660dd res/levels/gauntlet/checkpt/minerun.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/checkpt/sentpara.rgn
+  18e2ff13e9c236188e1654e26b38a647c013ca7b res/levels/gauntlet/checkpt/sentpara.rlm
+  54aeef8afeb129bb84c47dae72f9ee6a79ce1f50 res/levels/gauntlet/checkpt/trkflag.rgn
+  1d6a7bcf677febc41beefb63fecf8d8d1ce6f286 res/levels/gauntlet/checkpt/trkflag.rlm
+  2310209082e63c336fafb3da540cf6771c5839d4 res/levels/gauntlet/goal/bridge25.rgn
+  85226dd2eb754b9c417f907045104e9d9bf041f5 res/levels/gauntlet/goal/bridge25.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/gauntlet/goal/flamer40.rgn
+  d3d03e3eadbead502ca9b989e081ec86ddade3c0 res/levels/gauntlet/goal/flamer40.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/gauntlet/goal/kill30.rgn
+  794dc4c1221c921c6b359f8d8b1d7ae7e30abfa7 res/levels/gauntlet/goal/kill30.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/goal/mine30.rgn
+  ef8fd041a0c1619f845832def2ccb6f6873e2c6a res/levels/gauntlet/goal/mine30.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/goal/minefire.rgn
+  03e03f955318d3d47bf1839a45b0777d37326f7b res/levels/gauntlet/goal/minefire.rlm
+  3f9d8e544314aba38a65a1f1c4591de8b5fd21cb res/levels/gauntlet/goal/pow30.rgn
+  4eee41c1205d60ce1a4674d5c492ab88f395eefe res/levels/gauntlet/goal/pow30.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/timed/afbtime.rgn
+  17123832a38614b0ef37158ebc4a49c37659294e res/levels/gauntlet/timed/afbtime.rlm
+  edc1fc2195d3b80f50451d9621bf65d050b0a910 res/levels/gauntlet/timed/cityslay.rgn
+  4b63f3f49c842145346112d1f13fd3df70899ccc res/levels/gauntlet/timed/cityslay.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/gauntlet/timed/eznfast.rgn
+  190976e3b86fda72862843815d20d8caa4077265 res/levels/gauntlet/timed/eznfast.rlm
+  e71bc292dc352192bda6fab517ed04ac34271f19 res/levels/gauntlet/timed/farmtime.rgn
+  e0fabaa8bcb861a87bb1a649c628a9eafadb6d5a res/levels/gauntlet/timed/farmtime.rlm
+  284b2094dce6a4acc6e675bfbeac1369a5a82068 res/levels/gauntlet/timed/parkattk.rgn
+  fed4f0a455b85bf5790be81ead3e0eed84e52d1c res/levels/gauntlet/timed/parkattk.rlm
+  8754f9b3a6ab6a276ceda1332e75e8eae00fc9b1 res/levels/gauntlet/timed/salvtime.rgn
+  aba17e0802f06c72342bc79e5c9331275682ef1a res/levels/gauntlet/timed/salvtime.rlm
+  52efd038a5136af768abed29dbcaf4f448300168 res/levels/multi/cohome.rgn
+  8b7db149318d11419ea9919207f668c6101f09a4 res/levels/multi/cohome.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/kfconsit.rgn
+  10c87e550d4ab66e5fba044f7b8534ec87717ab7 res/levels/multi/kfconsit.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/kftrain.rgn
+  914bb623c45b120d2501c36c81fc63442d275c4d res/levels/multi/kftrain.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpafb.rgn
+  f26440e4e9e886e1d7724767f2e2ddf715c1e9bf res/levels/multi/mpafb.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpbridge.rgn
+  239fe36508fe75888bc4a3fa1e823e6f21fae019 res/levels/multi/mpbridge.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpcity.rgn
+  3b7824d69281f35af8c54e2fba4eebbe1deded77 res/levels/multi/mpcity.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpconsit.rgn
+  c8bba9255df676acefebfd3b077b547d100fb2e5 res/levels/multi/mpconsit.rlm
+  6a5b1e332f9d37fe81c78efbc52d9d7cd4e75c8e res/levels/multi/mpequake.rgn
+  cf182981487b5d2612b58d2f7b34f3a293120d4b res/levels/multi/mpequake.rlm
+  18ac36222699ec91a4fa5b326439c37edb78c05d res/levels/multi/mpezmart.rgn
+  8314ec2b82148377cee1f4474e497856841c9016 res/levels/multi/mpezmart.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpfarm.rgn
+  9d1cc4a6786b24fb58e0cc9d79175d40f04d8056 res/levels/multi/mpfarm.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpghetto.rgn
+  5e5fea43124a2f957804849f238cec11268653e1 res/levels/multi/mpghetto.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mphome.rgn
+  d8cf9c80d959f824d88dab8ee735877cfbc8bfb6 res/levels/multi/mphome.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpindust.rgn
+  45e37a01da3e03c4176ea95debc2d34294dba185 res/levels/multi/mpindust.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpparade.rgn
+  6b57f3838f7fd895748460823c6fb90e81cda9f6 res/levels/multi/mpparade.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mppark.rgn
+  14224b0e5cb72d6405b075614da5e50bdf2cfa4c res/levels/multi/mppark.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpresort.rgn
+  1f539bdcfb2b8bb071e48771d6c3fd7020d68313 res/levels/multi/mpresort.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpsalvag.rgn
+  43feb5d1ab0c6334ed92469fcbe1f897cd08733f res/levels/multi/mpsalvag.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpschool.rgn
+  53f5319ae71c2bff7b8736d7b453fb1875785fcc res/levels/multi/mpschool.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpshanty.rgn
+  6ed5978763b083adc4360121515eb2f4afc77ce6 res/levels/multi/mpshanty.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mpskirts.rgn
+  cd398db7a9dbfa29657c112d5459531c8019737b res/levels/multi/mpskirts.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mptraile.rgn
+  f67406b0dbfa3fd43995901f4642e032b223ea02 res/levels/multi/mptraile.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mptrain.rgn
+  b085dbec9b038a388d7c2ec6ed5310719c3ccbfd res/levels/multi/mptrain.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/multi/mptruck.rgn
+  1f1c601c01bd0b188468258dd710f04a531f63d2 res/levels/multi/mptruck.rlm
+  8304650d871fcbd6b3d87c2ed6c9178cd328a4da res/levels/postal_plus_realms.ini?gog
+  5a74f768ccc01073c9cd92b34700a13250fe472e res/levels/postal_plus_realms.ini?steam
+  20f8908764312e904a1b1e808076c82774a31b30 res/levels/single/easy/eOsaka.rgn
+  3a3bd4bef1ea40ec5f04364b8213b03eb3a0e56c res/levels/single/easy/eOsaka.rlm
+  66e9b451dae9dbb35066e4a73b1f64ad10d1954f res/levels/single/easy/eTokyo.rgn
+  1257d247b7b3a0a19fd9ccb7c431df43cf6c77f0 res/levels/single/easy/eTokyo.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/easy/eafb.rgn
+  4d720d501b5076ef937be9d18a59ec62bc24a154 res/levels/single/easy/eafb.rlm
+  2310209082e63c336fafb3da540cf6771c5839d4 res/levels/single/easy/ebridge.rgn
+  6614a36f1c853d562a5a83df1cc25bab9a461b0a res/levels/single/easy/ebridge.rlm
+  edc1fc2195d3b80f50451d9621bf65d050b0a910 res/levels/single/easy/ecity.rgn
+  1a169ab64b4dd441f6916454e4d95b6cfe2efa85 res/levels/single/easy/ecity.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/easy/econsite.rgn
+  91dc71a16ec9cabfab38020e3b4a4e85a3b96b92 res/levels/single/easy/econsite.rlm
+  eb2d2b3d41026affa76a66216d8803a86342229c res/levels/single/easy/eequake.rgn
+  89fb4f9bb670ed83ba06fc240e09f6b7fd18e980 res/levels/single/easy/eequake.rlm
+  60a28d86b317936904dccbda288fe00e02fe413c res/levels/single/easy/eezmart.rgn
+  01c1fba029a6442237dc008a483d241f7af8ceb6 res/levels/single/easy/eezmart.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/easy/efarm.rgn
+  752b7ee7f15cee6c3091be119662aafb47a34b78 res/levels/single/easy/efarm.rlm
+  2301f55eed11819b7e53491fd6466c0f0f36c165 res/levels/single/easy/eghetto.rgn
+  1d054852066511b3342a69ec5b2e7080c3f49ac6 res/levels/single/easy/eghetto.rlm
+  52efd038a5136af768abed29dbcaf4f448300168 res/levels/single/easy/ehome.rgn
+  16f32389424894d59592a915bcceb90be26ff69a res/levels/single/easy/ehome.rlm
+  73161602ce94970b637cff9977fd0e685d8ae631 res/levels/single/easy/eindust.rgn
+  e37c6e54ebd9387eddd40896ffcd17129e2fc09d res/levels/single/easy/eindust.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/easy/emine.rgn
+  23e0ed06a326d63dc5421c11d403ae70594fab53 res/levels/single/easy/emine.rlm
+  c6db4881bb4a3be3490c1ba8edbd12060938cf1d res/levels/single/easy/eparade.rgn
+  7b30680b5119735ec15848911aa607a9aaf0ee49 res/levels/single/easy/eparade.rlm
+  e9189af4cdcf9569516fa35c348f8791edf95d58 res/levels/single/easy/epark.rgn
+  9c0d30225553c8e4b60680bde73cdc612991f80c res/levels/single/easy/epark.rlm
+  85a196f60da60e194eab7c58b74dd1bc6534f605 res/levels/single/easy/eresort.rgn
+  c98e7c0782b8bcd66567463651e176763d03e5a8 res/levels/single/easy/eresort.rlm
+  8d6e2a23719df325ff813c0e20b5c6b59178e182 res/levels/single/easy/esalvage.rgn
+  6e6d4e8169363c7b291921e43b404ebb1bd38d4f res/levels/single/easy/esalvage.rlm
+  15250c7fb7826525a96644937202f9b7c7079214 res/levels/single/easy/eshanty.rgn
+  5f681d3d0f636d6e474ab9a3c5cdfa9eff79396f res/levels/single/easy/eshanty.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/single/easy/eskirts.rgn
+  b3533fc0281a0c4d28e41b254c8bbb21ee070f41 res/levels/single/easy/eskirts.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/single/easy/etrailr.rgn
+  48d314e0e19235e459a0cb7f050a0097b23c608a res/levels/single/easy/etrailr.rlm
+  3f9d8e544314aba38a65a1f1c4591de8b5fd21cb res/levels/single/easy/etrain.rgn
+  46fab97fb9115e1602969050b938c53999934994 res/levels/single/easy/etrain.rlm
+  54aeef8afeb129bb84c47dae72f9ee6a79ce1f50 res/levels/single/easy/etruck.rgn
+  55de43fa3248663415feab5b0d2e4d0a8ebaed3a res/levels/single/easy/etruck.rlm
+  20f8908764312e904a1b1e808076c82774a31b30 res/levels/single/hard/hOsaka.rgn
+  66baf45cefcbd1d6be61a71266ec19d3891f2d3d res/levels/single/hard/hOsaka.rlm
+  66e9b451dae9dbb35066e4a73b1f64ad10d1954f res/levels/single/hard/hTokyo.rgn
+  5e736dd5a0aceedbdb853f29eab680704b567a49 res/levels/single/hard/hTokyo.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/hard/hafb.rgn
+  b8039a9450238898f670e005a77f43f52606d850 res/levels/single/hard/hafb.rlm
+  2310209082e63c336fafb3da540cf6771c5839d4 res/levels/single/hard/hbridge.rgn
+  0a54c6ddf11ce9c5d35cd3d197cc996f40b1f814 res/levels/single/hard/hbridge.rlm
+  edc1fc2195d3b80f50451d9621bf65d050b0a910 res/levels/single/hard/hcity.rgn
+  d9c7ffbf7a2cfda8fa4528881c6b6fb81a54d778 res/levels/single/hard/hcity.rlm
+  821a4a41f7eabc00b938a86b1b6f11d0d9bb5808 res/levels/single/hard/hconsite.rgn
+  b77f7ed669b34d5638bb6aadc00ef790bc02bf86 res/levels/single/hard/hconsite.rlm
+  de9dc7196fb697425ec16a45475d97b5e08f439a res/levels/single/hard/hequake.rgn
+  61143af58e5bfbbf5bfbf3ab95f045b10989c514 res/levels/single/hard/hequake.rlm
+  7b31eed7a265fc7ea9053337d3c21dfe7d6dbf48 res/levels/single/hard/hezmart.rgn
+  fc7dc373049c175cbf4080f95e3f8d49aeb16634 res/levels/single/hard/hezmart.rlm
+  e71bc292dc352192bda6fab517ed04ac34271f19 res/levels/single/hard/hfarm.rgn
+  37f6a93d74c5e7d11bcc2b5d29d8fa853894864c res/levels/single/hard/hfarm.rlm
+  2301f55eed11819b7e53491fd6466c0f0f36c165 res/levels/single/hard/hghetto.rgn
+  d48e4133b6c3fc9d400644ed493b9dcd3a703cee res/levels/single/hard/hghetto.rlm
+  6cbc076bcd5f65bbce02c2e04f2817fe55469b46 res/levels/single/hard/hhome.rgn
+  120064da6d64631eb5fadcc84b5ed4033ab11d05 res/levels/single/hard/hhome.rlm
+  2a79690dd54aadf8348be42fa5513b0fa4f4846d res/levels/single/hard/hindust.rgn
+  f878f4217e275b1b85c3df81880c5f3d76b1e092 res/levels/single/hard/hindust.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/hard/hmine.rgn
+  adae1efe1a3fcd9c2a205368cc89d89768aa876e res/levels/single/hard/hmine.rlm
+  3dadb52a69b4b955b796655aad9fef57c7e227fa res/levels/single/hard/hparade.rgn
+  fbd5ba8962c02ff984d06e815ed2a58d1bf684a3 res/levels/single/hard/hparade.rlm
+  284b2094dce6a4acc6e675bfbeac1369a5a82068 res/levels/single/hard/hpark.rgn
+  65181caa3121e6f9b86048bd94ab2b42c7036d14 res/levels/single/hard/hpark.rlm
+  098550fba02a4078d7395f6380216c711e8f26ef res/levels/single/hard/hresort.rgn
+  140277ee545b87bfd8b7751d2711826c192f0e0e res/levels/single/hard/hresort.rlm
+  8754f9b3a6ab6a276ceda1332e75e8eae00fc9b1 res/levels/single/hard/hsalvage.rgn
+  ad1439b513962555733367d03f525e4a11528c7c res/levels/single/hard/hsalvage.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/hard/hschool.rgn
+  efb0d74d1770ae187eb399bce51203539ffab636 res/levels/single/hard/hschool.rlm
+  26fa608a5f16d11e5285de16ada6fa1b54399785 res/levels/single/hard/hshanty.rgn
+  af2d1e551693cf5c49a099078532d971827f58f3 res/levels/single/hard/hshanty.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/single/hard/hskirts.rgn
+  22f2b58a2748f29f23bb02168624c6745f4925c2 res/levels/single/hard/hskirts.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/single/hard/htrailr.rgn
+  856f96f193e001cb4b6dc56915da191445ee987c res/levels/single/hard/htrailr.rlm
+  3f9d8e544314aba38a65a1f1c4591de8b5fd21cb res/levels/single/hard/htrain.rgn
+  1da9d4eb9c6f99e2f83250cd9b0be9813451aa80 res/levels/single/hard/htrain.rlm
+  54aeef8afeb129bb84c47dae72f9ee6a79ce1f50 res/levels/single/hard/htruck.rgn
+  c5c2feee4341236707f0a142be31e894b14df443 res/levels/single/hard/htruck.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/hard/tschool.rgn
+  52bcc9e7382479821257ffdb46bf4e054a9290e7 res/levels/single/hard/tschool.rlm
+  ec5d0275332d38e2198d9246670bd87284ef3724 res/levels/single/index.rdx
+  20f8908764312e904a1b1e808076c82774a31b30 res/levels/single/medium/mOsaka.rgn
+  14eb6ddbdf9e51f8f81fb59f26b18dac98668c42 res/levels/single/medium/mOsaka.rlm
+  66e9b451dae9dbb35066e4a73b1f64ad10d1954f res/levels/single/medium/mTokyo.rgn
+  5dc876702759ae02a2ae9067c4427c11df996ed6 res/levels/single/medium/mTokyo.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/medium/mafb.rgn
+  17917e80a8677b8cac4a983af680c4c94cbe1a7c res/levels/single/medium/mafb.rlm
+  2310209082e63c336fafb3da540cf6771c5839d4 res/levels/single/medium/mbridge.rgn
+  66f50a44461ff65a16b5c2e5ec3daae8ea6b92e1 res/levels/single/medium/mbridge.rlm
+  edc1fc2195d3b80f50451d9621bf65d050b0a910 res/levels/single/medium/mcity.rgn
+  73052af65ddb0d686adee14f66638ef1c4c2fbce res/levels/single/medium/mcity.rlm
+  7d96f4f0b4e8116866c8cae4584d33f9d9509c19 res/levels/single/medium/mconsite.rgn
+  84ebc7e0a0876db294ca1cfca131292776afa4a1 res/levels/single/medium/mconsite.rlm
+  c16d85b6c6ebfb9c3a5d6fb0237d05316a62eb4e res/levels/single/medium/mequake.rgn
+  abdf9cb9c82ee261fe8a59bc2dda6dc93edc96a0 res/levels/single/medium/mequake.rlm
+  60a28d86b317936904dccbda288fe00e02fe413c res/levels/single/medium/mezmart.rgn
+  6bf6a85548a32fefc6b5499f41d72970753f3c5d res/levels/single/medium/mezmart.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/medium/mfarm.rgn
+  a559c513706a9a418b5e956ea869af65d1fa769d res/levels/single/medium/mfarm.rlm
+  2301f55eed11819b7e53491fd6466c0f0f36c165 res/levels/single/medium/mghetto.rgn
+  814f20d2fc5ff2bedcdfa0024f5e8cef8e407944 res/levels/single/medium/mghetto.rlm
+  8b3bca3dc3ee42a79b01c1fce398ded50117e098 res/levels/single/medium/mhome.rgn
+  fbe0006e5b318fa001bda1b046522b05146859d6 res/levels/single/medium/mhome.rlm
+  2a79690dd54aadf8348be42fa5513b0fa4f4846d res/levels/single/medium/mindust.rgn
+  47b5563849d3eac4e1ace63992761e9202f815d9 res/levels/single/medium/mindust.rlm
+  5c3eb80066420002bc3dcc7ca4ab6efad7ed4ae5 res/levels/single/medium/mmine.rgn
+  2097d3eb2a32c7f8d6ee3978b99fba63df7bc2a9 res/levels/single/medium/mmine.rlm
+  85487cdab9248f0ce3ff48bd3fbedcd89b142d73 res/levels/single/medium/mparade.rgn
+  e533bc2211e9011c5d6dd1baff3a70c91da70f2b res/levels/single/medium/mparade.rlm
+  284b2094dce6a4acc6e675bfbeac1369a5a82068 res/levels/single/medium/mpark.rgn
+  a2467fca0e862652fa8dce1af3a8f90cc8a78fb5 res/levels/single/medium/mpark.rlm
+  098550fba02a4078d7395f6380216c711e8f26ef res/levels/single/medium/mresort.rgn
+  61d2e46e2ea021a4ba9731c0d65fb4386d2983f9 res/levels/single/medium/mresort.rlm
+  8d6e2a23719df325ff813c0e20b5c6b59178e182 res/levels/single/medium/msalvage.rgn
+  959413bab0d6e5261a9a4ae04ad6a64d2afebbb2 res/levels/single/medium/msalvage.rlm
+  cc97fdfdf1d22e8af9aa82710876f7570c602cb9 res/levels/single/medium/mshanty.rgn
+  bfa665d628d689927468157acb0e3faea31a93e4 res/levels/single/medium/mshanty.rlm
+  391569e42a061c4cbc53af6d31397c4e3fceb601 res/levels/single/medium/mskirts.rgn
+  b8414d720928e964c2919efd295bd79102c58e2d res/levels/single/medium/mskirts.rlm
+  4e2a37da789a2dfc2955ce76a63cd3f15ac48c82 res/levels/single/medium/mtrailr.rgn
+  d50f75537555a0ee3a587bf22b068de7ed486f5c res/levels/single/medium/mtrailr.rlm
+  3f9d8e544314aba38a65a1f1c4591de8b5fd21cb res/levels/single/medium/mtrain.rgn
+  cce8af38a5646b443c9e3019c69b0d0e576821a2 res/levels/single/medium/mtrain.rlm
+  54aeef8afeb129bb84c47dae72f9ee6a79ce1f50 res/levels/single/medium/mtruck.rgn
+  3c785100fbbd7eeb5b76a3937046e174e907ce14 res/levels/single/medium/mtruck.rlm
+  53de63a277a80e3e154c368dbf9b4897b5c19711 res/logics/beserk.lgk
+  e9c1ef70d4bcdb93de9f94393edf97dcd0049f8e res/logics/bouy.lgk
+  b46e86a0bafe27bdc042468262f84d8f32d3e5de res/logics/child.lgk
+  c73338be1935cb4d8483c929d50130ff17e34ef8 res/logics/default.lgk
+  f1171cf4590c93cc6924ee2dcaa94c6d99e63ca2 res/logics/fodder.lgk
+  40f95db9b177326f1ff6015cd9f236754ce9903e res/logics/guard.lgk
+  2a524a2d858c83d3f37d9ee01c1a55fed377c244 res/logics/helper.lgk
+  2b8b8505ce664b92983c685af31c51c213289a3f res/logics/lurkfar.lgk
+  9a677921081a301ea34999237dd2f4866785ea88 res/logics/lurkmed.lgk
+  f92e984dccd63efc4db5d0da904d80d8bb1e39c0 res/logics/panic.lgk
+  087b4b16d42f2534830fdc13de1e387d3985be4c res/logics/pop_only.lgk
+  8f8bfbd9c33d2f7964697063bdf090c294a7da8d res/logics/popout.lgk
+  42e2439b8d723433746fd002123725fbcf209e39 res/logics/protest.lgk
+  56043c63effd66d63318bb3ee8dc7d58a9d4efcc res/logics/queenbee.lgk
+  9a677921081a301ea34999237dd2f4866785ea88 res/logics/srfoddr.lgk
+  71a578b193088de652eb35f7c48b65fbc456e258 res/logics/standvic.lgk
+  cbf7db972f85fefb450db0e08791087db3dca729 res/logics/test3.lgk
+  bcf3363e4660d36eea513a2e6e399082751067ee res/logics/tpopout.lgk
+  0c6ba30854b015e156b20db84a54ab16dce35c06 res/logics/victim.lgk
+  da39a3ee5e6b4b0d3255bfef95601890afd80709 res/res.sak
+  468952dbad0c147defe46e5defdfc47cac59e712 res/shell/browser.gui
+  86ed346ec86a99c1423f30d9f875137f9df4cafb res/shell/chat.gui
+  86ed346ec86a99c1423f30d9f875137f9df4cafb res/shell/chatin.gui
+  efeeca1bb8490b7f5ce438068ad0296e89dc0bcd res/shell/client.gui
+  40eb29720f5e4624f5439d3db0438629c154848c res/shell/server.gui
+  531ea90ee769cd39c7f0a9ba253963bb670ae36c res/shell/shell.sak
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/abstract.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/baboon.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/bluehead.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/corridor.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/dblood.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/dholo.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/dredeye.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/fdoor.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/flash.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/forest.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/glassguy.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/guy.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/hellbrth.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/jacketbg.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/maskfire.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/monster.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/osaka-1.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/pit.bmp
+  c006f7917e1590cdc742c4bc73e4a3ce7ad6649c res/unicorn/postal.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/real2.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/red2.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/texbeast.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/texteeth.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/tokyo-1.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/torture2.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/tossle.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/ttlmorex.bmp
+  283ab65684b8f6061d733daa76ac5886ccd28921 res/unicorn/war.bmp
+  1493b88cfb2768bd00ee50839ebcfcb893a1b63d res/xmas/new22050_16.sak
+  4f0d267406adc8e4c801fa7e4b3e3c5807c0f25d res/xmas/newgame.sak
+  bd72d679b3b0c767ef2c51bef2aaa6e42ab1bde7 res/xmas/newgame.script
+  64aebe5008e4763e48c7b0949d919590cefcb5e7 res/xmas/newsound.script
+  da9022b629630416d10c2f3933e84a1b319ca222 title/logo2.bmp
+sha256sums: |
+  0e526b26299797c821a96f5b06a3f4142bcb5fee9012b7e3e6bc4b0b1f04090e gog_postal_classic_and_uncut_2.1.0.3.sh
+  dae736512eda4f51d05375175b10a5b04d5b51d9c1776250219afa98670b9f19 Help/Library/styles.xml
+  8ad3ee2b203f353ccc01555396634d7a4613e0ca9284e832d91b2805b21b6bb7 Help/editor/appendix.htm
+  da1acd6bbcbfe0049048de1dc1603a231e12075fef9a9e6d154abfb248160787 Help/editor/finishing.htm
+  29cd2e8d352c5d869016abf613a78e7cbf670f0b3ef7e553474d15fc0fea47bb Help/editor/hints.htm
+  b55cab60a83c97ed638f14ef33dc4b593a07feee5f5efe9546ede129629ae1de Help/editor/initial.htm
+  e60a73e1a13fa99468dcbb22e866bfbfb827000c6af381e732e9f0497f5a160f Help/editor/logic_values.htm
+  7753289a4ce45a68a88d5f0d0801028fe950b6292bbc9feccb18caa2dec6576d Help/editor/objects.htm
+  d98fa31a2d611767cae74a4c296fceaa9787f5568f3ff609818a74655629034a Help/editor/people.htm
+  1d0804ed888a63397d2a30ec179fe601fa4f775751fdf9d02ee67699df3c8484 Help/editor/sounds.htm
+  bec22d267fcdcf851db7b08731c1365577085157673dc9c3f9eaa3d39d9e71ef Help/editor/starting.htm
+  469f22e9cd31c9c1b2d6d02bdeec2fa298969e95d5cb43cfb5bf64e6caefc1df Help/editor/windows.htm
+  c597f2e1509d911b8670c6f6df2200b64bb0900459969c8c77019000960c4cad Help/images/_notes/dot.gif.mno
+  46300b19da014433eb04dd7b31577ac9e43f30fb4e3ddbc1988c4f2db1e8cf89 Help/images/_notes/title.gif.mno
+  4a7cdaa9293534ce4076bb65cbe2e8f755375410239a230b9688da49b799bd19 Help/images/dot.gif
+  269a72220b4b0da995a0025080a0215da55bf86ed075a8accd3467de8b5982b2 Help/images/dot.png
+  06f6b726e725019766a8741a5e45d2a623f8e2d88a2d4cd154f10f4d1a406996 Help/images/title.gif
+  6d53a3d5f93f41fd8ce95d2a78fa3943bb75bbc29e80c77d5266f246577a0e18 Help/images/title.png
+  26e7ff14677f89f5fcb894a8b6125aca105820ba38b51de2d70c5b0cf2d38e2c Help/index.htm
+  ee08b3b2a5b04c1c76bf9eaba9eac57e23bfd5fb971394f8e0ea1b436dc32f59 Help/install/directx.htm
+  5693c155d40ca08eca47a71178635e76554e5887bf5b889840a837cc734baa0e Help/install/drivers.htm
+  f711a5f589e1fa58c1d81028f2b634333405348388e28e02a5ebf4cd03edd073 Help/install/errors.htm
+  7a131785a7db7260889646314f83428cc3c74d09657098ef0ec1885a6bcfe0a3 Help/install/install.htm
+  3257e736fb20b7adeeda52ef5db0ea047817d96b9070d224a3e5ee05625c6907 Help/install/reinstall.htm
+  fbfaa06b626e5ba13d71cf6fe6760617c9925feabdca2679ca49cb06cafeabd9 Help/install/requirements.htm
+  d15e9e6a1fd5b1ba0eaaf2409a1820c8f5f90096bad96c6ef6e05e9d3126172c Help/nav/faq.htm
+  fe40cfe26cd1235ffcc91ead593c52399c667704323ff4c0ac413043ab44d810 Help/nav/toc.htm
+  93301263332cfb5b00b2e70194790bac035098be155e665044c7f4d26976dc03 Help/nav/toc01.htm
+  645946bfaec13a8ecf71045a5e1993271fbaf5b31d56af60e183579d3c3855e7 Help/nav/toc02.htm
+  b6c66306ab7ac1101c56f09d5c06033ffea1980848e657e5221bf704318b06f4 Help/nav/toc03.htm
+  3ed8d92274043fa7d00a98de4db6a2115e16a72e2a1b1377cd6cc1b9160ae3c2 Help/nav/toc04.htm
+  9f2a2cc9368f03212ca769ab39b3333d721cb3d239325f1a738230c4acd82a1d Help/nav/toc05.htm
+  0b95914a10963d46e0bbdf9c8d897de24018f0341ce14ad4e71a0e1e735c4ce9 Help/nav/topbar.htm
+  77d95cea53280daa7f9cb3386cc93bd6b3cdda8bc57be26a2cb66c4b2f0cf911 Help/nav/welcome.htm
+  0660f432a9b8018663cce339ae85f1bfd459ea2122e4a5726796837ce6267bf4 Help/play/controls.htm
+  f0b63270192ac9c3d5758cf71b9f0828f8b0f59735abeebb7241ca8bbf077913 Help/play/display_settings.htm
+  a956c84f0f0f4ba10d2d9f01daeb4036b62ba6eb28066f5ee4d67ef0703846e0 Help/play/hosting.htm
+  56e2e8304c0847d23044ba05339629db9c8bf054c528ddcc06744804059ee9f5 Help/play/joining.htm
+  5c16baf9e9837d8d0cd9fbab96aee7c9c74383a00b3601db6a5f1b1964b52536 Help/play/levels.htm
+  20d6cc94df4ed03fdb3adbe10b3c0a44a4d637d1b18410ef5bd0da49c06102db Help/play/menus.htm
+  16261c88578f1bb8a10c197dbcc7bb13f44497be4909086524a107f401e4dcf3 Help/play/multiplayer.htm
+  420ba3c7129b23215150a114349a1ce55e8171f35ef481e75c103201af3cdca8 Help/play/newbie.htm
+  00b2d7593dc927d2a0ed7c98cd4b8b179257219126b747ecbf03ed09a7fc3117 Help/play/starting.htm
+  aa27060ca2543a86b3fedf13aadb50a5979bd39d3ad2fd2dc9e2ecfa31268fed POSTAL.INI?gog
+  87288bae42427aae4f176cb4982296daf75bb787b619025fc997cf163767babd POSTAL.INI?steam
+  676c9982157166118bc9ad424bdb54565b7008d723bec181699bf31546e3f7c2 res/credits.txt?gog
+  565d73d55d1533ed4cb24afd9b44a1d7c15e769978cdae809f888862dbcd27ca res/credits.txt?steam
+  5b672cf8bb6eb76f1885521aaeb33e0d6b84993648e662d9edc0946bb51dc98f res/cutscene/abstract.bmp
+  abdce56aa14562f996333e6c17ee97284b4143e3164c800cc8647e6236d6ca83 res/cutscene/abstract.mlp
+  e79fea4e1e1adf2539e18360a43300ed1fdaaba01ad2d62f00dc020eb3567de5 res/cutscene/baboon.bmp
+  b2c71e2a6c977190b8472c7cfab9fa0c15f3eef5b29e84ae32e6c49db22c1575 res/cutscene/baboon.mlp
+  9c3bb6a231a945b4332bc704a8ef1de84881be60f326dd467c46d241458b67c4 res/cutscene/bluehead.bmp
+  50a9b8b5b9acd875b82f45525bb1d38ea296a68cba442734ef0a063fce39a101 res/cutscene/bluehead.mlp
+  129f55f1e6f07562eb2566dfa9ed2acf3692a616cdb72878e9a4b482c55a4f22 res/cutscene/corridor.bmp
+  4923a5a965c66940bbb6c36e5375166c1d1e8bead181abb1219f45eccdbde53c res/cutscene/corridor.mlp
+  fdf4989aa85e72595e78e429433d0a294c841469530b7a4ef4dd4bbdcdf02c0c res/cutscene/dblood.bmp
+  572a44b295f613a8476c7b2eef3f1d2ebbef3d4c55cc1bd2a712805dcfd1b18d res/cutscene/dblood.mlp
+  d951f1c19b10dda3325b70a4a3ba537e01cfbeb5447b2f3ae0819ee4e0239dfe res/cutscene/dholo.bmp
+  ac68b8af8843a95e2e6f394e982de897ca3c5b6f0ce8b2a6babdf6db4550aea2 res/cutscene/dholo.mlp
+  6e071175f13994b6cca5931d9d8bf0e2a2de5431ad2fb625a62be88122b37058 res/cutscene/dredeye.bmp
+  b2a5075998360c43f135881ade5985d61954b551114ad8343af82eac64621abb res/cutscene/dredeye.mlp
+  b070264f7bf0cfccddab0921662fa98b4b45d8db889b9d6b78595888981fae4c res/cutscene/fdoor.bmp
+  4d7f8aa1be428f90b53125443394d35718594b72532edb68f815b42493414079 res/cutscene/fdoor.mlp
+  5258e1707ac79baec9f54a520016b1fcf0246dae00c91a18021359680091f31b res/cutscene/flash.bmp
+  194fb44d8a9ec27374926ae65066dcea6b7947b8af86c178b959f5e85382c287 res/cutscene/flash.mlp
+  677b3b77dc70353386a446ef8e4a89d67fff955c48764cea14a23bcfea90781b res/cutscene/forest.bmp
+  0142aa4a2ab66b9896f12944d1aa53242378fc8c139304e57786f9156c777919 res/cutscene/forest.mlp
+  a27d8731c8f4d8515c28732667906b2af6408d8752ff28a29137a9b34cf25b15 res/cutscene/glassguy.bmp
+  ac4dd8adf0bc7bf478e6c4387c10c4e177b19b8e1edee49b36843c9651773813 res/cutscene/glassguy.mlp
+  cd5c54c1b742cbe34796ead848fd200e5714ec2e950f7ee7c7dd170ab1033473 res/cutscene/guy.bmp
+  8a1b55f8463cadf479d42b3247ce08afff44e3c740e6bd2d6749de8818e37f98 res/cutscene/guy.mlp
+  6577ab16db920b0a6a38330817f4399fdd832fe56a3fb42e3b0fab997f7722c7 res/cutscene/hellbrth.bmp
+  82425fee96588d4a8027d0b4e716969b8d3b8dbdd8b499cb2be6a8acf9078878 res/cutscene/hellbrth.mlp
+  47cb969a6528ce30d06f46ded97b5181977ff29b6a0c96212843b393ee510915 res/cutscene/jacketbg.bmp
+  d6b07d86d123f3974fc92be172ddafa85593d22ce78348251dcde421b7c9d951 res/cutscene/jacketbg.mlp
+  a5cf933dbf258118d8417e30f36e6f34de2dae4f943ff3abcf166b8dccf75d27 res/cutscene/maskfire.bmp
+  d490bd0d74746be1b34b1ccc3808c6db29d0a45f5b6d28a95c382c8e940c1e0c res/cutscene/maskfire.mlp
+  14244ed439bdd5341830848458f452de4a1338215060c65d4cdc0ecff81939b8 res/cutscene/monster.bmp
+  322d91cf6afa29042a2fb3b7cacdecafc308d9ec8c924aba8a7d2cee74357d57 res/cutscene/monster.mlp
+  1339c98ac1d620fe0dc2baea40dd6d70534b01153a6d1317399b1937d7101d48 res/cutscene/osaka-1.BMP
+  632218aa6d32c63be715e815dbacdaced21b9b4afd1c850b64a4cd3f8eb737bd res/cutscene/osaka-1.mlp
+  be048ca7e15f5d0ce030662789962a927ef4e001ac634c77dc7f5b26d9be7450 res/cutscene/pit.bmp
+  a0707fc6e49f75d07d5202f5e57bc74d40654d14268eeb6942c59c9b1eb1a57e res/cutscene/pit.mlp
+  609eee8ce4d8ccfa671fd56f2679ed0397c429607a600ab125ed64095f8d54c5 res/cutscene/real2.bmp
+  10e741c1185761dceb191ba322f64af8f24cb6b287f31204c49b4ac2d9ee81a9 res/cutscene/real2.mlp
+  3bac1b660d81bd3e6f71132d7592af28e86c1a86e4c31fc3ee58aa6b4251a486 res/cutscene/red2.bmp
+  3710e1b0fca216ea43d7ba1196b3ff98f1fd7b42b25bae6dfac4ad0c1c620a78 res/cutscene/red2.mlp
+  c0c4132013e8cdb77007a04e4f6b628ffc9996126e7d81e56ab1d0d097e8f31e res/cutscene/script.txt
+  10469ff2619690d839aa3d6260aa861189bdd3122459da06240536270bf241ad res/cutscene/texbeast.bmp
+  81998d8fee508318b5465758aeef4adf343ab21a3bbaa831235af6a77a0b82b5 res/cutscene/texbeast.mlp
+  feef37a8a3a80ad679448ee0b6877c5b04321b89610cfd70a69f214279f89efd res/cutscene/texteeth.bmp
+  c71f4edf51ca01b84df0455a7be1226efcb83bee54286d192d3767dc11c731d4 res/cutscene/texteeth.mlp
+  e9e6afc80d4aa3742ca19dfc3bdafbc525bca0293455aa8ca90afb0e16622e95 res/cutscene/tokyo-1.BMP
+  565025d94677d2f5ee6d3344db3c842dceb75c171b97a5bc584aa4932f83790d res/cutscene/tokyo-1.mlp
+  08b1834fb3157d7e07752fa523f44a8ca722a650ca2c79503e9383ae4e14f6e5 res/cutscene/torture2.bmp
+  a223be837421858102ca30450cd04cdeb6be20e5f7565fdb34ae5325abcc3452 res/cutscene/torture2.mlp
+  82388f7751722d8e3ba188bdb4c0009950b074d18a87af992f51c928e80ad00f res/cutscene/tossle.bmp
+  a62efbf3279ab248b110f02945c5d00bee7e691770fbfa5bd9fb5d238bc5bcec res/cutscene/tossle.mlp
+  b4814d5ccbb6dbb42db575959e49c32ee2f9db8664b37edc2bf1b1c9fa6a6dc1 res/cutscene/ttlmorex.bmp
+  39093b3735ca5860c2c452c549bb6e566b7173f812a1166e6a36fc7485dd4c8b res/cutscene/ttlmorex.mlp
+  0f7694ecdba1868332917556fe6d3b76fa4fa48347b33e290404b01f352e2ddc res/cutscene/war.bmp
+  738f6935aa6aef8f3e7a0daeceb9e0a0659de5c6516d6b3b11be2a0ba5da9f04 res/cutscene/war.mlp
+  82677134fc3e1e135d1e9be840858853b765914f5e1736ea5d84b10eb308c62b res/demos/default0.dmo
+  b7326caff7c3f5f01de4ef122188f54b23f4075f31faca2ff9fc4a45e5277b98 res/demos/default1.dmo
+  8d580cec52ce201758eea7a689fb9f3e7ce907b4bd4d30e40ca3ade1787bfffd res/demos/default2.dmo
+  574cb1ddc62015bc7b8e1f5f6875db73a5d76c3b5b0c6e247f10b0e2735be127 res/demos/default3.dmo
+  82b34d649cfe5ca3d0fb52d4450ff52d1afeae6227c8b4c8795d250c8720d161 res/editor/attribs.gui
+  ca455fd82bb972218f1343553e2ee51d8723e044657a19ae89625a7097d72320 res/editor/ball.gui
+  3c1b8205617ab2999501b55ee7be8799e20200ecd1780e07499e81c67859febf res/editor/band.gui
+  e4b68ec3a53c7dc560ed3afa8b156f6a326d620a42c1e95ca499bb63c290a506 res/editor/barrel.gui
+  1937459b338aec168298eece0abf94fe9a400fb36aa11bcc720e4e56348155b2 res/editor/bouy.gui
+  dac8b3c35067ad4f026902a51a44490e9b8630d648646100459f753adc8dafa0 res/editor/bouy_pop.gui
+  7f3e9cc5cb36496eb0be278ccec866652b64030c5ad84cbda3328b14c7d28994 res/editor/bouy_rs.gui
+  dafdcbee0c582885e5f7455bfd5518f591fce6480c1cbfa6012a7b32c61f9f94 res/editor/camera.gui
+  81c27311d987f88c6710779b770225c330796180c8567a5f53c88c0e2d3f1155 res/editor/cameras.gui
+  7fb9c640ad7613f8f18798f85b1140af7a4766aab46dfa7b2a84fb861b0e1c95 res/editor/clock.gui
+  e87017f9e2a43613aed97b7ba605410a2953c706a4e7d44fba1995e1376a11f2 res/editor/cursbase.bmp
+  ac5e0883d3abb9618bf6b4a927c7fafdd83cc7b9fc1f325cd757046cd748a2d2 res/editor/curstip.bmp
+  a4d882c3ce68d28c14650bcd82e8cf3a799f4d81142e62b4455579c3d9d715ef res/editor/demon.gui
+  7f4803a06491e38570356b33d4ccedde838b7f17405bce6213fa2822a355afb6 res/editor/dispense.gui
+  eba563c3f857802c17c00d35b07e24c99ba40bd24bae5dfb326d532d40f99fe1 res/editor/down.bmp
+  2f0179e32cb6a11b35d79f2fac3b0d22e67b4bdb2c2564ecd06ad8d122e50c1c res/editor/editanim.gui
+  e8b6410efa58687a3e2c98a30eb7df5435833c2f24c44b8485fbe5ebf0fda00d res/editor/editdude.gui
+  148ec1a5548f238dbd9465b16334d31e042e5e8e8396a9f5ae683dda8dd95d4f res/editor/edithood.gui
+  b16b616d636f10b5fc547fd1bb68bc46479685aac9341451426c1477e3502146 res/editor/editor.txt
+  6fd6223bd07393d85f8030c6b02ca6d7b06cdeb2eea34c9615e38be81446a5a2 res/editor/editpile.gui
+  d664ae1291ea6adf5564bb01f2f6eb081c7ede33b10a87df58ef31dde1bda7cd res/editor/flag.gui
+  c181b7a9d2edd2ac076c8e4afcda726561d08d1ba405ba41ffa6b7d633092b03 res/editor/flagbase.gui
+  826ce20902604feb391803729f17c9bb539d8363b968fc4a05e38e77c589d669 res/editor/grenader.gui
+  204c79bc73713d7c56790198735523370cb59748ad5a4c52b9cb1b4de862cd19 res/editor/guis.gui
+  4eccec80a2ed14e2d73296e505e5086fbd9bdb5dd2bca7f9eadb835070eacf46 res/editor/info.gui
+  b9c40a5e12bc9c0855e62fe4c3a5dd375b760bc6159161012ea955bb874a16a5 res/editor/item3d.gui
+  5cdea5c36458a0879f401852a2979732410842d1cdc12867e2ce7f6b682e3636 res/editor/ladder.gui
+  ec8be371f0ea6c59b5083e0eeb8508d156d03047e7cadfb9b37de223f0ff39ef res/editor/layers.gui
+  2591d56d9244679869adf12fcbbbb619a8dcd5ad393b0d57f8c4ca482e14b3fd res/editor/map.gui
+  703d7bb5f8c6c764a39aeffb333aa497e9b5b5470fea422bf899ee28ef5b8900 res/editor/mine.gui
+  f78d21aa82e120a9a77e517f89d630c8b89693082508010a16b3fe92c50c64e9 res/editor/navnets.gui
+  77446f402c434e3a122af110b31cb19decf5acb6512db73a9f667b5c85d7f6a6 res/editor/network.gui
+  a04b0496394318ba09793e22ad2bfcd3e647656b213c51cf8dacf6367f347740 res/editor/person.gui
+  252ed44a0afffed50f3aa567c73ac7de5f56e9cc5f291cf0f27fff2209c4d7a1 res/editor/pickobj.gui
+  f4dd59cf21c4eb195aea0950470d468d94cd3f8f4d06e2920e58edbb98718956 res/editor/powerup.gui
+  700e2a6fd5342c48c6d15faaf8845f32793306227ee17c45c891442108acf111 res/editor/realm.gui
+  ad3b284dadc2376a8a56c104d21d6739290c25093920895fa23b1f3fd8151383 res/editor/realmbar.gui
+  bcd1fdc684b8a06033c3e80abc4c641adfe534d2fdb90b8cc14403361ab10ff4 res/editor/rktman.gui
+  da1432513eb5450f5dacb0958c84630615cb2b222f189fb28f2908dc85656fb8 res/editor/sentry.gui
+  185b04832aed6800359e7aaf2064e598bba333f451f69f7663e0c01ff8b98716 res/editor/sndrelay.gui
+  e3e046dc743187bddce61360535b071a71038310b3891e87eb81a1794c28f416 res/editor/sound.gui
+  8090f6a576cf04f2c36d6898ecb7c6c084d71deadc3ebcd77ae7deef0b7e27c9 res/editor/stats.gui
+  3564497d19e901689d93464a1920bf0e6b1d5b802fcf0b5ef3dbd397dd3a87a7 res/editor/texedit.gui
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/editor/tmprealm.rgn
+  1f3f4acf213f2f96afc9aa50331e60c531302158b0317e4a06ac0af5cc18ac4c res/editor/up.bmp
+  7206e7d894401cf3875e381ca73f8310a64a6f43838955b6fb0d3f88175312f6 res/editor/warp.gui
+  1eda2509528eb7523e16c8021a1c1ea76c77ad134816aa5000b2ae3aeaae5cb3 res/fonts/_smash.fnt
+  bd1521c08298b5db05f6bfb0737d45e19144e9ffa3cfb8002a9c3f6bab6961b7 res/fonts/smash.fnt
+  a5a1c75331374710441e0f45bde5d56ea15a671e648f428cb5369232bb2c6d76 res/fonts/smsmash.fnt
+  5425844a058d6f882f7ea88a52a06a1d09eccc1a281bc93488be0de5f16cd6e7 res/fonts/system1.fnt
+  acf5ab6bebbad4c5eb625f03d5bbd041323c9ddab46a1013578ec81d8b7ac0ce res/game/22050_16.sak?gog
+  5c293883738b854fe9996e9b8c9b0b1e776d65d59bcfccf6e2d3f1044d792f2a res/game/22050_16.sak?steam
+  9eaf776cbcdb6d31b2d94674c9e40eb5edb0344484707f173d587ef8cb2ed7b3 res/game/22050j16.sak
+  6649fa3eb0811eca9d84814e155709369235015896a119189767df06cd95ae6b res/game/game.sak
+  c1994e4fba5db63a477a02d5a7d38ee2f0ec8b78e8ec6887e61d284b7eded8a5 res/hoods/afb.sak
+  4789265208123322d49b7c7c6401b7c8193643292a73ac7dec7a3c8d05608bf1 res/hoods/bridge.sak
+  7baaa16bbf2f3ac29952bcccdb786120df6cc518b49281ebd199d7e92327b792 res/hoods/chafb.sak
+  0764d7e3a3b3d64c1a1baaa0f5ba807c604a37ec95de24d8d2cc28046739776a res/hoods/chbridge.sak
+  ad939cfdb57fa72bf6a7303ee044034c3d6b36674cee5a778d4d63def8b00985 res/hoods/consite.sak
+  2c1705ef6ed01744fffff9d055d7e53fbe3852ae9d366078ec080199777cff17 res/hoods/equake.sak
+  82f6a4043175949c7f09b9fa57899344a6ff116a538432751fe6f4fd50dc2aee res/hoods/ezmart.sak
+  da68e10f731006f0795a014701cab176409bc7c786a899e7fed0434f2243fbf4 res/hoods/farm.sak
+  7fd1e89a582ff50bd335748ff14b65f8080b137774d4344d87250b6d688ed8f4 res/hoods/ghetto.sak
+  e848636885c426dbc89a8309c798e57961e479b1f06dc81480b2e0df545f9016 res/hoods/homer.sak
+  cdcef5e59435130c645b03af6245b8b44ae19ca9d589e07ed752f57b3831a25e res/hoods/hovel.sak
+  ff1e2879f310b5d11b3e66f16d2f349d7f92ac6e77a79078efa41086f1c15ac2 res/hoods/indust.sak
+  31d65c443ecffd756bb00ff0883f17250aa51586b6c9dcb37f982b42437b75ab res/hoods/mine.sak
+  0ed225b1c69693291caaf9e7e3ad58e657f51c8ed3e621d1441b3d347aa1b57d res/hoods/model.sak
+  98a39eb6ef765488808de97ddddb89ef58675473f99cf12457513ab5e1640ffa res/hoods/mpafb.sak
+  b1a0f033e1335e33bbec7b34ffab125f01a7fdf6eff6c779afcba0ece555846d res/hoods/mpbridge.sak
+  f4a380b97f319166e8076d0839202f6b14fbcab5ee0f66701a0006940df55630 res/hoods/mpcity.sak
+  a26f520ae4799c36371bfe6b300b2c01751ed97894b336455d392c19eed35476 res/hoods/mpconsit.sak
+  04379f8eb98dd2305e34a5fc03c7e7673c5a05bad51978cd57c745544aa30f5b res/hoods/mpfarm.sak
+  ad6e8798719f986ae52ecb7dd0cf4fd78a37f600d86febfaced8ebb24bedceac res/hoods/mpghetto.sak
+  f64aea67415f642740bbc00e5a3d026603b5b1d2617c01914923afab65e1bcad res/hoods/mphome.sak
+  5f9afc03313cabad1fadd76472970d4718db5f2a44b6a66e24b04b3fa0dab34a res/hoods/mpindust.sak
+  f26e620f6c59a6e5eaece74625bd1c926ddf9edb843545fc11089c3b439e7616 res/hoods/mpparade.sak
+  d3e970a5816cd8382e9e5753701112b33a8c29f1dd07c0723960c50245b93aff res/hoods/mppark.sak
+  9be500095e6741d9ec1d1dd922aed0b4044bc531f1da6396c82be0b340bbc53c res/hoods/mpsalvag.sak
+  13550599a45141822fcad707ea3aa114a7d0058ea8ec6fc90f633a8900edce71 res/hoods/mpschool.sak
+  b0ea3a221d5ca476d1eb308d5f0a7475730ffd390376f1c45f44a331f161218f res/hoods/mpskirts.sak
+  8861bc5b3295f306e1414b5fdf8d8653a871ec10be06b28f4c735f1450d15092 res/hoods/mptraile.sak
+  1fce3b6dd85810e11f5d13e02edd4d6586b63744b7399e7afc9483a0db58744f res/hoods/mptrain.sak
+  c7c143585c6a58ed6c1aa2d34c9f2517edabec5554b1bb27efe22e4a19cc7cd3 res/hoods/mptruck.sak
+  55164ee934fb3744e823ed80cfd91d18510d6d235a41e9f76c34223d1421d35c res/hoods/newcity.sak
+  9d33e5ff1799fb5f959222e8c6b2d4dfe1b960e0d7978b23f7cf824f9df6e491 res/hoods/osaka.sak
+  db9615163eaec3094acf930836cb2c752c2cd9224f2481f3db5c24cd1b4301a6 res/hoods/parade.sak
+  b8a9b57e77ee7705c5cef42aada334959a5899d06c2c3d0b0dd384828095c607 res/hoods/park.sak
+  da0cf12263914fa920846bf7fb3c6df052f1c65c1ae3ff3f1af57181c160205e res/hoods/resort.sak
+  9ddff74919f588102f3a3f13ecb94606f23fe8b3125460758e07857936e9eb2d res/hoods/salvage.sak
+  2744c7e79725abb300acbae8639eab03a8102dba77012f3c8e5109e296dbb193 res/hoods/school.sak
+  ea5c6c9cabef52241e9bf8fb00e3bc5cca24b7446b5897c56e1fb1a04e290759 res/hoods/shanty.sak
+  bc3901e73150a888fe0425226fc5f924a6b4cb603a12642c645a5e2a7478abf0 res/hoods/skirts.sak
+  0f85536028837b74467c697d6b1cf48d9623864165d76929ab16b16597f33f02 res/hoods/tokyo.sak
+  44960d4725c5e8f34b4c223fae19d16c7aef1b38788bd72b553b2821e85dc66b res/hoods/trailer.sak
+  520acc9554f538022990204e42078c686194c40606ff5a1bdc1f580caff61799 res/hoods/train.sak
+  557fd4b454eb707ea17a4e6539d472ac570cff3e2cd3b7ec24023637b398b698 res/hoods/truck.sak
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/afbouys.rgn
+  d83bb43b497cd12a00f6a998274d1d81df3886fee3e853b67828680111d99719 res/levels/bouynets/afbouys.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/brigbouy.rgn
+  a4794a6baac7309e78f9bacd1481f747c2985c2e253d3c4d9eec5b29ec555e51 res/levels/bouynets/brigbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/citybouy.rgn
+  3930d6667801b28b97e504485c66618695dcd62b01e216387e4b8d720f0119bc res/levels/bouynets/citybouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/conbouys.rgn
+  a46c60058dccc868e2e2b75a1e483b4804e4754332639b705be5aa695f2bf7e6 res/levels/bouynets/conbouys.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/farmbouy.rgn
+  a5b196704040cfadfc59922f297d108f45738db02eceddcbf6dd05c80805ad82 res/levels/bouynets/farmbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/ghetbouy.rgn
+  066b56559f8c173bbd3157bcb5f11fa0305545f50c970ed8728bfda9f8e0ec94 res/levels/bouynets/ghetbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/homebouy.rgn
+  a1b73c5ea648a4ed2a8de36860e56615963375c61c8d8655fa24ea348f3305c2 res/levels/bouynets/homebouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/indubouy.rgn
+  3a1dd11ac3603bc05ffb795472827d1f0fc1e902f68d6dedee101898fb6c5cb5 res/levels/bouynets/indubouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/minebouy.rgn
+  898ccc903c52b1bb7ab0aebfdb5498cfd648001b033aa007d90c4dede2f45402 res/levels/bouynets/minebouy.rlm
+  55c8135da841a3756c11baa0ad20eeff253e0905840b058813058ba3c1dd90d1 res/levels/bouynets/parabouy.rgn
+  518b0175cf3a5c5ddacb74b30ee635c8d7e3485eedb6c147e36dc9f5d211ff3a res/levels/bouynets/parabouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/parkbouy.rgn
+  563e50b463978af3d22d59f9f5adee371e6cc10cf8022a4cfc1d32cc458e6ce0 res/levels/bouynets/parkbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/salvbouy.rgn
+  c59017b1ed046a0164c66e54602ddb5db52556d005c665fbf67f709169b1d87b res/levels/bouynets/salvbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/skirbouy.rgn
+  a67e5db357f7c84b53fec9fcc284c46c54e65ddbb7565dd5d087e88f1fdbe27c res/levels/bouynets/skirbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/traibouy.rgn
+  9c8fb16ba1d4a9e91bcebfaa0a788c929a369368b9dfed51b173b8786b933a54 res/levels/bouynets/traibouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/tralbouy.rgn
+  e335e89952351c00cb01bd99ce16befdbc7bc574214fe58698202673fb3fcbc1 res/levels/bouynets/tralbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/bouynets/trukbouy.rgn
+  63a5b8d4a9d2f32851f32a427e87bb1dea1611bd8e314492e81a877a34667685 res/levels/bouynets/trukbouy.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/coop/coafb.rgn
+  9df4c251ea09e919644721400e2b41cb867665899a1774d094ab54e6ba0b7ef4 res/levels/coop/coafb.rlm
+  58a15c1037f4ff39cee37a9ce25ef287ab90eab296d53adfc60d8f19eda02e85 res/levels/coop/cobridge.rgn
+  e5da6408a7aeff583831432da920d3ed66ddc2fc1a130c5da7b3df2832cca9bb res/levels/coop/cobridge.rlm
+  8ff901d48ec81dbba712e3cf5a6972f0d2388f9ba67022276f171a1c4ff7a540 res/levels/coop/cocity.rgn
+  737addbef1da222eeb54c1ebf7cb2abe6a40acb3de9ea7220efcb216aa7754fa res/levels/coop/cocity.rlm
+  49a4b87344a763215345c40949ff0603c1b59947a4a1b5ac0ac636453a08a988 res/levels/coop/coconsit.rgn
+  a32d85df01da30648a54964b5b3d85a25bb89e74f0510b5eec6d1db3efbda2a1 res/levels/coop/coconsit.rlm
+  a797b877058754a5697ab56c1b5d0488ac9ab11e051e58b1c74ad7547a871e69 res/levels/coop/coequake.rgn
+  41771c5abaa8a075e45cb7b67da72355b89638aed143c51e0b1512a605decf3a res/levels/coop/coequake.rlm
+  be07d82f03175570ab4a3443261d237bc6b8c59604a2d8216cd106ffcc97803d res/levels/coop/coezmart.rgn
+  034a97f3ac2b4692f71d9954ac204d90b36984c6602587f1f5c783ce5ad917b6 res/levels/coop/coezmart.rlm
+  74fde1ce91f7895a808205406247a88c2d5a041aaad94e88410ad226df566172 res/levels/coop/cofarm.rgn
+  abecbad5c6eeb31fa2dca87b68786ce059670d2e304c99968cbde98915c67f98 res/levels/coop/cofarm.rlm
+  6a1797304ee74299abadf6f1839bc6a33a63aaff46bdda90b1b886de9ba6a134 res/levels/coop/coghetto.rgn
+  ba1de9837558c523eedaaae650faf14ed359a104cb22440394f5fd7bf6ac1549 res/levels/coop/coghetto.rlm
+  d8fc2922a2a6a13664adc8bf48e0305b7268decdff8d3b3d879f935b7a2502e9 res/levels/coop/cohome.rgn
+  3170d6f889f4b4a25670b13617f54ee0338bd4428e277ddbcd9197ba0e3e7984 res/levels/coop/cohome.rlm
+  df843fd570a53e7962170375416e7062b6ef6950c7c9f293a4f8747ef9e5c3bc res/levels/coop/coindust.rgn
+  4de3def7a54a57b07c807fd8c5a5e390581fa7c37b3200b8221b094427bbab18 res/levels/coop/coindust.rlm
+  f9721441baa41d73f3811f25676d67803329d20c446b8e0e3ccbf003d4e8cfe2 res/levels/coop/coparade.rgn
+  e28faf1f95e8d820cabc841e8f8becca6ea5e842840d90cb87e8272653c3302c res/levels/coop/coparade.rlm
+  51e0fec372d7cf29d8c7b2b6163fdf52c00e3b9484dafddad837a97ee51d9fa6 res/levels/coop/copark.rgn
+  b28d9e5b4aa8d389ccec14f9a5b0adcf95a67e72d63f26ead643581b4d7a18b1 res/levels/coop/copark.rlm
+  f0b487bf7d270b07717b67a1a5aae8ad9ae07031af59144ad4fd24ff57cf8c4b res/levels/coop/coresort.rgn
+  a185902248f5b69ff6292ce7836a0b2265b687065a725f7ab800d6f770ae1817 res/levels/coop/coresort.rlm
+  ea2f84f8f9e1927db55123223c5fe36850daeca25a54dd9e047b6fcb79d7a885 res/levels/coop/cosalvag.rgn
+  409c44f12ce77d4f0ca6dd4c919850e861c06cd80f2aaf80c154042613963ab6 res/levels/coop/cosalvag.rlm
+  bf193fe219cf6037cd44c285a5997aaa844f5f9d3c0f817bb384ac2318a3763e res/levels/coop/coshanty.rgn
+  05354c5c52b47f7ccb255beb4eef4a0b006710eae3b2924a4b15620167d76391 res/levels/coop/coshanty.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/coop/coskirts.rgn
+  d4d3d13303a9c01af783fc39433e2044a2b85927b428484a6d653e86b69262b0 res/levels/coop/coskirts.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/coop/cotrailr.rgn
+  c0a885ac85fa43a032f93d73fac14693252e2796c3189abbac371e8a0dc1e06d res/levels/coop/cotrailr.rlm
+  493a2519ad655bbc1c5b2a011d88a19e37d3ee2e38b0c7c42930ecf4b84a86fb res/levels/coop/cotrain.rgn
+  cefa5306a800b4bd99b683de61d9de2d98a72d1e3c993e83ceb61bfd6819f0e4 res/levels/coop/cotrain.rlm
+  f919012298e4ea00a36a9444ef6b9d25e3044b15f40659cd3e20f678b8595836 res/levels/coop/cotruck.rgn
+  d8d9753aeda22d069f64f8aac49ac9504cba0d67a48df71cba30d186b363a778 res/levels/coop/cotruck.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/capflag/chbridge.rgn
+  47a86ad03108b5ce9489525baedb6389f49cc3d89febc23a402f4ddbb4b34279 res/levels/gauntlet/capflag/chbridge.rlm
+  83e058a31670d495c769eea4c62a76a1da0b7f1269b9a071095cdf609ec09de6 res/levels/gauntlet/capflag/ghetflag.rgn
+  1a6cd9a685b520220d6424419fc0362966f9214169bc1ed08492ad300c86c655 res/levels/gauntlet/capflag/ghetflag.rlm
+  98438b7d6c110b7b521d71900b391f9ff7e920fd03de550571f12ebc87069695 res/levels/gauntlet/capflag/homeflag.rgn
+  6ea35539e833a255c2366a79ad29beb8a1498d5f98fe675eec0bd474c4c8a36c res/levels/gauntlet/capflag/homeflag.rlm
+  a6d56117bc2f480ef95b1a805356f2010ba90174b10e35947499d089ae1f0636 res/levels/gauntlet/capflag/salvflag.rgn
+  e8b57560c2c2814bdbb5e5f44423d4c8d10da4f2e77c4a41a2a519c34254cae6 res/levels/gauntlet/capflag/salvflag.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/gauntlet/capflag/skirtflg.rgn
+  aef80feb7f1888aa56a0deab4285402d29a656127b96294b2c41a88ae8d32c56 res/levels/gauntlet/capflag/skirtflg.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/gauntlet/capflag/tlrflag.rgn
+  8dd186f50c2edf0f56600bf982c7fd68423cb16ae2e5bf983a6b2deab4facce6 res/levels/gauntlet/capflag/tlrflag.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/checkpt/conflag.rgn
+  ae49a73628fba9d6876c59c0ae067305ac20e9a356f67385a043347eeff47fb4 res/levels/gauntlet/checkpt/conflag.rlm
+  83e058a31670d495c769eea4c62a76a1da0b7f1269b9a071095cdf609ec09de6 res/levels/gauntlet/checkpt/getall.rgn
+  b94bab1b74d7526a1baf715b6ff140a09dd2a7870ab2528922ce5139dfb4e645 res/levels/gauntlet/checkpt/getall.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/checkpt/minerun.rgn
+  2f8595b1178f644fe5664862b1b765aa6675e9317d8b1136cca0a89da7b91321 res/levels/gauntlet/checkpt/minerun.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/checkpt/sentpara.rgn
+  e48831e73351f05dcb079c53d66626099230e9200e75da5dbc666f46dc221317 res/levels/gauntlet/checkpt/sentpara.rlm
+  3059d36fbc1169ec9a2d88434f84374316470a103973afabce259d6cf43b30ff res/levels/gauntlet/checkpt/trkflag.rgn
+  d23192e78ec94325e4efc5d2b420042f19d8ee074837a2827055316ad442d2ef res/levels/gauntlet/checkpt/trkflag.rlm
+  58a15c1037f4ff39cee37a9ce25ef287ab90eab296d53adfc60d8f19eda02e85 res/levels/gauntlet/goal/bridge25.rgn
+  26bda66c317ec010d2a3fc29e33a19f2cf04fe07d09825ab15efcd398396e502 res/levels/gauntlet/goal/bridge25.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/gauntlet/goal/flamer40.rgn
+  e75afb864db1e59a4783f00076fda26fb6c38e9672b9cd624b54d2e64013695c res/levels/gauntlet/goal/flamer40.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/gauntlet/goal/kill30.rgn
+  5c4fbe3e95d20d3a555623fe894f529f1e7f6d0bb84c596dc75786a77e4f7d39 res/levels/gauntlet/goal/kill30.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/goal/mine30.rgn
+  ccb72d7e4f54c89776ad5df0475e337eb5e3f58e2319da7d48499e3d83824b32 res/levels/gauntlet/goal/mine30.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/goal/minefire.rgn
+  30552bb7015e85780825c4600f8de6aeae3c324421c69d0e3710a186ab2dfe89 res/levels/gauntlet/goal/minefire.rlm
+  8accc5f719be20dafb18381c9ac50f863105db327cb392b1548150e4f8a93a93 res/levels/gauntlet/goal/pow30.rgn
+  f55d5b122b5e55e945df2d90c1f459dc3f2f8533b614ab20c0d341169457b482 res/levels/gauntlet/goal/pow30.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/timed/afbtime.rgn
+  61254f20802dc0f88f45367431e835e99cf2af637ea9def8f0fb32cc6a9a9bbd res/levels/gauntlet/timed/afbtime.rlm
+  8ff901d48ec81dbba712e3cf5a6972f0d2388f9ba67022276f171a1c4ff7a540 res/levels/gauntlet/timed/cityslay.rgn
+  7a981a5d0d16b228b875c10ef8b524f42e1c45f103fcd4328593c439a325412a res/levels/gauntlet/timed/cityslay.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/gauntlet/timed/eznfast.rgn
+  f68af4aba6dd993e18ae2c86aa9adc9b2d494279084ee33fbfe1eca2d02e57a6 res/levels/gauntlet/timed/eznfast.rlm
+  74fde1ce91f7895a808205406247a88c2d5a041aaad94e88410ad226df566172 res/levels/gauntlet/timed/farmtime.rgn
+  05ffe0a71ce18ac94d6acf0f90ebe8085567729ddcaf87fa00765008aa81feeb res/levels/gauntlet/timed/farmtime.rlm
+  51e0fec372d7cf29d8c7b2b6163fdf52c00e3b9484dafddad837a97ee51d9fa6 res/levels/gauntlet/timed/parkattk.rgn
+  4d0a3cf34047d93773667400865d122c96ded4bb3865dbe4bc4a577ea51e11db res/levels/gauntlet/timed/parkattk.rlm
+  ea2f84f8f9e1927db55123223c5fe36850daeca25a54dd9e047b6fcb79d7a885 res/levels/gauntlet/timed/salvtime.rgn
+  ed6646bdb415cc9cbc70032cd56213f9458cf848afa933b08429d6bb678c8763 res/levels/gauntlet/timed/salvtime.rlm
+  d8fc2922a2a6a13664adc8bf48e0305b7268decdff8d3b3d879f935b7a2502e9 res/levels/multi/cohome.rgn
+  f1d265c7722462d87a6cb661b7395107dd203ae6af5ce91af1c061c140fda695 res/levels/multi/cohome.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/kfconsit.rgn
+  3bce83a064b6c60ded9dc5f083c735fce8e99f4bd5d272c2cc5b3e9af2d27ee4 res/levels/multi/kfconsit.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/kftrain.rgn
+  42e5742b9837ac320946e75d3a211f5082d4719f48ac8bcd5a64d6f604185c9a res/levels/multi/kftrain.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpafb.rgn
+  c9215d79fb71a5cae909156461edb3c4a5eb05bcf17fa9434dfad32fceeeb95d res/levels/multi/mpafb.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpbridge.rgn
+  ad74120d41300dee8cdf7ef2ffa5ce513b2631dd0c6e4e8986ccd8b04c6de95c res/levels/multi/mpbridge.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpcity.rgn
+  2c09b735dd656df46bfabade639d4c801e249fc042f4258f036b9266e2d23d59 res/levels/multi/mpcity.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpconsit.rgn
+  816ef365c0135d5eb7ccec2670cff162d9c53d86a75b71eb2b5010d5e767b0f8 res/levels/multi/mpconsit.rlm
+  784397bbb69f5ec434f5aea979d966b64a6d92e95b096d9e91cc92fe6e5865dc res/levels/multi/mpequake.rgn
+  4ae0ae79ba8e6661f4aa4dbba69810be3f93b12965dec8b9a9ffa32586daa50e res/levels/multi/mpequake.rlm
+  dbc707e575fdc5c87dba14562b13eb2d47225a01cc230c9a85b1a876d00a9271 res/levels/multi/mpezmart.rgn
+  c2b41397860f4d0a6f7c2f041dd76560ddaea9ae37f13ee5ad9a8dc6d2d376ec res/levels/multi/mpezmart.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpfarm.rgn
+  e273ec29a3a53e9ce811a51031cb1aa8342e537a58bf28fe2cd50f6c328fd791 res/levels/multi/mpfarm.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpghetto.rgn
+  38e3bd9614137ec5332c73a6ffc6841ccdbf022ad90ab50cf31e4dd2f161fd27 res/levels/multi/mpghetto.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mphome.rgn
+  c43190e9e6b95002a851ef6e72fe2ff9ead325d188df4b8f120936d73a80dc39 res/levels/multi/mphome.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpindust.rgn
+  f03e52f1ec1ecaf87fccbe6877687b144859bd3107402325355ec42a8a280e6b res/levels/multi/mpindust.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpparade.rgn
+  23ba6f889a6dafd2570eef81f9c30e36f6004506ae44fd15e6a2e74f76f937b8 res/levels/multi/mpparade.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mppark.rgn
+  e0d385d18d968d7392dc75636203519880865496867f40edf6a8d9f2fb9e7b30 res/levels/multi/mppark.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpresort.rgn
+  e4b9d7029d493db9acddc0c5197a6de56245cc67a6e09e5350a47e8034b812b4 res/levels/multi/mpresort.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpsalvag.rgn
+  c4a674b92ddc78eba1060a616fcc7b9ff2f4d68053045ab96a134c9e0be9a727 res/levels/multi/mpsalvag.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpschool.rgn
+  8607a11efdb6af71b88cf9cdda8a49ef8e298b187838bc6ce952cc1e24d88d0e res/levels/multi/mpschool.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpshanty.rgn
+  557ede854d925aa76f6efd43bed6dda32e7ec2d67d316f5201bf53d9a4cdf509 res/levels/multi/mpshanty.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mpskirts.rgn
+  161ff40b8a9498dc9a28cb781aa8c44b6fcff58b6fb6f620ed7e4d5791db5381 res/levels/multi/mpskirts.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mptraile.rgn
+  bc4e49e7aa7faa344515182d76e490067fca9471045e0b287a1751604d3e91ff res/levels/multi/mptraile.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mptrain.rgn
+  a4c566864eaa276fb15c42880bcdc91b8ba5a0cecb5001465eb0981895325dc2 res/levels/multi/mptrain.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/multi/mptruck.rgn
+  8b11b441996a9ed659b0a795a8c4024d0333a8258a16c051044f1c8ef7387f69 res/levels/multi/mptruck.rlm
+  339969152cba25783afffb35acb0381cfd01f2b8d9ec2eaf70e885548b77f81c res/levels/postal_plus_realms.ini?gog
+  627b4ded22ba8e08c9d23a684c0775468f74a76d76ed5fc55f44df746113a6da res/levels/postal_plus_realms.ini?steam
+  e3be3fbf934f14724eb5f39cb9428b53cdfd9c267225d414a5b566b4872f0e89 res/levels/single/easy/eOsaka.rgn
+  f0da3fc9570a199bbbb3eab5cbea028a7b4d83c67d8ce272a49e3356056fd753 res/levels/single/easy/eOsaka.rlm
+  f2a3e0d2202eb09816cf5134fcdb69b7d72e6c7203a361e5562852fe4774d3cf res/levels/single/easy/eTokyo.rgn
+  f8abdf6c14f4c221495617b665bb56b32bf23168a00ee9cbe40475eef87ee562 res/levels/single/easy/eTokyo.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/easy/eafb.rgn
+  a1971e0df5a6ba4293b31ded09cd5c68523035710ec12278fc80751809155a27 res/levels/single/easy/eafb.rlm
+  58a15c1037f4ff39cee37a9ce25ef287ab90eab296d53adfc60d8f19eda02e85 res/levels/single/easy/ebridge.rgn
+  23c4e2e4be53b452cf12647dd13fb099995d29aa14c3f8c8c0cd9b88b8c5245d res/levels/single/easy/ebridge.rlm
+  8ff901d48ec81dbba712e3cf5a6972f0d2388f9ba67022276f171a1c4ff7a540 res/levels/single/easy/ecity.rgn
+  2d2acde32d87f46fb966baa4ef74ad02bdfe6fbdc10ee1c57ccb989631f46d51 res/levels/single/easy/ecity.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/easy/econsite.rgn
+  9f3286f26e0382af62aa345c354f86488567e39ad4b9fa3f41f15047b6646fd2 res/levels/single/easy/econsite.rlm
+  0a4d6f4bc71ebc367e440e28678d5c49ffde8af2f6660bed7b23ea5fe6378cc8 res/levels/single/easy/eequake.rgn
+  fb1067be94f50110d93bd39986ba27064dcb68ce024a14bd95065921a9714398 res/levels/single/easy/eequake.rlm
+  eff07e738e37e30aeaaa1392d8bb606543be6707175a4fe41555bbe830f5eafb res/levels/single/easy/eezmart.rgn
+  793ef2f008342c795b672c3d957addc73f46063a1f68797c9305711542aba6e4 res/levels/single/easy/eezmart.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/easy/efarm.rgn
+  77c5a531c424a88c072256c125faa6b685f1af9a71079b1ac61931d2d6abf99d res/levels/single/easy/efarm.rlm
+  83e058a31670d495c769eea4c62a76a1da0b7f1269b9a071095cdf609ec09de6 res/levels/single/easy/eghetto.rgn
+  b5974b320b577402e0e09965758e67a608178300f681eef8af2cc4bafc50e26d res/levels/single/easy/eghetto.rlm
+  d8fc2922a2a6a13664adc8bf48e0305b7268decdff8d3b3d879f935b7a2502e9 res/levels/single/easy/ehome.rgn
+  3d66cca89f507d470a685d94232ba49564cba01a4c9f798829ed2d1a7c2967ca res/levels/single/easy/ehome.rlm
+  f9f315512d205386c5d40dff83cf4581c820f9d2b75419d092f4e266e95e90f1 res/levels/single/easy/eindust.rgn
+  c4e1fdef87da00cdb3d1916173be1135893e8aa6bb81b0958699b7f64a446709 res/levels/single/easy/eindust.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/easy/emine.rgn
+  40c52004fadb6c28ebc6eaa05fc8010a0e6822081935175ed77775eb172a4ff8 res/levels/single/easy/emine.rlm
+  a1ba090a79c4774601dc93a8e1b24aca355256dbe58d79086e4f4042f4bf3aa0 res/levels/single/easy/eparade.rgn
+  34edcbe2e1c67bb31040ebb893b9602ccb4f221d614a98a57d05f851fa17cff0 res/levels/single/easy/eparade.rlm
+  2d100957a1d9b4ca8d37ecdacda8b7691ed0f476331b6d2a95055cc49a4c1841 res/levels/single/easy/epark.rgn
+  1933a3694e45989f81a7f9ffc3a6d4ed17cfca7df7bcc98baa37faad18682d50 res/levels/single/easy/epark.rlm
+  6f8a4459e130706372229f9aa4624a817533f21c7d55d7a9e431d54878b614cc res/levels/single/easy/eresort.rgn
+  5f53c84bdf9dc110537e63e550977ff7732142aa4192f93aab25bc1f12b6784f res/levels/single/easy/eresort.rlm
+  9c8519f95180a4ec7f9786f91061e0a81ea9e8f801db6086ada0b334634a3ce3 res/levels/single/easy/esalvage.rgn
+  49fe237cd935f43e9ce07874a433b7260511c39a7d9068c457ef85937ee442e5 res/levels/single/easy/esalvage.rlm
+  fda3e3fae61e15b7b8cf0de678bcf27a56a02fb5eb2182fa0b9da4ca85696447 res/levels/single/easy/eshanty.rgn
+  456b8faaaf83de8a38515a1737a4ac0310dfbbe8dd5de229a53dd6fa928be06a res/levels/single/easy/eshanty.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/single/easy/eskirts.rgn
+  b83016346ddf44b0a8a84cc105735f839c35438545226768f5063bea0d967c30 res/levels/single/easy/eskirts.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/single/easy/etrailr.rgn
+  3c6b2e10487d9205301f6564150583baaf7c28b2e45f0f57dab5d4709de99bb5 res/levels/single/easy/etrailr.rlm
+  8accc5f719be20dafb18381c9ac50f863105db327cb392b1548150e4f8a93a93 res/levels/single/easy/etrain.rgn
+  b273394ffa3de37caddbf22fe619ada9c5cfe6708a62ff6a3591eb72fb9943c8 res/levels/single/easy/etrain.rlm
+  3059d36fbc1169ec9a2d88434f84374316470a103973afabce259d6cf43b30ff res/levels/single/easy/etruck.rgn
+  5474122bfbd92e2722a4f3f8147b86ae2ce5d022c5ffb64d47dd64edc9ef466e res/levels/single/easy/etruck.rlm
+  e3be3fbf934f14724eb5f39cb9428b53cdfd9c267225d414a5b566b4872f0e89 res/levels/single/hard/hOsaka.rgn
+  fad553581167ccc22302232660792e613c4b06cc5e2bd52ba8d24282cc008a08 res/levels/single/hard/hOsaka.rlm
+  f2a3e0d2202eb09816cf5134fcdb69b7d72e6c7203a361e5562852fe4774d3cf res/levels/single/hard/hTokyo.rgn
+  de1651ae08cd58045cf368355612d6e6211011a2d28d14e1fb308aec829dcc55 res/levels/single/hard/hTokyo.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/hard/hafb.rgn
+  a5ba81f6c04fecccb30138ed706a9b97c52851f4a1703bd45e2285d1f45999b7 res/levels/single/hard/hafb.rlm
+  58a15c1037f4ff39cee37a9ce25ef287ab90eab296d53adfc60d8f19eda02e85 res/levels/single/hard/hbridge.rgn
+  523953adaccd8a70dd05672adecd48b58c564fc1068a3f0bd5cb5d39a805dea0 res/levels/single/hard/hbridge.rlm
+  8ff901d48ec81dbba712e3cf5a6972f0d2388f9ba67022276f171a1c4ff7a540 res/levels/single/hard/hcity.rgn
+  4b170956e0589af83ea597b4103bd0f95b9251796a8a04aa931f96f76c23ebab res/levels/single/hard/hcity.rlm
+  49a4b87344a763215345c40949ff0603c1b59947a4a1b5ac0ac636453a08a988 res/levels/single/hard/hconsite.rgn
+  5366ef6d6be46725b8c14660e014e127d8e6eb54d85c596c22c13e66b023eb7a res/levels/single/hard/hconsite.rlm
+  a797b877058754a5697ab56c1b5d0488ac9ab11e051e58b1c74ad7547a871e69 res/levels/single/hard/hequake.rgn
+  1ca1cdcf14b1f0db31381d0d131225104b6189c0624c05ffe0e39a9e9cd8d34a res/levels/single/hard/hequake.rlm
+  be07d82f03175570ab4a3443261d237bc6b8c59604a2d8216cd106ffcc97803d res/levels/single/hard/hezmart.rgn
+  510077594cab78b86ae51363a06ade5132fe67a4808920d681b6fa2053bd8a12 res/levels/single/hard/hezmart.rlm
+  74fde1ce91f7895a808205406247a88c2d5a041aaad94e88410ad226df566172 res/levels/single/hard/hfarm.rgn
+  f6d0821b9f95dda866ab2d4a46d452b68bda6e823d53e063ead42ffbf17f15e7 res/levels/single/hard/hfarm.rlm
+  83e058a31670d495c769eea4c62a76a1da0b7f1269b9a071095cdf609ec09de6 res/levels/single/hard/hghetto.rgn
+  4a7bf789bd0f782f3b311e80af8f10036c9577c12a4213a6480cb25bca34da0e res/levels/single/hard/hghetto.rlm
+  1d52653324199072a09e6e7bc988e7b5880acb8a20d8b0f3f2317a9b0a034aaf res/levels/single/hard/hhome.rgn
+  b46fcd1d18c42284150cd24669ef81f773664055f517f969147aa99a423c69c6 res/levels/single/hard/hhome.rlm
+  df843fd570a53e7962170375416e7062b6ef6950c7c9f293a4f8747ef9e5c3bc res/levels/single/hard/hindust.rgn
+  33d387bf1230488899d7de5b324b264591adf0a365ac5f8a0c9156473efcf470 res/levels/single/hard/hindust.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/hard/hmine.rgn
+  43cb1cc4dd6f654fb7d319dbfa83a7008d12143b52af79bca9e72604171fe2ca res/levels/single/hard/hmine.rlm
+  f28b38713990dc9d6ddb095d111238dd0e07aa5347c9b5f089f032779b2d2179 res/levels/single/hard/hparade.rgn
+  2cccd58d1c85e9745e42d9b324717d09fcc9cb261b6aa2bae612060582ed60d7 res/levels/single/hard/hparade.rlm
+  51e0fec372d7cf29d8c7b2b6163fdf52c00e3b9484dafddad837a97ee51d9fa6 res/levels/single/hard/hpark.rgn
+  e60c93bd6f2572d36c3df420dd6f304f3c82b40a271a97f1d9ceca89bc9a7c2c res/levels/single/hard/hpark.rlm
+  f0b487bf7d270b07717b67a1a5aae8ad9ae07031af59144ad4fd24ff57cf8c4b res/levels/single/hard/hresort.rgn
+  f52ab0afb24db9854d986bef0c459557374397eba8407b9d0715110f3d20ec32 res/levels/single/hard/hresort.rlm
+  ea2f84f8f9e1927db55123223c5fe36850daeca25a54dd9e047b6fcb79d7a885 res/levels/single/hard/hsalvage.rgn
+  587ca8a8b21415eb8494bf20dbe1dcbd870bf14283468bf3e33d230d8b6bfc05 res/levels/single/hard/hsalvage.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/hard/hschool.rgn
+  1f9dcfa336e0afb8f5e073e8c9f23fe826ca7110413cc8eb56b8a32a3a03ceb4 res/levels/single/hard/hschool.rlm
+  6fe9c084fe12bf68d2dac08753c97a889bcfe0ea55eefb6c7aaeeda05cf829db res/levels/single/hard/hshanty.rgn
+  64f7a471283e00844f6a9b01466b20c81ae16eab329cfbc7992123579db1837c res/levels/single/hard/hshanty.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/single/hard/hskirts.rgn
+  5520cb2a2cfb1d2e0785233463698a9cdeb550e7487806fa29f31fc19dc63a31 res/levels/single/hard/hskirts.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/single/hard/htrailr.rgn
+  db59dc5c72b3a80e6bfeb5c928dada718e0b36c99c1fc164e1b7886d17d8b137 res/levels/single/hard/htrailr.rlm
+  8accc5f719be20dafb18381c9ac50f863105db327cb392b1548150e4f8a93a93 res/levels/single/hard/htrain.rgn
+  9ad538d63dd0492ccce63b70cf138250e1a24576c9e2fe8259bdceb50729cc04 res/levels/single/hard/htrain.rlm
+  3059d36fbc1169ec9a2d88434f84374316470a103973afabce259d6cf43b30ff res/levels/single/hard/htruck.rgn
+  42771c8dba788f63f0a8f66f74f3b8f29e07438a01ead976020943e93ddc2a4f res/levels/single/hard/htruck.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/hard/tschool.rgn
+  f6124ef6160fa4cb9fd33de8353bcb0b4a4c9f9ab77b5fff1fa39aed02fab4e8 res/levels/single/hard/tschool.rlm
+  a9836ffe59cb26f0f3eb7de9f7adb26ef19cf86af192ffc665908fff22a6d74e res/levels/single/index.rdx
+  e3be3fbf934f14724eb5f39cb9428b53cdfd9c267225d414a5b566b4872f0e89 res/levels/single/medium/mOsaka.rgn
+  dd96d015830cf273e36129ccf2851ed6cc41fa325ee4c48b746f237eddb824f3 res/levels/single/medium/mOsaka.rlm
+  f2a3e0d2202eb09816cf5134fcdb69b7d72e6c7203a361e5562852fe4774d3cf res/levels/single/medium/mTokyo.rgn
+  48676b086b1e86f616ebd1a9030476ea3be22e05405e9a450b6533f0e85b87c4 res/levels/single/medium/mTokyo.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/medium/mafb.rgn
+  8dfd85f26014c42dc3e1deee6b3bfb4a4b35889e05d799613bb06b7fe8cc94a5 res/levels/single/medium/mafb.rlm
+  58a15c1037f4ff39cee37a9ce25ef287ab90eab296d53adfc60d8f19eda02e85 res/levels/single/medium/mbridge.rgn
+  6ea118457a1a8fc098e570dffb73026eb82445b37bb24fc9a09de0f398253bf9 res/levels/single/medium/mbridge.rlm
+  8ff901d48ec81dbba712e3cf5a6972f0d2388f9ba67022276f171a1c4ff7a540 res/levels/single/medium/mcity.rgn
+  bc806de90f16cc8e4ff7d7778d1fa1f8467c6a9d01605709cad452284b25c1e4 res/levels/single/medium/mcity.rlm
+  ec1d20d7d1c09e999b0e4032e1d1135d0d30946f69b49746b8e29bcbe741d498 res/levels/single/medium/mconsite.rgn
+  39c70e3021d2c8df9f1872c08b86efcc95bf48f2bd235cd083d33aeb46e80183 res/levels/single/medium/mconsite.rlm
+  15fb165f968ea3755d95427113ff843a1ff61c5e9d9de0d4a8609648e30f0eb4 res/levels/single/medium/mequake.rgn
+  988f5cf6e0d7624f4ebfd1ab430518cad5e8241f09a2f5c88ca97b9f7f79b840 res/levels/single/medium/mequake.rlm
+  eff07e738e37e30aeaaa1392d8bb606543be6707175a4fe41555bbe830f5eafb res/levels/single/medium/mezmart.rgn
+  52788d640129474dd5bd3babca134f3b6e6aca3cc7e7732ee37b765700ad8cac res/levels/single/medium/mezmart.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/medium/mfarm.rgn
+  5bf2c22addec17695f2827e0ea38a603dbf4ce0ae1702336cdf95d35990931ba res/levels/single/medium/mfarm.rlm
+  83e058a31670d495c769eea4c62a76a1da0b7f1269b9a071095cdf609ec09de6 res/levels/single/medium/mghetto.rgn
+  1ec7a32e141b4b6886c1388260a327580046b61b6913743b3257dca2eede3d87 res/levels/single/medium/mghetto.rlm
+  67a40f81daf340e0b2cd8610edde15978ed361cbcf38408a913bc35073fd677f res/levels/single/medium/mhome.rgn
+  ebafb1a901943555a463f7718dbb478aaf77b1a5959624b3a36d48e6dfd1de38 res/levels/single/medium/mhome.rlm
+  df843fd570a53e7962170375416e7062b6ef6950c7c9f293a4f8747ef9e5c3bc res/levels/single/medium/mindust.rgn
+  2e24a42b6158125b2e3307f77112fd3dc8d38b21bf127445071f509064d0a22e res/levels/single/medium/mindust.rlm
+  076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560 res/levels/single/medium/mmine.rgn
+  f4356373ff5f808b645b1475058207f0c1c605e8c59b8fcedd4f8c2926f16a00 res/levels/single/medium/mmine.rlm
+  59aad47257cbd657cce4b4a6a88d892b5dc72e755a1ed961c8b917c1cbd24fbb res/levels/single/medium/mparade.rgn
+  665d5c8272449a30516e921b671348243ef9413d14d36c80ee471d3664818312 res/levels/single/medium/mparade.rlm
+  51e0fec372d7cf29d8c7b2b6163fdf52c00e3b9484dafddad837a97ee51d9fa6 res/levels/single/medium/mpark.rgn
+  78ed8f2e44053f5cec27a6e70fa3375925acc7bc2726937c1ee936716bc5a3d1 res/levels/single/medium/mpark.rlm
+  f0b487bf7d270b07717b67a1a5aae8ad9ae07031af59144ad4fd24ff57cf8c4b res/levels/single/medium/mresort.rgn
+  6e9831e37e98048278b840dd2b798de36d1d7e30c8a6e2957be7d762d2e839f9 res/levels/single/medium/mresort.rlm
+  9c8519f95180a4ec7f9786f91061e0a81ea9e8f801db6086ada0b334634a3ce3 res/levels/single/medium/msalvage.rgn
+  85318e307927e54d36ce9e1205cacbf544c0cc42bc0f46e6f0c632d7cc130d3a res/levels/single/medium/msalvage.rlm
+  8c40e2ac8af5cad68a721448b0590c5b804af1db38b6627f302e0a6a0bff788f res/levels/single/medium/mshanty.rgn
+  d8b442a2d6e81f14e37609f942c670f1ccb456cec29ec62c23019bfbf8fd86f9 res/levels/single/medium/mshanty.rlm
+  9d8a82e14c83bca3a6d265fb95f94ab4970c309c2c4b806b2b89ba3ae9cbf50c res/levels/single/medium/mskirts.rgn
+  8cd8197144b8418365b77ffdd5e2fb9f9c7a45eea5ce838efba195f9fb23e0e4 res/levels/single/medium/mskirts.rlm
+  518ce3f7cb4e55e5f479f34a44e35259cca52d5492650669bf963e6486268042 res/levels/single/medium/mtrailr.rgn
+  ab48e12e508ccbcb6fee8bfc39831eec9233b21e1c054a356149ac793e7427e5 res/levels/single/medium/mtrailr.rlm
+  8accc5f719be20dafb18381c9ac50f863105db327cb392b1548150e4f8a93a93 res/levels/single/medium/mtrain.rgn
+  3e9879ed2d7b334b231cf590457b96af9ecd327313af6f2cea3013fb2a1a19a4 res/levels/single/medium/mtrain.rlm
+  3059d36fbc1169ec9a2d88434f84374316470a103973afabce259d6cf43b30ff res/levels/single/medium/mtruck.rgn
+  7df0d4af9afe95c9bd7d307e3916618b6813ba69f99eea24befe292205903c95 res/levels/single/medium/mtruck.rlm
+  c45d28ed204f8da2ee84c8be3a96239270a4f629b0d31c1e12c6af1ba8b4b72f res/logics/beserk.lgk
+  cd10e991efd9459ea46221294d909ba6416f6d42e5190fa4f3dd39715757de26 res/logics/bouy.lgk
+  514ade673e64b1d0ad0f5c6fff174ed5376cae9751ee90e57939159f7dbef8d8 res/logics/child.lgk
+  d837dbaf5c50dc4a6510671a5acddd9575c125b97b88b80a98b956309a0ddbe5 res/logics/default.lgk
+  2e54fbacd55e1f1a8c507b2db9f228a308c88f27396c0e91c7f523d3382cc831 res/logics/fodder.lgk
+  c9574d438bc943c21b1cf45de9d1aef4940d157639105fe2edeaf377098b5235 res/logics/guard.lgk
+  4de5cb864ac18b7a96bd7a2ae544023e6f2bf6bcefc0dc35f77e65db5d2a5902 res/logics/helper.lgk
+  d9fd4b1eef3659b52c1b4921755b917f425d4116111ed4248676913f849bb16e res/logics/lurkfar.lgk
+  211fd8370a0b48a6ac88068ae4c263178945fcab3ec962cb519264241bc09740 res/logics/lurkmed.lgk
+  06843264e6bc420d7ea3890a25479faf385fc3a7d6252c79543ccd6489900c59 res/logics/panic.lgk
+  d28cc2f9cd97b66ed87347fc3ab3303c7258121d908f9eda01d622f0f2bf52f1 res/logics/pop_only.lgk
+  4abe681ec20c1ef38b82d74590b5ae2a92e4a38eec16509908c023015c97e087 res/logics/popout.lgk
+  eec5134a6bb32acf66afee3366db28825569804f0ee8ac030ca7a1c0fcb45c62 res/logics/protest.lgk
+  f84ed00ff0170ad8c36eab0aa45b68a0c5be99de81e6dee11278dab381d67ef4 res/logics/queenbee.lgk
+  211fd8370a0b48a6ac88068ae4c263178945fcab3ec962cb519264241bc09740 res/logics/srfoddr.lgk
+  e369be0648eb48ead0445826c849385b520e6f1adb8a519a2e3a0c0d665df54a res/logics/standvic.lgk
+  d2dcf327ce2c7cb4ff7d8540b26484b254b6f52271b0472c8f8dc720c7354e10 res/logics/test3.lgk
+  d2cb2f426f98c7b060a4095bd5f1555836d7d6e71a77fd4aaf9fcfe16578a474 res/logics/tpopout.lgk
+  c8703d55167fbfec3c0ba15b32bd014c47ed88104bdf9b8f0cbfe308f5b68a82 res/logics/victim.lgk
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 res/res.sak
+  b5745efc6d97802372f1b009e26c77e103ef1ae572fe7529839e7517b0501866 res/shell/browser.gui
+  33133566d82a45e105e10abfdecb0ee95a7e88712c4d78b935fd10759f37189b res/shell/chat.gui
+  33133566d82a45e105e10abfdecb0ee95a7e88712c4d78b935fd10759f37189b res/shell/chatin.gui
+  de29ae6459e222b280c567ce20b894efcaad03d7fb2877cae172c8abb24b16b4 res/shell/client.gui
+  4ee2d9aeb2377c24c4e70e321910c2b938679acf28e761003523c1f6ece5407a res/shell/server.gui
+  f1d7cbb7e97351477cdcea23e40259abbf0ac31156a1f5c04ec99833b83d510d res/shell/shell.sak
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/abstract.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/baboon.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/bluehead.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/corridor.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/dblood.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/dholo.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/dredeye.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/fdoor.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/flash.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/forest.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/glassguy.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/guy.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/hellbrth.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/jacketbg.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/maskfire.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/monster.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/osaka-1.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/pit.bmp
+  06165034d04e4e19e1607785df2ef832e6771ed75d72116b38bac3775172ae12 res/unicorn/postal.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/real2.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/red2.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/texbeast.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/texteeth.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/tokyo-1.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/torture2.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/tossle.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/ttlmorex.bmp
+  0259243c0af95090c5a10544c56c1181b355543914e5764c4a03656c173e9a8e res/unicorn/war.bmp
+  23a13140091f125b89437d41ce4813b2b22bc93fe0a9147abd0e2da425512ee6 res/xmas/new22050_16.sak
+  9a36a777002d24119ad9bba18259f7776b818dfd7c9173e6f5b40c4657dc4601 res/xmas/newgame.sak
+  f8360985e3adbbdddfad116cb837cf84987acbcc6a7cd39f5425889cdcd52090 res/xmas/newgame.script
+  1b76c2ca6450f8e6ba310c85d5fd1ee03d09d69004e5f3ab8dd59afc34eaee6d res/xmas/newsound.script
+  99d7630b4d704a484342ee416fda207e7504fc5a44146df9ddcbc92fc1cf377b title/logo2.bmp
+
+...
