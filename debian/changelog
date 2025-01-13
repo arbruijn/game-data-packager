@@ -1,10 +1,12 @@
 game-data-packager (81) UNRELEASED; urgency=medium
 
   * New games:
+    - Postal [Sébastien Noel]
     - Prey (2006) [Sébastien Noel]
     - The Settlers II [adetiste]
     - Thimbleweed Park [Sébastien Noel]
   * Bug fixes:
+    - packaging.deb: Systematic support for all dpkg architectures [smcv]
     - civctp: fix Categories and Keywords in desktop file [Sébastien Noel]
   * Launcher:
     - add support for the MOHAA dedicated server [Sébastien Noel]
@@ -14,7 +16,7 @@ game-data-packager (81) UNRELEASED; urgency=medium
       + Update to the salsa-ci-team's current recommendation [smcv]
       + Disable piuparts, not reliable for contrib packages [Sébastien Noel]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 15 Dec 2024 12:01:22 +0000
+ -- Simon McVittie <smcv@debian.org>  Mon, 13 Jan 2025 23:26:09 +0000
 
 game-data-packager (80) unstable; urgency=medium
 
