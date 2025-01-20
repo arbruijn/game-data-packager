@@ -41,22 +41,6 @@ this looks like something that could be done with GDP + GDP-runtime
 
 ----------
 
-Try to recover these additional levels
-
-https://askubuntu.com/questions/36908/numpty-physics-fullscreen-additional-levels-in-a-deb
-
-https://doc.ubuntu-fr.org/numptyphysics
-
-cd /usr/share/numptyphysics/ && sudo wget -r -np -nd -A.nph http://numptyphysics.garage.maemo.org/levels/
-
-(that's not the usual "curl url | sudo bash" ... still scary)
-
-necromancy:
-
-https://web.archive.org/web/20230308155517/http://numptyphysics.garage.maemo.org/levels/
-
------------
-
 Bolzplatz2006 was found there:
 
 https://github.com/frenzymadness/AutoDownloader/tree/master/examples
