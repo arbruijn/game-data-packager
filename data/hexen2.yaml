@@ -33,6 +33,8 @@ packages:
     # Word 6 .doc, can be translated with antiword
 
   hexen2-data:
+    gog:
+      url: hexen_ii
     steam:
       id: 9060
       path: "common/Hexen 2"
@@ -40,12 +42,91 @@ packages:
     - data1/pak0.pak?v1.11
     - data1/pak1.pak?v1.11
 
+  hexen2-music:
+    data_type: music
+    expansion_for: hexen2-data
+    install_to: $assets/hexen2
+    gog:
+      url: hexen_ii
+    rip_cd:
+      encoding: vorbis
+      filename_format: "data1/music/track%02d.ogg"
+      first_track: 2
+      last_track: 17
+      known_rips:
+        - filename_format: "music/track%02d.ogg?gog"
+    symlinks:
+      $assets/hexen2/data1/music/casa1.ogg:
+        $assets/hexen2/data1/music/track02.ogg
+      $assets/hexen2/data1/music/casa2.ogg:
+        $assets/hexen2/data1/music/track03.ogg
+      $assets/hexen2/data1/music/casa3.ogg:
+        $assets/hexen2/data1/music/track04.ogg
+      $assets/hexen2/data1/music/casa4.ogg:
+        $assets/hexen2/data1/music/track05.ogg
+      $assets/hexen2/data1/music/egyp1.ogg:
+        $assets/hexen2/data1/music/track06.ogg
+      $assets/hexen2/data1/music/egyp2.ogg:
+        $assets/hexen2/data1/music/track07.ogg
+      $assets/hexen2/data1/music/egyp3.ogg:
+        $assets/hexen2/data1/music/track08.ogg
+      $assets/hexen2/data1/music/meso1.ogg:
+        $assets/hexen2/data1/music/track09.ogg
+      $assets/hexen2/data1/music/meso2.ogg:
+        $assets/hexen2/data1/music/track10.ogg
+      $assets/hexen2/data1/music/meso3.ogg:
+        $assets/hexen2/data1/music/track11.ogg
+      $assets/hexen2/data1/music/roma1.ogg:
+        $assets/hexen2/data1/music/track12.ogg
+      $assets/hexen2/data1/music/roma2.ogg:
+        $assets/hexen2/data1/music/track13.ogg
+      $assets/hexen2/data1/music/roma3.ogg:
+        $assets/hexen2/data1/music/track14.ogg
+      $assets/hexen2/data1/music/casb1.ogg:
+        $assets/hexen2/data1/music/track15.ogg
+      $assets/hexen2/data1/music/casb2.ogg:
+        $assets/hexen2/data1/music/track16.ogg
+      $assets/hexen2/data1/music/casb3.ogg:
+        $assets/hexen2/data1/music/track17.ogg
+
   hexen2-portals-data:
     longname: "Hexen II Mission Pack: Portal of Praevus"
     expansion_for: hexen2-data
     install_to: $assets/hexen2
     install:
     - portals/pak3.pak
+
+  hexen2-portals-music:
+    data_type: music
+    expansion_for: hexen2-portals-data
+    install_to: $assets/hexen2
+    rip_cd:
+      encoding: vorbis
+      filename_format: "portals/music/track%02d.ogg"
+      first_track: 2
+      last_track: 12
+    symlinks:
+      $assets/hexen2/portals/music/tulku7.ogg:
+        $assets/hexen2/portals/music/track02.ogg
+      $assets/hexen2/portals/music/tulku1.ogg:
+        $assets/hexen2/portals/music/track03.ogg
+      $assets/hexen2/portals/music/tulku4.ogg:
+        $assets/hexen2/portals/music/track04.ogg
+      $assets/hexen2/portals/music/tulku2.ogg:
+        $assets/hexen2/portals/music/track05.ogg
+      $assets/hexen2/portals/music/tulku9.ogg:
+        $assets/hexen2/portals/music/track06.ogg
+      $assets/hexen2/portals/music/tulku10.ogg:
+        $assets/hexen2/portals/music/track07.ogg
+      $assets/hexen2/portals/music/tulku6.ogg:
+        $assets/hexen2/portals/music/track08.ogg
+      $assets/hexen2/portals/music/tulku5.ogg:
+        $assets/hexen2/portals/music/track09.ogg
+      $assets/hexen2/portals/music/tulku8.ogg:
+        $assets/hexen2/portals/music/track10.ogg
+      $assets/hexen2/portals/music/tulku3.ogg:
+        $assets/hexen2/portals/music/track11.ogg
+      # track12 isn't associated with any midi file
 
   hexen2-hexenworld-data:
     longname: "Hexen II: HexenWorld"
@@ -142,6 +223,22 @@ size_and_md5: |
   3703272  7642a3760b1dda4462fe03714a4d2f42 gamedata-all-1.29b.tgz
   1712606  651875f3aae22893050846f9b1cb4449 patchdat/data1/data1pk0.xd3
   1422024  3b7f2bb3ae64ac1cfa8ad7e3084efc8b patchdat/data1/data1pk1.xd3
+  8269220  c940b4e020d846fa52514da17bb6d84e music/track02.ogg?gog
+  8265097  1a91a8703aa3c109e3f00996e76891f6 music/track03.ogg?gog
+  8188811  3485b614482fcf1004b0a733d21370b4 music/track04.ogg?gog
+  8270378  2f05dad78f79ca5b950b409bfb1bc672 music/track05.ogg?gog
+  8003321  0c647a2645d503e7ad7cb0f52950d1a0 music/track06.ogg?gog
+  8580729  8a6b1baffe2b3f37bc36223ec80e0cb0 music/track07.ogg?gog
+  8233388  a3e5188f35afb6a31039789483d0be7d music/track08.ogg?gog
+  8101678  5cdf826ac7c25c2acfe3f85a52a73ab9 music/track09.ogg?gog
+  8558120  1ae6d66e1b4abacb4d54bca7abe8bbad music/track10.ogg?gog
+  8249496  22c61dc2419181dd7318f35570684a2c music/track11.ogg?gog
+  8462299  0d3c17135b8370bcc204a197c6489904 music/track12.ogg?gog
+  8765692  4f5ee3bcaac575835ed365a5eca51f2e music/track13.ogg?gog
+  8255606  e9588b3e7efb03748564bda55abf511b music/track14.ogg?gog
+  8248360  60fb9e0b5079aef24ad8e95c2ae0d1ca music/track15.ogg?gog
+  7860018  a3496f7dc354358df2b600271a1b78c5 music/track16.ogg?gog
+  8133343  c57459f0cb979ac60c5961e5ab357b3b music/track17.ogg?gog
 
 sha1sums: |
   15358c105f88f8099fe889150a83022992c7357b  data1/pak0.pak?v1.03
@@ -159,6 +256,22 @@ sha1sums: |
   da71c4c676e09704d47fe653b7375e1975f41d1c  gamedata-all-1.29b.tgz
   d14ee80d5c0224230888bd27f697ad59a78a441b  patchdat/data1/data1pk0.xd3
   e9cc009c8ac2b9795e7fcd3f60f794470e0c7f56  patchdat/data1/data1pk1.xd3
+  7414255a28234a0e0c150fd00e87b5c497174b0a  music/track02.ogg?gog
+  9c90fd75f0090213181cac3116d768238161aaa6  music/track03.ogg?gog
+  44e4ec7b1aed4324b7b6fc090ba9bb44d5bfb684  music/track04.ogg?gog
+  724ae7c52c69952604d9da7f40010a6a3edc4b3a  music/track05.ogg?gog
+  a597c4debfb6f6fbea27da268e1ac26f82d8fd39  music/track06.ogg?gog
+  da67f72924680c8718d949c481c85badfe5da53e  music/track07.ogg?gog
+  526f9cfdebd58959ee330e8f1c04069554173fc6  music/track08.ogg?gog
+  655deb12eb3967d7ccf3693c1da212c34e8cc79c  music/track09.ogg?gog
+  b7217375c47c5d971a41aac81ae47b4a203e39bf  music/track10.ogg?gog
+  1f725b5506ca7b3829bbc0d2ee7f146d9bc50dea  music/track11.ogg?gog
+  c935e070d047da1f47cf183727f77fb60eeb9a52  music/track12.ogg?gog
+  75bcebbebeb420f10e0add47f7c6b24faa73a8d7  music/track13.ogg?gog
+  6c919c01e8be501d185a6111b70053be0a4f3dc1  music/track14.ogg?gog
+  ab3f83e10ecf8bfe4e70b087ce4a6ba091e0b852  music/track15.ogg?gog
+  6f58cfa2952a9dacbac2fd4f91803d651d057bde  music/track16.ogg?gog
+  d336989ab51ad6ff76e36b9e49d3f8665c9e157d  music/track17.ogg?gog
 
 sha256sums: |
   57936acc4cd9abed7acb480dd9c6d59c7c98e96e4eca4e2d04f390d2dfa5ffde  data1/pak0.pak?v1.11
@@ -174,6 +287,22 @@ sha256sums: |
   a1ac5f4df654b1cca692f858c2e4bb70cfdc3e2504e9462a1635a49137963ff6  gamedata-all-1.29b.tgz
   deba9d41e95ad76e2d4623b99125f3fea01f48bd9fb55ff168caa717afa04189  patchdat/data1/data1pk0.xd3
   731e2c81541d246c6d7fc2e8972f1c021dfc75479ea70dc1b62f773d6ec42aa7  patchdat/data1/data1pk1.xd3
+  d9f94a13ad7bef27286095d4601c17b6640520ffa26e96ebc280f3999e75505b  music/track02.ogg?gog
+  e1f8057e323df8172c496d25919be244a3e3eb6618e6309ccb646c3f4fed9c65  music/track03.ogg?gog
+  2ebaef2d504224003a72f399193a6abe77d44319d8a59c08db27c61250d2b657  music/track04.ogg?gog
+  ee209cdd1cd9041ee0e71275e8276ae8c288e3351924ae41d903c44ad1aabc21  music/track05.ogg?gog
+  eee81d6aba86eeb702890c79e0734d9458a9433d9aaa3b76ceeaa514152df7f6  music/track06.ogg?gog
+  55bea38942af397e018df59412e44bfeb072823e12037b1fc1db1d0affc49515  music/track07.ogg?gog
+  8522abf377bf72468e5e981eba8d9fa791c968e9d04b73207d6f87fa61f5d4e2  music/track08.ogg?gog
+  7b7793f3108e294f94fdc19cbe8937ebd6aac32fdbd5a46dd03cc6d4a5463b9a  music/track09.ogg?gog
+  3776a03fd5b357cb2356c0bdc4d278dff64dbe0f3e28eeed0322fdb3032aa5c3  music/track10.ogg?gog
+  b366bd73befbf5be010e7c069bb33ceaf28ce27fb21d34e1d008a2174ede4f7f  music/track11.ogg?gog
+  3060d0ad17b52effd63610b381b6dc82778dfff193f0e7dd7663e8af8913d250  music/track12.ogg?gog
+  223977f6f2fe73d5e9004e8203176e008c4505f3f3718f431c802d1cdb8cb781  music/track13.ogg?gog
+  a92d5f0868213f22e06c355b327f5455e8fa5087c3f2017a71be3f24bc360600  music/track14.ogg?gog
+  8bd22beaef395c734719ca3f4fb9e174562c249769112c6a3004389b6b7d507b  music/track15.ogg?gog
+  e6049e737705bf615a2431dbaf0c9d8386e06cdabd791f3ff07593fdcc7818b8  music/track16.ogg?gog
+  7ec6bc95d8fbead6f01e3391e985be9f772b44cfc9b1014d92e7ffaf65ea7450  music/track17.ogg?gog
 
 ...
 # vim:set sw=2 sts=2 et:

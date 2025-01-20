@@ -1,5 +1,7 @@
 game-data-packager (82) UNRELEASED; urgency=medium
 
+  * New versions:
+    - hexen2: add music packages (CD & GOG.com rip) [Sébastien Noel]
   * Bug fixes:
     - hexen2: use latest game-data (1.29b) from the uHexen2 project,
       earlier versions are gone [Sébastien Noel] (Closes: #1090800)
