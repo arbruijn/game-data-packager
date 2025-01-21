@@ -40,6 +40,7 @@ packages:
     install:
       - Unreal maps and music
       - Unreal 1 assets
+      - Unreal 1 unchanged files
       - Unreal 227i common assets
       - Textures/MenuGr.utx
       - skaarj_logo.jpg
@@ -346,7 +347,8 @@ packages:
       - Unreal 227i classic binaries
       - Help/lin_convenience_libs.tar.bz2
     doc:
-      - Unreal classic documentation
+      - Help/ReadMe.htm?classic
+      - Help/ReadMe.txt?classic
     symlinks:
       $bindir/unreal: $assets/game-data-packager-runtime/gdp-launcher
       usr/share/applications/unreal.desktop:
@@ -405,6 +407,7 @@ files:
 
   UnrealGoldPatch227i.exe:
     provides:
+      - Unreal 1 unchanged files
       - Unreal 227i common assets
       - Unreal 227i common binaries
       - Unreal 227i common executables
@@ -432,6 +435,7 @@ files:
 
   UnrealClassicPatch227i.exe:
     provides:
+      - Unreal 1 unchanged files
       - Unreal 227i common assets
       - Unreal 227i common binaries
       - Unreal 227i common executables
@@ -458,6 +462,67 @@ files:
   # avoid confusion between System/Unreal.ico, Help/Unreal.ico and Unreal.ico
   Unreal.ico:
     distinctive_name: false
+
+  Unreal.iso:
+    download: https://archive.org/download/gt-unreal-1998/Unreal.iso
+    unpack:
+      format: xorriso
+      unpack: ['/']
+    provides:
+      - Unreal 1 assets
+      - Unreal 1 unchanged files
+      - Unreal/UT99 shared data
+      - Unreal maps and music
+      - extra files from Unreal.iso
+
+  UNREAL_GOLD.ISO:
+    download: https://archive.org/download/totallyunreal/UNREAL_GOLD.ISO
+    unpack:
+      format: xorriso
+      unpack: ['/']
+    provides:
+      - 226b manuals
+      - Unreal Gold documentation
+      - Return to Na Pali assets
+      - Unreal 1 assets
+      - Unreal 1 unchanged files
+      - Unreal Gold French audio
+      - Unreal Gold French text
+      - Unreal Gold German audio
+      - Unreal Gold German text
+      - Unreal Gold Italian audio
+      - Unreal Gold Italian text
+      - Unreal Gold Spanish audio
+      - Unreal Gold Spanish text
+      - Unreal maps and music
+      - Unreal/UT99 shared data
+      - Unreal Gold CD files
+
+      - System/DmTerra.frt
+      - System/OpenGlDrv.ini
+
+      # These exist, but we don't use them:
+      #- SYSTEMLOCALIZED/DefaultGerman.ini
+      #- SYSTEMLOCALIZED/SetupIntl/Core.det
+      #- SYSTEMLOCALIZED/SetupIntl/Core.est
+      #- SYSTEMLOCALIZED/SetupIntl/Core.frt
+      #- SYSTEMLOCALIZED/SetupIntl/Core.itt
+      #- SYSTEMLOCALIZED/SetupIntl/Manifest.det
+      #- SYSTEMLOCALIZED/SetupIntl/Manifest.est
+      #- SYSTEMLOCALIZED/SetupIntl/Manifest.frt
+      #- SYSTEMLOCALIZED/SetupIntl/Manifest.ini
+      #- SYSTEMLOCALIZED/SetupIntl/Manifest.itt
+      #- SYSTEMLOCALIZED/SetupIntl/Setup.det
+      #- SYSTEMLOCALIZED/SetupIntl/Setup.est
+      #- SYSTEMLOCALIZED/SetupIntl/Setup.frt
+      #- SYSTEMLOCALIZED/SetupIntl/Setup.itt
+      #- SYSTEMLOCALIZED/SetupIntl/Window.det
+      #- SYSTEMLOCALIZED/SetupIntl/Window.est
+      #- SYSTEMLOCALIZED/SetupIntl/Window.frt
+      #- SYSTEMLOCALIZED/SetupIntl/Window.itt
+      #- SYSTEMLOCALIZED/UnrealGerman.ini
+
+      - Textures/UGoldCredits.utx?RtNPPatch
 
   # Could have various different contents in various installations.
   # We don't really care: we want the version from 227i anyway.
@@ -537,6 +602,11 @@ files:
     alternatives:
       - Help/ReadMe.txt?gog
       - Help/ReadMe.txt?RtNPPatch
+
+  Help/ReadMe.txt?classic:
+    alternatives:
+      - Help/ReadMe.txt?UNREPCREGB
+      - Help/ReadMe.txt?iso
 
   UnrealRtNPPatch.exe:
     download: https://unreal.ut-files.com/index.php?dir=Patches/GamePatches/&file=UnrealRtNPPatch.exe
@@ -756,7 +826,7 @@ groups:
   Unreal classic documentation:
     group_members: |
       45128     2024ed68eac5d046d24895ca3f36c1a9 Help/ReadMe.htm?classic
-      44474     d6f278999aa62228b9406fe14a122a75 Help/ReadMe.txt?classic
+      44474     d6f278999aa62228b9406fe14a122a75 Help/ReadMe.txt?UNREPCREGB
 
   # These are identical lists in both Unreal and UT99. Do not modify.
   # One day g-d-p should have a way to share content between games
@@ -881,8 +951,6 @@ groups:
       6302      93b6fd4c6c61dca98426a47fb8fe8496 System/Engine.int?227i
       1317310   fa1e5eb2689594101a38759be1f42b86 System/Engine.u?227i
       327       0bceebe737ad1d184ad99b7a064b0b96 System/FMODAudioDrv.int
-      500       80187144968f40206ad3b79c6c9b1b73 System/Female1Skins.int
-      405       dea92cac83831639a53966755891b0c3 System/Female2Skins.int
       32149     b959c4e9b6b44676ab9dd0e9ca90d115 System/Fire.u?227i
       325       2fe8271a9f2ba74853321753ee01b7b2 System/Galaxy.int?227i
       450       7795ce2eaf430323247eed68b1032653 System/GlideDrv.int?unrealcd
@@ -891,9 +959,6 @@ groups:
       19731     6a04631739ba1367c2200d7bbcbec2b9 System/IpDrv.u?227i
       293       8c62374a2dec4629c4dde75bfff4d20d System/IpServer.int?227i
       33430     4274626e519975bd09a50a01545fd52c System/IpServer.u?227i
-      343       089d61d96932d3f94e4bb6975f8dd734 System/Male1Skins.int
-      387       6c39966713afdd78b783b957d3fcd611 System/Male2Skins.int
-      433       eb4a64a43f72c9e278129b52bf55b2c9 System/Male3Skins.int
       453       44c4c179e469ad958256c724d8f256d5 System/MeTaLDrv.int
       2498      10e0d93a6cca3b30b0174d7dbf0c36c2 System/OldWeapons.int
       66106     11c1517143da5db6accc7b47ab15cdde System/OldWeapons.u
@@ -2178,6 +2243,39 @@ groups:
     group_members: |
       2998      c48e7254a001884f8c84f20757a2896e Help/UnrealGold.ico
 
+  Unreal Gold CD files:
+    group_members: |
+      197176     c914bd122bceabb6b4135cccffec79ba Help/Logo.bmp?gold
+      45128      2024ed68eac5d046d24895ca3f36c1a9 Help/ReadMe.htm?classic
+      44616      e99e906846518b164d42d08cebe26b74 Help/ReadMe.txt?RtNPPatch
+      53238      82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
+      3203       81e4a755812f677c862f996eefbeefbc System/Core.int?gold
+      57336      4fdb506a93276ed1cf89e42dcc68cf80 System/Core.u?gold
+      374        351ecc8f84070e0a179660adb3cacfaa System/D3DDrv.int?gold
+      #5201      7259148d3481b40923b2a7e98cdb0af8 System/DefUser.ini?RtNPPatch
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gold
+      #59126     507b697e32f492defa86a6e695d9c81f System/Manifest.ini?226b
+      7232       bc98399425f5e4a419aefb5c2e0d70aa System/Setup.int?gold
+      172        4c927f0e87f737d015c3d9e18cbcca0d System/SkTrooperSkins.int
+      337        c9d48480d6f217b88c84d7548188a948 System/SoftDrv.int?gold
+      1021       9a29ba1961076e08f34e85e19b6f4bd8 System/Startup.int?gold
+      180425     68591b776e3529baca95e85b8dd5f3c0 System/UBrowser.u?gold
+      27047      9a5464979bbbaac23298fa57413055fa System/UMenu.int?RtNPPatch
+      2065300    246d97c16eccf92ce1c891f93867718f System/UMenu.u?gold
+      2765       0a928bd37b1ae88e52b7db145db6a0de System/UPak.int?gold
+      653125     91ef187b9e782afc7b2be2422c61804d System/UWindow.u?gold
+      #5201      7259148d3481b40923b2a7e98cdb0af8 System/User.ini?RtNPPatch
+      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gold
+      95         0eccd8818ae3f3ffc97111794461d5f6 System/Unreal.int
+      38         e5601bb9c2fb847ff36e35919ec8223c System/UnrealEd.int?gold
+      28720      f0203e58a128205379f93197aa328382 System/UnrealI.int?gold
+      18613320   48364d1ee6fc050c127ec0d54b931891 System/UnrealI.u?226b
+      22218849   3ddab5a9baf0a0a1736ef43df1923d5a System/UnrealShare.u?226b
+      681        af89094be2c9321c8b828fccc8f5be47 System/WinDrv.int
+      2092       ba2fc9dd7f22928f414aa25f71b24a2d System/Window.int
+      184340     8665db0ebef297cacc07133358235e54 Textures/MenuGr.utx?classic
+      1755486    a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx?gold
+
   226b CD:
     group_members: |
       _          _                                Unreal maps and music
@@ -2193,43 +2291,14 @@ groups:
       _          _                                Unreal/UT99 shared data
       _          _                                Unreal 1 assets
       _          _                                226b manuals
-      #5201      7259148d3481b40923b2a7e98cdb0af8 System/DefUser.ini?RtNPPatch
-      #5201      7259148d3481b40923b2a7e98cdb0af8 System/User.ini?RtNPPatch
-      53238      82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
-      184340     8665db0ebef297cacc07133358235e54 Textures/MenuGr.utx?classic
-      1755486    a7ce948456445d6489277f81b5d756da Textures/UWindowFonts.utx?gold
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Default.ini?gold
-      #59126     507b697e32f492defa86a6e695d9c81f System/Manifest.ini?226b
-      #8773      0f71880f5cc441e7cd9af34f8dc92706 System/Unreal.ini?gold
+      _          _                                Unreal Gold CD files
       #8710      f7a2c81fe8bf92cdc241104a494cd607 SYSTEMLOCALIZED/DefaultGerman.ini?RtNPPatch
       #59114     66af97e6d0c0e03f6b4d77fc7e2d2e67 SYSTEMLOCALIZED/SetupIntl/Manifest.ini?226b
       #8710      f7a2c81fe8bf92cdc241104a494cd607 SYSTEMLOCALIZED/UnrealGerman.ini?RtNPPatch
       #52        35f2ddbc36d748a057f5a81ae2fda856 AUTORUN.INF?226b
       #7079676   d9a7388b051c1bbd0cd7c38ad9455f14 DIRECTX7/directx.cab?RtNPPatch
       #7608      26f0fce7c9847f6e11795a3d468934fe DIRECTX7/directx.inf?RtNPPatch
-      3203       81e4a755812f677c862f996eefbeefbc System/Core.int?gold
-      57336      4fdb506a93276ed1cf89e42dcc68cf80 System/Core.u?gold
-      374        351ecc8f84070e0a179660adb3cacfaa System/D3DDrv.int?gold
-      7232       bc98399425f5e4a419aefb5c2e0d70aa System/Setup.int?gold
-      172        4c927f0e87f737d015c3d9e18cbcca0d System/SkTrooperSkins.int
-      337        c9d48480d6f217b88c84d7548188a948 System/SoftDrv.int?gold
-      1021       9a29ba1961076e08f34e85e19b6f4bd8 System/Startup.int?gold
-      27047      9a5464979bbbaac23298fa57413055fa System/UMenu.int?RtNPPatch
-      2765       0a928bd37b1ae88e52b7db145db6a0de System/UPak.int?gold
-      95         0eccd8818ae3f3ffc97111794461d5f6 System/Unreal.int
-      38         e5601bb9c2fb847ff36e35919ec8223c System/UnrealEd.int?gold
-      28720      f0203e58a128205379f93197aa328382 System/UnrealI.int?gold
-      681        af89094be2c9321c8b828fccc8f5be47 System/WinDrv.int
-      2092       ba2fc9dd7f22928f414aa25f71b24a2d System/Window.int
-      180425     68591b776e3529baca95e85b8dd5f3c0 System/UBrowser.u?gold
-      2065300    246d97c16eccf92ce1c891f93867718f System/UMenu.u?gold
       11415303   a38a4f05f72aed0928f55b7821b06bac System/UPak.u?gold
-      653125     91ef187b9e782afc7b2be2422c61804d System/UWindow.u?gold
-      18613320   48364d1ee6fc050c127ec0d54b931891 System/UnrealI.u?226b
-      22218849   3ddab5a9baf0a0a1736ef43df1923d5a System/UnrealShare.u?226b
-      197176     c914bd122bceabb6b4135cccffec79ba Help/Logo.bmp?gold
-      45128      2024ed68eac5d046d24895ca3f36c1a9 Help/ReadMe.htm?classic
-      44616      e99e906846518b164d42d08cebe26b74 Help/ReadMe.txt?RtNPPatch
       2238       79aa72d245d2231eaaeaee658593337e System/Unreal.ico
       #745472    359fba7f532041b5da861af69f7d98e7 AUTOPLAY.EXE
       #32768     383bba960053eebf21d0300ee71fedc4 SETUP.EXE?RtNPPatch
@@ -2331,6 +2400,43 @@ groups:
   #   123517    f7a8acea18d6b4ed3841228fe179412e gfw_high.ico
   #   69248     88cbd6c016021b7b4a4b15879476ec6b gog.ico
 
+  Unreal 1 unchanged files:
+    group_members: |
+      500       80187144968f40206ad3b79c6c9b1b73 System/Female1Skins.int
+      405       dea92cac83831639a53966755891b0c3 System/Female2Skins.int
+      343       089d61d96932d3f94e4bb6975f8dd734 System/Male1Skins.int
+      387       6c39966713afdd78b783b957d3fcd611 System/Male2Skins.int
+      433       eb4a64a43f72c9e278129b52bf55b2c9 System/Male3Skins.int
+
+  extra files from Unreal.iso:
+    group_members: |
+      694494    3371f4e4cd7b9e68fad066c209162835 Music/Surface.umx
+      2984      18334ef71e9225923fe12b2a6923bd50 System/Core.int
+      10430     a2096e10f75c5372f986beadefd5e836 System/Default.ini
+      2006      ca146bf1753eebe1bab1a9a490b22cb4 System/Engine.int
+      554       af5af6f95022bdeaeb9ad9d21f2f4c71 System/GlideDrv.int
+      444       80bd6f5167709ff71792fe723b82d347 System/SglDrv.int
+      329       3c9042f283ef783d3559e7143c3e98f2 System/SoftDrv.int
+      10430     a2096e10f75c5372f986beadefd5e836 System/Unreal.ini
+      1067      1e84685a19644b1492d1710c54e62c84 System/UnrealI.int
+      681       af89094be2c9321c8b828fccc8f5be47 System/WinDrv.int
+      952       68578e59f78be9675b66d96a9eebb9d8 System/Window.int?68578e
+      184340    8665db0ebef297cacc07133358235e54 Textures/MenuGr.utx?classic
+      7207936   bb1ec38dff6d7137d8d84b60d5cbc4e6 UnrealPatch224v.exe
+      7339520   82fdf3a8e9194c859d47f5e7119fab4d unrealpatch225f.exe
+
+  extra files from UNREAL_GOLD.ISO:
+    group_members: |
+      24440     38c1e52a6ec0bc40bb34340b88df9f83 System/ConfigLogo.bmp?gold
+      #59126     507b697e32f492defa86a6e695d9c81f System/Manifest.ini
+      1572      550bbdbcccf97ddfb331f430be611443 System/Manifest.int?iso
+      142       725650374b6a30cc86e01b67d11d349b System/UDSDemo.int?gold-cd
+
+  documentation from Unreal.iso:
+    doc: true
+    group_members: |
+      44319     0d2593674261dc20e7569a0407d8f0ec Help/ReadMe.txt?iso
+
   Misc unnecessary files:
     group_members: |
       2         81051bcc2cf1bedf378224b0a93e2877 System/OGLDrv.int
@@ -2355,17 +2461,13 @@ groups:
     group_members: |
       _         _                                Unreal maps and music
       _         _                                Unreal 1 assets
+      _         _                                Unreal 1 unchanged files
       _         _                                Unreal/UT99 shared data
       _         _                                Return to Na Pali assets
       45806     4b5517110a6ec61aede4138e70e1cf45 Help/ReadMe.htm?gold
       45250     709a6fb77fd4a6ba62d44eede2af75f4 Help/ReadMe.txt?gog
       53238     82de7bb1e53f010be7245b8f3e417079 Maps/UGCredits.unr
       24440     38c1e52a6ec0bc40bb34340b88df9f83 System/ConfigLogo.bmp?gold
-      500       80187144968f40206ad3b79c6c9b1b73 System/Female1Skins.int
-      405       dea92cac83831639a53966755891b0c3 System/Female2Skins.int
-      343       089d61d96932d3f94e4bb6975f8dd734 System/Male1Skins.int
-      387       6c39966713afdd78b783b957d3fcd611 System/Male2Skins.int
-      433       eb4a64a43f72c9e278129b52bf55b2c9 System/Male3Skins.int
       1160      b44b34a6a23b149237ad60901bd134b0 System/OpenGlDrv.ini
       172       4c927f0e87f737d015c3d9e18cbcca0d System/SkTrooperSkins.int
       2238      79aa72d245d2231eaaeaee658593337e System/Unreal.ico
@@ -2391,7 +2493,7 @@ groups:
       52408     f0917b76ca7a1abc6c2e11e1d8d8c080 Help/ReadMe.est
       54537     70ef5c291db4f92c640df190e7b34a0f Help/ReadMe.frt
       56126     8433eee7b97cbea6762cf4e31d181b6d Help/ReadMe.itt
-      44474     d6f278999aa62228b9406fe14a122a75 Help/ReadMe.txt?classic
+      44474     d6f278999aa62228b9406fe14a122a75 Help/ReadMe.txt?UNREPCREGB
 
   # Unreal, complete version, Infogrames "Replay" brand. UNREPCREGB/DVD
   "superseded files from smcv's Unreal CD":
@@ -2800,6 +2902,8 @@ groups:
     group_members: |
       2809153   9446bc36480c72b2768254495975058d FUSION-MapPack.zip
       5130819   bf32c73052e510880b6aee36e1ba1a63 Help/lin_convenience_libs.tar.bz2
+      676734976 a2dc0525242fce78c01e95b71914a3b4 UNREAL_GOLD.ISO
+      477050880 84d6b80125ab745644c269bb44e5ae39 Unreal.iso
       79643033  3d3290ed1c5271b96b39ff72c28d0980 UnrealClassicPatch227i.7z
       222744817 65a90cc81f50ef69006df46173ed5598 UnrealClassicPatch227i.exe
       94149770  fd8327194369cd65c0baf961415d818d UnrealClassicPatch227i.zip
@@ -2857,8 +2961,9 @@ sha1sums: |
   44169f66e88df7c7aa6b77f2b62cbbf69de44db3 Help/ReadMe.htm?gold
   a6aa4636997e3f4777cdd1474a0f800d2c2f4593 Help/ReadMe.itt
   a88c192b878917dbd0d4ea30024caadf83bb88cb Help/ReadMe.txt?RtNPPatch
-  d01ba967b2bd6b7ca1c63bf7f93fd46749afe3a1 Help/ReadMe.txt?classic
+  d01ba967b2bd6b7ca1c63bf7f93fd46749afe3a1 Help/ReadMe.txt?UNREPCREGB
   1685a24d0d13858a34936aa3b6499959892fc789 Help/ReadMe.txt?gog
+  b599e7b460427c0a4e2ac341d60183d0e6b994fc Help/ReadMe.txt?iso
   0bb9a3c816da705fc357ef2eb9c5a82c203b0cef Help/ReadMe220.htm
   da64378520490c315b154dc05d3f429ed534ce62 Help/ReadMe222.htm
   3d2f11debc5765054b5ba82a826ad10893ab6531 Help/ReadMe223.htm
@@ -4485,11 +4590,13 @@ sha1sums: |
   0859280a01e42d5012d65f517752f666ac72d56a UNREAL French Readme.pdf
   e3bef916ec73ae7f781c2d17d90dc7ffd623a377 UNREAL Italian Readme.pdf
   89b41ac8154d091df0b95b4326585ff602b19437 UNREAL Spanish Readme.pdf
+  7c310ca7a1fdd07aa68b67a1a04488d2b9dba2cd UNREAL_GOLD.ISO
   861ca86e85c0822aeb7b4b56c741a45b6e48c5db Unreal English manual.pdf
   ea7a0275e374e136812b9418645c2596eb6cb78b Unreal French manual.pdf
   2ae55c6e7c5ff2de8928d75d173179a57054ba1c Unreal Italian manual.pdf
   dd82c6d34e7fa03d1aba50c8121a3d65007ba91d Unreal Spanish manual.pdf
   35500c49bbeff4a2e061210e1c686b1901b230b5 Unreal.ico
+  1957ece469b32bcdcd3ec9079407907e6b4b88cb Unreal.iso
   9f00b66539a3d2e78bf732cf30b83b19e22b8bdc UnrealClassicPatch227i.7z
   66cb8ed03db87289a822a1de9f40b0c8fdeae400 UnrealClassicPatch227i.exe
   271364f6aa70ea3b08f1663528ae75ceb093b248 UnrealClassicPatch227i.zip
@@ -4566,8 +4673,9 @@ sha256sums: |
   0aac5225d0d22c1b022e99c1e97c752533ffb12da81639b52dc33e41b40e506b Help/ReadMe.htm?classic
   fef4782d3a74fef664c1d305d458ddcca37645761f890b14bd3c228d17060aee Help/ReadMe.htm?gold
   c4915c642608bb4828a77af6506b9db94b16ef24e2ace22f80adee2252e75d48 Help/ReadMe.txt?RtNPPatch
-  f97e2bf66f9089f60cba98ba2d87c423cc835a93aff862f89b55eec1acb69871 Help/ReadMe.txt?classic
+  f97e2bf66f9089f60cba98ba2d87c423cc835a93aff862f89b55eec1acb69871 Help/ReadMe.txt?UNREPCREGB
   7a32b33a86d3df57638357aabc88bba82a019c583a81e4cd7c367b19447c64f3 Help/ReadMe.txt?gog
+  ee38f3e79815fe6c9ef5cc69f5ff0313d3519c6308c73b2aa44e80bb639fda78 Help/ReadMe.txt?iso
   890a3f7e1a5f28348ab1316a17ab9f16227c81f3e997adde570187b4fba1e68d Help/ReadMe220.htm
   e0fa22bd0c717a5c837f7efda5f9c1d612dcb7678789d833cccc2e6a861ce9b0 Help/ReadMe222.htm
   3a97aa1500f567f69ad9f099eebdf3b7a593795b8af07b9dbd4d47abb7745965 Help/ReadMe223.htm
@@ -6197,11 +6305,13 @@ sha256sums: |
   13b03abaffcd7158eb061852d7e6f4022e9f73f348999e901c2a1a44ec3c56a1 UNREAL French Readme.pdf
   a1052f6b12965944664ed65d6f995c53f450abc6d8488cdc32129c2fc600b7ae UNREAL Italian Readme.pdf
   ec01c44cfd0b25e86c3a9a722a189a0286b1265602d1fb1f00c8174e3d593a30 UNREAL Spanish Readme.pdf
+  7e360d0cc9e5533f38859819fd3cbfea7c475ecd428f9f433b5f8e1d5742cbca UNREAL_GOLD.ISO
   bce7e7e80c14f394518eb12051a3480645a1e5a46c365e499d194e4b4f2bbfcc Unreal English manual.pdf
   bc41aed3331487f4682917663392da7037af15b1cc57b08a1e9dc122b4b46d7a Unreal French manual.pdf
   b573accf92736c568d8c8e8157dd02f87e79f0d6a51646f7b4bba46be68caafa Unreal Italian manual.pdf
   5a88b7693509f9349aa3974204f4918c89151ba68dcc45468a99e393db7736de Unreal Spanish manual.pdf
   71368a5ea3bc75a7be090d44e40846d456d6c5bb039d36f33c982848fdaab672 Unreal.ico
+  155dc73d515ec8c7982d11389bb22c95f115bddd4fb73598ef551aa296c97fbc Unreal.iso
   c2cf65da3331d1b673f3516f91257431c907a1273366743241b712202d895771 UnrealClassicPatch227i.7z
   e6994368ab1cb839cc48612f268848c2da50adf4df765a460e0027f5bf7f36fe UnrealClassicPatch227i.exe
   f93bbc52c341fe277fa78bdd086848c31dc544161e7044cb497cb132db5a8272 UnrealClassicPatch227i.zip
