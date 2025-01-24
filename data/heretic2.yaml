@@ -55,7 +55,6 @@ packages:
       - assets on cd
       - assets in data.tar.gz
       - patched assets
-      - base/config/PantherXL.cfg.new?106a
       - loki deathmatch maps
     doc:
       - documentation on cd
@@ -118,26 +117,17 @@ packages:
           offset: 0
 
 files:
-  heretic2-1.06a-x86.run:
+  heretic2-1.06b-unified-x86.run:
     download:
       lokigames-mirrors:
         path: updates/heretic2
     unpack:
       format: tar.gz
-      skip: 5348
+      skip: 5982
     provides:
-      - files in 1.06a patch
+      - files in 1.06b unified patch
 
-  heretic2-1.06b-x86.run:
-    download:
-      lokigames-mirrors:
-        path: updates/heretic2
-    unpack:
-      format: tar.gz
-      skip: 5974
-    provides:
-      - files in 1.06b patch
-
+  # heretic2-1.06c-unified-x86.run is unfortunately broken
   heretic2-1.06c-x86.run:
     download:
       lokigames-mirrors:
@@ -198,6 +188,12 @@ files:
     provides:
       - gzip loki deathmatch maps
 
+  bin-x86-glibc-2.1.tar.gz:
+    unpack:
+      format: tar.gz
+    provides:
+      - superseded binaries in bin-x86-glibc-2.1.tar.gz
+
   data.tar.gz:
     unpack:
       format: tar.gz
@@ -220,26 +216,18 @@ files:
     executable: true
     install_as: heretic2.dynamic
 
-  heretic2.delta?106a:
+  heretic2.0?106bu:
     unpack:
       format: xdelta
       other_parts:
         - bin/x86/glibc-2.1/heretic2
     provides:
-      - heretic2?106a
-
-  heretic2.0?106b:
-    unpack:
-      format: xdelta
-      other_parts:
-        - heretic2?106a
-    provides:
       - heretic2?106b
-  heretic2.dynamic.0?106b:
+  heretic2.dynamic.0?106bu:
     unpack:
       format: xdelta
       other_parts:
-        - heretic2?106a
+        - bin/x86/glibc-2.1/heretic2
     provides:
       - heretic2.dynamic?106b
 
@@ -258,11 +246,11 @@ files:
     provides:
       - heretic2.dynamic?106c
 
-  ref_glx.so.0?106b:
+  ref_glx.so.0?106bu:
     unpack:
       format: xdelta
       other_parts:
-        - ref_glx.so.new?106a
+        - ref_glx.so
     provides:
       - ref_glx.so?106b
   ref_glx.so.0?106c:
@@ -273,21 +261,17 @@ files:
     provides:
       - ref_glx.so?106c
 
-  base/config/PantherXL.cfg.new?106a:
-    install_as: base/config/PantherXL.cfg
+  base/config/PantherXL.cfg?106bugzip:
+    unpack:
+      format: gzip
+    provides:
+      - base/config/PantherXL.cfg?106b
 
-  base/default.cfg.delta?106a:
+  base/default.cfg.0?106bu:
     unpack:
       format: xdelta
       other_parts:
         - base/default.cfg
-    provides:
-      - base/default.cfg?106a
-  base/default.cfg.0?106b:
-    unpack:
-      format: xdelta
-      other_parts:
-        - base/default.cfg?106a
     provides:
       - base/default.cfg?106b
 
@@ -409,9 +393,9 @@ files:
 groups:
   misc:
     group_members: |
+      1983341   32963be80c5b9f5795dc844c44f2be98 bin-x86-glibc-2.1.tar.gz
       179259625 e5354163fa794a793e83af826d7ea831 data.tar.gz
-      1536458   01fe35266d2925edf945ff7e9706cfc4 heretic2-1.06a-x86.run
-      2432911   52bf15562a750ec973df6a250a5702e4 heretic2-1.06b-x86.run
+      4718161   51f1704f5c0940071832f4c4f47c58cd heretic2-1.06b-unified-x86.run
       2179171   3bd08086c91e81a9ff35ecf935516de8 heretic2-1.06c-x86.run
       6257076   19b8f0ea491c73d2478a33e96ed7e424 heretic2-maps-1.0.run
 
@@ -483,20 +467,14 @@ groups:
       13513     2ec772012c9a1d25d8816580f5428ce8 help/multiplayerhelp.html
       3768      716ddcb5da1fc00aabaed2be9a2cc3b4 help/quickstart.html
 
-  files in 1.06a patch:
-    group_members: |
-      510       6507b861552b58efd496e7b6d30caee4 base/config/PantherXL.cfg.new?106a
-      351       d49e25bac79e63d370d9e143f8c05a1b base/default.cfg.delta?106a
-      1100335   db458c03543fb7f716b87fbd10d97858 heretic2.delta?106a
-      815244    8d1a45594bb04db2d93a9a20e8b367b8 ref_glx.so.new?106a
-
-  files in 1.06b patch:
+  files in 1.06b unified patch:
     group_members: |
       5710      c2658df721d4061db1bc960c8157ab49 README.txt?106b
-      179       b06de347a0e4e78ded7afe0734716c55 base/default.cfg.0?106b
-      785070    7db5a4792f7844f09743641be1dab77a heretic2.0?106b
-      723611    ec93d830c5ce48255b5b66ccb6066321 heretic2.dynamic.0?106b
-      60540     542de8878c011c211414a6ac03760cdf ref_glx.so.0?106b
+      277       c562938e9a90d836d9f71f7520fb54f7 base/config/PantherXL.cfg?106bugzip
+      356       ddbf9f0cceb314cc07845ffe6a1a4f81 base/default.cfg.0?106bu
+      1151877   969d81ec05bf076fd1cf4cf7bbde162a heretic2.0?106bu
+      1069170   ae98f6ae596b0a1758f65ce5744556cf heretic2.dynamic.0?106bu
+      94081     b7304cdf0ec77eb4967e0b5019387d2d ref_glx.so.0?106bu
 
   files in 1.06c patch:
     group_members: |
@@ -553,6 +531,7 @@ groups:
   patched assets:
     group_members: |
       6288      987a611789170db240643453204186b6 base/default.cfg?106b
+      510       6507b861552b58efd496e7b6d30caee4 base/config/PantherXL.cfg?106b
 
   superseded files from patch 1.06b:
     group_members: |
@@ -560,14 +539,16 @@ groups:
       3130144   dcfb736024f378e12661a1b36cd579e1 heretic2.dynamic?106b
       291180    fc88f38c5ebc21ed63fa06894f4bd273 ref_glx.so?106b
 
-  superseded files from patch 1.06a:
-    group_members: |
-      3295908   3f6ac71fd1a3fc103a17f551c7f860b6 heretic2?106a
-      6314      9a96dcb592ca0f2f35eee23577abdc4b base/default.cfg?106a
-
-  superseded files on cd:
+  superseded binaries on cd:
     group_members: |
       528048    6333e8970fb9904327cc2a6035f0806a bin/x86/glibc-2.1/heretic2
+
+  superseded binaries in bin-x86-glibc-2.1.tar.gz:
+    group_members: |
+      328220    7da34fd038d2c7e145575aac44525083 base/client_effects.so
+      1867784   04f563a3822b7ac6a9f70772976a8cc1 base/gamei386.so
+      240184    2078206b16862125c98de8fc8822ad11 base/player.so
+      702608    eeb2e7efb31f12579a4b91adc3935223 ref_glx.so
 
   superseded assets in data.tar.gz:
     group_members: |
@@ -714,8 +695,7 @@ groups:
       2670      4745367b8c71b53aa2323f8cb488add0 icon.xpm
 
 sha1sums: |
-  b300c81019c48d9ca7f63b40ffb618eb35362d71 heretic2-1.06a-x86.run
-  045c567a0e161456fefbe97984fa770a9262f50c heretic2-1.06b-x86.run
+  3f48b4c869700b80a267af0d2de13a82a71e4211 heretic2-1.06b-unified-x86.run
   f3bdba1627111856783ad7d72091c4fcf775177d heretic2-1.06c-x86.run
   812a0bb86c1c65afae86f58c5d0536a9dcc7351f heretic2-1.06b-french.run
   dc96ba64a7a257ba01dbfb8ad70ae8a882c1ca7b heretic2-1.06b-german.run
@@ -893,6 +873,7 @@ sha1sums: |
   18675a33ae7242391d7c476fce17bfeaca503208 base/video/intro.mpg
   f01cef123c8f8fba444e1ebff328ffc1c82a9c83 base/video/outro.mpg
   13c9daeca6bcbed7a79a1a87aa51b37a3f993f32 bin/x86/glibc-2.1/heretic2
+  42515fd6baa3c0f11a88b946b0d7ba8f83e52f4a bin-x86-glibc-2.1.tar.gz
   37207481db4191db1f425f7faddd7204b752a8cf data.tar.gz
   336cb8bc5886dcff98e1e9161aa49a348042e473 help/controls.html
   0d3f079e5835c98356f656757a47bea09decc7ac help/credits.html
@@ -945,36 +926,35 @@ sha1sums: |
   ac9340bbf7a3ce7c6923c7725252116a9713e1eb README.txt?106b
   a72999ebdacb26240560dcfe806178d7705fdd31 README.txt?106c
   4cb28137947405cfd6d1c503b7057184ec50330d README.txt?maps
-  5a2023c5d5b9c5639d00976546c541a01c014ff0 base/config/PantherXL.cfg.new?106a
-  8a9601a7a729dcdd57861769b65858eafde6eee1 base/default.cfg?106a
+  5a2023c5d5b9c5639d00976546c541a01c014ff0 base/config/PantherXL.cfg?106b
+  a833be075b0f3412bdecda2453b09b975fc32207 base/config/PantherXL.cfg?106bugzip
   6faa3eaf96f686d58aeeae9d4668705d36d725b8 base/default.cfg?106b
-  957560594048a21b0e65b91e8de6228d3a301614 base/default.cfg.delta?106a
-  5a9e62a809cadd92d0687b26cff24a6e50dd0d78 base/default.cfg.0?106b
-  139cc692b1dab641267775054212fcb84b3d89dd heretic2?106a
+  6f1543e047d6c000e86e986fd4fff219b1f7b8d9 base/default.cfg.0?106bu
   9cef1e3b441e9488db3ef1120d35acd8fc827db5 heretic2?106b
   9b2106cf9ca4e91ff6bd52a112889552490f29ed heretic2?106c
-  da94193f61cfaf338c57ef13f5cd38e36bb944b1 heretic2.delta?106a
-  4bf2896165ec9816b1fc59ff67861ec3520bf9d6 heretic2.0?106b
+  bceb8fb955fb9dc532b0f84d99ab761586209b97 heretic2.0?106bu
   c860da1f4b12ffa22d91bb9ec93818299bbdd5c1 heretic2.0?106c
   bd30962735876fcec52b73139addd49f2002dfc5 heretic2.dynamic?106b
   8349cc5c684b670bd25258eb57973eaca25a0fd3 heretic2.dynamic?106c
-  13aaef9650626be2901b509897dcb89510038e9c heretic2.dynamic.0?106b
+  4c6069539a91c2e35c9dab13e4ff23961d4725d3 heretic2.dynamic.0?106bu
   1c7e5527a9dcc4a951e52d8759a977ff83e436b8 heretic2.dynamic.0?106c
-  69eaa311f6e928450a0a72006e06adf71ef9d34f ref_glx.so.new?106a
+  ef312feda010377d0a3c19f24a6f9d9341ad2ed5 ref_glx.so
   f56813bec406a549c145f287e319f5589159a029 ref_glx.so?106b
   ca8c459caa738a79e1d9a5203e2594d39fff7e03 ref_glx.so?106c
-  288d74465b1630752262873ad4c836fb862bf30f ref_glx.so.0?106b
+  c77cb963670b99d93d73664401a633c0e49eed08 ref_glx.so.0?106bu
   5f0bc2fa3b912ca765c235eb20e81e61d483fde1 ref_glx.so.0?106c
+  d54d90c0d03b91f38e0596760bf366eabd51ac07 base/client_effects.so
   4647896d5799adb5af4f805a8b7b25104334edb6 base/client_effects.so?106c
   fcb729227f07085aee1dfebb63f82061c12c6277 base/client_effects.so?106cgzip
+  9b2219f6840be522532bb1f3b80ef5de7c3fd9fc base/gamei386.so
   2480352fca5db913de5ef811a46ba2deb3e0541e base/gamei386.so?106c
   13a41d9173fe2669003c2a9431461a0bc02ead2b base/gamei386.so?106cgzip
+  235f0e7ec8e8062f3a7bd7acccded4c94e616df5 base/player.so
   98e59006e0eedfb309f1decfaef1928d3765e2a1 base/player.so?106c
   aa78c4db743a6644d6ef7a92afbda53c18ef1ad9 base/player.so?106cgzip
 
 sha256sums: |
-  a16f24c1e29d96d3cfab35d196984dd7c498c221f49cb02219086d7e1fddd181 heretic2-1.06a-x86.run
-  34bf184067a0c65534b513889466c6dcaa99ba9ce25d01c076a434316511a5dd heretic2-1.06b-x86.run
+  5fccb3ed0948af96b8f92232dc0e89f700b32a753ef303f707b82189d9d2b4fb heretic2-1.06b-unified-x86.run
   4a559e92099a909500626cd76fff2486f5acfd6ef4d2c9eeecb67b85f0af1c93 heretic2-1.06c-x86.run
   037e6aed35e67c7463082ae866ae9aeb64ed6e5e2961911d1784488485f8682f heretic2-1.06b-french.run
   e1f86bcf416896d40f7a6e3f7e1b4acd986efb9f369b20db5f111f6941acd1b3 heretic2-1.06b-german.run
@@ -1152,6 +1132,7 @@ sha256sums: |
   24bd023003135e870e4fe74e38c3dd0ff04655e354a5ca8bd6d9421236917245 base/video/intro.mpg
   b3f658afe8d13fbdead6f783be4ec5d2b795f2f526c4ac48b6b93c4fdff91dd8 base/video/outro.mpg
   3280865175b367cee2b8e5b3434bf47af4818e5924c26a79df16eedf8500d917 bin/x86/glibc-2.1/heretic2
+  5079cf271186a2a71e54b70703679bfcf0b27a7abd5316135189f1461d3fb9b5 bin-x86-glibc-2.1.tar.gz
   563494fc437d6fbdaaf61fc24c786281489cb4412d7bdefe5abce8b8dbffe453 data.tar.gz
   03fcedbf05e55b2f204ef7c27d5fab6999e6a5a3a93766aa35e84d78181e9659 help/controls.html
   9a53af785e252bf06ff37e10405d63a17cd6095875e53d29a51de8853694bc48 help/credits.html
@@ -1204,30 +1185,30 @@ sha256sums: |
   b0b94fe0fd85f475aef1a947b07b8056407d24fd740dd0b8fb0cbe823eeb7093 README.txt?106b
   6cea81011f8ed53c80aa0161c84c9ec00aae043a65b620225e6800341f616d55 README.txt?106c
   dd109687872765403429e20e06f08a2066ee913e61ea2f8d3c2fe08f22ab7bce README.txt?maps
-  32d8752600cc8cc2587910e8a992f5724f509936a60235d083354b388cf2bff7 base/config/PantherXL.cfg.new?106a
-  c2733d2f45727a675721bad8cd4f34d2b2433d8d2e6d15daf80a48e25ff96653 base/default.cfg?106a
+  32d8752600cc8cc2587910e8a992f5724f509936a60235d083354b388cf2bff7 base/config/PantherXL.cfg?106b
+  edeef3cce5f3f51da961e2c003fbf01ccfc187daeaa1a433aa37cdb1f114c9a0 base/config/PantherXL.cfg?106bugzip
   a5cc49d7a282c6dafc868d90b9e5f75159e284ac0106f96d59d075e1f13e8b9e base/default.cfg?106b
-  280dff0bdca06c5680f57c853d84a83320e65d3f1b48c5f5090055350646f642 base/default.cfg.delta?106a
-  a854769e49ce49bbb3b9b2eb2ed89107937e9289254647c66d5dc687dbd509cf base/default.cfg.0?106b
-  4bb9a9fff35f05bc4e8eeb5bd1ce3749b3d3a9bce689e1f4612ba26cf408c8ed heretic2?106a
+  95c552594f43ad25257f89cf5238ec92fe32dc8750f53b79a4129639aab21c66 base/default.cfg.0?106bu
   c8be65290128d166fa7913baf44e38668124dfcc4b7f31aae518b96953879b34 heretic2?106b
   3dbe72bba2777eb3ceee4c4b066b674c118b0bec3fb2803af2b47a2352f51ab0 heretic2?106c
-  09784efdd92a265c92d321232426ba2b7574c0475a6ae20d974c5ebd94e194aa heretic2.delta?106a
-  63feb9a2e54b34398a375da5998048d0a4180ca98c47e0e38401d4b0b460db9d heretic2.0?106b
+  441cb085e65ba196f5e0bbe5d5512e1f405e2c7afa849175ada3df0fe2f4156a heretic2.0?106bu
   b9fe7d6dcfa7b7025c7ee57b0cdc20f68da3f99bb463c0b389703695896ebca7 heretic2.0?106c
   7c287a74df93a7aa60f1e1f45a583dfda61840a91d15bfd60152bf432ca9fe67 heretic2.dynamic?106b
   16f07c1a2640205be2c7ab10645f4a98f3f897ae2c31b8c9fd090e4f2556fea6 heretic2.dynamic?106c
-  6feaf01b76a9710995a7c064ab23fb133b362fb71ef5ef102bd715adbfe54f83 heretic2.dynamic.0?106b
+  27f93a0fef8dd30c58328d494238e9edba24d38eb90363b5cad074bd38054c20 heretic2.dynamic.0?106bu
   cbd3797e75c45d8d49350d1c3bc9dadc2cfd4dd08e6e3a04e1aa762a089a41d1 heretic2.dynamic.0?106c
-  1f0545fb7b35d6c52689c4c16a1fdd724f8f58b4dd806c25d31feb9b443cb44c ref_glx.so.new?106a
+  f80582974158ea80056e4e0b98af1e0d9c727f4b97763c84d8b1dcaa585659dd ref_glx.so
   8bdd4a9f9459e0e223fdc1493d00fd1e6fbb2ee21f7c341713bc3575cd2bbfa5 ref_glx.so?106b
   e5167ab268b9c74211a2c40fa797442c1a1fee1470e1896608c2674f260e55a5 ref_glx.so?106c
-  4ad1c171bb65fa8d09feb7b2d62ae473c9d39b685d8596074468f86ff7cf6391 ref_glx.so.0?106b
+  9e0906e4148ad3a24fe7da133d5965220630a28202f6f127133cada03fe2248a ref_glx.so.0?106bu
   b4e1fb5e7c3392057739ab4cddc5a39a88760121b517b3ce700167bd4c08fcc7 ref_glx.so.0?106c
+  be9c04abff3d64941128be7820795e5d48c0e241aed763effe1ed96d7592cc3a base/client_effects.so
   ea1c4826d56aba51e60493847c14ca61e8cbe93a541510ef2b93413f64fff6a8 base/client_effects.so?106c
   d70d79229c5eb307cfadb81112a403976ef45946812736770421029f11449148 base/client_effects.so?106cgzip
+  82aea19c5d6f25da8cc221ea4a23c77452993df0028cf4830180266d528cd2fd base/gamei386.so
   50b2f6b4e34e08c5c75d06b51fe9c779bec2cd7d218eb899794b1ed2b0dff106 base/gamei386.so?106c
   aaf58318713b16b4e006560971873ae635e5939422a779c25ed37cd28e55fdc5 base/gamei386.so?106cgzip
+  fdbfeb8ea5d79f6dfb88de3719bb5768539e7c300e859929accfe660d8101197 base/player.so
   ad8ad32fb9b1cc2318af798db632d09c51f50ea31653fe2aca5ff4ffae121b62 base/player.so?106c
   9fe1c2a0494e87ea3f54dfe0f1ca21f3b4cb4701f240a23291a2fcdd07972620 base/player.so?106cgzip
 
