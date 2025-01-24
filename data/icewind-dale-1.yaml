@@ -25,27 +25,90 @@ packages:
     provides: icewind-dale-1-data
     install_to: usr/share/gemrb/icewind-dale-1-en
     install:
-    - default group
+    - common assets
+    - english assets
+    optional:
+    - icewind.ini
+    - keymap.ini
     doc:
     - manual.pdf
-    - readme.txt
-    - readme_addon.txt
-    - readme_addon2.txt
-    - readme_eng.txt
-    license:
-    - readme.txt
+    - readmes en
+
+  # Based on a clean install of IW1 + Heart of Winter + Trial of the Luremaster
+  # TODO: add possibility to point to the CDs themselves, extract from CAB files, etc..
+  icewind-dale-1-fr-data:
+    longname: Icewind Dale - Complete (French)
+    provides: icewind-dale-1-data
+    install_to: usr/share/gemrb/icewind-dale-1-fr
+    install:
+    - common assets
+    - french assets
+    optional:
+    - keymap.ini?fr
+    doc:
+    - readmes fr
+
 
 files:
   setup_icewind_dale_complete_2.0.0.11.exe:
     unpack:
       format: innoextract
     provides:
-    - default group
+    - common assets
+    - english assets
     - manual.pdf
-    - readmes
+    - readmes en
+    - useless ini
+
+  override/ar1006sr.bmp:
+    look_for: [override/ar1006sr.bmp, override_BAK/ar1006sr.bmp]
+  override/ar6009.are:
+    look_for: [override/ar6009.are, override_BAK/ar6009.are]
+  override/ar7002.are:
+    look_for: [override/ar7002.are, override_BAK/ar7002.are]
+  override/boot01.itm:
+    look_for: [override/boot01.itm, override_BAK/boot01.itm]
+  override/d4yuanp.bcs:
+    look_for: [override/d4yuanp.bcs, override_BAK/d4yuanp.bcs]
+  override/d4yuninf.bcs:
+    look_for: [override/d4yuninf.bcs, override_BAK/d4yuninf.bcs]
+  override/ddavin.dlg:
+    look_for: [override/ddavin.dlg, override_BAK/ddavin.dlg]
+  override/dfengla.dlg:
+    look_for: [override/dfengla.dlg, override_BAK/dfengla.dlg]
+  override/dkayless.dlg:
+    look_for: [override/dkayless.dlg, override_BAK/dkayless.dlg]
+  override/dmytos.dlg:
+    look_for: [override/dmytos.dlg, override_BAK/dmytos.dlg]
+  override/dnorlino.dlg:
+    look_for: [override/dnorlino.dlg, override_BAK/dnorlino.dlg]
+  override/dogre.dlg:
+    look_for: [override/dogre.dlg, override_BAK/dogre.dlg]
+  override/eepoqcng.bcs:
+    look_for: [override/eepoqcng.bcs, override_BAK/eepoqcng.bcs]
+  override/eheverar.bcs:
+    look_for: [override/eheverar.bcs, override_BAK/eheverar.bcs]
+  override/lddgnom2.bcs:
+    look_for: [override/lddgnom2.bcs, override_BAK/lddgnom2.bcs]
+  override/ldfleez1.bcs:
+    look_for: [override/ldfleez1.bcs, override_BAK/ldfleez1.bcs]
+  override/ldirngol.bcs:
+    look_for: [override/ldirngol.bcs, override_BAK/ldirngol.bcs]
+  override/potn41.itm:
+    look_for: [override/potn41.itm, override_BAK/potn41.itm]
+  override/spwi104.spl:
+    look_for: [override/spwi104.spl, override_BAK/spwi104.spl]
+  override/udnorlin.bcs:
+    look_for: [override/udnorlin.bcs, override_BAK/udnorlin.bcs]
+  override/wtdoor2.bcs:
+    look_for: [override/wtdoor2.bcs, override_BAK/wtdoor2.bcs]
+  override/wtgiant1.bcs:
+    look_for: [override/wtgiant1.bcs, override_BAK/wtgiant1.bcs]
+  override/wtslvrun.bcs:
+    look_for: [override/wtslvrun.bcs, override_BAK/wtslvrun.bcs]
 
 groups:
- default group: |
+ common assets: |
   3322890   06cf233c7bbd2841dc155c043e320fd4 cd2/data/ar100a.cbf
   3317996   724e7b06b4a2f9af9327798f91bcc425 cd2/data/ar100b.cbf
   2794071   63c3e64b511377a0563713e8f708c10e cd2/data/ar100c.cbf
@@ -153,10 +216,6 @@ groups:
   2873595   7dc5e98e82c911a11312a60c4d54d29d cd2/data/cremyu1.cbf
   3876648   47ff2ef30c3aecb5c90b2368576a2055 cd2/data/cremyu2.cbf
   1658673   4b6ae41320c5ad4071c0889930064aaa cd2/data/cremyu3.cbf
-  3         10400c6faf166902b52fb97042f1e0eb cd2/data/iwdcd.2
-  109932604 51fc4242f2bd11cf00832bc4b2dd1589 cd2/data/mvefile1.bif
-  149557204 11ac51f0436f2e89746a79bd805bd4c9 cd2/data/mvefile2.bif
-  59264631  ec7a5dce526210a4912d69adc1a3310f cd2/data/sndvo.bif
   12549576  a46011850b8fd52b24b23423fe4f8958 cd3/data/ear9100.cbf
   2398542   8292d8d0ea512a220956e037b9ad1159 cd3/data/ear910a.cbf
   1330357   a790533e6116faa8cb6b6a425235bd78 cd3/data/ear910b.cbf
@@ -192,48 +251,6 @@ groups:
   2097444   8acc221e3f997a4b89213bc76fe91d6a cd3/data/ecmwi4.cbf
   2764517   f44f6f8501f7db7cbdfa1e225a9cb22b cd3/data/ecmwwe.cbf
   1118722   c623a4d5bc4a2c4c88e552803d0a8a6a cd3/data/ecmwy2.cbf
-  68943642  9b33d036c4681c0ec9212eea66ef0e38 cd3/data/emov1.bif
-  48522336  b7afc280b6259f092603468635e6a999 cd3/data/emov2.bif
-  24766169  e0aeae49de0fa84cf0723806c9670b63 cd3/data/esfxvo.bif
-  3         844afd44ff5361df28129df1e3ef8915 cd3/data/iwdcd.3
-  2404      c36c40a7e914b25302b3638e44760880 characters/+bard.chr
-  1012      e0021099f0ff86ca2af9062362a0db49 characters/+bard.res
-  2568      dfaba47ef86eed53f1930a04d8930823 characters/+clerice.chr
-  1189      d7b9de0fa5c35431bbfe9c06fed68b90 characters/+clerice.res
-  2596      b864e3ebc88981a18f44254143af8904 characters/+clericg.chr
-  1189      d7b9de0fa5c35431bbfe9c06fed68b90 characters/+clericg.res
-  2664      7390f1d59c05fe5dc5c9145302471de1 characters/+druid.chr
-  1084      6f8f0fc741c4ccf52b63724e240aaaa3 characters/+druid.res
-  1540      db2abfd709313040d1bf16358942c07d characters/+fighter.chr
-  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fighter.res
-  2556      c8fc47bce538b0215e9afff38e1f5d04 characters/+fitcler.chr
-  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fitcler.res
-  1580      6125ba4bbe94a163fb9b07f7fdf76247 characters/+fitthef.chr
-  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fitthef.res
-  3136      db2535e777e225a5f25556934bc71733 characters/+mage.chr
-  1051      e82d56673454e075cbca5fa1275b5fd2 characters/+mage.res
-  2032      a58dc5aacd416f9c7c1646c1830d0542 characters/+paladin.chr
-  1131      a57ce17dc291cdb2ee017aeb55ad5032 characters/+paladin.res
-  1924      8fdf126550c9c7e6a45033276f1bc4c0 characters/+ranger.chr
-  912       7bdf26d14af39b90ace78098eabf6cf5 characters/+ranger.res
-  1580      00f3fd4c043cd23e92b0d0b0f6d38d3a characters/+thief.chr
-  1279      78b37b507f5f5b5c1f67b1636cef3d12 characters/+thief.res
-  1300      9ace25e7c83d0b47942b77f200f1b0ad characters/bard.chr
-  1011      8d49a8c8ca1b2d173b2cdb8d03b6da76 characters/bard.res
-  1444      f77c43394aeb3739bc514fa56e41897c characters/cleric.chr
-  1188      fbd13af7e8ba27566144297a282423e8 characters/cleric.res
-  1432      98c0d4cbda789f42658ce29f8e63cd3e characters/druid.chr
-  1083      d33fabba5a578768a9669ceeeb2c5321 characters/druid.res
-  1300      b8dc248ed33225d2850fd897954d6075 characters/fighter.chr
-  885       e7a12ad4baa6528b4be6784276e45c1d characters/fighter.res
-  1336      611701679f725308b9d5ee59482dbdf2 characters/mage.chr
-  1050      a3970163aba33d9593433759b720858a characters/mage.res
-  1444      c7b2e8c1cf3fa7045f69ae82558dfc8f characters/paladin.chr
-  1130      12fe7cb44a7dff607d4a6e98b9f835ff characters/paladin.res
-  1324      b1e27d514627acb298e4b311836c109b characters/ranger.chr
-  911       5eab6efbf5caa2d9e99564d4494967f5 characters/ranger.res
-  1300      c1313037cd5faf245a2bcb7636dbfc30 characters/thief.chr
-  1278      e1ed152ef649fdcf931c7278be260efa characters/thief.res
   287467    12947d70667cbdfbdf23a37d88f44a75 chitin.key
   14941010  de96a7b038a4b25f9f25f51c7329a73c data/ar1000.bif
   17462504  a69e7951bfe371befb19dd53544d0c04 data/ar2100.bif
@@ -316,7 +333,6 @@ groups:
   2999439   e8bc54bd32636260260918d5e2bb5c82 data/esfxcre.bif
   181179    8a8d05f71b72892f4a6aa18e13850d3c data/esfxmsc.bif
   5445533   0101f7c8803b14ed5781b43937a274cf data/esfxspl.bif
-  13956216  35db5e970129a89d2bed39e0ea628736 data/esfxvoh.bif
   104532    4440c22159ad82c76b8d45616d7f4237 data/espl.bif
   14265765  4247943b0eb057a034a6ea3a24fe3d15 data/esplbam.bif
   16444     f247a6a022327b75cb6dd0989f8116ff data/esto.bif
@@ -327,7 +343,6 @@ groups:
   233357    8b3ce51a1511ebb4c59e2bc7266cbceb data/guifont.bif
   4585658   d74d3a027cc675620abdc940965071e3 data/guiicon.bif
   6430      e8a384d7c5c25f4321db493635e57e2f data/guimisc.bif
-  43654897  959c033e57d0d83d5594d9564c4c7be3 data/guimos.bif
   12181869  15606568711779bb56ddb209ecbe0ef2 data/itmbam.bif
   473366    729a7043b8a360799a350b56981b014d data/itmfile.bif
   165287    17b94312a65f0caf6d194976ab7ad620 data/itminv.bif
@@ -335,7 +350,6 @@ groups:
   16328156  6707398f36ec6535baf9e2505a1c5f41 data/sndcreat.bif
   19631807  83a7736da3e5adbfd7bda2a2c212c55d data/sndgen.bif
   22416309  c177afeffa77876df72372a650a7acc6 data/sndspell.bif
-  59264631  ec7a5dce526210a4912d69adc1a3310f data/sndvo.bif
   19721700  214311e602d7da8ea1bea79ba5590e95 data/splbam.bif
   38552     a544492a3c90230912a1932e55a44389 data/splbmp.bif
   841042    95ba3ffda07626086d417b7d5a167df3 data/splfile.bif
@@ -380,15 +394,6 @@ groups:
   1146687   c2a545a9d7e28cd7ffef2478c65d323b data/zsfxcre.bif
   10680     24902ff16adc304d34971b61c858e108 data/zspl.bif
   3576      31af9e27c41d84a62b46b970411d8dfc data/zsto.bif
-  17914     452d67436287d39771cd82bc668f88dc ddrawfix/ddrawfix.tp2
-  3358595   0fdb58735496dd07951122079e29a065 dialog.tlk
-  1638      66424e7fdeb86c3e3d30786e97effc5b icewind.ini
-  72        4b55697795a09424fbd9b332574a6eb3 ie-ddraw-fix-iwd.cmd
-  7605      3554dc2ab8b013260ddcec4157bd8ebc keymap.ini
-  24217     8d6ce1a6cd57eea7e6c58430d4abf640 language.ini
-  2416      2b47a74ff9955c1d9d14fdfd397a726a mpsave/default/icewind.gam
-  2259      e421eea33ba4d8680b1c7f0f25500e59 mpsave/default/icewind.sav
-  8072      140ea7eeac854ab6c92c84f8deff00e9 mpsave/default/worldmap.wmp
   627       d69a8fa294a43afab707f2e3b58f594a music/b1.mus
   38760     f5e02758298808f12cc551a3baea853a music/b1/b1a1.acm
   76166     8d320ec1809bc2342210d04f056e2012 music/b1/b1a2.acm
@@ -964,8 +969,62 @@ groups:
   1930      a21f2a09cf3af4792aff9ae849d2aa81 override/xplevel.2da
   498       d61544a257a838f90c07be4379d2584c override/yxuresi.itm
   314       092372cbfce2bf028c64b8afd4f869fd override/zzh8gk.itm
-  10227     2f6647d5d8a8e4be595ae8c92d436ff6 patch_addon.txt
-  11200     21cff8491161bcd8b8b8f9c78c370d74 patch_addon2.txt
+  5361      39339c6f80307333763dcb8e8ac4472b scripts/mage1.bs
+  6394      d3be548dbfe746ddf9d51bf731e57f27 scripts/mage2.bs
+  1493      75a83dc4dc6f9777ab4acf3eeb9c1575 scripts/mage3.bs
+  4786      b330abecec09f8bd8e400e1bed58a993 scripts/mage4.bs
+  0         d41d8cd98f00b204e9800998ecf8427e scripts/none.bs
+  2105      df380f7d87c40fc7ef796f3b0d580a81 sounds/sndlist.txt
+
+ english assets: |
+  109932604 51fc4242f2bd11cf00832bc4b2dd1589 cd2/data/mvefile1.bif
+  149557204 11ac51f0436f2e89746a79bd805bd4c9 cd2/data/mvefile2.bif
+  68943642  9b33d036c4681c0ec9212eea66ef0e38 cd3/data/emov1.bif
+  48522336  b7afc280b6259f092603468635e6a999 cd3/data/emov2.bif
+  24766169  e0aeae49de0fa84cf0723806c9670b63 cd3/data/esfxvo.bif
+  2404      c36c40a7e914b25302b3638e44760880 characters/+bard.chr
+  1012      e0021099f0ff86ca2af9062362a0db49 characters/+bard.res
+  2568      dfaba47ef86eed53f1930a04d8930823 characters/+clerice.chr
+  1189      d7b9de0fa5c35431bbfe9c06fed68b90 characters/+clerice.res
+  2596      b864e3ebc88981a18f44254143af8904 characters/+clericg.chr
+  1189      d7b9de0fa5c35431bbfe9c06fed68b90 characters/+clericg.res
+  2664      7390f1d59c05fe5dc5c9145302471de1 characters/+druid.chr
+  1084      6f8f0fc741c4ccf52b63724e240aaaa3 characters/+druid.res
+  1540      db2abfd709313040d1bf16358942c07d characters/+fighter.chr
+  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fighter.res
+  2556      c8fc47bce538b0215e9afff38e1f5d04 characters/+fitcler.chr
+  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fitcler.res
+  1580      6125ba4bbe94a163fb9b07f7fdf76247 characters/+fitthef.chr
+  886       f69e4ae8d2b97762ac9dff28e89061ce characters/+fitthef.res
+  3136      db2535e777e225a5f25556934bc71733 characters/+mage.chr
+  1051      e82d56673454e075cbca5fa1275b5fd2 characters/+mage.res
+  2032      a58dc5aacd416f9c7c1646c1830d0542 characters/+paladin.chr
+  1131      a57ce17dc291cdb2ee017aeb55ad5032 characters/+paladin.res
+  1924      8fdf126550c9c7e6a45033276f1bc4c0 characters/+ranger.chr
+  912       7bdf26d14af39b90ace78098eabf6cf5 characters/+ranger.res
+  1580      00f3fd4c043cd23e92b0d0b0f6d38d3a characters/+thief.chr
+  1279      78b37b507f5f5b5c1f67b1636cef3d12 characters/+thief.res
+  1300      9ace25e7c83d0b47942b77f200f1b0ad characters/bard.chr
+  1011      8d49a8c8ca1b2d173b2cdb8d03b6da76 characters/bard.res
+  1444      f77c43394aeb3739bc514fa56e41897c characters/cleric.chr
+  1188      fbd13af7e8ba27566144297a282423e8 characters/cleric.res
+  1432      98c0d4cbda789f42658ce29f8e63cd3e characters/druid.chr
+  1083      d33fabba5a578768a9669ceeeb2c5321 characters/druid.res
+  1300      b8dc248ed33225d2850fd897954d6075 characters/fighter.chr
+  885       e7a12ad4baa6528b4be6784276e45c1d characters/fighter.res
+  1336      611701679f725308b9d5ee59482dbdf2 characters/mage.chr
+  1050      a3970163aba33d9593433759b720858a characters/mage.res
+  1444      c7b2e8c1cf3fa7045f69ae82558dfc8f characters/paladin.chr
+  1130      12fe7cb44a7dff607d4a6e98b9f835ff characters/paladin.res
+  1324      b1e27d514627acb298e4b311836c109b characters/ranger.chr
+  911       5eab6efbf5caa2d9e99564d4494967f5 characters/ranger.res
+  1300      c1313037cd5faf245a2bcb7636dbfc30 characters/thief.chr
+  1278      e1ed152ef649fdcf931c7278be260efa characters/thief.res
+  13956216  35db5e970129a89d2bed39e0ea628736 data/esfxvoh.bif
+  43654897  959c033e57d0d83d5594d9564c4c7be3 data/guimos.bif
+  59264631  ec7a5dce526210a4912d69adc1a3310f data/sndvo.bif
+  3358595   0fdb58735496dd07951122079e29a065 dialog.tlk
+  24217     8d6ce1a6cd57eea7e6c58430d4abf640 language.ini
   3320      ce4ea9967e5ae414e69aa2a510f00198 scripts/cleric1.bs
   2595      f52034b6cc3165ae882eb5241c3f1d72 scripts/cleric2.bs
   1493      d06fac266ea713afcfc4046434c3b8d5 scripts/cleric3.bs
@@ -974,11 +1033,6 @@ groups:
   1917      c569934cf5bdd15fd554684785aea5cc scripts/fighter2.bs
   1493      05c0dcc5d040dc9a9e31d9f2d13d4643 scripts/fighter3.bs
   3209      6549fc4ce989abcfeadf6732792c8054 scripts/fighter4.bs
-  5361      39339c6f80307333763dcb8e8ac4472b scripts/mage1.bs
-  6394      d3be548dbfe746ddf9d51bf731e57f27 scripts/mage2.bs
-  1493      75a83dc4dc6f9777ab4acf3eeb9c1575 scripts/mage3.bs
-  4786      b330abecec09f8bd8e400e1bed58a993 scripts/mage4.bs
-  0         d41d8cd98f00b204e9800998ecf8427e scripts/none.bs
   1026      5d723dfb117b3d70d1db54effa216325 scripts/thief1.bs
   2605      899aba340f92ba7ebbbd8733667b0573 scripts/thief2.bs
   1493      d06fac266ea713afcfc4046434c3b8d5 scripts/thief3.bs
@@ -2183,18 +2237,1282 @@ groups:
   29582     ee9835d265c17f73c35685338eaf1dde sounds/male_thief_2/hemt_38.wav
   23617     985261f12e74d5217d057a168ad9a837 sounds/male_thief_2/hemt_39.wav
   19884     69a64c08fcb3fe8929048ceee3cdde91 sounds/male_thief_2/hemt_40.wav
-  2105      df380f7d87c40fc7ef796f3b0d580a81 sounds/sndlist.txt
-  0         d41d8cd98f00b204e9800998ecf8427e temp/default.toh
-  0         d41d8cd98f00b204e9800998ecf8427e temp/default.tot
- readmes: |
+
+ french assets: |
+  109932604 b1ce72d4048da6ce1f757da5adcfc763 cd2/data/mvefile1.bif?fr
+  149557204 f71a5c5d80614cfeb084f8b2842280ac cd2/data/mvefile2.bif?fr
+  68934678  4e4a927acf370460ed016d6976538ee6 cd3/data/emov1.bif?fr
+  48510384  40f123b69aa8d75f3cef62547f3a47dd cd3/data/emov2.bif?fr
+  20268743  bad71df1ac9dd3b156b7d5a2ff409a05 cd3/data/esfxvo.bif?fr
+  2404      c36c40a7e914b25302b3638e44760880 characters/+barde.chr
+  964       ef19fbe059c97cbf5eb32226b4429aaa characters/+barde.res
+  2596      b864e3ebc88981a18f44254143af8904 characters/+boncler.chr
+  1151      0a8be51c528d956b44f7b27dfefdccaa characters/+boncler.res
+  2664      7390f1d59c05fe5dc5c9145302471de1 characters/+druide.chr
+  1023      d42f386e70b57004d221aa1ba6e14515 characters/+druide.res
+  1540      db2abfd709313040d1bf16358942c07d characters/+guer.chr
+  881       db13d4e03d28f2b264ca37e467c9f123 characters/+guer.res
+  2556      c8fc47bce538b0215e9afff38e1f5d04 characters/+guercle.chr
+  881       db13d4e03d28f2b264ca37e467c9f123 characters/+guercle.res
+  1580      6125ba4bbe94a163fb9b07f7fdf76247 characters/+guervol.chr
+  881       db13d4e03d28f2b264ca37e467c9f123 characters/+guervol.res
+  3136      db2535e777e225a5f25556934bc71733 characters/+mage.chr
+  1059      c91852d2a5202bf5a0e436954e8eac77 characters/+mage.res?fr
+  2568      dfaba47ef86eed53f1930a04d8930823 characters/+mauvcle.chr
+  1151      0a8be51c528d956b44f7b27dfefdccaa characters/+mauvcle.res
+  2032      f3f9e6e8ba64d395040b075ac45d99ae characters/+paladin.chr?fr
+  1134      8685c157d3fc4a676c98fa71b8f8d6df characters/+paladin.res?fr
+  1924      8fdf126550c9c7e6a45033276f1bc4c0 characters/+rÔdeur.chr
+  847       07f97296d41e5ff061fb4ead75bdbcef characters/+rÔdeur.res
+  1580      00f3fd4c043cd23e92b0d0b0f6d38d3a characters/+voleur.chr
+  1241      4b43f2e23c83b90a089c8beb3391b848 characters/+voleur.res
+  1300      9ace25e7c83d0b47942b77f200f1b0ad characters/barde.chr
+  1444      f77c43394aeb3739bc514fa56e41897c characters/clerc.chr
+  1432      98c0d4cbda789f42658ce29f8e63cd3e characters/druide.chr
+  1300      b8dc248ed33225d2850fd897954d6075 characters/guerrier.chr
+  1336      611701679f725308b9d5ee59482dbdf2 characters/mage.chr
+  1444      c7b2e8c1cf3fa7045f69ae82558dfc8f characters/paladin.chr
+  1324      b1e27d514627acb298e4b311836c109b characters/rodeur.chr
+  1300      c1313037cd5faf245a2bcb7636dbfc30 characters/voleur.chr
+  8711058   57af96897428d5a35f4b3f961c2c5b17 data/esfxvoh.bif?fr
+  43654897  a95a8742d6564e93fd956614f92d8990 data/guimos.bif?fr
+  56916727  1f2f7979cdf1579e6bc669389a90e0fc data/sndvo.bif?fr
+  3553227   6b89866c449d469cae0a3010eac8772d dialog.tlk?fr
+  3553986   88b8b9c42b5d74c868311c454a03ab68 dialogf.tlk
+  27803     13dcba09626502ba5fcb89da076ca63b language.ini?fr
+  856       03988603a10494f1b611edade4a54625 override/scrpdesc.2da
+  3320      ce4ea9967e5ae414e69aa2a510f00198 scripts/clerc1.bs
+  2595      f52034b6cc3165ae882eb5241c3f1d72 scripts/clerc2.bs
+  1493      d06fac266ea713afcfc4046434c3b8d5 scripts/clerc3.bs
+  1905      7dd034fbbc47d8b7c8e2339abc5f8ebe scripts/clerc4.bs
+  762       c638b06a490ecdbdd261794cbe590290 scripts/guerr1.bs
+  1917      c569934cf5bdd15fd554684785aea5cc scripts/guerr2.bs
+  1493      05c0dcc5d040dc9a9e31d9f2d13d4643 scripts/guerr3.bs
+  3209      6549fc4ce989abcfeadf6732792c8054 scripts/guerr4.bs
+  1026      5d723dfb117b3d70d1db54effa216325 scripts/voleur1.bs
+  2605      899aba340f92ba7ebbbd8733667b0573 scripts/voleur2.bs
+  1493      d06fac266ea713afcfc4046434c3b8d5 scripts/voleur3.bs
+  3209      1bde1f29130beb0869db7c1febbfbd0f scripts/voleur4.bs
+  20103     4b7ee8b76ca4d62b2d9879e48f454923 sounds/femme guerrier 1/dff_01.wav
+  15209     54033f531ba6ced954ecce14c7c8ce74 sounds/femme guerrier 1/dff_02.wav
+  30838     4a7645f037f7effed91858b1b6c2d6b2 sounds/femme guerrier 1/dff_03.wav
+  30274     a4fba2f01b63cbc9e0831eea215333d5 sounds/femme guerrier 1/dff_04.wav
+  25062     669d253f02002c946366c7e29d46b5ce sounds/femme guerrier 1/dff_05.wav
+  18756     8111e15b197a459715bb5ee83d01db70 sounds/femme guerrier 1/dff_06.wav
+  15566     4c8c0673d7a33fa5e0a98d3cc885ecbd sounds/femme guerrier 1/dff_07.wav
+  24301     754209d55a75bdfc238a85b10b26b1c3 sounds/femme guerrier 1/dff_08.wav
+  21646     8c7913792dd05e7fb66514a7ba21a903 sounds/femme guerrier 1/dff_09.wav
+  65832     3c70b9f8b0790bbbcc371657e08b33ca sounds/femme guerrier 1/dff_10.wav
+  62966     e30682e1e7d34d49788971376e345e84 sounds/femme guerrier 1/dff_11.wav
+  30791     8f918399fda4da14f7abc2552f825848 sounds/femme guerrier 1/dff_12.wav
+  53058     cfdf9651beeaf743b39f5d5fc50a713e sounds/femme guerrier 1/dff_13.wav
+  65498     38b559561dc318772ee700334de4d802 sounds/femme guerrier 1/dff_14.wav
+  37498     04fab7eb7f83135d49b64a5921e9e8d6 sounds/femme guerrier 1/dff_15.wav
+  4023      d96a0fcb1cb2c831024feb212501bb9f sounds/femme guerrier 1/dff_16.wav
+  10234     3e046d888880c70d001f404a20a94404 sounds/femme guerrier 1/dff_17.wav
+  14908     46df8d32c85cc82967f678768703ae5f sounds/femme guerrier 1/dff_18.wav
+  15133     b3d3883517569fbbcfc73b09b484c60d sounds/femme guerrier 1/dff_19.wav
+  13530     942072b128c882ba5aab4c5419ad9e25 sounds/femme guerrier 1/dff_20.wav
+  21780     ebae9231cb6be9d262ef8fac5ceac174 sounds/femme guerrier 1/dff_21.wav
+  9810      f3a4c9792fe53743b2fba832af304822 sounds/femme guerrier 1/dff_22.wav
+  10023     90562941727c68bc88ba56891e0cd91d sounds/femme guerrier 1/dff_23.wav
+  12702     478e28bc22fe2a955e4a84ecba37cd6e sounds/femme guerrier 1/dff_24.wav
+  12754     13ae53c5a2c8c7ff3780f8e7a36874e4 sounds/femme guerrier 1/dff_25.wav
+  12638     88b5a47d8bed980917e84c71de4470a0 sounds/femme guerrier 1/dff_26.wav
+  29843     73efc3310e6e5e3b539e53bcc739b124 sounds/femme guerrier 1/dff_27.wav
+  10568     c3329d108d4c0dbcaff62f9aae85edf9 sounds/femme guerrier 1/dff_28.wav
+  16920     660c77f84f432f7698a6dd8994b88637 sounds/femme guerrier 1/dff_29.wav
+  11545     3b6acb4b8fa93e3001176c7bdf9539f7 sounds/femme guerrier 1/dff_30.wav
+  10016     3185578db608e8924ad3202c4e61e316 sounds/femme guerrier 1/dff_31.wav
+  16726     76d51fe4fd29873e1707c9df7e03a6d2 sounds/femme guerrier 1/dff_32.wav
+  18913     7c543106c5617283dbb6b0ec97a9e738 sounds/femme guerrier 1/dff_33.wav
+  5125      6fc7295e4cbd75020e11dfe9b7790316 sounds/femme guerrier 1/dff_34.wav
+  8995      0caceda11070a0dee0085e30f7ba05cc sounds/femme guerrier 1/dff_35.wav
+  33445     854f37eb9d3bb0dd4860f741d2372c92 sounds/femme guerrier 1/dff_36.wav
+  64616     c5892059b097aab0db9ba51793487280 sounds/femme guerrier 1/dff_37.wav
+  60217     59734ce74cddd2d8b5210c420f007e8a sounds/femme guerrier 1/dff_38.wav
+  17523     e5c42058cd8cc7bdad03dd72ea8f2bd4 sounds/femme guerrier 1/dff_39.wav
+  40205     d6576527fc035701e983196659063b2e sounds/femme guerrier 1/dff_40.wav
+  32118     dd738117e9f528866dbaeb5a969a83d1 sounds/femme guerrier 2/hefc_01.wav
+  23324     f0835af8656b05cf927e034a2cb1959c sounds/femme guerrier 2/hefc_02.wav
+  11231     7338f26a00e50a45c7c304a73e8d3a4c sounds/femme guerrier 2/hefc_03.wav
+  14884     e530b9b5efcc4c86ff6509461f67a8d6 sounds/femme guerrier 2/hefc_04.wav
+  17633     8cfcf24282313a6cb63d9105da2d6a9b sounds/femme guerrier 2/hefc_05.wav
+  25803     e3e45ad79d05d1ba02ef1dd2d08886a8 sounds/femme guerrier 2/hefc_06.wav
+  20240     7b746ed84fc5ed9e66dd89066875e9c8 sounds/femme guerrier 2/hefc_07.wav
+  26144     356203eb3a3a3ad30f1ae5e33ed4f73f sounds/femme guerrier 2/hefc_08.wav
+  17872     177d85f5a0560b4da2ac8fa1d5449bd4 sounds/femme guerrier 2/hefc_09.wav
+  28868     4a640592fef932014ec4c298594c6c27 sounds/femme guerrier 2/hefc_10.wav
+  40385     26ddf1b4b474c41f829466b06e0fd9e3 sounds/femme guerrier 2/hefc_11.wav
+  18626     bec9a9eda383a573ffc8a32a9e3cb8c3 sounds/femme guerrier 2/hefc_12.wav
+  17480     2311dd05bb2e0e57bd549cb732cd7fcb sounds/femme guerrier 2/hefc_13.wav
+  42750     8a5fbd28b944149659610c2e0bcc0320 sounds/femme guerrier 2/hefc_14.wav
+  27227     39ce56bbb6a87d6f402bfcfa539c55f0 sounds/femme guerrier 2/hefc_15.wav
+  14044     0cde39ae326a9fcde179a514c769e4f5 sounds/femme guerrier 2/hefc_16.wav
+  16140     b1fbbddd058d22fac9905d81687e3f6e sounds/femme guerrier 2/hefc_17.wav
+  4640      45bfcde1e9a59dbb2d596a7f077fd941 sounds/femme guerrier 2/hefc_18.wav
+  9796      0b4a7136b71950fbd60e8fcb90c2ef31 sounds/femme guerrier 2/hefc_19.wav
+  23676     ff69ed79bf1625e83c275326a66c76d9 sounds/femme guerrier 2/hefc_20.wav
+  30885     a47ad02fef20a8921dcf7968ea4b5c57 sounds/femme guerrier 2/hefc_21.wav
+  16966     5f555d526c438b684d84c9f0e4a24ce4 sounds/femme guerrier 2/hefc_22.wav
+  10332     12eedcf3b01713d08aa333e3db222a63 sounds/femme guerrier 2/hefc_23.wav
+  7386      8a950669f2ae8e6efec726bcbd7cc99c sounds/femme guerrier 2/hefc_24.wav
+  9462      3a94123a2ea39e540565c3240aff9977 sounds/femme guerrier 2/hefc_25.wav
+  11632     d35db9bf5850ba36fe39aaa9a0ea8dc5 sounds/femme guerrier 2/hefc_26.wav
+  20471     089cd317edd19345454f38a85e7b0001 sounds/femme guerrier 2/hefc_27.wav
+  15002     fa8d07591e6f7380b66918d1aec9d56b sounds/femme guerrier 2/hefc_28.wav
+  9172      1df2100c20f06dbc7c8349a8b39358dd sounds/femme guerrier 2/hefc_29.wav
+  24433     55315b0a9814e38ca37a71558882f9af sounds/femme guerrier 2/hefc_30.wav
+  22305     5f6965f379ca762abb6cebf329828573 sounds/femme guerrier 2/hefc_31.wav
+  28825     adce1523729dd122aff51d6ee50e5c7c sounds/femme guerrier 2/hefc_32.wav
+  25274     a9653fc399aeae5695018cf3baec882c sounds/femme guerrier 2/hefc_33.wav
+  14611     bb4215a536c754aa78a9eb905e958ae8 sounds/femme guerrier 2/hefc_34.wav
+  24334     442a7673d77bc323f4f223963860b786 sounds/femme guerrier 2/hefc_35.wav
+  6476      b78faec477ec9eee85f7e5a9ab9680b9 sounds/femme guerrier 2/hefc_36.wav
+  40225     3ec903eb8faadb6b4dd368c9840de008 sounds/femme guerrier 2/hefc_37.wav
+  37374     a5041423cf8b9798823f0784e47620f5 sounds/femme guerrier 2/hefc_38.wav
+  16964     23202f901b3c65aed619cec8a6124738 sounds/femme guerrier 2/hefc_39.wav
+  43892     543314879c3220ddb5cce8819bbfd705 sounds/femme guerrier 2/hefc_40.wav
+  33255     8153b8f1d75a8814557f3a67dc9d355d sounds/femme guerrier 3/heff_01.wav
+  18197     d1b0cc835befedee61db8273985727cd sounds/femme guerrier 3/heff_02.wav
+  15567     cfacd01cf24263208ffa495ddc16a72d sounds/femme guerrier 3/heff_03.wav
+  32777     eaf05b4df7308a13d43b676c066cc349 sounds/femme guerrier 3/heff_04.wav
+  18859     ca82bb83eb481d340cb3615845099247 sounds/femme guerrier 3/heff_05.wav
+  30941     b447259887cd1d10de17de6cf0ad6a43 sounds/femme guerrier 3/heff_06.wav
+  13308     ea56dd3a006d1b2a07bf7673af083e56 sounds/femme guerrier 3/heff_07.wav
+  30329     2cae72b4e17d85c283586cf95edcd563 sounds/femme guerrier 3/heff_08.wav
+  38158     ad1c1a4c88c0d29168c82f3d4f1b358c sounds/femme guerrier 3/heff_09.wav
+  28218     b6af7f882eeafbc5c53fc43f9f6231d0 sounds/femme guerrier 3/heff_10.wav
+  62672     dd68ced27e86d93410b40cea670a73fa sounds/femme guerrier 3/heff_11.wav
+  53374     bd1638557c617bf236255f9964f7f974 sounds/femme guerrier 3/heff_12.wav
+  41819     a46c58060b04be7156e3c8c64f71a2ef sounds/femme guerrier 3/heff_13.wav
+  35634     96c7545f09a82dd84cd92560a23d6a66 sounds/femme guerrier 3/heff_14.wav
+  31590     78731ad167ade55b7aeb0031fee09ce5 sounds/femme guerrier 3/heff_15.wav
+  30452     0fe2dbd549f1ce3adceb61142148b4a9 sounds/femme guerrier 3/heff_16.wav
+  4581      9608be17ed2493be69e2f1222304c4ed sounds/femme guerrier 3/heff_17.wav
+  14280     7d779d90d727f03f7e351d02dbe46c7e sounds/femme guerrier 3/heff_18.wav
+  15790     d24e38e163a1a7b5ea5c1b034f51cdbd sounds/femme guerrier 3/heff_19.wav
+  12309     fae0c146fb4a29c6316c4003e9d7a046 sounds/femme guerrier 3/heff_20.wav
+  17581     d819e484e11d33b788e9a41b762abf81 sounds/femme guerrier 3/heff_21.wav
+  19696     87fb3936641b2124563e857e744aefcd sounds/femme guerrier 3/heff_22.wav
+  7289      7b011725c307c053294357867eec72d3 sounds/femme guerrier 3/heff_23.wav
+  7018      7ffb1b04f9515731c04cdf8496a7ef05 sounds/femme guerrier 3/heff_24.wav
+  18866     05e95ad7e9c135c3a5b33b862dbb231f sounds/femme guerrier 3/heff_25.wav
+  3429      fd89d78909d14a985c558391b18f5291 sounds/femme guerrier 3/heff_26.wav
+  7446      e3180bc1746ed9300b7dcedf1f5641f8 sounds/femme guerrier 3/heff_27.wav
+  21671     23fe617895f6d655eb3e89561f9e1562 sounds/femme guerrier 3/heff_28.wav
+  8499      cd6156ecf3a057032be6507e08803182 sounds/femme guerrier 3/heff_29.wav
+  15088     ebb691601afafdfba9e259c7c04dda8c sounds/femme guerrier 3/heff_30.wav
+  30581     7c298c5f240600b951c80a2818190f81 sounds/femme guerrier 3/heff_31.wav
+  31820     71c27d25bb4b180bd05cf435ec864c25 sounds/femme guerrier 3/heff_32.wav
+  34597     b02b42bc4279096e1e58f1e128646501 sounds/femme guerrier 3/heff_33.wav
+  11283     728b015e959020d09f3de579c706a702 sounds/femme guerrier 3/heff_34.wav
+  4247      f45ebb26daf5109c12293bece5ec6b3d sounds/femme guerrier 3/heff_35.wav
+  30051     9bef45851a8d873ce31aa52f2bcd2cb5 sounds/femme guerrier 3/heff_36.wav
+  49792     230fdde0a2835c207ad5fa29283f8d80 sounds/femme guerrier 3/heff_37.wav
+  62976     1d3cded655752bf4203d3f997e07f300 sounds/femme guerrier 3/heff_38.wav
+  38030     762935456c8c2650d5af51e9515faade sounds/femme guerrier 3/heff_39.wav
+  23400     53f7d4db224dca3caccce7e33e9a81c4 sounds/femme guerrier 3/heff_40.wav
+  29116     88809c2a8976035d9415c7d98553d18e sounds/femme guerrier 4/haff_01.wav
+  20743     13303844cf4bd7db7570988ece8ed189 sounds/femme guerrier 4/haff_02.wav
+  43476     bf03b68aef4176959955510d86f2c6f4 sounds/femme guerrier 4/haff_03.wav
+  36436     b6a4effc44b848eabdc139d18267d7d9 sounds/femme guerrier 4/haff_04.wav
+  25769     d8d995824842e231cd6621ad38f92bb0 sounds/femme guerrier 4/haff_05.wav
+  45903     81efa711bdc5d5ba4a57d7eaeb2d90ea sounds/femme guerrier 4/haff_06.wav
+  31195     2380a3b96df35d99f1d4c608f5f58075 sounds/femme guerrier 4/haff_07.wav
+  50650     2861772d2d8fa761653f516a2c1dfe19 sounds/femme guerrier 4/haff_08.wav
+  25529     eee5decb07f74b1328d3b9fc4f48c526 sounds/femme guerrier 4/haff_09.wav
+  41716     dfc2d014358dbd88fbaa18c76793c6e7 sounds/femme guerrier 4/haff_10.wav
+  51782     e36853b02ec46c2862b4c4baf21afd78 sounds/femme guerrier 4/haff_11.wav
+  28233     192708779ad923b0f7116cd177716f85 sounds/femme guerrier 4/haff_12.wav
+  59324     de6eeecce8b84371134f41495d746d75 sounds/femme guerrier 4/haff_13.wav
+  38443     77a5e6674293b59c59208a90a1db1288 sounds/femme guerrier 4/haff_14.wav
+  54047     9d2a2030fdc643ea868d71c3fec3f1a1 sounds/femme guerrier 4/haff_15.wav
+  7212      eac87758412937bf5bc4e9adc28c1b67 sounds/femme guerrier 4/haff_16.wav
+  12481     06ac2cf48d372e6b3c660e3091e8d7ae sounds/femme guerrier 4/haff_17.wav
+  13376     ceaef6883473de149452461a8991af8d sounds/femme guerrier 4/haff_18.wav
+  4881      e2c8cf80212307b1f06df906f3762671 sounds/femme guerrier 4/haff_19.wav
+  14929     0920b6e4dd29892349c5fa4ecc9fab55 sounds/femme guerrier 4/haff_20.wav
+  26303     b67d64bca3feba4c143c3177019c2fb1 sounds/femme guerrier 4/haff_21.wav
+  11104     89fe3129242d45090a41e368f1869c35 sounds/femme guerrier 4/haff_22.wav
+  7964      2ccf73cb7639abfe8c7dc5e4c884708d sounds/femme guerrier 4/haff_23.wav
+  8973      7e198f7640eaf266160afa465c317244 sounds/femme guerrier 4/haff_24.wav
+  12548     c1775ef5cbe1075ae7006208c5679e6c sounds/femme guerrier 4/haff_25.wav
+  10662     fcb9a17b45b5b8e49dd584c010cb3931 sounds/femme guerrier 4/haff_26.wav
+  18667     d68ddb654d94bb0b06f68b829ce10d67 sounds/femme guerrier 4/haff_27.wav
+  10471     59b9e34bbcd08fd010429495343b53f0 sounds/femme guerrier 4/haff_28.wav
+  35654     077bb272599db7d769acd835d2a80191 sounds/femme guerrier 4/haff_29.wav
+  22597     697b9a635104531a75df7bbe7a9cb79f sounds/femme guerrier 4/haff_30.wav
+  32827     9e6bfa6952268214f73ebe5a54c41aaf sounds/femme guerrier 4/haff_31.wav
+  42743     d1698a52322ac6a2ce022dbdebce3a09 sounds/femme guerrier 4/haff_32.wav
+  25504     32ce3b560f85df927087ede5fbb956bb sounds/femme guerrier 4/haff_33.wav
+  13355     b9cdc1392f0fe535cec9b13987faf2df sounds/femme guerrier 4/haff_34.wav
+  24751     8fdbd2e281655f21f3bc897819799a50 sounds/femme guerrier 4/haff_35.wav
+  4723      a16fc298eba271bb2c33c48a088be4b3 sounds/femme guerrier 4/haff_36.wav
+  29590     da9181271e6438cb7993aaa21546bf82 sounds/femme guerrier 4/haff_37.wav
+  81905     d807bea1a96b284be066576aeab801c2 sounds/femme guerrier 4/haff_38.wav
+  38143     c92a0d409c4c1b39fbb638168724efb4 sounds/femme guerrier 4/haff_39.wav
+  35203     5ab18a58e8e9cce921be575321f4a70a sounds/femme guerrier 4/haff_40.wav
+  17988     365177571a2f07d89c88f4c0a3dbe869 sounds/femme guerrier 5/hff_01.wav
+  18014     63dceb82d890ce04644727b35dd51fee sounds/femme guerrier 5/hff_02.wav
+  20115     e8e00b44a342a5f28fcba051ca4cbc95 sounds/femme guerrier 5/hff_03.wav
+  19595     1eca2875bf896d78f58cf88105b28a04 sounds/femme guerrier 5/hff_04.wav
+  18163     8db0f4fefd654706e4413095aa986377 sounds/femme guerrier 5/hff_05.wav
+  13855     83e61f9d601f5155f7fb360852d1a216 sounds/femme guerrier 5/hff_06.wav
+  16411     7588e256fe3a33b0edd0f4e2c769f068 sounds/femme guerrier 5/hff_07.wav
+  22807     230c8d6ad2e02e2dab9b5d583abbaff1 sounds/femme guerrier 5/hff_08.wav
+  28299     d29cfe82986df7deb00c1a580222424a sounds/femme guerrier 5/hff_09.wav
+  48215     f346c604475e4e930992f81709227dfb sounds/femme guerrier 5/hff_10.wav
+  37054     9eb5e7d187b92c164f348c857dedb582 sounds/femme guerrier 5/hff_11.wav
+  41772     848b2d84bd73728d7c91b4a924e46a84 sounds/femme guerrier 5/hff_12.wav
+  24237     9bd380a5c7f8778296d22eca9541d5e8 sounds/femme guerrier 5/hff_13.wav
+  60114     abfd34203ab616962f2500c9adace0bd sounds/femme guerrier 5/hff_14.wav
+  37036     5490aa2bd2f567c17514d94b9358fe98 sounds/femme guerrier 5/hff_15.wav
+  12930     b617e8e3c7c409cd698e93335c876a3c sounds/femme guerrier 5/hff_16.wav
+  9717      7d2862fb864c9f4810f9baa94013f2be sounds/femme guerrier 5/hff_17.wav
+  12363     6802a8437dd41f2a721b9591d761705f sounds/femme guerrier 5/hff_18.wav
+  17212     832c37550475ed121c74106a26e749d9 sounds/femme guerrier 5/hff_19.wav
+  14916     886f35e6b64c66a0ae42964c5753a9a5 sounds/femme guerrier 5/hff_20.wav
+  10480     ab5e2da4094a3bc1e952f5b574cabbd3 sounds/femme guerrier 5/hff_21.wav
+  4013      a86e4af237af8c10febd0e65d0a30c60 sounds/femme guerrier 5/hff_22.wav
+  17765     5e333454c7d8ca2af0621282e3bac34e sounds/femme guerrier 5/hff_23.wav
+  17589     a87fbecf59a6429f260c0516ee663ff3 sounds/femme guerrier 5/hff_24.wav
+  16165     cc60fbd476e7520dd1825dde26af2f16 sounds/femme guerrier 5/hff_25.wav
+  7641      7e5d9139753d3a16deb7f73e6a5e2373 sounds/femme guerrier 5/hff_26.wav
+  7826      369119692fa135e4ae11216015d7976e sounds/femme guerrier 5/hff_27.wav
+  10272     373d64e7dc20ec69324c459077f1e6c6 sounds/femme guerrier 5/hff_28.wav
+  10840     2726b505c23fc355f91741fe13da589a sounds/femme guerrier 5/hff_29.wav
+  29618     9f4af20540e1bc8b03606b98e17bb1e7 sounds/femme guerrier 5/hff_30.wav
+  32122     d9ca3b460702ad2e7a5728c6b38b8900 sounds/femme guerrier 5/hff_31.wav
+  28546     cb9ee1ca6eb23a614007e641c62d65bc sounds/femme guerrier 5/hff_32.wav
+  44690     23c68c7410dbbacbf5f0f85810b5f36b sounds/femme guerrier 5/hff_33.wav
+  6274      b889b553b9e02008fc82f46756120912 sounds/femme guerrier 5/hff_34.wav
+  8590      fb378028506ce34f2631b28fd6d92ac4 sounds/femme guerrier 5/hff_35.wav
+  5857      1ae7b01984d34b1cb76e58d98fe849d1 sounds/femme guerrier 5/hff_36.wav
+  34955     9d9d33b52da7558a42c79cc0400bb38d sounds/femme guerrier 5/hff_37.wav
+  41988     4ae3bc7cc13456d52a64f91d5f5c6535 sounds/femme guerrier 5/hff_38.wav
+  51080     ed29a6a61d9e22ab20276c1a3e5782f5 sounds/femme guerrier 5/hff_39.wav
+  12586     0ce96a7d3e60cda621b6da27c184bcd9 sounds/femme guerrier 5/hff_40.wav
+  8925      0ae3cb25df46b9be93494e31b51e9645 sounds/femme mage 1/dfc_01.wav
+  23529     40624c19e6e7345ba77b2e05de8df53e sounds/femme mage 1/dfc_02.wav
+  12229     e577edc8ea0f742c0bbae7df3080a744 sounds/femme mage 1/dfc_03.wav
+  13368     4bf56b7ad0881e7007c65f4699b56a5f sounds/femme mage 1/dfc_04.wav
+  21583     a591b006440d93cffdf7d13df4fe0783 sounds/femme mage 1/dfc_05.wav
+  11670     8880de225f393722f5350e5541692853 sounds/femme mage 1/dfc_06.wav
+  17664     a401d317fae7fa1f712c2c2aa95486fb sounds/femme mage 1/dfc_07.wav
+  18783     95b414483829f3cd4fb9c254881952f6 sounds/femme mage 1/dfc_08.wav
+  10726     0609d8876ab3e8e0f4a80a350f995980 sounds/femme mage 1/dfc_09.wav
+  29583     5a527bcda65c89eccaa09b630ba05bb9 sounds/femme mage 1/dfc_10.wav
+  29024     00eafdb967b5fcb06209f4a0ebe33519 sounds/femme mage 1/dfc_11.wav
+  13927     e3c468a6f925e108a255a56bf70c3155 sounds/femme mage 1/dfc_12.wav
+  48004     54968efdde12a6cb958b4bc060b63f6d sounds/femme mage 1/dfc_13.wav
+  20892     1daaf93938177a074579467946df28ac sounds/femme mage 1/dfc_14.wav
+  18510     2f02cb91fb3012dff77911c3f21f3782 sounds/femme mage 1/dfc_15.wav
+  4442      86f72d314f2162dacf7718754d08bef5 sounds/femme mage 1/dfc_16.wav
+  4512      ccbaf40cc956e3a84272aa8b3c30ed71 sounds/femme mage 1/dfc_17.wav
+  4749      921563ff6a3f415dd079c51853892562 sounds/femme mage 1/dfc_18.wav
+  9131      22e1a9e3480d8db68ebf810063f81cef sounds/femme mage 1/dfc_19.wav
+  4925      ce3f6e399998c8831633e698f711fe76 sounds/femme mage 1/dfc_20.wav
+  12690     d7da3b138affff6171bb20e1966857b3 sounds/femme mage 1/dfc_21.wav
+  10571     4026f46fb7180d2ffb0dc8f8e35894fd sounds/femme mage 1/dfc_22.wav
+  6096      3d0b6b09dfe45afd8691de62439f2da8 sounds/femme mage 1/dfc_23.wav
+  10871     2f4fd0490a8e78019ec79169e3120e99 sounds/femme mage 1/dfc_24.wav
+  3887      e0fff7395d73f8b0982a54917448c13d sounds/femme mage 1/dfc_25.wav
+  11283     03f4d0f0de4ae7b2b0df0bcaa4106d50 sounds/femme mage 1/dfc_26.wav
+  26379     f09ba5bfa34247b9041d8267dabd4079 sounds/femme mage 1/dfc_27.wav
+  14328     b44105fb751891ad650dc3288574ea64 sounds/femme mage 1/dfc_28.wav
+  6632      a7362fd0d96fc7243a3be37d30be859d sounds/femme mage 1/dfc_29.wav
+  30602     a5339aa6f64486450cb98488b16aedaf sounds/femme mage 1/dfc_30.wav
+  28698     cb5bf178afde568ac8f3fc637c36a90f sounds/femme mage 1/dfc_31.wav
+  29439     6ed8466eaeca7d9003c93bee3e253a75 sounds/femme mage 1/dfc_32.wav
+  29441     3f778446539fc7531c7eb15f7dfb8b4e sounds/femme mage 1/dfc_33.wav
+  15781     228cb7a4f050f08f76a46b93b9b115b4 sounds/femme mage 1/dfc_34.wav
+  10329     89541f5e53734a74971813cabb4a40a4 sounds/femme mage 1/dfc_35.wav
+  8399      912b1ee6ef8f9294354d86118428c6c5 sounds/femme mage 1/dfc_36.wav
+  21662     d8d9aacbd7bd03b7796935f3af101fcc sounds/femme mage 1/dfc_37.wav
+  34040     ebd25f6b3973e9550d1dc2cad50be643 sounds/femme mage 1/dfc_38.wav
+  32415     e844a6f6efe4b3b9968e40af62e886db sounds/femme mage 1/dfc_39.wav
+  22916     6fe462c2fef499a9cf01248f78eb79b6 sounds/femme mage 1/dfc_40.wav
+  22334     7f91601aa7571e53a94c5bc905e66825 sounds/femme mage 2/efm_01.wav
+  16644     7be78a5f872d23ec128df9428c4f8f1e sounds/femme mage 2/efm_02.wav
+  20702     d717f5b61d390b79db1cef1b679653bf sounds/femme mage 2/efm_03.wav
+  39242     16ef75e156495e3877e7819494daa82f sounds/femme mage 2/efm_04.wav
+  21731     8ee9cdde289bbe08441584e39267cdba sounds/femme mage 2/efm_05.wav
+  23002     cab0ea2b378e5751b3bf32ef2279011c sounds/femme mage 2/efm_06.wav
+  35029     6910e9818924a87e79b2fe9b4e13d637 sounds/femme mage 2/efm_07.wav
+  31325     efddc3fbdfa934b30f01c9e4bd29d59e sounds/femme mage 2/efm_08.wav
+  27453     092afe1cc7551c7473a2fbae2160336f sounds/femme mage 2/efm_09.wav
+  35903     fdec6daad8b911ae7c06acff869f7b8c sounds/femme mage 2/efm_10.wav
+  38573     4127ac8f0db59cb2f8a08eb166a0af65 sounds/femme mage 2/efm_11.wav
+  31354     6f0fdf07b0a32f32a4b9077e06a395e5 sounds/femme mage 2/efm_12.wav
+  33193     2a5532db4f8269032a8c35d995114bd3 sounds/femme mage 2/efm_13.wav
+  38408     28ec764bff97aea346e714c6c3c94ec8 sounds/femme mage 2/efm_14.wav
+  19898     2232386c5d39d6471245624a527def19 sounds/femme mage 2/efm_15.wav
+  11272     3a8c1d4ee411573da53b9d4100f2b0fe sounds/femme mage 2/efm_16.wav
+  19395     8eee7a348c2c1fd7a1f909f363e4fe92 sounds/femme mage 2/efm_17.wav
+  17659     eeda98999d473dca2a32f1ef5fa82116 sounds/femme mage 2/efm_18.wav
+  23303     2e5c3ed597719c043f3642ecaed01254 sounds/femme mage 2/efm_19.wav
+  16535     61dd43a291447cbdc308c60f87a427bf sounds/femme mage 2/efm_20.wav
+  17675     327f2222c5ff7ddfd1a320c5b8f2ec7d sounds/femme mage 2/efm_21.wav
+  6638      ddeb4ef8162e1df128e1908e8583bb7e sounds/femme mage 2/efm_22.wav
+  14988     f9a777ff22ba5a8e54d462fbcb0aaa3a sounds/femme mage 2/efm_23.wav
+  10292     5c65eded03e82c7244e3ed88e96237ce sounds/femme mage 2/efm_24.wav
+  8639      3e6b4ac5054e7771715918e81fe24457 sounds/femme mage 2/efm_25.wav
+  11525     a5f7debafec1407134336c28d9b2b705 sounds/femme mage 2/efm_26.wav
+  17452     a3fb8a7bc7e3ef1efeb17f30da8a2b2b sounds/femme mage 2/efm_27.wav
+  12203     d6d6c0ca80cde362822b2ef0a3d70eba sounds/femme mage 2/efm_28.wav
+  15161     2977de04daee79237ec9899b36a95efd sounds/femme mage 2/efm_29.wav
+  17626     e9c841a85649427db384c29dc19f5fbb sounds/femme mage 2/efm_30.wav
+  30498     cc71b94015b2bf67f52c4181e77b9bac sounds/femme mage 2/efm_31.wav
+  24571     c958293e196ed16b8985111dfc894c0a sounds/femme mage 2/efm_32.wav
+  48616     d84564b5a9fd1e2af4239eccff11717c sounds/femme mage 2/efm_33.wav
+  4938      ab1f2bcdf9174028db22a170bb293450 sounds/femme mage 2/efm_34.wav
+  6940      03a51e80d6951919a19243df45f5c63a sounds/femme mage 2/efm_35.wav
+  8814      17cb83c0ab9af2d2ca6a344a5dc41d6e sounds/femme mage 2/efm_36.wav
+  25738     26568f1dcf8b0addd5bf46df6ab8c06f sounds/femme mage 2/efm_37.wav
+  32594     5b32215c8ef23ed2fda6526ec84b50b0 sounds/femme mage 2/efm_38.wav
+  48230     2fd2cc56af13ac11890f66d2c2c585de sounds/femme mage 2/efm_39.wav
+  39837     eb895ba6a498cc155913bf85adc41859 sounds/femme mage 2/efm_40.wav
+  13629     1557a0039cf5ff6d9ea2c30fb14aa8f9 sounds/femme mage 3/gfc_01.wav
+  19114     c428d0073939c37c10591ce18e6f77ed sounds/femme mage 3/gfc_02.wav
+  23666     7519ffebb79a8afc46174eb567215e94 sounds/femme mage 3/gfc_03.wav
+  10989     3e6e030f1e0b513ec1edc4576155c2f9 sounds/femme mage 3/gfc_04.wav
+  17641     ff2a34e7fa5bbaff7a700ddd2c0bbd21 sounds/femme mage 3/gfc_05.wav
+  22168     c60199fe7ee4a024cb8317c8897d271c sounds/femme mage 3/gfc_06.wav
+  22510     3ec0d26bf2f3231cb8565b1ae593dce9 sounds/femme mage 3/gfc_07.wav
+  21821     b4df98ecfe278638b3fb01d633d936fc sounds/femme mage 3/gfc_08.wav
+  28362     f216ffb7df3fa78bc26ca2a7d914d59c sounds/femme mage 3/gfc_09.wav
+  63172     68fba7b07078d10e8b31d7676a5c3b64 sounds/femme mage 3/gfc_10.wav
+  40421     d586b0d163b6719d0a8ddee00177c945 sounds/femme mage 3/gfc_11.wav
+  25229     9f5774c870b52e247c1f4eaf4600d768 sounds/femme mage 3/gfc_12.wav
+  24140     7e27283a2e52aaddf92685afb447e29e sounds/femme mage 3/gfc_13.wav
+  42918     5c509a0516fb8b0c17fd56649fff3197 sounds/femme mage 3/gfc_14.wav
+  67004     fb94a09097796ab3c5c08fb820f9b742 sounds/femme mage 3/gfc_15.wav
+  11595     c7e2936795a93f5cfce8df6772796cee sounds/femme mage 3/gfc_16.wav
+  19281     2653b52f062a164da5bd74acec4d078a sounds/femme mage 3/gfc_17.wav
+  15703     b64ee5a7e212361ec89fa721e99a9ba5 sounds/femme mage 3/gfc_18.wav
+  18175     e2e7470d569244d3db83eae649cd1348 sounds/femme mage 3/gfc_19.wav
+  24825     f82f6a1398bb0cf5116d3679aafdc98c sounds/femme mage 3/gfc_20.wav
+  21057     2a38c53bbe884602d67c850ed7e29943 sounds/femme mage 3/gfc_21.wav
+  5211      fddf27a259b53edba1dcf8a653bf008e sounds/femme mage 3/gfc_22.wav
+  8617      494a81191409603cc33fd5b4deece7d5 sounds/femme mage 3/gfc_23.wav
+  3728      c767d5a092e50dd4770c64d2af35f085 sounds/femme mage 3/gfc_24.wav
+  16449     3315214cce5d3afc60693a455c9587f8 sounds/femme mage 3/gfc_25.wav
+  14783     8d3c13107826310500b817d741cd04d4 sounds/femme mage 3/gfc_26.wav
+  37666     cb55a20288a1830b8459be721930c8aa sounds/femme mage 3/gfc_27.wav
+  18681     e09e080729c8a46ecc6f0d49bb132f89 sounds/femme mage 3/gfc_28.wav
+  10982     97f3f29b9ba593c1f514e5b9a5473525 sounds/femme mage 3/gfc_29.wav
+  48303     7535e9ed5a642f5193640fdc7889cf6b sounds/femme mage 3/gfc_30.wav
+  28336     ab2a210ff5a83613199ffa680d6a8b7c sounds/femme mage 3/gfc_31.wav
+  39695     079710a93f35ff42ba6e04967ada9e1b sounds/femme mage 3/gfc_32.wav
+  31315     8f20ad10d527ca3cff1a968f7bb56654 sounds/femme mage 3/gfc_33.wav
+  8372      08b6b0a5d15da967e60a18bc85b50535 sounds/femme mage 3/gfc_34.wav
+  12964     e4ca1925f523baf23177afca0df7ab90 sounds/femme mage 3/gfc_35.wav
+  21473     282938db1456de825cb8cb0e0a65b322 sounds/femme mage 3/gfc_36.wav
+  47701     201edc38687e25406c25c968c340cb6a sounds/femme mage 3/gfc_37.wav
+  40713     6bd8102a7596738c09d84670938fb5a6 sounds/femme mage 3/gfc_38.wav
+  42423     f8b426286f79d054ae64057405ec7330 sounds/femme mage 3/gfc_39.wav
+  47389     af67efba4bfe09cb88193b5d5ee624d0 sounds/femme mage 3/gfc_40.wav
+  26159     38e733f0f516784afd5c5b52bfb51286 sounds/femme mage 4/hefm_01.wav
+  18212     915dc69dd1538da3ad6a96a45e740c76 sounds/femme mage 4/hefm_02.wav
+  23377     a0ebae4fc4b6e6091f70cbdf4eeea528 sounds/femme mage 4/hefm_03.wav
+  44012     c3a5ded01a8fb6f5b8d5ab1a9aa40d14 sounds/femme mage 4/hefm_04.wav
+  36081     a1ee41e1ae91230669f17224772758c1 sounds/femme mage 4/hefm_05.wav
+  26329     a045ef33014b1da9e13d01e0d58cf95b sounds/femme mage 4/hefm_06.wav
+  24433     76a3a65a33864587ebf97b9038cc8428 sounds/femme mage 4/hefm_07.wav
+  30446     a0f1980e712c4c8ac089476b8fd874e4 sounds/femme mage 4/hefm_08.wav
+  36380     97309dd150f45dc7cea2fe9edf702b78 sounds/femme mage 4/hefm_09.wav
+  26067     6734cb2aeace2f1859ce098e2af80290 sounds/femme mage 4/hefm_10.wav
+  31044     19aa026d2d05130a0ca74868ea7ed728 sounds/femme mage 4/hefm_11.wav
+  41451     22c543bb867ff67a97332c6397c6bf0b sounds/femme mage 4/hefm_12.wav
+  31539     44b1fa25c9529c20363fa67664fa2418 sounds/femme mage 4/hefm_13.wav
+  25826     e7dadace0e6c5d79b9d129b103e9ab2c sounds/femme mage 4/hefm_14.wav
+  15169     007b6af8dbe746fbdc5d17810ca7f49c sounds/femme mage 4/hefm_15.wav
+  5284      9f626b362ea39bf828e987285df2bf01 sounds/femme mage 4/hefm_16.wav
+  4181      0f8dd78155f13f713ff47180f3bd99a2 sounds/femme mage 4/hefm_17.wav
+  10695     91ce934e0e8ef286e81b6ebf64913035 sounds/femme mage 4/hefm_18.wav
+  8499      bd2a35f7ae2314d075b7135883257880 sounds/femme mage 4/hefm_19.wav
+  9580      c55757a35fc91af55b0e840fe7121036 sounds/femme mage 4/hefm_20.wav
+  8789      0b94d81668883a15c8ab9a234870d04e sounds/femme mage 4/hefm_21.wav
+  9476      9adbcf8e9f330a392da2362c511c66af sounds/femme mage 4/hefm_22.wav
+  5074      d20beb3e9e0118fd7c98a2784f296f95 sounds/femme mage 4/hefm_23.wav
+  12219     6b7fcdd82250cdd1f4757eb35ac40761 sounds/femme mage 4/hefm_24.wav
+  5379      2809f63b62ff97d71777db066262a937 sounds/femme mage 4/hefm_25.wav
+  16698     6e1f40fc895882113d4599ffaa16f5eb sounds/femme mage 4/hefm_26.wav
+  19580     d526ca2d97ed06b0425483be10bc11f6 sounds/femme mage 4/hefm_27.wav
+  12621     6171f37bf60b2b9347b919993bf65a62 sounds/femme mage 4/hefm_28.wav
+  15126     89bf4a995252f899f2f4464a899c117a sounds/femme mage 4/hefm_29.wav
+  30370     78880863c1fd581522eeaeffd5ece4dc sounds/femme mage 4/hefm_30.wav
+  18178     581a0a915b74662d481421bbd2250afb sounds/femme mage 4/hefm_31.wav
+  29607     dbb4ac82be0844366f3a0f4876a2cf4b sounds/femme mage 4/hefm_32.wav
+  15140     d058ff662a71a8faee9c092ae4c5b380 sounds/femme mage 4/hefm_33.wav
+  13960     110c6b2745ac4b88c838555b6aa8e120 sounds/femme mage 4/hefm_34.wav
+  8019      1b84f866eb9ddfd669242ada05011f16 sounds/femme mage 4/hefm_35.wav
+  15395     5841990392fef22ae956709bcab28ab5 sounds/femme mage 4/hefm_36.wav
+  38997     70c36d9ed6b28ab93b3385caaccb6d95 sounds/femme mage 4/hefm_37.wav
+  38508     d3396d1f5a17a6c6afe973f7b88cc967 sounds/femme mage 4/hefm_38.wav
+  30601     9b60b10ba5a0175cbe42f54d0b2f3a74 sounds/femme mage 4/hefm_39.wav
+  35830     3913c158d623bae68adb150406722ab2 sounds/femme mage 4/hefm_40.wav
+  22676     ea72862c9d2b84ef310cad3f533fd017 sounds/femme mage 5/hfm_01.wav
+  16304     bf6690fd7006384519971400ecd79d57 sounds/femme mage 5/hfm_02.wav
+  27991     687f3dd191dd4da6951e0129f5e0fe95 sounds/femme mage 5/hfm_03.wav
+  48251     bffcf5eb553b29dfb7acc6ac0fe6d2d6 sounds/femme mage 5/hfm_04.wav
+  25814     d3d691cf163930c7d68e090f599da1c9 sounds/femme mage 5/hfm_05.wav
+  21413     297718b23a50f2b033a32653d990a8a7 sounds/femme mage 5/hfm_06.wav
+  27888     43cba878594074768a471add7c5c97e3 sounds/femme mage 5/hfm_07.wav
+  33189     ecc605e930186e560cae84e470fbcf7f sounds/femme mage 5/hfm_08.wav
+  38508     561a5a2957488fce7262ce9421e6f776 sounds/femme mage 5/hfm_09.wav
+  43882     da13208e03f61fd884896dd5ef3d9b99 sounds/femme mage 5/hfm_10.wav
+  42711     2c7c6fe58d926a13c42dc4eb5fb9fc10 sounds/femme mage 5/hfm_11.wav
+  22446     ef85ca4288dd491e220441a33899efeb sounds/femme mage 5/hfm_12.wav
+  36697     074030f8f483c002c0855f9172c374bd sounds/femme mage 5/hfm_13.wav
+  30833     b0c849faabc2125590cfc6b543b0ad67 sounds/femme mage 5/hfm_14.wav
+  54382     17667b1e965b29704bf35cc473a8b50a sounds/femme mage 5/hfm_15.wav
+  5328      58e0c6a6939a50ea9823f9d48e5a9dd9 sounds/femme mage 5/hfm_16.wav
+  8749      51d8adcfe59bcb4af7a78dcaa59f5f3d sounds/femme mage 5/hfm_17.wav
+  15863     acdb803b5174c68d2a262fe7e8c539a7 sounds/femme mage 5/hfm_18.wav
+  8220      20885c4c08ee58ce0544b2f61b0f6fd8 sounds/femme mage 5/hfm_19.wav
+  16006     958c968fe3fa109ad432c1cd0b9f6f62 sounds/femme mage 5/hfm_20.wav
+  6658      8513a5677e3f911502d6d074e69506d4 sounds/femme mage 5/hfm_21.wav
+  20233     cfc90db6948ffeb79e1ff64612816b5a sounds/femme mage 5/hfm_22.wav
+  9198      1d28e2b9201bc4b1d686055b7efd23d3 sounds/femme mage 5/hfm_23.wav
+  15297     8e927361cea330e29f2ab35ea069db7b sounds/femme mage 5/hfm_24.wav
+  17151     70eb138995575000c826c7455562f21a sounds/femme mage 5/hfm_25.wav
+  7057      b869cf52d4d8b60e92d873380b700af0 sounds/femme mage 5/hfm_26.wav
+  13311     e970c851764a1bad918ccf1540b253a8 sounds/femme mage 5/hfm_27.wav
+  7023      0bd3ac2330d779a9b64cd1d733d2f356 sounds/femme mage 5/hfm_28.wav
+  19013     95b876cd5449377447ad43dd0b863acb sounds/femme mage 5/hfm_29.wav
+  15881     8bd8c9a42ed4b85797908119317d429e sounds/femme mage 5/hfm_30.wav
+  28827     39bb934b1449f82d02f8ea6275211140 sounds/femme mage 5/hfm_31.wav
+  28787     6663d1238af20522933f2cd09bf7cb36 sounds/femme mage 5/hfm_32.wav
+  25919     cdaf1f5e11851388b799fea50a392feb sounds/femme mage 5/hfm_33.wav
+  15641     3ae66d3c3c5c96fdae1cd92329da9bd4 sounds/femme mage 5/hfm_34.wav
+  57247     4e95c5541700dbbd7aef9ada6194c336 sounds/femme mage 5/hfm_35.wav
+  7646      582f3610f49f644725108fce1e33ef8b sounds/femme mage 5/hfm_36.wav
+  34067     73d7103ca41c21309ce9438fe52d248f sounds/femme mage 5/hfm_37.wav
+  47773     f5189124662caf8c2b742d57c572b8fc sounds/femme mage 5/hfm_38.wav
+  47413     4198a68544252506a719fac6cd7580b0 sounds/femme mage 5/hfm_39.wav
+  36625     41a7985fbc620679845cfaa87f697ac7 sounds/femme mage 5/hfm_40.wav
+  14725     f7ba1a5b776fc8ad2959d142433e1650 sounds/femme voleur 1/haft_01.wav
+  12891     6ef0bb8b425442fee28413fa23f1797f sounds/femme voleur 1/haft_02.wav
+  18732     613f3cc11a8ac677a9b5d14ff425af3e sounds/femme voleur 1/haft_03.wav
+  15899     4cd1996b11da1bc4466f957e31d18a9d sounds/femme voleur 1/haft_04.wav
+  15590     bf6603b2f4a978ba060dfeb221e8f741 sounds/femme voleur 1/haft_05.wav
+  21027     cd7ecbb2c1e90be38628253a6ab3679f sounds/femme voleur 1/haft_06.wav
+  28754     41d2816c9be14ce8f779904977c8824d sounds/femme voleur 1/haft_07.wav
+  20376     a5e288233b071f502711d82a5a6922b3 sounds/femme voleur 1/haft_08.wav
+  37127     d7c30a3747eb6eb50e43d399ba1aea60 sounds/femme voleur 1/haft_09.wav
+  38707     67976ddec98f6027325e62ec035888c9 sounds/femme voleur 1/haft_10.wav
+  23259     966c88ad063f65ad9518db64cd074ba6 sounds/femme voleur 1/haft_11.wav
+  40118     bb56b44224ddff910339449f9555f79e sounds/femme voleur 1/haft_12.wav
+  29153     87eb46899ada1317a892027b724de305 sounds/femme voleur 1/haft_13.wav
+  26378     ffabdda8b6d5c4bcd0c0a2246961be37 sounds/femme voleur 1/haft_14.wav
+  25969     7178cb03ea5b6555e1402929c36e5304 sounds/femme voleur 1/haft_15.wav
+  4337      2bb91d05c3b0930fc223db4e1e068eec sounds/femme voleur 1/haft_16.wav
+  8422      a90d8e996da6c0d501250fa6d35fc6ac sounds/femme voleur 1/haft_17.wav
+  7696      220f10a88e1e9c9d5de69ebd209b48f2 sounds/femme voleur 1/haft_18.wav
+  9430      ded39c06f06de79604bf440101dded24 sounds/femme voleur 1/haft_19.wav
+  15626     27e539b7db6959c7d7f72d60510ed31c sounds/femme voleur 1/haft_20.wav
+  6717      975b212adb0740cbccbe48511c66a988 sounds/femme voleur 1/haft_21.wav
+  4653      ee769ea8c09413959f895a7062fcb810 sounds/femme voleur 1/haft_22.wav
+  11197     5c588c27e0c3c213e5626e5a14ed1263 sounds/femme voleur 1/haft_23.wav
+  9335      727326711e423c651c50b11e7914aaf1 sounds/femme voleur 1/haft_24.wav
+  8313      56890d70fbdb8663024c6387c19c3540 sounds/femme voleur 1/haft_25.wav
+  11630     6d1a9c5faae271d8084fa099b2902b2c sounds/femme voleur 1/haft_26.wav
+  15917     745782b10faee9d11063178081c3afa0 sounds/femme voleur 1/haft_27.wav
+  11354     fd21b2e558520671eff2bdde8553c64e sounds/femme voleur 1/haft_28.wav
+  9545      cd6cb223121081e2966e4e44fdd13dd4 sounds/femme voleur 1/haft_29.wav
+  14647     604b90b0a3a8c668246e8dc8772acc1e sounds/femme voleur 1/haft_30.wav
+  22008     0278949545cab784c999e403fc018603 sounds/femme voleur 1/haft_31.wav
+  15496     b0a48e593b8afc725353ab993fb031cb sounds/femme voleur 1/haft_32.wav
+  16483     143f12b3f8eb710ca7e11a90f0665f46 sounds/femme voleur 1/haft_33.wav
+  6366      470d000b3dd03b562247e8ffd60d8aa6 sounds/femme voleur 1/haft_34.wav
+  5336      c40fca4123a4fb3601725bf9e0292be8 sounds/femme voleur 1/haft_35.wav
+  7214      49089550dfe62d4261cdcf59cb607ded sounds/femme voleur 1/haft_36.wav
+  21589     b828e1d5ce9e4189611106a25ab3c403 sounds/femme voleur 1/haft_37.wav
+  42964     fbb298ce16170cc536d3ff0a04938fa3 sounds/femme voleur 1/haft_38.wav
+  32983     3819ff1b68c0825e9d9dfdd66c407090 sounds/femme voleur 1/haft_39.wav
+  35098     4d19b4dec7eb18e122f8cbbec50bc636 sounds/femme voleur 1/haft_40.wav
+  34703     17b9a095af2204bb60c21b88935692ea sounds/femme voleur 2/hft_01.wav
+  19041     0264a102a548f6615baade58352d63e1 sounds/femme voleur 2/hft_02.wav
+  45732     0a857991aadfbfc2b2f1375e7e4a0e53 sounds/femme voleur 2/hft_03.wav
+  17874     d069f19ffd686333f803063e4f9badb6 sounds/femme voleur 2/hft_04.wav
+  15019     54ef05e09276f05bef19cfd93d41df74 sounds/femme voleur 2/hft_05.wav
+  19698     effcda9661b7e16465c90f5f60320d6c sounds/femme voleur 2/hft_06.wav
+  26333     138e3a4207bebe5f428738f65ddadaf2 sounds/femme voleur 2/hft_07.wav
+  12444     5cb77c360346ecd3a8226770b37f539e sounds/femme voleur 2/hft_08.wav
+  21721     0ff92d4d23704798a57ed1bba1bff9c3 sounds/femme voleur 2/hft_09.wav
+  32607     ceed80c4993e5f1ced0cfeb8c68978be sounds/femme voleur 2/hft_10.wav
+  38181     13ec09d24806bfe7e7cf4698c173e590 sounds/femme voleur 2/hft_11.wav
+  31086     54aeb5d90f2a870b9df30e9ef84ebd27 sounds/femme voleur 2/hft_12.wav
+  30007     2e2c478f3fa61b6cb4c6dc0ac6d6e636 sounds/femme voleur 2/hft_13.wav
+  20938     ce70326bf29924563b8b25d325675e94 sounds/femme voleur 2/hft_14.wav
+  33426     6f67f3a1331cd7749bce40d07c835af7 sounds/femme voleur 2/hft_15.wav
+  5233      f6d6a64d112b1c1c5df3177173d13542 sounds/femme voleur 2/hft_16.wav
+  9077      2103da3fa25d95153fb31af6f1fa75f4 sounds/femme voleur 2/hft_17.wav
+  5736      069a499b58253382c86f11c87a729c72 sounds/femme voleur 2/hft_18.wav
+  14142     c79d2116191e3d5ee68afe71079be4a4 sounds/femme voleur 2/hft_19.wav
+  9797      aca4b389232af6c66ed438e6c436d66b sounds/femme voleur 2/hft_20.wav
+  12599     99a2858707e9f897cd7336dfbd520887 sounds/femme voleur 2/hft_21.wav
+  11973     ef3e644697383757029d94c622ffc222 sounds/femme voleur 2/hft_22.wav
+  5881      83d71adb041959585fb0cc75dba9fbe3 sounds/femme voleur 2/hft_23.wav
+  8560      642024a9977f228c890f87f9af6b3988 sounds/femme voleur 2/hft_24.wav
+  9733      51c8ddb9d516a373e47103df1e608c4b sounds/femme voleur 2/hft_25.wav
+  10184     a3f16f4dbd28c07ee64a3ca0a5ba97a9 sounds/femme voleur 2/hft_26.wav
+  9760      545c964caaa22d37e5ca9ff95d231baf sounds/femme voleur 2/hft_27.wav
+  17512     03f6eacdee2aa1e96169b4a66e9304b3 sounds/femme voleur 2/hft_28.wav
+  18474     1bdd56cc73f9268076466e0148446e54 sounds/femme voleur 2/hft_29.wav
+  25785     f7701ba1359b610045060ae4df124b04 sounds/femme voleur 2/hft_30.wav
+  26081     391e3d73ae69797e6c5d99c26836cae8 sounds/femme voleur 2/hft_31.wav
+  51681     c362de1d75c4f03f2ca253e50a48bc12 sounds/femme voleur 2/hft_32.wav
+  31625     81c5dcad90eff5e6b2289d901b7f14c8 sounds/femme voleur 2/hft_33.wav
+  10019     49ee89a94b337fecd55fa1320c36bc93 sounds/femme voleur 2/hft_34.wav
+  9320      573efae66e0a3b9ee1125619028a0696 sounds/femme voleur 2/hft_35.wav
+  4851      3dcd2f462a40f7b305e26b7c893ebe7f sounds/femme voleur 2/hft_36.wav
+  46120     874a15f46d8bdc616593718d6f73d26f sounds/femme voleur 2/hft_37.wav
+  61943     1c818cb04730548076433cf7c82bf9f5 sounds/femme voleur 2/hft_38.wav
+  36448     7c124caf27396217a172d6a313081601 sounds/femme voleur 2/hft_39.wav
+  11254     bfc017aa13c82ddf35b24a2dfa632dc7 sounds/femme voleur 2/hft_40.wav
+  52164     a82bc9bc29c4584e0718f49e19a547b5 sounds/homme guerrier 1/dmc_01.wav
+  44868     5d91ad7bb81650b23c7deb9ce367f5e9 sounds/homme guerrier 1/dmc_02.wav
+  18940     0bb462e2f6cf3d62c7f12bf3f465c4d3 sounds/homme guerrier 1/dmc_03.wav
+  8603      534ae7296db8c0dcacfad145def6ac69 sounds/homme guerrier 1/dmc_04.wav
+  10502     bea55f4b1748c7a17f9ae744d1a2b4ad sounds/homme guerrier 1/dmc_05.wav
+  29498     a30400688c9e663a5f12b855de3ee212 sounds/homme guerrier 1/dmc_06.wav
+  24053     418033e2bb842ea7879cc7659ab00e1c sounds/homme guerrier 1/dmc_07.wav
+  47360     47ca6467843b8a006a6e07e599253bf7 sounds/homme guerrier 1/dmc_08.wav
+  12400     03655d17bc2bc4e4971c6863b9bc9dce sounds/homme guerrier 1/dmc_09.wav
+  48263     0ad0f6cbdddcab063032d75dec04e068 sounds/homme guerrier 1/dmc_10.wav
+  26460     2d75f0a375eaca7f4137e8a1bf715bbd sounds/homme guerrier 1/dmc_11.wav
+  32916     324cdb7d9c3382e8a392384db9cb8444 sounds/homme guerrier 1/dmc_12.wav
+  27056     1c8cbc97e1e19e00cd7d48fb28c2ab85 sounds/homme guerrier 1/dmc_13.wav
+  45452     33f8a7945383566c3a4cfa16a8049640 sounds/homme guerrier 1/dmc_14.wav
+  23236     078b577733acfbf991e9564417cb4386 sounds/homme guerrier 1/dmc_15.wav
+  3281      897289dd65ed93b0e2e0f482b9f34633 sounds/homme guerrier 1/dmc_16.wav
+  9917      74e516368dd1e95661a2d6df41c65f0c sounds/homme guerrier 1/dmc_17.wav
+  10775     7b6c61cf3e0505a417daa128004a29ff sounds/homme guerrier 1/dmc_18.wav
+  13093     6f432338812a02776d4fbcdc87e10844 sounds/homme guerrier 1/dmc_19.wav
+  24288     362d1fc8e06b104cfdd580fef69c2c00 sounds/homme guerrier 1/dmc_20.wav
+  13557     14d05c322115b8db6b516fafec91db1c sounds/homme guerrier 1/dmc_21.wav
+  14990     9655b83ac13d3a9487713a83fd51beb4 sounds/homme guerrier 1/dmc_22.wav
+  6974      cbcee6a75dbf8d3f354039a7ce161397 sounds/homme guerrier 1/dmc_23.wav
+  12646     d784c984500f8638b797dfe44e5be7b2 sounds/homme guerrier 1/dmc_24.wav
+  19490     c95b829b5997b1554b876ec9add48a7b sounds/homme guerrier 1/dmc_25.wav
+  6452      5a83a27da98722be088487d652afed6e sounds/homme guerrier 1/dmc_26.wav
+  14119     0ad4013d7f7b33e0a73fc7f28b1c3990 sounds/homme guerrier 1/dmc_27.wav
+  19286     b35b2834f9efedc9c32183c2105a1e49 sounds/homme guerrier 1/dmc_28.wav
+  8604      2f0cd3272ef284b885c2483e702daf3a sounds/homme guerrier 1/dmc_29.wav
+  32175     2b897e9f077588aaf7afcc52ce9b5ccb sounds/homme guerrier 1/dmc_30.wav
+  22071     2fe1d1a80e03bdd88796ad037501e120 sounds/homme guerrier 1/dmc_31.wav
+  16224     c6be3ecad0e1a205117e953a389e753c sounds/homme guerrier 1/dmc_32.wav
+  13972     4c2d2d7cb2ee12b0900f93f62189ceac sounds/homme guerrier 1/dmc_33.wav
+  10041     f03480a688386323fcfa079588707b16 sounds/homme guerrier 1/dmc_34.wav
+  11639     682da06b4ee515e776fca021a4317a60 sounds/homme guerrier 1/dmc_35.wav
+  6699      bd24362b53610e5ef5643fd5311bf191 sounds/homme guerrier 1/dmc_36.wav
+  30766     f5eea48714ebf1d800d3fa2a1836a769 sounds/homme guerrier 1/dmc_37.wav
+  45637     8551965454cee9df3cb000b11d59895a sounds/homme guerrier 1/dmc_38.wav
+  33116     a829ff2a218689db04f77bbd0421721b sounds/homme guerrier 1/dmc_39.wav
+  29046     4da5f6ae8325f006750d80474d37fc25 sounds/homme guerrier 1/dmc_40.wav
+  6973      2a76f4b62ae5bbfd9e1361fa3476da4f sounds/homme guerrier 2/dmf_01.wav
+  20909     0d72f5a4ae10913c53cb658ddbde5951 sounds/homme guerrier 2/dmf_02.wav
+  15907     4e7bdb0c1923be90bd2e479c18186fa8 sounds/homme guerrier 2/dmf_03.wav
+  14921     152f3a2c73c778db91d42ff5237b5e1b sounds/homme guerrier 2/dmf_04.wav
+  16811     1dbdf8d110aa1a4922afda73e16a070b sounds/homme guerrier 2/dmf_05.wav
+  4422      941f7f38a74aff01507a49fce23c30bc sounds/homme guerrier 2/dmf_06.wav
+  18461     8e32efaa15c9da8f35d361697730742d sounds/homme guerrier 2/dmf_07.wav
+  50147     9236fbc61b9c57d0404465f4405c2073 sounds/homme guerrier 2/dmf_08.wav
+  25150     77fc82b580c2c3b98d973528ca3538bb sounds/homme guerrier 2/dmf_09.wav
+  29329     0e3f394b14e5d950ac6bd1fa12c39b6b sounds/homme guerrier 2/dmf_10.wav
+  47045     773494b61e88dd036150edc177a747d0 sounds/homme guerrier 2/dmf_11.wav
+  29705     d2ea2d77e256991c01ad68cb9fcff029 sounds/homme guerrier 2/dmf_12.wav
+  38796     62ff7aaf1e25b4fbfe1b7e0486959633 sounds/homme guerrier 2/dmf_13.wav
+  27113     b5c52058c9617047e3600d1991d45cec sounds/homme guerrier 2/dmf_14.wav
+  31167     c86d3bdb5e508b24c0185ffbb63060e9 sounds/homme guerrier 2/dmf_15.wav
+  4871      d863bfba1c7d1a8713e5f986aa933603 sounds/homme guerrier 2/dmf_16.wav
+  4938      6aa45602a6108bcbfa953863886bc000 sounds/homme guerrier 2/dmf_17.wav
+  10519     8dbf51e99eb9fc4fae7deb2e61a6a57c sounds/homme guerrier 2/dmf_18.wav
+  6648      e8f13b957f75986e83dd1a3f0415dfbe sounds/homme guerrier 2/dmf_19.wav
+  7248      c6ca045efd7ae09363d1dc8cfc1e0524 sounds/homme guerrier 2/dmf_20.wav
+  5594      c1987b9015daf972dd6fb4258a749a4a sounds/homme guerrier 2/dmf_21.wav
+  8974      40e68b7a86902f9b6eebfd739642e06d sounds/homme guerrier 2/dmf_22.wav
+  17780     cbb903dbb7d798231f1944c3d0cd14f2 sounds/homme guerrier 2/dmf_23.wav
+  4774      2fd585fdd8b5d15364f6a68cfd2ba655 sounds/homme guerrier 2/dmf_24.wav
+  16601     d25425fb5ff867a3bec2fd85fbc78c58 sounds/homme guerrier 2/dmf_25.wav
+  11078     e937351aaa9c3aeb4731533660130d56 sounds/homme guerrier 2/dmf_26.wav
+  5386      fb9aed22c4c089341fe486997a3ba9e9 sounds/homme guerrier 2/dmf_27.wav
+  7491      7e42aa4de93a5756cf92e1e3c548fd14 sounds/homme guerrier 2/dmf_28.wav
+  26019     df8bc802ad1ce4c43e429fba77ce0edc sounds/homme guerrier 2/dmf_29.wav
+  25512     62a0aeaafe37d2b4a6900d9a0ae85ad6 sounds/homme guerrier 2/dmf_30.wav
+  29163     2389a5505df6d4a510f06d12738a8fd9 sounds/homme guerrier 2/dmf_31.wav
+  17743     8f8af30d12814dfd056420f566b2d088 sounds/homme guerrier 2/dmf_32.wav
+  25663     d17d50e3b9ee3c4c22392a21ecdc4ee1 sounds/homme guerrier 2/dmf_33.wav
+  17104     8cc2d54cbdc4f9d6c4783ed2c7e61cc5 sounds/homme guerrier 2/dmf_34.wav
+  20466     6d63bb49bb7133c87cf629f714cf039b sounds/homme guerrier 2/dmf_35.wav
+  9536      e39e9d4a4ec28d4ccce80cb44d2573ec sounds/homme guerrier 2/dmf_36.wav
+  40499     ab6a9a5c4c8aebe9b033fece24e15912 sounds/homme guerrier 2/dmf_37.wav
+  41638     ba2e6078edaa7007fada7cd1fd12e51f sounds/homme guerrier 2/dmf_38.wav
+  32895     faa6a01df2fac338b9b894c6424208a5 sounds/homme guerrier 2/dmf_39.wav
+  19322     173fcce5ddbe11a15e5158560b14e5dd sounds/homme guerrier 2/dmf_40.wav
+  13005     aba049066e3efc04e105e24f12a140f5 sounds/homme guerrier 3/hmf_01.wav
+  17812     51d9be87d9197e1e3744c0571adb47e6 sounds/homme guerrier 3/hmf_02.wav
+  24342     97cc1de801a493783a31b232d68491e9 sounds/homme guerrier 3/hmf_03.wav
+  27576     18427a3e70766af18549aa7aa8af831e sounds/homme guerrier 3/hmf_04.wav
+  27588     63747c43d44da0b68a07ee7faba00837 sounds/homme guerrier 3/hmf_05.wav
+  22977     c94955705350ac66c697aa59e64673b1 sounds/homme guerrier 3/hmf_06.wav
+  26068     547473113d2b1cc43ea41f89ced26828 sounds/homme guerrier 3/hmf_07.wav
+  7278      e6772a01d884d17a27efabd82db24f20 sounds/homme guerrier 3/hmf_08.wav
+  6876      9e11165505f0abef627002165323ea31 sounds/homme guerrier 3/hmf_09.wav
+  38459     053c12d791ad915d6eb826af5d066514 sounds/homme guerrier 3/hmf_10.wav
+  75441     9a06acd4a9b85aa86e8bdf37229d225e sounds/homme guerrier 3/hmf_11.wav
+  52724     ab4d64f2ed36fa42cbe1cf48ce9ff475 sounds/homme guerrier 3/hmf_12.wav
+  54770     d46335c86726e7391e565becffbf48af sounds/homme guerrier 3/hmf_13.wav
+  50515     ca301724bad93ca45491fc036e3c40b4 sounds/homme guerrier 3/hmf_14.wav
+  73847     fa9b9c570ef4338dc955194d3f5c3fa8 sounds/homme guerrier 3/hmf_15.wav
+  8480      6c6e3525e23f9efc5c97d35e0c7e20bb sounds/homme guerrier 3/hmf_16.wav
+  8214      df5d1ac00d14bb2baeedc44ec4ea740c sounds/homme guerrier 3/hmf_17.wav
+  12126     b6e409250130758bbb1b6ee5e2ca7c71 sounds/homme guerrier 3/hmf_18.wav
+  16190     ec5469e04a15462a33d2228f5655d259 sounds/homme guerrier 3/hmf_19.wav
+  8823      5108e34a03b29701bbdaa11df2fa4f36 sounds/homme guerrier 3/hmf_20.wav
+  10888     f34d6ccc8be3e7a16326f3b1f125264d sounds/homme guerrier 3/hmf_21.wav
+  17126     4b4fdb503fff99452af4ba2c7a59781c sounds/homme guerrier 3/hmf_22.wav
+  15877     fe028c4dbf779d67731b18b3fbb0763d sounds/homme guerrier 3/hmf_23.wav
+  15949     4bef469dfd573649b2804316befd031d sounds/homme guerrier 3/hmf_24.wav
+  12765     a4ea54723acc2e0c4ce3d0a84739fd6a sounds/homme guerrier 3/hmf_25.wav
+  17272     cdcfbc1071c616e6e6c8ee599812d880 sounds/homme guerrier 3/hmf_26.wav
+  25153     11c5a1e00fe003d4826b2f89e04cfae8 sounds/homme guerrier 3/hmf_27.wav
+  16292     602d39997f3daa7cf4b36ae355870c5b sounds/homme guerrier 3/hmf_28.wav
+  5557      ef94ce99d01a7de732a9da6fe8f77aa6 sounds/homme guerrier 3/hmf_29.wav
+  44537     dd8d252632c2a4ea4e6c9483ea815f7e sounds/homme guerrier 3/hmf_30.wav
+  38594     6f5a3d5ffd69b5f7362890d348fe9b3e sounds/homme guerrier 3/hmf_31.wav
+  9805      6ee5c97b31ba5b9870d4c57226e88a8d sounds/homme guerrier 3/hmf_32.wav
+  40699     9d0150cd5a4522988c49f9b815d6b236 sounds/homme guerrier 3/hmf_33.wav
+  9192      a37f3f0d643ee0d53058d051c842b85a sounds/homme guerrier 3/hmf_34.wav
+  11490     e10ee0d26cc54e6947e1ef121b54fe92 sounds/homme guerrier 3/hmf_35.wav
+  41640     3aa22a206d283e0acc5c77eb2dffc96b sounds/homme guerrier 3/hmf_36.wav
+  47873     28cdabc3f44eff40e160d63b8094282c sounds/homme guerrier 3/hmf_37.wav
+  22153     8777512c6e78eb65c5b4049690312a2f sounds/homme guerrier 3/hmf_38.wav
+  41658     89ee0f0c7d4c923c4e7f7d1f6593927f sounds/homme guerrier 3/hmf_39.wav
+  15913     e06fca0ba406f9953c2f58d471d6efe2 sounds/homme guerrier 3/hmf_40.wav
+  11072     743f2f9120349507bf6319285a53ee72 sounds/homme guerrier 4/hemf_01.wav
+  13744     31b35f11c83370c542c9e79849baaf81 sounds/homme guerrier 4/hemf_02.wav
+  11404     808090b8d63749534106031a9049a937 sounds/homme guerrier 4/hemf_03.wav
+  7258      e5ed811a93a749e7a11957cbd781821d sounds/homme guerrier 4/hemf_04.wav
+  16697     67ac21f52c531892f59756580b78bb02 sounds/homme guerrier 4/hemf_05.wav
+  29442     ed9bfc406f136f9a8e5d3918d545b803 sounds/homme guerrier 4/hemf_06.wav
+  15730     787ecb55b2dfaa4c43dcd3ff4015331e sounds/homme guerrier 4/hemf_07.wav
+  30465     a82d704443417b711dea2365224054ac sounds/homme guerrier 4/hemf_08.wav
+  23771     6f96b3c345166b8405030dd5bbd70d10 sounds/homme guerrier 4/hemf_09.wav
+  25025     745879804fa7b2525e11f3b127acf106 sounds/homme guerrier 4/hemf_10.wav
+  70327     461ed18ebc4c6b6e1075d2c87382af7b sounds/homme guerrier 4/hemf_11.wav
+  34172     d708d26350eafc1d8059ca82c6545d6c sounds/homme guerrier 4/hemf_12.wav
+  27402     5f8a38d68d239beb1e983ddaf58f0703 sounds/homme guerrier 4/hemf_13.wav
+  46904     34dc6d606f87b6103a4322d945b85443 sounds/homme guerrier 4/hemf_14.wav
+  32330     c27299b813238bbc624adf46dfc0b0fd sounds/homme guerrier 4/hemf_15.wav
+  4731      0de6cbf61a7840c5b166149804aa6c87 sounds/homme guerrier 4/hemf_16.wav
+  10048     2d46fbe98bf98e4bfe8f41d51e94ad2e sounds/homme guerrier 4/hemf_17.wav
+  11612     63fb896fe6065e0248daf3b3702bc13a sounds/homme guerrier 4/hemf_18.wav
+  16896     cc628802ce23377fe4cfba08352a7e13 sounds/homme guerrier 4/hemf_19.wav
+  20309     b05737f44a46dd0394d3355141976694 sounds/homme guerrier 4/hemf_20.wav
+  6259      250394e1a599cc34f42583a108b6913c sounds/homme guerrier 4/hemf_21.wav
+  9610      33d02c2cfbd849261cc552b215f51806 sounds/homme guerrier 4/hemf_22.wav
+  7195      986e204e54b9c20cb2c4950ddcdf8537 sounds/homme guerrier 4/hemf_23.wav
+  17581     f6b9fd755d0803e6844dff1a7e1a8d0a sounds/homme guerrier 4/hemf_24.wav
+  11470     1ceee73a1a603bec88035fce27f83693 sounds/homme guerrier 4/hemf_25.wav
+  7363      488867f36b90146fff5aa890b869b085 sounds/homme guerrier 4/hemf_26.wav
+  10666     487ea06e71cea9d31ba8b711fdfb2118 sounds/homme guerrier 4/hemf_27.wav
+  11792     0b446183f6d2d9dbb2248d474226efac sounds/homme guerrier 4/hemf_28.wav
+  16220     aec567ca75d12366c9d90d5286675088 sounds/homme guerrier 4/hemf_29.wav
+  25868     b2cba93aafaf678e0202588eaeccdb09 sounds/homme guerrier 4/hemf_30.wav
+  25428     5fb4bb7e74ae3b66bde0ca62b1d49b0c sounds/homme guerrier 4/hemf_31.wav
+  37852     1c077896f22946f41aaff397d6016b55 sounds/homme guerrier 4/hemf_32.wav
+  26525     4c794742c230546bcf46a4c58af8424e sounds/homme guerrier 4/hemf_33.wav
+  9105      e39f99a08e9edc0944bb64373fd831b6 sounds/homme guerrier 4/hemf_34.wav
+  5663      ad2957f6d3333a503cee09e5b50f26e7 sounds/homme guerrier 4/hemf_35.wav
+  17314     35a4f4a0b5193ad2fc831d90b91fbfa4 sounds/homme guerrier 4/hemf_36.wav
+  24497     3d84290207a35a127ab67166622b46b1 sounds/homme guerrier 4/hemf_37.wav
+  71106     9b6eb80a964e286637139bb16a060bc3 sounds/homme guerrier 4/hemf_38.wav
+  43721     0b19bd747ae5df719356933f48bb8593 sounds/homme guerrier 4/hemf_39.wav
+  31030     2f0d48301c5feae79916ee81c5c53e81 sounds/homme guerrier 4/hemf_40.wav
+  34034     462d031fa31031db9308843e4dfc9e4f sounds/homme guerrier 5/emf_01.wav
+  67033     bb9f9822b4cc22246be90c6a8c64805f sounds/homme guerrier 5/emf_02.wav
+  41420     5ebe76464ad5efdec5d5fea7cbeecc3b sounds/homme guerrier 5/emf_03.wav
+  53053     0c3bf197a12ece21f7c070e432d2f039 sounds/homme guerrier 5/emf_04.wav
+  46960     a3fe40e87b0f690501a07c9df445246f sounds/homme guerrier 5/emf_05.wav
+  36234     b6c58a31f118c6d3bf5939013eb34022 sounds/homme guerrier 5/emf_06.wav
+  38329     b91399e57f64fe609c0a2cbdcc00eab9 sounds/homme guerrier 5/emf_07.wav
+  47054     6b66c0387ca097f02b7513be5c0c2590 sounds/homme guerrier 5/emf_08.wav
+  59927     c6c1edd38064a542517454853eb03a0b sounds/homme guerrier 5/emf_09.wav
+  44561     0846b0139f4e1b84eae5b14f6c9b85bc sounds/homme guerrier 5/emf_10.wav
+  39730     2a3c199164b67d241a33fe70aa3deeeb sounds/homme guerrier 5/emf_11.wav
+  71078     aae05cc5b45c9e0100f44bff542beff2 sounds/homme guerrier 5/emf_12.wav
+  172194    b805dbc21630ef5d720e56da02e25758 sounds/homme guerrier 5/emf_13.wav
+  49182     a233e2ec8c15a3450f0a891bf1b7627d sounds/homme guerrier 5/emf_14.wav
+  37868     a2bc8c7c9180728922d404ad7f3caae4 sounds/homme guerrier 5/emf_15.wav
+  5525      8db1b4548fdfafdd34a44bdbd15729c9 sounds/homme guerrier 5/emf_16.wav
+  24066     af955e2629e657e0c2e5d93d09b8b2cb sounds/homme guerrier 5/emf_17.wav
+  34804     4e6fd873244cbdb8433042d8f8a57cae sounds/homme guerrier 5/emf_18.wav
+  19214     8079d921ba0075c98ad0c5949f23ac44 sounds/homme guerrier 5/emf_19.wav
+  30909     14203caa4d1c4449c56ff77018c4d074 sounds/homme guerrier 5/emf_20.wav
+  16667     1678cc23ad130de2acda3f08cb895a9d sounds/homme guerrier 5/emf_21.wav
+  40117     a4f541777c53a2344307487a3bf12fa1 sounds/homme guerrier 5/emf_22.wav
+  13463     46a4b4b99d1905d783b51e426993b2e6 sounds/homme guerrier 5/emf_23.wav
+  21597     465ee86a7df61f37bfce7e49ce98c693 sounds/homme guerrier 5/emf_24.wav
+  19330     0fc594e13f61e690a00d9eb6e05eae47 sounds/homme guerrier 5/emf_25.wav
+  34511     19a6e530038fc20832209bb16eedd40a sounds/homme guerrier 5/emf_26.wav
+  49562     2cde998a7b5db1a657d0e123bffc079b sounds/homme guerrier 5/emf_27.wav
+  13232     e284b7de1aa8d2590d4632677d9414dd sounds/homme guerrier 5/emf_28.wav
+  10358     5ad69667aa01299d595fe238a61217f0 sounds/homme guerrier 5/emf_29.wav
+  41664     685f6c158f8b99ba205fa2cc3490f51f sounds/homme guerrier 5/emf_30.wav
+  47359     26aa5da750f3f598a26264e5b5371565 sounds/homme guerrier 5/emf_31.wav
+  49920     038a2d1726712d280c57fcd1225cf406 sounds/homme guerrier 5/emf_32.wav
+  4625      4e730d2939ba1251594a2a840299de63 sounds/homme guerrier 5/emf_33.wav
+  4533      cb5ae287074341445974cd8c3869b162 sounds/homme guerrier 5/emf_34.wav
+  24276     e2d8f936b9062ab7a5fac3675b297917 sounds/homme guerrier 5/emf_35.wav
+  15201     668fdcac8f6da53b344bb4e091faac05 sounds/homme guerrier 5/emf_36.wav
+  84787     0f04a27f3908a271a2ae1f3b654a062e sounds/homme guerrier 5/emf_37.wav
+  119906    27e6ee4db43d3130c3c5097479dfa133 sounds/homme guerrier 5/emf_38.wav
+  42764     641d2fb74f88752aa40f698390aadd14 sounds/homme guerrier 5/emf_39.wav
+  28281     6908d980ca2f5f647ad34e87d1783b1f sounds/homme guerrier 5/emf_40.wav
+  18612     deb9d0c5da14d230d95da1a65b9cc47b sounds/homme mage 1/emm_01.wav
+  22852     ab12b667b29e1f171b004b378ccaddfd sounds/homme mage 1/emm_02.wav
+  12400     21f5d39c13c42eb3536a45789085798a sounds/homme mage 1/emm_03.wav
+  12862     91d87f01001d0384e1f1f84b9c7f902c sounds/homme mage 1/emm_04.wav
+  10135     01b9ec0ec98997ce6227badc7f99f818 sounds/homme mage 1/emm_05.wav
+  19964     ee28b629db09606a548abb5c9518bf49 sounds/homme mage 1/emm_06.wav
+  19575     e7cf106ec925ba189ce7bced2ef73329 sounds/homme mage 1/emm_07.wav
+  26695     e295df11602c980ef853ff2c6a222dc8 sounds/homme mage 1/emm_08.wav
+  29167     b37ffe9cfa6b9eb318cf0f50805638d3 sounds/homme mage 1/emm_09.wav
+  45413     34a57f3684b003118f0426f768e82f93 sounds/homme mage 1/emm_10.wav
+  28360     300323425d79e31f398cdfb3e063a301 sounds/homme mage 1/emm_11.wav
+  34564     4e48765ade8caf0cb0c3047fa4cd0eeb sounds/homme mage 1/emm_12.wav
+  36044     33aacacfff9a550a2da979bfb46d6e04 sounds/homme mage 1/emm_13.wav
+  34376     98742ee34de140daae0b80409aefd10e sounds/homme mage 1/emm_14.wav
+  30032     b43b8e469068fff8d5a14a1de9a4f8a1 sounds/homme mage 1/emm_15.wav
+  4937      54a50b642b2efd7f95ed12c9d3dbea00 sounds/homme mage 1/emm_16.wav
+  8165      ff4553eadbd523db4b193fd71bd3aa87 sounds/homme mage 1/emm_17.wav
+  14451     0e464f9955ce610935c78f457e5984d2 sounds/homme mage 1/emm_18.wav
+  4827      e270ef8a4d4e7ad28557ac78730ba05d sounds/homme mage 1/emm_19.wav
+  12733     5e48a4b8658c7c8c0046fdf825e7272c sounds/homme mage 1/emm_20.wav
+  19252     340763dfdfbfcb0f7087a2324b4ade03 sounds/homme mage 1/emm_21.wav
+  18031     5d2ac1b872951034123557eb83a4a501 sounds/homme mage 1/emm_22.wav
+  4882      469f87483b9de3d6ace5355c6752ce38 sounds/homme mage 1/emm_23.wav
+  10265     b3eeff3c45a7111718d3665b15009671 sounds/homme mage 1/emm_24.wav
+  12433     e14980146f253474eade57bb0268bf64 sounds/homme mage 1/emm_25.wav
+  9677      7a3f112e5c0ee1faeebe0dc914245b03 sounds/homme mage 1/emm_26.wav
+  15665     e018dcdcd24dbd1a67826350359ad048 sounds/homme mage 1/emm_27.wav
+  14947     c6604ee16713b05c581f3fb9b8778476 sounds/homme mage 1/emm_28.wav
+  9473      a9f4aceb511bb7b08a24412ec3f16866 sounds/homme mage 1/emm_29.wav
+  21889     53f46826b6737d3e3a5fd39e5e9b6246 sounds/homme mage 1/emm_30.wav
+  40972     7946f93f4cb12d8770cd4e3d50cab899 sounds/homme mage 1/emm_31.wav
+  32162     f5441bee42cdc9ead5d36bb0941d1f4b sounds/homme mage 1/emm_32.wav
+  23471     8da1032b65deba2843ec9cc40945ca55 sounds/homme mage 1/emm_33.wav
+  19915     3a4618fbf7a55ef89385ff0121038868 sounds/homme mage 1/emm_34.wav
+  17733     f0c1d1068ddf6ed4f6447f751b9c66b2 sounds/homme mage 1/emm_35.wav
+  19728     131b13be96c0de72ff299ba7ccec011c sounds/homme mage 1/emm_36.wav
+  95243     5991ff761d8fa6b030bffff0fea82c29 sounds/homme mage 1/emm_37.wav
+  32947     120f5ee28a0033022b3d59992a5b56f5 sounds/homme mage 1/emm_38.wav
+  19579     48b77c5509b5de4d9643b18a4176193e sounds/homme mage 1/emm_39.wav
+  33532     25c67eadd84bdf4132b9d4dc225c6801 sounds/homme mage 1/emm_40.wav
+  20031     048fef2bde9aa2d9c32cb6e8bee4522e sounds/homme mage 2/gmm_01.wav
+  23679     77e3cdf36350c5473fd497a04824cfe6 sounds/homme mage 2/gmm_02.wav
+  17442     fd70bc0d8ee12b2d77109ec1e742deec sounds/homme mage 2/gmm_03.wav
+  10752     72f52f74baa65cdad7edd379219c4c9d sounds/homme mage 2/gmm_04.wav
+  13708     5f807d7e57220dd2aa2b9edb814b503c sounds/homme mage 2/gmm_05.wav
+  7374      fd514b676c93cb14f5c8c6e4e226b101 sounds/homme mage 2/gmm_06.wav
+  14291     61da6eb69354df4f623c5c5441c260bf sounds/homme mage 2/gmm_07.wav
+  37924     a96207a0af373be94e2ced9945c1acee sounds/homme mage 2/gmm_08.wav
+  26812     d5308a70474ec6eb565cf332d6bb86eb sounds/homme mage 2/gmm_09.wav
+  38855     ea420d8e774edcf6f002125888efdec1 sounds/homme mage 2/gmm_10.wav
+  55289     136a7bcd7c6a358ca9ee4438504c5113 sounds/homme mage 2/gmm_11.wav
+  18655     642850e9fb7eac6ef77ce870e86239b8 sounds/homme mage 2/gmm_12.wav
+  31125     d82b0be533a16d571927fdfd0d1bfa49 sounds/homme mage 2/gmm_13.wav
+  9291      466996f266d40eaa010b9454187a2637 sounds/homme mage 2/gmm_14.wav
+  53158     df9df2d7ad335c6b1063b57566928993 sounds/homme mage 2/gmm_15.wav
+  6833      18d509fc9f086b32dc8aaea9f5cae14f sounds/homme mage 2/gmm_16.wav
+  4632      997d9f4bb66fdcbd2ddd426c5390e0d3 sounds/homme mage 2/gmm_17.wav
+  12996     0a61a91d95965bd5677a75640403d576 sounds/homme mage 2/gmm_18.wav
+  13437     8948c111c67fe5e0c93b1f0e03f258a0 sounds/homme mage 2/gmm_19.wav
+  5726      fb83b30a3453c17990e26dcbb4dddb59 sounds/homme mage 2/gmm_20.wav
+  8771      5f0d6be5d24471daf2fa015b87e9f96c sounds/homme mage 2/gmm_21.wav
+  4942      a4380b8b93abd3b530e1b91a520a9595 sounds/homme mage 2/gmm_22.wav
+  6935      dbf105932f20b8418b5422d67410007e sounds/homme mage 2/gmm_23.wav
+  7555      001433907ccb99326921d8b8a49cc45f sounds/homme mage 2/gmm_24.wav
+  9253      bc2e855eb996cfa2486b5b26a3c93432 sounds/homme mage 2/gmm_25.wav
+  11283     0bf229a680ee611102c03b8bf764b76b sounds/homme mage 2/gmm_26.wav
+  23890     696a6aadbb71a81ae305a328af205fec sounds/homme mage 2/gmm_27.wav
+  13462     677527da0b4d672e3316d8d4c69873af sounds/homme mage 2/gmm_28.wav
+  6695      61b400f4a17d55426809c40a872f4ee6 sounds/homme mage 2/gmm_29.wav
+  37533     b883b9331bf424e495e81d56b57f2899 sounds/homme mage 2/gmm_30.wav
+  21588     5221ba71a0501598bbfea5a21e3f3fd8 sounds/homme mage 2/gmm_31.wav
+  21879     389c1a78dea0b6d3d6701002eb78527c sounds/homme mage 2/gmm_32.wav
+  46644     53a91e7ffd309e7cc334c5ce50163766 sounds/homme mage 2/gmm_33.wav
+  8628      2c00480c4059ed03aa04391ff3c36b7d sounds/homme mage 2/gmm_34.wav
+  26187     332c737cc4b12a81497543e5a6d24be4 sounds/homme mage 2/gmm_35.wav
+  4798      4ebf79741cdc244fb058daea4d22ea21 sounds/homme mage 2/gmm_36.wav
+  31260     740d88187804503bf3057f2b673112f8 sounds/homme mage 2/gmm_37.wav
+  44098     bb601b24b1cd627c105291a7f35c6540 sounds/homme mage 2/gmm_38.wav
+  35066     c85446a4c9e90114de31d7dbcd996d09 sounds/homme mage 2/gmm_39.wav
+  27727     b1ee7a11a57c5f5122681cc8ba2401ab sounds/homme mage 2/gmm_40.wav
+  17008     6c674d77abd742610a9fb8e29d1648b0 sounds/homme mage 3/gmt_01.wav
+  12551     3a184fbf1134582c88dddf0d3e243c84 sounds/homme mage 3/gmt_02.wav
+  13721     a45bc331407931a58f1b672173a4b535 sounds/homme mage 3/gmt_03.wav
+  21559     45e64786d20d04dc2bd429dad671df75 sounds/homme mage 3/gmt_04.wav
+  15191     b992f9dcc1514759a4a634eb20cdebb6 sounds/homme mage 3/gmt_05.wav
+  9085      0edfb6ba625c92f8007847ddfb70e43f sounds/homme mage 3/gmt_06.wav
+  19449     8c2bd5712f536da3fb428e7e75207250 sounds/homme mage 3/gmt_07.wav
+  21122     b51015bf063c5d9e24930b6d2167e2b3 sounds/homme mage 3/gmt_08.wav
+  32722     9f5e2378649b2f6077d4df363f35df14 sounds/homme mage 3/gmt_09.wav
+  25948     a165fb30565f7e511bb55e8072140b47 sounds/homme mage 3/gmt_10.wav
+  29858     33be6146ce492522176fa6f578782dba sounds/homme mage 3/gmt_11.wav
+  41916     7ebaec9bd8fc7f60a4f17322495b25a7 sounds/homme mage 3/gmt_12.wav
+  60605     1a3e4220f42f3808134b986d8da888e9 sounds/homme mage 3/gmt_13.wav
+  65887     2561ba059c305294dec80745a2c1bdbc sounds/homme mage 3/gmt_14.wav
+  46247     6eaba3669c4934f235ffd0a6d5542849 sounds/homme mage 3/gmt_15.wav
+  15533     11a9d3cf0b37aca974b528d8ec24afab sounds/homme mage 3/gmt_16.wav
+  16281     73807f1fd56a75610d82a9a41238a869 sounds/homme mage 3/gmt_17.wav
+  9124      07302026b36a09e7092dd038fa33b193 sounds/homme mage 3/gmt_18.wav
+  19112     9a3e33e7a55499af339950584349ccfc sounds/homme mage 3/gmt_19.wav
+  4952      5bc06d15b91d2279846090b1b6e0f200 sounds/homme mage 3/gmt_20.wav
+  4359      b1c00e85779f76ba76b24c0f1f6b728d sounds/homme mage 3/gmt_21.wav
+  7880      f9cf82814ec8da167f825012bb0bd57f sounds/homme mage 3/gmt_22.wav
+  22233     bdc3bf57ac53fd6149d0b80c69e9dab4 sounds/homme mage 3/gmt_23.wav
+  19343     808ee3d5d99af64d8affea1b24be519f sounds/homme mage 3/gmt_24.wav
+  15090     868fb3800196dff4d56725a79db457f2 sounds/homme mage 3/gmt_25.wav
+  24003     8720627f37b896595604c6db15af60eb sounds/homme mage 3/gmt_26.wav
+  8589      436d2094d8c690585c880c36315116f7 sounds/homme mage 3/gmt_27.wav
+  14303     960e95bd296130fd91b7d23a53fe7ee1 sounds/homme mage 3/gmt_28.wav
+  11042     0881458a30d5e664877f740dcb3ee7e6 sounds/homme mage 3/gmt_29.wav
+  19037     83e101b7bd416a15fea7b6ca64baaba3 sounds/homme mage 3/gmt_30.wav
+  19498     643a15cff228302390a96f1df4df382c sounds/homme mage 3/gmt_31.wav
+  67388     67618cf536784f508ffdc6ae1a21648f sounds/homme mage 3/gmt_32.wav
+  30548     9bb7cc77504f0d651b26ce6c9e458039 sounds/homme mage 3/gmt_33.wav
+  33201     6c9adc571f4a69d2ad071d487c33aa53 sounds/homme mage 3/gmt_34.wav
+  9585      57a58e94ce1fadeda597f2949e5688a7 sounds/homme mage 3/gmt_35.wav
+  14274     e84b81a794994f784d20de68def5a4e9 sounds/homme mage 3/gmt_36.wav
+  54969     539ee7c15b21c80673f1e1f8d248ba79 sounds/homme mage 3/gmt_37.wav
+  36068     d67b0ea4753aa840836df3bf78ee984c sounds/homme mage 3/gmt_38.wav
+  37778     7aee91e8366e98d325d568a678cfa088 sounds/homme mage 3/gmt_39.wav
+  27818     e0553b7465c118f218da726be2d3597e sounds/homme mage 3/gmt_40.wav
+  43008     368bc262fd69b3e7efdc8c7ddac9ec2e sounds/homme mage 4/hmc_01.wav
+  27143     efc5fc637ee824afa71b6b23e645d519 sounds/homme mage 4/hmc_02.wav
+  38944     d7e0dd9fbf627e6f22e4d50cb0e186d8 sounds/homme mage 4/hmc_03.wav
+  21951     de5fae30a418c286774d991bd754f905 sounds/homme mage 4/hmc_04.wav
+  31989     d59d10e7ae6f4efb5ef179bf9248b34e sounds/homme mage 4/hmc_05.wav
+  26031     a90b4afaa33fb0ba7f208c49feb031cc sounds/homme mage 4/hmc_06.wav
+  32495     509e243dc36ccb74c589f8221966d865 sounds/homme mage 4/hmc_07.wav
+  19454     ee10b1373ed0d84dbc55719fef43acea sounds/homme mage 4/hmc_08.wav
+  24218     6dca5c5b75c878f94dcf3ae73d357056 sounds/homme mage 4/hmc_09.wav
+  60516     256fa12ab90252394fde7afd77302508 sounds/homme mage 4/hmc_10.wav
+  39837     8d97349648ea4f28b4d62090b263fe7a sounds/homme mage 4/hmc_11.wav
+  73571     8d5e4f4769537bc962bc79e96374c274 sounds/homme mage 4/hmc_12.wav
+  52718     5507e81b4905b3d8eb040392c9d5321f sounds/homme mage 4/hmc_13.wav
+  35640     5a05cdd23491970b975c47a57572af08 sounds/homme mage 4/hmc_14.wav
+  66407     766517a5963799c87cdc8a723edd12b4 sounds/homme mage 4/hmc_15.wav
+  19457     4f3ff65cb98b33d4f90491d8f0aa7846 sounds/homme mage 4/hmc_16.wav
+  16779     019b8a0673318e7b631aa244a07f9f87 sounds/homme mage 4/hmc_17.wav
+  37754     6cee70a89f6ebae5d1077917e997be54 sounds/homme mage 4/hmc_18.wav
+  5009      d712ffc0c2e01950ec4609d32a6fdf6b sounds/homme mage 4/hmc_19.wav
+  11985     aa7de2324d087b5859f120948443c54a sounds/homme mage 4/hmc_20.wav
+  12326     e5f75d98d037164319d9ecae55f7fd86 sounds/homme mage 4/hmc_21.wav
+  25293     d7eecd9ee82be361941c472db036e458 sounds/homme mage 4/hmc_22.wav
+  13076     6a26307542b6e02f9107a243591e9f7d sounds/homme mage 4/hmc_23.wav
+  20982     fd27180fec2686292156e8050afb5bf1 sounds/homme mage 4/hmc_24.wav
+  10901     7cd336553e0d9659f3f9b517e2bc4c57 sounds/homme mage 4/hmc_25.wav
+  10835     53ca92ed30125e78540fc99e477695c8 sounds/homme mage 4/hmc_26.wav
+  13279     bfdf638997fb165572edd0c9650747ec sounds/homme mage 4/hmc_27.wav
+  12657     b4895b82376547ee319d47890bbd717d sounds/homme mage 4/hmc_28.wav
+  10031     e93559aaa4f44a91c62d795528b8f46b sounds/homme mage 4/hmc_29.wav
+  25286     4ba119e870ede5f3c3e6437ab0757169 sounds/homme mage 4/hmc_30.wav
+  43761     9c9ed733a235da620e9e38d164621327 sounds/homme mage 4/hmc_31.wav
+  19468     6121b451398136c500168ac32f185bbd sounds/homme mage 4/hmc_32.wav
+  38314     b5ca9eef01067e6415d6b4688a06c310 sounds/homme mage 4/hmc_33.wav
+  8656      625b9de3414a0887a036e7b836b04f98 sounds/homme mage 4/hmc_34.wav
+  7699      e02f43ec3973daa5225875961a852e40 sounds/homme mage 4/hmc_35.wav
+  9766      9a8cf44d1a9fbda3df2df83c20d6ca7f sounds/homme mage 4/hmc_36.wav
+  30656     64d7721e05a1abe0275d8e1ae9b13b84 sounds/homme mage 4/hmc_37.wav
+  59977     df97f1e4eabf29b727b9148e36bce4b4 sounds/homme mage 4/hmc_38.wav
+  57548     461087790227d3b74d9e935ac629d408 sounds/homme mage 4/hmc_39.wav
+  54188     cbfdea99c86db10d73ba5b4d6342cfcd sounds/homme mage 4/hmc_40.wav
+  14265     3cc7583bf1f9025bfea08cead870d9b6 sounds/homme mage 5/hamf_01.wav
+  23277     b861e5ea7eb0141114c87f5ab84e9a09 sounds/homme mage 5/hamf_02.wav
+  22630     c6d002245152bde29d4068b5306793b9 sounds/homme mage 5/hamf_03.wav
+  21717     1b20c09eb1784f5b9ffe986b848a2c8b sounds/homme mage 5/hamf_04.wav
+  19694     c0f145207a67ea2081e91bd7da726215 sounds/homme mage 5/hamf_05.wav
+  23328     c02f68f55c26f16b0ad9e41a14c5aca2 sounds/homme mage 5/hamf_06.wav
+  19138     4dc9c6aa08cc8e0cd01c5c222aa34263 sounds/homme mage 5/hamf_07.wav
+  18946     cfa09603d6026db5f66d41db108196c5 sounds/homme mage 5/hamf_08.wav
+  22031     0a1bf6567d82ce1c29bb5dde9f7ac1dc sounds/homme mage 5/hamf_09.wav
+  42482     53295a2fd7518495d68577a7d530d972 sounds/homme mage 5/hamf_10.wav
+  47796     c8b14aa5480a2375f17f19a4ecdfbda0 sounds/homme mage 5/hamf_11.wav
+  21629     5aea3cf8311bb970b89151f439359d83 sounds/homme mage 5/hamf_12.wav
+  47622     d7bab2da1e35fd64b1b744d80bf4a248 sounds/homme mage 5/hamf_13.wav
+  29594     8568ff3acf566887c8d8247757c84b9a sounds/homme mage 5/hamf_14.wav
+  40033     62f76535839f449c0c250d739e933c36 sounds/homme mage 5/hamf_15.wav
+  12078     84ac12092dd7e1f82498bdc65f852511 sounds/homme mage 5/hamf_16.wav
+  3863      a4523a67398693e6981448620323d17f sounds/homme mage 5/hamf_17.wav
+  16895     6a8ec75b59fab782cea08ad4ceeca65e sounds/homme mage 5/hamf_18.wav
+  18672     5714e7fa33ac8b7fa763e9f6bd99e235 sounds/homme mage 5/hamf_19.wav
+  4348      37a8679d5bee277f18b57435234f740f sounds/homme mage 5/hamf_20.wav
+  11878     036831351904473db827a1b9e930eb19 sounds/homme mage 5/hamf_21.wav
+  11375     40e445e6ecb1803d52bd4617644aec17 sounds/homme mage 5/hamf_22.wav
+  7436      dfe6070e38f52421b8608818cb58bea2 sounds/homme mage 5/hamf_23.wav
+  12710     ea30b9561df3da641efc9e64e72d41f9 sounds/homme mage 5/hamf_24.wav
+  6919      66da74c0de30a07bda715d5c699f1113 sounds/homme mage 5/hamf_25.wav
+  6960      f3e0e10e4dcafbbd40c836555fafe0a1 sounds/homme mage 5/hamf_26.wav
+  5930      085a1f7bef343a262cf31047994535d2 sounds/homme mage 5/hamf_27.wav
+  10650     a12480b4eba14ec8d3e51ffbb2b6406c sounds/homme mage 5/hamf_28.wav
+  15051     93e88776cc70034b09ce537853e87f66 sounds/homme mage 5/hamf_29.wav
+  38976     2e7f2e96c0e5341d5216d097f892efaf sounds/homme mage 5/hamf_30.wav
+  52759     45f70fc354563017b487e74450a8f667 sounds/homme mage 5/hamf_31.wav
+  44800     d8709e0f31d8791c316888c2155778f9 sounds/homme mage 5/hamf_32.wav
+  58978     e0e616572d4873b8a58fc5592aae97ab sounds/homme mage 5/hamf_33.wav
+  7207      874cbc8b36be2adfe54d94fad52405fe sounds/homme mage 5/hamf_34.wav
+  8361      4986bb18a4d2064d9a7e2964203fc97f sounds/homme mage 5/hamf_35.wav
+  21835     adb5cc794b1c00cd569cd9f708299420 sounds/homme mage 5/hamf_36.wav
+  31594     bfef65e5c966f85761d61e0e01a83e3e sounds/homme mage 5/hamf_37.wav
+  33747     754f58ece17913455fcd5db100ebabba sounds/homme mage 5/hamf_38.wav
+  23832     d45dae9a50632b6b39b4673a4c37b2f8 sounds/homme mage 5/hamf_39.wav
+  25407     d3ef6641fe49ebd9427000fc2af8c824 sounds/homme mage 5/hamf_40.wav
+  33659     9ea3cf7433baab260e2d5243dff53ea8 sounds/homme voleur 1/emt_01.wav
+  52373     da4727ed4c65539e36e97ed70883cdd0 sounds/homme voleur 1/emt_02.wav
+  16637     54e79042d1f656930a2bf4ce704ae445 sounds/homme voleur 1/emt_03.wav
+  68424     a9af68ac6587ea7dc6c5bbccb6601657 sounds/homme voleur 1/emt_04.wav
+  57538     0a0b02d51df69b8b9a5881580ec2a2cd sounds/homme voleur 1/emt_05.wav
+  67293     730007054e03006bc1d916857c9870fa sounds/homme voleur 1/emt_06.wav
+  33170     0446315bb80375e71aa2d17f2b47de47 sounds/homme voleur 1/emt_07.wav
+  51268     637eacbe8f241fce119d3799a6a77da5 sounds/homme voleur 1/emt_08.wav
+  54112     19ba2b4bfaf9c71bdbf318ed55417021 sounds/homme voleur 1/emt_09.wav
+  64687     d35ddff89ca5e5d696b2cd1811cbd425 sounds/homme voleur 1/emt_10.wav
+  62390     4e0eba6b5e79cf44fe4d2ab67a411925 sounds/homme voleur 1/emt_11.wav
+  56917     be147c792077faaf28e8fd1f16a06270 sounds/homme voleur 1/emt_12.wav
+  55615     3e1acfae2b2add4868494b742612771e sounds/homme voleur 1/emt_13.wav
+  45200     a1002de16f8babf974e7fd40d8bbfb66 sounds/homme voleur 1/emt_14.wav
+  34801     3498662765f458b3b6ee7fc33dd00f41 sounds/homme voleur 1/emt_15.wav
+  21292     839810499de3b6b59730adb7f1a6b140 sounds/homme voleur 1/emt_16.wav
+  32080     c5f963ff23e6777cbf2f8011fd4f5788 sounds/homme voleur 1/emt_17.wav
+  16344     2b79bfc8b2216d9a0fa8a426ba1334b9 sounds/homme voleur 1/emt_18.wav
+  32887     8ef00dafb7d636819e33124b0478e137 sounds/homme voleur 1/emt_19.wav
+  15012     e2fafbff759724f28c0e211be07075fb sounds/homme voleur 1/emt_20.wav
+  5051      0565f25719b457885853ec7a0054678a sounds/homme voleur 1/emt_21.wav
+  9195      ee6412d92ac1526ac3a0ffd48107b167 sounds/homme voleur 1/emt_22.wav
+  16346     248b8d3a1bf238d6667b285820148e65 sounds/homme voleur 1/emt_23.wav
+  13717     35f6b84c118d0fcdc52d103d6829b05c sounds/homme voleur 1/emt_24.wav
+  12338     31d85b1963253f98b7ff99647ab5b0ad sounds/homme voleur 1/emt_25.wav
+  25794     447631d5fc1250467d01a30cb0a894a1 sounds/homme voleur 1/emt_26.wav
+  13036     af6fd679e6a87a630d280bb9e8936a3a sounds/homme voleur 1/emt_27.wav
+  14476     314d47ad1f7b3b6e22abc5dc7ea9718b sounds/homme voleur 1/emt_28.wav
+  25963     52e3fe4405751edc4ef855a0eccafd7a sounds/homme voleur 1/emt_29.wav
+  60221     3195d2e656c644b7e3afcf39ed9f241b sounds/homme voleur 1/emt_30.wav
+  16032     d4b2b6658c02ffe6d6fc029d61b25565 sounds/homme voleur 1/emt_31.wav
+  27429     fe7e7680f036768eed48b594b8860d39 sounds/homme voleur 1/emt_32.wav
+  55227     2a181c837aae80b9e0cf7dbe1cd6e8ad sounds/homme voleur 1/emt_33.wav
+  6654      70fd68a1c59bed66b4e6c9d0a7929a01 sounds/homme voleur 1/emt_34.wav
+  7538      b50da69ec2b678d1556614e30aefaedb sounds/homme voleur 1/emt_35.wav
+  16323     5f11bc7b902bf6e1d6fcc9f38bc8ab47 sounds/homme voleur 1/emt_36.wav
+  71532     df619d3469b0928652d760ca8751d862 sounds/homme voleur 1/emt_37.wav
+  74422     ff635214f2eb934c8934598cd264145c sounds/homme voleur 1/emt_38.wav
+  40674     44e126bbb1d6a2fb122bc8919265bc50 sounds/homme voleur 1/emt_39.wav
+  38499     bd5a36a25936450ad0c204af265cb56c sounds/homme voleur 1/emt_40.wav
+  37804     fa01930de5ea8a27d5fdd287853d9ecd sounds/homme voleur 2/hemt_01.wav
+  46116     97fc3fd53288a21eaa594f0b77b8956d sounds/homme voleur 2/hemt_02.wav
+  19634     72bdab814ddc8633d811a94074348133 sounds/homme voleur 2/hemt_03.wav
+  18288     7c021de65d1bbcd64f48267e451ef626 sounds/homme voleur 2/hemt_04.wav
+  5501      c118feaf80def127d5081952e4b6013c sounds/homme voleur 2/hemt_05.wav
+  9799      c8388d9bba9f4a4416a6e3515a327fee sounds/homme voleur 2/hemt_06.wav
+  22294     f61e931cb91400783e35f0f2eac01b77 sounds/homme voleur 2/hemt_07.wav
+  12867     f0c2c0a8cc0b6ff5796621378c17ca90 sounds/homme voleur 2/hemt_08.wav
+  35416     fe6e1cdd03ac6b54cf5244d7f1e9ce07 sounds/homme voleur 2/hemt_09.wav
+  29515     36dac6c2bfae21745ec3fe968158f430 sounds/homme voleur 2/hemt_10.wav
+  37045     8bf7bebf983ca3c202aa71ec9638b245 sounds/homme voleur 2/hemt_11.wav
+  13137     b08961761a121640b9f5c666752f1480 sounds/homme voleur 2/hemt_12.wav
+  30816     0a117112cfd0ec1866c1033685917220 sounds/homme voleur 2/hemt_13.wav
+  25383     b7add27478820ecfe5e86908764a69d1 sounds/homme voleur 2/hemt_14.wav
+  34342     01981119069af10c3928af37a36b277c sounds/homme voleur 2/hemt_15.wav
+  6658      9e4c30e34963d0ce331fe5fd3d02bb84 sounds/homme voleur 2/hemt_16.wav
+  7844      c5fcaf62035628ebc32e4d2f485d6d63 sounds/homme voleur 2/hemt_17.wav
+  5458      c3ad7ca8214d547d96421d064cd497a3 sounds/homme voleur 2/hemt_18.wav
+  13313     df537e23043e513fc055474469873003 sounds/homme voleur 2/hemt_19.wav
+  5862      6dec2634201404e239d5c59b817bfbeb sounds/homme voleur 2/hemt_20.wav
+  7283      188c9f11e8b6f37f700ae032865dffb8 sounds/homme voleur 2/hemt_21.wav
+  21541     a74ab70d8cee20a68c39c2201eb845c9 sounds/homme voleur 2/hemt_22.wav
+  11559     9614254b82dc3bd6069bdf927d500bf3 sounds/homme voleur 2/hemt_23.wav
+  6064      074e1b06ff27bb83e1172eb2ea0cf213 sounds/homme voleur 2/hemt_24.wav
+  9025      2313a5dce4ec96ade43d4ba1825a1a3a sounds/homme voleur 2/hemt_25.wav
+  7629      0789e4f97371badb85e48dd57bcd5209 sounds/homme voleur 2/hemt_26.wav
+  9607      05145ee8fc592052d8c314d3052aadc4 sounds/homme voleur 2/hemt_27.wav
+  10262     4b54e1955345c5e5cc5a91f716701995 sounds/homme voleur 2/hemt_28.wav
+  6998      7b8e7b65e104d5685663b49b80de703d sounds/homme voleur 2/hemt_29.wav
+  22395     765529329229c793d1aff4fa88831014 sounds/homme voleur 2/hemt_30.wav
+  38164     d09c731bda440f8c879f3ad4a2b500db sounds/homme voleur 2/hemt_31.wav
+  52642     64e90c22196c569ec54f213a18275d2b sounds/homme voleur 2/hemt_32.wav
+  39761     5ef450b34ae1e5bc284dc40ee0f6cdd5 sounds/homme voleur 2/hemt_33.wav
+  7405      c9f6b979a52e78f5fa4d16e820bea7da sounds/homme voleur 2/hemt_34.wav
+  33613     8ec2ee5211a14eaa90bb6296c9453c2b sounds/homme voleur 2/hemt_35.wav
+  34806     cfd87b58ba455d6fe0e515ad55304dc1 sounds/homme voleur 2/hemt_36.wav
+  62259     c74b60f6ae488b58d5d1aa55d02a4e14 sounds/homme voleur 2/hemt_37.wav
+  83959     3f7d7202ba577b62851d7df2311402b2 sounds/homme voleur 2/hemt_38.wav
+  34045     78e6819b4757fa2e9f26826211f220bd sounds/homme voleur 2/hemt_39.wav
+  12107     7b8a0258e2669e4a469e3120050403eb sounds/homme voleur 2/hemt_40.wav
+  32391     52a2e10db356e1f95e5727fc9ff67884 sounds/how_femme_1/hfone001.wav
+  13338     48085d2c03397d9c317417575891ce94 sounds/how_femme_1/hfone002.wav
+  35043     0c90e9ed276ecf186db346f7840d4409 sounds/how_femme_1/hfone003.wav
+  32485     0928b872ada59457fc548879f20827f1 sounds/how_femme_1/hfone004.wav
+  16056     cb55c25d92185229424c3a9b4ee32568 sounds/how_femme_1/hfone005.wav
+  21754     c74520cb79bd84e555cbdd567389f7e0 sounds/how_femme_1/hfone006.wav
+  17993     d0a5cd0c804efa481d79bd77bd3f19f7 sounds/how_femme_1/hfone007.wav
+  22002     4617fa8f729ccb19a839829635a4142b sounds/how_femme_1/hfone008.wav
+  21967     f3d0cc11686c178483324f75461cdf17 sounds/how_femme_1/hfone009.wav
+  41093     caef2d6c70a1d5d60aa42a46f1b41e27 sounds/how_femme_1/hfone010.wav
+  33839     b806ff9dbec51232e6f4c35349ebb405 sounds/how_femme_1/hfone011.wav
+  33592     2ab0793f41a47f8bfdc225ad587d9c44 sounds/how_femme_1/hfone012.wav
+  21976     6d5746dc55539316ce9c029af5fc1d01 sounds/how_femme_1/hfone013.wav
+  12960     97199f1fb055121cdb1201a1d1a45957 sounds/how_femme_1/hfone014.wav
+  18675     235ba380e22f16eacdd7e776730e5e13 sounds/how_femme_1/hfone015.wav
+  8737      b60d6fdfafe11f16241b6b2a1fe9fb81 sounds/how_femme_1/hfone016.wav
+  14596     d1edf6ebc5e307de52d04ff82fa41599 sounds/how_femme_1/hfone017.wav
+  10161     dce1ea814d3925dd12a6d59249da2742 sounds/how_femme_1/hfone018.wav
+  10057     ddcddd6459a305a78d5201349a920bdf sounds/how_femme_1/hfone019.wav
+  9557      2cc45e92d93058d8acb15a235b55a6e1 sounds/how_femme_1/hfone020.wav
+  6402      dd9f820a5eb8c9c34ac33503ec5d57a4 sounds/how_femme_1/hfone021.wav
+  13900     d09f5fb39a218fccb4bf038ae936b7f6 sounds/how_femme_1/hfone022.wav
+  17837     551c91ce4927a96a511e7d5618146eed sounds/how_femme_1/hfone023.wav
+  9185      c671f0a24b6cc3a3536fa443caf222fb sounds/how_femme_1/hfone024.wav
+  7236      47815c98e3700ce069c896b89b98e3e1 sounds/how_femme_1/hfone025.wav
+  7428      a22f580b3ace54501d7c4ed47529821d sounds/how_femme_1/hfone026.wav
+  8106      94d06b194a8dc02e0e3e76010e4f8910 sounds/how_femme_1/hfone027.wav
+  11829     7dca03d45967461d48950710138f8477 sounds/how_femme_1/hfone028.wav
+  12605     7118f1b1d2b92e5ef443cdf711a56722 sounds/how_femme_1/hfone029.wav
+  36392     0d5cf298c12956f571826d9bcacd557d sounds/how_femme_1/hfone030.wav
+  25911     061ecc3cc1eeb82218581c9010e9ee09 sounds/how_femme_1/hfone031.wav
+  29397     56c35ea76516107afdaa791a5f947bec sounds/how_femme_1/hfone032.wav
+  29352     dbbc96ae2d64e7be656178ebddd8fa7e sounds/how_femme_1/hfone033.wav
+  5666      7478e67189d6ec36108cc1eaaec2169d sounds/how_femme_1/hfone034.wav
+  6142      1515025b0f54e10e1cd7a862f9e02515 sounds/how_femme_1/hfone035.wav
+  5715      1e0896149490c0e7e99ee6fee49ad111 sounds/how_femme_1/hfone036.wav
+  21116     5954fe13ad2a5e3d0136e393ee6b7e43 sounds/how_femme_1/hfone037.wav
+  21917     ce87ac9099865e4dab0f5dd3096cf9ca sounds/how_femme_1/hfone038.wav
+  43123     011d9c0d0b64104358c318bc8bed8f5a sounds/how_femme_1/hfone039.wav
+  17845     324b7851cce344dd7ded81198b69f1fd sounds/how_femme_1/hfone040.wav
+  30524     7eaf9217c8bae8652f00b2a1413954e3 sounds/how_femme_2/hftw001.wav
+  26202     6ac243ea368e8094437d64da39bc4b90 sounds/how_femme_2/hftw002.wav
+  23004     a9595d89fc8698961761fd3cd45bdd2f sounds/how_femme_2/hftw003.wav
+  29587     257d0c892c382cc2c0c4fc4bcde031a1 sounds/how_femme_2/hftw004.wav
+  29605     150e78e377fceec721ef214fe9f1dbe7 sounds/how_femme_2/hftw005.wav
+  12164     1f25be5bf9c959adfbd74625fd8bfdc8 sounds/how_femme_2/hftw006.wav
+  23255     ec9639071f63f81649b4e57c966a705f sounds/how_femme_2/hftw007.wav
+  37011     919bfc975e993952b977fa292c54cdec sounds/how_femme_2/hftw008.wav
+  24415     97eeba8ff36991cdab0e5c604c89ed3c sounds/how_femme_2/hftw009.wav
+  30242     1c06ab20ef294a96141b2596d158a2d9 sounds/how_femme_2/hftw010.wav
+  37380     0735444cb7d961a801923cba3bcb8636 sounds/how_femme_2/hftw011.wav
+  35101     29156f455d7c4479cb02bdcd711d0be5 sounds/how_femme_2/hftw012.wav
+  36881     12ee351c7eb61f0d7469a88c2c221898 sounds/how_femme_2/hftw013.wav
+  24273     6269a0dcc6df0d41c82835e6bd6e1260 sounds/how_femme_2/hftw014.wav
+  26700     3a8b39a3c8f51b8919d8fcd396b61338 sounds/how_femme_2/hftw015.wav
+  12459     9a909bb9520eda6764133e5e2d7be1c2 sounds/how_femme_2/hftw016.wav
+  7783      f2431cbef46fe61cced340772b6f2770 sounds/how_femme_2/hftw017.wav
+  11210     8b10f0da8719c65323b958d04fc13b66 sounds/how_femme_2/hftw018.wav
+  16946     4deee261b102ec7b8bf9e14a5b10d090 sounds/how_femme_2/hftw019.wav
+  5599      3ffdb0b4a61077f8503b6a928f61c12e sounds/how_femme_2/hftw020.wav
+  8553      f810669e011ade3b3ba4e49eef08386e sounds/how_femme_2/hftw021.wav
+  2996      40a32a651a81714950f0e20dc4ff2d56 sounds/how_femme_2/hftw022.wav
+  7193      19f30cca29e6382b2a99823f26b27102 sounds/how_femme_2/hftw023.wav
+  6088      709928dfb43b2d40fbac7f24ea6f9abb sounds/how_femme_2/hftw024.wav
+  10492     26f51aa43edffb54983fcdc0d6993a8c sounds/how_femme_2/hftw025.wav
+  6970      d3d783d651e5dc5d0c9fc5b3eada2c44 sounds/how_femme_2/hftw026.wav
+  5524      ab633daf6897c52b95feac3040c61414 sounds/how_femme_2/hftw027.wav
+  10882     fea014a4d068e611787c11a93c1cd030 sounds/how_femme_2/hftw028.wav
+  7919      1b72739d056f0c2c5ea916ae82dc1ba3 sounds/how_femme_2/hftw029.wav
+  27969     f52a585e82fc44e2dd8c7a9ef80664bd sounds/how_femme_2/hftw030.wav
+  37668     7395e7f369a1b603c08f07dedb189260 sounds/how_femme_2/hftw031.wav
+  13413     5d64c7e853b5e12b33c6f001065e9746 sounds/how_femme_2/hftw032.wav
+  31692     9afdb2bb9203f554c8a8f52b953f9356 sounds/how_femme_2/hftw033.wav
+  10278     cf14e01f976c10ccc0effafb7f5a1950 sounds/how_femme_2/hftw034.wav
+  5723      1e2ea402a45032bd0eec8ef7b567666e sounds/how_femme_2/hftw035.wav
+  9183      1afcb70e33dac1c106d6df5c0f115a21 sounds/how_femme_2/hftw036.wav
+  14903     0b4c4cc3ebf4b1945ea3de920cb4d4a6 sounds/how_femme_2/hftw037.wav
+  14903     0b4c4cc3ebf4b1945ea3de920cb4d4a6 sounds/how_femme_2/hftw038.wav
+  25878     0940363dd97827af505c19bc47d4fe71 sounds/how_femme_2/hftw039.wav
+  29734     31b31a78ec69fcf90c23c606f62a0493 sounds/how_femme_2/hftw040.wav
+  16325     5f9edc6ec6099cd94b98ed2b38cc9408 sounds/how_femme_3/hfthr001.wav
+  12970     c5c9d0b5477fb652d8992fb6c2289d17 sounds/how_femme_3/hfthr002.wav
+  13824     03daa19e33af1b2a0c358e54eda35131 sounds/how_femme_3/hfthr003.wav
+  15238     833c034ed1f6969c3be08e1c4dee9c5b sounds/how_femme_3/hfthr004.wav
+  15008     ad1897d77ada463869e0cee612f41bb4 sounds/how_femme_3/hfthr005.wav
+  14182     7dc3fe0f7e701f4a8347cae8c196c1f7 sounds/how_femme_3/hfthr006.wav
+  14635     57a2b9c663912f08dcb924715c00cc5a sounds/how_femme_3/hfthr007.wav
+  25052     3898d39173fd7b292db977cca9ebcf27 sounds/how_femme_3/hfthr008.wav
+  23610     1e2d6264f40e53afcf0ea9034d64f003 sounds/how_femme_3/hfthr009.wav
+  55099     d310109b0195d0ed68f8f3c799f659e5 sounds/how_femme_3/hfthr010.wav
+  39048     03f8247c116e813cda51f85539b4315f sounds/how_femme_3/hfthr011.wav
+  38651     d8e2e7000e467f5291ad42f263ab95b9 sounds/how_femme_3/hfthr012.wav
+  44155     b2cc5172620dac2fc25dabe91ae295b0 sounds/how_femme_3/hfthr013.wav
+  25399     b9fa26c54574d980894781026eb315c2 sounds/how_femme_3/hfthr014.wav
+  34736     df85717aa7719c8d7d0566ab2aceb042 sounds/how_femme_3/hfthr015.wav
+  7481      db06187b4f3177cebeda330c71250a23 sounds/how_femme_3/hfthr016.wav
+  13778     cd63d379841e9068f9b31d59836ffb34 sounds/how_femme_3/hfthr017.wav
+  18176     2706a98035036656686dbc3611776cc0 sounds/how_femme_3/hfthr018.wav
+  16198     c2ff7863c7790e2f3b44dd0fd290fc05 sounds/how_femme_3/hfthr019.wav
+  12400     7dd6a20c57890ef77e3babe3659d3f8e sounds/how_femme_3/hfthr020.wav
+  7143      f714e291b9e6d1ea75636a4a2871e7ff sounds/how_femme_3/hfthr021.wav
+  8947      6027f40a2038697508f9edb4287a0fb5 sounds/how_femme_3/hfthr022.wav
+  7351      87f4855d07a04a1630e3d85536692462 sounds/how_femme_3/hfthr023.wav
+  9287      f33e3e4a03c8f07d10ad88b560cf26f7 sounds/how_femme_3/hfthr024.wav
+  5269      2154799f8246e165222b4a081d0db243 sounds/how_femme_3/hfthr025.wav
+  11220     3f96083ab7e14a0e5f4535b485997981 sounds/how_femme_3/hfthr026.wav
+  8159      99563c4d3a15911b3e5e32ed9cca6158 sounds/how_femme_3/hfthr027.wav
+  21220     ae96ef633c6711884552be34004c1e26 sounds/how_femme_3/hfthr028.wav
+  7022      2595dbfa37c0249e325aa514fc26160b sounds/how_femme_3/hfthr029.wav
+  37443     be99850e7c1f4a5c9400567f1458e519 sounds/how_femme_3/hfthr030.wav
+  27823     f0f3ec5c60917d32d452ac6ba7d8ecf3 sounds/how_femme_3/hfthr031.wav
+  43668     8f0778bfac6f2f5c0a5c6534d4b47ce8 sounds/how_femme_3/hfthr032.wav
+  24297     139466781ff2a6d2da45efe01a087caf sounds/how_femme_3/hfthr033.wav
+  6349      8ad6511d1b8060688317182632b3533c sounds/how_femme_3/hfthr034.wav
+  3840      6d273f392be087f409c36377d19f04cd sounds/how_femme_3/hfthr035.wav
+  7142      e6e564a19de2cc979883d3ad7c30170b sounds/how_femme_3/hfthr036.wav
+  12552     6b5216f9031db9a1569c9f511a29f873 sounds/how_femme_3/hfthr037.wav
+  12009     72881344c465f41cc9f579f53c7103aa sounds/how_femme_3/hfthr038.wav
+  25789     fda71c41b91012009212d2a7f6b716aa sounds/how_femme_3/hfthr039.wav
+  30736     a36c2309a0630819de7fc588a3cbb61c sounds/how_femme_3/hfthr040.wav
+  13869     c55f8a6d21be17b356dba00bd2877082 sounds/how_homme_1/hmone001.wav
+  15540     0331df7237ac454a375e132b143a3784 sounds/how_homme_1/hmone002.wav
+  29815     250337b8cd3e7212e5d0df14433e70b2 sounds/how_homme_1/hmone003.wav
+  13171     b03df803ccfc32fe20479e0684643aab sounds/how_homme_1/hmone004.wav
+  13120     9998693957740ea848de118db77f9f9d sounds/how_homme_1/hmone005.wav
+  17095     5d23cdda4a5b8b2b9d55893a0f49d0c9 sounds/how_homme_1/hmone006.wav
+  22305     3da07569d159fa093e893c67157d8209 sounds/how_homme_1/hmone007.wav
+  8008      3d16dea03fa546d595e94ed19c9e6339 sounds/how_homme_1/hmone008.wav
+  29358     4a47de6d653604028982bb0f1e4f6f6f sounds/how_homme_1/hmone009.wav
+  29667     bfcdb3f76ca76539cba22212939bc2d8 sounds/how_homme_1/hmone010.wav
+  26482     e0efdb3b4f0e55ed480df55c91da600b sounds/how_homme_1/hmone011.wav
+  10796     9ce664fdb0f6fd8260775e6975a8f6c2 sounds/how_homme_1/hmone012.wav
+  34326     74df7f6832484c59c9896c66f5e43032 sounds/how_homme_1/hmone013.wav
+  15958     07a6decccaa9e924225ec6f68015b21a sounds/how_homme_1/hmone014.wav
+  13369     82d775433f7355e771735564d056a240 sounds/how_homme_1/hmone015.wav
+  3047      780b9f796fe0a89a3d6736824ac6d25f sounds/how_homme_1/hmone016.wav
+  4729      23c59dba9e0be031038fc157c900c574 sounds/how_homme_1/hmone017.wav
+  10136     1c40c5e5be02395ea66549f07ed797b1 sounds/how_homme_1/hmone018.wav
+  6303      5e230228960bf6df179f430cf2f6541c sounds/how_homme_1/hmone019.wav
+  8620      a2234268f96e7a43855c5d0e9b4751b9 sounds/how_homme_1/hmone020.wav
+  4431      32283b9c30bf45b875ab549a2146cd2c sounds/how_homme_1/hmone021.wav
+  4613      ad40062c2ed0b0eb518fc44711b1b4d4 sounds/how_homme_1/hmone022.wav
+  5787      037a1c0948f1d8ed797b224a66acbec4 sounds/how_homme_1/hmone023.wav
+  6150      cdb70adacc90e312aa6cff2faf0a011e sounds/how_homme_1/hmone024.wav
+  6165      417d4357eb542d4a952887842f9f7f6c sounds/how_homme_1/hmone025.wav
+  5187      941e328a68b95bfb39a139e7e4117e05 sounds/how_homme_1/hmone026.wav
+  5639      fb2297a99b55222abf2eff8dd69e7bf3 sounds/how_homme_1/hmone027.wav
+  7220      2d204a755bebacf2c948dc3e43705394 sounds/how_homme_1/hmone028.wav
+  6114      b52c2586b6c44edd275f39188e31b3c0 sounds/how_homme_1/hmone029.wav
+  19546     780095c5ddc31734afe7ebdbfb011aae sounds/how_homme_1/hmone030.wav
+  12330     d6ca95c3a58543565cbf3ebb3a03bb6a sounds/how_homme_1/hmone031.wav
+  48817     15b26f933986b4db33664e203361b835 sounds/how_homme_1/hmone032.wav
+  53322     e8d0044d0655565a983dcc475f0cef89 sounds/how_homme_1/hmone033.wav
+  20651     0d91e084c1ba57b407828484befad84f sounds/how_homme_1/hmone034.wav
+  15494     103107a33bdae841d0543c293a089279 sounds/how_homme_1/hmone035.wav
+  12215     8707d7dbc95ba0927f24616f2e00e2d8 sounds/how_homme_1/hmone036.wav
+  32413     97ad0013b9c8d6830cb4566546c8a175 sounds/how_homme_1/hmone037.wav
+  22882     5ef112c3624834b3c1e28dfea625be48 sounds/how_homme_1/hmone038.wav
+  11494     e4d478b80819cb1d7dcac3c7e83d2e16 sounds/how_homme_1/hmone039.wav
+  20484     8abcd8bd0217078130ee8ce349d1b880 sounds/how_homme_1/hmone040.wav
+  10755     c5e20478e636e416260e1ff7af100f9c sounds/how_homme_2/hmtw001.wav
+  10237     50ac2a5ed5f4ad5e4d79ed0d4857c58e sounds/how_homme_2/hmtw002.wav
+  27205     585f2c2be36cbea2dedef371c331c7ef sounds/how_homme_2/hmtw003.wav
+  12881     8b4a40bd10918a27ca305429cfdd9c45 sounds/how_homme_2/hmtw004.wav
+  8834      3171e501fb511cb5ab78d1b42adbb37c sounds/how_homme_2/hmtw005.wav
+  10645     fd087c2f1fcea7897e497152812496f2 sounds/how_homme_2/hmtw006.wav
+  15929     ac17f04cf3aa3a329cf7e81e362b96a1 sounds/how_homme_2/hmtw007.wav
+  18070     323720c95617ee3e477d7e5df14c5d58 sounds/how_homme_2/hmtw008.wav
+  20806     8aaba9c6ccc505c083b3314a0570b656 sounds/how_homme_2/hmtw009.wav
+  37617     2e0caeb46d9a83f8d7385963b5cbb9a7 sounds/how_homme_2/hmtw010.wav
+  54402     b4913f995c27b808dbf2a2b5116a676b sounds/how_homme_2/hmtw011.wav
+  45320     96af35d5a9faf35afeaa7dda11e0dc1c sounds/how_homme_2/hmtw012.wav
+  48285     7f3e19f5cbaaf00d6666e3a31f7cd93e sounds/how_homme_2/hmtw013.wav
+  24760     2c96fcd0654b41fca4a0526fdfe8865a sounds/how_homme_2/hmtw014.wav
+  20472     b38a0310c15e8ca40977470c2f6dcf84 sounds/how_homme_2/hmtw015.wav
+  21412     e032e984eb05ef791a4dcc0c5d75ec4b sounds/how_homme_2/hmtw016.wav
+  15028     4de90021ac9fd2d08026c98b343d22de sounds/how_homme_2/hmtw017.wav
+  5935      392d1789578e79faa2bae63b9191e93b sounds/how_homme_2/hmtw018.wav
+  19404     b42eec2994ddeba38584061dfb386053 sounds/how_homme_2/hmtw019.wav
+  18038     e7a0ca1471ef0362b62244399c9edf10 sounds/how_homme_2/hmtw020.wav
+  11948     542eb99a01cd579bdd92143b2e5124e4 sounds/how_homme_2/hmtw021.wav
+  7375      d00cd20b5c5915dfac8e1ddf465f1dcd sounds/how_homme_2/hmtw022.wav
+  12862     8c35b53f0a158c971504333952cdf056 sounds/how_homme_2/hmtw023.wav
+  10585     598e53cb3fdc3fdc03814820e61eb96a sounds/how_homme_2/hmtw024.wav
+  6781      9525470f25bf9203b3fe29f2013b246d sounds/how_homme_2/hmtw025.wav
+  6425      021af4f07cb6df28b9ad4ba733bda66b sounds/how_homme_2/hmtw026.wav
+  8749      0bdae05ba59fda0148dab9223dc2b6f9 sounds/how_homme_2/hmtw027.wav
+  9400      ce320cbd6e9374afb796e2a5d1aca408 sounds/how_homme_2/hmtw028.wav
+  9924      11bfb66ac79db91b1fbaa5134bc961e0 sounds/how_homme_2/hmtw029.wav
+  25239     20fcaf04cef661680d239465d1083776 sounds/how_homme_2/hmtw030.wav
+  41968     17f859ea9d8e38913653ae5b52f7d876 sounds/how_homme_2/hmtw031.wav
+  20656     e3bad0ad9ee4fdd4665758ff667ceca5 sounds/how_homme_2/hmtw032.wav
+  38956     43f7dcf26a1bec7488eaaea8332b0f0e sounds/how_homme_2/hmtw033.wav
+  4450      58724b71e2f88f5ddd1471f92de1e2fc sounds/how_homme_2/hmtw034.wav
+  3398      30beb2188f0efe3c8a29febf6e5e3a80 sounds/how_homme_2/hmtw035.wav
+  10403     5d17db9d318f834e9e37c9de4a513fb2 sounds/how_homme_2/hmtw036.wav
+  18709     abc68bc12631a1bbd842a579de8c94b5 sounds/how_homme_2/hmtw037.wav
+  15325     aa8d7d660308e6dfa75c4c3a13bcbd8e sounds/how_homme_2/hmtw038.wav
+  44111     6c821b60523e7b5e32172af5196e0123 sounds/how_homme_2/hmtw039.wav
+  28144     2dd55a26a361e7af9a2ec60928579542 sounds/how_homme_2/hmtw040.wav
+  19722     2508b5911b8e15b0fcc913f1baa2177e sounds/how_homme_3/hmthr001.wav
+  21537     a16d7b84cf6ea8fb5d98530f31cc350d sounds/how_homme_3/hmthr002.wav
+  28370     668c373a5e9e5c4a715d919d99a0de90 sounds/how_homme_3/hmthr003.wav
+  27083     0e6d6805409625ad2ebcef2f403ceb36 sounds/how_homme_3/hmthr004.wav
+  37394     ab406785a17c9b351c2e47faaeaab417 sounds/how_homme_3/hmthr005.wav
+  24347     9780d15665a146a0cd8f26bc25d4cb90 sounds/how_homme_3/hmthr006.wav
+  24243     ff95f83078d8ae74009e1bb3f24b9bc4 sounds/how_homme_3/hmthr007.wav
+  39130     c929be7ba769838c8eb30b7037a6b12b sounds/how_homme_3/hmthr008.wav
+  22812     33802d1f07a06388a2e7d3d333c24389 sounds/how_homme_3/hmthr009.wav
+  58647     819065357933e06e0f907dbe7837d439 sounds/how_homme_3/hmthr010.wav
+  40605     80141c24ee1c1d270dc473a8a202e7ba sounds/how_homme_3/hmthr011.wav
+  44912     f299334df73ac089c74c33625f7ffa38 sounds/how_homme_3/hmthr012.wav
+  54561     5d04f3aa6b90990f85ee62b59fb91b9f sounds/how_homme_3/hmthr013.wav
+  22054     c8812f2d786df3b1ec47ed10c5d8f24c sounds/how_homme_3/hmthr014.wav
+  42169     5e8a072b7acb412baefbb273c8043b69 sounds/how_homme_3/hmthr015.wav
+  4026      b13471d3a6d1ea7fa2740993961e2018 sounds/how_homme_3/hmthr016.wav
+  6267      99c1339e0a1ef95ed4fe9c4df8bec360 sounds/how_homme_3/hmthr017.wav
+  7479      8e9890073a5092d27a0a261c0ce025ad sounds/how_homme_3/hmthr018.wav
+  3746      e120946b49b64b6a99333e575cd807d2 sounds/how_homme_3/hmthr019.wav
+  4023      18fe7e26ebb1590c31825562b70e8912 sounds/how_homme_3/hmthr020.wav
+  5699      686ca7a3ba4496aed9ee0c283a9c90b8 sounds/how_homme_3/hmthr021.wav
+  4092      7cf07cd5adba8108f5411662d7e2a491 sounds/how_homme_3/hmthr022.wav
+  13043     0ba9059e8e8e37396c400e580ba7be64 sounds/how_homme_3/hmthr023.wav
+  11889     1e17cb8ad4e82a2fb742ff91b2fd8fc1 sounds/how_homme_3/hmthr024.wav
+  8428      1e7d4b57669a64080f58ce34fa704755 sounds/how_homme_3/hmthr025.wav
+  5034      dc34fd7f06c161b0244db1d478d2c51e sounds/how_homme_3/hmthr026.wav
+  9693      aad236db9e7a68722d3a34377b4ff988 sounds/how_homme_3/hmthr027.wav
+  7908      5ccb6472a2871771d58136c34796b133 sounds/how_homme_3/hmthr028.wav
+  6476      577f35d869ea389103226946f6cc0b73 sounds/how_homme_3/hmthr029.wav
+  15290     39e1d4f98dbcffe253e51db5a1baac72 sounds/how_homme_3/hmthr030.wav
+  31462     788fa73bb55c4470f959d113d92b77cb sounds/how_homme_3/hmthr031.wav
+  27011     5a2387b36be9d56b8552a47e41a7229a sounds/how_homme_3/hmthr032.wav
+  48478     51e7f92f716bda9b9ca35dcde5f95159 sounds/how_homme_3/hmthr033.wav
+  4110      b1271178495cbad69d0b3e39811b8a9a sounds/how_homme_3/hmthr034.wav
+  4463      e558af023513a15a15959efea74ad4b7 sounds/how_homme_3/hmthr035.wav
+  6338      015dd6e9b6ffe87733e738285dbcf7d5 sounds/how_homme_3/hmthr036.wav
+  16622     63e004573387e7f2e83d1710e6ba7b1c sounds/how_homme_3/hmthr037.wav
+  27890     660f62076d332f8b3c12d06db537b905 sounds/how_homme_3/hmthr038.wav
+  31887     d935a90a34ff71829167519b12913f68 sounds/how_homme_3/hmthr039.wav
+  29006     0f286bbcdd6ec3df3639ec51907d1152 sounds/how_homme_3/hmthr040.wav
+
+ readmes en: |
+  10227     2f6647d5d8a8e4be595ae8c92d436ff6 patch_addon.txt
+  11200     21cff8491161bcd8b8b8f9c78c370d74 patch_addon2.txt
   44439     db3ed2b9a9f78ae8aece93fb993527e8 readme.txt
   49612     d4dd9c6fc47e1b714b6f30a70a800c79 readme_addon.txt
   52147     8a226baabfbc955565c76ef39d0443e5 readme_addon2.txt
   44871     365931b0130f4008fb01065207c5b392 readme_eng.txt
+ readmes fr: |
+  12291     66e9716deda6fa80b70dba1c8018b9aa patch.txt?fr
+  43010     d7f7415481188607792c484f6f000c35 readme.txt?fr
+  35960     3f8d867fb638af326c63b83dc79a8a66 readme_frn.txt
  gog stuff: |
   1568690   d39aa3a3d05273f06f830ffd11672cb7 manual.pdf
  archives: |
   1636444688 b1395109232aac8d7f8455dad418b084 setup_icewind_dale_complete_2.0.0.11.exe
+ useless ini: |
+  1638      66424e7fdeb86c3e3d30786e97effc5b icewind.ini
+  7605      3554dc2ab8b013260ddcec4157bd8ebc keymap.ini
+  7599      d16e963053fe4b554f3c8c8b2c7cf9db keymap.ini?fr
 
 sha1sums: |
   66eeac17bc475125f67472bb50fa4ddaecb252e9  cd2/data/ar100a.cbf
@@ -2305,8 +3623,9 @@ sha1sums: |
   2ddc987894ef7b6e7f88cd421f3b3fdac8f95ded  cd2/data/cremyu2.cbf
   e337e54b401484f2da5aee413b65e05c53687d20  cd2/data/cremyu3.cbf
   ffc41c52cfcfe62ababe64325618ee58e79a834e  cd2/data/mvefile1.bif
+  d5ff4e4c63b74801e406159acb9bff52ac7907c0  cd2/data/mvefile1.bif?fr
   a810e310468fe8d156c42b8958be183e58fa3326  cd2/data/mvefile2.bif
-  9e0a49669dc905d55b16277ed00e0cbde9b73786  cd2/data/sndvo.bif
+  d21e3eb6bc10bbd3b6527f1e2aa308dd504643a5  cd2/data/mvefile2.bif?fr
   8f447c39ed88af503517a38521af86345cf9c2c4  cd3/data/ear9100.cbf
   295be94bc59a0e06b0a0782bc4b29630b0f258a9  cd3/data/ear910a.cbf
   ab13b09c3a8f0a632cae3d5872a8b560a75b550e  cd3/data/ear910b.cbf
@@ -2343,8 +3662,41 @@ sha1sums: |
   3534929bf60b4e8ff0ed92e45b72cafc36b95c5a  cd3/data/ecmwwe.cbf
   cafdf6ac2e2e5302d8aab13519a8e0a3c63d5460  cd3/data/ecmwy2.cbf
   329a67dd446b6e62ea2ba33dd9e253b1b99021e5  cd3/data/emov1.bif
+  c4f7748196d7503f713cf65666891d1dd86a3902  cd3/data/emov1.bif?fr
   6dd07430d98608a98bc750d9c439bb44d9204e4e  cd3/data/emov2.bif
+  f4b972053fdf852898c0f7d4b0cf86710376b8b0  cd3/data/emov2.bif?fr
   b43ccd70d9dd2531402d83aa20aa655bbf87ea89  cd3/data/esfxvo.bif
+  135680fee83b6a9add3ea4ed74ad328349e6ed34  cd3/data/esfxvo.bif?fr
+  6771112750d63052e8b955926c6757af6a47e4a9  characters/+barde.chr
+  3fee02d2b97a7dc02efdd358397a7e3cb1bba776  characters/+barde.res
+  cb04d87068db4e1c0d9e32b9344e63e9f4c9033f  characters/+boncler.chr
+  04448b2e18539ed7c593ad2dcde29a6e0f01da5e  characters/+boncler.res
+  24f5d88a0e4ceed8f161efd4486cac1334472b6b  characters/+druide.chr
+  0ccf894a0f73aa514debcbff214def16545e5a6c  characters/+druide.res
+  a352d0196b5eb860a72112701e70fb9be7ec257f  characters/+guer.chr
+  71b0edca4f3b0dacc64ad3cf35686353d7188aa6  characters/+guer.res
+  44950702ddeb723b58342546ce1117e7ac0ade60  characters/+guercle.chr
+  71b0edca4f3b0dacc64ad3cf35686353d7188aa6  characters/+guercle.res
+  d8ccf891e297f7834c4b5b18fd6a7c6b8109d0f0  characters/+guervol.chr
+  71b0edca4f3b0dacc64ad3cf35686353d7188aa6  characters/+guervol.res
+  50d6101be97b315c624c75e032734ce3ceb32deb  characters/+mage.chr
+  a08a3e5a1d0c68301fc2750c3009d1bec70e9b74  characters/+mage.res?fr
+  ef4395a52976651ba5fb318226a71a5db4803533  characters/+mauvcle.chr
+  04448b2e18539ed7c593ad2dcde29a6e0f01da5e  characters/+mauvcle.res
+  ddbeeab4aecf4aa9fbcec405858dcbbd0f2fc33a  characters/+paladin.chr?fr
+  072eb7d7fd0ac0ba285b03e5e9417dd95595164d  characters/+paladin.res?fr
+  d4feb47848630c5fc1f62077948c77303fd6c339  characters/+rÔdeur.chr
+  bd0da6c82f73c75458f741e5bd24243cf7259512  characters/+rÔdeur.res
+  d2ffe62cf9f664e362bbe6373527518cb5b37abd  characters/+voleur.chr
+  03074226ca81af5ac1dacbbe908a8a23367c5b2c  characters/+voleur.res
+  dbd008d0a9662c805c1bd90b0adcd28d0d857599  characters/barde.chr
+  11ed7cdbf8ea0d36379d48199493c94cac085d3f  characters/clerc.chr
+  0bfd4db64e1a0a9fb442c77253c8f5f8f9e8dfe5  characters/druide.chr
+  acafe6e27c940338d6405fc6404f2efadc45f750  characters/guerrier.chr
+  97af3a5a4012e9170ef6b353c8ba4217feb13bb6  characters/mage.chr
+  1a52e3358b729953179e8bcdc8c8d4f922190107  characters/paladin.chr
+  4fe8dfef7fdd0954172980877a779bb068e503d5  characters/rodeur.chr
+  a1ad408fcf96bd9ef179b1dde72dcd55e029a722  characters/voleur.chr
   7776913e15846c18b3cc65b2557d5bf8f5e83df5  chitin.key
   411ed9004987b716f8acfc49450962babe6cfd12  data/ar1000.bif
   4e9e4730576f945c13c72d80d19d7bdaa887a6f6  data/ar2100.bif
@@ -2425,6 +3777,7 @@ sha1sums: |
   a6fa28de75138fa6304973a989d0a6197f5ba8c0  data/esfxmsc.bif
   defc29918a4dff5421394800703ccebcc525d344  data/esfxspl.bif
   dceb347e3cccb11aaf087dc4eca3fda38e7351a7  data/esfxvoh.bif
+  10eda28e761a731561c33e0d15049738ccae3623  data/esfxvoh.bif?fr
   8c40ea9e5b25685c18b19b3da63765dcee6f9127  data/espl.bif
   c0971156bcee4e155feef84ae90b2089bd960f7f  data/esplbam.bif
   8cbc618ce95f602f486791ab05335f0519e366a5  data/esto.bif
@@ -2436,6 +3789,7 @@ sha1sums: |
   3b0ce0c9f17489396563f09979197a5618f022a9  data/guiicon.bif
   8705535d90035660fe6fec171ea74c9b92bc84c1  data/guimisc.bif
   a93faa6b0bf1f757da1f053cd3d7f8ac367fdaa3  data/guimos.bif
+  0c6c51ec415b5221697798cb28453e128e541a14  data/guimos.bif?fr
   1cfaee5633e0a748037e99d0bbb7105a555f2dff  data/itmbam.bif
   39e3d60a185ea1ecd73db6afe58ae0b65eb2572d  data/itmfile.bif
   1be3c2ce0ef1ab21635a4ad3c8ed6fae47ac7856  data/itminv.bif
@@ -2444,6 +3798,7 @@ sha1sums: |
   a748db89270c9adfdab901049ff2df9b313d3ccc  data/sndgen.bif
   d26b8119a933b74d99e568729716fe996cb5fe7b  data/sndspell.bif
   9e0a49669dc905d55b16277ed00e0cbde9b73786  data/sndvo.bif
+  232ed0d512f2d7768d73cc481f3711a60345de60  data/sndvo.bif?fr
   654c4c0dfbf4be3ae975b8861388cc71263d7e2a  data/splbam.bif
   6da46b70eaeced735535e2f3f766af3d00c7e95e  data/splbmp.bif
   f9355e85eab54d50ec5138318e23d14fe2c8d7f6  data/splfile.bif
@@ -2486,11 +3841,13 @@ sha1sums: |
   b2aa4daf5716846bf38a139cb640d9d86e55be1f  data/zport.bif
   64f2ea29d7e2bb2573dcb6370b560b629e57e714  data/zsfxcre.bif
   1e1920971220ca8ae11a7f8062180dd00790d918  data/zspl.bif
-  e49547d8576ab70e7fa67c0f2998eac4094acea0  ddrawfix/ddrawfix.tp2
   0012302a1e79b991e463090a8601b879879c02c6  dialog.tlk
+  6abdaa99806a1ce1f4c45ef7bf7a8b3ddac94312  dialog.tlk?fr
+  b58685ed69ab4a754ffae9e8c479bd40ea54053c  dialogf.tlk
   751b74b1ebb12050a9b58fd2511646a58b803715  keymap.ini
+  0da1d51c91d7f2372adf0959e7f4fa6b100c8ed4  keymap.ini?fr
   c8df7cec4d8c4e3934e139a68be67105052e3212  language.ini
-  e83bb533e3b00027a9044aad79944525f3560846  mpsave/default/worldmap.wmp
+  614e8f924d4e4e8ec66c06c3a2fb516a1f0cf2bd  language.ini?fr
   1a16f4141efaa8912d18ad1a4dc429324e3665fc  music/b1/b1a1.acm
   259b12f751c1d3633a4cf205270cd7cfc1aa3034  music/b1/b1a2.acm
   a606ef359782e9b1f0a22b8f49d298a99bc0a1e5  music/b1/b1a3.acm
@@ -2771,6 +4128,7 @@ sha1sums: |
   feb52f9a71b107b507a3b508a867b2ed1a2b2392  override/myu2asl.bam
   f207ccd4efdedc52ea6f3c35d3915084e80b78b4  override/myu2asle.bam
   533007b14e9a544af85512ff3e3675841f536a0d  override/rndtres.2da
+  17526e7b2087fa7a49a08767d04d8798a41804ee  override/scrpdesc.2da
   8c70b2e5578d6a84ca45b8e55257ee905a03c968  override/shelfcs1.bcs
   74dc8f62acfed36c7656c5b45648068cb6a8b9d4  override/shelfps1.bcs
   8927e95beb5aee4f9158179e5ce7d40d752b39d4  override/sounds.ini
@@ -2784,10 +4142,26 @@ sha1sums: |
   278a2fb1876c6c8d3cd482d8833dafa8e74388df  override/trigger.ids
   06d1da03283a24283f75217fef061da7fa782434  override/vslysan.bcs
   4ca77a4993cd602528780b92fe5c87f5270072a5  override/wtslvrun.bcs
+  7c4eb4e5917fb99923d45e32f5a0d8143ebe5c86  patch.txt?fr
   ec3e117da6bfdfebedda9416e8b0dbea0e0dffe4  patch_addon.txt
   03fa03eb9aeec2afc7d60d09299567f26cf87068  patch_addon2.txt
+  77d5a9fb56784ed1c3078ad6627fd37ee2ca38f2  scripts/clerc1.bs
+  a0930d0143bbc9cc836e4f38b0c7a4099a4d3e1b  scripts/clerc2.bs
+  110091fafbb375da47af13237e403ae89965b34e  scripts/clerc3.bs
+  2f2b93113fe350a9594dd7fb4ea074e3b172d8d0  scripts/clerc4.bs
+  e65dd755a2300997aa0152f79326425ba6410fff  scripts/guerr1.bs
+  eaa089663010f9717e419a4d25d253e6f8ca7d28  scripts/guerr2.bs
+  9d29b5793bb2364b9046ab0bcad1660adf5149ea  scripts/guerr3.bs
+  46508e44c37d98eed43b7a09a1d603f7f6d8891d  scripts/guerr4.bs
   7612f99619e45b80c97af1462a82c83516f755fd  scripts/mage1.bs
   1ac79dc89183340497f0982712f15ab3ae6f6018  scripts/mage2.bs
+  cbe72e5a22a6eee60ebadd256a69f4146e7011c8  scripts/mage3.bs
+  22a2e261c7a934e22772438eed936735ee69f08d  scripts/mage4.bs
+  da39a3ee5e6b4b0d3255bfef95601890afd80709  scripts/none.bs
+  212bc01fa044bd07b34e073e604224dcc958bc64  scripts/voleur1.bs
+  bcb8d2bfc3958b4564a0df24b0123ac9aa3ed661  scripts/voleur2.bs
+  110091fafbb375da47af13237e403ae89965b34e  scripts/voleur3.bs
+  187166765d53e3581d5a84b3b786d306f6e7d61b  scripts/voleur4.bs
   a848e28fcbcff60650dd4e4d71e154228a81f198  sounds/female_fighter_1/dff_01.wav
   54f813c5640fc87e3742c3c1066c9aa3e8577eb8  sounds/female_fighter_1/dff_02.wav
   c646da1efb2ac207dfa03220b527ac9f153fc4c2  sounds/female_fighter_1/dff_03.wav
@@ -3972,6 +5346,8 @@ sha1sums: |
   36ee29f148384dd0822fe70a4f1cf7aea062a8a8  readme_addon.txt
   c2e53e76ff21ddc0688e39973466db97a8df1fcf  readme_addon2.txt
   f9174c32651121cb8ff8174783f2ad0f43ee70e2  readme_eng.txt
+  eab1e607ea4dec33d44b99f7c18d0593643a3583  readme.txt?fr
+  b1414810943ffe0857eea0555b7ce1bc5edeb0f4  readme_frn.txt
   21cf6c66d664c9ab106d6caf0147f89246017131  setup_icewind_dale_complete_2.0.0.11.exe
 ...
 # vim:set sw=2 sts=2 et:
