@@ -41,6 +41,7 @@ packages:
       - Help/ReadMe.htm
     install:
       - unmodified UT99 assets
+      - uncompressed maps
 
       - required assets in 436 Linux installer data
       - required assets in 436nodelta
@@ -505,12 +506,14 @@ files:
       - misc files in setup_ut_goty_2.0.0.5.exe
       - Unreal/UT99 shared data
       - unmodified UT99 assets
+      - uncompressed maps
       - superseded UT99 assets
       - assets from Bonus Pack 1
       - assets from UTInoxxPack.umod
       - required assets in 436nodelta
       - required assets in both 436nodelta and 451
       - documentation in GOTY
+      - documentation in GOTY GOG
 
       - System/OpenGlDrv.ini
       - Help/ReadMe.htm?gog
@@ -568,6 +571,30 @@ files:
 
     unpack:
       format: innoextract
+
+  UT_GOTY_CD1.iso:
+    download: https://archive.org/download/ut-goty/UT_GOTY_CD1.iso
+    unpack:
+      format: xorriso
+      unpack: ['/']
+    provides:
+      - Unreal/UT99 shared data
+      - unmodified UT99 assets
+      - compressed maps
+      - international audio
+      - documentation in GOTY
+      - documentation in GOTY CD
+      - Help/BonusPackReadme.txt
+      - Help/ReadMe.htm?goty_cd
+      - Maps/CTF-HallOfGiants.unr
+      - Maps/CTF-Orbital.unr
+      - System/epiccustommodels.u?goty
+      - System/relicsbindings.u?goty
+      - Textures/noxxpack.utx
+      - Textures/tcowmeshskins.utx
+      - Textures/tnalimeshskins.utx
+      - Textures/tskmskins.utx
+      - Textures/xutfx.utx
 
 groups:
   # These are identical lists in both Unreal and UT99. Do not modify.
@@ -628,10 +655,7 @@ groups:
       2291      0dea0ab3fc9d178c595dda1264789797 Textures/Terranius.utx
       198416    aadae4a106fc1e003489bda37dfb646f Textures/XFX.utx
 
-  # The subset of assets from Unreal Tournament CD version 400D that
-  # absolutely have to come from a CD or other media, and aren't superseded
-  # by any known patch.
-  unmodified UT99 assets:
+  uncompressed maps:
     group_members: |
       3092599   09bde592f040ff3984bdb91f1f717c9c Maps/AS-Frigate.unr
       1983054   a6733a17b80b7f788af912b5891ff042 Maps/AS-Guardia.unr
@@ -693,7 +717,134 @@ groups:
       587836    d497ffec1cc282c996787407c191f585 Maps/EOL_Deathmatch.unr
       587853    138578075816d090f71cfd627fb1ab6a Maps/EOL_Domination.unr
       513449    1362dcec4ff99b6f7fa41035e0dde3c7 Maps/EOL_Statues.unr
+      11617     d917da663ae7d7999084f5c4c28cedd9 Maps/Entry.unr?ut99
       11729     8fb7108c6ba83123588b6aa83b9a7b39 Maps/UT-Logo-Map.unr
+
+  compressed maps:
+    group_members: |
+      1118585   6ad27d2ca24c7804c40855a25be9b1bf Maps/AS-Frigate.unr.uz
+      829529    71b340b59d5fd1b094affb901c8f80fd Maps/AS-Guardia.unr.uz
+      1068159   f6d24d10e2c2fb96f5ddaf41b67dcc6f Maps/AS-HiSpeed.unr.uz
+      968804    cbb5ed0b4580d5e711cea2962ac41162 Maps/AS-Mazon.unr.uz
+      890552    64cedc994343f9c121575e386651295f Maps/AS-OceanFloor.unr.uz
+      1307686   ffb90d9bcc77d3d9ec89598c03ce44f7 Maps/AS-Overlord.unr.uz
+      1284843   36f92bb28908917c76ba8e54a65a248b Maps/AS-Rook.unr.uz
+      782067    215df2c222a7a36457c4090749161ad1 Maps/AS-Tutorial.unr.uz
+      954784    d2a9d3b8e1d539fdf388ea42fb2f8442 Maps/CTF-Command.unr.uz
+      1101176   877b2834c3e9282eb85a0c33c08c5654 Maps/CTF-Coret.unr.uz
+      1491733   9a460bc2ee61df6258de6cf69ae32641 Maps/CTF-Cybrosis][.unr.uz
+      2075708   4daf5f961bcab4b111a73034b8c835ea Maps/CTF-Darji16.unr.uz
+      1120766   776e66fd24a75cf753000de14a8d633d Maps/CTF-Dreary.unr.uz
+      659730    ffe04b69c949a3222b42d48bd583aec0 Maps/CTF-EternalCave.unr.uz
+      380733    d194c3fed69c1c69aaffd5d5702fafcf Maps/CTF-Face.unr.uz
+      366238    ef76c7636da28f6d2654837c92ea6a91 Maps/CTF-Face][.unr.uz
+      620446    1a7bca48bb7785553a46d723e19f2ad1 Maps/CTF-Gauntlet.unr.uz
+      911450    642e9e6a21804e856497a4dccdec0c0b Maps/CTF-High.unr.uz?goty
+      1010958   1f5aef5fa297693fd225174306b45e12 Maps/CTF-Hydro16.unr.uz
+      1093950   f2856925a089f00be347fa6bf82f6b9f Maps/CTF-Kosov.unr.uz
+      579519    08a077f7c4ba684872821ef1e68a86e4 Maps/CTF-LavaGiant.unr.uz
+      710119    a2cb43621abb075aa30d5d459900166d Maps/CTF-Niven.unr.uz
+      911679    d44633e851e5a5e9176b52b4044c359f Maps/CTF-November.unr.uz
+      1078096   d9984e05e16453535731c95bf4e1f199 Maps/CTF-Noxion16.unr.uz
+      1354555   ad0af6dc55c684d37404d8b3a43ab7a4 Maps/CTF-Nucleus.unr.uz
+      334847    e90ce629521d9ffe513ba6c151a44c6a Maps/CTF-Tutorial.unr.uz
+      777792    10f24fda8b692193ea82b808d354cb03 Maps/CityIntro.unr.uz?goty
+      464593    54d97c499f9a41927d784ce48bbe64a9 Maps/DM-Agony.unr.uz
+      651191    5bc500bca810069e6a547583db8d57fd Maps/DM-ArcaneTemple.unr.uz
+      628698    56fb9713f7e38efd106a8ce38cea6824 Maps/DM-Barricade.unr.uz
+      428485    689f3c5062c532506e1db2a5d5eecba4 Maps/DM-Codex.unr.uz
+      686360    7b496eae7ee39be503e55f0bf013381d Maps/DM-Conveyor.unr.uz
+      890835    475126056770ee8d31221d76030c1b29 Maps/DM-Crane.unr.uz
+      453410    a9ddc5622a47565528e68b3f8f34595e Maps/DM-Curse][.unr.uz
+      730428    0caa367c2c83f7a7c9c18deabdbb363a Maps/DM-Cybrosis][.unr.uz
+      293161    297cef9f3a06f4c83f60e4054c684328 Maps/DM-Deck16][.unr.uz
+      279094    cad573661dbdb28cf4db532228de174d Maps/DM-Fetid.unr.uz
+      277629    524cec762fa5424586fbdf788d374f83 Maps/DM-Fractal.unr.uz
+      958153    9ac881f3ac4658ed0fdd2063b92258c2 Maps/DM-Gothic.unr.uz
+      808649    0598574305823e0f858905e4da209de9 Maps/DM-Grinder.unr.uz
+      502803    75e9a44febd3d9b4aff7daeecdbb0776 Maps/DM-HealPod][.unr.uz
+      407910    86559a2253cc536a2190ec13e4240dfc Maps/DM-HyperBlast.unr.uz
+      1011871   487c63042f3930a4a6e3e9d0e5124ce2 Maps/DM-KGalleon.unr.uz
+      527178    b7f48c09480b5361402e802f430e3656 Maps/DM-Liandri.unr.uz
+      393668    a03455ba4ecb5582c16816cc3c604cd3 Maps/DM-Malevolence.unr.uz
+      613745    2f97015d85c45aabff0b6255fa321b77 Maps/DM-Mojo][.unr.uz
+      211701    f064fa31e44bc59475e7c02a200ec71c Maps/DM-Morbias][.unr.uz
+      407557    bb4355d4cef99e3ccfd80cf039fe6ffa Maps/DM-Morpheus.unr.uz
+      353058    d38ecd52bd141239ad45e823b414dfc8 Maps/DM-Oblivion.unr.uz
+      570670    d7783dd165d5750b5f74a5dc98eb7a90 Maps/DM-Peak.unr.uz
+      618527    6da7455d7f66b944ec42666cbcf6d01c Maps/DM-Phobos.unr.uz
+      409265    900bdbb50a5a3fbb72a849a0ddd1e895 Maps/DM-Pressure.unr.uz
+      200334    da19ba282f3fac55c2bb705b26a97a3d Maps/DM-Pyramid.unr.uz
+      626701    da918af75b340a19f56295c55366fda4 Maps/DM-Shrapnel][.unr.uz
+      186858    0ac3eacb5ec54d0d8f143b1e7c493fd8 Maps/DM-SpaceNoxx.unr.uz
+      309885    cf3f044d665e456fe2614461808d2ba2 Maps/DM-Stalwart.unr.uz
+      479720    a6c5a31ea63bb719585dea7de616f61c Maps/DM-StalwartXL.unr.uz
+      614836    5dc80a74c520503378eeb6a6e563284a Maps/DM-Tempest.unr.uz
+      556868    fa6fda41c1f4667be55d4a3b734bd91e Maps/DM-Turbine.unr.uz
+      157022    cfe5d2befbd15a86278544a32cd4e751 Maps/DM-Tutorial.unr.uz
+      1007034   f004afccd341afabe780afd9fabe104c Maps/DM-Zeto.unr.uz
+      504828    9cdbf62eff4364c2b87a89ddd60a513c Maps/DOM-Cinder.unr.uz
+      508722    a5c70e5e49b3ec37215100e84bd86d63 Maps/DOM-Condemned.unr.uz
+      590532    89291923437659c591b0703b7fa37146 Maps/DOM-Cryptic.unr.uz
+      362660    a17df0c2d9209babba535a6dd3a35979 Maps/DOM-Gearbolt.unr.uz
+      479015    9764521d93acfe0ddddf45bc2deb8746 Maps/DOM-Ghardhen.unr.uz
+      261016    82eb42eb713a45c0d5cef7d5531f7586 Maps/DOM-Lament.unr.uz
+      880423    ad7470947245e16ed0e2fa2d3b99e62f Maps/DOM-Leadworks.unr.uz
+      595093    0abc530957818e1f3dfb851b3efb7c0b Maps/DOM-MetalDream.unr.uz
+      564637    f7f852815377a21a3a2f8d329ac47ca9 Maps/DOM-Olden.unr.uz
+      660000    7ec4145ab15309d0071220f417de2218 Maps/DOM-Sesmar.unr.uz
+      220942    d7507de058ca6b8c3e620cf69cc23981 Maps/DOM-Tutorial.unr.uz
+      202463    fbca5f49c305b9a095cd38546bdd9a34 Maps/EOL_Assault.unr.uz
+      191920    b3f423e75404516b1f05f541871de010 Maps/EOL_CTF.unr.uz
+      191947    8c77502ab4a301704ceac55212c70d40 Maps/EOL_Challenge.unr.uz
+      191900    fc33640b1f4664ee43b09e3fd859258e Maps/EOL_Deathmatch.unr.uz
+      191848    141ec1c08d87d246a47e0277ae910ad1 Maps/EOL_Domination.unr.uz
+      171352    638e948640f428cbf8fb72659a3bec4c Maps/EOL_Statues.unr.uz
+      3929      5a0d0440f1907b0183441ea2c8a926b4 Maps/Entry.unr.uz?ut99
+      4027      7df6d373597ac43e130a4a593afa88b9 Maps/UT-Logo-Map.unr.uz
+      9600      121c2879c6a0ced89e9edc818cf06973 Maps/UTCredits.unr.uz?goty
+
+  international audio:
+    group_members: |
+      1405243   80174d124d56d84bcca4b0105067f54c Sounds/Announcer.est_uax
+      1057473   f9624cc132759badfb2cdd059a54ef85 Sounds/Announcer.frt_uax
+      1859172   184c0fbd17c92ced1806a23eb31da12d Sounds/Announcer.itt_uax
+      1049385   1479b0fa962f6f7170f7164d47c4e608 Sounds/BossVoice.est_uax
+      797063    8826bfb826c9087a9082eb8ac2310851 Sounds/BossVoice.frt_uax
+      1203891   9a7c373feaba555a43bee832703f7d11 Sounds/BossVoice.itt_uax
+      873804    bf5510c3369858e62e79eac290393dbd Sounds/Female1Voice.est_uax
+      821376    0ead39afc5cef12d2ad352e815546b62 Sounds/Female1Voice.frt_uax
+      917308    73fd04c5bc6ab18a01ffa234fcdde170 Sounds/Female1Voice.itt_uax
+      777077    85b6a63ea46450aa10c52010c2acbe7d Sounds/Female2Voice.est_uax
+      712668    dc50825178e7e68b49f4513623a01094 Sounds/Female2Voice.frt_uax
+      871881    c51be2ce239efa631175dd84c1080d12 Sounds/Female2Voice.itt_uax
+      655555    ad53609fb309af2a423a656300515220 Sounds/Male1Voice.est_uax
+      751019    a80a261435448fc49382be1b16d3a12c Sounds/Male1Voice.frt_uax
+      893806    e2a510af3c9baf2c08d9d3ec0c34e884 Sounds/Male1Voice.itt_uax
+      887792    4560fe639f09429d25057884d17273ea Sounds/Male2Voice.est_uax
+      724100    0b86f8eab2b0019883901844eeb38cd3 Sounds/Male2Voice.frt_uax
+      931398    7e9868b48b686c799e184e06ca2ce0b0 Sounds/Male2Voice.itt_uax
+      1475415   94444539e6740e8408c3c401d95edbb0 Sounds/OpeningWave.est_uax
+      4820922   ce01084c1bb39cec050bb92426c9f23b Sounds/TutVoiceAS.est_uax
+      3337607   0048d8a75564e087c7a3afe8518221f7 Sounds/TutVoiceAS.frt_uax
+      2892894   4dbfb98c9f17f398c761ac17647c08a3 Sounds/TutVoiceAS.itt_uax
+      7281529   b745d6e98d6b9d36e618b9bc3ab52679 Sounds/TutVoiceCTF.est_uax
+      5468793   3bcaac1ed4ac947d460938df39b3ae64 Sounds/TutVoiceCTF.frt_uax
+      4610579   50e82f04df1ad1f5d63b72ec21e9dc8b Sounds/TutVoiceCTF.itt_uax
+      8414091   a4ba648d95a77d4370c7205c01a8e79d Sounds/TutVoiceDM.est_uax
+      6338029   ba352e40014963107a4ce62e6a3714aa Sounds/TutVoiceDM.frt_uax
+      5069930   36f733552364da4b3b6555baf796d1b9 Sounds/TutVoiceDM.itt_uax
+      5388427   3f33fe15c576bcc59aa5cdff7fd528de Sounds/TutVoiceDOM.est_uax
+      4462318   522d5843932e81b2d750e35981123455 Sounds/TutVoiceDOM.frt_uax
+      3637352   833ea8b50124900da9209a3e79ba2ab1 Sounds/TutVoiceDOM.itt_uax
+      1420317   72552d3fa4c0830ef0b1ef0ab1d98f2e Sounds/openingwave.frt_uax
+      2910953   4045630b23079ecd1a716a5a6b5e97b7 Sounds/openingwave.itt_uax
+
+  # The subset of assets from Unreal Tournament CD version 400D that
+  # absolutely have to come from a CD or other media, and aren't superseded
+  # by any known patch.
+  unmodified UT99 assets:
+    group_members: |
       1208303   f6a9804232483f7368b71172aab143ca Music/Botmca9.umx
       1514831   1773a8068be37ceabf9ad7f34c2906cd Music/Botpck10.umx
       1784008   46612fd340ec055ee87fc55ea6f3f08e Music/Cannon.umx
@@ -800,7 +951,6 @@ groups:
       177711    464e85349bde394f97da98565920ddd9 Textures/of1.utx
 
       # Same filename as Unreal but not the same content
-      11617     d917da663ae7d7999084f5c4c28cedd9 Maps/Entry.unr?ut99
       2121378   d4f6537119d5d8f24bc2509f5b8267eb Music/Ending.umx?ut99
       11846698  9352e4c9535c1ffa11ef853d75d93ba1 Textures/DecayedS.utx?ut99
       930722    900e25b90950a4ecb2e9f8c961658baf Textures/SkyBox.utx?ut99
@@ -1161,7 +1311,6 @@ groups:
       3654      3eb74094eee371063a77622f518d4a29 System/editorres/actorClipZ.bmp
       2038      d5d8b29ed786a13a93bcf1257d6f6325 System/editorres/allZoneSurfaces.bmp
       835256    d555881c0f20c33a7a4d32efddd04502 System/EdSplash.bmp
-
 
   superseded assets in 451:
     group_members: |
@@ -3224,10 +3373,11 @@ groups:
       3282      8ad35dbda3a4f9282865985cdbd84f92 System/Core.int?ut99
       #10012     f07cb2c51426cc9bb1e1d8d4747a48c7 System/DefUser.ini?400Windows
       #10103     0ef4e8230616a51e3f071adb26aac05e System/DefUser.ini?436Windows
-      #10042     83316baad14a8b09233dec4004b018ae System/DefUser.ini?goty_cd
+      10042     83316baad14a8b09233dec4004b018ae System/DefUser.ini?goty_cd
       #11156     474dd1a4a05a5ce40e79f57aa6895017 System/Default.ini?400Windows
       #11364     86125634c68dda6fb391bb448fedfd7f System/Default.ini?436Windows
       #11544     506411079ed4dcd93902286d8f600d5a System/Default.ini?goty_cd
+      11537     394e791b80af2de516feb1fc56a6bfac System/Default.ini?iso
       4618      d0bcbcecc94e9f95eb30198ce81e1e91 System/Editor.int?436
       126142    f3b72a86f874b9e91654fd1bc5f673eb System/Editor.u?436
       3403      ccdddeeacd7d8f97da72e457eef66226 System/Editor.int?400
@@ -3353,11 +3503,23 @@ groups:
       198198    f08ef2ff901de8c5552496c2cf8e4c9a Help/UnrealTournamentLogo.bmp
       29288     8867c7a02e4b3156c2b9f17473e45a9b Help/UnrealTournamentSetupLogo.bmp
 
-      62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico?gog
-
       # same as in Unreal
       2238      5d43577992961a72789d3364f692d923 Help/Unreal.ico
       2238      f515d8dc5a8baa46191a3f155523bba8 Help/UnrealEd.ico
+
+  documentation in GOTY CD:
+    doc: true
+    group_members: |
+      258358    7f6bfda3e530a1f6cf14a504aa8c0034 Help/Splash0.bmp
+      258358    e0f1165dc012a65441c0fbc4d72b5204 Help/Splash1.bmp
+      258358    f446a9f40c84afb2fd5d24cc27382453 Help/Splash2.bmp
+      258358    f357303b1dd45d78481819a3e9f9a887 Help/Splash3.bmp
+      258358    2b749801412a280907bc1c7795a25b61 Help/Splash4.bmp
+
+  documentation in GOTY GOG:
+    doc: true
+    group_members: |
+      62895     650bee8a9ef04c41760502a1c3b89c76 Support.ico?gog
 
   other documentation:
     doc: true
@@ -3617,6 +3779,11 @@ groups:
       .45056     59ce64cc09e8f412635b3cf2cd5c61dc System/uweb.dll?436
       .122880    25242ac38ff1f40826fab099d3314555 System/windrv.dll?436
 
+  extra files from UT_GOTY_CD1.iso:
+    group_members: |
+      7062      06367314a1da46fa887dfe9d94fb1b2a System/License.int?iso
+      2080      688e4bc8e87dfd5cb6816461c8aa54ad System/Manifest.int?iso
+
   archives:
     group_members: |
       83852     1cae557cddd242a8e7e06cd9f30f9c6d DE.umod
@@ -3632,6 +3799,7 @@ groups:
       5071105   a6623e58a505e26001de46085a98c10f UTInoxxPack.zip
       3064473   77a735a78b1eb819042338859900b83b UTPGPatch451.tar.bz2
       3096505   d4ee65de309c1579804b6dadff9ada75 UTPGPatch451b.zip
+      649633792 e5127537f44086f5ed36a9d29f992c00 UT_GOTY_CD1.iso
       63106294  0408822361cbcd82978dcd636008dbd6 UTbasePatch436nodelta.exe
       316872152 0d25ec835648710a098aff7106187f38 setup_ut_goty_2.0.0.5.exe
       33766912  6ac6414505126deb009d834829a19543 utpatch436nodelta.exe
@@ -3656,109 +3824,197 @@ sha1sums: |
   #e9e66a7903ea218c48d690020fcbb62969669fd1 Help/ReleaseNotes.htm?451Windows
   #ce4c077ab749ed6f3aeacf2cb8f7bb33538768cd Help/ReleaseNotes.htm?451bWindows
   8bfd2f5505610e7f74561853c27a9379b60b113b Help/ReleaseNotes.htm?469
+  6a4299c8b34d88c4df50251c2aa47e3422e3ee23 Help/Splash0.bmp
+  9a6e2217d7de03d127c93e76edc619dda6d1261f Help/Splash1.bmp
+  9b7508326f2f3bd6f907381013018e7da5fa3d77 Help/Splash2.bmp
+  0cf285d431600b963189694d6e84c272632957b6 Help/Splash3.bmp
+  ecfef3a0b8e20f9751c19122a610ad27324a4a08 Help/Splash4.bmp
   88aeda8405d1c6a3e4b6beb0b2177723ff18380e Help/Unreal.ico
   ceb299a2eaa641a4c97032897e01d3d21f0c8728 Help/UnrealEd.ico
   2326a5abda2e85d96f35c1a9434498032b91468e Help/UnrealTournamentLogo.bmp
   0de991012bfcd6f01c796b4ee8e8a0ebce610298 Help/UnrealTournamentSetupLogo.bmp
   b7c28c94f78b116dc54c046ae586ace418f749f6 Help/demutators-readme.txt
+
   a0717e8b2022a5b65b177b5340fcb0b6dc2c4f22 Maps/AS-Frigate.unr
+  2cbcf4b2ba2cac1a72b9af95aa2e7be6b614380e Maps/AS-Frigate.unr.uz
   5ff8482c187e1b34da390040d3bd8297bac0af33 Maps/AS-Guardia.unr
+  e4685e3d16dca8f7354b9596cee5e5eeb40d5fc7 Maps/AS-Guardia.unr.uz
   41181d56c38760e1d80c9b7cca5767f601a9b45d Maps/AS-HiSpeed.unr
+  1b249c6c6c242c88d2380aa1ad5edf7bf98bc93f Maps/AS-HiSpeed.unr.uz
   47c3aa693fbd2eec53f3d6801741c1734634160c Maps/AS-Mazon.unr
+  9e4e866a609a5f0a609e0885c0ed1ce56b7aeb2b Maps/AS-Mazon.unr.uz
   0fcb60470736900bc973061ffb07331af5b925c9 Maps/AS-OceanFloor.unr
+  5cd4bf9976ee06e698a1dac2b0b85f3a2ca832b2 Maps/AS-OceanFloor.unr.uz
   7a0036edb08158536cc384f2e48fd898dfb82f9e Maps/AS-Overlord.unr
+  db96c1cb187b2d3b073fa053a02e53bf8ee14d9c Maps/AS-Overlord.unr.uz
   f78ddcae83438c098fccc7f8c5a30b70a7b294e0 Maps/AS-Rook.unr
+  6864f998273b9e0ca09b7f16a134e9e7a936554a Maps/AS-Rook.unr.uz
   ff1ebb143760c7c06a2cefb5f0bc640f85eb65c6 Maps/AS-Tutorial.unr
+  18087712c344695c0fd5d42fe24a08be190f775d Maps/AS-Tutorial.unr.uz
   471cb8ce33940d1d4babcc7316676213626fc770 Maps/CTF-Beatitude.unr
   0fbb0a9b5e3b89fda68f6f18b6109b892a5fd117 Maps/CTF-Command.unr
+  1dd36913f99fb52396192e3c8aa72ae0426e3854 Maps/CTF-Command.unr.uz
   28b89d9c329f3777fb0de2cd160f81dd94ec39b8 Maps/CTF-Coret.unr
+  8b729f3e3594768fa71d24aadfebf998bdba224c Maps/CTF-Coret.unr.uz
   eb3443b11d6c779ff8adf559df741a6594be5916 Maps/CTF-Cybrosis][.unr
+  f05473424a4df3223b8b98ab5909e07517e296e3 Maps/CTF-Cybrosis][.unr.uz
   52ca6ce7f854e196e73f56272c220e88f2b4504c Maps/CTF-Darji16.unr
+  919c2361b4aa41a1c9b1e8a3e92b45ca057d26e1 Maps/CTF-Darji16.unr.uz
   609c5320f36e825908bc23f26ed3a6a0d098e116 Maps/CTF-Dreary.unr
+  23b8a0ef5d13a83e33b9758f3a34b8455ba586ec Maps/CTF-Dreary.unr.uz
   cae73cfac8065f33f3ea352452c7af073249faa7 Maps/CTF-EpicBoy.unr
   8677b0a334ebb6cc41ac7b4feffc39995deedcf3 Maps/CTF-EternalCave.unr
+  595589987eac0e32a7f4672027b5c3f3531b85ed Maps/CTF-EternalCave.unr.uz
   16e8969171b7377d1c56d6568aea36ba86b80410 Maps/CTF-Face-SE.unr
   0ef8ab6514a371ef039dac647a3b29e0a8eaee7c Maps/CTF-Face.unr
+  208500a7cef59846a1bf1feb90b82832f2e15691 Maps/CTF-Face.unr.uz
   12bd19155237ec48f724371a3bd7b0a69aacf507 Maps/CTF-Face][.unr
+  925e7943f0ccc99aa5260fe40def53b3d74d8eb8 Maps/CTF-Face][.unr.uz
   530fc6f32b023f2aeb357f93f2436e7784adb0d8 Maps/CTF-Gauntlet.unr
+  7caa20f23bd2e9f66c2c3766a9145faf168dffe2 Maps/CTF-Gauntlet.unr.uz
   e2ad03e9c01f4c3426ddd813b4c733f066cacb50 Maps/CTF-HallOfGiants.unr
+  7f8d6fd4f449bff25b3967fb42ee856378388497 Maps/CTF-High.unr.uz?goty
   99f81ca5752159c1fa5f165b6e5ba157e01fb5d2 Maps/CTF-High.unr?bp3
   78345f758ccadd7c23ec36efe69f7311ae8872c9 Maps/CTF-High.unr?goty
   b5240e93a92f5869e97f7897dcc0ae4066eddbf3 Maps/CTF-Hydro16.unr
+  905a4cb7342ac05d39822645e521332be4cb69fb Maps/CTF-Hydro16.unr.uz
   83c2ceca0b4abe46a580a73c6143119d7dae5d04 Maps/CTF-Kosov.unr
+  85cc9804a0186ffc04d98078494dc23e64128095 Maps/CTF-Kosov.unr.uz
   0ce09b024d1c59a53a875b470fa0f82e3cffbffc Maps/CTF-LavaGiant.unr
+  ff4f1f367ff8abf87487c160581c5cfe9be2ebe6 Maps/CTF-LavaGiant.unr.uz
   46d1b14680f01e7af637161e2f1bfa91bb9fefb3 Maps/CTF-Niven.unr
+  832c12cfb7ad43e790b735f7d6cf59228e253da8 Maps/CTF-Niven.unr.uz
   69144c7491679f22cfdb819a525714d36f979e37 Maps/CTF-November.unr
+  a1b90a4f11458c9d729736ce271589ea64e71bda Maps/CTF-November.unr.uz
   006e8285c441ef9adc83f20ef1502d8f4f2a34f4 Maps/CTF-Noxion16.unr
+  e25671ba964441ad36a4e216d30a37816d6f8676 Maps/CTF-Noxion16.unr.uz
   493de9ae4b5a57b2bf567c8f785f95b547f9f9e4 Maps/CTF-Nucleus.unr
+  e20f842371903ee29dd759172c727b54c9e9b4bf Maps/CTF-Nucleus.unr.uz
   83f701703ad44ec6cfc98eeee41fa43423b4b3d9 Maps/CTF-Orbital.unr
   d3d65f92bf1d48b55520c2ffec7d71d02df0950b Maps/CTF-Ratchet.unr
   bcbad6296e45002890b34efbd8072186613f1a83 Maps/CTF-Tutorial.unr
+  19e2b5a0aece4ff7574ddfca8297b98eda169c5e Maps/CTF-Tutorial.unr.uz
+  6bc65e0f10a49b510e00635452f5b75ad148e927 Maps/CityIntro.unr.uz?goty
   b48df0cb5fa45ff76f494b5d52229914b3159cbf Maps/CityIntro.unr?400
   07ea8b2224195687f5e44a8d7b414667a9d132b6 Maps/CityIntro.unr?goty
   b89263938b853adf735ffaa32eac503520f3cbca Maps/DM-Agony.unr
+  e8ca36063fb1b9ccaaf7cb8b1986ea1abc19310d Maps/DM-Agony.unr.uz
   4248b82483dee69e3ae5932afb578a202a0a6133 Maps/DM-ArcaneTemple.unr
+  87158aa79a835a1dc8468b249577380e8c581529 Maps/DM-ArcaneTemple.unr.uz
   a522c7b4d0caf9230ab3f4d8ed6f35026938cf7c Maps/DM-Barricade.unr
+  bd3b9033623488f6ab4b0f38bc11b51727ae6f3c Maps/DM-Barricade.unr.uz
   5eb20bda706e2f6e49c2cc1e8eba597c6bd15a0c Maps/DM-Bishop.unr
   1680cc6ae554eb8aa0059269fa70df3eba10267e Maps/DM-Closer.unr
   337b0090ce538f9da6487d0229c5855f187b65ed Maps/DM-Codex.unr
+  bdd6390c6f8dfe01d82ef268b425dd18993e9113 Maps/DM-Codex.unr.uz
   1d163453bd9f1526c8da028dd6eaebf107135663 Maps/DM-Conveyor.unr
+  a2c846e5e96aef87da1cf4dabb2a943ec214d9e9 Maps/DM-Conveyor.unr.uz
   bf5139f57a9dc2272de1e8ca08f27326a5c9b3c9 Maps/DM-Crane.unr
+  258575a9749558ba7182329aed0c66d2e782eef8 Maps/DM-Crane.unr.uz
   894427b1aa0a732d73f16e3a15384f7af7cbce5c Maps/DM-Curse][.unr
+  d1861a303a94cf14c17629b72fc67366a9ea8b53 Maps/DM-Curse][.unr.uz
   44adf240a915d33ba90f4dad05e10ecd953689b8 Maps/DM-Cybrosis][.unr
+  4b8cf37a1c6d8281644b6c75d5398eef716c7356 Maps/DM-Cybrosis][.unr.uz
   d157dfe26490180660a0f207607d4743190b980b Maps/DM-Deck16][.unr
+  2340870fdf55a40abd2a3ca7bda0c2ce1bc8cc07 Maps/DM-Deck16][.unr.uz
   4dab908d06daf1c7b733d1fda0eb98ded0973deb Maps/DM-Fetid.unr
+  94f3789e78cfb09305de8be87eb7f032f73a6f9f Maps/DM-Fetid.unr.uz
   2572129a7fef8c27ff90f27cd84f707d89af9154 Maps/DM-Fractal.unr
+  c8bd20d046ea7278e733c601f01c352a15d95d99 Maps/DM-Fractal.unr.uz
   b56b16006eaa2bef3cdb83c9c0ba03989b11fab1 Maps/DM-Gothic.unr
+  791b984a27c6945a0d5e2c6aa13b356dd94ef0d1 Maps/DM-Gothic.unr.uz
   94cae8e41798f5b1147aba5ad3f0599aa78232b0 Maps/DM-Grinder.unr
+  22e476e5343c28ddfead3ac9e862751ae4916c58 Maps/DM-Grinder.unr.uz
   6fe74cfb95e11fb71fd1a3d4bceaf09aa790cc82 Maps/DM-Grit-TOURNEY.unr
   b0dd767ca141ba74b69b3bfcbd8eade6a676676f Maps/DM-HealPod][.unr
+  92e25c2c429e1b23c0da426fcc15795cdbbbc0d8 Maps/DM-HealPod][.unr.uz
   8f543c4aa1ff4a9dd10e4af5ae18b6e3ce2fe4ce Maps/DM-HyperBlast.unr
+  fb894903256162cf8b64a2f5df8b3b510edc0852 Maps/DM-HyperBlast.unr.uz
   e82c4cead77a5a4c1bd07ab109cae432dc9ca8b0 Maps/DM-KGalleon.unr
+  bf6a518fea205439121683337c74eaceb79cd084 Maps/DM-KGalleon.unr.uz
   d7621863275578a145d847b1ee45c8dc15a145e4 Maps/DM-Liandri.unr
+  8fc04c906f238b749b313a7c3905a51b89f58136 Maps/DM-Liandri.unr.uz
   5c5cc96a17c6fc32e248151cae7906222e714ad6 Maps/DM-Malevolence.unr
+  c0bea52eafff5e88f2947e6242f2e2b193594f6c Maps/DM-Malevolence.unr.uz
   3222198a8e7818706d76c05f49998b95d15c0621 Maps/DM-Mojo][.unr
+  6e270c1bfc4af8324da7e4e2a27d213159c6d852 Maps/DM-Mojo][.unr.uz
   f39be44d600926683800dae1c379328c12338e87 Maps/DM-Morbias][.unr
+  a8c515e56369765f107962f582dfef7eabf28a1c Maps/DM-Morbias][.unr.uz
   83bc4bcdb278933d1794c4ea62712d45cbe2710d Maps/DM-Morpheus.unr
+  2da7870f6a85950971663debfa7460944ed0a099 Maps/DM-Morpheus.unr.uz
   6b49635a3ac277520f2ce476e4c3be982c4f20c7 Maps/DM-Oblivion.unr
+  8833637b256a5248e8cf5254e31593fdd9b04e5f Maps/DM-Oblivion.unr.uz
   7b060e49bfad7100e554fbdc3cdb2730f3d1d139 Maps/DM-Peak.unr
+  a0e616dd37c992d375157d8f247c485f9d5ab45c Maps/DM-Peak.unr.uz
   752379603e9e8d78235929f77810037d50f6a746 Maps/DM-Phobos.unr
+  a0059f3d40a5945b897b672fefbb4835a15df59c Maps/DM-Phobos.unr.uz
   d1ba7de1ca3d659ce6e8f4b65560708841f4c4cc Maps/DM-Pressure.unr
+  9a066d79c6d42c84fc5deb67bc2b25af462b310d Maps/DM-Pressure.unr.uz
   c19c693186822154657174f0bd1318a2fdf123da Maps/DM-Pyramid.unr
+  7dd5b39e3e646791665ebacb049655719124a101 Maps/DM-Pyramid.unr.uz
   57fb6592b37cda8787847eefbaf0af96da65d22e Maps/DM-Shrapnel][.unr
+  6a0032d4a97dc4ffb60d0b0c31c032030ca05152 Maps/DM-Shrapnel][.unr.uz
   1ca71e165d569ce79c2773faa8e306e8a3751dfe Maps/DM-SpaceNoxx.unr
+  a79369a743db70248322177e8a645d310ea371bc Maps/DM-SpaceNoxx.unr.uz
   e81c5ae4122e011f15275d8a6d02da5f727152f8 Maps/DM-Stalwart.unr
+  1aeb67e66cf104a224aa814ae180eaafd6eaf701 Maps/DM-Stalwart.unr.uz
   28acf1398eaa757c3c965869e0b39941a2b3b22c Maps/DM-StalwartXL.unr
+  353bf81b548c5213301163e95ada771f4db89aa0 Maps/DM-StalwartXL.unr.uz
   62ab85b19d62980dcd3782e1286d0b0d71ae8744 Maps/DM-Tempest.unr
+  dcf4017faf37bc0c36ad576f2fdd8b4085de7c05 Maps/DM-Tempest.unr.uz
   d9dc3e3b178a0458130eec886e9c6a4d405d6f26 Maps/DM-Turbine.unr
+  0cdab6ca2d8b34be5f418b73a1fac53ee7a3f71e Maps/DM-Turbine.unr.uz
   a5cbb8d39242647283a05573c9adb3b80fa530a7 Maps/DM-Tutorial.unr
+  f527dc0eb36ae54ab9df12a45c9461f44b0b096f Maps/DM-Tutorial.unr.uz
   58a004d557d7ea01d81f758a1b589c61bde8fb51 Maps/DM-Viridian-TOURNEY.unr
   ce0d12c49923ff24de872fd28180eaf069590be7 Maps/DM-Zeto.unr
+  b587b4142566978912c2217c8871245d29604e83 Maps/DM-Zeto.unr.uz
   971042855b468504448a09c9a4a948e57caf3107 Maps/DOM-Bullet.unr
   b2a4ca3beab6a0172d6fe88bd3bec5cdbad7e333 Maps/DOM-Cidom.unr
   36966a529350a071b4d9478846f4c18b08cd7481 Maps/DOM-Cinder.unr
+  860c47d7cb5c073fc890502d496a1df779f90ab2 Maps/DOM-Cinder.unr.uz
   2b863b829ade9df1b3b4bd651dc6dded8a7ba43d Maps/DOM-Condemned.unr
+  ccdf212fb6ec386534b8bd811aba66380fab5187 Maps/DOM-Condemned.unr.uz
   b3ee41cc520f17f3e5e8798388af85da8fadfbca Maps/DOM-Cryptic.unr
+  061f89b35d227a95cda074e30c119056626757ce Maps/DOM-Cryptic.unr.uz
   36410fe1ef7abc75126eab58827ab232e1aacea6 Maps/DOM-Gearbolt.unr
+  7664abfeb079f092055022e007f6f8788caa6349 Maps/DOM-Gearbolt.unr.uz
   010184352616e40b50dda89538f853f4107ea76a Maps/DOM-Ghardhen.unr
+  f9b33037e77e428dbf2dce7c11b0ee351ef6d9dd Maps/DOM-Ghardhen.unr.uz
   be65e2bb8e9e5db1f84ed3f9b0e047823a8af135 Maps/DOM-Lament.unr
+  226229dd8ac9514688d0b89aa246b2c1995f24ce Maps/DOM-Lament.unr.uz
   4190b776b6252841edc8708f0eb0d035095be2d1 Maps/DOM-Lament][.unr
   ff7b1430d1cebfa6b190936a5b80c1b4cb2a4b08 Maps/DOM-Leadworks.unr
+  cc0787e69f5f507d8c65dfc459ff1fa2a1d096d5 Maps/DOM-Leadworks.unr.uz
   8139df6424147e2c937eda666193ec2fd0b4b74e Maps/DOM-MetalDream.unr
+  2862dc01ab99560514248dd88acf8a457c79ea22 Maps/DOM-MetalDream.unr.uz
   ae9984d739faf6af959c434b370b1d3128000eb3 Maps/DOM-Olden.unr
+  9a5ca89bb2de3f3353088b029feab898b865edb8 Maps/DOM-Olden.unr.uz
   e3e58b6a56d28298b6971303fd0ee3bb908cedff Maps/DOM-Sesmar.unr
+  ce8963776106e212db25b9085a26380808d96a26 Maps/DOM-Sesmar.unr.uz
   f2556b869ea7f0e8c81a315086ffb08a213aa82e Maps/DOM-Tutorial.unr
+  1c8716ee76c491d6207e6e5b00066160f459b21e Maps/DOM-Tutorial.unr.uz
   07b72486a682fa2560283ea28f7b236d15d32940 Maps/DOM-WolfsBay.unr
   7122a00b898bb24c114175e3b0d04886e4a03b20 Maps/EOL_Assault.unr
+  54d3249d7a920e8bb65d5a83d16e358213bac26c Maps/EOL_Assault.unr.uz
   acd610ebce30baa4d29c03ae33416394b65d8427 Maps/EOL_CTF.unr
+  e7478eb1ea07758f683b7dc631d7ab7eee7b15d5 Maps/EOL_CTF.unr.uz
   c74c1e6d182f5a275199a33eda821cf846ea360c Maps/EOL_Challenge.unr
+  7a169012b9cccbe0436ef8806ad9da0ae65cb4bb Maps/EOL_Challenge.unr.uz
   7b05ca3ab0092badf1d398498c35763eaa2d280e Maps/EOL_Deathmatch.unr
+  069f19df1709486f0500366c252ad3dd5b322670 Maps/EOL_Deathmatch.unr.uz
   7d7aadf534d098548526e9fc798265a41e3a91eb Maps/EOL_Domination.unr
+  bfb94a92420213369d6efcdf9b67180262c035d7 Maps/EOL_Domination.unr.uz
   fedbd17efa55c710310ff7d6b72b9e97e095e3a7 Maps/EOL_Statues.unr
+  443b195180cd26c0b629f012f89e41852303cccd Maps/EOL_Statues.unr.uz
+  9def381a30fb4337bee77f246091adfc4286e142 Maps/Entry.unr.uz?ut99
   3dacc37789e460485d0ec800a9e665f1e5de7c4c Maps/Entry.unr?ut99
   e1d4f512a6af39f421c0505d3b6f2ba2fa42b1a8 Maps/UT-Logo-Map.unr
+  c52c02f2ae5c019769bd45ca65621da184369ac9 Maps/UT-Logo-Map.unr.uz
+  2bc6f5ef59afdc01fd2f5e2d0688d875524bb9dc Maps/UTCredits.unr.uz?goty
   329e223ac17e8c79436d8d27d13809fd0afc2c1f Maps/UTCredits.unr?400
   488a6bd983d5799bf9700d619d0f9e4013e53fde Maps/UTCredits.unr?goty
+
   0d7486f2c6621696bc19773b7c8728dc5f0afdf5 Music/Botmca9.umx
   bf17a3552395fc8561032c73c84ab81d1b734f8a Music/Botpck10.umx
   e4180db8cc25ff1839f265e1d8040a78202e5688 Music/Cannon.umx
@@ -3796,35 +4052,70 @@ sha1sums: |
   55d394f95a2f1911a24c1c5b965616e52309bb7b OpenGL.ini.tar.gz?436Linux
   fd38880aef6f844362cea25a57a396f823decf67 README?436Linux
   2082536ef3752d3ec151d1c371a3f82eb74d625d README?436Linux-goty
+
   9071a99c8cd536f7005e5a1f2be8f6a1bada6bc1 Sounds/Activates.uax
   b0ba1f0b039d7dc9dbdaafab4ab022d38dc84162 Sounds/Addon1.uax
   c04feec8d75fe4bd7a422231779e25f5a1a016a2 Sounds/AmbAncient.uax
   e5a82e544d635b6609e73d0010913d2c08a93ff7 Sounds/AmbCity.uax
   dac845ee6fd628e223a2c36e66d866b145bb5444 Sounds/AmbModern.uax
   92315e2a3380c60eba087ef6a4b466e50b8014ad Sounds/AmbOutside.uax
+  2a72ace80f5ee4f0be777d6caae1e505d78e0b50 Sounds/Announcer.est_uax
+  2ae977b585e77a4c4cb9086a25add929af61765a Sounds/Announcer.frt_uax
+  caf323c8028e45389c6a75e730b4ee3c7de31e5e Sounds/Announcer.itt_uax
   18f3819a7a8150cf3c7ccf29a6b1c3184fb961f8 Sounds/Announcer.uax
+  b464c0d2faf873e6914b10407acf375c98947528 Sounds/BossVoice.est_uax
+  482c11cfd99a6b0627ca46e9db88ae5ce695a8a2 Sounds/BossVoice.frt_uax
+  2af3373a542c0de14dd3650b687a3a3e1644a187 Sounds/BossVoice.itt_uax
   3c60bd984483a6355813278970d1247d924b3bca Sounds/BossVoice.uax
   dc49d1387a90d763c11e3efa7e535e2ba8cc70ae Sounds/DDay.uax
   e60c41d5f5cf6b0b7ebdb0bf24185377dfa73316 Sounds/DMatch.uax
   567b14acc8be624f71fa790a5f613245ab312d72 Sounds/DoorsAnc.uax
   b39b5239d559454f4824bda26dd788e818c5e583 Sounds/DoorsMod.uax
   235dccf8d1798b9a9df0d3b6c05a78b67a6c7cf2 Sounds/Extro.uax
+  fdc9a2009a0152a7140ff7adf6dcaffdbed5b6fe Sounds/Female1Voice.est_uax
+  9cebe6abac233c4a7b1913b75660114697732cbe Sounds/Female1Voice.frt_uax
+  8de657ae5fa6f612956aaf338f15bbfc068d47c3 Sounds/Female1Voice.itt_uax
   14724d8a08d12c2675e420e2525bcb43f17e08b8 Sounds/Female1Voice.uax
+  0b00447a75cde600cc78e06710ff576e1770d8e6 Sounds/Female2Voice.est_uax
+  d7de75cb2ff0c8439ded9ea7d5233a1398fc1730 Sounds/Female2Voice.frt_uax
+  ed9ad78bce5a1caa57d07e19ac62fb6f3be99840 Sounds/Female2Voice.itt_uax
   872b9f7988067908a736b46ab0c1eb349cc015c0 Sounds/Female2Voice.uax
   2752402bcf961eb2c97cd66bf6f6a96d08e88cd6 Sounds/FemaleSounds.uax
   1437d44dd85b7f96663368ff94903dc4f65b31ed Sounds/LadderSounds.uax
+  a7db19f6ca185fa5ed673fb8b67fce5ab65e666c Sounds/Male1Voice.est_uax
+  72275a66c6a838cf6567d7e360c7256ab70ec3bd Sounds/Male1Voice.frt_uax
+  530d919f829304fa1e7ec4923550d222d8fc8893 Sounds/Male1Voice.itt_uax
   0a30125ecbe80dfc5ba0d284cb4003d7a2f95132 Sounds/Male1Voice.uax
+  a0f89548728402ae256d2642e097bca9b0460a36 Sounds/Male2Voice.est_uax
+  c546a788b786007ca650189412e8a9f82cb01129 Sounds/Male2Voice.frt_uax
+  26b3f61c083927647e2bb491c41c435ac64b9f49 Sounds/Male2Voice.itt_uax
   05de52a37c211ba54b18ee892c36abb867fdb0f9 Sounds/Male2Voice.uax
   c63c22ba87372686aeb5ffe57e50c1d1c1c4fcb2 Sounds/MaleSounds.uax
+  4575d0c1ab18e1b03448e884fa224830ede9c3bb Sounds/OpeningWave.est_uax
   1dbd066e18118d311ee878a81bce75b41cabe960 Sounds/Pan1.uax
+  7566c7fc7e2dc7f87db7ed073260b438eb171e01 Sounds/TutVoiceAS.est_uax
+  543c4cd9835116fde06fb320d080529340c04c8d Sounds/TutVoiceAS.frt_uax
+  d59fca4836ba900d86d9458294e0aecc29c49b27 Sounds/TutVoiceAS.itt_uax
   40e1decb91415cc7cf553b0ebf785a35ad6b4301 Sounds/TutVoiceAS.uax
+  240b99f08cb19e37f34e3c847ac20861a63b6c86 Sounds/TutVoiceCTF.est_uax
+  fe03a9f6ca73448895c7ef6944bdc0da463e5fed Sounds/TutVoiceCTF.frt_uax
+  0e4f943b50adb7d2ce73d0857753e5bac7b4803c Sounds/TutVoiceCTF.itt_uax
   da4013c022acbd40f6554655ba9fb33b0160282a Sounds/TutVoiceCTF.uax
+  a4a0c525cf6018ec42a59fc53afdf040b8862c91 Sounds/TutVoiceDM.est_uax
+  2fa74a92463759a6531771d9c7346a0e0b3d92e3 Sounds/TutVoiceDM.frt_uax
+  e464ce8a718961e9595475c2e1cafe7762ead039 Sounds/TutVoiceDM.itt_uax
   0810b0775774e8d4eb659d7a79d1f0cdbb295fe7 Sounds/TutVoiceDM.uax
+  2ab7a161a5ff2579fe6b69fe9a3523b155c81a65 Sounds/TutVoiceDOM.est_uax
+  3cded4f4be78d42198b44c0dbb3e01a0348986a2 Sounds/TutVoiceDOM.frt_uax
+  2441150c3742429aa0356f96a3b89697e197e74f Sounds/TutVoiceDOM.itt_uax
   d254912a655d4f148ed362928fd76509a58d51e4 Sounds/TutVoiceDOM.uax
   c8dc01797802f265bcc625c074f7020b20e5e2e3 Sounds/VRikers.uax
   8e88d237de5ff3a297a55d53a6846d462094e647 Sounds/noxxsnd.uax
+  a4e79cb6265be56106b515a5be53b23bf778c495 Sounds/openingwave.frt_uax
+  4fc906abe38d7ccaf45384f9e946ecd31259db01 Sounds/openingwave.itt_uax
   712cd4697f82e8aa732214781942927dba8b3d11 Sounds/openingwave.uax
   5a0e114b303e7cb4b865b09e86d0a7500ea5128a Sounds/rain.uax
+
   #23b3559a66480fc2ea1cbd76e7c14391c1cdf690  System/ALAudio.int
   #34b2978c1e8e070e43afcd093abeb8ae14cd897f System/ALAudio.so?436
   #36de4860e2f9474bfc5b921c4e2e1d68762d5700 System/ALAudio.so?469b
@@ -6014,6 +6305,7 @@ sha1sums: |
   213ea494a53f7b25c6f0bb3db4e7b66d6c25cb7e UTInoxxPack.zip
   b41da146dd67d7f60f1c8b52ed829c84b99207d2 UTPGPatch451.tar.bz2
   7bbb5b7ed9bc0cd253ac29dae14c970f7bcfca55 UTPGPatch451b.zip
+  3f13d8a88620324f1cbf0a33029fc1d76c912821 UT_GOTY_CD1.iso
   c2e3fc77ad455da8a20bcc9e5adfc7117f14cbde UTbasePatch436nodelta.exe
   #ccc1b938afc8774d6d085d665dd5fca56f4bb07c Web/current.uhtm
   #fae9527780272d6a6d8ee4fea38bb017dfa5e3e7 Web/current.uhtm?469b
@@ -6305,107 +6597,193 @@ sha256sums: |
   b042b59912603f2e9ec5775ab8d70e6f9a97022773bc4baca1efcc69aaddc95f Help/ReleaseNotes.htm?451
   #b6ace51d9072cadbdd5505850557a677d4768b0795aa256d8abc6438b4a44ecf Help/ReleaseNotes.htm?451Windows
   f420bd47662dd86b26843b795dec6d2222be308267d75187b9801f1be144c743 Help/ReleaseNotes.htm?469
+  31a8030d3679e324692112fdfa54cfaeffd9c5cedeef7bca28e4d1869f4e9b12 Help/Splash0.bmp
+  e89ca81dec572d91e603aa8a3226a154a15732060e8e27da51ceaa1085fc8bef Help/Splash1.bmp
+  07844e2d38a6e1d277a9d319029753dd4b703a429089332e867be0c3872b0ab1 Help/Splash2.bmp
+  a1d71f41b8c371f16da0db19bc69ab727c2629648e7d5f637b1cab7b106369af Help/Splash3.bmp
+  9780330e293e5d4d0c9b012f5ce4597364f4db71a957f2a85567501aa68c96fa Help/Splash4.bmp
   75884bd995591efe3e8ef5fd66943642418005b14f37231f78497828c5f1e652 Help/Unreal.ico
   ab1acfbb88b25ef3c866f0875ed6ab7fdbda3252af0eb996e3c7cbaaedebf5a1 Help/UnrealEd.ico
   074a964d1b0b58c92124cb3991384e2a212c64062a586480415de61c1db973b1 Help/UnrealTournamentLogo.bmp
   33b9b7a90361328472b5c6a3f10496e52a6ea60750f228afa85015e66d81e0d4 Help/UnrealTournamentSetupLogo.bmp
   638b8409c6a5cccdebbcfeabc0eddcd59490460f2287368f9eb90f3d132ec7a5 Help/demutators-readme.txt
   e7da892c6fb73f81457d8c21cc784e9cda136f63c6a296615a09c133d411b7d8 Maps/AS-Frigate.unr
+  ce9680066150bea4e18c70c5a17b73f83017ab61c2da9d5e85e59d16052533aa Maps/AS-Frigate.unr.uz
   3ad2d93b82afc649bedcf5888afae755850a55038d828351301810ddfe24e112 Maps/AS-Guardia.unr
+  2c58fa8a9ae732a527a4a5b277eccfbd3b7c5359a63a91dfb695d82d6cbce4c9 Maps/AS-Guardia.unr.uz
   37ce4c3e46eef4f56f73e12ab0e7f9e8b24eb81905a1d762cc4bc15aef338a9b Maps/AS-HiSpeed.unr
+  ca30998ade29612a99ce1cf76b34e3416d93e891102637e1e98df84071401c8a Maps/AS-HiSpeed.unr.uz
   e3dfd94c9402defcfbff620175ec5395913a1a260596865cbebd6033db1b7cf0 Maps/AS-Mazon.unr
+  e8b8a8ae1c6077daebc790f12574c7b08a2453bec44f7ed6882a16f851d24a3a Maps/AS-Mazon.unr.uz
   757e3f93c44527924cafe361a5f9ceda40e9a99a7aba09b24ad59c6109578f06 Maps/AS-OceanFloor.unr
+  461a0b4a22be9ee91df5876fc34150ad6666971ca0fa548016607ceb27bd679d Maps/AS-OceanFloor.unr.uz
   930bf30c4350ca1f71edbb6006ffc339935f942a16cd247ae315357c00fdc239 Maps/AS-Overlord.unr
+  fec598809994e1e222ab0953301153f56469a11d84175b3628cc401b59b486ef Maps/AS-Overlord.unr.uz
   8a99b6f89a75a5ad05c6c64168b8cb51cb1c9d0e21b48f3f589a0165bd0dbd6d Maps/AS-Rook.unr
+  6ad26b3a046974aaf18ea1a2e08a5720a9a7bf8183ba7578b3525eeaf3755b36 Maps/AS-Rook.unr.uz
   37a892847075feae65eac92d6a4f9eb7b49bc18d6b981b12cea019ec4b00bf4e Maps/AS-Tutorial.unr
+  54dd9f89eb30f3406f9362ee0c32732ac0ed7a63f0a2a80402cb75912dd6697c Maps/AS-Tutorial.unr.uz
   c578b45a393d62ce69b9293d0be6ad9e21b6a85a72d1b7735200666cd20c7d04 Maps/CTF-Beatitude.unr
   830f43fe5a2275fb28d87be2cb2f8b553d24f2eebcb82e04c4fa980bbce5d5f4 Maps/CTF-Command.unr
+  8279841216fa048bbcd1598e8d143bf786d5e4048e79996f535fb8753254eee5 Maps/CTF-Command.unr.uz
   02a3c85bb3ba2aa36633acb4a9323ca209c04f06d6ae22c70a0f4d3869f9f1ca Maps/CTF-Coret.unr
+  8b9dd23e3688ab79836ef699de505abb92f3028ac26b411efb0617786092511d Maps/CTF-Coret.unr.uz
   1ffc4596d067f6068df6a8371e2a41b9500f08bc49e2d72970811d1c81f27f9b Maps/CTF-Cybrosis][.unr
+  3883a3a3c1ab0fdaa06856d5cd0f8b4d9b869e462ff2fa48f3ba405d2f98cfe1 Maps/CTF-Cybrosis][.unr.uz
   b7574d822b69490173a00d887765ece223b6b6e4c172b43ab4534d8a49477e5d Maps/CTF-Darji16.unr
+  e50ec4ea93b531c6644fc3fab55bfeab4c7b4b90fdddf710ce4af757d1991e69 Maps/CTF-Darji16.unr.uz
   555798514c0f726ae79746a276ff51b330f745bad79a53ae9a874930e02594be Maps/CTF-Dreary.unr
+  a8e71f74610ecf31b4c77952cdc7f8bbfb2b24af07cebfeb29a99bd469099435 Maps/CTF-Dreary.unr.uz
   914e5b22d59d043a6651769c6588e8696ea5cc59d2a40c09062e165350f9a4ab Maps/CTF-EpicBoy.unr
   96a6b3851effad8d83b1f18e0cf404da13f326675819c345838f2469064712fc Maps/CTF-EternalCave.unr
+  ace03bb3d3940459b58dcba34750d96fd666a638d8bf6711216416d6159f2ff8 Maps/CTF-EternalCave.unr.uz
   b80bcafcfa0f7c8c9ddf9c9a46be591a2972769b686155aff6d85663ee2e1f4d Maps/CTF-Face-SE.unr
   24924ae6499156f986d3a2c4c7e4cb1b473cb1b7856984f818652ecbf1f3eaf5 Maps/CTF-Face.unr
+  1b950523304d57476ade3d9c9a4e4e7cdde0eabd0d71faf664a13c8791bec63a Maps/CTF-Face.unr.uz
   0e0c5e086c4725e3abe80f2c974ec76e3f69ae145ab594bb937f4a531a367b32 Maps/CTF-Face][.unr
+  76407fe0c45dfa2f2468b313cc06354e3459005fe1a0097891777a6dfeb27332 Maps/CTF-Face][.unr.uz
   faa5705bed99809615a328100f65204e9360990619d1f17131869e054ad62f4d Maps/CTF-Gauntlet.unr
+  84dd994e1346e395e5946763aeab6d6d9612aa6ff2014cb4280bdf2d181eb86f Maps/CTF-Gauntlet.unr.uz
   d312b601cf31b66048c5d2ddc1ee006a5efc9f017f4ec6662beab3e3aaf789d5 Maps/CTF-HallOfGiants.unr
+  cf60a14b6b875d4e786c6f625f8adf91d97aaef86210a21088020a01ff8e4b0f Maps/CTF-High.unr.uz?goty
   54a0fe0c4ad020b1a273c4f6e8c6e553f7d5f4840222f4ef4410806191138654 Maps/CTF-High.unr?bp3
   957b8fff62c8566e3fdd43c35e3f39e592732a2d8d0bddfc9eaf12b12b90ef57 Maps/CTF-High.unr?goty
   ce337c801e94b5a548bb7d53742b69755f9f45779636cbbaa460448ccf06ba00 Maps/CTF-Hydro16.unr
+  ff46a1568c7e6394b9fce2bec5a0a2c8fd77a8808317bc964ecf933cc1e7d86b Maps/CTF-Hydro16.unr.uz
   f915bd6bef49facf234f6a736cc1db61e1730f121c3a5f6076f4a4e9135ca08c Maps/CTF-Kosov.unr
+  f028dea0fe1aaa59317f503aad361487e3235a799dbc0b5f503bdd34a390872a Maps/CTF-Kosov.unr.uz
   4eb0c71bd06b7dc4ef856d33348edda213e0366b6b35b0b50ba155c5ec33268a Maps/CTF-LavaGiant.unr
+  f0c26b7133b3a7aec5092a42dbc3a9ea3bc9ef645bb5aa87f5b9ae979eec5781 Maps/CTF-LavaGiant.unr.uz
   55af8429f610c37d8187f1abc06b11d0b52016d46a4cec547b1c74acbade562c Maps/CTF-Niven.unr
+  309f0851483bd53c049dba85ffd98b98aa03fb5e973717e86a10d13c3e635324 Maps/CTF-Niven.unr.uz
   03e11a2dc782f0f4d8d0e34a65b8cb3ac2074160f13f68fb43755027912cadf1 Maps/CTF-November.unr
+  84635e2825c9096af101cf0404644a6080fceda9be251df218c4eb0f02162a72 Maps/CTF-November.unr.uz
   0db6f09477a42ae43ad328c0713f2ffa829c577d786a8a25565dc274d8d6d86e Maps/CTF-Noxion16.unr
+  b4b7561a2aebf7e0ede452cb41fad91d18f193ec4e41f2bb5dff5c7f14b06532 Maps/CTF-Noxion16.unr.uz
   65f449713fcfc88bd6d213b541d34aa7169afdde737c5463e8db9e4d94c1199e Maps/CTF-Nucleus.unr
+  37d2b9f688e8909a7cee5f675faaba3074385842220c4d21d17a26d296109a51 Maps/CTF-Nucleus.unr.uz
   051939accb4ed91946b1ac2ceade3d7e8acc6602b2c7a16b6311351976ac15ac Maps/CTF-Orbital.unr
   881509e72cf2f17b304218bba6a489fb3e35b7be78a4e14bb1427bbb0011d2d8 Maps/CTF-Ratchet.unr
   7a30889aae9f0cf4c4f2bfb3f4db9e16035e6e587ac3844927e0f3cae2691d18 Maps/CTF-Tutorial.unr
+  b269967fedd5686ddcbdfd430ab4f5e6c55bf7310ebd2622c5f2deb32e790c4c Maps/CTF-Tutorial.unr.uz
+  5ddb1fc9218117143a670f7e94b81b0c9e2af3201a3ee4fcddacc65db1b5dba5 Maps/CityIntro.unr.uz?goty
   ffc31e3f3bfb70250957cde8040dc54072e69341dd1c03d4a9644faf817beae9 Maps/CityIntro.unr?400
   086bfc3bc21e358b24c21bf4291f1107e5770f6c7d7e6de2ed2615892a02b2df Maps/CityIntro.unr?goty
   d2043be7afd0b9654f8727484e24fadea460b1c72016613b9bb8dad9822c91d2 Maps/DM-Agony.unr
+  6a27f8ac985d5cf2c83e06be8212e0b7b6e8f60a89c4e549be7227ce9378bc19 Maps/DM-Agony.unr.uz
   afb104768d891884b3115218d8ec7dec544a55924c81b5dac0217801f3a7572e Maps/DM-ArcaneTemple.unr
+  2c15355fd82b62b084424ee70aec0ef3b0b63eac6734c2e6cfe5ffed5617b9b5 Maps/DM-ArcaneTemple.unr.uz
   60a91fd6e62ca661df7c477f6a89041ac1444fedd394cdd2210108056998a0c0 Maps/DM-Barricade.unr
+  a097e603da718f2f9813a63cb7122aa09d81477c7a5e95aa394a9c576150fba0 Maps/DM-Barricade.unr.uz
   b604f35a803aa096134aba7a9f43a2bb710def05eada648dadcb2656ca1f580a Maps/DM-Bishop.unr
   bd6123a94e0094324633fd1c0c543ae687ffebdd9d54ff28d0bc5696625c5002 Maps/DM-Closer.unr
   fb516a286318cdeab17cca6dfdf3cb8f38565b0be3806debf9e06574078e2f0f Maps/DM-Codex.unr
+  8d972b44db16ef86dba70643f3c5c401042ff5eaa1de1ca254bf615410122e69 Maps/DM-Codex.unr.uz
   81f7f4cc3714d25ad0a93946f8ae30e1104e84be9ffb4c7ad03c30ede70f94b8 Maps/DM-Conveyor.unr
+  6a1261af741b2d0fad26530b90d5a935c18f89678a96e03291ff24a27f95e423 Maps/DM-Conveyor.unr.uz
   43bb63fbb988379adaa9ad20c208d9c6006633b1f8223a6f86f347ef87febca5 Maps/DM-Crane.unr
+  6c28a5e0342ce258bb69b870cd38efec556d4f5ed5772de0c7a55654a250115f Maps/DM-Crane.unr.uz
   f6bfdcfd469d7f2066b23493c3a9019c831c44acdbb96e9fd2e919a7ea9762f0 Maps/DM-Curse][.unr
+  94f47ce4cb361a44a016791441cbad97cf8b1e01768f8ae8e61bb3b4504eb21b Maps/DM-Curse][.unr.uz
   7f52a256dfd284b8d84cad4242d4c25037bbc0f90a58024fd973c4246d3f590a Maps/DM-Cybrosis][.unr
+  bd656fa69bec744a664a4f5d45673ec8abd1c146fffa2cdc780fe6766190004a Maps/DM-Cybrosis][.unr.uz
   a8d2060c3bc333786fc4910f89fec77a12c11f1fc0cb8396f7f52afcbcce02f9 Maps/DM-Deck16][.unr
+  bcffdd2cd6516b4b2dcc2d7fd87345a7804b59348a4ac22c3931c6fa65138327 Maps/DM-Deck16][.unr.uz
   5299e06e018d9c485dd681be235c2fcf59cbadef79089a3ea32f7bfe73103dc3 Maps/DM-Fetid.unr
+  f4e635128f6d253d2c5c17360e79986a33738fe7d2de0728aa11b7237a8e9756 Maps/DM-Fetid.unr.uz
   dd92310198ff54a2ad131647e83461b5fc3df6b6a44ebc0bac5737121ca95fa5 Maps/DM-Fractal.unr
+  3bcf0e5878293900ff2bd7cb7015db70168fe4cb4d4c8ce428f15adf50bba9cd Maps/DM-Fractal.unr.uz
   768ea9cc323d82a09fc62d5b2d57811cdf626214ce3364c735d558dbad43d802 Maps/DM-Gothic.unr
+  921afea632b1afbb062e6056c03a514e0fd0a0108768fdb5a7464b926cf9b8bc Maps/DM-Gothic.unr.uz
   e110d32aa612b108d5032b7072ed5dfd939c11b95828161e7a489bcf5e7e7698 Maps/DM-Grinder.unr
+  eadc707b9a751b4fb9a48470197f1d99641012240fc00374bebd94a37e95cee0 Maps/DM-Grinder.unr.uz
   7a252182a4bce5b947e607c05ae8a391b8338b1ce4f1534b23b96a4a9762887d Maps/DM-Grit-TOURNEY.unr
   e261cfba9ed306ae6f33983e1c110bfb1c467a8bc8e8146c058d86fc31b81138 Maps/DM-HealPod][.unr
+  188709c957a29e6963e15b8bdaad325a28702250d30cf3afd574a6cc741eec9a Maps/DM-HealPod][.unr.uz
   cace1886b7197607d61cda474882006490e6f0d99455a23d17860c2230fef25d Maps/DM-HyperBlast.unr
+  47f5a6b0a32796d14853af785a21552d1d237af0d43ebccf70ed0f04386e4da3 Maps/DM-HyperBlast.unr.uz
   897ee0f0f9e4b170f83ebba7614f6d1db2189500d430071006f763d0edeaa16f Maps/DM-KGalleon.unr
+  3d88a9883304c1515e0ea3f971f873c181eb4eb7d62cc51f454317eb3e7731ba Maps/DM-KGalleon.unr.uz
   04fe0f3f0bf2fb1adf849e7c15ba7c42738240bcf03192a9605772424606f0e9 Maps/DM-Liandri.unr
+  e56b8a2fde9a97313a2efb4aa90b13a7d38295d9e7bdf82b0ed2ded0770b40db Maps/DM-Liandri.unr.uz
   f6ef7366eb8ed826a7e66796e7991b86e28284d1a8d06ff3a927585bdb6c9062 Maps/DM-Malevolence.unr
+  33d787a7ad13424869dc6cf945fd6c885073b02839603e71568e60988d26a4cd Maps/DM-Malevolence.unr.uz
   9d6729a18afbbde7e5e844f92163eae44701a4cb05de6e2ddc255fbd26d73f57 Maps/DM-Mojo][.unr
+  b2af0d6434ea0db734d2e0076766c549490d25af0c74a09e2f38282465741665 Maps/DM-Mojo][.unr.uz
   35d00e59c25d139882c706193fdc62984d5a4aaa20c9c4fa4a3215b9e91df443 Maps/DM-Morbias][.unr
+  f088f41e3f0346ef10c9dea1e378e8632aa7485782279a3ccb6a2577a933ab81 Maps/DM-Morbias][.unr.uz
   23a151ae6fb4a6efc2d1d1eab931d8a8f1ebaf8329b5a87408f013faa94ba096 Maps/DM-Morpheus.unr
+  da4e9c4d0df87839e921313674dccb9eb5ec49b35d233e3adfba39320ab24a7e Maps/DM-Morpheus.unr.uz
   d28969118beec6c481a9c48e13bb8cff3156ca239b8dc808ed2f5a0a1a644544 Maps/DM-Oblivion.unr
+  30d745702300beb4012e1abc3a8207a27d338a0a9980b4cd75aa57ec78b1487b Maps/DM-Oblivion.unr.uz
   6a0a8b13de4eefc8c2a68e0bd927b9a78598567be648efc6e3d4e440c2b64a29 Maps/DM-Peak.unr
+  aa9b59f121bd7344c2df2674579d8e84ed8a9f1eb7ad15cbdad5c447ff997374 Maps/DM-Peak.unr.uz
   8d9a37536e1578e47a7fcdb0ce6c3b8aeca2078ae72c3c3bb55bd2477bf40245 Maps/DM-Phobos.unr
+  16a8400200b4f9fd7559915f9b58f51f242926e20792071dee8f2bd0286dad4b Maps/DM-Phobos.unr.uz
   f51d3c5e045a44c3f5ecc06d5803108771985adebc930e0fce1b47a15385cca7 Maps/DM-Pressure.unr
+  3104ead3e0e9b0de3159e81224ce6e6d0805f6ab3f81b24762755b6c823a3843 Maps/DM-Pressure.unr.uz
   c687266b234da4bb8e27818c4d3d60f98ecaf0a0977c4864e16be08e4589a539 Maps/DM-Pyramid.unr
+  b1ddaa8fb6225db1e37433bc370a003e0441e4dd2f0503b4ef54364d05171281 Maps/DM-Pyramid.unr.uz
   24342b8cb015098a9bc6d6bce65aafdddef4a15b23cb155013b8904692aa0977 Maps/DM-Shrapnel][.unr
+  1f5105ad5bf9d453f2c760b156713cdce54e17bc9e3e02c42ec624c0613a23ed Maps/DM-Shrapnel][.unr.uz
   df5475babdaa1778c7e069070b086b6ffc5b4bf9b120d2a693f4b5f4cbf5da08 Maps/DM-SpaceNoxx.unr
+  fa4cc597e60c741009ddd3a357d6fc4970e76ca1a6bd05ac9f59e68d558f6e81 Maps/DM-SpaceNoxx.unr.uz
   5a732f516191daf286350ea96678bb50abf0a684620c45b8fdf51867c4073cb8 Maps/DM-Stalwart.unr
+  b7de5942ffef2ec411defd989d3f7a5335f27d98f67ac9963b7590642d1ecfe5 Maps/DM-Stalwart.unr.uz
   f8733aada6c6f9c6c02f52e61ec9927ed17e1e04a8b4ba121d9b0334e5a40c07 Maps/DM-StalwartXL.unr
+  40d85e596a32fe9badd2eb177a6b0f496a409cba76263b1d38826087063aa394 Maps/DM-StalwartXL.unr.uz
   083cfe010abaa856ef36be971bddabd34c3b36a57355a295fd04250a978e656b Maps/DM-Tempest.unr
+  a7c05c4d0d47d94e79c96ee10186f3a41478aacfbda3732ab352804b035b07f5 Maps/DM-Tempest.unr.uz
   681fecf7466ccd135ff7c3e544feb45a9798d045423f3954b6484ac441705c26 Maps/DM-Turbine.unr
+  339c3f9daeab4e954aec1d5933e93a1726cb022cc5ec49e4f010fb3b12386f14 Maps/DM-Turbine.unr.uz
   65e6ba48a2360092abcfeb9d6dc0d20c31388e16e2276b8bdee38e6d4451f864 Maps/DM-Tutorial.unr
+  fb56ff6fb0c0a040058f5e53920288bcca4397f26e187288f3c91c2c50f459b6 Maps/DM-Tutorial.unr.uz
   1178c5c91ab023ba593841b39a5f740ef38e637ce445c01235697c290bac4a20 Maps/DM-Viridian-TOURNEY.unr
   238f87d13fb54f9ae8411c95b521676eb35e1ab096f8c8b3b6488184f2ba3442 Maps/DM-Zeto.unr
+  51ab775af889527138a2be2d5ac1ab975762ae795642d0040718f8a7e1ab342b Maps/DM-Zeto.unr.uz
   108d8013b27d8c55b62fa35c82e75a3cb2be9497cd93e72d1a856da34a248277 Maps/DOM-Bullet.unr
   f241998fb5fa052170d947bf3889ad7f38f33688ccc643b41093886753c5ed4d Maps/DOM-Cidom.unr
   48a54d212fd45b7f540e7335663c613fca5e1cce5e05ae33031f2f2b157b98ea Maps/DOM-Cinder.unr
+  0cd12be6052489f5671afdb838cbeff31b0834e130b775a2438a3ae9901b9aa3 Maps/DOM-Cinder.unr.uz
   ef2c781a77496a254928647edd63a70e07cc20a499a4829c2085d0a3a3b32824 Maps/DOM-Condemned.unr
+  6e8e93eb29c061b8514b4d2a471a7c29d4f30c2e7411ff637f864a29758b258d Maps/DOM-Condemned.unr.uz
   99615b147ab9ed8fdd8d63a3613554bb6e96078fdbf23dda1ef300b113efcf80 Maps/DOM-Cryptic.unr
+  91f40bc3f5f1e7987086a6e44ef2319f5b8bef4b8a2b4e5199c410713c3d2951 Maps/DOM-Cryptic.unr.uz
   e89a5e4271307fa30d58e2b6a07f2ec9d14c034fd6cb80cc9091502eeb4d683a Maps/DOM-Gearbolt.unr
+  700c3e76b2c90de00951c3210926d84a30ad4ba37c87483b050fa18d817559c5 Maps/DOM-Gearbolt.unr.uz
   f94465e3e3964afc2a526956b9a9af082c994a57207c80038544330667e323d3 Maps/DOM-Ghardhen.unr
+  f59eb3094c72e04adbddbf06e19f0f8ccd7c425952a0211d94ec8a73159953f6 Maps/DOM-Ghardhen.unr.uz
   6723e0b28af3fec69361910673b95a285ef1a62fa3033e219b708b31216b0b33 Maps/DOM-Lament.unr
+  d30630158fdef3d34909f677d6f3d2df1088d943da219bf407469652f8cc2cd2 Maps/DOM-Lament.unr.uz
   21c6b1a92f85ea103fd96cf6b0ee123a087aa434d35e941b67597d9989e62eef Maps/DOM-Lament][.unr
   550634baf2c7fcb8ed3e3dbd06a04616255b6116e97bbe8b565807ab6324be15 Maps/DOM-Leadworks.unr
+  41392074e27eed9565e2575c783e012b30df2ff8307054c885ab0d522983dece Maps/DOM-Leadworks.unr.uz
   594054990167da5b76fe5e08f3806803c3f141554281a95c98f221d03ce7e648 Maps/DOM-MetalDream.unr
+  ec8933b497f0063394433de21bdd2d8158985f4d117ca049cf7f76322fefaeea Maps/DOM-MetalDream.unr.uz
   229190d4aee5a9c7e68bbd2abec868008da14f7c6c9d7e15e75ec0f594f5cd16 Maps/DOM-Olden.unr
+  b9d83d824d585f985844bff260e1adaf2cf420bedacaf41ccc07f2b25e4d3816 Maps/DOM-Olden.unr.uz
   1d23e140a0b0da302b68a216cba4b51824aa4b82ac959f61b64983d3758bb98e Maps/DOM-Sesmar.unr
+  aae5541abe22e7aecab1cac9cf3b119690ff83db4133f0ef95b7e141e1bea38c Maps/DOM-Sesmar.unr.uz
   1a77ad6fbb67f0e7c21615b59c2ec471835d7e216fe4d8015eb01cfd8b16e8d6 Maps/DOM-Tutorial.unr
+  d6ccb767341afb313958ba9f836fa7f6ec9314c14e83defece71eca271aab32f Maps/DOM-Tutorial.unr.uz
   881bc6a7d1f3649ff41108b0b6a8b0faf71b73c37398fd76d5f09d1cd174dc34 Maps/DOM-WolfsBay.unr
   7f5caeb7d3ef0557e72919b5bef74e62b6e1caa8163b569826efe917e9a3e951 Maps/EOL_Assault.unr
+  1d1832ee79de0f8b55a2e9f1fcd4f7d402e83d3e16d88f3619161305911d144f Maps/EOL_Assault.unr.uz
   06df528cfe8c9f7a3d24edc907d143bea7deb0f9f96077333f9492cf238f404c Maps/EOL_CTF.unr
+  95eb0ceb1eb105533ed72933a6bde6e0a4d2e669a5d48e308d7937d9f639c7de Maps/EOL_CTF.unr.uz
   c3f352d6529d801a2c6666d237b2eec2dd92c3dfc550e97b88644fa9de087ad6 Maps/EOL_Challenge.unr
+  500fcb7e807ca88e5e77b137700d89a2265d3a8709a848c8382bdfbe89b587f2 Maps/EOL_Challenge.unr.uz
   00ccad208ad728bf5e290bbfe0a8dac4f02dae79995ef907e3d23a8cb1f2926c Maps/EOL_Deathmatch.unr
+  19272dfb6daa6fc32d17857929d3c11804be9f0b0c31a5ae3906572b13d43387 Maps/EOL_Deathmatch.unr.uz
   bb3a73599f6c8e59df145874b9e113957bcb146a94f0166ab84c7a41bca2a1f8 Maps/EOL_Domination.unr
+  1938c42f53871f073d07f74c2d53eb6c16a3cd88c6a456a44a7185e07dc474ed Maps/EOL_Domination.unr.uz
   7293c4f8d05b940142753056ef08441e822440636a6e077a44e2a3fd0a09927e Maps/EOL_Statues.unr
+  b1568ce4b10094242343b8685d5108b2ab0d3943ac8c198c85967dc1cf17a73b Maps/EOL_Statues.unr.uz
+  394c801e4d88e7871f1721d3528a804dcac80005ef77d98433ebf655e2d04786 Maps/Entry.unr.uz?ut99
   4bd31b4af4195d257d4b100026c12c7ad511b000f3bc8653e4a34a30fbbf689c Maps/Entry.unr?ut99
   36b17abc5e3d1f0b246c870ec780436585817e1353da25bd0f6570e345d22e82 Maps/UT-Logo-Map.unr
+  d97a2f7a6cdac19d6235a3a32380bb698150c2dcb4764161ecaa934c0fcc98e3 Maps/UT-Logo-Map.unr.uz
+  212fbcbd2f6e49ce87aed92c0cbc5f6ddd4e65be4de60007712c71b6a509e4f1 Maps/UTCredits.unr.uz?goty
   6a38c6d982c80aee8c43b5060281da648efce7c446ec439ee58820b8a1ce2445 Maps/UTCredits.unr?400
   049b09b7c1830fd91bdd48cab7a3c71411b69d04d9218b4eeb6dda3eadefe2d4 Maps/UTCredits.unr?goty
   e86ab8d157592fe9ffc178f2c4a5ae879606c8854685022e19ac1b6ee6373e2d Music/Botmca9.umx
@@ -6445,35 +6823,70 @@ sha256sums: |
   4f8a7ef9b756beaada7c7ae18d3c6195b90468ed3a243cac741104901755effe OpenGL.ini.tar.gz?436Linux
   47212d1a101760abc59cd8ab26a576117787e0f6c38262f62312e8d9bd0d803b README?436Linux
   020fa29aa79ce68c048a3ab22e1b1e92a1eb9f60b36b345a610925a519727def README?436Linux-goty
+
   cd4b55d4b15337bcad84049969826d1a299c698fe03f911060208bb6d3dac25d Sounds/Activates.uax
   d65a98786913315cfbd154bd7d1280d29a1bbfea2ed7cf5f7ce6a27a8d5326cf Sounds/Addon1.uax
   02d814dab708854ad72d27f5e52df5df6c8094a00102fee69511c4a363f974e5 Sounds/AmbAncient.uax
   200f2cf9fc8e2369d461e786d1f11206f32e156dd438cb8ad17ea9d24b75931b Sounds/AmbCity.uax
   41f0f269dc9c53695cf721a668a8b2aa0344204cfd95db47ffbed2b99fa3ff08 Sounds/AmbModern.uax
   691c3a23836e239d94f6d6c438ab311066b76b46f7de4bac0b36d411e28cb653 Sounds/AmbOutside.uax
+  640f5b07c1ef126587fb887cb4733efa7ed4e890ac6db746c32ac2d90c66a977 Sounds/Announcer.est_uax
+  d97537db4042efd78daf42652d7e8ca86d92c1ad05eb3b0b93a9bcf609079967 Sounds/Announcer.frt_uax
+  7a81c7e26a4329aa7931407140dc4d6e3cc33b0cba1ebc3e47c0211b9f3747bb Sounds/Announcer.itt_uax
   62f66e0a594362e1037ebabdf3969aefbf094bd99d8a50bd77ea2cae4599dc58 Sounds/Announcer.uax
+  249c3c5f150eb9fee6b403c201038a1e84064ab2a16b049bf1ebb07c3f60883c Sounds/BossVoice.est_uax
+  47275492d79bc598c25eb296cd25da3e14fddc14992c210edcc3bad626066bc7 Sounds/BossVoice.frt_uax
+  e9955f3fad897e1304c630047a079d313fff4e52b174c1cda79104ac5bb57578 Sounds/BossVoice.itt_uax
   f89f692a6124fdd84aab3938b4e2dd363c40318ae5a9a0d6612bb8e3977e89f5 Sounds/BossVoice.uax
   738bc3a0ff86aa8b13224d45f0b570686386ed45822d8f78e863fa8e85f143fd Sounds/DDay.uax
   e0e5ef3ceeaf169f790fb696ce49dcfc97df5b17d9de0e2b67f8108878186c3b Sounds/DMatch.uax
   73c459649cf167008f3e5096dc8d185af4e99de797c8e320c87f081fcb10c742 Sounds/DoorsAnc.uax
   4cb08ed49d3ff8ef156de83e9dde3626488543e58cb3697b301bca178f13848f Sounds/DoorsMod.uax
   dd6718f622cd6275efc682b65fa88a5da67e8d6fd2cb5d8a5cbf1e57d903f75e Sounds/Extro.uax
+  23d4c499b0923bd0201b9853e69f2a0ca5c9126081cbca9ff3fcadb3b3450617 Sounds/Female1Voice.est_uax
+  147f5d48eb1331ae7412ea08078bc282b687ea6efff0f8394226a288f1d1063f Sounds/Female1Voice.frt_uax
+  61abc11d27181477d9a764ed8f38d035c03ddb34390a8b8f21334f03c39da743 Sounds/Female1Voice.itt_uax
   4940ebe2fedef45f5cd09bfec2daad2a3a875ab17787ed566116e582b84acbb1 Sounds/Female1Voice.uax
+  cfca843995867d4b0189f1e86995ce0fddf3d575aab260f57a22241da298e69e Sounds/Female2Voice.est_uax
+  680b94eab71826a1d9ae4cba644b68b15eaa9f8ed1e5838bb49a4ccead5e3c0d Sounds/Female2Voice.frt_uax
+  8943638cc542f2eb43a97cb286db760d280468d430934a95de5cc0f598d3e39e Sounds/Female2Voice.itt_uax
   05a9f328efa49b69328f4cd1c92e0f5a80e67010513f83363c054bc35e2d5d90 Sounds/Female2Voice.uax
   453e1e537c0714dc3d876352029ad2375ef0f03368a509be3cd232e190e11ce9 Sounds/FemaleSounds.uax
   3b8ec7fc7f6572665470b6a8331e2bf5c867068365251cd86ed942544126b84f Sounds/LadderSounds.uax
+  666322bcc37581bf5a97f2585880dc3d6fc2ff58ddd4846ab4b14a5509c1b0a5 Sounds/Male1Voice.est_uax
+  f558e5d8c530e0997e9315d44031de9de8849855ceacb2324ed9fccf6ee2a8e5 Sounds/Male1Voice.frt_uax
+  36d0255c6329227056e8bc8b98670fa0f636dd2280f4aa70d80e0fc662fa1eb7 Sounds/Male1Voice.itt_uax
   11b79e4b376ee10f2f4dc01234f2cd8d1134fe7f0678614da7285631f044647b Sounds/Male1Voice.uax
+  251a0723e5e316f4926d049187adced1a13d57f8059cbc2fd40f2224dc86d2b7 Sounds/Male2Voice.est_uax
+  211db05e6594a80f1526c647933e47a05eb2886aff78283e6d8c691861162375 Sounds/Male2Voice.frt_uax
+  30c1714206b0ecd2ab0da736ecf23b78cfe7f21dce3e18c4349b4db3e985551f Sounds/Male2Voice.itt_uax
   969a85ff0d653983353e190ea7a8cd16abfb5425f45f281bea6cc27e888ac1f6 Sounds/Male2Voice.uax
   1cd6cf6d3d7f8a4a39dec1e5ffe8b69d412e9a66de4b7f2635e7b128b119aebf Sounds/MaleSounds.uax
+  2952a2a894d3971bb5b5f14d95894df8b85e3b756e7adc5aa2fa52c2e6db5d2d Sounds/OpeningWave.est_uax
   db604ed80171607437e521723d7d82a3d3cb49ededaa8d322043c46b6346c83f Sounds/Pan1.uax
+  f8510721085483b3875c2f8f189674e189d9e732c322ae61006b2affca0986e7 Sounds/TutVoiceAS.est_uax
+  c128ab3c1e6089464a9f7619ad454dbdb79e80df95e3d795093f688f9191cf0b Sounds/TutVoiceAS.frt_uax
+  de9e697ffa1e77f9b9cb7300f19a38f39450e0094326ab71e218103231dd086e Sounds/TutVoiceAS.itt_uax
   331592c68029cc6af490aee48d551a46198e44127ca812b419b8cc88ce1f012c Sounds/TutVoiceAS.uax
+  a379ad3c8a96b32b7a15840adaa012bb4222fa61e4d0cb5d115728173c6a5986 Sounds/TutVoiceCTF.est_uax
+  dcffbeeb4808cfc14ef841413b995b7be269631bb76f34afc1c774594825a301 Sounds/TutVoiceCTF.frt_uax
+  2df90b31b30cf05f8ddeb887ebaa1143523a6b88e4a3659ea53aed314e47f1b9 Sounds/TutVoiceCTF.itt_uax
   47df4e25060d695746e12f5ce2d7320032b0644ed90c466faa374e6a198e67ef Sounds/TutVoiceCTF.uax
+  71e19e7af7a7d47ece2eb1e9f4f2c2bfe3001e55d9fc0880d85f8d8a7c069d9c Sounds/TutVoiceDM.est_uax
+  3b154f740428140934ecc3ff3d57b2d6169c29e1fd112aadaf4a715bc520de65 Sounds/TutVoiceDM.frt_uax
+  0e5262314e4effa78ef46c85fd0793778adbd96d1aeb6891054a8d31fad4f897 Sounds/TutVoiceDM.itt_uax
   749a498d7508119cb68a22ef1f409fab1b6e99995735ce41c55aed8f3500bdea Sounds/TutVoiceDM.uax
+  79679bb9820ffa5411ab2a496474ce94b318f3537b488644c9d55ab910c7e52b Sounds/TutVoiceDOM.est_uax
+  a6f2c295a86575f3cbf90d105ac3d30df815ac8d5f5747f7800cfa9ddf17839b Sounds/TutVoiceDOM.frt_uax
+  6752735b0a88ca1f0902e5a9f58eeff6042758720e6b70eef650fd8f2220d799 Sounds/TutVoiceDOM.itt_uax
   4a44b8333652fde91648d9ab7a4d405884de4ead7d5f3d89b101feafe6684fd9 Sounds/TutVoiceDOM.uax
   cdb06478f644c2c5b771008f87cdc1955c080ccb60922ce8342e0fd2a2876f3c Sounds/VRikers.uax
   7830a6cc58216d2a3edcf68c88357363d6329f623573ef4ea569d9a94f1e1bf1 Sounds/noxxsnd.uax
+  0820ab7ef2d41db70bab34da7a12aacce5b768bbc3d5e26b610c99242f778b03 Sounds/openingwave.frt_uax
+  3afc4e8ffea195908263d90d36fe6c65d746d3868e9bfc5c804515c9f8f9c87b Sounds/openingwave.itt_uax
   8092f8d4c3e3d7a1e14e6de0632c9fe28a20768e6920e0427923c7f9000f2809 Sounds/openingwave.uax
   533c8e8a95a1309344a8cc248194600212c4f8f1a8ee4341ea05d35cc0c95a8e Sounds/rain.uax
+
   #ae6a05861948096bf915f0fd20c0fe26af7cef8967e96280d899b8d36995a392 System/ALAudio.int
   #718b64fac6638736532371ed2798c12da826ed06805cb64a85c8b81af11b22fe System/ALAudio.so?436
   #4c6040ba4a923d6e327e2513172e0c44749cead5c0b0c6b39747caa6ce507ed5 System/ALAudio.so?469b
@@ -8626,6 +9039,7 @@ sha256sums: |
   33e65a3740cef94956d0fa32e5f4ba8ff4bfa00b68217f62632bb83748b01773 UTInoxxPack.zip
   31a07fb289841ceba36ca707fafd8180f48e462a53a62a2b34d5bc0f61c2481d UTPGPatch451.tar.bz2
   84a9effdc7b1b7288f8592cc0505ca43586013d321fdbb50254132fda68e4e96 UTPGPatch451b.zip
+  e184984ca88f001c5ddd52035d76cd64e266e26c74975161b5ed72366c74704f UT_GOTY_CD1.iso
   4331e00d0ce86b51d69b4b04bf2c7c49b3c3eefea042524909b723e4489fe4a2 UTbasePatch436nodelta.exe
   #b0286c1fa1d756d7ea2987e28154eec518865abf4533ead52c39e5092593bcf8 Web/current.uhtm
   #a1b8de7b015886017a9299590e41f4a89adbd8e9695f482e6cd89eb5f0aa95aa Web/current.uhtm?469b
