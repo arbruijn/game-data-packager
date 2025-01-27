@@ -131,6 +131,8 @@ packages:
     expansion_for: unreal-data
     depends:
       - unreal-data
+    replaces:
+      - 'unreal-data (<< 227i+82~)'
     install:
       - Return to Na Pali assets
       - Maps/UGCredits.unr
@@ -657,7 +659,6 @@ groups:
       682733    c3560f5ea71da766856c525d06331a2f Music/Seti.umx
       849903    058230a8beff728b4a6c911aac652c5d Music/SkyTwn.umx
       929066    4ce1e60a9bf258516d4922f5c9fb616d Music/Spire.umx
-      1788340   08160dd8ba3c4b2f72612d10e10643a8 Music/Starseek.umx
       759465    b1240678343676bb1f5482f5e06cfc8f Music/UTemple.umx
       939568    2dfe2245074fbbdd7e1c9503ff040675 Music/Unreal4.umx
       643501    31d278f3dd1f2f62af3983f5c4a4fc0f Music/Vortex.umx
@@ -725,6 +726,7 @@ groups:
       708319    10da8331fcba90b8bd9a282a9372268c Music/Return.umx
       635539    1f67b1fe266a7ebddfbfdf58b0c20219 Music/Sacred.umx
       478011    20d3a249724719f49737310889efdf25 Music/SpaceMarines.umx
+      1788340   08160dd8ba3c4b2f72612d10e10643a8 Music/Starseek.umx
       694494    3371f4e4cd7b9e68fad066c209162835 Music/Surface.umx
       1395308   9f1a793261130aae1fc05e6949feaaeb Music/Title.umx
       1121006   105bb7d4b693154e45abd4890dabbd9f Music/Twilight.umx
