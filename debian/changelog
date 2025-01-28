@@ -3,11 +3,20 @@ game-data-packager (82) UNRELEASED; urgency=medium
   * New versions:
     - hexen2: add music packages (CD & GOG.com rip) [Sébastien Noel]
     - icewind-dale-1: add French version [Sébastien Noel]
+    - unreal: Add authorized ISO images from the Internet Archive.
+      These make our Unreal Classic and Unreal Gold packages fully
+      free-to-download (but redistribution is still not allowed). [smcv]
+    - ut99: Add details of authorized UT:GOTY ISO image from the
+      Internet Archive. Unfortunately we can't currently build packages
+      from this, because the maps use proprietary compression. [smcv]
   * Bug fixes:
     - hexen2: use latest game-data (1.29b) from the uHexen2 project,
       earlier versions are gone [Sébastien Noel] (Closes: #1090800)
+    - unreal: Fix building packages without the Return to Na Pali addon
+      [smcv]
+    - unreal: Deduplicate Textures/MenuGr.utx into unreal-data [smcv]
 
- -- Sébastien Noel <sebastien@twolife.be>  Mon, 20 Jan 2025 12:45:38 +0100
+ -- Simon McVittie <smcv@debian.org>  Tue, 28 Jan 2025 10:29:33 +0000
 
 game-data-packager (81) unstable; urgency=medium
 
