@@ -34,10 +34,14 @@ packages:
     version: 227i
     depends:
       - unreal-ut99-shared-data
+    replaces:
+      - 'unreal-classic (<< 227i+82~)'
+      - 'unreal-gold-data (<< 227i+82~)'
     install:
       - Unreal maps and music
       - Unreal 1 assets
       - Unreal 227i common assets
+      - Textures/MenuGr.utx
       - skaarj_logo.jpg
     doc:
       - Unreal 227i common documentation
@@ -138,10 +142,6 @@ packages:
       - Maps/UGCredits.unr
       - Unreal 227i Gold assets
       - Textures/UGoldCredits.utx
-      # This is in the -classic and -gold-data packages because we mistakenly
-      # thought it varied between Classic and Gold (it actually seems to
-      # vary between GOG and not-GOG)
-      - Textures/MenuGr.utx
     optional:
       - System/ConfigLogo.bmp?gold
     doc:
@@ -340,10 +340,6 @@ packages:
       - Unreal 227i classic assets
       - System/SglDrv.int
       - System/UnrealLinux.ini?classic
-      # This is in the -classic and -gold-data packages because we mistakenly
-      # thought it varied between Classic and Gold (it actually seems to
-      # vary between GOG and not-GOG)
-      - Textures/MenuGr.utx
 
       - Unreal 227i common binaries
       - Unreal 227i common executables
