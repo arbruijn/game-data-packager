@@ -55,6 +55,7 @@ packages:
     version: "1.54c"
     install:
       - assets on cd
+      - anim/cvwin.mjpg
       - assets in main.tar.gz
       - assets in maps.tar.gz
       - patched assets
@@ -71,7 +72,7 @@ packages:
       encoding: mp3
       filename_format: "rt2_cd_track_%02d.mp3"
       first_track: 2
-      last_track: 16
+      last_track: 15
       symlinks:
         - filename_format: "music/track%02d.mp3"
           offset: 0
@@ -202,6 +203,11 @@ files:
 
   README.txt?154c:
     install_as: README-1.54c
+
+  anim/cvwin.mjpg:
+    alternatives:
+      - anim/cvwin.mjpg?original_cd
+      - anim/cvwin.mjpg?broken_but_popular_iso
 
 groups:
   archives:
@@ -399,7 +405,6 @@ groups:
       2689038   69680cc5c89bb93331edc21da538de19 anim/cve17.mjpg
       2789490   cb073b22f6cd357c8ec5373e0753e650 anim/cve18.mjpg
       3039202   9d919153d8b3c3e6ff7c1c5b409bdc91 anim/cvewin.mjpg
-      3710976   bad9739122e51396692d1b69c8e7a879 anim/cvwin.mjpg
       2450      dd5b9a09d7e6f49109ad87f5ec7eae58 icon.bmp
       354082    ce47bd813b0b8e4942fc96f5e83683f1 maps/#01b&o~1.map
       1191882   7c3dc0753cebbeb68f4784627b9a7be7 maps/#02han~1.map
@@ -431,6 +436,11 @@ groups:
       1611049   0629dd393885ec74433b42c0f1fd0eaf maps/#e17camp.mp2
       1719637   2c1df01cc7e350674c49d771d36fdbdb maps/#e18camp.mp2
       921654    3fe02c194cadca1773d5648a3b4766bf splash.bmp
+
+  alternative assets on cd:
+    group_members: |
+      3718909   e5511cc104551de3459195d9c9a9fc69 anim/cvwin.mjpg?original_cd
+      3710976   bad9739122e51396692d1b69c8e7a879 anim/cvwin.mjpg?broken_but_popular_iso
 
   superseded binaries on cd:
     group_members: |
@@ -885,7 +895,8 @@ sha1sums: |
   11d6360031d6c87209b36b769e137eb470170db2 anim/cve17.mjpg
   db5e90ddd8f389acf3451cf3d11828eca37a129d anim/cve18.mjpg
   f87cb5bcc450ac3e27cb4a54ba21854ef221b64d anim/cvewin.mjpg
-  43893567118252782132748c306fddc62b3a155e anim/cvwin.mjpg
+  7c3da96cc88ca57e24825683a602f04a7121fa4e anim/cvwin.mjpg?original_cd
+  43893567118252782132748c306fddc62b3a155e anim/cvwin.mjpg?broken_but_popular_iso
   edb26a3147a84c3e644fa7c5dcdbcd12331952bd anim/intro_01.mjpg
   3e4f833769c871008252fef0abdcf59ff10bb2ea anim/scenlose.mjpg
   e66a89b88b289072412826075152280aacf22718 anim/scenwin.mjpg
@@ -1259,7 +1270,8 @@ sha256sums: |
   748e7e3d6c1c050dd392da5df8bb1f27049181c11c5e9d7d981d74e9de786958 anim/cve17.mjpg
   599722136ba7ff7bc25d6b9261690a776cddbda323fd0454dd67ae9333a90c63 anim/cve18.mjpg
   4f4f8d8b63354a07fc739ad55f234ab2cacc1bd3c0127efba95af7be83941a99 anim/cvewin.mjpg
-  8236fbb202c25a280a29d614e1f19a1490121f93f077b73b3dd1e54cdfdf38a3 anim/cvwin.mjpg
+  a236bdede47857b5b9a9097977355c901f3183074bf1ba701a28d3e60e6ae4ac anim/cvwin.mjpg?original_cd
+  8236fbb202c25a280a29d614e1f19a1490121f93f077b73b3dd1e54cdfdf38a3 anim/cvwin.mjpg?broken_but_popular_iso
   c24a88329b5bc0840f75b00d24208d188c98eef19a81bfb0d2ffe614a1cc0351 anim/intro_01.mjpg
   b886917fc3c87fc3b57a146480b41605b66a410f907ba545ca35a3ed58bf9d5c anim/scenlose.mjpg
   55bba1bda13aa2b5d248f4e71d9879094a0810280608bfe9b86e6521e9ef20d2 anim/scenwin.mjpg
