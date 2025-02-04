@@ -88,7 +88,10 @@ Description: Installer for game data files
  files for:
  .
   * 3 Skulls of the Toltecs
+  * The 7th Guest
   * A Mind Forever Voyaging
+  * Alex the Allegator 4
+  * Aliens versus Predator
   * Amazon: Guardians of Eden
   * Arthur: the Quest for Excalibur
   * Arx Fatalis
@@ -98,23 +101,28 @@ Description: Installer for game data files
   * Beavis and Butthead in Virtual Stupidity
   * The Bizarre Adventures of Woodruff and the Schnibble
   * The Black Cauldron
+  * The Blackwell serie
   * Blade Runner
   * Blake Stone and Planet Strike
   * Blue Force
   * Border Zone
+  * Bud Tucker in Double Trouble
   * Castle of Dr. Brain and The Island of Dr. Brain
   * Broken Sword
   * Bureaucracy
+  * Caesar 3
   * Chex Quest and Chex Quest 2
   * Chivalry is Not Dead
+  * Civilization: Call to Power
   * Codename: ICEMAN
-  * Commander Keen 4 to 6
+  * Commander Keen 1 to 6
   * Conquests of Camelot: The Search for the Grail
   * Conquests of the Longbow: The Legend of Robin Hood
   * Cruise for a Corpse
   * Cutthroats
   * Deadline
-  * Descent 1 and 2
+  * Descent 1, 2 and 3
+  * Detective Gallo
   * The Dig
   * Discworld 1 and 2
   * Doom, The Ultimate Doom, Doom 2, The Master Levels for Doom 2, Final Doom
@@ -130,44 +138,62 @@ Description: Installer for game data files
   * Enclosure
   * Eye of the Beholder 1 and 2
   * The Feeble Files
+  * Flashback
+  * Flight of the Amazon Queen
   * Freddy Pharkas: Frontier Pharmacist
   * Freespace 2
   * Full Throttle
   * Future War (Les Voyageurs du Temps)
   * Gabriel Knight 1 and 2
+  * Gemini Rue
   * Gobliiins 1, 2 and 3
   * Gold Rush!
   * The Griffon Legend
   * Grim Fandango
   * HacX
   * Hank's Quest
-  * Heretic, Hexen and Hexen 2
+  * Heavy Gear 2
+  * Heretic, Hexen, Hexen 2 and Heretic 2
   * Heroes of Might & Magic 2 and 3
   * The Hitchhiker's Guide to the Galaxy
   * Hollywood Hijinx
+  * Homeworld
   * Hopkins FBI
   * Hoyle's Official Book of Games
   * Hugo's House of Horrors, Hugo 2, Hugo 3
+  * I Have No Mouth, and I Must Scream
   * Icewind Dale 1 and 2
   * Indiana Jones and the Fate of Atlantis
+  * Indiana Jones and the Last Crusade
   * Infidel
   * Inherit the Earth
+  * Ion Fury
+  * Jazz Jackrabbit
   * James Clavell's Shōgun
   * Jones in the Fast Lane
   * Journey: Part One of the Golden Age Trilogy
+  * Kathy Rain
   * King's Quest 1 to 7
+  * Kohan: Immortal Sovereigns
   * The Labyrinth of Time
   * Lands of Lore: The Throne of Chaos
   * Laura Bow 1 and 2
   * Leather Goddesses of Phobos 1 and 2
   * Legend of Kyrandiar 1, 2 and 3
-  * Leisure Suit Larry 1, 2, 3, 5 and 6
+  * Leisure Suit Larry 1, 2, 3, 5, 6 and 7
   * LGeneral (Panzer General)
+  * Lighthouse: The Dark Being
+  * Little Big Adventure
+  * The Longest Journey
+  * Loom
   * Lost in Time
   * The Lurking Horror
   * The Manhole
   * Manhunter 1 and 2
   * Maniac Mansion and Day of the Tentacle
+  * Marathon 1, 2 and 3
+  * Master Of Orion
+  * Medal of Honor: Allied Assault
   * Mixed-Up Mother Goose & Mixed-Up Fairy Tales
   * Monkey Island 1, 2 and 3
   * Moonmist
@@ -178,6 +204,7 @@ Description: Installer for game data files
   * Nippon Safes Inc.
   * Nord and Bert Couldn't Make Head or Tail of It
   * Once Upon A Time: Little Red Riding Hood
+  * Operation Stealth
   * Pajama Sam series
   * Personal Nightmare
   * Phantasmagoria 1 and 2
@@ -185,26 +212,45 @@ Description: Installer for game data files
   * Planetfall
   * Plundered Hearts
   * Police Quest 1 to 4
+  * Postal
+  * Prey
+  * Primordia
+  * Quadrilateral Cowboy
   * Quake, Quake 2, Quake 3 Arena, Quake 4, Enemy Territory: Quake Wars
   * Quest For Glory 1, 2 and 3
+  * Railroad Tycoon 2
+  * Redneck Rampage
+  * Resonance
   * Rex Nebular and the Cosmic Gender Bender
   * Ringworld 1 and 2
   * Rise of the Triad
   * Rodney's Funscreen
+  * Roller Coaster Tycoon 1 and 2
+  * Rune
   * Sam & Max Hit the Road
   * Seastalker
+  * Serious Sam: The First and Second Encounter
+  * The Settlers 2
   * Sfinx
+  * Shadow Warrior
+  * Shardlight
   * The Lost Files of Sherlock Holmes: The Case of the Serrated Scalpel
   * The Lost Files of Sherlock Holmes: The Case of the Rose Tattoo
   * Sherlock: The Riddle of the Crown Jewels
+  * The Shivah
+  * Sid Meier's Alpha Centauri
+  * SimCity 3000 Unlimited
   * Simon the Sorcerer 1, 2 and Puzzle Pack
   * Slater & Charlie Go Camping
+  * Soldier of Fortune
   * Soltys
   * Sorcerer
   * Space Quest 1 to 6
   * Spellbreaker
+  * Star Wars: Dark Forces
   * Star Wars Jedi Knight 2: Jedi Outcast and Jedi Academy
   * Starcross
+  * Starship Titanic
   * Stationfall
   * Strife
   * Suspect
@@ -212,17 +258,23 @@ Description: Installer for game data files
   * Syndicate
   * System Shock
   * Super 3D Noah's Ark
+  * Technobabylon
+  * TeenAgent
   * Theme Hospital
+  * Thimbleweed Park
+  * Tomb Raider 1
   * Tony Tough and the Night of Roasted Moths
   * Toonstruck
+  * Torin's Passage
   * Touché: The Adventures of the Fifth Musketeer
   * Transport Tycoon Deluxe
   * Trinity
   * Troll's Tale
   * Tyrian
   * Ultima IV & VII
-  * Unreal, Unreal Gold and Unreal Tournament (1999)
+  * Unreal, Unreal Gold and Unreal Tournament (1999 and 2004)
   * Urban Runner
+  * Waxworks
   * Ween: The Prophecy
   * Winnie the Pooh in the Hundred Acre Wood
   * Wishbringer
@@ -230,6 +282,7 @@ Description: Installer for game data files
   * Wolfenstein 3D, Spear of Destiny and Return to Castle Wolfenstein
   * Wolfenstein: Enemy Territory
   * X-COM: UFO Defense
+  * Zak McKracken and the Alien Mindbenders
   * Zork 1, 2 and 3, Beyond Zork, Zork Zero, Return to Zork, Zork: The
     Undiscovered Underground
   * Zork Grand Inquisitor and Zork Nemesis
