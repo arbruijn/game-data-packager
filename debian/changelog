@@ -10,13 +10,19 @@ game-data-packager (82) UNRELEASED; urgency=medium
       Internet Archive. Unfortunately we can't currently build packages
       from this, because the maps use proprietary compression. [smcv]
   * Bug fixes:
+    - civctp, kohan, smac: Make lokishim compile successfully with
+      gcc 14 [Sébastien Noel]
     - hexen2: use latest game-data (1.29b) from the uHexen2 project,
       earlier versions are gone [Sébastien Noel] (Closes: #1090800)
+    - railroad-tycoon2: fix checksum for a file from an undamaged
+      original cd [Sébastien Noel]
     - unreal: Fix building packages without the Return to Na Pali addon
       [smcv]
     - unreal: Deduplicate Textures/MenuGr.utx into unreal-data [smcv]
+  * Debian packaging:
+    - d/control: update list of supported games [Sébastien Noel]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 28 Jan 2025 10:29:33 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 05 Feb 2025 15:15:07 +0000
 
 game-data-packager (81) unstable; urgency=medium
 
