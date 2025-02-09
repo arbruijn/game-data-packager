@@ -1,5 +1,6 @@
 ---
 binary_only: true
+arch: i386
 required_files:
   - data/maps/planet.mp
   - data/tutor.txt
@@ -8,5 +9,5 @@ base_directories:
   - $assets/smac
   - $prefix/lib/smac
 dot_directory: ~/.loki/smac
-library_preload: ["$prefix/lib/smac/lokishim.so"]
+library_preload: ["$prefix/lib/i386-linux-gnu/game-data-packager/lokishim.so"]
 argv: ["$prefix/lib/smac/smacx.dynamic"]

@@ -1,5 +1,6 @@
 ---
 binary_only: true
+arch: i386
 limit_gl_extensions: true
 required_files:
   - base/pak0.pak
@@ -9,7 +10,6 @@ base_directories:
   - $prefix/lib/soldier-of-fortune
 dot_directory: ~/.loki/sof
 library_symlinks:
-  arch: i386
   destination_subdirectory: System
   symlinks:
     libSDL-1.2.so.0: libSDL-1.1.so.0

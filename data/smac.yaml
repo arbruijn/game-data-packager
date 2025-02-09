@@ -4,7 +4,6 @@ franchise: Civilization
 copyright: "\u00a9 2000 Loki Software"
 wikipedia: https://en.wikipedia.org/wiki/Sid_Meier's_Alpha_Centauri
 binary_executables: i386
-plugin: loki_shim
 
 packages:
   smac:
@@ -12,6 +11,7 @@ packages:
     version: "6.0a"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - python3-pil
       - python3-sdl2
       - smac-bin:i386 (>= 6.0a)
@@ -37,11 +37,6 @@ packages:
     version: "6.0a"
     install:
       - patched binaries
-      - lokishim.zip
-    build_depends:
-      - deb: gcc-multilib
-        rpm: gcc
-      - rpm: glibc-devel.i686
     depends:
       - libc.so.6
       - libfreetype.so.6
@@ -61,10 +56,6 @@ packages:
       - README.txt?60a
 
 files:
-  lokishim.zip:
-    download: https://github.com/twolife/lokishim/archive/507593ffd9b04366dbdd77fd1c2322f6aecdf650.zip
-    install_to: $assets/smac
-
   smac-6.0a-x86.run:
     download: https://ftp.zx.net.nz/pub/mirror/ftp.lokigames.com/updates/smac/smac-6.0a-x86.run
     unpack:
@@ -156,7 +147,6 @@ groups:
     group_members: |
       4189981   377c5453efaffd7e592d8f145dfdd4f2 data.tar.gz
       6801730   b170edcde8ea753f7eef3ac6f13da6a7 smac-6.0a-x86.run
-      3849      f575f98aa93475312f888bd001d6db2d lokishim.zip
 
   documentation on cd:
     group_members: |
@@ -1537,7 +1527,6 @@ groups:
 
 sha1sums: |
   2cc8a3112c28c72548b9fa485cd28fa7ba6126a3 smac-6.0a-x86.run
-  895aef2682bb26ccf4ce8d26e477232c073b18ad lokishim.zip
   ebe40b4194afd36d0048864beba73dc07a5887a5 Alien_Crossfire_Manual.pdf
   e918812c7538715d5959db1f6e217802d17618b1 Alpha_Centauri_Manual.pdf
   9c948a6c0bd91f237baa271dce77ed27276b7b4b QuickStart.txt
@@ -2895,7 +2884,6 @@ sha1sums: |
 
 sha256sums: |
   69b845728f55caef038c6392f148beae47156933f5bff0ce7d9c49162f1d0ee7 smac-6.0a-x86.run
-  754faa4dbb52f1cac5d52ec2a6d251bc2d3f5bce9696d69e867732094ed07a76 lokishim.zip
   b91e8692fa6ba8bd044ebb60f1ec984a19214c1c940a7b0f020df7d86dbd7e56 Alien_Crossfire_Manual.pdf
   92ca28ce02499f2cf2150746db0a6b98cb9d372ada30f07369aa1749be177526 Alpha_Centauri_Manual.pdf
   3f810bffd7364e76cfb61717ca2228426498c2e22ccfa23483b638b2685517d1 QuickStart.txt

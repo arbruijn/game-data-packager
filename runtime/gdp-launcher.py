@@ -205,7 +205,7 @@ class FullLauncher(Launcher):
                 exist_ok=True,
             )
 
-            arch = library_symlinks.get('arch', 'native')
+            arch = self.data.get('arch', 'native')
             libdirs = [
                 '/usr/lib/i386-linux-gnu',
                 '/usr/lib32',

@@ -1,5 +1,6 @@
 ---
 binary_only: true
+arch: i386
 limit_gl_extensions: true
 required_files:
   - base/htic2-0.pak
@@ -11,7 +12,6 @@ base_directories:
   - $prefix/lib/heretic2
 dot_directory: ~/.loki/heretic2
 library_symlinks:
-  arch: i386
   destination_subdirectory: System
   symlinks:
     libGL.so.1: libGL.so.1

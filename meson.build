@@ -3,6 +3,7 @@
 
 project(
   'game-data-packager',
+  'c',
   version : '82',
   meson_version : '>= 0.61.0',
   default_options : [
@@ -25,6 +26,7 @@ bindir = get_option('bindir')
 libdir = get_option('libdir')
 runtimedir = gamedatadir / meson.project_name() + '-runtime'
 program_prefix = get_option('program_prefix')
+non_multiarch_libdir = get_option('non_multiarch_libdir')
 
 install_symlinks = []
 
@@ -324,3 +326,16 @@ foreach symlink : install_symlinks
     )
   endif
 endforeach
+
+cpu_family = host_machine.cpu_family()
+if cpu_family == 'x86'
+    shared_library(
+        'lokishim', 'lokishim/lokishim.c', name_prefix: '', install: true,
+        install_dir : get_option('libdir') / meson.project_name(),
+    )
+    shared_library(
+        'sc3u-nptl', 'lokishim/sc3u-nptl.c', name_prefix: '', install: true,
+        install_dir : get_option('libdir') / meson.project_name(),
+        link_args: ['-nostartfiles']
+    )
+endif

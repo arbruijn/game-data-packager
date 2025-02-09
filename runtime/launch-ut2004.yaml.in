@@ -1,5 +1,6 @@
 ---
 binary_only: true
+arch: amd64
 cdkey: System/cdkey
 required_files:
   - System/ut2004-bin
@@ -11,7 +12,6 @@ base_directories:
   - $assets/ut2004
 dot_directory: ~/.ut2004
 library_symlinks:
-  arch: amd64
   destination_subdirectory: System
   symlinks:
     libSDL-1.2.so.0: libSDL-1.2.so.0

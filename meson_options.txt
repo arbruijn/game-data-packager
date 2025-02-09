@@ -30,3 +30,9 @@ option(
   type : 'string',
   description : 'Prepend string to program names',
 )
+option(
+  'non_multiarch_libdir',
+  type : 'string',
+  description : 'non multiarch libdir directory',
+  value : 'lib',
+)

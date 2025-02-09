@@ -4,7 +4,6 @@ franchise: Civilization
 copyright: "\u00a9 1999 Loki Software"
 wikipedia: https://en.wikipedia.org/wiki/Civilization:_Call_to_Power
 binary_executables: i386
-plugin: loki_shim
 
 packages:
   civctp:
@@ -13,6 +12,7 @@ packages:
     version: "1.2a"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - civctp-bin (>= 1.2a)
       - civctp-data (>= 1.2a)
     symlinks:
@@ -38,13 +38,9 @@ packages:
     version: "1.2a"
     install:
       - binaries 1.2a
-      - lokishim.zip
       - libttf.so.2.4.0
     build_depends:
       - patchelf
-      - deb: gcc-multilib
-        rpm: gcc
-      - rpm: glibc-devel.i686
     depends:
       - libc.so.6
       - libSDL-1.2.so.0
@@ -103,10 +99,6 @@ packages:
           offset: 0
 
 files:
-  lokishim.zip:
-    download: https://github.com/twolife/lokishim/archive/507593ffd9b04366dbdd77fd1c2322f6aecdf650.zip
-    install_to: $assets/civctp
-
   libttf2_1.4pre.cvs20060210-1_i386.deb:
     download: https://snapshot.debian.org/archive/debian/20070911T000000Z/pool/main/f/freetype1/libttf2_1.4pre.cvs20060210-1_i386.deb
     unpack:
@@ -1180,7 +1172,6 @@ groups:
       30737270  062f52d254733275dc455d61f180a742 civctp-1.2a-french.run
       153002    4b8d4127073192e5cc076024ae3295b8 libttf2_1.4pre.cvs20060210-1_i386.deb
       172300    4a09156366e879d82317ae4611d9448d libttf.so.2.4.0
-      3849      f575f98aa93475312f888bd001d6db2d lokishim.zip
 
   Original CD v1.1:
     group_members: |
@@ -2594,7 +2585,6 @@ sha1sums: |
   69f0b346a9e138d949755fda32e987c1c851a7f7 civctp-1.2a-english-unified-x86.run
   c7cf019ecfed33239dccdd18d15006ec52327f5a libttf2_1.4pre.cvs20060210-1_i386.deb
   f1db25e92ebf302feb1157beb10091aea0d3036e libttf.so.2.4.0
-  895aef2682bb26ccf4ce8d26e477232c073b18ad lokishim.zip
   ba13e2d31831c83738fe04e27f214d635109d894 CivCTP-x86-glibc-2.1.tar.gz?11
   dcd00e9a0ba3a3e906804d0230cc8dfde57858a0 CivCTP-data.tar.gz?11
   26e0e8184b52a9ec47d6e1dd1c68c200c784696f CivCTP.tar.gz?12a
@@ -3912,7 +3902,6 @@ sha256sums: |
   8ffd0f90cbfd0d611b98a6681b88417c61b09144f12ef3a3c24d05b139247267 civctp-1.2a-english-unified-x86.run
   4eaa18e917c8476df081e0622cc82060b7884c8dc655d27d56080256a31e00f9 libttf2_1.4pre.cvs20060210-1_i386.deb
   c9f79b462493b1d5ce4f8ce8450283cf4e3cb60e08afda107e8b6318346abcd9 libttf.so.2.4.0
-  754faa4dbb52f1cac5d52ec2a6d251bc2d3f5bce9696d69e867732094ed07a76 lokishim.zip
   54e1e1146231fd6d1440bdd03b2480d92506b2b35e9b4581124c1e86bfd024d6 CivCTP-x86-glibc-2.1.tar.gz?11
   2d0620f1dc34255c74663be1a8de42176dd6d3406c93042006d51a8b03437130 CivCTP-data.tar.gz?11
   150f6cb90854e9b1ad961774cdb19dfa0a544ee3fe2f054c16b338bcb0803d61 CivCTP.tar.gz?12a

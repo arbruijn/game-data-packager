@@ -212,6 +212,14 @@ Comment:
  .
  See below for the complete text of the CC-BY-SA-3.0-US license.
 
+Files: lokishim/lokishim.c
+Copyright: © 2023 Andreas Zuber
+License: Expat
+
+Files: lokishim/sc3u-nptl.c
+Copyright: © 2024 Sébastien Noel <sebastien@twolife.be>
+License: Expat
+
 # ---- License text below this point -------------------------------
 
 License: FSFAP
@@ -257,3 +265,6 @@ License: LicenseRef-CC-BY-SA-3.0-US
   <https://creativecommons.org/licenses/by-sa/3.0/us/>
  .
 Include-License: LICENSES/LicenseRef-CC-BY-SA-3.0-US.txt
+
+License: Expat
+Include-License: LICENSES/MIT.txt

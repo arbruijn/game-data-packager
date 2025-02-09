@@ -35,7 +35,7 @@ foreach pair : [
 ]
   install_data(
     'gdp_launcher_base.py',
-    install_dir : libdir / pair[0],
+    install_dir : non_multiarch_libdir / pair[0],
     rename : pair[1] + '.py',
   )
   install_symlinks += {
@@ -46,7 +46,7 @@ foreach pair : [
   install_symlinks += {
     'link_name' : program_prefix + pair[1],
     'install_dir' : get_option('bindir'),
-    'pointing_to' : get_option('prefix') / libdir / pair[0] / pair[1] + '.py',
+    'pointing_to' : get_option('prefix') / non_multiarch_libdir / pair[0] / pair[1] + '.py',
   }
 endforeach
 
@@ -137,5 +137,5 @@ meson.add_install_script(
   gamedatadir / 'quake2' / 'gdp_launcher_version.py',
   gamedatadir / 'quake3' / 'gdp_launcher_version.py',
   gamedatadir / 'quake4' / 'gdp_launcher_version.py',
-  libdir / 'etqw' / 'gdp_launcher_version.py',
+  non_multiarch_libdir / 'etqw' / 'gdp_launcher_version.py',
 )

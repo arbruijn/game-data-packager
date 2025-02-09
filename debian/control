@@ -384,6 +384,27 @@ Description: Launcher for proprietary games
   * Unreal, Unreal Gold and Unreal Tournament
     (unreal-classic, unreal-gold, ut99)
 
+Package: game-data-packager-runtime-libs
+Architecture: i386
+Pre-Depends:
+ ${misc:Pre-Depends},
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Recommends:
+ game-data-packager-runtime (>= ${source:Version}),
+Description: Helper libraries required by legacy i386 binary-only games
+ Some old binary-only games released by Loki Entertainment for Linux 2.4
+ in 1999-2001 requires library compatibility workarounds to run on modern
+ systems.
+ .
+ This package is required if you want to play any of these games:
+ .
+  * Civilization: Call to Power
+  * Kohan: Immortal Sovereigns
+  * Sid Meier's Alpha Centauri
+  * SimCity 3000 Unlimited
+
 Package: quake
 Architecture: all
 Pre-Depends:

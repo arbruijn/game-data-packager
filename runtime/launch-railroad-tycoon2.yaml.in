@@ -1,5 +1,6 @@
 ---
 binary_only: true
+arch: i386
 required_files:
   - data/rt2.pk2
   - credits2.lng
@@ -11,7 +12,6 @@ base_directories:
 fake_cdrom_path: $assets/railroad-tycoon2/music
 dot_directory: ~/.loki/rt2
 library_symlinks:
-  arch: i386
   destination_subdirectory: System
   symlinks:
     libSDL-1.2.so.0: libSDL-1.1.so.0

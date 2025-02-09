@@ -3,12 +3,12 @@
 
 install_data(
   '__init__.py',
+  'civctp.py',
   'doom3.py',
   'doom_common.py',
   'dosbox.py',
   'ecwolf_common.py',
   'lgeneral.py',
-  'loki_shim.py',
   'morrowind.py',
   'quake.py',
   'quake2.py',

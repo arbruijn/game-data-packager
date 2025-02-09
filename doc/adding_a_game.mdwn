@@ -6,7 +6,6 @@
     $ meson setup out \
         --prefix=/usr \
         --sysconfdir=/etc \
-        --libdir=lib \
         --bindir=games \
         -Dgamedatadir=share/games
     $ meson compile -C out

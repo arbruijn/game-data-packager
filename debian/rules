@@ -22,7 +22,6 @@ override_dh_auto_configure:
 	dh_auto_configure \
 		-- \
 		--bindir=games \
-		--libdir=lib \
 		-Dgamedatadir=share/games \
 		$(NULL)
 

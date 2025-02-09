@@ -3,7 +3,6 @@ longname: "Kohan: Immortal Sovereigns"
 copyright: "\u00a9 2001 Loki Software"
 wikipedia: https://en.wikipedia.org/wiki/Kohan:_Immortal_Sovereigns
 binary_executables: i386
-plugin: loki_shim
 
 packages:
   kohan:
@@ -12,6 +11,7 @@ packages:
     version: "1.3.1"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - kohan-bin (>= 1.3.1)
       - kohan-data (>= 1.3.1)
     symlinks:
@@ -41,11 +41,6 @@ packages:
     version: "1.3.1"
     install:
       - patched binaries
-      - lokishim.zip
-    build_depends:
-      - deb: gcc-multilib
-        rpm: gcc
-      - rpm: glibc-devel.i686
     depends:
       - libc.so.6
       - libSDL-1.2.so.0
@@ -61,10 +56,6 @@ packages:
       - README.txt?131
 
 files:
-  lokishim.zip:
-    download: https://github.com/twolife/lokishim/archive/507593ffd9b04366dbdd77fd1c2322f6aecdf650.zip
-    install_to: $assets/kohan
-
   kohan-1.2.0-x86.run:
     download:
       lokigames-mirrors:
@@ -354,7 +345,6 @@ groups:
     group_members: |
       1708606   950ea61905bcd65619af3bc3e185f1a2 kohan-1.2.0-x86.run
       2514383   bc14deb165d29c9144374d8eeba5e04b kohan-1.3.1-x86.run
-      3849      f575f98aa93475312f888bd001d6db2d lokishim.zip
 
   documentation on cd:
     group_members: |
@@ -513,7 +503,6 @@ groups:
 
 
 sha1sums: |
-  895aef2682bb26ccf4ce8d26e477232c073b18ad lokishim.zip
   04bb63b1c7d0c55907a0c02bbba24a4bcb61019b kohan-1.2.0-x86.run
   c6995ee1ec98cdba763b56de23e42ce4237de52f kohan-1.3.1-x86.run
   677feb5275c80c11eb6637cc883d98cd5ace8ca9 bin/x86/kohan
@@ -646,7 +635,6 @@ sha1sums: |
   a64802aacd38bd7a41f7f8f7f1dc93903fdf9ef1 SAI/XERXES.INI?131
 
 sha256sums: |
-  754faa4dbb52f1cac5d52ec2a6d251bc2d3f5bce9696d69e867732094ed07a76 lokishim.zip
   50b14a24c44b6963606ed531d152631001a8229e2a17f7d62c56785ae39d8879 kohan-1.2.0-x86.run
   02caa580bd9e9874e3c5b2241f97d2b031c90fa48a11cfee94700b87d8080965 kohan-1.3.1-x86.run
   5c86cb6f717064b4cd6cdc6ce9d6c14b4bd89bfa173a311f367e25ae0f5c965c bin/x86/kohan

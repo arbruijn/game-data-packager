@@ -12,6 +12,7 @@ packages:
     version: "2.0a"
     depends:
       - game-data-packager-runtime (>= 79~)
+      - game-data-packager-runtime-libs
       - sc3u-bin (>= 2.0a)
       - sc3u-data (>= 2.0a)
     symlinks:
@@ -55,11 +56,6 @@ packages:
       - patched binaries
       - libstdc++-3-libc6.2-2-2.10.0.so
       - libopenal-0.0.so
-      - sc3u-nptl.zip
-    build_depends:
-      - deb: gcc-multilib
-        rpm: gcc
-      - rpm: glibc-devel.i686
     depends:
       - libc.so.6
       - libSDL-1.2.so.0
@@ -85,10 +81,6 @@ files:
       skip: 5853
     provides:
       - files in 2.0a patch
-
-  sc3u-nptl.zip:
-    download: https://github.com/twolife/sc3u-nptl/archive/1e2072e243b9ebe5f74f57087335f36d46271c9f.zip
-    install_to: $assets/sc3u
 
   # I don't like it but... 'undefined symbol: __ti9exception'
   libstdc++2.10-glibc2.2_2.95.4-27_i386.deb:
@@ -432,7 +424,6 @@ groups:
   misc:
     group_members: |
       7443036   16a3b730c90f63deef80de1c418134d0 sc3u-2.0a-x86.run
-      4996      fb33ad5039bce692c6741e485891b717 sc3u-nptl.zip
       329662    fa8e4293fa233399a2db248625355a77 libstdc++2.10-glibc2.2_2.95.4-27_i386.deb
       1295276   55f5ff4b71cd9498afcbb73ce25c03b1 libstdc++-3-libc6.2-2-2.10.0.so
       6340417   8ebab3fdcd6ac92605cdec5f82693ec6 ut-install-436-goty.run
@@ -11491,7 +11482,6 @@ groups:
 
 sha1sums: |
   7a4fc44c24ce650c24c8376bedd880ebf8b67228 sc3u-2.0a-x86.run
-  e7b48e5b2dbb542b8312e75b8de47313bfdf4edf sc3u-nptl.zip
   95dcbd100fa8402d74a22dbba23eb13fca81fd1e libstdc++2.10-glibc2.2_2.95.4-27_i386.deb
   ac8ffd374e1cdac4162e048c6b4004f65a32d872 libstdc++-3-libc6.2-2-2.10.0.so
   5af042f00c2f75518ecdb78acc37533b27a279aa ut-install-436-goty.run
@@ -22529,7 +22519,6 @@ sha1sums: |
 
 sha256sums: |
   8ed7ee9186015b5181f4cfe3c0a37174732b84261c75f75c9dd6b19613c27c27 sc3u-2.0a-x86.run
-  e04b1223e59b938a49dd981e510e89a08f1317714b932d3d51ac7fbcf15b5afc sc3u-nptl.zip
   236ed073aa04d4d704d1664eb4bfc2d32f0c47c30f6c0fc5c7d62a4a03fa7317 libstdc++2.10-glibc2.2_2.95.4-27_i386.deb
   757379b25d2ab82865e417c6bed40d865417916a48c330c98262ec1bf8e758f9 libstdc++-3-libc6.2-2-2.10.0.so
   1626fc3c56ae5c9261b1e1f62fc5a893a83ec4727e2b0be81916b3d9ae90bfc4 ut-install-436-goty.run
