@@ -1,3 +1,29 @@
+game-data-packager (83) UNRELEASED; urgency=medium
+
+  * Internal changes:
+    - Build binary-compatibility shims for older binary-only games
+      as part of this source package (the lokishim/ directory),
+      instead of building them when affected game data is packaged.
+      This makes it easier to detect and fix bugs in the shim code,
+      for example when it fails to compile with an updated compiler.
+      [Sébastien Noel]
+    - lokishim: Silence compiler warnings for unused arguments [smcv]
+    - build: Only require a C compiler when actually building shims [smcv]
+    - doc/adding_a_game.mdwn: Describe how developers can build for i386
+      on Debian amd64 without always needing to go through the packaging
+      workflow [smcv]
+  * Debian packaging:
+    - d/control: Add a game-data-packager-libs binary package for the
+      binary-compatibility shims. This is currently i386-only, but is
+      structured so that it could become Multi-Arch: same if we find
+      that similar binary-compatibility shims are required for amd64
+      games in future. [Sébastien Noel]
+    - d/copyright.in: Update [smcv]
+    - d/control: Fix a typo detected by Lintian [smcv]
+    - d/g-d-p.lintian-overrides: Silence a Lintian false positive [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Sun, 09 Feb 2025 14:52:44 +0000
+
 game-data-packager (82) unstable; urgency=medium
 
   * New versions:
