@@ -1,4 +1,4 @@
-game-data-packager (83) UNRELEASED; urgency=medium
+game-data-packager (83) experimental; urgency=medium
 
   * Internal changes:
     - Build binary-compatibility shims for older binary-only games
@@ -21,8 +21,9 @@ game-data-packager (83) UNRELEASED; urgency=medium
     - d/copyright.in: Update [smcv]
     - d/control: Fix a typo detected by Lintian [smcv]
     - d/g-d-p.lintian-overrides: Silence a Lintian false positive [smcv]
+    - Release to experimental for NEW processing [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 09 Feb 2025 14:52:44 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 09 Feb 2025 15:11:18 +0000
 
 game-data-packager (82) unstable; urgency=medium
 
