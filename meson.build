@@ -3,7 +3,6 @@
 
 project(
   'game-data-packager',
-  'c',
   version : '82',
   meson_version : '>= 0.61.0',
   default_options : [
@@ -329,6 +328,7 @@ endforeach
 
 cpu_family = host_machine.cpu_family()
 if cpu_family == 'x86'
+    add_languages('c', native: false)
     shared_library(
         'lokishim', 'lokishim/lokishim.c', name_prefix: '', install: true,
         install_dir : get_option('libdir') / meson.project_name(),
