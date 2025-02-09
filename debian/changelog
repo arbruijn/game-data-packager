@@ -1,4 +1,4 @@
-game-data-packager (82) UNRELEASED; urgency=medium
+game-data-packager (82) unstable; urgency=medium
 
   * New versions:
     - hexen2: add music packages (CD & GOG.com rip) [Sébastien Noel]
@@ -22,7 +22,7 @@ game-data-packager (82) UNRELEASED; urgency=medium
   * Debian packaging:
     - d/control: update list of supported games [Sébastien Noel]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 05 Feb 2025 15:15:07 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 09 Feb 2025 12:39:51 +0000
 
 game-data-packager (81) unstable; urgency=medium
 
