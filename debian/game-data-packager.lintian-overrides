@@ -2,3 +2,5 @@
 game-data-packager binary: spelling-error-in-copyright ment meant
 # functionally necessary, to build it into packages we produce
 game-data-packager binary: package-contains-documentation-outside-usr-share-doc [usr/share/games/game-data-packager/copyright]
+# this is part of a game title, not text supplied by us
+game-data-packager binary: using-first-person-in-description line *: I
