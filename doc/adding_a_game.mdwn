@@ -14,6 +14,13 @@
 (This assumes a Debian-style directory layout, remove the --bindir and
 -Dgamedatadir options for non-Debian-derived OSs like Fedora)
 
+If you will be working on i386-only games that require shim libraries,
+you might also want a build directory that compiles for i386,
+for example by using:
+
+    $ meson env2mfile --cross --debarch=i386 -o out/i386.txt
+    $ meson setup out/i386 --cross-file=out/i386.txt ...
+
 Then the `out/run-gdp-uninstalled` command can be used instead of the
 system-installed `game-data-packager` command, for example:
 
