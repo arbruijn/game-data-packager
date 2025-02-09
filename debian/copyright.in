@@ -17,11 +17,11 @@ Disclaimer:
 Files: *
 Copyright:
  © 2005-2014 Jonathan Dowland <jmtd@debian.org>
- © 2009-2023 Simon McVittie
+ © 2009-2025 Simon McVittie
  © 2011-2016 Stephen Kitt
  © 2011 Simon Howard
  © 2012-2015 Markus Koschany
- © 2014-2023 Alexandre Detiste
+ © 2014-2024 Alexandre Detiste
  © 2016-2019 Fabian Greffrath
  © 2017 Dmitry Eremin-Solenikov
  © 2018-2023 Collabora Ltd.
@@ -29,6 +29,10 @@ Copyright:
  © 2022-2024 Sébastien Noel
  © 2023 Dennis Menschel
 License: GPL-2 and FSFAP
+Comment:
+ Please see individual source files for details.
+ The main Python code and the YAML files describing games are mostly GPL-2.
+ The build system and some ancillary files such as tests are mostly FSFAP.
 
 Files:
  debian/etqw*
