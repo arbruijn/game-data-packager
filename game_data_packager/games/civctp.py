@@ -37,12 +37,11 @@ class LokiShim(PackagingTask):
         destdir = per_package_state.destdir
 
         install_dir = os.path.join(destdir, 'usr', 'lib', self.game.shortname)
-        unpackdir = os.path.join(
-            self.get_workdir(), 'tmp', package.name + '.build.d',
-        )
 
         if package.name == 'civctp-bin':
-            fixed_bin = os.path.join(unpackdir, 'civctp.dynamic_fixed')
+            fixed_bin = os.path.join(
+                            self.get_workdir(), 'civctp.dynamic_fixed'
+                        )
             shutil.copyfile(
                 os.path.join(install_dir, 'civctp.dynamic'),
                 fixed_bin
