@@ -12,8 +12,12 @@ packages:
     depends:
       - game-data-packager-runtime (>= 77~)
       - game-data-packager-runtime-libs:i386
-      - python3-pil
-      - python3-sdl2
+      - deb: python3-pil
+        rpm: python3-pillow
+        arch: python-pillow
+      - deb: python3-sdl2
+        rpm: python3-pysdl2
+        arch: python-pysdl2
       - smac-bin:i386 (>= 6.0a)
       - smac-data (>= 6.0a)
     symlinks:
