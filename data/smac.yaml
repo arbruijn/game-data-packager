@@ -11,14 +11,13 @@ packages:
     version: "6.0a"
     depends:
       - game-data-packager-runtime (>= 77~)
-      - game-data-packager-runtime-libs:i386
       - deb: python3-pil
         rpm: python3-pillow
         arch: python-pillow
       - deb: python3-sdl2
         rpm: python3-pysdl2
         arch: python-pysdl2
-      - smac-bin:i386 (>= 6.0a)
+      - smac-bin (>= 6.0a)
       - smac-data (>= 6.0a)
     symlinks:
       $bindir/smac:
@@ -38,10 +37,12 @@ packages:
     data_type: binaries
     install_to: usr/lib/smac
     architecture: i386
+    multi_arch: foreign
     version: "6.0a"
     install:
       - patched binaries
     depends:
+      - game-data-packager-runtime-libs
       - libc.so.6
       - libfreetype.so.6
       - libSDL-1.2.so.0
