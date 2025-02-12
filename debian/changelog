@@ -1,3 +1,14 @@
+game-data-packager (85) UNRELEASED; urgency=medium
+
+  * New features:
+  * New games:
+  * New versions:
+  * Bug fixes:
+  * Debian packaging:
+  * Internal changes:
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 12 Feb 2025 15:55:32 +0000
+
 game-data-packager (84) unstable; urgency=medium
 
   * Bug fixes:
