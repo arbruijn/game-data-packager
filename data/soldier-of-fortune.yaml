@@ -7,11 +7,12 @@ binary_executables: i386
 
 packages:
   soldier-of-fortune:
+    architecture: i386
     empty: true
     version: "1.06a"
     depends:
       - game-data-packager-runtime (>= 78~)
-      - soldier-of-fortune-bin:i386 (>= 1.06a)
+      - soldier-of-fortune-bin (>= 1.06a)
       - soldier-of-fortune-data (>= 1.06a)
     symlinks:
       $bindir/soldier-of-fortune:
