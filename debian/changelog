@@ -1,3 +1,21 @@
+game-data-packager (84) UNRELEASED; urgency=medium
+
+  * Bug fixes:
+    - civctp: Fix the build [Sébastien Noel]
+    - rune, smac, soldier-of-fortune:
+      Improve packaging structure and generated dependencies on
+      .deb-based distributions [Sébastien Noel, smcv]
+      + The rune and soldier-of-fortune metapackages are now
+        Architecture: i386, matching the proprietary binaries they need
+      + The smac metapackage is still Architecture: all so that its Python
+        dependencies can work, but it depends on the i386-only smac-bin
+        package in a more robust way
+    - smac: Generate appropriate dependencies on Arch and Fedora [smcv]
+  * Debian packaging:
+    - Re-upload to unstable after NEW processing [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 12 Feb 2025 14:40:52 +0000
+
 game-data-packager (83) experimental; urgency=medium
 
   * Internal changes:
