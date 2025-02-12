@@ -7,11 +7,12 @@ binary_executables: i386
 
 packages:
   rune:
+    architecture: i386
     empty: true
     version: "1.07"
     depends:
       - game-data-packager-runtime (>= 78~)
-      - rune-bin:i386 (>= 1.07)
+      - rune-bin (>= 1.07)
       - rune-data (>= 1.07)
     symlinks:
       $bindir/rune:
