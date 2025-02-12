@@ -1,4 +1,4 @@
-game-data-packager (84) UNRELEASED; urgency=medium
+game-data-packager (84) unstable; urgency=medium
 
   * Bug fixes:
     - civctp: Fix the build [Sébastien Noel]
@@ -14,7 +14,7 @@ game-data-packager (84) UNRELEASED; urgency=medium
   * Debian packaging:
     - Re-upload to unstable after NEW processing [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Wed, 12 Feb 2025 14:40:52 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 12 Feb 2025 14:46:50 +0000
 
 game-data-packager (83) experimental; urgency=medium
 
