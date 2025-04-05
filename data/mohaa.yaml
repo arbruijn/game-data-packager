@@ -31,7 +31,23 @@ packages:
     symlinks:
       $assets/mohaa/mohaa-breakthrough: $bindir/mohaa
 
+files:
+  setup_medal_of_honor_2.0.0.21.exe:
+    other_parts: [setup_medal_of_honor_2.0.0.21-1.bin,setup_medal_of_honor_2.0.0.21-2.bin]
+    unpack:
+      format: innoextract
+    provides:
+      - mohaa assets
+      - mohaas assets
+      - mohaab assets
+
 groups:
+  GOG archive:
+    group_members: |
+      1564569984 3030b7213476b14fe52719083792d6ff setup_medal_of_honor_2.0.0.21-1.bin
+      980045118  a5538ad0837208b065cd8b10229ba717 setup_medal_of_honor_2.0.0.21-2.bin
+      1438024    2f5dd640b3994d67fc71995b743cb22c setup_medal_of_honor_2.0.0.21.exe
+
   mohaa assets:
     group_members: |
       97935960  26d6c5383a2318864549f6e625acde4d main/pak0.pk3
@@ -8869,6 +8885,9 @@ groups:
       39441828  5af8de33bfb1a08de0989fb30ce6345d maintt/video/briefinge3.roq
 
 sha1sums: |
+  8ba3071b040166cdf7215a6f8f03766ac8a0be46 setup_medal_of_honor_2.0.0.21-1.bin
+  4cd85d0a565e6a052755eaa3af98796b055548b3 setup_medal_of_honor_2.0.0.21-2.bin
+  3406d074b4513f3a917c7085432d8684e612a530 setup_medal_of_honor_2.0.0.21.exe
   051d9eba3aa57d0fec36ae385167eff39f878534 main/pak0.pk3
   52b5074a96348bc532fe9dbc9f79b31964049cf7 main/pak1.pk3
   cb55959b547ab129e3018573901cdf37643ca9cc main/pak2.pk3
@@ -17698,6 +17717,9 @@ sha1sums: |
   93244c6771d463956b1ab642ec944189210452a0 maintt/video/briefinge3.roq
 
 sha256sums: |
+  1769932cf317283a45336c7f51ea26123b2997d26d95f5f94cc745380a36c86f setup_medal_of_honor_2.0.0.21-1.bin
+  5a3f74c3ad847a1da196da1634f830b1401d94dd75e0082afb145ecf72914dd3 setup_medal_of_honor_2.0.0.21-2.bin
+  89f482cb7a169b74a957c8176d2618df614c47e83cfa3ae615af5b196c2118a7 setup_medal_of_honor_2.0.0.21.exe
   bb919bf8a7ad0ee594fb11fdbffa3671b5cbf0e947e14c1b39cf10fb9dea80a7 main/pak0.pk3
   78816658a047fe593aaf7ce09baaded255f1811f44220c5c8629278266ea27e7 main/pak1.pk3
   00133b93d350b5d82ff2d59a7d87fe94dad18147d28b6fd59dd2b5a6c816acce main/pak2.pk3
