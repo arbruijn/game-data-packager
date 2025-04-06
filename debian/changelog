@@ -3,11 +3,21 @@ game-data-packager (85) UNRELEASED; urgency=medium
   * New features:
   * New games:
   * New versions:
+    - mohaa: add GOG installer files [Sébastien Noel]
   * Bug fixes:
   * Debian packaging:
+    - Don't provide a D-Bus session bus to run Inkscape, avoiding a crash
+      with an uncaught Gio::DBus::Error (Closes: #1102099) [Santiago Vila]
+    - Set environment variables to stop Inkscape's dependencies from
+      connecting to D-Bus [smcv]
+    - Drop build-dependency on dbus-daemon, no longer needed [smcv]
+    - Wrap the build with xvfb-run, because Inkscape now expects an X11 or
+      Wayland display even when running non-interactively [smcv]
+    - Standards-Version: 4.7.2 (no changes required) [smcv]
+    - Apply full compiler hardening [smcv]
   * Internal changes:
 
- -- Simon McVittie <smcv@debian.org>  Wed, 12 Feb 2025 15:55:32 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 06 Apr 2025 14:09:53 +0100
 
 game-data-packager (84) unstable; urgency=medium
 
