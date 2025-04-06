@@ -2,6 +2,7 @@
 # GNU copyright 1997 to 1999 by Joey Hess.
 
 #export DH_VERBOSE=1
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export DH_OPTIONS
 
 include /usr/share/dpkg/pkg-info.mk
