@@ -1,10 +1,7 @@
-game-data-packager (85) UNRELEASED; urgency=medium
+game-data-packager (85) unstable; urgency=medium
 
-  * New features:
-  * New games:
   * New versions:
     - mohaa: add GOG installer files [Sébastien Noel]
-  * Bug fixes:
   * Debian packaging:
     - Don't provide a D-Bus session bus to run Inkscape, avoiding a crash
       with an uncaught Gio::DBus::Error (Closes: #1102099) [Santiago Vila]
@@ -15,9 +12,8 @@ game-data-packager (85) UNRELEASED; urgency=medium
       Wayland display even when running non-interactively [smcv]
     - Standards-Version: 4.7.2 (no changes required) [smcv]
     - Apply full compiler hardening [smcv]
-  * Internal changes:
 
- -- Simon McVittie <smcv@debian.org>  Sun, 06 Apr 2025 14:09:53 +0100
+ -- Simon McVittie <smcv@debian.org>  Sun, 06 Apr 2025 14:21:55 +0100
 
 game-data-packager (84) unstable; urgency=medium
 
