@@ -10,7 +10,6 @@ Uploaders:
  Simon McVittie <smcv@debian.org>,
 Build-Depends:
  bash-completion,
- dbus-daemon,
  debhelper-compat (= 13),
  dh-apparmor,
  dh-sequence-cruft,
