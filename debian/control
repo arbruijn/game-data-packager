@@ -21,7 +21,9 @@ Build-Depends:
  python3:any,
  python3-debian,
  python3-yaml:any,
+ xauth,
  xmlstarlet,
+ xvfb,
  zip,
 Rules-Requires-Root: no
 Standards-Version: 4.7.0
