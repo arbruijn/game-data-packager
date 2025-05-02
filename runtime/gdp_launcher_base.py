@@ -19,10 +19,10 @@ import traceback
 import zipfile
 from typing import (Any, overload)
 
-from gdp_launcher_version import GAME_PACKAGE_VERSION
+HERE = os.path.dirname(os.path.realpath(__file__))
 
 if 'GDP_UNINSTALLED' in os.environ:
-    _srcdir = os.path.dirname(os.path.abspath(__file__))
+    _srcdir = HERE
 
     if 'GDP_BUILDDIR' in os.environ:
         RUNTIME_BUILT = os.environ['GDP_BUILDDIR']
@@ -33,6 +33,11 @@ if 'GDP_UNINSTALLED' in os.environ:
 else:
     RUNTIME_BUILT = '/usr/share/games/game-data-packager-runtime'
     RUNTIME_SOURCE = '/usr/share/games/game-data-packager-runtime'
+
+if HERE not in sys.path:
+    sys.path[:0] = [HERE]
+
+from gdp_launcher_version import GAME_PACKAGE_VERSION   # noqa
 
 # Normalize environment so we can use ${XDG_DATA_HOME} unconditionally.
 # Do this before we use GLib functions that might create worker threads,

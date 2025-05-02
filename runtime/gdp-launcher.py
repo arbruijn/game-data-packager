@@ -22,6 +22,11 @@ gi.require_version('Gtk', '4.0')
 from gi.repository import (GLib, GObject)       # noqa
 from gi.repository import Gtk                   # noqa
 
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+if HERE not in sys.path:
+    sys.path[:0] = [HERE]
+
 from gdp_launcher_base import (
     Launcher,
     RUNTIME_BUILT,
