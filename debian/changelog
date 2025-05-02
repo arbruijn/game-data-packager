@@ -1,3 +1,18 @@
+game-data-packager (86) UNRELEASED; urgency=medium
+
+  * Bug fixes:
+    - runtime: Ensure that the installation directory is present in
+      sys.path (Closes: #1096186) [smcv]
+    - Never unpack the same entry from a stream more than once
+      (Closes: #1052371) [smcv]
+    - When unpacking a stream, ignore wanted files we already found [smcv]
+    - When unpacking a stream, don't remove from the list of files we
+      expect to find until after we have checked their content [smcv]
+    - Adjust a generated Lintian override to accommodate both old and new
+      syntaxes [smcv]
+
+ -- Simon McVittie <smcv@debian.org>  Fri, 02 May 2025 18:35:50 +0100
+
 game-data-packager (85) unstable; urgency=medium
 
   * New versions:
