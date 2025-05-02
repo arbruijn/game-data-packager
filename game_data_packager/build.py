@@ -1785,8 +1785,10 @@ class PackagingTask:
                     )
                 )
                 if os.path.splitext(license_file)[0].lower() == 'license':
+                    # leading and trailing * are to accommodate both old
+                    # and new Lintian versions
                     per_package_state.lintian_overrides.add(
-                        'extra-license-file usr/share/doc/{}/{}'.format(
+                        'extra-license-file *usr/share/doc/{}/{}*'.format(
                             package.name, license_file,
                         )
                     )
