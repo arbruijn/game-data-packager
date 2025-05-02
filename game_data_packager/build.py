@@ -948,8 +948,6 @@ class PackagingTask:
                     # proceed to next entry
                     continue
 
-                should_provide.discard(filename)
-
                 entryfile = unpacker.open(entry)
 
                 tmp = os.path.join(
@@ -981,6 +979,9 @@ class PackagingTask:
 
                 if not self.use_file(wanted.name, (wanted,), tmp, hf):
                     os.remove(tmp)
+
+                if filename in self.found:
+                    should_provide.discard(filename)
 
         if should_provide:
             for missing in sorted(should_provide):
