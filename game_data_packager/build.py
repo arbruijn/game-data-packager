@@ -920,6 +920,8 @@ class PackagingTask:
             if not entry.is_extractable or not entry.is_regular_file:
                 continue
 
+            candidates: list[WantedFile] = []
+
             for filename in try_to_unpack:
                 if filename in self.found:
                     continue
@@ -942,16 +944,14 @@ class PackagingTask:
                         lf = os.path.basename(lf)
 
                     if match_path.endswith('/' + lf):
-                        # use this one
+                        candidates.append(wanted)
                         break
-                else:
-                    # proceed to next entry
-                    continue
 
+            if candidates:
                 entryfile = unpacker.open(entry)
 
                 tmp = os.path.join(
-                    self.get_workdir(), 'tmp', wanted.name,
+                    self.get_workdir(), 'tmp', candidates[0].name,
                 )
                 tmpdir = os.path.dirname(tmp)
                 mkdir_p(tmpdir)
@@ -977,11 +977,12 @@ class PackagingTask:
                 if orig_time is not None:
                     os.utime(tmp, (orig_time, orig_time))
 
-                if not self.use_file(wanted.name, (wanted,), tmp, hf):
+                if not self.use_file(candidates[0].name, candidates, tmp, hf):
                     os.remove(tmp)
 
-                if filename in self.found:
-                    should_provide.discard(filename)
+                for wanted in candidates:
+                    if wanted.name in self.found:
+                        should_provide.discard(wanted.name)
 
         if should_provide:
             for missing in sorted(should_provide):
