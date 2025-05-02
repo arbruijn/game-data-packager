@@ -921,6 +921,9 @@ class PackagingTask:
                 continue
 
             for filename in try_to_unpack:
+                if filename in self.found:
+                    continue
+
                 wanted = self.game.files.get(filename)
 
                 if wanted is None:
@@ -946,9 +949,6 @@ class PackagingTask:
                     continue
 
                 should_provide.discard(filename)
-
-                if filename in self.found:
-                    continue
 
                 entryfile = unpacker.open(entry)
 
