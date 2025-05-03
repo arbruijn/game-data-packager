@@ -28,6 +28,14 @@ class IntegrationTestCase(unittest.TestCase):
         else:
             self.builddir = os.path.join(os.getcwd(), 'out')
 
+        if 'GDP_UNINSTALLED' in os.environ:
+            self.exe = os.path.join(
+                os.environ.get('GDP_BUILDDIR', 'out'),
+                'run-gdp-uninstalled',
+            )
+        else:
+            self.exe = 'game-data-packager'
+
         if not os.path.exists(os.path.join(self.builddir, 'meson-info')):
             subprocess.check_call([
                 os.environ.get('MAKE', 'make'),
@@ -81,15 +89,7 @@ class IntegrationTestCase(unittest.TestCase):
             env = os.environ.copy()
             env['GDP_PKGDATADIR'] = os.path.join(self.builddir, 'tests')
 
-            if 'GDP_UNINSTALLED' in os.environ:
-                argv = [
-                    os.path.join(
-                        os.environ.get('GDP_BUILDDIR', 'out'),
-                        'run-gdp-uninstalled',
-                    )
-                ]
-            else:
-                argv = ['game-data-packager']
+            argv = [self.exe]
 
             if install:
                 assert os.environ.get('GDP_TEST_DESTRUCTIVE', '')
@@ -398,15 +398,7 @@ class IntegrationTestCase(unittest.TestCase):
             env = os.environ.copy()
             env['GDP_PKGDATADIR'] = os.path.join(self.builddir, 'tests')
 
-            if 'GDP_UNINSTALLED' in os.environ:
-                argv = [
-                    os.path.join(
-                        os.environ.get('GDP_BUILDDIR', 'out'),
-                        'run-gdp-uninstalled',
-                    )
-                ]
-            else:
-                argv = ['game-data-packager']
+            argv = [self.exe]
 
             argv.extend([
                 '-d', os.path.join(tmp, 'out'),
