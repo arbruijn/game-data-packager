@@ -2,5 +2,6 @@
 # SPDX-License-Identifier: FSFAP
 
 test_games = [
+  'quack2',
   'scummvm',
 ]

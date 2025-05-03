@@ -7,7 +7,10 @@
 import os
 import subprocess
 import sys
+import tarfile
 import unittest
+import zipfile
+from pathlib import (Path)
 from tempfile import (TemporaryDirectory)
 
 if 'GDP_UNINSTALLED' in os.environ:
@@ -534,6 +537,173 @@ class IntegrationTestCase(unittest.TestCase):
             self.skipTest('GDP_TEST_DESTRUCTIVE not set')
 
         self.test_scummvm(install=True, gain_root='pkexec', method='dpkg')
+
+    def test_quack2_duplicates(
+        self,
+    ) -> None:
+        with TemporaryDirectory(prefix='gdptest.') as tmpdir:
+            tmp = Path(tmpdir)
+            (tmp / 'in').mkdir()
+            (tmp / 'out').mkdir()
+            (tmp / 'again').mkdir()
+
+            # Generate a mockup of Quake 2, which has some duplicate
+            # files, and some non-duplicate files of the same size and
+            # basename, among its player models.
+            #
+            # This zip file puts us onto the "unknown archive" code path.
+            with zipfile.ZipFile(
+                str(tmp / 'in' / 'data.zip'),
+                'w',
+            ) as archiver:
+                for filename in (
+                    'female/w_shotgun.md2',
+                    'female/weapon.md2',
+                ):
+                    with archiver.open(filename, 'w') as writer:
+                        writer.write(b'f shotgun')
+
+                # Same size as the female version but different content
+                for filename in (
+                    'cyborg/w_shotgun.md2',
+                    'male/w_shotgun.md2',
+                    'male/weapon.md2',
+                ):
+                    with archiver.open(filename, 'w') as writer:
+                        writer.write(b'm shotgun')
+
+                # Same size as both the male and female versions but, again,
+                # different content.
+                for filename in (
+                    'cyborg/weapon.md2',
+                ):
+                    with archiver.open(filename, 'w') as writer:
+                        writer.write(b'cy weapon')
+
+                # Different size, two different versions of content
+                for filename in (
+                    'cyborg/a_grenades.md2',
+                    'male/a_grenades.md2',
+                ):
+                    with archiver.open(filename, 'w') as writer:
+                        writer.write(b'm grenades')
+
+                for filename in (
+                    'female/a_grenades.md2',
+                ):
+                    with archiver.open(filename, 'w') as writer:
+                        writer.write(b'f grenades')
+
+            env = os.environ.copy()
+            env['GDP_PKGDATADIR'] = os.path.join(self.builddir, 'tests')
+
+            argv = [
+                self.exe,
+                '-d', str(tmp / 'out'),
+                '--no-compress',
+                '--no-download',
+                '--no-search',
+                'quack2',
+            ]
+
+            subprocess.check_call(
+                argv + [str(tmp / 'in' / 'data.zip')],
+                env=env,
+                stdout=2,
+            )
+
+            if FORMAT == 'deb':
+                import debian.deb822
+
+                filename = f'quack2-data_{GAME_PACKAGE_VERSION}_all.deb'
+
+                # Repack the .deb file as a .deb file.
+                # This reproduces https://bugs.debian.org/1052371
+                (tmp / 'out' / filename).rename(tmp / 'in' / filename)
+                subprocess.check_call(
+                    argv + [str(tmp / 'in' / filename)],
+                    env=env,
+                    stdout=2,
+                )
+
+                for data_deb in (
+                    tmp / 'in' / filename,
+                    tmp / 'out' / filename,
+                ):
+                    self.assertTrue(data_deb.is_file())
+
+                    blob = subprocess.check_output(
+                        ['dpkg-deb', '-f', str(data_deb)],
+                    )
+                    meta = debian.deb822.Deb822(blob)
+                    description = meta.get('Description')
+                    self.assertIsInstance(description, str)
+                    assert isinstance(description, str)
+
+                    self.assertEqual(meta.get('Package'), 'quack2-data')
+                    self.assertEqual(meta.get('Version'), GAME_PACKAGE_VERSION)
+                    self.assertEqual(meta.get('Priority'), 'optional')
+                    self.assertEqual(meta.get('Section'), 'local/games')
+                    self.assertEqual(meta.get('Architecture'), 'all')
+                    self.assertEqual(meta.get('Multi-Arch'), 'foreign')
+                    self.assertEqual(meta.get('Recommends'), None)
+
+                    entries: dict[str, bytes] = {}
+
+                    with subprocess.Popen(
+                        ['dpkg-deb', '--fsys-tarfile', str(data_deb)],
+                        stdout=subprocess.PIPE,
+                    ) as dpkgdeb:
+                        stdout = dpkgdeb.stdout
+                        assert stdout is not None
+
+                        with tarfile.open(
+                            'data.tar',
+                            mode='r|',
+                            fileobj=stdout,
+                        ) as untar:
+                            for entry in untar:
+                                if not entry.isfile():
+                                    continue
+
+                                if 'baseq2' not in entry.name:
+                                    continue
+
+                                reader = untar.extractfile(entry)
+                                assert reader is not None
+
+                                with reader:
+                                    entries[entry.name] = reader.read()
+
+                    p = './usr/share/games/quack2/baseq2/players'
+
+                    self.assertEqual(
+                        entries[f'{p}/cyborg/a_grenades.md2'], b'm grenades',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/cyborg/w_shotgun.md2'], b'm shotgun',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/cyborg/weapon.md2'], b'cy weapon',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/female/a_grenades.md2'], b'f grenades',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/female/w_shotgun.md2'], b'f shotgun',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/female/weapon.md2'], b'f shotgun',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/male/a_grenades.md2'], b'm grenades',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/male/w_shotgun.md2'], b'm shotgun',
+                    )
+                    self.assertEqual(
+                        entries[f'{p}/male/weapon.md2'], b'm shotgun',
+                    )
 
     def tearDown(self) -> None:
         pass

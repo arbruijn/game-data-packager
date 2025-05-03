@@ -1,0 +1,29 @@
+---
+# Copyright 2013-2025 Simon McVittie
+# SPDX-License-Identifier: FSFAP
+
+longname: Not Quake II
+copyright: '\u00a9 1970 nobody'
+
+packages:
+  quack2-data:
+    longname: Not Quake II
+    install:
+    - duplicates
+
+groups:
+  duplicates: |
+    10  b314b4281f8d4c7d2715edfeaa907170 baseq2/players/cyborg/a_grenades.md2
+    9   9e8f8f28235c9aaa52925eb58378e9e9 baseq2/players/cyborg/w_shotgun.md2
+    9   d4fb90029f8ff19acb55bd6da1ca3609 baseq2/players/cyborg/weapon.md2
+
+    10  e95437b2a7ca078b0ddebc6eb0c00705 baseq2/players/female/a_grenades.md2
+    9   a04d9cef57bfd88e0b222c4dcab6c96f baseq2/players/female/w_shotgun.md2
+    9   a04d9cef57bfd88e0b222c4dcab6c96f baseq2/players/female/weapon.md2
+
+    10  b314b4281f8d4c7d2715edfeaa907170 baseq2/players/male/a_grenades.md2
+    9   9e8f8f28235c9aaa52925eb58378e9e9 baseq2/players/male/w_shotgun.md2
+    9   9e8f8f28235c9aaa52925eb58378e9e9 baseq2/players/male/weapon.md2
+
+...
+# vim:set sw=2 sts=2 et:
