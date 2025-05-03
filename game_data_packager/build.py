@@ -949,6 +949,11 @@ class PackagingTask:
                         break
 
             if candidates and still_need:
+                logger.debug(
+                    'extracting %s because it could be %s',
+                    entry.name,
+                    ' or '.join([wanted.name for wanted in candidates])
+                )
                 entryfile = unpacker.open(entry)
 
                 tmpdir = os.path.join(self.get_workdir(), 'tmp')
