@@ -975,7 +975,12 @@ class PackagingTask:
                 if orig_time is not None:
                     os.utime(tmp, (orig_time, orig_time))
 
-                if not self.use_file(candidates[0].name, candidates, tmp, hf):
+                if not self.use_file(
+                    'possible ' + ' or '.join(still_need),
+                    candidates,
+                    tmp,
+                    hf,
+                ):
                     os.remove(tmp)
 
                 for wanted in candidates:
