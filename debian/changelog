@@ -1,4 +1,4 @@
-game-data-packager (86) UNRELEASED; urgency=medium
+game-data-packager (85.1) unstable; urgency=medium
 
   * Bug fixes:
     - runtime: Ensure that the installation directory is present in
@@ -8,10 +8,14 @@ game-data-packager (86) UNRELEASED; urgency=medium
     - When unpacking a stream, ignore wanted files we already found [smcv]
     - When unpacking a stream, don't remove from the list of files we
       expect to find until after we have checked their content [smcv]
+    - When unpacking a stream, make sure each unpacked file gets a unique
+      temporary name [smcv]
     - Adjust a generated Lintian override to accommodate both old and new
       syntaxes [smcv]
+  * Internal changes:
+    - Add a regression test for #1052371 [smcv]
 
- -- Simon McVittie <smcv@debian.org>  Fri, 02 May 2025 18:35:50 +0100
+ -- Simon McVittie <smcv@debian.org>  Sat, 03 May 2025 16:43:46 +0100
 
 game-data-packager (85) unstable; urgency=medium
 
