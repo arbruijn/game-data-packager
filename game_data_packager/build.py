@@ -921,11 +921,9 @@ class PackagingTask:
                 continue
 
             candidates: list[WantedFile] = []
+            still_need: set[str] = set()
 
             for filename in try_to_unpack:
-                if filename in self.found:
-                    continue
-
                 wanted = self.game.files.get(filename)
 
                 if wanted is None:
@@ -944,10 +942,13 @@ class PackagingTask:
                         lf = os.path.basename(lf)
 
                     if match_path.endswith('/' + lf):
+                        if filename not in self.found:
+                            still_need.add(filename)
+
                         candidates.append(wanted)
                         break
 
-            if candidates:
+            if candidates and still_need:
                 entryfile = unpacker.open(entry)
 
                 tmpdir = os.path.join(self.get_workdir(), 'tmp')
