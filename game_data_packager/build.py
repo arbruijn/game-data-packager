@@ -950,13 +950,10 @@ class PackagingTask:
             if candidates:
                 entryfile = unpacker.open(entry)
 
-                tmp = os.path.join(
-                    self.get_workdir(), 'tmp', candidates[0].name,
-                )
-                tmpdir = os.path.dirname(tmp)
+                tmpdir = os.path.join(self.get_workdir(), 'tmp')
                 mkdir_p(tmpdir)
-
-                wf = open(tmp, 'wb')
+                fd, tmp = tempfile.mkstemp(dir=tmpdir)
+                wf = os.fdopen(fd, 'wb')
 
                 hf = HashedFile.from_file(
                         name + '//' + entry.name, entryfile, wf,
