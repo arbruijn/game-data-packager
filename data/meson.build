@@ -44,6 +44,7 @@ supported_games = [
   'descent2',
   'descent3',
   'detective-gallo',
+  'diablo',
   'dig',
   'discworld-1',
   'discworld-2',

@@ -1,0 +1,75 @@
+---
+longname: "Diablo"
+franchise: Diablo
+engine: devilutionx
+copyright: "\u00a9 1996 Blizzard"
+genre: Hack-N-Slash
+
+packages:
+  diablo-data:
+    install:
+      - DIABDAT.MPQ
+    doc:
+      - Readme.txt
+      - gog pdf
+
+  diablo-hellfire-data:
+    expansion_for: diablo-data
+    longname: "Diablo: Hellfire"
+    install_to: $assets/diablo
+    install:
+      - hellfire mpq
+
+files:
+  setup_diablo_1.09_hellfire_v4_(78466).exe:
+    unpack:
+      format: innoextract
+    provides:
+      - DIABDAT.MPQ
+      - hellfire mpq
+      - gog pdf
+      - Readme.txt
+
+groups:
+  misc: |
+      850246944 c4d36192c35eb5f34faa1d97aae34455 setup_diablo_1.09_hellfire_v4_(78466).exe
+      22519     76ee8f3222887e4e37c75911d6c73d43 Readme.txt
+      517501282 011bc6518e6166206231080a4440b373 DIABDAT.MPQ
+
+  gog pdf: |
+      23597268  8a8c103b694f46ab8eb9e026b443181b MANUAL.PDF
+      3928909   ebe481e7e0cb5ee36577a914b9a80709 MANUAL_DE.PDF
+      6003380   e6686dcbf925a8000c592c86008ea438 MANUAL_FR.PDF
+      5520433   281ff77ec29623f84f229ae814c8149b MANUAL_IT.PDF
+
+  hellfire mpq: |
+      65502336  c996bd970df13ea7aa5e2417f8e78b9f hellfire.mpq
+      37658368  5a6b8f1ef6d505d469c31aef6e48e89d hfmonk.mpq
+      34379360  5f79b271b4a291fc8968df7e8aa80d52 hfmusic.mpq
+      37743520  6ae6ce3e89ece92c1e3e912a91d0b186 hfvoice.mpq
+
+sha1sums: |
+  bf21c5b84b014ec930c1b14d33ef8284b9d00a2b setup_diablo_1.09_hellfire_v4_(78466).exe
+  5cfd971abb25602731fef0c9b43eb7d7447f296e DIABDAT.MPQ
+  027d9b919805126f3aa156aad7d8a67096b04ffb MANUAL.PDF
+  28a04d7909682cd7619375fa598559bd28d777a9 MANUAL_DE.PDF
+  07fce9d0e7910ee264c7d99fdfe2cf81186af561 MANUAL_FR.PDF
+  7ae7787de668f2517858ec6ac7ee7ddc00eb088d MANUAL_IT.PDF
+  6b6b776f19e0424cc3a8d46851960769b06ebed6 Readme.txt
+  4852a68a70f7f55a28084281a96e95c2027c5137 hellfire.mpq
+  47f44845803b05fa243c4733995b08cbaa0dbe37 hfmonk.mpq
+  5d64d26798738c503b0aa1651c1534ff5488291c hfmusic.mpq
+  04e7fe3a5509013cbf22d0937817e2775226993e hfvoice.mpq
+
+sha256sums: |
+  ed8d8b05ecc6a6e539b41f3fc4807de528b1123fdf6a2a7bd38be3486b12cb84 setup_diablo_1.09_hellfire_v4_(78466).exe
+  63fb47d9c76484024c7640d90ab6b7ec5e13f567a7e1a917b6c03a6631d3f2b0 DIABDAT.MPQ
+  af45c45e07d57f4662d7325fc17e5dcddcdb099693d59ba73b17c20362868fc5 MANUAL.PDF
+  a61bc68f3ec20bee56683ad1a4715cc9229100ace724cba8d2c9ff9a6e65beda MANUAL_DE.PDF
+  18de1e257bb920552e82f90c968a342d4a9724159b832ff920bf57f6128985ce MANUAL_FR.PDF
+  6d66d781438831c7f4e461416d9dd6e84944e94e4df10a83725f80ec46c25abb MANUAL_IT.PDF
+  59fee3333f387e9f56326b97cd88eb39528937c77d986be75afa2f6c77f219a3 Readme.txt
+  bbbd3e4b09db3c16d72e3f8503058dd09a8aaecccf486c3b6a0fca270cef9ba8 hellfire.mpq
+  5358fa2aa6c7bfdd3bfdd07b0457807d3220a60cfe8b1967a0938b433a9b33c5 hfmonk.mpq
+  2d719ef13502bf3c68eb4771411391bd37bb420d753eb6239becb063c6918de1 hfmusic.mpq
+  243fec5f04710ba316b9f61065a257e47c1404b13f63c52541ed4eb714267b72 hfvoice.mpq
