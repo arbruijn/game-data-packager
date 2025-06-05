@@ -3,7 +3,7 @@
 
 project(
   'game-data-packager',
-  version : '85.1',
+  version : '86',
   meson_version : '>= 0.61.0',
   default_options : [
     'warning_level=3',
