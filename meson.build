@@ -252,6 +252,7 @@ foreach exe : [
   'openjk_sp',
   'openjkded',
   'openjo_sp',
+  'postal1',
   'prey',
   'quake',
   'quake-server',

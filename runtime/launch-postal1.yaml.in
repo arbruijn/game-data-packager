@@ -1,0 +1,16 @@
+---
+required_files:
+  - res/res.sak
+  - res/fonts/system1.fnt
+  - res/game/game.sak
+  - res/shell/shell.sak
+base_directories:
+  - $prefix/lib/postal1
+  - $assets/postal1
+dot_directory: $${XDG_DATA_HOME}/PostalPlus
+old_dot_directories:
+  - ~/.postal1
+copy_into_dot_directory:
+  - POSTAL.INI
+working_directory: $assets/postal1
+argv: ["$prefix/lib/postal1/postal1"]
