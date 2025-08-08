@@ -19,7 +19,6 @@ packages:
       - POSTAL1 - documentation
     install:
       - POSTAL1 - assets
-      - POSTAL.INI
       - res/credits.txt
       - res/game/22050_16.sak
       - res/levels/postal_plus_realms.ini
