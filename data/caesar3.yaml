@@ -4,6 +4,7 @@ franchise: Caesar
 copyright: "\u00a9 1998 Activision Publishing Inc."
 engine: julius | augustus
 genre: Strategy
+missing_langs: [de]
 
 packages:
   caesar3-en-data:
