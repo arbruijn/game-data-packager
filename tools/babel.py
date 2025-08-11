@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import os
+from datetime import datetime, timezone
 
 from game_data_packager.build import (FillResult)
 from game_data_packager.game import (load_games)
@@ -370,9 +371,13 @@ html.write('''<td colspan=%s>&nbsp;</td>
 <li>! : language is missing</li>
 <li>* : multi-lang support in a single package</li>
 </ul>
+<p>Generated: %s</p>
 </body>
 </html>
-''' % len(SHOPS)
+''' % (
+        len(SHOPS),
+        datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    )
 )
 
 html.close()
