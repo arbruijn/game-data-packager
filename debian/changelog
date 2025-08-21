@@ -1,12 +1,18 @@
 game-data-packager (86) UNRELEASED; urgency=medium
 
   * New games:
+    - Diablo, for use with the devolutionx engine [Sébastien Noel]
   * New versions:
   * Bug fixes:
+    - Add support for Portal 1 to the launcher [Sébastien Noel]
+    - Don't install POSTAL.INI into Postal 1 [Sébastien Noel]
+    - Tag some games with their genre [Sébastien Noel]
+    - Fix an incorrect file list in larry7 [Alexandre Detiste]
+    - Mark German version of Caesar III as missing [Alexandre Detiste]
   * Debian packaging:
   * Internal changes:
 
- -- Simon McVittie <smcv@debian.org>  Thu, 05 Jun 2025 15:49:48 +0100
+ -- Simon McVittie <smcv@debian.org>  Thu, 21 Aug 2025 23:09:45 +0100
 
 game-data-packager (85.1) unstable; urgency=medium
 
