@@ -43,10 +43,8 @@ class Quake2Task(PackagingTask):
         requested: bool = False,
     ) -> FillResult:
         assert package is not None
-        if package.name in (
-            'quake2-reckoning-data',
-            'quake2-groundzero-data',
-            'quake2-zaero-data',
+        if (
+            package.name == 'quake2-zaero-data'
         ) and (
             self.packaging.get_architecture()
             != self.builder_packaging.get_architecture()
@@ -70,21 +68,14 @@ class Quake2Task(PackagingTask):
         package = per_package_state.package
         destdir = per_package_state.destdir
 
-        if package.name not in ('quake2-reckoning-data',
-                                'quake2-groundzero-data',
-                                'quake2-zaero-data',
-                                ):
+        if package.name != 'quake2-zaero-data':
             return
 
         subdir = {
-            'quake2-groundzero-data': 'rogue',
-            'quake2-reckoning-data': 'xatrix',
             'quake2-zaero-data': 'zaero',
         }[package.name]
 
         source_is_github_commit_zip = {
-            'quake2-groundzero-data': False,
-            'quake2-reckoning-data': False,
             'quake2-zaero-data': True,
         }[package.name]
 
