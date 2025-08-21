@@ -47,6 +47,7 @@ foreach icon : quake_icons
       '--export-filename=@OUTPUT@',
       '@INPUT@',
     ],
+    env: inkscape_env,
     install : true,
     install_dir : get_option('datadir') / 'icons' / 'hicolor' / '48x48' / 'apps',
   )

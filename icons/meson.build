@@ -1,6 +1,18 @@
 # Copyright 2022 Simon McVittie
 # SPDX-License-Identifier: FSFAP
 
+inkscape_env = environment([
+  'DBUS_SESSION_BUS_ADDRESS=invalid:',
+  'GIO_USE_MEMORY_MONITOR=none',
+  'GIO_USE_NETWORK_MONITOR=netlink',
+  'GIO_USE_PORTALS=0',
+  'GIO_USE_POWER_PROFILE_MONITOR=none',
+  'GIO_USE_VFS=local',
+  'GIO_USE_VOLUME_MONITOR=unix',
+  'GSETTINGS_BACKEND=memory',
+  'GTK_USE_PORTAL=0',
+])
+
 install_data(
   'quake3-tango.png',
   'quake3-teamarena-tango.png',
@@ -97,6 +109,7 @@ foreach icon : quake_icons
       'layer-' + icon['game'] + '-256',
       '@OUTPUT@',
     ],
+    env: inkscape_env,
     install : true,
     install_dir : get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'apps',
   )

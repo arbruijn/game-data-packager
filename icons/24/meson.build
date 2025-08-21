@@ -14,6 +14,7 @@ foreach icon : quake_icons_22
       '@INPUT@',
       '@OUTPUT@',
     ],
+    env: inkscape_env,
     install : true,
     install_dir : get_option('datadir') / 'icons' / 'hicolor' / '24x24' / 'apps',
   )
