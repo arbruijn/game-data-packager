@@ -3,12 +3,18 @@ game-data-packager (86) UNRELEASED; urgency=medium
   * New games:
     - Diablo, for use with the devolutionx engine [Sébastien Noel]
   * New versions:
-  * Bug fixes:
+  * Enhancements and bug fixes:
     - Add support for Portal 1 to the launcher [Sébastien Noel]
     - Don't install POSTAL.INI into Postal 1 [Sébastien Noel]
     - Tag some games with their genre [Sébastien Noel]
     - Fix an incorrect file list in larry7 [Alexandre Detiste]
     - Mark German version of Caesar III as missing [Alexandre Detiste]
+    - Set environment variables to stop Inkscape's dependencies from
+      connecting to D-Bus in the upstream build system, not just the
+      Debian packaging [smcv]
+    - quake2: Stop building native-code game modules for official mission
+      packs; these are included in yamagi-quake2{,-core} since Debian 13
+      and Ubuntu 24.04 [smcv]
   * Debian packaging:
   * Internal changes:
 
