@@ -10,8 +10,11 @@ inkscape_env = environment([
   'GIO_USE_VFS=local',
   'GIO_USE_VOLUME_MONITOR=unix',
   'GSETTINGS_BACKEND=memory',
+  'GTK_A11Y=none',
   'GTK_USE_PORTAL=0',
+  'NO_AT_BRIDGE=1',
 ])
+inkscape_env.unset(['XDG_RUNTIME_DIR'])
 
 install_data(
   'quake3-tango.png',
