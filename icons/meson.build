@@ -148,6 +148,7 @@ foreach svg : [
       '--export-filename=@OUTPUT@',
       '@INPUT@',
     ],
+    env: inkscape_env,
     install : true,
     install_dir : pkgdatadir,
   )
@@ -162,6 +163,7 @@ foreach svg : [
       '--export-filename=@OUTPUT@',
       '@INPUT@',
     ],
+    env: inkscape_env,
   )
   custom_target(
     svg + '.svgz',
