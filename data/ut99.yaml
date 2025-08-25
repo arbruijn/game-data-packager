@@ -720,6 +720,9 @@ groups:
       11617     d917da663ae7d7999084f5c4c28cedd9 Maps/Entry.unr?ut99
       11729     8fb7108c6ba83123588b6aa83b9a7b39 Maps/UT-Logo-Map.unr
 
+  # TODO: We don't yet know how to uncompress these.
+  # Perhaps https://github.com/rjek/uz2 will help, although that's UT2004
+  # rather than UT99 compression.
   compressed maps:
     group_members: |
       1118585   6ad27d2ca24c7804c40855a25be9b1bf Maps/AS-Frigate.unr.uz
