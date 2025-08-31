@@ -104,6 +104,7 @@ packages:
     - sigil.wad
     - sigil_v1_21.zip
     - sigil_v1_21.zip?repacked
+    - sigil_v1_23.zip
     license:
     - sigil.txt
 
@@ -148,6 +149,7 @@ packages:
     - sigil_compat.wad
     - sigil_v1_21.zip
     - sigil_v1_21.zip?repacked
+    - sigil_v1_23.zip
     license:
     - sigil.txt
 
@@ -258,13 +260,21 @@ files:
     - sigil_v1_21.txt?1.21
 
   sigil_v1_21.zip?repacked:
-    download: https://romero.com/s/SIGIL_v1_21.zip
     unpack:
       format: zip
     provides:
     - sigil_v1_21.wad?1.21
     - sigil_compat_v1_21.wad?1.21
     - sigil_v1_21.txt?1.21
+
+  sigil_v1_23.zip:
+    download: https://romero.com/s/SIGIL_V1_23-8fh4.zip
+    unpack:
+      format: zip
+    provides:
+    - sigil_v1_23.wad?1.23
+    - sigil_compat_v1_23.wad?1.23
+    - sigil_v1_23.txt?1.23
 
   sigil_ii_v1_0.zip:
     download: https://romero.com/s/SIGIL_II_V1_0.zip
@@ -279,10 +289,16 @@ files:
     - sigil.txt?1.0
     - sigil.txt?1.1
     - sigil_v1_21.txt?1.21
+    - sigil_v1_23.txt?1.23
 
   sigil_v1_21.txt?1.21:
     look_for:
       - sigil_v1_21.txt
+      - sigil.txt
+
+  sigil_v1_23.txt?1.23:
+    look_for:
+      - sigil_v1_23.txt
       - sigil.txt
 
   sigil.wad:
@@ -291,6 +307,7 @@ files:
     - sigil.wad?1.1
     - sigil_v1_2.wad?1.2
     - sigil_v1_21.wad?1.21
+    - sigil_v1_23.wad?1.23
 
   sigil_v1_2.wad?1.2:
     look_for:
@@ -300,6 +317,11 @@ files:
   sigil_v1_21.wad?1.21:
     look_for:
       - sigil_v1_21.wad
+      - sigil.wad
+
+  sigil_v1_23.wad?1.23:
+    look_for:
+      - sigil_v1_23.wad
       - sigil.wad
 
   sigil2.txt:
@@ -326,6 +348,7 @@ files:
     - sigil_compat.wad?1.1
     - sigil_compat_v1_2.wad?1.2
     - sigil_compat_v1_21.wad?1.21
+    - sigil_compat_v1_23.wad?1.23
 
   sigil_compat_v1_2.wad?1.2:
     look_for:
@@ -335,6 +358,11 @@ files:
   sigil_compat_v1_21.wad?1.21:
     look_for:
       - sigil_compat_v1_21.wad
+      - sigil_compat.wad
+
+  sigil_compat_v1_23.wad?1.23:
+    look_for:
+      - sigil_compat_v1_23.wad
       - sigil_compat.wad
 
 groups:
@@ -348,6 +376,7 @@ groups:
       4161      25fe608528d58a34c3e6ec24f0469ff3 sigil.txt?1.0
       4915      dbc3cf6c1bad234b2aa292010d84e740 sigil.txt?1.1
       5030      b9f7622bc7cf7b0c3f67274d74b0f4ce sigil_v1_21.txt?1.21
+      5001      1b1476575ed7883d2a17d8554c7941d0 sigil_v1_23.txt?1.23
       3586      122b0992e23ed6a917995dc142c9abae sigil_ii_v1_0.txt
 
   archives:
@@ -360,6 +389,7 @@ groups:
       220162    69084c43103c8f897a4993afded46b1b e1m8b.zip
       3250888   a8a21362cc0e4edb3b3a0648723d47fd sigil_v1_21.zip
       3251831   7c65b3de2c3f705bec55843be005fa31 sigil_v1_21.zip?repacked
+      3270225   5cc668b55ba570ab6a0cbd3f2aadcee6 sigil_v1_23.zip
       2012026   f4fc701967692eeeed355561db897d30 sigil_ii_v1_0.zip
 
   iwads:
@@ -396,10 +426,12 @@ groups:
       4525740   1fe9daa0e837c7452eb2f91aac2cc983 sigil.wad?1.1
       4639917   427ca995600970abcd2efcc684a64c88 sigil_v1_2.wad?1.2
       4640210   743d6323cb2b9be24c258ff0fc350883 sigil_v1_21.wad?1.21
+      4640555   edd5c3dfd3fb1c981cf7390c5c14454e sigil_v1_23.wad?1.23
       4468256   a775262ca0e423468196803b71a57a43 sigil_compat.wad?1.0
       4483345   c04912beab6aa82c114a19c976ec8c0d sigil_compat.wad?1.1
       4633831   9285e9cc2dbd87d238baab37d700c644 sigil_compat_v1_2.wad?1.2
       4634157   573f3f178c76709f512089ed15484391 sigil_compat_v1_21.wad?1.21
+      4634503   e4c5ab58e226bfcc8761f35204aeb3fc sigil_compat_v1_23.wad?1.23
       162146269 b424dcf46ae55a496c34ac37cce32646 sigil_shreds.wad
       162146269 343faa815928c58faa08939a4502d5d2 sigil_shreds_compat.wad
       5632323   d0442f5a75f2faef3405c09a0c3acc58 sigil_ii_v1_0.wad
@@ -431,18 +463,22 @@ sha1sums: |
   5718c140d05702d585a3b086ab742ef6bc8be242 sigil.txt?1.0
   208fa2731c17368196b8ac81988c6b1e757c7c2a sigil.txt?1.1
   4b2eadb3288a996e786669cfc16e7d4e5e104682 sigil_v1_21.txt?1.21
+  187fd906ceaa44ee38ff3079621c35be190dd74b sigil_v1_23.txt?1.23
   5e5241f49f0dbb7a6f6df3d46b494c1e163a2c53 sigil.wad?1.0
   1d95e599a1587d1130bf24356a73b817ac2c1b57 sigil.wad?1.1
   ca88fa5749e494af5a757866c14008c305428ab6 sigil_v1_2.wad?1.2
   e2efdf379e1383c4e15c03de89063361897cd459 sigil_v1_21.wad?1.21
+  c8ae9fb652d173212809da21c87803856fa9407b sigil_v1_23.wad?1.23
   c7b52480221678f96daf8b8c34d08e05a4591704 sigil_compat.wad?1.0
   60641c2519ba95565c714de09b1cf1358c4905fd sigil_compat.wad?1.1
   90e02ee6fd023f6d62a64d71c05c4f00a841e7bd sigil_compat_v1_2.wad?1.2
   b5e68950820b3a0385375dbace81376e73568207 sigil_compat_v1_21.wad?1.21
+  b5493e3d1f19795ca856602ad50eeb3833166738 sigil_compat_v1_23.wad?1.23
   efdc3b2255a50b1b058ac609044cbd5e36029bc4 sigil_shreds.wad
   42a5034d76a4effb4a26194dbb90d6ee859e8374 sigil_shreds_compat.wad
   2eadbf82dc03e4aab9403ef7137a2c1007547328 sigil_v1_21.zip
   0bc3df9ffde079892f3ff41d677b0ba3cd06e233 sigil_v1_21.zip?repacked
+  de572972c017c6723ac070b6240fe162b0fb50cd sigil_v1_23.zip
   b69e087c9a82b4d23785db491e330c15de6b6839 sigil_ii_v1_0.txt
   ad2c6e8367afbeef74e9e09b6b1e4da88c0576b4 sigil_ii_v1_0.wad
   b085aeeece7a6a68f4a8b0b5d111f2a973ade860 sigil_ii_v1_0.zip
@@ -450,6 +486,7 @@ sha1sums: |
 
 sha256sums: |
   ac7a507845c9c703e07950a6ec1f076a931f99c3112721d0956bcea780a34fda sigil_v1_21.zip?repacked
+  57c35a6bcd722433fc97344314e52c06c91fdfde33b18c6d1c14a4d29e229105 sigil_v1_23.zip
   7c6dab2977c157311d945fb2afa7f8a27399d9a5040e768a82a506a333733f4a sigil_ii_v1_0.txt
   9cadd239ea960ad40eeb655757941313cc8cb4f5f1c07a701ac986be4710a359 sigil_ii_v1_0.wad
   41741ce797e6faf9ebd0e3d577b5eaf9a648b64d850fbd741c1b9c28d8461017 sigil_ii_v1_0.zip
