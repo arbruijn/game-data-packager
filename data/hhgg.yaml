@@ -29,7 +29,7 @@ packages:
 
 files:
   hhgg.z3:
-    download: http://www.douglasadams.com/creations/hhgg.z3
+    download: https://eblong.com/infocom/gamefiles/hitchhiker-r59-s851108.z3
   hhgg.png:
     download: http://icons.iconarchive.com/icons/iconshock/hitchhikers-guide/128/Arthur-Dent-icon.png
     install_to: usr/share/pixmaps
