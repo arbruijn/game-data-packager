@@ -487,6 +487,10 @@ class Template:
                 if out_name.startswith(prefix + '/'):
                     out_name = out_name[len(prefix) + 1:]
 
+            # we can't output trailing space in yaml multiline block
+            if out_name.endswith(' '):
+                out_name += '?trailing_space'
+
             if out_name not in self.game.files:
                 pass
             elif lang and out_name + '?' + lang not in self.game.files:
