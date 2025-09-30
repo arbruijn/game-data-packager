@@ -3,22 +3,25 @@ game-data-packager (86) UNRELEASED; urgency=medium
   * New games:
     - Diablo, for use with the devolutionx engine [Sébastien Noel]
   * New versions:
+    - doom: Sigil 1.23 [Sébastien Noel]
   * Enhancements and bug fixes:
-    - Add support for Portal 1 to the launcher [Sébastien Noel]
-    - Don't install POSTAL.INI into Postal 1 [Sébastien Noel]
-    - Tag some games with their genre [Sébastien Noel]
-    - Fix an incorrect file list in larry7 [Alexandre Detiste]
-    - Mark German version of Caesar III as missing [Alexandre Detiste]
-    - Set environment variables to stop Inkscape's dependencies from
-      connecting to D-Bus in the upstream build system, not just the
-      Debian packaging [smcv]
+    - caesar3: Mark German version as missing [Alexandre Detiste]
+    - hhgg: Download from Zarf's archive instead of douglasadams.com
+      (Closes: #1114590)
+    - larry7: Fix an incorrect file list [Alexandre Detiste]
+    - postal1: Add support for Postal 1 to the launcher [Sébastien Noel]
+    - postal1: Don't install POSTAL.INI [Sébastien Noel]
     - quake2: Stop building native-code game modules for official mission
       packs; these are included in yamagi-quake2{,-core} since Debian 13
       and Ubuntu 24.04 [smcv]
+    - Tag some games with their genre [Sébastien Noel]
+    - Set environment variables to stop Inkscape's dependencies from
+      connecting to D-Bus in the upstream build system, not just the
+      Debian packaging [smcv]
   * Debian packaging:
   * Internal changes:
 
- -- Simon McVittie <smcv@debian.org>  Thu, 21 Aug 2025 23:09:45 +0100
+ -- Simon McVittie <smcv@debian.org>  Tue, 30 Sep 2025 23:43:29 +0100
 
 game-data-packager (85.1) unstable; urgency=medium
 
