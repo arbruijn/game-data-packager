@@ -397,9 +397,21 @@ Recommends:
  libasound2-plugins | pipewire-alsa,
  pulseaudio | pipewire-alsa,
  pulseaudio | pipewire-audio,
+Suggests:
+ nvidia-driver-libs,
 Description: Helper libraries required by legacy i386 binary-only games
  This package provides Recommends and Suggests on some libraries that are
  required for 32-bit games on some systems, but not required on others.
+ .
+ For accelerated graphics:
+ .
+  * On systems that use Mesa graphics drivers, no additional graphics
+    drivers are needed: libglx-mesa0:i386 should have been installed
+    automatically by games that require it.
+  * On systems that use the Nvidia proprietary graphics driver, please
+    install nvidia-driver-libs:i386.
+ .
+ For sound:
  .
   * On systems that use pipewire for sound, such as default GNOME
     desktop installations since Debian 12, please install
