@@ -12,6 +12,7 @@ packages:
     version: "6.0a"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - deb: python3-pil
         rpm: python3-pillow
         arch: python-pillow

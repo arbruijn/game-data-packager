@@ -13,6 +13,7 @@ packages:
     version: "1.54c"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - railroad-tycoon2-bin (>= 1.54c)
       - railroad-tycoon2-data (>= 1.54c)
     symlinks:

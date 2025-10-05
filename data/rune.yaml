@@ -12,6 +12,7 @@ packages:
     version: "1.07"
     depends:
       - game-data-packager-runtime (>= 78~)
+      - game-data-packager-runtime-libs
       - rune-bin (>= 1.07)
       - rune-data (>= 1.07)
     symlinks:

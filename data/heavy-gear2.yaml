@@ -13,6 +13,7 @@ packages:
     version: "1.0b"
     depends:
       - game-data-packager-runtime (>= 79~)
+      - game-data-packager-runtime-libs
       - heavy-gear2-bin (>= 1.0b)
       - heavy-gear2-data (>= 1.0b)
     symlinks:

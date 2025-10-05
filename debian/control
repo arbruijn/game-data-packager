@@ -294,11 +294,8 @@ Pre-Depends:
 Depends:
  etqw-bin | game-data-packager,
  game-data-packager-runtime (>= ${source:Version}),
+ game-data-packager-runtime-libs (>= ${source:Version}),
  ${misc:Depends},
-Recommends:
- libasound2-plugins | pipewire-alsa,
- pulseaudio | pipewire-alsa,
- pulseaudio | pipewire-audio,
 Suggests:
  etqw-pb-bin,
 Description: science-fiction-themed multiplayer first person shooter
@@ -315,6 +312,10 @@ Description: science-fiction-themed multiplayer first person shooter
  etqw-bin, and etqw-data.
  Creating those packages requires data files from an "Enemy Territory:
  Quake Wars" installation or DVD.
+ .
+ Additional i386 libraries are required for sound and accelerated graphics
+ on some systems. Please see the game-data-packager-runtime-libs package's
+ description for details.
 
 Package: etqw-server
 Architecture: i386
@@ -393,12 +394,22 @@ Depends:
  ${shlibs:Depends},
 Recommends:
  game-data-packager-runtime (>= ${source:Version}),
+ libasound2-plugins | pipewire-alsa,
+ pulseaudio | pipewire-alsa,
+ pulseaudio | pipewire-audio,
 Description: Helper libraries required by legacy i386 binary-only games
- Some old binary-only games released by Loki Entertainment for Linux 2.4
- in 1999-2001 requires library compatibility workarounds to run on modern
- systems.
+ This package provides Recommends and Suggests on some libraries that are
+ required for 32-bit games on some systems, but not required on others.
  .
- This package is required if you want to play any of these games:
+  * On systems that use pipewire for sound, such as default GNOME
+    desktop installations since Debian 12, please install
+    pipewire-alsa:i386.
+  * On systems that use the pulseaudio, jackd1 or jackd2 sound servers,
+    please install libasound2-plugins:i386.
+ .
+ Some old binary-only games released by Loki Entertainment for Linux 2.4
+ in 1999-2001 also require library compatibility workarounds to run on
+ modern systems, which are provided by this package. Affected games include:
  .
   * Civilization: Call to Power
   * Kohan: Immortal Sovereigns
@@ -567,6 +578,7 @@ Pre-Depends:
  ${misc:Pre-Depends},
 Depends:
  game-data-packager-runtime (>= ${source:Version}),
+ game-data-packager-runtime-libs (>= ${source:Version}),
  libasound2t64,
  libgcc-s1 | libgcc1,
  libgl1,
@@ -577,10 +589,6 @@ Depends:
  quake4-bin | game-data-packager,
  zlib1g,
  ${misc:Depends},
-Recommends:
- libasound2-plugins | pipewire-alsa,
- pulseaudio | pipewire-alsa,
- pulseaudio | pipewire-audio,
 Description: science-fiction-themed first person shooter
  Quake 4 is a first-person shooter game by Raven Software and id Software,
  released in 2005. This package contains a launcher script and menu
@@ -596,6 +604,10 @@ Description: science-fiction-themed first person shooter
  or quake4-censored-de-data (for the incompatible version sold in
  Germany). Creating those packages requires data files from a Quake 4
  installation or DVD.
+ .
+ Additional i386 libraries are required for sound and accelerated graphics
+ on some systems. Please see the game-data-packager-runtime-libs package's
+ description for details.
 
 Package: quake4-server
 Architecture: i386

@@ -13,6 +13,7 @@ packages:
     version: "1.06c"
     depends:
       - game-data-packager-runtime (>= 77~)
+      - game-data-packager-runtime-libs
       - heretic2-bin (>= 1.06c)
       - heretic2-data (>= 1.06c)
     symlinks:

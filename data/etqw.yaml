@@ -37,6 +37,7 @@ packages:
     depends:
       - etqw-data
       - game-data-packager-runtime
+      - game-data-packager-runtime-libs
       - libc.so.6 (>= 2.2.4)
       - libgcc_s.so.1 (>= 4.1.2)
       - libjpeg.so.62
