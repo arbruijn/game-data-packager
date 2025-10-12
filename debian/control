@@ -24,7 +24,6 @@ Build-Depends:
  xmlstarlet,
  xvfb,
  zip,
-Rules-Requires-Root: no
 Standards-Version: 4.7.2
 Vcs-Git: https://salsa.debian.org/games-team/game-data-packager.git
 Vcs-Browser: https://salsa.debian.org/games-team/game-data-packager
