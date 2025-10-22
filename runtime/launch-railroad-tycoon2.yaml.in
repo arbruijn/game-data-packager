@@ -9,8 +9,9 @@ required_files:
 base_directories:
   - $assets/railroad-tycoon2
   - $prefix/lib/railroad-tycoon2
-fake_cdrom_path: $assets/railroad-tycoon2/music
 dot_directory: ~/.loki/rt2
+extra_env:
+  SDL12COMPAT_FAKE_CDROM_PATH: $assets/railroad-tycoon2/music
 library_symlinks:
   destination_subdirectory: System
   symlinks:

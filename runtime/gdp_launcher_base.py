@@ -212,7 +212,7 @@ class Launcher:
         self.limit_gl_extensions = self.data.get('limit_gl_extensions', False)
         logger.debug('Limit_GL_EXTENSIONS: %r', self.limit_gl_extensions)
 
-        self.fake_cdrom_path = self.data.get('fake_cdrom_path', None)
+        self.extra_env = self.data.get('extra_env', {})
         self.expand_tokens = {}
 
         if self.id == 'ut99':
@@ -642,14 +642,13 @@ class Launcher:
             self.argv.insert(0, self.engine)
 
         environ = os.environ.copy()
-
-        if self.fake_cdrom_path is not None:
-            environ['SDL12COMPAT_FAKE_CDROM_PATH'] = self.fake_cdrom_path
+        for k, v in self.extra_env.items():
+            if k not in environ:
+                environ[k] = str(v)
 
         if self.limit_gl_extensions:
             environ['MESA_EXTENSION_MAX_YEAR'] = '2002'       # Mesa
             environ['__GL_ExtensionStringVersion'] = '17700'  # Nvidia
-            environ['SDL12COMPAT_SYNC_TO_VBLANK'] = '1'
 
         library_path = self.library_path[:]
 

@@ -9,6 +9,8 @@ base_directories:
   - $assets/soldier-of-fortune
   - $prefix/lib/soldier-of-fortune
 dot_directory: ~/.loki/sof
+extra_env:
+  SDL12COMPAT_SYNC_TO_VBLANK: 1
 library_symlinks:
   destination_subdirectory: System
   symlinks:

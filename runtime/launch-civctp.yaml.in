@@ -8,8 +8,10 @@ required_files:
 base_directories:
   - $assets/civctp
   - $prefix/lib/civctp
-fake_cdrom_path: $assets/civctp/music
 dot_directory: ~/.loki/civctp
+extra_env:
+  SDL12COMPAT_FAKE_CDROM_PATH: $assets/civctp/music
+  SDL12COMPAT_WINDOWED_MODE_LIST: 1
 library_path:
   - $prefix/lib/civctp
 library_preload: ["$prefix/lib/i386-linux-gnu/game-data-packager/lokishim.so"]
