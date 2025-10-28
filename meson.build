@@ -4,7 +4,7 @@
 project(
   'game-data-packager',
   version : '86',
-  meson_version : '>= 0.61.0',
+  meson_version : '>= 1.0.1',
   default_options : [
     'warning_level=3',
   ],
@@ -311,20 +311,11 @@ endforeach
 subdir('tests')
 
 foreach symlink : install_symlinks
-  if not symlink['pointing_to'].startswith('/')
-    install_symlink(
-      symlink['link_name'],
-      install_dir : symlink['install_dir'],
-      pointing_to : symlink['pointing_to'],
-    )
-  else
-    meson.add_install_script(
-      'tools/meson-compat-install-symlink.sh',
-      symlink['link_name'],
-      symlink['install_dir'],
-      symlink['pointing_to'],
-    )
-  endif
+  install_symlink(
+    symlink['link_name'],
+    install_dir : symlink['install_dir'],
+    pointing_to : symlink['pointing_to'],
+  )
 endforeach
 
 cpu_family = host_machine.cpu_family()
