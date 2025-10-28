@@ -540,77 +540,79 @@ class Launcher:
         for subdir in self.symlink_into_dot_directory:
             subdir = self.expand(subdir)
             assert self.dot_directory is not None
-            dot_subdir = os.path.join(self.dot_directory, subdir)
-            logger.debug(
-                'symlinking ${each base directory}/%s/** as %s/**',
-                subdir, dot_subdir,
-            )
-            # prune dangling symbolic links
-            if os.path.exists(dot_subdir):
+
+            for dest in (self.dot_directory,):
+                dot_subdir = os.path.join(dest, subdir)
                 logger.debug(
-                    'checking %r for dangling symlinks',
-                    dot_subdir,
+                    'symlinking ${each base directory}/%s/** as %s/**',
+                    subdir, dot_subdir,
                 )
-                for dirpath, dirnames, filenames in os.walk(dot_subdir):
+                # prune dangling symbolic links
+                if os.path.exists(dot_subdir):
                     logger.debug(
-                        'walking: %r %r %r', dirpath, dirnames, filenames,
+                        'checking %r for dangling symlinks',
+                        dot_subdir,
                     )
-                    for filename in filenames:
+                    for dirpath, dirnames, filenames in os.walk(dot_subdir):
                         logger.debug(
-                            'checking whether %r is a dangling symlink',
-                            filename,
+                            'walking: %r %r %r', dirpath, dirnames, filenames,
                         )
+                        for filename in filenames:
+                            logger.debug(
+                                'checking whether %r is a dangling symlink',
+                                filename,
+                            )
+                            f = os.path.join(dirpath, filename)
+
+                            if not os.path.exists(f):
+                                logger.info('Removing dangling symlink %s', f)
+                                os.remove(f)
+
+                # symlink in all base directories, highest priority first
+                for base in self.base_directories:
+                    base_subdir = os.path.join(base, subdir)
+                    logger.debug('Searching for files to link in %s', base_subdir)
+                    for dirpath, dirnames, filenames in os.walk(base_subdir):
+                        logger.debug(
+                            'walking: %r %r %r', dirpath, dirnames, filenames,
+                        )
+                        for filename in filenames:
+                            logger.debug(
+                                'ensuring that %s is symlinked in', filename,
+                            )
+
+                            f = os.path.join(dirpath, filename)
+                            logger.debug('%s', f)
+                            assert f.startswith(base_subdir + '/')
+
+                            target = os.path.join(
+                                dot_subdir,
+                                f[len(base_subdir) + 1:],
+                            )
+                            d = os.path.dirname(target)
+
+                            if os.path.exists(target):
+                                logger.debug('Already exists: %s', target)
+                                continue
+
+                            if os.path.lexists(target):
+                                logger.info('Removing dangling symlink %s', target)
+                                os.remove(target)
+
+                            if d:
+                                logger.info('Creating directory: %s', d)
+                                os.makedirs(d, exist_ok=True)
+
+                            logger.info('Symlinking %s -> %s', f, target)
+                            os.symlink(f, target)
+
+                for dirpath, dirnames, filenames in os.walk(base_subdir):
+                    for filename in filenames:
                         f = os.path.join(dirpath, filename)
 
                         if not os.path.exists(f):
                             logger.info('Removing dangling symlink %s', f)
                             os.remove(f)
-
-            # symlink in all base directories, highest priority first
-            for base in self.base_directories:
-                base_subdir = os.path.join(base, subdir)
-                logger.debug('Searching for files to link in %s', base_subdir)
-                for dirpath, dirnames, filenames in os.walk(base_subdir):
-                    logger.debug(
-                        'walking: %r %r %r', dirpath, dirnames, filenames,
-                    )
-                    for filename in filenames:
-                        logger.debug(
-                            'ensuring that %s is symlinked in', filename,
-                        )
-
-                        f = os.path.join(dirpath, filename)
-                        logger.debug('%s', f)
-                        assert f.startswith(base_subdir + '/')
-
-                        target = os.path.join(
-                            dot_subdir,
-                            f[len(base_subdir) + 1:],
-                        )
-                        d = os.path.dirname(target)
-
-                        if os.path.exists(target):
-                            logger.debug('Already exists: %s', target)
-                            continue
-
-                        if os.path.lexists(target):
-                            logger.info('Removing dangling symlink %s', target)
-                            os.remove(target)
-
-                        if d:
-                            logger.info('Creating directory: %s', d)
-                            os.makedirs(d, exist_ok=True)
-
-                        logger.info('Symlinking %s -> %s', f, target)
-                        os.symlink(f, target)
-
-            for dirpath, dirnames, filenames in os.walk(base_subdir):
-                for filename in filenames:
-                    f = os.path.join(dirpath, filename)
-
-                    if not os.path.exists(f):
-                        logger.info('Removing dangling symlink %s', f)
-                        os.remove(f)
 
         if self.cdkey is not None:
             cd_key_file = os.path.join(
