@@ -53,6 +53,7 @@ demo:
     - demoq3/pak0.pk3
   argv: >
     +set com_homepath .q3ademo
+    +set fs_homepath $${dot_directory}
     +set com_basegame demoq3
     +set sv_pure 0
     +set vm_ui 0
