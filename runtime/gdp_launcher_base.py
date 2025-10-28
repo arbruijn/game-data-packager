@@ -236,6 +236,14 @@ class Launcher:
                 '${XDG_DATA_HOME}/' + self.id,
             )
         )
+
+        if (
+            self.id in ('quake3', 'quake3-server')
+            and os.path.exists('/usr/lib/ioquake3')
+            and not os.path.exists('/usr/lib/ioquake3/xdg-migration.stamp')
+        ):
+            self.dot_directory = self.expand('~/.q3a')
+
         logger.debug('Dot directory: %s', self.dot_directory)
 
         self.old_dot_directories = []
@@ -304,7 +312,13 @@ class Launcher:
         self.exit_status = 1
 
         self.symlink_into_dot_directory = self.data.get(
-                'symlink_into_dot_directory', [])
+            'symlink_into_dot_directory',
+            [],
+        )
+        self.symlink_into_dot_directory_dests = self.data.get(
+            'symlink_into_dot_directory_dests',
+            [self.dot_directory],
+        )
 
         for p in self.base_directories:
             logger.debug('Searching: %s' % p)
@@ -545,9 +559,14 @@ class Launcher:
 
         for subdir in self.symlink_into_dot_directory:
             subdir = self.expand(subdir)
-            assert self.dot_directory is not None
 
-            for dest in (self.dot_directory,):
+            for dest in self.symlink_into_dot_directory_dests:
+                dest = self.expand(dest)
+
+                if not os.path.exists(dest):
+                    logger.debug('%s does not exist to set up symlinks', dest)
+                    continue
+
                 dot_subdir = os.path.join(dest, subdir)
                 logger.debug(
                     'symlinking ${each base directory}/%s/** as %s/**',

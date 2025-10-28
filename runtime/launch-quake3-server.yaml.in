@@ -1,6 +1,8 @@
 ---
 game: quake3
-dot_directory: ~/.q3a
+dot_directory: $${XDG_STATE_HOME}/Quake3
+# Intentionally not setting old_dot_directories: the engine does its
+# own migration, splitting files according to config/data/state
 engines:
   - $prefix/lib/ioquake3/ioq3ded
   - ioq3ded
@@ -12,6 +14,9 @@ base_directories:
   - $prefix/lib/ioquake3
 symlink_into_dot_directory:
   - baseq3
+symlink_into_dot_directory_dests:
+  - ~/.q3a
+  - $${XDG_STATE_HOME}/Quake3
 required_files:
   - baseq3/pak0.pk3
   - baseq3/pak1.pk3
