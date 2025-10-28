@@ -316,6 +316,12 @@ class Launcher:
         )
 
         if (self.args.demo or not self.have_all_data) and 'demo' in self.data:
+            p = self.data['demo'].get('dot_directory', '')
+
+            if p:
+                self.dot_directory = self.expand(p)
+                logger.debug('Changed dot directory to %s for demo', p)
+
             demo_directories = list(
                 map(
                     self.expand,
