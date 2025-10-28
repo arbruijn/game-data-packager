@@ -47,6 +47,7 @@ os.environ.setdefault('XDG_CACHE_HOME', os.path.expanduser('~/.cache'))
 os.environ.setdefault('XDG_CONFIG_HOME', os.path.expanduser('~/.config'))
 os.environ.setdefault('XDG_CONFIG_DIRS', '/etc/xdg')
 os.environ.setdefault('XDG_DATA_HOME', os.path.expanduser('~/.local/share'))
+os.environ.setdefault('XDG_STATE_HOME', os.path.expanduser('~/.local/state'))
 os.environ.setdefault('XDG_DATA_DIRS', '/usr/local/share:/usr/share')
 
 logger = logging.getLogger('game-data-packager.launcher.base')
