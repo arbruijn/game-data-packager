@@ -17,6 +17,9 @@ game-data-packager (86) UNRELEASED; urgency=medium
     - quake2: Stop building native-code game modules for official mission
       packs; these are included in yamagi-quake2{,-core} since Debian 13
       and Ubuntu 24.04 [Simon McVittie]
+    - quake3: Add compatibility with newer ioquake3 engines, which migrate
+      from ~/.q3a to ~/.config/Quake3, ~/.local/share/Quake3,
+      ~/.local/state/Quake3. The demo still uses ~/.q3ademo. [Simon McVittie]
     - Tag some games with their genre [Sébastien Noel]
     - make-template: fix output if a file is named with trailing space
       [Sébastien Noel]
@@ -34,8 +37,10 @@ game-data-packager (86) UNRELEASED; urgency=medium
     - Re-enable piuparts on Salsa-CI [Sébastien Noel]
     - launcher: Replace 'fake_cdrom_path' with a generic 'extra_env' dict
       [Sébastien Noel]
+    - REUSE: convert to current format [Simon McVittie]
+    - build: Require Meson 1.7.0 (Debian 13) [Simon McVittie]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 28 Oct 2025 10:34:44 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 28 Oct 2025 21:56:55 +0000
 
 game-data-packager (85.1) unstable; urgency=medium
 
