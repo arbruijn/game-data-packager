@@ -596,7 +596,10 @@ class Launcher:
                 # symlink in all base directories, highest priority first
                 for base in self.base_directories:
                     base_subdir = os.path.join(base, subdir)
-                    logger.debug('Searching for files to link in %s', base_subdir)
+                    logger.debug(
+                        'Searching for files to link in %s',
+                        base_subdir,
+                    )
                     for dirpath, dirnames, filenames in os.walk(base_subdir):
                         logger.debug(
                             'walking: %r %r %r', dirpath, dirnames, filenames,
@@ -621,7 +624,10 @@ class Launcher:
                                 continue
 
                             if os.path.lexists(target):
-                                logger.info('Removing dangling symlink %s', target)
+                                logger.info(
+                                    'Removing dangling symlink %s',
+                                    target,
+                                )
                                 os.remove(target)
 
                             if d:
