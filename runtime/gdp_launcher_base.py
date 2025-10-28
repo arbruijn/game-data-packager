@@ -275,12 +275,6 @@ class Launcher:
         )
         logger.debug('Base directories: %r', self.base_directories)
 
-        self.library_path = [
-            self.expand(a, dot_directory=self.dot_directory)
-            for a in self.data.get('library_path', [])
-        ]
-        logger.debug('Library path: %r', self.library_path)
-
         self.library_preload = self.data.get('library_preload', [])
         logger.debug('Library preload: %r', self.library_preload)
 
@@ -308,21 +302,6 @@ class Launcher:
                     self.languages.append(lang)
 
         self.exit_status = 1
-
-        if self.binary_only:
-            assert self.dot_directory is not None
-            if self.id in ('quake4', 'etqw'):
-                self.warning_stamp = os.path.join(
-                    self.dot_directory,
-                    'confirmed-binary-only',
-                )
-            else:
-                self.warning_stamp = os.path.join(
-                    self.dot_directory,
-                    'confirmed-binary-only.stamp',
-                )
-        else:
-            self.warning_stamp = None
 
         self.symlink_into_dot_directory = self.data.get(
                 'symlink_into_dot_directory', [])
@@ -387,6 +366,27 @@ class Launcher:
 
                     self.base_directories = base_directories
                     break
+
+        self.library_path = [
+            self.expand(a, dot_directory=self.dot_directory)
+            for a in self.data.get('library_path', [])
+        ]
+        logger.debug('Library path: %r', self.library_path)
+
+        if self.binary_only:
+            assert self.dot_directory is not None
+            if self.id in ('quake4', 'etqw'):
+                self.warning_stamp = os.path.join(
+                    self.dot_directory,
+                    'confirmed-binary-only',
+                )
+            else:
+                self.warning_stamp = os.path.join(
+                    self.dot_directory,
+                    'confirmed-binary-only.stamp',
+                )
+        else:
+            self.warning_stamp = None
 
         if self.args.quiet:
             self.argv = self.argv + extra_argv_quiet
