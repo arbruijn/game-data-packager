@@ -498,6 +498,8 @@ Suggests:
  quake2-reckoning,
 Recommends:
  game-data-packager,
+Breaks:
+ yamagi-quake2 (<< 8.30),
 Description: classic science-fiction-themed first person shooter
  Quake II is a classic first-person shooter game by id Software,
  released in 1997. This package contains a launcher script and menu
@@ -526,6 +528,8 @@ Depends:
 Suggests:
  quake2-groundzero-data,
  quake2-reckoning-data,
+Breaks:
+ yamagi-quake2-core (<< 8.30),
 Description: dedicated server for Quake II
  This package contains a launcher script and init script to run a
  Quake II server automatically, with any suitable engine.
