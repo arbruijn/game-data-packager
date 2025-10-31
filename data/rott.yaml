@@ -37,7 +37,7 @@ packages:
     suggests: rott-registered-data
     engine:
       fedora: rott-shareware
-      generic: rott
+      generic: taradino | rott
     install:
     - DEMO1_3.DMO
     - DEMO2_3.DMO
