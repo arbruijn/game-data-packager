@@ -7,6 +7,7 @@ usr/share/games/game-data-packager-runtime/*.missing-engine.txt
 usr/share/games/game-data-packager-runtime/confirm-binary-only.txt
 usr/share/games/game-data-packager-runtime/gdp-launcher
 usr/share/games/game-data-packager-runtime/gdp-openurl
+usr/share/games/game-data-packager-runtime/gdp_launcher.py
 usr/share/games/game-data-packager-runtime/gdp_launcher_base.py
 usr/share/games/game-data-packager-runtime/gdp_launcher_version.py
 usr/share/games/game-data-packager-runtime/launch_scummvm.zip

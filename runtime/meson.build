@@ -61,6 +61,12 @@ install_data(
   ],
 )
 
+install_symlinks += {
+  'link_name' : 'gdp_launcher.py',
+  'install_dir' : runtimedir,
+  'pointing_to' : 'gdp-launcher',
+}
+
 install_data(
   'confirm-binary-only.txt',
   'missing-data.txt',
