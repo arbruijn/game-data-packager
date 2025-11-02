@@ -45,11 +45,17 @@ class LanguageCodes(enum.StrEnum):
     cs = 'Czech'
     de = 'German'
     en = 'English'
+    en_GB = 'English (United Kingdom)'
     es = 'Spanish'
     fr = 'French'
+    he = 'Hebrew'
     it = 'Italian'
+    ja = 'Japanese'
+    ko = 'Korean'
     nl = 'Dutch'
     pl = 'Polish'
+    pt = 'Portuguese'
+    pt_BR = 'Portuguese (Brazil)'
     ru = 'Russian'
 
 
