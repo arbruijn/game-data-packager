@@ -42,7 +42,7 @@ else:
 
 
 class LanguageCodes(enum.StrEnum):
-    cz = 'Czech'
+    cs = 'Czech'
     de = 'German'
     en = 'English'
     es = 'Spanish'

@@ -22,7 +22,7 @@ help_text: |
 packages:
   brokensword1-en-data:
     url_misc: http://www.mastertronic.com/product/broken-sword-trilogy-download
-    langs: [en,cz,de,es,fr,it]
+    langs: [en,cs,de,es,fr,it]
     provides: brokensword1-data
     replaces: brokensword1-data
     depends:
