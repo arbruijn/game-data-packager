@@ -51,7 +51,7 @@ foreach pair : [
 endforeach
 
 install_data(
-  'gdp-launcher.py',
+  'gdp_launcher.py',
   'openurl.py',
   install_dir : runtimedir,
   install_mode : 'rwxr-xr-x',
