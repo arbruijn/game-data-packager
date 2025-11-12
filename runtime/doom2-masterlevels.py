@@ -227,7 +227,7 @@ class Launcher(Gtk.Application):
             md.set_transient_for(self.win)
             md.set_modal(True)
             md.connect("response", warning_callback)
-            md.show()
+            md.set_visible(True)
 
         self.games = Gio.ListStore.new(MasterLevel)
         for k in sorted(levels.keys()):
@@ -246,7 +246,7 @@ class Launcher(Gtk.Application):
                 md.set_transient_for(self.win)
                 md.set_modal(True)
                 md.connect("response", warning_callback)
-                md.show()
+                md.set_visible(True)
             txt = '/usr/share/doc/doom2-masterlevels-wad/%s.txt' % level
             try:
                 with open(txt, 'r', encoding='latin1') as f:
