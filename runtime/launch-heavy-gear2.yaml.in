@@ -11,6 +11,8 @@ base_directories:
   - $prefix/lib/heavy-gear2
 dot_directory: ~/.loki/hg2
 working_directory: $prefix/lib/heavy-gear2
+extra_env:
+  SDL12COMPAT_FAKE_CDROM_PATH: $assets/heavy-gear2/music
 library_symlinks:
   destination_subdirectory: System
   symlinks:

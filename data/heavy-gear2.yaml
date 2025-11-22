@@ -127,6 +127,19 @@ packages:
       - README-1.0a
       - README-1.0b
 
+  heavy-gear2-music:
+    data_type: music
+    expansion_for: heavy-gear2-data
+    install_to: $assets/heavy-gear2
+    rip_cd:
+      encoding: mp3
+      filename_format: "heavy-gear2_cd_track_%d.mp3"
+      first_track: 2
+      last_track: 19
+      symlinks:
+        - filename_format: "music/track%02d.mp3"
+          offset: 0
+
 files:
   hg2-1.0b-cdrom-x86.run:
     download:
