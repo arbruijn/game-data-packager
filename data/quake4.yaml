@@ -6,6 +6,9 @@ engine: quake4 | quake4-server
 steam:
   id: 2210
   path: common/Quake 4
+gog:
+  url: quake_4
+  game: quake_4_game
 genre: First-person shooter
 wikibase: http://quake.wikia.com/wiki/
 wiki: Quake_4
@@ -118,6 +121,7 @@ packages:
 
     doc:
       - common documentation
+      - gog documentation
       # the censored German version is not on Steam
       - CHANGES_14.txt?142
 
@@ -156,6 +160,19 @@ files:
       skip: 8750
     provides:
       - contents of quake4-linux-1.4.2.x86.run
+
+  setup_quake_iv_1.4.3_lang_update_(63131).exe:
+    other_parts: setup_quake_iv_1.4.3_lang_update_(63131)-1.bin
+    unpack:
+      format: innoextract
+    provides:
+      - gog documentation
+      - EULA.txt?steam
+      - CHANGES_14.txt?steam
+      - commercial files (interoperable)
+      - patch 1.4.2 data (common)
+      - patch 1.4.2 data (interoperable)
+      - Steam 1.4.3 pk4s
 
 groups:
   commercial files (interoperable): |
@@ -695,6 +712,78 @@ groups:
     # might have it already
     287483220 b186954ab5fbadd57f7ca9519b5b0503  quake4-linux-1.4.2.x86.run.gz
 
+  gog documentation:
+    doc: true
+    group_members: |
+      1128       3929af27ac910f7fa832dc460d1f8c8f Docs/help.htm
+      1121       0f293096a0b7a156070596212b43153e Docs/manual.htm
+      1364       fac081978688f158ea8185257a436c62 Docs/MSR.txt
+      5344       dc694e01c2cdc4e8dee10f850d4c6993 Docs/PBEULA.txt
+      16342      a460a792d807ed72726470f629785899 Docs/readme.txt
+      36858      fecd90f720bd6e1dcaa47cda2eb75bf9 Docs/htm/credits.htm
+      2437       8a58e7d677daca42448918ae34b805a6 Docs/htm/default.htm
+      1716       41e3d5835b696d76456febaf5bbfbbdf Docs/htm/left.htm
+      66407      8ebc941ab7a0e7811337eab083df9862 Docs/htm/man_def.htm
+      964        ac50203937c3f3d2ff45bdaebca4f0b4 Docs/htm/man_left.htm
+      1026       061b2967eb012cf80c8a6e6d4a7652fe Docs/htm/man_top.htm
+      913        1d7e307211889427875b7061fb3669ff Docs/htm/readme.htm
+      892        a3f7cb7bdb5dcd6af7ca8d892c3afbfe Docs/htm/side_ie.css
+      1203       c5ce50dd4df88cf7d70ea67224fcb7ce Docs/htm/style_ie.css
+      6867       aead05abce4ac51d50d36cee0c4b3a6c Docs/htm/techhelp.htm
+      1032       bd86c3e7672f78733a6d688deaa8a752 Docs/htm/top.htm
+      7384       e2c6e5e17569a83ccb236b9f17569974 Docs/images/Bink_Video_4c_rev.png
+      7304       4769022663da2f1223b694f4d8d3e30c Docs/images/ammo_regen.png
+      6179       f7277e233be74041ed0b72ec7e910917 Docs/images/armor.png
+      15662      4d9285e07d8c7240d613d199f40caeee Docs/images/blaster.png
+      6741       1548c584199aee4398d54a7cdb99c5c7 Docs/images/doubler.png
+      6532       25d7b08b9dbd679fc32b49e2dec2ba32 Docs/images/guard.png
+      595        9dd88b00715968a77f3b1dd6ee98e0c2 Docs/images/h01.gif
+      675        93dd910c7f9722a7579da6472bde1503 Docs/images/h02.gif
+      1097       e106852df1b6c7051db5b310b8fa4b56 Docs/images/h03.gif
+      1142       beffe97eca39048497a86dc408f9f388 Docs/images/h04.gif
+      443        a2dfb2f1ed79fd89028f3391c124d24d Docs/images/h05.gif
+      923        ef6d33eab57a11345b52b7a2abc4cb7f Docs/images/h06.gif
+      572        eacefc56af6aaf5a19b402d61fcc8d76 Docs/images/h07.gif
+      1276       5ea59a4bf3a744cad6539f477c8b0122 Docs/images/h08.gif
+      1120       5eafceb139dca167f24091ec8dd2ecb6 Docs/images/h09.gif
+      760        d598b596f169b663da1e2209e273c256 Docs/images/h10.gif
+      964        cb4dded80b6c0ccd660de8a97a5fb280 Docs/images/h17a.gif
+      947        84f09c2248e20be4cd9ed67a75fff636 Docs/images/h17b.gif
+      479        77c9d6a01122764e9214009bef4c5703 Docs/images/h26.gif
+      1062       28b39458f01a12797c36b8a9f433594f Docs/images/h28a.gif
+      762        8724f17f47082beea87eae80259f6879 Docs/images/h28c.gif
+      6321       a3e1e9ed3a28c8730468f1c8d72f5b8f Docs/images/haste.png
+      662        1a774dbb289c3b9fbb55965814edcf66 Docs/images/h_def.gif
+      7127       5c6961b7208854bd7f0d74acf6456363 Docs/images/health_pack.png
+      7179       098dd13cfb9d654d2f404426d83f613c Docs/images/health.png
+      1023       8b5f383cb19a8f0c44a2ca6a3d863339 Docs/images/h_sup.gif
+      625        ee1272cf1ce3c11e64142cadbdb1e488 Docs/images/h_tec.gif
+      883        cbd7183418c6a254eda94a76e683dcc1 Docs/images/h_top.gif
+      31335      1240a0e860c671df0d8c5e0afdb999ed Docs/images/id_logo_small.jpg
+      506217     ed567b01e8c8884a52baf243b3caccb9 Docs/images/ingamedisplay.png
+      5458       d003805ae614f2f18e1fecf6ded94826 Docs/images/invisibility.png
+      1018       90201fc1f0633a505a4a8be5f21077a3 Docs/images/line1_b.gif
+      1018       baeb3c5191806e114b66fae60205d06d Docs/images/line1.gif
+      1018       90201fc1f0633a505a4a8be5f21077a3 Docs/images/line2_b.gif
+      1018       baeb3c5191806e114b66fae60205d06d Docs/images/line2.gif
+      20717      2c362e452dc250f04da8b9a5200ec25e Docs/images/machinegun.png
+      6661       9946fd063b57f1a67652183eb7309994 Docs/images/mega_health.png
+      460445     9abbb067a6cc9b70da81101d413628a2 Docs/images/mpbrowser.png
+      7337       0b7ad311eaa5b3f280551201aa054a2f Docs/images/mssLogo.png
+      49         eff4220aced886e8117e47d604687547 Docs/images/pad.gif
+      4699       e20f2fd57e2b4e9ae59aa8f55cf9d2c6 Docs/images/q4_logo_small.jpg
+      4530       39f029e8e0452c95a28ec4ce188611fb Docs/images/quad_damage.png
+      3352       015ff02e03e5784c3439621fb5f24beb Docs/images/raven.gif
+      5488       f88df71fd89fa6a04132fe21fe11fd58 Docs/images/regeneration.png
+      469731     3479c6c31225ad0cad8ee03ed588486e Docs/images/save.png
+      6543       7e0c33c400e72396308d70baf3bc8e8f Docs/images/scout.png
+      17906      09b8bb1a2ee8cb1c8a3116b29d7edd3e Docs/images/shotgun.png
+      16885      eaf6d35a21b76886d927b7d6e8831b57 Docs/images/watermark.gif
+
+  gog installer: |
+    3191197309 f655209beb4c24ca6ca420e8fffc1620 setup_quake_iv_1.4.3_lang_update_(63131)-1.bin
+    866584     d3bd28bc85278bb644445544d7f3dd55 setup_quake_iv_1.4.3_lang_update_(63131).exe
+
 unknown_sizes:
   # needs input from someone with a German DVD
   - q4base/game000.pk4?de_retail
@@ -931,6 +1020,9 @@ sha1sums: |
   30dca0a44ab2520ce6d9da1884298866cb000ab9  q4base/zpak_french.pk4
   cb9265c4e00cb3c6d770b1f00a2add50ed006b19  q4base/zpak_italian.pk4
   f93401bead1ea929878aef014453eebdfdb5a313  q4base/zpak_spanish.pk4
+
+  a49fb2f1c6cc608bd4f5d99077d1da20c23d887d  setup_quake_iv_1.4.3_lang_update_(63131).exe
+  1b2b7da58a7f1575c39b45792e656c21ece573e6  setup_quake_iv_1.4.3_lang_update_(63131)-1.bin
 
 sha256sums: |
   9203b387b1a4075a1b9ad1eb7be32b49a88141a448d9330d9cbe1f40a145bd6a  quake4-linux-1.4.2.x86.run
