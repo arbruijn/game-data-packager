@@ -53,6 +53,7 @@ packages:
       path: "common/Quake 2"
     gog:
       url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     install_to: $assets/quake2
     install:
     - baseq2/pak0.pak
@@ -122,6 +123,9 @@ packages:
       machines either do not have the necessary analogue pass-through cable
       from the CD drive to the sound card, or do not have an optical drive
       at all.
+    gog:
+      url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     rip_cd:
       encoding: vorbis
       filename_format: "baseq2/music/%02d.ogg"
@@ -156,6 +160,9 @@ packages:
     steam:
       id: 2330
       path: "common/Quake 2/xatrix"
+    gog:
+      url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     depends:
       deb: yamagi-quake2-core (>= 8.30)
     provides: quake2-xatrix
@@ -192,6 +199,9 @@ packages:
     copyright_notice: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
       and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+    gog:
+      url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     rip_cd:
       encoding: vorbis
       filename_format: "xatrix/music/%02d.ogg"
@@ -216,6 +226,7 @@ packages:
       path: "common/Quake 2/rogue"
     gog:
       url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     depends:
       deb: yamagi-quake2-core (>= 8.30)
     provides: quake2-rogue
@@ -252,6 +263,9 @@ packages:
     copyright_notice: |
       This package contains the Quake II soundtrack by Sonic Mayhem, Jer Sypult
       and Bill Brown, copied from the CD-ROM and encoded in Ogg Vorbis.
+    gog:
+      url: quake_ii_quad_damage
+      game: quake_ii_quad_damage_game
     rip_cd:
       encoding: vorbis
       filename_format: "rogue/music/%02d.ogg"
