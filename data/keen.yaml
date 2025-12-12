@@ -76,10 +76,11 @@ packages:
     copyright: "\u00a9 1991 FormGen, Inc."
     install:
     - audio.ck6
-    - cgagraph.ck6
     - egagraph.ck6
     - gamemaps.ck6
     - KEEN6.EXE
+    optional:
+    - cgagraph.ck6
 
 files:
   1keen.zip:
@@ -143,7 +144,7 @@ files:
   KEEN6.EXE:
     alternatives:
     - KEEN6.EXE?v1.4
-    # TODO: v1.5
+    - KEEN6.EXE?v1.5
 
   # egalatch.ck3 from GOG is different
   egalatch.ck3:
@@ -236,6 +237,7 @@ groups:
       729683    29cf97c6e636cf167ba22d0b12af9d43 4keen.zip
       659074    49b3565e48c9458e60927053e8cc8c6c CK4SW14.SHR
       107719    766662c97cce42da838f0efe9782c6f0 KEEN6.EXE?v1.4
+      109058    016cad3a8df3f26af10e54a2ab8b5991 KEEN6.EXE?v1.5
 
   gog archives: |
       14465576  7aa427c367531ab3e2fcdd3c50ad6495 setup_commander_keen_1.4_(42493).exe
@@ -335,6 +337,11 @@ groups:
       213045    820efd208529f3b6950fa5fb551da49f egagraph.kdr
       63497     a3f1b0a5b3f988725bfface3dcabc2f8 gamemaps.kdr
 
+  keen6 v1.5 unused extra files: |
+      760       52479487747953c4e378580f8e562a3f audiohed.ck6
+      1024      6b3427035ba976febac852365dfb3c9d egadict.ck6
+      16683     0c1fb8f4b57b53e71120824e22b6ad79 egahead.ck6
+
 size_and_md5: |
   33325     125c93a549a3e5b2ab4c6c6ec1ad3e7d audio.ck4
   101990    d080b7c53b0b374813a7479b559d4eb4 audio.ck5
@@ -369,7 +376,9 @@ sha1sums: |
   66baf85b886b3b1f1882b40d0e8061af19187453 audio.ck4
   5ded3b6afde6e102b9ea7e39887fc94899eb3476 audio.ck5
   d83153a4b5caea106fb3eb729edbe2271955648f audio.ck6
+  5ca426521e0f6a203e964c7859d5151755e89c45 audiohed.ck6
   d1b35a0988b72486ae73bab5daf8e797af49f927 cgagraph.ck6
+  89d3b26e450aa5837ac8fc2ad2bf430275a48a61 egadict.ck6
   cf3925b037af8e9f67d10206189261fdc335629f egagraph.ck4?1.43d
   7ad344cc19e0a3e85ae1195133439aa9f76e3b81 egagraph.ck4?1.4gt
   60226757446de430635fce8b924fb5b70d8492ca egagraph.ck5?1.43d
@@ -377,6 +386,7 @@ sha1sums: |
   bb66bde6a909355328bdc4b4a5ea8e4efeaeec4b egagraph.ck6?1.0
   75a723fd66846dc2e0e177a602d8944927328686 egagraph.ck6?1.4
   5c0d381f0ee21a22a9d555c1f185ccc3f4de7978 egagraph.ck6?1.5
+  8fab8ab92a36bafade70833317084c991149db6d egahead.ck6
   953da626d8a81fb890e079287d5033f10bdc6b7d gamemaps.ck4
   d8c55fee10b3fdc4a54ce2778ad4b21b99ce391b gamemaps.ck5?1.43d
   61f16a83cecbb4008b0f8fe550896f2b3ee385ca gamemaps.ck5?1.4id
@@ -390,6 +400,7 @@ sha1sums: |
   2a674822b9b5a3383114e3a3d97a98836e8e6cf1 KEEN4E.EXE?v1.4
   f427d1d32397cd566829898cc488be9fabf42bfb KEEN5E.EXE?v1.4
   1429606444a71196657763ad57aa00f76d6390fc KEEN6.EXE?v1.4
+  a4159e09075b008fc1ac9641eac541c01f6661bd KEEN6.EXE?v1.5
 
 sha256sums: |
   2fa260d48a1c7710c819e89594fff727ba6bc3e42065b5d8cedeccea256c2983 4keen14.zip
@@ -398,7 +409,9 @@ sha256sums: |
   66dcf6070a4bc5c8933815b15dab7145ddcccb959f8f43af2a0449b085a04366 audio.ck4
   1a9aae3de1d43d02334e1ad3b5063b64fd71766aed5e574431d7b3fdd3bfd02f audio.ck5
   5eef576c62773bc7c54c2c55c56117dd89ae7aba1d826f1bd201a8699d07b0e3 audio.ck6
+  07e6c389c11b39c5b5df73e5ac5d71b3c5232b29ab8e6fc3870d55d43eb366e3 audiohed.ck6
   1a0995bfb8ebd3ddc0f774969c7fc59b33a3f73f235119bdb47ac0846458b1fd cgagraph.ck6
+  a6495592ee89d33d4e94feca284495356301be9d2434bea5ef40e130727d8cdc egadict.ck6
   9805168fb910385ad40455541cbcfa1aaa61f9d81b2504274ee0ca0ec4b71550 egagraph.ck4?1.43d
   d228fff333994921a34c137807246597073ee457202e6fab7daa2807ed60a7b0 egagraph.ck4?1.4gt
   fa90d780c32d262e812e552a7bda9de33fe9397d351246c3c10a4eebdd9973dc egagraph.ck5?1.43d
@@ -406,6 +419,7 @@ sha256sums: |
   84d782e776dcf0e431231cce4ca8aebf10bbb5c6ae6fd25670fe28a0dce0b675 egagraph.ck6?1.0
   91892b7ef21f7a647601cb27a07895f3aad536d3eb404a1bdbadcbbea8b9a305 egagraph.ck6?1.4
   b34edd96735f2bc8a63361ba6a83f2c484d29e57dca2f36be10232d02c0db7aa egagraph.ck6?1.5
+  bbd7d1563cd683bfc988b2db1409a5b525fdb41791af39539389694956b09cb2 egahead.ck6
   01186f8cb99257b69a4f475186deb9ba79b872ed52378131c79c21f6344753ea gamemaps.ck4
   0f0ae9bb64b2d511b7fbda95c67d069412643f45d6935cee060d5ba2a5dce616 gamemaps.ck5?1.43d
   4f2a88b1cfad55e424eab5cd92fbadcef0b574557113ae1ed41a2fb216438697 gamemaps.ck5?1.4id
@@ -419,5 +433,6 @@ sha256sums: |
   bdbb46746e02c0dddcba9b24fa464c26cc7e3514a3b3931267c8c17b9fb9c405 KEEN4E.EXE?v1.4
   77f687268be09763d139a1226a0f4eec191e62181299ff466d54fc232670cf57 KEEN5E.EXE?v1.4
   f1b19d231eb3ba84c90c724b25607adcf4a245d58677a023e2cece127410b943 KEEN6.EXE?v1.4
+  d08e622453635b6bf48d242c8175524fb0bf6458c82c300beaccc16cf07c59e3 KEEN6.EXE?v1.5
 
 ...
