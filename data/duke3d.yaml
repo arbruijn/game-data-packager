@@ -48,7 +48,9 @@ packages:
 
 files:
   3dduke13.zip:
-    download: ftp://ftp.3drealms.com/share/3dduke13.zip
+    download:
+      3drealms-mirrors:
+        path: share/
     unpack:
       format: zip
     provides:

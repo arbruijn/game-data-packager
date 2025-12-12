@@ -105,7 +105,7 @@ files:
   1rott13.zip?3drealms:
     download:
       3drealms-mirrors:
-        path: .
+        path: share/
     unpack:
       format: zip
     provides:

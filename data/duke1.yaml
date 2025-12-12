@@ -124,7 +124,9 @@ packages:
 
 files:
   1duke.zip:
-    download: ftp://ftp.3drealms.com/share/1duke.zip
+    download:
+      3drealms-mirrors:
+        path: share/
     unpack:
       format: zip
     provides:

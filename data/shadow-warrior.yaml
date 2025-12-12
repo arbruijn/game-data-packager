@@ -43,7 +43,9 @@ packages:
 
 files:
   3dsw12.zip:
-    download: ftp://ftp.3drealms.com/share/3dsw12.zip
+    download:
+      3drealms-mirrors:
+        path: share/
     unpack:
       format: zip
     provides:

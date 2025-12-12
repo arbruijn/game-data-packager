@@ -83,7 +83,9 @@ packages:
 
 files:
   1keen.zip:
-    download: ftp://ftp.3drealms.com/share/1keen.zip
+    download:
+      3drealms-mirrors:
+        path: share/
     unpack:
       format: zip
     provides:
@@ -200,7 +202,9 @@ files:
     - gamemaps.ck4
 
   4keen.zip:
-    download: ftp://ftp.3drealms.com/share/4keen.zip
+    download:
+      3drealms-mirrors:
+        path: share/
     unpack:
       format: zip
     provides:
