@@ -3,19 +3,30 @@ game-data-packager (87) UNRELEASED; urgency=medium
   * New games:
     - (none)
   * New versions:
-    - (none)
+    - doom3: Support the GOG releases, both "Classic" and BFG Edition
+      [Adam Robinson]
+    - quake2: Detect the GOG release [Adam Robinson]
+    - quake4: Support the GOG release [Adam Robinson]
+    - ut99: Update to 469e [Sébastien Noel]
   * Enhancements and bug fixes:
     - launcher: Add missing mappings from language code to its name for
       English (UK), Hebrew, Japanese, Korean and Portuguese (Brazil),
       needed for discworld2, flight-of-the-amazon-queen, arx-fatalis, etqw
       and grimfandango respectively (Closes: #1119924) [Simon McVittie]
+    - heavy-gear2: add a music package, ripping audio from the CD
+      [Sébastien Noel]
+    - keen6: Add support for v1.5 [Sébastien Noel]
     - rott: Prefer the taradino engine [Simon McVittie]
+    - various games: Use alternatives to ftp.3drealms.com [Sébastien Noel]
+    - various games: Fix GOG URLs [Adam Robinson]
   * Debian packaging:
     - (none)
   * Internal changes:
+    - runtime: fix "DeprecationWarning: Gtk.Widget.show is deprecated"
+      [Alexandre Detiste]
     - Start adding test coverage for parts of gdp-launcher [Simon McVittie]
 
- -- Simon McVittie <smcv@debian.org>  Sun, 02 Nov 2025 17:58:53 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 23 Dec 2025 17:45:22 +0000
 
 game-data-packager (86) unstable; urgency=medium
 
