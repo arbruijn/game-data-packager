@@ -1219,9 +1219,9 @@ groups:
       1540296   d18cc29658a932483f8c40cb0aa39352 System/OpenGLDrv.so?469d
       338592    d20426e40cac7c8a3b2dd7242a646e47 System/Render.so?469d
       1043568   100ca325e1744b1caf489830eb3d6440 System/SDLDrv.so?469d
-      154028    8c0d15781987765954978b956ff816cc System/ucc-bin-x86?469d
+      154028    8c0d15781987765954978b956ff816cc System/ucc-bin?469d
       269880    4210ee8257d8c64331060dc7a710b002 System/udemo.so?469d
-      154116    ec3c6de29ef1e31d329fbc1cb175d772 System/ut-bin-x86?469d
+      154116    ec3c6de29ef1e31d329fbc1cb175d772 System/ut-bin?469d
       80000     0fe716a0f5410cc09643a953f48a6225 System/UWeb.so?469d
       531424    70f3f753e2a183da58d02fdf4854aa41 System/XOpenGLDrv.so?469d
       18592     b3d0f363d411c7f11e8085ee07e416a6 System/Packages.md5?469d
@@ -1239,9 +1239,9 @@ groups:
       535088    3aca69000f2b3ba8e498b008e5996e55 System64/OpenGLDrv.so?469d
       336248    5b2a3e8fc151761b712cd3a40ab0c055 System64/Render.so?469d
       1029264   9ac613b29bf20e30f86e05b2857b2667 System64/SDLDrv.so?469d
-      155240    58bc57999910ba3822aeb25fdfe8a9a0 System64/ucc-bin-amd64?469d
+      155240    58bc57999910ba3822aeb25fdfe8a9a0 System64/ucc-bin?469d
       284904    ee7bc2d4414c09ab2ef4e68b2c927160 System64/udemo.so?469d
-      159512    1e5962789e2acdb8e4401be122ee7313 System64/ut-bin-amd64?469d
+      159512    1e5962789e2acdb8e4401be122ee7313 System64/ut-bin?469d
       85344     6ef80a8564fbc2b11577a8291fb50769 System64/UWeb.so?469d
       545800    36ab25d0553dcce69fe3e95d0b866dae System64/XOpenGLDrv.so?469d
       18592     b3d0f363d411c7f11e8085ee07e416a6 System64/Packages.md5?469d
@@ -1259,9 +1259,9 @@ groups:
       571640    a0ec83f089ab59ac147eede3514dd31a SystemARM64/OpenGLDrv.so?469d
       328264    ee234c7d3b5359b5133a19c80b280afc SystemARM64/Render.so?469d
       990336    eb3659f6beaefefc743949adae1cc29c SystemARM64/SDLDrv.so?469d
-      167072    377c73cddf423afeda2738bd06d16652 SystemARM64/ucc-bin-arm64?469d
+      167072    377c73cddf423afeda2738bd06d16652 SystemARM64/ucc-bin?469d
       323688    0e97e6e1c0468ae6019a7fe15c86ef6b SystemARM64/udemo.so?469d
-      171344    249a64199c11834a342a7fb273aec426 SystemARM64/ut-bin-arm64?469d
+      171344    249a64199c11834a342a7fb273aec426 SystemARM64/ut-bin?469d
       88688     f365303b06b3fc25c3e632c3f112510f SystemARM64/UWeb.so?469d
       692168    18337396cf2d3d135d7d71eef62575ab SystemARM64/XOpenGLDrv.so?469d
       18592     b3d0f363d411c7f11e8085ee07e416a6 SystemARM64/Packages.md5?469d
