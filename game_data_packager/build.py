@@ -581,8 +581,7 @@ class PackagingTask:
 
     def consider_file_or_dir(
         self,
-        path:
-        str,
+        path: str,
         provider: WantedFile | None = None
     ) -> None:
         st = os.stat(path)
