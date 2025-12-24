@@ -8,10 +8,12 @@ game-data-packager (88) UNRELEASED; urgency=medium
     - (none)
   * Debian packaging:
     - Adjust formatting of previous changelog entry [Simon McVittie]
+    - Standards-Version: 4.7.3; remove Priority: optional, which is now
+      the default [Simon McVittie]
   * Internal changes:
     - (none)
 
- -- Simon McVittie <smcv@debian.org>  Wed, 24 Dec 2025 17:07:59 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 24 Dec 2025 17:10:43 +0000
 
 game-data-packager (87) unstable; urgency=medium
 
