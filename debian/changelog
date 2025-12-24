@@ -3,6 +3,7 @@ game-data-packager (87) unstable; urgency=medium
   * New versions:
     - doom3: Support the GOG releases, both "Classic" and BFG Edition
       [Adam Robinson]
+    - keen6: Add support for v1.5 [Sébastien Noel]
     - quake2: Detect the GOG release [Adam Robinson]
     - quake4: Support the GOG release [Adam Robinson]
     - ut99: Update to 469e [Sébastien Noel, Simon McVittie]
@@ -13,7 +14,6 @@ game-data-packager (87) unstable; urgency=medium
       and grimfandango respectively (Closes: #1119924) [Simon McVittie]
     - heavy-gear2: add a music package, ripping audio from the CD
       [Sébastien Noel]
-    - keen6: Add support for v1.5 [Sébastien Noel]
     - rott: Prefer the taradino engine [Simon McVittie]
     - various games: Use alternatives to ftp.3drealms.com [Sébastien Noel]
     - various games: Fix GOG URLs [Adam Robinson]
