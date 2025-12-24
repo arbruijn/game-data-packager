@@ -987,9 +987,9 @@ class PackagingTask:
                 ):
                     os.remove(tmp)
 
-                for wanted in candidates:
-                    if wanted.name in self.found:
-                        should_provide.discard(wanted.name)
+            for wanted in candidates:
+                if wanted.name in self.found:
+                    should_provide.discard(wanted.name)
 
         if should_provide:
             for missing in sorted(should_provide):
