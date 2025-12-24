@@ -7,7 +7,7 @@ game-data-packager (87) UNRELEASED; urgency=medium
       [Adam Robinson]
     - quake2: Detect the GOG release [Adam Robinson]
     - quake4: Support the GOG release [Adam Robinson]
-    - ut99: Update to 469e [Sébastien Noel]
+    - ut99: Update to 469e [Sébastien Noel, Simon McVittie]
   * Enhancements and bug fixes:
     - launcher: Add missing mappings from language code to its name for
       English (UK), Hebrew, Japanese, Korean and Portuguese (Brazil),
@@ -19,6 +19,8 @@ game-data-packager (87) UNRELEASED; urgency=medium
     - rott: Prefer the taradino engine [Simon McVittie]
     - various games: Use alternatives to ftp.3drealms.com [Sébastien Noel]
     - various games: Fix GOG URLs [Adam Robinson]
+    - build: Fix spurious warnings "x should have provided y but did not"
+      [Simon McVittie]
   * Debian packaging:
     - (none)
   * Internal changes:
@@ -26,7 +28,7 @@ game-data-packager (87) UNRELEASED; urgency=medium
       [Alexandre Detiste]
     - Start adding test coverage for parts of gdp-launcher [Simon McVittie]
 
- -- Simon McVittie <smcv@debian.org>  Tue, 23 Dec 2025 17:45:22 +0000
+ -- Simon McVittie <smcv@debian.org>  Wed, 24 Dec 2025 16:41:43 +0000
 
 game-data-packager (86) unstable; urgency=medium
 
