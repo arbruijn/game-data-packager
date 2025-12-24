@@ -1,3 +1,18 @@
+game-data-packager (88) UNRELEASED; urgency=medium
+
+  * New games:
+    - (none)
+  * New versions:
+    - (none)
+  * Enhancements and bug fixes:
+    - (none)
+  * Debian packaging:
+    - Adjust formatting of previous changelog entry [Simon McVittie]
+  * Internal changes:
+    - (none)
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 24 Dec 2025 17:07:59 +0000
+
 game-data-packager (87) unstable; urgency=medium
 
   * New versions:
