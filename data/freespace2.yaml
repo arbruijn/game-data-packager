@@ -6,11 +6,10 @@ engine: freespace2
 compression: false
 disks: 3
 
-try_repack_from: [usr/share/games/freespace2-open/]
+try_repack_from: [$assets/freespace2-open]
 
 # https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-data-volition/debian/files_sha1.txt
 # What are those files ? Why aren't they required for the old "freespace2-data-gog" package ?
-#   4710fc11af7089bfdf01218da69845eac153e2cd *FS2OGGcutscenepack.vp
 #   a6f049c72e7a6883e6f612207ebd53c8f97c2384 *multi-mission-pack.vp
 #   9ac4f3620e69ec5a5c038c279cbd2b169f34b9dc *multi-voice-pack.vp
 
@@ -108,15 +107,31 @@ packages:
       - contents of tango_hi5_fs1.zip
       - contents of warble_fs1.zip
 
-# https://salsa.debian.org/onlyjob/freespace2/-/blob/master/debian/packages/freespace2-mod-fsport/debian/rules?ref_type=heads#L48
-# TODO: find out what is required ("2014" vs "4.7.x") and where to download
-#  freespace2-mod-fsport-mediavps:
-#    install_to: $assets/freespace2-open/fsport
-#    expansion_for: freespace2-mod-fsport
-#    version: "4.7.0"
-#    replaces: freespace2-mod-fsport-mediavps-music
-#    depends: freespace2-mod-mediavps
-#    install:
+  freespace2-mod-fsport-mediavps:
+    install_to: $assets/freespace2-open/fsport-mediavps_2014
+    expansion_for: freespace2-mod-fsport
+    version: "3.7.3"
+    replaces: freespace2-mod-fsport-mediavps-music
+    longname: "FreeSpace2 - fsport campaigns' (high-resolution media)"
+    description: |
+      Community-developed high-resolution texture maps for "fsport" campaigns.
+      
+      The FreeSpace Port (fsport) is a mod for FreeSpace 2 that allows you to
+      play the original Great War and Silent Threat campaigns in the newer
+      FS2 engine.
+    install:
+      - contents of fsport-mediavps.7z
+      - contents of fsport-mediavps_2014.7z
+      - contents of fsport-mediavps_music.zip
+      - contents of mv_fsport-bastion-a.7z
+      - contents of mv_fsport-bastion-b.7z
+      - contents of mv_fsport-galatea-a.7z
+      - contents of mv_fsport-galatea-b.7z
+      - contents of mv_fsport-krios.7z
+      - contents of mv_fsport-soyakaze.7z
+      - fsport-mediavps.bmp
+      - fsport-mediavps_small.bmp
+      - mod.ini?fsport-mediavps
 
   freespace2-mod-fsport-silentthreat-reborn:
     expansion_for: freespace2-mod-fsport
@@ -449,6 +464,61 @@ files:
     unpack:
       format: zip
 
+  mv_fsport-bastion-a.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-bastion-a.7z
+    provides:
+      - contents of mv_fsport-bastion-a.7z
+    unpack:
+      format: 7z
+  mv_fsport-bastion-b.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-bastion-b.7z
+    provides:
+      - contents of mv_fsport-bastion-b.7z
+    unpack:
+      format: 7z
+  mv_fsport-galatea-a.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-galatea-a.7z
+    provides:
+      - contents of mv_fsport-galatea-a.7z
+    unpack:
+      format: 7z
+  mv_fsport-galatea-b.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-galatea-b.7z
+    provides:
+      - contents of mv_fsport-galatea-b.7z
+    unpack:
+      format: 7z
+  mv_fsport-krios.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-krios.7z
+    provides:
+      - contents of mv_fsport-krios.7z
+    unpack:
+      format: 7z
+  mv_fsport-soyakaze.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/mv_fsport-soyakaze.7z
+    provides:
+      - contents of mv_fsport-soyakaze.7z
+    unpack:
+      format: 7z
+  fsport-mediavps.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-mediavps.7z
+    provides:
+      - contents of fsport-mediavps.7z
+    unpack:
+      format: 7z
+  fsport-mediavps_2014.7z:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-mediavps_2014.7z
+    provides:
+      - contents of fsport-mediavps_2014.7z
+    unpack:
+      format: 7z
+  fsport-mediavps_music.zip:
+    download: https://perses.feralhosting.com/datacorder/fsport_files/releases/fsport-mediavps_music.zip
+    provides:
+      - contents of fsport-mediavps_music.zip
+    unpack:
+      format: zip
+
   mod.ini.without-mediavps?fsport-awakenings:
     install_as: mod.ini
 
@@ -457,6 +527,7 @@ files:
 
   mod.ini.without-mediavps?fsport-dop:
     install_as: mod.ini
+
   mod.without-mediavps.ini?fsport-str:
     install_as: mod.ini
 
@@ -485,9 +556,6 @@ groups:
     173166260 ab98302b0a5b3dd348ac4c21ddfb1291 stu_fs2.vp?steam
     173166260 e88f0e0011b3e525a5ad625933684c03 stu_fs2.vp?gog
 
-    86070     faa4c82b1aa0d3cf5427207e10150711 FS2.bmp
-    231       ae38dac595cff5f6a45a92dfe55e90f2 mod.ini
-
     5573029   42bc56a410373112dfddc7985f66524a root_fs2.vp?1.0
     6404494   0d9fd69acfe8b29d616377b057d2fc04 root_fs2.vp?1.20
 
@@ -497,6 +565,15 @@ groups:
     7371568   788f2d89bfdad762318fe2611f745db1 manual.pdf
     11756     254d1a6fcfb47faee8e106adfac18784 ReadMe.txt
     97109     e607f510b1227c6ee31b930d1875f54c refcard.pdf
+
+  misc: |
+    # shipped by freespace2 package in [$assets/freespace2-open]
+    86070     faa4c82b1aa0d3cf5427207e10150711 FS2.bmp
+    231       ae38dac595cff5f6a45a92dfe55e90f2 mod.ini
+    86072     1be52b5612d38937afc140ae0cde0c8b fsport-mediavps.bmp
+    43894     974fbf79ce6c4b76aecc32af327699c8 fsport-mediavps_small.bmp
+    397       4af6a6b6f8566af1be22deea71585f23 mod.ini?fsport-mediavps
+
   archives: |
     816160     d6e2dbd863deff51f189821d2eb51b89 setup_freespace_2_1.20_v2_(33372).exe
     1520150187 e8eefead105824093b9d851418381f9b setup_freespace_2_1.20_v2_(33372)-1.bin
@@ -666,6 +743,16 @@ groups:
     427382    eefbeda813f74c8d034e69c827172d59 fsport-destinyofpeace.7z
     32867074  52b0775d88312f54faba78d683366470 fsport-destinyofpeace-voice.zip
 
+    218988995 1cabbbc1b39e6de4775ce473d026d968 fsport-mediavps.7z
+    3259      33079a2d42ff44c3712660d8861f1ea2 fsport-mediavps_2014.7z
+    296428739 890f28fd981157f6d73ff5861ef62005 fsport-mediavps_music.zip
+    143867250 fcfee25854cb7eec2011750e1d171617 mv_fsport-bastion-a.7z
+    146000106 25d8a656391f5a1271647225b72f5b7d mv_fsport-bastion-b.7z
+    95280037  9f9c0fdde6ad07f4560ab31bc8ced008 mv_fsport-galatea-a.7z
+    88368155  391469fa6b1b7643020191332113499e mv_fsport-galatea-b.7z
+    20356923  1c5ccd5a74f53c537fb5c73cd89d5f8f mv_fsport-krios.7z
+    19301833  2a322019ea33c2ca0aec02cb514e91d2 mv_fsport-soyakaze.7z
+
   contents of fsport3_7.7z: |
       86072     4847c234f664de8f2f01be1257494c04 fsport.bmp
       101532925 5cad1019083f619f9a82480e6c6ad1bc fsport3_7.vp
@@ -731,6 +818,25 @@ groups:
       602       206afefd369835b6c9373f6ec1243e7a mod.ini.without-mediavps?fsport-dop
   contents of fsport-destinyofpeace-voice.zip: |
       87897563  5925d396cd01a1c0d5fbe12ac93453b1 fsport-destinyofpeace-voice.vp
+
+  contents of fsport-mediavps.7z: |
+      813937426 ca70ab629d7a9cd14710cf757fc6ffac mv_fsport.vp
+  contents of fsport-mediavps_2014.7z: |
+      34442     1793ac6f91dde05a4d56dc67efbd9d0e 2014_mv_fsport.vp
+  contents of fsport-mediavps_music.zip: |
+      297121477 2d79582c1fb8cc2c54639b7c1cd12b66 mv_fsport_music.vp
+  contents of mv_fsport-bastion-a.7z: |
+      408015635 aa81df07ba31e1d8977652d2a012a39a mv_fsport-bastion-a.vp
+  contents of mv_fsport-bastion-b.7z: |
+      401058259 fd968f674c24a5ad0f269c335c1c6f90 mv_fsport-bastion-b.vp
+  contents of mv_fsport-galatea-a.7z: |
+      163089206 1e4cc7b12c10f9135092f81182f4fc14 mv_fsport-galatea-a.vp
+  contents of mv_fsport-galatea-b.7z: |
+      164737285 c4d3221dd24631331fb43836f4594ac7 mv_fsport-galatea-b.vp
+  contents of mv_fsport-krios.7z: |
+      24682312  143c189449d884bb1c523d6ba4525d82 mv_fsport-krios.vp
+  contents of mv_fsport-soyakaze.7z: |
+      30816420  53d2663d443086b56c446e77e16eb22b mv_fsport-soyakaze.vp
 
 sha1sums: |
   24b0341a883711e761389e7a45a3155549ff8a83  data1.cab
@@ -952,6 +1058,26 @@ sha1sums: |
   #a4544a0b00c14c5c16777e5596aa82f8275a137a mod.mediavps_2014.ini?fsport-str
   #82c0d1b7672ab00816745ac0a3d4f7167d8a25db mod.mediavps_3612.ini?fsport-str
   bfc0e4770dafffe08ccdf5ab0c7e28791f56613e mod.without-mediavps.ini?fsport-str
+
+  883cd4468642e883cd79c20e165bec88e19f71fb fsport-mediavps.7z
+  29cc5d93cf18061711d45eaadd45696ad37853e6 mv_fsport.vp
+  1bed61595d36162d739896df6bbc9c18c8cde21c fsport-mediavps_2014.7z
+  a2bb5c6146e0919d4f8775fb385422ed5b8546af 2014_mv_fsport.vp
+  2eaaba6fbc9722a7070a390c6cb7070ee81843d4 fsport-mediavps_music.zip
+  bc812b8b0b03adf6fe88303f0d4c8475cc2cd781 mv_fsport_music.vp
+  c44132d483f343a4ad8bf591e065f5c161da3ca1 mv_fsport-bastion-a.7z
+  5fa2910a9fbc6adf5700a6f46a9d2ad4ffc82852 mv_fsport-bastion-a.vp
+  2dca17d479fabddeb053d525ca5d148d55441395 mv_fsport-bastion-b.7z
+  e1241ef9eac05fc28d02b82de38c9567eddf248f mv_fsport-bastion-b.vp
+  bb07ec396fc7ed5be9bfce90e413ec7840d35100 mv_fsport-galatea-a.7z
+  4af0e70b621f44b282479600e702cf8b2cffb739 mv_fsport-galatea-a.vp
+  73aeac2f45f1307644350d888f09feaf526d055e mv_fsport-galatea-b.7z
+  94ab299f2bc6cb0ac59de4c38b344ae3b7a1933c mv_fsport-galatea-b.vp
+  4c1307701f850ddaeedf2ac55aa22af295d66795 mv_fsport-krios.7z
+  7eace88e26768c13725eec4deabd2f2c8b005102 mv_fsport-krios.vp
+  94e4e99bad0f14df3d5ffbbe9d9bf4b89a5b4c49 mv_fsport-soyakaze.7z
+  715161b651a45654787cc76a5557e623ccca359d mv_fsport-soyakaze.vp
+
 sha256sums: |
   60b9b7f1a7126e4dc59c39b665229dbcbe69128a9a86bfc861ebdd0b05965efe  data1.cab
   7e61a97cb889c1e06342ab50c584051a71e262f9bc1b77a1066960042919ace7  data1.hdr
@@ -1148,6 +1274,26 @@ sha256sums: |
   #ef66139ac1f4208bb709283ddc510ddcad2d142f390236e23b76ec2b5afb5cd0 mod.mediavps_2014.ini?fsport-str
   #5c7cf60c82102bf555621bc147b96f0610627dd0fcb095fe3422fc68d78dee29 mod.mediavps_3612.ini?fsport-str
   0689c3ead5ed68ff156ddc45d39f4f70c71784464de4f70f4917ce291a1f8587 mod.without-mediavps.ini?fsport-str
+
+  f0cc49f13730373c65c4e091a5d84bd284db069650ede460c5c4ee301118d9c9 fsport-mediavps.7z
+  d9d139a2ffd7ec8fbfe7f38219f566cc94442db8349975de0412a4edf2f58371 mv_fsport.vp
+  62aca6bf149d9121b3f91fa983d697829d5e099cb979d03f91f9e01b068b25ff fsport-mediavps_2014.7z
+  ac142bfe47e58374b439231ce3919c53302bd5c86e8a5637d9cd123343313f17 2014_mv_fsport.vp
+  977714e2560b320901002284a68f89505defe9c1d1fa07e2096ffc00d8713518 fsport-mediavps_music.zip
+  d0ae9f15b8317410327f2475192215e38f33fb7404400c974fc72e3a17c94c0b mv_fsport_music.vp
+  d5ec97a72979ca3f604db723418b4d3370d91b98f812e6843405a0bffa0d48b1 mv_fsport-bastion-a.7z
+  6bb12c4170168fad5550f419d44089f78fc2a661f73d44bf0f6f8fc4df96f93f mv_fsport-bastion-a.vp
+  eee0f6e4cb196ca254297e00a86ee842e673014690020394783185b11bc98cde mv_fsport-bastion-b.7z
+  b862079c0c948ab46b261417f6c9919c7d15590d2b674d4d5b4fc8596a62d57f mv_fsport-bastion-b.vp
+  9dff56e3785a368fa2300852b8df2d966885ed7fc96b1525b26f5d0bcc8a185d mv_fsport-galatea-a.7z
+  f2dc047bb4cfc1fa37f60408e687b4e6d27e6bea96d0781c636107499df0b35a mv_fsport-galatea-a.vp
+  a36b473e4414cd217f7f8b01290990fc1e0c643357cbff7c9305c9d967ae7276 mv_fsport-galatea-b.7z
+  46f2c25428aabe285d7799dfc01d49351cafdcf2df7ebbaa1565d21db3fc6e52 mv_fsport-galatea-b.vp
+  99589a2fdbf0f55a451fe8bbc51eaa34c695271a24bfafff6d59c56141ef6bd6 mv_fsport-krios.7z
+  b7050035c411042110691cb99cab6fb1c74d40030248cddf88b262c0f0c0d674 mv_fsport-krios.vp
+  0ee5b52e8c3d433a49871474630b8780f5f999624446206ea50f837c1fa62e51 mv_fsport-soyakaze.7z
+  7799c97ca5e58902ac70d795fe21b9c1c66e48a26e5e8dd8e883b8123ee8d2f1 mv_fsport-soyakaze.vp
+
   05a1c3089ed6390b407568f8014ca9d619dd95730825fe48a595e6dbea505bf5 odeon_fs1.vp
   e3ea303b0686abe3ec5f4f5f0f3da119e5fabc2e98ec41888dd3ee0a653e6ddf odeon_fs1.zip
   de59bbd5c8d3480ca351802ed46fbe30d38da9a4fe6e5d9d438c5c38cc36e267 odeon_str_480.7z
