@@ -3,7 +3,8 @@ longname: "Dune II: Battle for Arrakis"
 copyright: "\u00a9 1992 Westwood Studios"
 genre: Strategy
 wikipedia: https://en.wikipedia.org/wiki/Dune_II
-engine: dunelegacy
+try_repack_from: [$assets/dunelegacy]
+engine: dunedynasty | dunelegacy
 
 # http://dunelegacy.sourceforge.net/website/pakfilelist.html
 
@@ -20,7 +21,7 @@ packages:
     - dune2-v17-us-data
     - dune2-v17-eu-data
     - dune2-v17-hs-data
-    install_to: $assets/dunelegacy
+    install_to: $assets/dune2
     install:
     - ATRE.PAK?demo
     - DUNE.PAK?demo
@@ -34,7 +35,7 @@ packages:
     longname: "Dune II (v1.00/US)"
     provides: dune2-data
     mutually_exclusive: True
-    install_to: $assets/dunelegacy
+    install_to: $assets/dune2
     install:
     - ATRE.PAK
     - DUNE.PAK
@@ -54,7 +55,7 @@ packages:
     longname: "Dune II (v1.07/US)"
     provides: dune2-data
     mutually_exclusive: True
-    install_to: $assets/dunelegacy
+    install_to: $assets/dune2
     install:
     - ATRE.PAK
     - DUNE.PAK?us_1.07
@@ -75,7 +76,7 @@ packages:
     langs: [en,de,fr]
     provides: dune2-data
     mutually_exclusive: True
-    install_to: $assets/dunelegacy
+    install_to: $assets/dune2
     install:
     - ATRE.PAK
     - DUNE.PAK?eu_1.07
@@ -99,7 +100,7 @@ packages:
     langs: [en,de,fr]
     provides: dune2-data
     mutually_exclusive: True
-    install_to: $assets/dunelegacy
+    install_to: $assets/dune2
     install:
     - ATRE.PAK
     - DUNE.PAK?hs_1.07
