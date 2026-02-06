@@ -148,7 +148,7 @@ packages:
     doc:
       - AoPFM docs
     symlinks:
-      $install_to/tryexec: $bindir/quake
+      $install_to/aopfm_v2/tryexec: $bindir/quake
 
   quake-arcane-dimensions:
     # https://www.moddb.com/mods/arcane-dimensions
