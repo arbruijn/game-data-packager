@@ -28,6 +28,11 @@ expansions:
       -game dopa
     extra_required_files:
       - dopa/pak0.pak
+  mg1:
+    extra_argv: >
+      -game mg1
+    extra_required_files:
+      - mg1/pak0.pak
   aopfm:
     aliases:
       - aopfm_v2
@@ -36,4 +41,9 @@ expansions:
       -game aopfm_v2
     extra_required_files:
       aopfm_v2/pak0.pak
+  ad:
+    extra_argv: >
+      -game ad
+    extra_required_files:
+      - ad/pak0.pak
 ...

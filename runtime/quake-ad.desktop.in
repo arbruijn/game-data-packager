@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Quake 1: Arcane Dimensions
+Comment=Released in 2015, this mod features 30+ richly detailed and uniquely themed environments
+Icon=quake
+TryExec=${assets}/quake/ad/tryexec
+Exec=${assets}/quake/quake-ad
+Categories=Game;ActionGame;
+Keywords=first person shooter;fps;3d;
+X-GameDataPackager-ExpansionFor=quake

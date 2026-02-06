@@ -170,11 +170,13 @@ foreach game : [
   'quake3-team-arena',
   'quake3-threewave',
   'quake4',
+  'quake-ad',
   'quake-aopfm',
   'quake-armagon',
   'quake',
   'quake-dissolution',
   'quake-dopa',
+  'quake-mg1',
 ]
   if game.startswith('gdp.')
     appid = 'net.debian.game_data_packager.' + game.substring(4)

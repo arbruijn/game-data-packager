@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Quake 1 Ep6: Dimension of the Machine
+Comment=Episode 6, released in 2021 to mark the release of Quake Remastered
+Icon=quake
+TryExec=${assets}/quake/mg1/tryexec
+Exec=${assets}/quake/quake-mg1
+Categories=Game;ActionGame;
+Keywords=first person shooter;fps;3d;deathmatch;machinegames;machine games;episode 6;
+X-GameDataPackager-ExpansionFor=quake

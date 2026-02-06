@@ -5,6 +5,7 @@
 # Copyright 2013 Dwayne Litzenberger
 # Copyright 2013-2018 Simon McVittie
 # Copyright 2015-2016 Alexandre Detiste
+# Copyright 2026 Sébastien Noel
 # SPDX-License-Identifier: GPL-2.0-only
 longname: Quake
 franchise: Quake
@@ -148,6 +149,39 @@ packages:
       - AoPFM docs
     symlinks:
       $install_to/tryexec: $bindir/quake
+
+  quake-arcane-dimensions:
+    # https://www.moddb.com/mods/arcane-dimensions
+    aliases: [ad]
+    expansion_for: quake-registered
+    longname: "Arcane Dimensions"
+    install_to: $assets/quake/ad
+    install:
+      - AD content
+    activated_by:
+      - AD content
+      - ad_v1_80p1final.zip
+    doc:
+      - AD docs
+    symlinks:
+      $install_to/tryexec: $bindir/quake
+
+  quake-dimension-of-the-machine:
+    # Included with Quake ReRelease
+    aliases: [mg1]
+    expansion_for: quake-registered
+    longname: "Quake Episode 6: Dimension of the Machine"
+    wiki: Dimension_of_the_Machine
+    copyright: "\u00a9 2021 MachineGames"
+    install_to: $assets/quake
+    install:
+      - MG1 content
+      - localization/loc_english.txt
+    activated_by:
+      - MG1 content
+      - QuakeEX.kpf
+    symlinks:
+      $install_to/mg1/tryexec: $bindir/quake
 
   quake-music:
     copyright: "\u00a9 1996 id Software"
@@ -459,6 +493,19 @@ files:
       - AoPFM content
       - AoPFM docs
 
+  ad_v1_80p1final.zip:
+    unpack:
+      format: zip
+    provides:
+      - AD content
+      - AD docs
+
+  QuakeEX.kpf:
+    unpack:
+      format: zip
+    provides:
+      - localization/loc_english.txt
+
   quake_campaign_soundtrack.zip?johnnylaw:
     download:
       https://www.quaddicted.com/files/music/quake_campaign_soundtrack.zip
@@ -599,6 +646,11 @@ groups:
 
   17315781   e50a94a4b62cf05e20d171fad1da2d2a aopfm_v2.zip
 
+  320914417  ab7be72533164fbd5af6dd72a28dfab1 ad_v1_80p1final.zip
+
+  14109805   3d57981651e2f981ddecd573ca71af8f QuakeEX.kpf
+  77248      61b164e552aa01bb08e1b91c0d36b2fc localization/loc_english.txt
+
  DOPA content: |
   10         b0aa17c25f68b8cc3cb2f9f09d634781 AUTOEXEC.CFG?dopa
   2225       f6395423d1a9dda35d5cd0cac109ac84 config.cfg?dopa
@@ -620,6 +672,28 @@ groups:
     5733      c966f687df6f5b3c9aff02f070b6645e Abyss of Pandemonium (Retail) - The Final Mission.txt
     2312      b9446ee5491a959af8695e4e9cdce855 Credits.txt?aopfm
     3539      a24d6af56559d9aac41588136032b174 Read Me First AOP - The Final Mission v 2.0.txt
+
+ AD content:
+  group_members: |
+      401897    ceaf6fc6a5c4f3873451e4205dd2dc7b ad_1_8.def
+      250757    30af28233a4ab85732a14c8a41bb9134 ad_1_8.fgd
+      270100152 f4eb173894b72c8004aa242813577456 pak0.pak?ad
+      537160200 d55b63c7130ef3de0ec6363f85932f04 pak1.pak?ad
+      22309198  1fa563b59d5e273ac7a48a7e49de38ed pak2.pak?ad
+      8530      4b9e0a16ed97697447bd4e36edec7719 quake.rc?ad
+
+ AD docs:
+  doc: true
+  group_members: |
+      15585     ae9c50e1af0672a53cfe5c155bf9a1fe ad_v1_80_credits.txt
+      151516    3e1cd4ef9cfbba2b818914a2938d474b ad_v1_80_documentation.txt
+      8418      076be5007180da0e9e15ba2ab1beec5d ad_v1_80_readme.txt
+      91519     dad5545428560f713341241cd68bbb5f ad_v1_80changelog.txt
+      92423     831a8d2c8e470bc59c719ad8895f9395 ad_v1_80p1changelog.txt
+
+ MG1 content:
+  group_members: |
+      496862633 0aff296d1ec3b9b70e67ce84c60a0d13 mg1/pak0.pak
 
  contents of quake_campaign_soundtrack.zip:
     # There are many possible rips and encodings, even before adding metadata
@@ -734,6 +808,19 @@ sha1sums: |
   f501c5a8eb5839e93a2ee4c440c7c7dd9e4c93c8  aopfm_v2/pak2.pak
   46127507204d7954a7e988c296d8f95a0478623c  aopfm_v2/pak3.pak
   413b93107d9ff79729a459c16555c14a5be6bb9c  aopfm_v2/pak4.pak
+  69ecf8938e53267bae11a0bdb3b6692d3ca1c7f5  ad_v1_80p1final.zip
+  5c176e6f5ee286875f5616b209ef3aa794421148  ad_1_8.def
+  2e88f0bf6e2cb4ffa1f729afbb5f36db592da249  ad_1_8.fgd
+  8169535ae5b96e5657893923e3095bba03e6830e  ad_v1_80_credits.txt
+  62425d67ec3c454e0f0cdb70ac88f4afa0e74c26  ad_v1_80_documentation.txt
+  d721dc0815ab3d1a858dc96425f49c45f3cc3c9a  ad_v1_80_readme.txt
+  5dacd516c7e2b53c77837595ea21ec1af144001c  ad_v1_80changelog.txt
+  dd6595f14c50023a26ff5da03efb9a1fb588c979  ad_v1_80p1changelog.txt
+  69ecf8938e53267bae11a0bdb3b6692d3ca1c7f5  ad_v1_80p1final.zip
+  51c6859204b30a0e5a3b79f892256a34725d8cd2  pak0.pak?ad
+  5c99d58893d11d0e84f660b18ab1a76ac94133ac  pak1.pak?ad
+  b3ca2f0021a82826583213fad0550d37da90e299  pak2.pak?ad
+  80d95f4d9a493953666cf9522c95dd1f795ec641  quake.rc?ad
   3c1cb5e9dd4a4ed4be1a6e7b978a2ec0b9e1d2a8 quake_campaign_soundtrack.zip?johnnylaw
   #f3701d9a59205d5d5f82f5efe7a2922e132c67ab id1/music/track02.mp3?johnnylaw
   4c71bce9f4e38548937293f9d39c60a5edec20fd id1/music/track02.ogg?johnnylaw
@@ -795,6 +882,9 @@ sha1sums: |
   #d2cd8cc63f8a326310dfce1d1fe19d8274241d84 rogue/music/track09.mp3?johnnylaw
   78d3b8b6da6fd2a346313836660a96fb0dbaf585 rogue/music/track09.ogg?johnnylaw
   #50e9236c5ce976b470fe9eafd19800845d2c7539 rogue/tracklist.cfg?johnnylaw
+  3974a6a444387a1d29bc3801a0efabdb7e9b21a7 QuakeEX.kpf
+  26c7a41e424e46a90ff15d7c3e4a0a4266b02807 localization/loc_english.txt
+  80b982469878692b33a9cd4bcc41f73d735291f2 mg1/pak0.pak
 
 sha256sums: |
   35a9c55e5e5a284a159ad2a62e0e8def23d829561fe2f54eb402dbc0a9a946af  id1/pak0.pak?106
@@ -838,6 +928,18 @@ sha256sums: |
   b1012014e98def52c98364577f5ffe813717fee7ce32e806b9accb41fbed9660  aopfm_v2/pak2.pak
   a61f61eb687d6abfa1d8137d96144bb999e053dcbf84157cb1c84616391e74ee  aopfm_v2/pak3.pak
   c0fdbfeadc8e9b3c2385be82728d0dfe980c0466b1b782fa5edee9faff0676b1  aopfm_v2/pak4.pak
+  7ad993da6c760c446ca31fad71e9f5b6c9eee99b6354f161aa746b572fe70a7d  ad_v1_80p1final.zip
+  da5fbc6e19b4998787e1893c9c2eb516893aee49517b80471e71e412b854303f  ad_1_8.def
+  2fdaef42f02c37370b36bd973e9ebfe08827f5847e26b4c250dd9b521a6b8431  ad_1_8.fgd
+  c933fa278cb49c1cf6206cd514f5c43fb59238e13dcae8ac210d1df4d4c3247b  ad_v1_80_credits.txt
+  df1888f36c5df5cb53a90b7827c514b294a8a826587f7296fa457a25896f8b34  ad_v1_80_documentation.txt
+  2423913f6507c392b219d7caee2656d11f1f24744a5cc0e3e513deaec2db9f08  ad_v1_80_readme.txt
+  07da6715e2c1fbba731603c39e5cecedad51a3729b127d0f1d5641184a53fdd0  ad_v1_80changelog.txt
+  7da4c0da24d6e63c2c42781c7113b6019ce78afc9acd088b59fec24db1efb696  ad_v1_80p1changelog.txt
+  117caa759bf9f161599ff693f561c68954519eda9cefb719a97cd5c1cd863ef3  pak0.pak?ad
+  243e360503d33e7023aec21c73fb3f62399c9b39b78b31a9d2b5715009f22961  pak1.pak?ad
+  4c82e0347952b38b0265fd34e0c3c3a6b6b4bea17642d18bf4189a97d93dd0f1  pak2.pak?ad
+  55262ed84506490261c544cfc5078aaaf82981376ee96b5408a753e810ee7228  quake.rc?ad
   3a8503ecb856b4f6060bc3fdac5ed98cf5d2e180ffb9fb3d343ca3a9e20936a7  quake_campaign_soundtrack.zip?johnnylaw
   #2f7cbf014e427e1083ec7cd6948af5a5fa9e3c9cd03d892dad62c8bb908b4ce0  id1/music/track02.mp3?johnnylaw
   19088385e6096ba37b111646e3b29a40e444120ca0aa2e04c6bf94f915b6cfc9  id1/music/track02.ogg?johnnylaw
@@ -899,6 +1001,9 @@ sha256sums: |
   #21be4c3c3c38d88800603c3168a38442dfad195a0440ac620a5641e7dae9d9e7 rogue/music/track09.mp3?johnnylaw
   50f8f446e2e641b6cb8338d95eaeb7a9c13ebc3a1efb5af9f1b254c835b48f03 rogue/music/track09.ogg?johnnylaw
   #041c0695612a376d76be646881bff6a9b9f989c53870835134d3d18ad5162294 rogue/tracklist.cfg?johnnylaw
+  3fd04904d738627e153e02ff48bc03260738ba0a1a9f84d6fa185b104f2a23d7 QuakeEX.kpf
+  7a1a3358f0d23ed3ecef623e4bf5bb77df71b296978b4c9f20a437ce0b8d3a95 localization/loc_english.txt
+  41436d7e10965276a28ff7b2649bfb9cadd491c9236c5cbd44a135d69023c0d0 mg1/pak0.pak
 
 ...
 # vim:set sw=2 sts=2 et:
