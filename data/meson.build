@@ -116,6 +116,7 @@ supported_games = [
   'ion-fury',
   'ja',
   'jazz-jackrabbit',
+  'jazz-jackrabbit-2',
   'jk2',
   'jones-fast-lane',
   'journeyman-project-1',

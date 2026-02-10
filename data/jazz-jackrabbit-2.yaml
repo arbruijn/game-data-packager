@@ -1,0 +1,847 @@
+---
+longname: Jazz Jackrabbit 2
+franchise: Jazz Jackrabbit
+genre: Platformer
+copyright: "\u00a9 1998 Epic MegaGames"
+engine:
+  generic: jazz2-native
+gog:
+  url: jazz_jackrabbit_2_collection
+  game: jazz_jackrabbit_2_collection
+
+packages:
+  jazz-jackrabbit-2-data:
+    longname: Jazz Jackrabbit 2 - Secret Files edition
+    install_to: $assets/jazz2-native/Source/
+    install:
+      - common assets
+      - secret files assets
+
+  jazz-jackrabbit-2-christmas-chronicles-data:
+    expansion_for: jazz-jackrabbit-2-data
+    longname: Jazz Jackrabbit 2 - Christmas Chronicles expansion
+    install_to: $assets/jazz2-native/Source/
+    install:
+      - christmas chronicles assets
+    doc:
+      - christmas chronicles docs
+
+files:
+  setup_jazz_jackrabbit_2_1.24hf_(16886).exe:
+    unpack:
+      format: innoextract
+    provides:
+      - common assets
+      - secret files assets
+
+  setup_jazz_jackrabbit_2_the_christmas_chronicles_1.2x_(16742).exe:
+    unpack:
+      format: innoextract
+    provides:
+      - common assets
+      - christmas chronicles assets
+      - christmas chronicles docs
+
+groups:
+  archives: |
+      60099080  25a730c0813eb006555e6bbaf9613487 setup_jazz_jackrabbit_2_1.24hf_(16886).exe
+      59989720  7ef514ecfdbbe321665b507b47f55fc5 setup_jazz_jackrabbit_2_the_christmas_chronicles_1.2x_(16742).exe
+
+  common assets: |
+      6540      c5be5efe8f4df647e3fbc717988abf5f Battle1.j2l
+      4472      5418ac9fc9b96c86cbc4091a510f483d Battle2.j2l
+      7161      f0e92297063cac6410ea7f372eabea54 Battle3.j2l
+      6640      9a5aca961e2aaab2f3accce14e7dcef0 Battlea.j2l
+      150050    8d7fd59f51b7bab3d9bbe6f09df61646 Beach.j2b
+      205997    b00ef4987ad089538c93ce421b3a7216 Beach.j2t
+      205945    8a0fd301a510bee5674b1c80a363c2f9 Beach2.j2t
+      241063    02f48f2ac7f65f416113a5398ed0449f Bonus2.j2b
+      203353    285e28f42b29ba12f57fd194c0673886 Bonus3.j2b
+      277722    f2c1a0c37d8b6515ff8266976f343b10 Boss1.j2b
+      195582    bc9881cc0486d4ea818c3ba8068b3197 Boss2.j2b
+      5536      a8f23337a67de40216c22271c4e4da2d Capture1.j2l
+      8571      de34ba186ba9bd2cf3c8f960a170cc13 Capture2.j2l
+      5421      0ab6827c48c3f2089f3ecf0d1b4f647f Capture3.j2l
+      198435    c97b5113c0cf9ba6255454c273e6c756 Carrot1.j2t
+      199127    4939053949142b1034295ef4a5a65690 Carrot1N.j2t
+      369664    d6f96d7b51c5d387bdb33d420876151a Carrotus.j2b
+      257044    3c9cb848faa85d6e4dfba6aee9c6f0ab Castle.j2b
+      126270    5d1595a6da1672563b3f0e4ff664cda0 Castle1.j2t
+      133299    810a6e2c92116cab06016a078a138a21 Castle1N.j2t
+      907812    c4332ce3f93e09e315ad33309b41c1ca City1g.it
+      163757    f7eaecc56628a0baccdfbdd56d5f2bc3 Colon1.j2t
+      165126    f1745571575590c0ddaf8fa903f07713 Colon2.j2t
+      375726    f41f5b2fb7eec083e062c7306767208b Colony.j2b
+      191877    0a7f91594cc6fc21a9abccb325a5203c Damn1.j2t
+      196626    c0c20e261d353a9cafe2e2d42901ca29 Damn2.j2t
+      442489    3706af4e2a64b49ea20825e923c31e0b Dang.j2b
+      11106     1c238b6206bf7c50754136d1e22083de Diam1.j2l
+      211541    64ae49fc7f62f39353972ad354ba4c5b Diam1.j2t
+      211074    64f22baaa5ddf6ea82b2d8f8d0119a14 Diam2.j2t
+      148168    05c7843bc892a17a8e19c333f86f645c Diamond.j2b
+      11335     fd1f2b142d2d928b42ebdea6ea880d60 Dutch.j2s
+      1242509   165aff4fb2029dd508b26f3dcbf65ef0 Easter.it
+      197426    9e73c1833586c290fda42eef0fc0befb Easter.j2t
+      206162    353509084644b2066876ed9b1d1a7e07 Easter99.j2t
+      731169    d975b3200e285f6cb028fc96418978ed Ending.j2b
+      10356     c90d6492858c0c106d6e93c18a63b82d English.j2s
+      506236    2108f2616776a3be67604e55fc44bccf Fastrack.j2b
+      310245    5b6ce71d7071e6ed1859f862f1482a9f Freeze.j2b
+      12499     264c0e3896e506d607e79919ddb33395 French.j2s
+      216360    6ed78c07ae14307b84b4d3ce643b41f4 Funkyg.j2b
+      12032     0c1fe7b8e39a17d8f0067113c9c706ac German.j2s
+      729284    a4851d5dc94702ad0c760619b9e033e9 Haunted.it
+      361621    3b21409a7970a0bbc08c7b586ab284fa HauntedH1.j2t
+      246060    57ecbad4a892aa6d5c82237dd9fdb0c9 Hell.j2b
+      40153     a4b73584f5083e10995bde6fb4203fce Home.j2e
+      250342    0500d60e431c99b97b45d5736364d6b1 Inferno1.j2t
+      249290    45ac0b082dc8fe9135169d601c6c056a InfernoN.j2t
+      533804    f81244b1580ba55b990cd535820a4458 Intro.j2b
+      5050726   6adfb21a9f6dd6db8a0f34aa68a02d35 Intro.j2v
+      2157009   f4f8523449e2ecca7fe1bc9162a90fe1 Introlq.j2v
+      12511     6bb6ad4d10c5508bca42130ca430ad94 Italian.j2s
+      284648    4ff4ba3ed0014262bc94f179bd294b8e Jungle.j2b
+      230225    527bedfe649251d3af20ce61f948fca6 Jungle1.j2t
+      230238    1c5c098af24cd454da5a9f501d17caa8 Jungle2.j2t
+      3673      f7f91b98aae42acfc7ce8443bd6a3362 Krype.j2t
+      287903    5d312995087d86df90b267ec8cbdefcb Labrat.j2b
+      196900    c145599c34a274c1bafc7b14959fdaa2 Labrat1.j2t
+      198120    0ad9aeca1580d023318134f0aab6cdb8 Labrat1N.j2t
+      162622    b7b07ed320855f522f4a8983b8744c3a Labrat3.j2t
+      322916    e93295170b634778c3516235fcce49ec Logo.j2v
+      115980    95395f18e2318afd9910eb1b99ac008d Logolq.j2v
+      660831    166bd11c45c952165105ad49394a3f12 Medivo.j2b
+      228791    db4d06e8550a40bf0208af7e44529c00 Medivo.j2t
+      645995    120c9d38cecf0461d1d6b57b04d590ba Medivo2.j2b
+      224860    83aee1e4cf2bc853d24fa3ee5302974b Medivo2.j2t
+      228853    74d9a304dcb50d4afca8605f90858a16 Menu.j2b
+      366540    9ffcdc9db784c15ca7a677ef07fcf0ad Newhaunt.j2t
+      174585    766710ed6a2bcdd65d01800761a67924 Order.j2b
+      690497    51cf46ac12b5fdcae76501fd38fd8cec P2.j2v
+      232632    2359f9f201e01d7595d79674558ec968 P2lq.j2v
+      167876    f13f1b33322b3f80348c2ac8977af84f Psych1.j2t
+      173207    da77c94a96713254338739a9e8ead30f Psych2.j2t
+      5232      fd66c0f99508c870b33ce9577eab3c7d Race1.j2l
+      6930      5242745c70d9bbbc8cf0c3ed0336a93e Sharetrs.j2l
+      12183     d11352053c6cab9e2a03c4ad5767a0b1 Spanish.j2s
+      163405    163cbf95a346478a1c6e5a38a99c56ec Tiles/j1blocks.anm
+      198571    182197c4de5f0f9edae69e1b226d503f Tiles/j1candy.anm
+      173990    0ab024e975b97fa0339ee279cebc3524 Tiles/j1day.anm
+      173731    c77d152b05a1683add63edb0d241445c Tiles/j1decksta.anm
+      173990    70e9a4a5829cd0871a76295f119699a5 Tiles/j1evening.anm
+      245234    4a3d6e34c9f8de24e90df56b95fef60e Tiles/j1exoticu.anm
+      116519    679c60444f477e889094bcadb7759c70 Tiles/j1ihlvndi.anm
+      313173    3237105dcfe5c89049c3a06cc1dc8d82 Tiles/j1industr.anm
+      310581    a2808f19ceb013d2e9025bd09e502ce1 Tiles/j1marbler.anm
+      181896    e580f9c4feddaca31034fdf23a5e14b1 Tiles/j1muckamo.anm
+      173990    f8582c644c0eb04cfd6dd6916e7c8ec8 Tiles/j1night.anm
+      222683    02e041d327592bca57d6da4619b8e948 Tiles/j1ranefor.anm
+      260793    f1f06221dd75a148adfe3713b0edfb06 Tiles/j1stonar.anm
+      220159    a570645c5cd105589459f8c25e3e44e2 Town1.j2t
+      220252    b29c52c04833a6781d53fa75be99d6ed Town2.j2t
+      6937      3ac9aece71211ac334eff49f542942a1 Treasur1.j2l
+      4387      ffab18cfe6be6724b31cfc4502490190 Treasur2.j2l
+      3328      bc121d1495b65fc71e00ffc10919c178 Treasur3.j2l
+      74695     7821dc17e4341a344e289eb38873b886 Tube.j2t
+      74402     ded4e65e33247c386ebdfb47fbdd42a8 TubeNite.j2t
+      325834    190ec1dd2059f2f447eb383498575446 Tubelec.j2b
+      213520    6e24fafd01888e7bb643aab8804cfb70 Water.j2b
+      648328    495997ba64523c0f4559c517d58299c5 Whare.j2b
+      229895    cc9d7c22752f7c4de1f995de7c57cb92 Xmas1.j2t
+      229864    0dd802ca23523b12169369a16a349ed6 Xmas2.j2t
+      229922    e1e120e8241eab42840eba147aeb3f1a Xmas3.j2t
+      17597     298b678573a648e50715be3ed47bdc09 j1Blocks.j2t
+      34021     b467acfa4cf1fe23a42fac1f65b6fed4 j1Candy.j2t
+      19302     b1bf1aa2115f35f26c3a403364667627 j1Day.j2t
+      22307     20a9ad28aa5358b9d743d05f07513403 j1Decksta.j2t
+      19315     6a407dd7ec6dc4c807717b1e04699de9 j1Evening.j2t
+      33047     457a16901b087d72a6c1333badbf0ba0 j1Exoticu.j2t
+      22642     a805231d7ccbcf07166503d8b205d07f j1Ihlvndi.j2t
+      39776     1331231bff72bb43ec30c43cc82d2fd1 j1Industrial.j2t
+      48726     50c5868e822df4fee50c62e146fd550b j1Marbler.j2t
+      23036     f672469c434edd0cd00e89d2d6ef526a j1Muckamo.j2t
+      19316     7f0fae7d5a247ec11e38bc607f8ea67e j1Night.j2t
+      49837     9fc4d66fc597f705a3d52ccecc92c684 j1Rainforest.j2t
+      34829     093ad16da837d601470f10a4b4ebaa06 j1Stonar.j2t
+
+  secret files assets: |
+      7162      a922d4891202229b581cf2edc1067ab5 70's grove.j2l
+      534470    d452610afd17f2d4a9094abce401daf4 70's grove.mod
+      6802      62d824c792548d48da791a61c19b635a Abattle1.j2l
+      9609805   c0d2d70bb2dce4b5b7372f3a7085620f Anims.j2a
+      6313      7cb08118853cf5d6bc005815c640df8d Arace1.j2l
+      7454      c2b1384246f3e950ed4f44770b5bb329 Arace2.j2l
+      53456     0b3f261517dd0fd4f3e7aaab6abfb75d Avalon.j2v
+      18576     6c4b7db0485d3f3dc14e0c136f29fabb Avalonlq.j2v
+      5838      c641270b295a46726dc133bf58187f94 Bbswing.j2l
+      5861      19e40de54f0531f8211dc7d0547247d3 Bbswinga.j2l
+      6291      f695e99e1119bde499e137fc67149f4b Beach.j2l
+      10804     f82d73d46aacaa1addc47ee1cef8965c Beach2.j2l
+      15222     a4bb8fe755c7af77857c14e600a1923b Beach2.j2m
+      8965      35be4c5834962f7467d32f2da4dbc029 Bocarrot.j2l
+      7608      f1de3fbbd429019e794e86b15432d339 Capture4.j2l
+      8965      35be4c5834962f7467d32f2da4dbc029 Carrot.j2l
+      12765     3b6f6e9a1e9bb65d4674d7772723b1bd Carrot1.j2l
+      12340     880809e4012e0bbb0b9608271f256a53 Carrot1n.j2l
+      14202     278d3f0feab4feef2385ce03d791b945 Castle1.j2l
+      17505     a84a1e84c42e0659285886533af16fa9 Castle1n.j2l
+      10605     e334883e132c02ca7740054ef7f68687 Colon1.j2l
+      14234     5cad677703c03f633abcdb750f6ed00c Colon1.j2m
+      9125      49d524569b66de539623ce9267aaee4a Colon2.j2l
+      6987      a478fb7f10f2d5ea201d85a9ab6b73d1 Creamclone.j2l
+      7396      67a382f56404c2c205bf47d6ceaad027 Damn.j2l
+      8264      561e3442927f26bad5d966cf340c63f2 Damn2.j2l
+      1269133   c0f4c721baa22f917eceef267a56ad99 Data.j2d
+      10094     5cea6500ed8aeb71eb4c27a50613143d Ddash2.j2l
+      11414     799b16316098622ad126afdc609178fc Diam001.j2l
+      10232     47ce95130ad8eaa5c17091ac3cedcdf8 Diam3.j2l
+      10624     0b0097dd3ffb2c75bf7d609f11c1954d Diamsecr.j2l
+      2621      cc553937410c5e206e824f090f7441bd Dinolab1.j2l
+      14725     f2cf953a11b82ab8a6d856a43675203c Easter1.j2l
+      14196     5b83ac81f23c963a15f591e42031fa64 Easter2.j2l
+      12399     242fc76d40566c404757d8e3970b7c64 Easter3.j2l
+      206162    353509084644b2066876ed9b1d1a7e07 Easter99.j2t
+      4690      3200fe910baf314d7b237c39b000174e Elechaos.j2l
+      7747457   1aa0196fef7d6ce011448140bb0117d9 Ending.j2v
+      3302331   5fee2ef557fd88977a78e1aec736feef Endinglq.j2v
+      8422      606442d1c395be14ac3105c92a438169 Falkenrace.j2l
+      3949      3f994dc5e2d7c7601ca4ba0309b08169 Fastrace3.j2l
+      38521     41f8d2876b486c8e842d7572d40d38c4 Flash.j2e
+      169786    237e895ed5459a8016e3fc3d74a97bf6 Funck-2.mod
+      6972      806951f35a446ce95f404eea1d87ea07 Funky chicken.j2l
+      10728     2fca369eee76356413c1a7b0c2eb5738 Garglair.j2l
+      3080623   d85e05ea828d6947a890f994544534ac Grabbag.it
+      2249      c5f73a8547c821f30ae9bccff13415e4 Guess.j2l
+      16769     0e1a8d74a28841425511c6f679b1c721 Haunted1.j2l
+      13203     0ff5cf24c3f87aa318ea2260fffd6f24 Haunted2.j2l
+      9980      f6e3fe44f602b1128658069e459baf5f Haunted3.j2l
+      9963      19d6cdb0015f6e5250e04509d19ef5ff Hell.j2l
+      10581     4554fc15b1c6eec78fd6ec6e3a191f81 Hell2.j2l
+      11698     82222b094a0225d1faa9ae61367eb3aa Jung1.j2l
+      9473      99b73dc8bc1b1588a15900c2490347e3 Jung2.j2l
+      23236     3f525d3385258735ffc055c78e4b5ba7 Jung2.j2m
+      15235     255a6f44c533cfb20b9ddac3cb749e00 Labrat1.j2l
+      14059     0e7f3d3dbd85f1250d398776e6e2e81a Labrat2.j2l
+      5660      e8396132282879e7798e11aae358fa1e Labrat3.j2l
+      247132    9cb5a2ae6ccd9bc59bca7ba0c4939075 M16a.mod
+      11027     2c45140d12b68dc3eab9315852a03e9c Medivo1.j2l
+      9036      05cd5676775041e1f8017fe532351e05 Medivo2.j2l
+      419254    2589e142a421c8df91821c5a42c3ecc9 Metal.mod
+      36593     150dce5d4841bd62c27f91e4af9fa6d9 Mez01.j2t
+      43712     ac3ff8fd16951e3e38cc3b2d6deb6858 Mez03a.j2t
+      43711     4796a53b00c8fe041d671499421a14b4 Mez03b.j2t
+      12934     52178c148dfb233ee1db3d1fc3caba52 Meztrs01.j2l
+      12934     22e0458ba24b6fc627ab7d7be6af3e88 Meztrs02.j2l
+      24849     19cb9e032ae50f532da806f7531f1ca6 Ml_qob.j2l
+      9900      0b2cfcc2a234eefcf5b8b69f69d4e3ed Ml_qobclone.j2l
+      1309      0dc3c44e7468bd537a313fe815829907 Ml_qobcred.j2l
+      1689      48482cb4c3a2e68cd56ee48c9d00b264 Ml_qobmenu.j2l
+      8549      5a73b21c013a52a9a35c47189ee9569b Ml_qobonus.j2l
+      1970      ceee7847f459978be0cc4a2260afa6cb Ml_qobpuke.j2l
+      11752     9a5fb6a0123f725e509465606f9595ec Ml_sting.j2l
+      40872     e8efb1a5400da35d3bec7c68475dfad4 Monk.j2e
+      12212     585713607170b31cf9087962420be5c3 Peachb.j2l
+      10428     66e763fa092ca8e5441583aaec8c3c7d Phils1.j2l
+      10653     c1cddfec9ca32cb1068038064aaa6d5a Polish.j2s
+      35507     7ee6d03b3edf90e43194c737e4d696b0 Prince.j2e
+      10017     d61637c83c51daf5118de55f3ca6827f Psych1.j2l
+      6930      b86a46c5c835ddb7dcb85240459d1da6 Psych2.j2l
+      4127      0cc3a553f4c4d98125d37d89e8cff33c Psych3.j2l
+      39245     dec2eb25b63d27b27fe788f4f4fd6a30 Qobcandi.j2t
+      34920     6e987a34ea1c1c6987cdac91e82b7368 Qobduke.j2t
+      57099     1020b8b28951a10a5e14291055dc28a5 Qobmenu.j2t
+      6954      192e2873e5f1626d2320d91af0e430ae Race2.j2l
+      3948      45aa6a9d1b40f5384fe1856b31cb6909 Race3.j2l
+      36870     75263e526f6dd5585192d6f66e26e937 Rescue.j2e
+      21833     c6cbebffb694ad336bed4690a485ac22 Secretf.j2e
+      39100     a4aa0343478b5b314ad96dbb4785fdb7 Share.j2e
+      8813      a48551efdd7bc56e554b98ba0b7eebba Share1.j2l
+      5888      15d33aa3088593147333f275c71de099 Share2.j2l
+      7051      ee0478e539c962bda617fa493002de09 Share3.j2l
+      7610      c3da62dd0aaeb700644ca9d420f5ec18 Sharect2.j2l
+      5419      a3ef27a92211497dae4692f1c1100373 Sharectf.j2l
+      91584     b06147bc40081f2ba32b7068403e24b8 Song14.s3m
+      5830      1e349695491ef6f9fad319e98c75753d Spam001.j2l
+      5637      e7f3a1b4a3b6d10a942ea6342c45f1a3 Spam003.j2l
+      5830      1e349695491ef6f9fad319e98c75753d Spam201.j2l
+      18732     f8d4cca03b38f3a7fbee0bbdd4acf1b5 Town1.j2l
+      15071     e4a2658628ea1b2db4c05581ccc45386 Town2.j2l
+      18909     39a316ff6463ea300a05f4a94d57e9b6 Town3.j2l
+      5785      9e34b04cb30fc7a5f8e64eab29a5895f Trainer.j2l
+      8441      fe26619cb6ac38a78440f5c9defc25a1 Tube1.j2l
+      18558     3d3391db16e57391179c8b9143862778 Tube1.j2m
+      10323     afd8c69772ec138e284f1bb0bfbcda57 Tube2.j2l
+      2459      f0feb49ed1ced68d39dfe8286a15f9a8 Tube3.j2l
+      5721      0b9b2cd48146ce78f648484f7e3eb8ac Undrsieg.j2l
+      5582      5022c28f7a4ab24af2a951c7bd84fe7f Whitechristmas.j2l
+      133440    484471d7812220732c5816369c2ca67f Xmas2.s3m
+
+  christmas chronicles assets: |
+      30568     08ab5528e421cd70d3ad34b6ff860e01 J2LC_easter.j2t
+      7440      40e9b03188c31c5c2847cdc3a8504c1e J2lc_snoweaster.j2t
+      1479864   66465ea4afaa53f5c236af42b3ac68d2 Tiles/HAUNT1.ANM
+      853618    a6aac3662704da6f95640bf85a380c19 Tiles/HAUNT1M.ANM
+      1615213   252a0171987d1c470ab13325c8eb396a Tiles/TOWNHS1.ANM
+      1615213   2cdd237372108ba5bf76fdb320dc2e9b Tiles/TOWNHS2.ANM
+      887900    d31299ab634d8be15aacb5db1b8f37be Tiles/XMAS1.ANM
+      431530    1d8be36bdfafe4d64fcee2c2bbf318cb Tiles/XMAS1M.ANM
+      887900    ec8346dcfcb6d3bd801c8dedf6631c74 Tiles/XMAS2.ANM
+      887900    d4a241c0668d1a24f51dbf2d065e8093 Tiles/XMAS3.ANM
+      5478      5105773b0f6090a7622528695d99e689 XB-Beaster.j2l
+      10187     f759a879392479bed4435a00d00f6a1b XB-Easter-d.j2l
+      6787      395d4f99cedb5b8d40c8d077384bdc13 XB-Kings-ea.j2l
+      9584      7bcf42444cd82345e848f4b420d45dab XB-Wacky-ea.j2l
+      13866     7b4d48b426648e66fff62c87b2a3c0c4 XC-Frightni.j2l
+      12897     dfe7b21e2b2a57d82a261974441d87b1 XE-Carrotiz.j2l
+      2174      d52f64e361afd53bfeb5f692bb2a2ab1 XE-Easter-b.j2l
+      10476     667f50839f73b2a2f6d5680e7c9a9dd4 XE-Easter.j2l
+      13894     17bb048057cb914d1476483adddd75f1 XE-Easter09.j2l
+      7375      8fb2f953c2da4bbcac46b6c87af2cb58 XE-Easter2.j2l
+      6701      88d4c95eddb7c94776a5a4f5f493b601 XE-elves.j2l
+      16888     042f27ef82585708a1cd164584da7839 Xmas1.j2l
+      25348     26f6257e9b3e068985954403bd4d58ff Xmas1.j2m
+      24391     beb0173e5f421d9b1ddc27fc85b14214 Xmas2.j2l
+      9658      40d593e57251d108c5b5e94d6c9a7b20 Xmas2.j2m
+      25320     511124300975b7059c05910dfa83df07 Xmas3.j2l
+      16146     2de2d1724315c67814489cc3bef7c170 Xmas3.j2m
+      29125     bd2734e8293345e3947891d9a19d259b Xmas99.j2e
+      5037      e63c77821b767322cdfa00558d81ba24 Xmbattle1.j2l
+      6173      1e46de3b4392bddb884ff9298ea6d013 Xmbattle2.j2l
+
+  christmas chronicles docs: |
+      2199867   b4c4ab5388b5f44348948c51eed1b816 Deutsch.pdf
+      1645087   d505b40512580afa102adac42957da0a English.pdf
+      2064111   6ef86517effd2fc2baedcc487d8cb4d6 Espanol.pdf
+      2061878   fef608eff558c0a1fe99d8ca709c96fd Francois.pdf
+      2227902   483d0d0b26aa2db561e64aec508440fe Italiano.pdf
+      2235216   604700cc64c04ea35988c8b7ddb67347 Nederlnd.pdf
+
+sha1sums: |
+  0fb9de41aa6cc0e943cdd4f9c5e808a3233d737b setup_jazz_jackrabbit_2_1.24hf_(16886).exe
+  b57eea3e07a234b2b9ec8b47d351cb8cc721b2c4 setup_jazz_jackrabbit_2_the_christmas_chronicles_1.2x_(16742).exe
+  a15ea3a7cec280a35992864e6c6f9ad9e7ff5c11 70's grove.j2l
+  bf4dcc9ac31583735e9e4865556f074e8835543a 70's grove.mod
+  3644ffce59057115c77cba4bc35d3f2ca5a1ccfc Abattle1.j2l
+  c30561bc9f110d188af326e736c4fae1c0a65def Anims.j2a
+  f132bf6148f38572bbb29d98eaaf6b9f24529921 Arace1.j2l
+  afe808a7ce9e0cd71bc0aff4f903964e6f1da5c5 Arace2.j2l
+  347727a3250291fe1e91141647368b62519bd8dd Avalon.j2v
+  f03607f39fd0157a5be91f8aa0cebc6a1fbfb143 Avalonlq.j2v
+  28c6506dfec1d508dab6defee5913401e2149c9a Battle1.j2l
+  1a76b259bf4350e294bb827ee8593d6c0c3a2a23 Battle2.j2l
+  a48d6030669fe5a333a07ef9daabe4f8e9b98c1c Battle3.j2l
+  00764d27bca89e6c6febd9e64e2d0a78a70f111b Battlea.j2l
+  98dc0bb6c1700be2ffe84c0cadb7879a94ebaba1 Bbswing.j2l
+  76c7a61964bcb89449f208b37bee951a6e0bcbf1 Bbswinga.j2l
+  f3b52432c54790f41831c66d97166b1618ae7b43 Beach.j2b
+  d75bfb902f514b23edf694a46749982dc2ce5e2b Beach.j2l
+  fff8dfb1863c776587f03227bea621852bf0774d Beach.j2t
+  4834bc8c5cd3d7f4b033bc87b24b938a5a128e64 Beach2.j2l
+  6ad9b713c8521fc1a7dec877188f13035f27df70 Beach2.j2m
+  cfb0cf3761a042b1695cdfde6d43680aa559ec2f Beach2.j2t
+  36ff7b7a778b54af17f9f4a8bea5af1b88edeb01 Bocarrot.j2l
+  9ad0836394c3a5dab183df5c3005795593f97cef Bonus2.j2b
+  3204273d950f65a561b68eb5f97ee6da57354d85 Bonus3.j2b
+  062ec2bcd08d467c4d06e6ea050b8c039248ac10 Boss1.j2b
+  630d20c2e7b79215abc728fea22adfc9916737be Boss2.j2b
+  585e95ed54c4f55379fa43a967045fc58052d192 Capture1.j2l
+  bc7dd56a4065f31c3366742794440021ccdfab82 Capture2.j2l
+  af332d592d150605fcded3054ab1c9a7e18e1718 Capture3.j2l
+  0ce38e2f0fdd39dda5840469e720d112bfe8f0ac Capture4.j2l
+  36ff7b7a778b54af17f9f4a8bea5af1b88edeb01 Carrot.j2l
+  1dbd9709a6767dfafacf2b67684fc30d24e3e54b Carrot1.j2l
+  4689781b7a30eaef7f2891e575c0bbbe229002fe Carrot1.j2t
+  940bce6c6fed2423bef7e7e4741ffce8d32b9952 Carrot1N.j2t
+  2e1e5d18f94b625d80483292ff29df63a46c00a9 Carrot1n.j2l
+  91be7114502c305db517b2a2905fdedc1969d34b Carrotus.j2b
+  8cce9f3f0d913e8625a1cd1789e05acc47c8d647 Castle.j2b
+  1ce9f013ec39ec3f890ba007f4d67594aed2836d Castle1.j2l
+  1249781cf475b40d71ad9793ed9075fe95065a43 Castle1.j2t
+  64c4b236a16f93110c453d0f409e9aa743b4fe3c Castle1N.j2t
+  0acfbced0e35f1ae5aab819932af61aa4ad07f56 Castle1n.j2l
+  7e14fda3356baff5bf4c15282c4577179d1a0e78 City1g.it
+  e7caad5ddd673f0df3ea9e659424368a7a80f979 Colon1.j2l
+  6a911f8722b8f2f2ee19728ac8ff391bd6a03af3 Colon1.j2m
+  2ceaf2482031536cb788d32961ad4f5fc9383c24 Colon1.j2t
+  b164af1610c2aee37d7471ccbc92e9bbb4f93c95 Colon2.j2l
+  3630210e309171581187261515da6d2bc0a65796 Colon2.j2t
+  52f233cfbd109a280d998fb6791087f340c1539a Colony.j2b
+  9813e2963dd2ee79ddbcc21d34e57ef4aca43c43 Creamclone.j2l
+  d522ddb3bdca08d8fa0209e10493eb7c98cf4ea4 Damn.j2l
+  ac3bf16e2f5776791b32b8a32ca1fc9f3b79b440 Damn1.j2t
+  d9067d00952a591c3932c7e69906c8a2bd96d1a1 Damn2.j2l
+  4073832264575d03e57fcfaf0a3621e511b3291e Damn2.j2t
+  c84b1f176d6db76a575dabe274e4cfebfc3cfaa4 Dang.j2b
+  c950bf3fec7e43dbba85b95d3d1199b16e39026e Data.j2d
+  470056fba10151ea21d777589db448083b31c30e Ddash2.j2l
+  70bdb77f27fa5ad6ecf9581712ca8a2f00614d46 Diam001.j2l
+  f20ee83c7599fbca4e4482f7d36f3946062bc0e8 Diam1.j2l
+  a105b158b23dd4ea2a770fab6f071aa7c91dfa9b Diam1.j2t
+  7a0090b5f84809bbc01023c407fce871224af87b Diam2.j2t
+  b40e1c7245c0f3f437894a4a7c6a683263bcd752 Diam3.j2l
+  d908e72dd8d02a8f0a563caa497dff43e4e3bb8d Diamond.j2b
+  6a53b42270d8f17d58f2af2cb0695938e4497f58 Diamsecr.j2l
+  68f79610606106195637f5940733c2c1c7d0264a Dinolab1.j2l
+  1d17d73d020062b2c0ec55ffd77674b2d9a7828a Dutch.j2s
+  ef73bcfd00d3e30b1d9e7985e9651bc6790d8424 Easter.it
+  9aaaa4bfb3ba21997c217e42756d396b8828f866 Easter.j2t
+  7f00fcef6055578b4981c1c595eef72e1df4b250 Easter1.j2l
+  d67b5cd3a1c4cee8247bb3d4cde63012c2913c43 Easter2.j2l
+  795401b47e6ae49fc32183b5f40957452a942b52 Easter3.j2l
+  bd35a74afd6ee6ff874d65267b4f6f7fc6869016 Easter99.j2t
+  05ac74ecc7da8727684f0c64410076229e6ec0ec Elechaos.j2l
+  a68d9ef6bad715bf87d1f7694105f330acf72009 Ending.j2b
+  3e192dffbcd38e86f3ab698be9a183fddd273f10 Ending.j2v
+  4346481ef42bc13956549359fa775b94a39ae991 Endinglq.j2v
+  8730afd624a2199459ee6ba5f1a24d047d28333b English.j2s
+  c805ff1adf3d569ef7ba75d0b24a02dceac9d80f Falkenrace.j2l
+  b49586fe884538a20ed7d447b37d91c942b31fab Fastrace3.j2l
+  c52af75ff8b2c16fec3d869cc1d841ae6d2ccd47 Fastrack.j2b
+  f7829fd5bca05f672493abc3891a32fcbaa58e10 Flash.j2e
+  ff959b17874e43987d86e5143c280acf9eb03a93 Freeze.j2b
+  d2c88c1a511b87491144a711f127c1d9a61fcb61 French.j2s
+  ac9e38298adb369288b529de5af048bda3e77295 Funck-2.mod
+  11cfde7a585098459c9cb8a7a35a92d10a02f31b Funky chicken.j2l
+  be16e04604a6947329a24bbe321273e0f88b3b9e Funkyg.j2b
+  38af28babefeac6e648526fbe68ed303681c9d8e Garglair.j2l
+  c856f8b363dc7e660017c80522e17f26ba5f461f German.j2s
+  31246af56ce5b05e1abbf094571a5497c5b06647 Grabbag.it
+  a95de51fa8425f8b6536e669677e0d6920aec1ed Guess.j2l
+  17a9314f414076bf10799e521f8bc2e27629e4de Haunted.it
+  af44997e98a2dd4909373d72b7a997aa13e87999 Haunted1.j2l
+  36a8e646d8c6623c4e433ea12ede336e311d79e1 Haunted2.j2l
+  de8f2fc34f3c5e0c362ee207ea064cb057df90d4 Haunted3.j2l
+  671e0dec29569b12239511c38a54bc312f60e356 HauntedH1.j2t
+  ebb7ffefb43c6ec9eab2a7e0c868f3e5f37e9559 Hell.j2b
+  8ed037ebbb6a52f35c1fa8a355657beb9ec8086c Hell.j2l
+  99ba81424a6e264c20c43f96106b71ef19a97790 Hell2.j2l
+  63c2b49f3d8ae85cff88bc69a186a960e9c84245 Home.j2e
+  6060ab09f88aa0251b8790a9573c350d15ff761a Inferno1.j2t
+  22774d9120f641145e98a3e51f31fc59c95d85ab InfernoN.j2t
+  d23d1836b5f60e0d67549581f317d8c5a039e292 Intro.j2b
+  a701f52d7cb9b672e8b6b359c18a90da64c49053 Intro.j2v
+  bd9e23e059b79838cb58aeb1c7be6361e7c12a7c Introlq.j2v
+  5cc31ce20abe13c12c494c9bafd8c42d1e29d395 Italian.j2s
+  fddf3c786c3b5f555d4cf4a72eeeee60cb483c1a Jung1.j2l
+  92b8a5ac9daec7813163fcfbd5278515518a4e4e Jung2.j2l
+  8fcb02c07e8e68c63d4777d75786cd6790537d28 Jung2.j2m
+  5dc6fc46e4bda1c5cee81d6a97c21edcb8e775f8 Jungle.j2b
+  92ac05a8d67399115d00f71e78411b229832dd89 Jungle1.j2t
+  77d191487d2bcad61ba1083a7b0b480d62c0359f Jungle2.j2t
+  02e88b0084cead5d35f394bf41a91e1e0fdf33c9 Krype.j2t
+  713596a3d39a4b67df4fc8c77c9af72bdc2dd2df Labrat.j2b
+  b3a5f3bf6240c4ddcdd5fa370f8852a332b50746 Labrat1.j2l
+  4b6bfc5c3da7fdcae3a7295455c396d57c2fd11e Labrat1.j2t
+  efcc23b7b7ac4b0fd786a596e8d05dba8546a565 Labrat1N.j2t
+  2279333898119bed6ff03be4290ea0fa2cedfc68 Labrat2.j2l
+  3e159846e4eea81ab26da585c036d2259095ac69 Labrat3.j2l
+  526dff69a332447e2c7a7a2c788327524c01aed9 Labrat3.j2t
+  facafe30bb1950a5a01e7f34cc67e1ea5e1d0f6e Logo.j2v
+  6dc8eca22a7fb1e953fde95d831771aa3a2cd760 Logolq.j2v
+  b4cd9d23005e6c5ab77bbb42ed5737f0dd012bea M16a.mod
+  38f13566458bfeaa20a4a5c14666888f993fbe8e Medivo.j2b
+  0db7d759dc861e149b8395ac3f2ef43eda3ebf2e Medivo.j2t
+  e8e86ffbeb701c0f10a00be048e5c6470ae8a165 Medivo1.j2l
+  939b7f4d7d156911f0d18a59d6dddc8506c9b285 Medivo2.j2b
+  2257c839cf824f8c6e11e5c00379ac8dbc9604c7 Medivo2.j2l
+  978b4644f46aafdd202f0aaf1edb1be373eb6788 Medivo2.j2t
+  a0edf52b887564a2c85401d27bd3a1312f5eb7ec Menu.j2b
+  5f83972380c7b1ca3e959e777b8d274925b3accc Metal.mod
+  e6f5b19061895c5ac7c7b329c7241087c80fbb02 Mez01.j2t
+  da82436838114d4065e8562b4b66bdca0a1f60a4 Mez03a.j2t
+  3e2b62053a7083d2724784b1965d2f78f42393f2 Mez03b.j2t
+  601bbac9be4d30a10c11585cb464cfa034ee1d63 Meztrs01.j2l
+  f06ab3f45ac6ceac065c07c07e4c7c9f7c468511 Meztrs02.j2l
+  7e7a40f09756c62d2d435b1d987aff5d62340bda Ml_qob.j2l
+  59c57ccb920642e9ff4d9d243f1495b1f1ebffca Ml_qobclone.j2l
+  1dba0612655d8f55725f5d786edc5cc9e8171f54 Ml_qobcred.j2l
+  3d5e7d869ce5e04ae50070b9240af00e9dd57b16 Ml_qobmenu.j2l
+  760344a7b06877e0b53db6c1588988a603a1c619 Ml_qobonus.j2l
+  81ee8464bf2a92c667f4629e631eb78e7b767fd2 Ml_qobpuke.j2l
+  55fa3b4195d25104799d721bdf9afb5fc7d020a5 Ml_sting.j2l
+  81ae0c3ddb45cca8b279067d58600943b53d721e Monk.j2e
+  a51d37f136aa9b486977f998d64c0c38a165008a Newhaunt.j2t
+  a343bce5b2af4b31ed45405a31faa1d51be4d78f Order.j2b
+  0cb57d90d667735a92c593c17d999770a2cfb4fe P2.j2v
+  21baebc9b5ae9257e27e1ad1a52ccf3303d056d8 P2lq.j2v
+  511448a7caa6ea221937407a2f8b3d295dfa6947 Peachb.j2l
+  013f83e1982ad89b8f34e1658c842cd7d9e690a6 Phils1.j2l
+  4d3f8ef0082fa9a425c87d97f8f4e8d5141f9242 Polish.j2s
+  a05f07295b31f8cacb333917a074f1dc317246f1 Prince.j2e
+  4928bc7df4e9f3a12ae13304f32d1a51bc338948 Psych1.j2l
+  76e17a63f063583eab809c103d6435a5b99da9eb Psych1.j2t
+  162fabdf08958ef8ab4dab3643dd2b1d680079f2 Psych2.j2l
+  b764389c08221edbf21eabbbf44c80b989a0ea4a Psych2.j2t
+  4d33f4c0689b014e72dd819622524742ea532625 Psych3.j2l
+  b5500f59f6da1b43f76cf20a748daf3b47a8a12b Qobcandi.j2t
+  f21b7ca6e2cb580d2e91f3f907a53c95f09381de Qobduke.j2t
+  7e7f4225e02e683690ec1e808d861612f00a5195 Qobmenu.j2t
+  4d193fd6def7308a68139a4e6f503270445ac4ba Race1.j2l
+  36a6cc76bb4bd1a0dda5e42c6550b341008f6578 Race2.j2l
+  46cd8848c0528036ef5dce6909dfc62ae3fec0d9 Race3.j2l
+  f5e4a4105679b92b6aad8c9c8077ea2016b7ae67 Rescue.j2e
+  d77735c1bca6f6403f6f8889163f7417646e7325 Secretf.j2e
+  674a75eff49b8c4c7510b2765e0864f0f41aff5c Share.j2e
+  c96ae8f1d8f2c0209f095ca11052a8d704446401 Share1.j2l
+  cefbe711a2ed694af508ed9e48d7ec1d131ceac0 Share2.j2l
+  7c78e44ba7986ec896d86d52db3036889499057e Share3.j2l
+  bdd3bb4269dbf9fed63a6eadcd695d50372af3a9 Sharect2.j2l
+  5615245c2f2289113b7771c0fa174df7a923cd60 Sharectf.j2l
+  3c6f956dfdceeab4883ec85cde936ad57d48ff9d Sharetrs.j2l
+  88a031a673c82ec4e1b23b853972ddc38b109977 Song14.s3m
+  6f318ca32d38412d24bc36c6bf816c2ad151a67e Spam001.j2l
+  b45e64701928b40cd7aa40a8dbe076887b7c48f3 Spam003.j2l
+  6f318ca32d38412d24bc36c6bf816c2ad151a67e Spam201.j2l
+  c201d2f14a14d72797d65def1b8eb842de3b8b6a Spanish.j2s
+  38d833bf6d2ddc6b4ac96f9edafed10e9860ebe0 Tiles/j1blocks.anm
+  c53f9107522fa026ecd2918aee8f97cf35b6397f Tiles/j1candy.anm
+  10897a63dd49ecda9c45b96df093570fcb63a3fc Tiles/j1day.anm
+  1a3e57cfb968fc61342b8fd05257011edbae1513 Tiles/j1decksta.anm
+  ed6dc3fa097e58ad3e4bc6c135ae905a66b35fd7 Tiles/j1evening.anm
+  374538bfae8fe3fb162110c0cbb88ad7273adc32 Tiles/j1exoticu.anm
+  f6a1f653bf493b1be2e161dc82c1f42c52281efe Tiles/j1ihlvndi.anm
+  474bcc0583a299c43e8b703cb29fd920a49a46f7 Tiles/j1industr.anm
+  4022a0eb795c83e8dd5d0f67237e9d6343700ed5 Tiles/j1marbler.anm
+  4d60ecd05a32d853beb709376f842094cc74e1eb Tiles/j1muckamo.anm
+  15c2c9d225ec585f138cd426b2a5e8f3e6f5a1ad Tiles/j1night.anm
+  7a1d113882a26d02ce7d0c55dc9bd97fde24b423 Tiles/j1ranefor.anm
+  885ef305d1c2d1ea0facce68689c625133215474 Tiles/j1stonar.anm
+  aa581565d3fde9c6379b3cf01021551ec3f02ef2 Town1.j2l
+  9f9c6ee7c6b9f10b661955dcff947ef72dd748c6 Town1.j2t
+  5160b80c3153af2a326f6125998efb8dd679e984 Town2.j2l
+  93273e6a78efbe3756695fb1711a156d1e1b5951 Town2.j2t
+  a079e3b1b9247b3d2d408c72bd0ca95187f5ad4b Town3.j2l
+  e7b71aaff89ea02b8c33b60167231afc00e06f52 Trainer.j2l
+  d09ecbc03653387c90974d9d57e231b5ff814d60 Treasur1.j2l
+  57656ff7a98bbb6162142d6e4417ec426c2400e0 Treasur2.j2l
+  b545966a09c271858931972240ea499da77520b9 Treasur3.j2l
+  2da8bde80c678f2c7af070e38cd71c184080930e Tube.j2t
+  e5fa1ebc1b0487d88d2e5a8ec85aa87a57fb9295 Tube1.j2l
+  ef998baed32c70c3a775ef711ef70f0d46087791 Tube1.j2m
+  047e1d12d7459ebc39a22c8bb224d6ddf0b38e90 Tube2.j2l
+  c612b19730c1fa260fe9f2dc30890b207265db66 Tube3.j2l
+  444892560d78c871bad86a7eddf6735132dd7178 TubeNite.j2t
+  8ed376eb457d7a5b9a2e22879444daf4eb5e2463 Tubelec.j2b
+  8a4aa383ba15fa6987001eab6ba4ddcccc0b0323 Undrsieg.j2l
+  41412fd17c0afc15f9d58ab316f175f1c4a18aed Water.j2b
+  4492e96c80ee89c33a233e27ec80bbd5522a6179 Whare.j2b
+  b0ad405ca5eb2bc0626a441c31a5ec5d6a2d539f Whitechristmas.j2l
+  06e36c20a9731d9fda4d5af99a5c82da761cdbea Xmas1.j2t
+  33d5bf2b64c4ce844c0b67b32d1d36e812f4d58e Xmas2.j2t
+  1ad9742e92665cfc37909a3935b5af6de130bde1 Xmas2.s3m
+  ac14446e2a0e6fea133d0910336411ec42459184 Xmas3.j2t
+  9e02c346b1f9039a87be63106c21e260b5a0d790 j1Blocks.j2t
+  db4f1e33186e10844ccb54e9802ade291b169041 j1Candy.j2t
+  add29eacfc6b79c68dc4eab7e4f77bcb66b98395 j1Day.j2t
+  240f80fd366c6790e24919db2eba5e9ad1385aca j1Decksta.j2t
+  d11e694d65b2b9e5e8ea87d2d3ba62dd6107e316 j1Evening.j2t
+  1674aa22e75dfac966afb87fd45a8b8397e3dcf5 j1Exoticu.j2t
+  78336a26db80573c8dd55c7721576cd14c39a0a9 j1Ihlvndi.j2t
+  03121f807c72dbf9f6adc32c9d822239e068855d j1Industrial.j2t
+  fd78cabde8967666b8c389a6add9198b62dea8f3 j1Marbler.j2t
+  801e8cdb2daf486250cea7d2e38bc73c5b5e8b62 j1Muckamo.j2t
+  8c0a231a3bf0f361bf730c04100b390d6b0ec3f4 j1Night.j2t
+  69fd49eab41f18b5d67e44dc8c120dbbe69d077d j1Rainforest.j2t
+  3433363fec94ada17194083b22858c7c195acd92 j1Stonar.j2t
+  660122b68f6e44e4d660aa865d960f318f48aad1 J2LC_easter.j2t
+  2e4c2b94cb9d781f6f29861edf9a1c4ad1fce8c2 J2lc_snoweaster.j2t
+  7e91453991dbe5c5d881ad7f81695e8221cfd475 Tiles/HAUNT1.ANM
+  cd34c4b2040a66aafaa50b8fa40809feb97b11de Tiles/HAUNT1M.ANM
+  230c9157c23777e91e8ff8873e77c262771c43b2 Tiles/TOWNHS1.ANM
+  b8cba5e65ff411e33cf0a237dfb7cf47daa18b0a Tiles/TOWNHS2.ANM
+  86eebd522aac390b8ebe7baebaa18b8a9deadf63 Tiles/XMAS1.ANM
+  84704f768dcfa78665c1f5db97fecf8b3ddbd484 Tiles/XMAS1M.ANM
+  7f21c6d71ca7a1721d814c5599a98d7135fa9eaa Tiles/XMAS2.ANM
+  6ca0ab2c8f0b38da009968bde8b600676ebaa7f9 Tiles/XMAS3.ANM
+  4cff85055b38f6a08e4a203153a1f87054dc1135 XB-Beaster.j2l
+  ee3baa6c079579ad449f3ad4e7b8e2ff41a0ee3d XB-Easter-d.j2l
+  5ad34478a2012e7b0e326c1e478e2621255bc73d XB-Kings-ea.j2l
+  6c57d72feb0cee3878832401938cb391205f2404 XB-Wacky-ea.j2l
+  81e6dfc1602f6ddeb2ec17480ec6df3620e81ce3 XC-Frightni.j2l
+  80f30996d368718602bafa2ba78e5308aefe9316 XE-Carrotiz.j2l
+  34bf699ed28570fed048f4e812180a07aaa7c33f XE-Easter-b.j2l
+  0e1f0f4644de3270709f321815bac644b0245af1 XE-Easter.j2l
+  a668706577d4570527d2c498ce35ac0ebf6ad5cd XE-Easter09.j2l
+  c5372993c58e194efbd33e49031371e453b93624 XE-Easter2.j2l
+  6839cae8e30da48f6ef5df5265698258483654f3 XE-elves.j2l
+  7710719edeb4c95cccff3555dc543f5afe089354 Xmas1.j2l
+  00ca41af03a2200cec5bb4e90ad1dbcb03d98a3b Xmas1.j2m
+  a638fd01aa7334af8fecbebde81b93b3fb707f42 Xmas2.j2l
+  b9fcece1b85f43265f366b4213792f1a4217fdd6 Xmas2.j2m
+  eea2e03fb4bc02e2d005ab256fd37c4a3c64aa15 Xmas3.j2l
+  65fbab4d0c711ff8017afe2f26916b5565f4673d Xmas3.j2m
+  65dff7a50da145422e7d085e5de43aa569c9a5df Xmas99.j2e
+  fe689b1021781ecb51287b086f10450ca9286c2f Xmbattle1.j2l
+  0da5f42521ab65a097614ab8c0304ad0d1ebece6 Xmbattle2.j2l
+  44edd053384cfc224b23ec08781c313ba7d1f144 Deutsch.pdf
+  e24249fd32736238ac5899552abf1dc925fd07db English.pdf
+  e61f807e4cc2c43ecfa87fbe6e3e4345624bc3f5 Espanol.pdf
+  b98f8cbe15614e08e744f9bfee4e771b37858aa8 Francois.pdf
+  e53812c1f34fcde73e00c5c9dc9825f592ac6177 Italiano.pdf
+  de4d1117000e25b67e479154215994e91da6166b Nederlnd.pdf
+
+sha256sums: |
+  d97cbc605d0d6cd5d9dca9d45459a7e67d831d6a5ff315b0b357d11b583e223d setup_jazz_jackrabbit_2_1.24hf_(16886).exe
+  833b5fd3366c2d40eaf8fbb4a763be55068e17513105ac0628a0a904c5ae0383 setup_jazz_jackrabbit_2_the_christmas_chronicles_1.2x_(16742).exe
+  ac2b517a417d95373b26bfe1d261ccc1ef58a04811575a1fced3fb48d92cfb20 70's grove.j2l
+  cf39d095a8c83f89a69d33c082300c867763349ea7007021fef836eb62c418a4 70's grove.mod
+  90892bfcfb9bf01352cabe4c138cd138ba6d15fa8f2da2b595427d3bf1e7454d Abattle1.j2l
+  22f80f5db9e89af3c2f9a85d9649c1d0a6d2d2b51b3448aea29366d89df98522 Anims.j2a
+  555bedfb80084cba89f8404018a8f6b6ca9d7e27dc864677d11601324bd66782 Arace1.j2l
+  1495ab7441c9588fd1738dc23419e0ec7cc4d025f626e28b9ee3422b0102da91 Arace2.j2l
+  02463d70c54bb8f78df7b67b637453866272206a7c603edfc0fa674c1ffbc758 Avalon.j2v
+  a670524922ac4dae5ae92e4bcc49f20f76b496dfe62aa24864e1a797acfd9fbf Avalonlq.j2v
+  671776ac861cc104312dec5f9dbb2f8eb33d5a9a9b2fc0afa07ccc16683084bb Battle1.j2l
+  407537368f7119a794b21fa29e631a26fe73b48230b8524cfae082e77dc7913a Battle2.j2l
+  f829e86fee4fa813ba4ef6fe3ad5d9807f55ba2ad418c71ceda1e6bccf5bbc27 Battle3.j2l
+  73df839a89b7447653005d9600097cb64f7defc5255f8b95eef302f7467a9d5d Battlea.j2l
+  3ae0a4a9d6ad1cf13e72992286f6252be3492e01874bab6bbbfcd4255996b29e Bbswing.j2l
+  2a22699bbd9ea52d1e996feab25bda4d7eb46aa74da02ddff3aeb3b56cc1a8ca Bbswinga.j2l
+  b341ed2f83c47f438ae0832ebabfc96f5d237395e8cb8faccda842558bf24ad5 Beach.j2b
+  530bd470dec6356cf949ceea629afa92a16d7120b1988c0a54336275ccf46949 Beach.j2l
+  b1b4e707741a8fe2d60ba16785c814947e9ce351eb4ab811df094e4d92098237 Beach.j2t
+  f971c8faac06f1fbfa90b8c85d547ea415cb651e444681b82b6c517b24c9536d Beach2.j2l
+  54ae0a6cf373bb87d690157210b6655f9fe99f526056f90ec21c8a5379386d84 Beach2.j2m
+  f50918f2745394b70b926559a151eacd8caf524617a31b5373c3be5e1e6f3cd2 Beach2.j2t
+  31f5350dc8f8b952a7ba0aecbf8cfb406caf7f97ce9cf96bad4ab7243c0c8ad6 Bocarrot.j2l
+  0629a110b84103089614806ca02b0ddb74090cf116862599ecbead6c4d7bea89 Bonus2.j2b
+  54b3cc8794b80af8efe3c56af149ad8f271a12a4214ba2e4c9892f139fb0e15e Bonus3.j2b
+  cd8474cb134b922fc25584678e06937b765ed7ea8b9d16165cfb48eaf0f40484 Boss1.j2b
+  162207a34fd2638042a6d735c90f5d6f2e581b05bef1f9883050e96efcd342dc Boss2.j2b
+  25f0ff96eeebbc988ab5755a7bc398bd471c761f746606990de74f605d89d595 Capture1.j2l
+  680b89f725670bd0c34eedfcedb0fd91f7dd0ee1c858398221917d3fc4f2e827 Capture2.j2l
+  f45167cb25c3a0778f818cf4e80d55ede1d9a0635b433cc592b48cc888253df9 Capture3.j2l
+  a88e21c44cd2338046e34d545e312a554de4490e881a9fefe737e2b2c1690bcc Capture4.j2l
+  31f5350dc8f8b952a7ba0aecbf8cfb406caf7f97ce9cf96bad4ab7243c0c8ad6 Carrot.j2l
+  8c2f54b4518a12b2d28e0c68bc25f43cd3778650912ec35a2e972ee1badcc1e3 Carrot1.j2l
+  f5f72332838688425ea6ca21a02024007d6c9faff6d32789bbc9a26fd8c7676d Carrot1.j2t
+  aef6cef3c086e917cf373e53339d9d2fac582973ed72226cc2f794dc77dc922d Carrot1N.j2t
+  61f84e984c10c3fa7ceb78a5e3d08f2e623e90bdb31561df76742323aa27fcbc Carrot1n.j2l
+  5c23486ab40b2b26e74e6ae24e2bf12e223c05d401f3ec57711966ba58aabd63 Carrotus.j2b
+  3d9e4334582c8ffc6c1caf21234fbe444c366d1745ce1fcc3ca12b30f75ba457 Castle.j2b
+  c4df97300d1a90697473dcd2cdf911d499e9a68cd5db1f7a7aaf3fcf9ef6c502 Castle1.j2l
+  f980487e81d1f9c35ce50c8d00dea0fd9b7484333f58b41572e9a4245de28f61 Castle1.j2t
+  745029a648f787769893673c281abd3dc1767a3fe7f8f423b1b304416ea9c5b8 Castle1N.j2t
+  856362732ad1dcd120633bb517e3ece0acf19320113ecef79aa438b65a2d8743 Castle1n.j2l
+  5f81ce41acb48af06b5c14703c5122e44b99c938027f39b266ba957986b669af City1g.it
+  7fb6b5e4dd3c471e09a651b256f86a4e7e87c1a335e7591c4cc152c13a03fe49 Colon1.j2l
+  a11cf46e8c58c3bb577babc2e3870e44ae82156bf0c6ce002ec8e983b65f3337 Colon1.j2m
+  aa04e05289fce71cc234bb2fb1e60d057f27e6babee11225b8634ad07eed6b97 Colon1.j2t
+  3d000b1429e40bcba7273f3497f2c08ae61d7a77e400ce6149eb40bf61b2438b Colon2.j2l
+  183866d568bb9e810e550ba5a5603d73ddbd1cf5ef676e4cd872b80e229e3e08 Colon2.j2t
+  db3a6f6991a2053a3e73766ad66f8ca3b095276e26558ea78bf797648a8e9a79 Colony.j2b
+  c6f42d45046bcb4a8eb939cdd3723583c1e1c7d29f37beb8f92e27794fa21c0e Creamclone.j2l
+  bca454198ea5b472a7c0cb92c7307f557ad5a078bd99e53ecf355f9f17fad775 Damn.j2l
+  7b2978c53d6d1e8593c3b7304afbfed3fd727fb187d637089b517451622e07e7 Damn1.j2t
+  3236ee02c32cac3e6b1df24617256eecf4f972183a60aec8456aadfb76cdd1d5 Damn2.j2l
+  1fa972dd58a505aa001749ac54acc5603ca57d52dbe24e77d37d8483efaa511d Damn2.j2t
+  3352a874d0d540cef172105952885b11ddf721efc5468dd7077670c88aa0dff1 Dang.j2b
+  12cb8cb4cdec31f7f63e1adcbb973a147a0a7f3a7a9925cd5e7e03f1081ba16a Data.j2d
+  47339bd2969aebbfd7a7df996b588f47fb77e2331db71043787c490114acbefe Ddash2.j2l
+  8fb74698c6774508b6f98fe440541cc0e835b6d310733e676518be34914fe8b8 Diam001.j2l
+  7030e3f3ae62452b468af8269471bbfa2bb63e92ea7816efdefd5ce0a8c60450 Diam1.j2l
+  8b2ec7d1788481f6df653901b9701688d93db9105682e2e4207d8abb5cf77dd0 Diam1.j2t
+  1932ce5c807ae6008049350170671abe3040b95e4e49921a7bea9fc06720253e Diam2.j2t
+  918578df8ce8dd955c744e1a617de921324631408af3738c2ae4a018ff777cf2 Diam3.j2l
+  63717e150330b43c932d2abb0bddb7f853da7e28e58e1fdc2dce55fe0c595350 Diamond.j2b
+  fdd095bfe61a948a91a79e7620f423529412c026d106202f06c84483c60d914c Diamsecr.j2l
+  0548d29c325c1f6bad34d799fb1718a32e21bd72082dc7fbc7be773f4959ea9c Dinolab1.j2l
+  69f3cec9e1309f25efed0164263902b55ee12a4a64cf54a054125fe8030e5f68 Dutch.j2s
+  c4a70c2c0d8a30e23e93b7bc3193fa7abb19322c06c77391db9af10238d1fab5 Easter.it
+  ccff74f0787107fb64c1e0c518d4cb6ff28f38188bf4722ea9aa762ec0c17025 Easter.j2t
+  0b876da8dcf189b63feab9a3a9b352e8caa252c5fcf79e5f956dd25fc09b9ffe Easter1.j2l
+  d682366cb18dfd3f8df0f496a17b68af3f181ece132eaf0ccd9075e732337bd2 Easter2.j2l
+  9a9094073e0ec8f7e65997c6277a259f996eecfb4bad26df905dd5de0e655a3a Easter3.j2l
+  7772df5705b2c5b96eff291155a7c644dbfb70b095d82de34e3aef1f93f5a2d1 Easter99.j2t
+  181a7d4cce04ef5826955e78801127cf8fc921495430550ce5a6187f7682ed60 Elechaos.j2l
+  7820380b63976ac7253b9624701d84bfbc8ceb407e0604b5dfc6f0d4c8283a64 Ending.j2b
+  141228a45c317e26625fb0ea31fbdb4a3c862da43a4bdcb3c27fd63a40d2a7f6 Ending.j2v
+  f93b02b5b3615516952d880aa6cb828fbe17d9557aff907eed9734b890d92cf3 Endinglq.j2v
+  05e4e843e8044e3cff99355b8a7605a629482d4d95e6d753bd39defd1dc93f83 English.j2s
+  ba45efee13368f05b67f7f0ca940e45fbb68705d9bcc353b27682455252e0799 Falkenrace.j2l
+  07e543300413566d4516e47318014394230cbfec4e8e196d28d95a8290b0e396 Fastrace3.j2l
+  271cc0a18578deaa5164e794c86709eec4c459d64b6a1a0b544906e745a60ee4 Fastrack.j2b
+  94909d95d5105f01611ffbd89acc352576d11edddee8213dd721ea7148abc709 Flash.j2e
+  1427e768ba8446406ab9e62ae33c409fab7257e4dd4463856075757a81800bd1 Freeze.j2b
+  a3c0761f1117a2fac38013cbb8dd32b4c3a44147d0e7bfd8ee3f90dd5a4bc104 French.j2s
+  0186454b78882c2ece005b13d4a4f4e6726af49e69f2ad6304d7f109f9ca4d95 Funck-2.mod
+  29bf3327f0c716d6652eee84cefe1b14cd77db7294bbfafbee051b77b2877c49 Funky chicken.j2l
+  8c33f146a495bce3df8948a9712fc071034bb4de886dccebd8ac9c66d7ed789d Funkyg.j2b
+  b30d2ce7107267575e477df26f6ce90944af38b7b60cf9cd00519231ab9b50d1 Garglair.j2l
+  6f913f2fbbc685b863a0e542ea8d1ddd8926e442f4fe5c334ae4973225bc3a7a German.j2s
+  179bd724741dfd2335364443664a5167012f9988512f9a93937da92480aa15bc Grabbag.it
+  7a9bfb42a8629954375c90ea945251b6eb0f698f66b2a59732d2d835f660edfd Guess.j2l
+  a7fae256db5ee04d03aa02448c6eb2c0813e353dcc2c5718bae56b451ea4c005 Haunted.it
+  5cfdd1c76e5842ceac0100e767e32b9b2c2ea61a76ea74ee14a7043e953a832a Haunted1.j2l
+  ef5b2b11f7f63b0cab36a3f41ab2eb289a8d46e64ca53d2ebb4375099305071d Haunted2.j2l
+  2ef1dbbb9445ba1ad27fb5dbcd444b17f4895e6cfecf76adb4658d4e2cf2849c Haunted3.j2l
+  9bc8fdec37a3cbdcd9438a1ded9243dfb8fe6740dd318ac2bacb69c14a4faefa HauntedH1.j2t
+  cc63ab63ab3851d36db141a10f1cc70fb8786315f6e9f5e94da262c0d5d27b14 Hell.j2b
+  542782ff444d4451cf3bb8d9f50c8e2c930bb4703878c9a5f39e78c34b3088e9 Hell.j2l
+  d176955777135cd74be562198fce32f56dc3ef14e423db8ffc74be72850db2b8 Hell2.j2l
+  98a59de427a941eadbddaad5c624a8714d13a5ea1468e112dae82be0ce3dfcc3 Home.j2e
+  ea0f4b88669f1e32c79011de845e95688c60e706cf44ef24e773f68de02bd123 Inferno1.j2t
+  64fc8d3847f027eb4913c200877e932d6271c9a734cce5c41b88bc787258ea16 InfernoN.j2t
+  882eabcb395b88bebfbedf8523b8395103f8e60dca404acad778462398470e8b Intro.j2b
+  34819c25f55e2266d3debb0d70a70b64a6b84724b6eafff461648c4f68dcb89a Intro.j2v
+  6f10fda8c50bcca599eba2b9756d217c0ae9f6f5c301a11a36dd719e740df306 Introlq.j2v
+  cbb8da434b063bf7d6d8cfd9e35997611e6265310cf53abd30b0dd6b5527d561 Italian.j2s
+  7f702f14672b2723c5aa3cc8d93ee3caefd48432b223c9972295447fb764b539 Jung1.j2l
+  749950f9d8cde5f50b69a07d527e8081ace5adecad5ab70f5ec0dc839293dbdc Jung2.j2l
+  2734dea58823f15f963f84c52e63ace4bb9b3f885f203ab8349d3bf91a163ded Jung2.j2m
+  6a8206c32f4fdf7ef92888b1479bab48f71d5cd63081c696b76b6d35df787ff3 Jungle.j2b
+  62eec69d8f3a5290c82ca7b35bd83de6f9caf286ca5deab41411d962f05fa62c Jungle1.j2t
+  bc10e4d1c9c6d7fe7f98fa02bfaea165a91a3cd59c50f7d24c62dda8bcae4d33 Jungle2.j2t
+  09070dc7e769727b2441a68ca5f1cf773b7c1025a6dda864d2eced48bcf8b8de Krype.j2t
+  05df265c8059bb8481c767ce889f35bed5dc70509493e5d89ae4a379a81b5d4b Labrat.j2b
+  d8c2b6d8ec03c240245a98035221fffb1a803e419cd68c810940ae08ceef5e87 Labrat1.j2l
+  8caa53b043a5bbfaa9c7637b60ea0ec8cb5a618c28278b9805e3376658fc5874 Labrat1.j2t
+  583a2757e68c3889a1cfd7d4384a37c1cbf5a8ce4de73c0ecfa807af45ebcfb2 Labrat1N.j2t
+  7c5aa4bac5133f5c11f5bb4bb20b6facce9ed5fac8ff8a9be54b2303c8e710c0 Labrat2.j2l
+  c116e627502440428179ca294b93269f51183c332d2a12763371c997cbbc60f9 Labrat3.j2l
+  422f28ec77747d14ee054dd1e1a72150e471c093d62683c5714f52d0d2f95890 Labrat3.j2t
+  c159bdc254c53c4091e419720332c354d5b0a9af2fc7758e4f9aa9e15e535b71 Logo.j2v
+  688abe787b3163958b74a65b3e8c7c044df0bc7e43fbbd797fe515bc170643f7 Logolq.j2v
+  48ffaa5ed50b9c76b3e23776ccce5eb9f9c3088a67d37dc0dcaa54928218f5bc M16a.mod
+  12df1faf773c190d74227b63a5c6f5f757e4cef44f32e36ad4d17f2efd5b38a1 Medivo.j2b
+  7ad78e9c2856d5d65a685412f20b253d7ff23055d4572067148fc6aa46480bea Medivo.j2t
+  0a0d94964719cdc08bde5850a720e69693f5c7881c280663a2f5c2d66ea74d7b Medivo1.j2l
+  9ee24613c13aacc6c91ad8d666d8b46b424690860a887b30a64d1336fe406dd4 Medivo2.j2b
+  5a983a1fcbc78d2a9d5403ad14e6ee5e3fe6e8dad2544936bf12562f9d99e062 Medivo2.j2l
+  74e46fc157110183fa0abc95f6c26f223492a97b0b5483820a40c5734020b867 Medivo2.j2t
+  b667e398559d4e9faef82317463ef983dbd7cc2e6826d5600a1b664376096e90 Menu.j2b
+  046a819979c2c2e7534b11662db65234683d92279d2b7fa5171d8d0d029f5ad4 Metal.mod
+  1ca196d376c50af059a036e6d1da195d46ffd5b2a7c98444c5adc84d597b0d12 Mez01.j2t
+  85c629cf7071f51fa56069ca22e8d88d1cf3b8a8a5f9e82e4c27240533eb13c3 Mez03a.j2t
+  c5cd093fb2fd0f14c45d4210e57c49128aaffd4b8d16c9a323392ef71a096637 Mez03b.j2t
+  d4adca6e4436c804f70eb3232b730fc9ebf8c92832ce61b4f0bd7b1f2cae6c4f Meztrs01.j2l
+  1e85b81ff92c2af4bdaf9a36ef0fa163d6ebdad19d15fbba29dec49c4a28a561 Meztrs02.j2l
+  65ad6ead7e416573384f2541ff793855caa4c72d3e273756e2d6f918d82d031f Ml_qob.j2l
+  479fea906b798c8287a7242f35be89048c920f3c2b047c8f6d5a4986790c9370 Ml_qobclone.j2l
+  10ae8283ec8a2f5411dde18c20d4f53f65c9f0ac94ff96fdcb2420664918db74 Ml_qobcred.j2l
+  58aaeac1a6acf95f9fb7b6940df6f27a9f5a669a738a32ce6f36f2eff7704f61 Ml_qobmenu.j2l
+  ba881e8bd3c1aa6e190d5e7347242fdf8dff54ece09004c896693968a32a5f6e Ml_qobonus.j2l
+  5af6ca30db296d9b24e1967f40113d228b508e4f33caa5f333bcd914f9e20fd7 Ml_qobpuke.j2l
+  7fd2af2024ba5884e333dd5f2aa0fd8030299c923a92d60ad4c2feb89000e7e8 Ml_sting.j2l
+  3257a90ff4ef4f43ed3d390eea600fba0b320fb34b0d18202d3daf0324e78bfd Monk.j2e
+  1729832e52750f1063fd5cfae1f71da00a5d1da64c150a6a0c1217bfde620ac8 Newhaunt.j2t
+  5e34305572c73192d465d94c7a945c4973a139ecbb30f991d07099bc4813cd07 Order.j2b
+  adc9e85cba9abda47c959c7735efebe1b780de330160c02bf0ce2b47b7dabf02 P2.j2v
+  a6ad4a40e43491c3c789502326949a7d56792db05458918cfb9c476753dedff5 P2lq.j2v
+  ce2740aa7351b0c6226ed46ad0e2da7042bc7553eadaab8bd81fac3c17b2b6a8 Peachb.j2l
+  9f15bf07bb051d27c97c621acbc96b060f08b51f8f2451933987c1da3c853972 Phils1.j2l
+  4099d15e259ec1a0e75456a53bb4cab997d3c3196eb3fa2896e9059f0f42363e Polish.j2s
+  8f014b5f41be83d96ed81a0af707c1a131b690cec7fb7a4e892e2be8a87fe97b Prince.j2e
+  c73f9c68e1d55a53be3295c76d5b07f7c390291fd4bea2b300bc260541acac28 Psych1.j2l
+  7914c9a5f7a78f35f45f423aac9ea890bdaf2a2dc46478dc4457373ea2e91527 Psych1.j2t
+  e252e636a3149955109e73293fccc60cf11f1a731dde3880eb779d8b11fa2c4f Psych2.j2l
+  3b6645731f707983b35a75b51b24257481d34be0d4b0f20357ef1172e54e7ad1 Psych2.j2t
+  522d770df87818280335c2854fbe76a630c8cd553d99510cbf03fea2207b5c73 Psych3.j2l
+  78a4e65664dab78d0a50cad07cb27e027b43e9b10ec501da9c1ae0330f54bdf5 Qobcandi.j2t
+  db4fdba9c646d995d4e3229adf83c7366f36f3c8eb57262ffb6317ade009dde5 Qobduke.j2t
+  d41ed6b677776feeb7ed4d83dac81e1bdfb9371cf9e6ad316d9780225856dc00 Qobmenu.j2t
+  5ab7fd3910d9da198e691c113e0cdb9add0e52ec5e6dcc5794c86ddad810f9df Race1.j2l
+  f530b3c72fe943ea89c175cee37e08f17f1d85a83f992eb376bd61f357606260 Race2.j2l
+  9d6c0f08c62455b4fbc2943823043b6e87992d50b339d0d6417255167e126783 Race3.j2l
+  0c01a5c153394ba8121a8bfba36b280ebae65662be0b205e796bae2ef8073346 Rescue.j2e
+  ed8d54551df1e9e5601bb4386e1838868ff0f3f5f67b7239ad369ac20cc392a1 Secretf.j2e
+  488042d8f4164ff25132912fce2f11057ca0f82028006b331796b7134f237497 Share.j2e
+  a6a3193c522bb13681c26600e66e8e62fdc6be33e019e6fdbec33b96a6e8b9d1 Share1.j2l
+  bcf817257dd902b94d797145de70ed5f2a8ba0b39d250d15dc02cc5a1e9b44c2 Share2.j2l
+  6401a30fbda2c043890cbfea3ff7cd1c77e494a9c94f0139e0081922dafa76f7 Share3.j2l
+  e258402d73e37bbdc6793fe3558eca5bfc391c6859efb59ba1925ae0a170ff9b Sharect2.j2l
+  fba0daa1131e9ea8bed1a1abe8e256f17dd022b72df2678f9f3f6bd69754e5dc Sharectf.j2l
+  419a6fe26001699b28ce4e89a906f1b574d0d84a835c5d03653b26e2ab68a370 Sharetrs.j2l
+  2f1bf7bbaebeb3ea145061f2e1db4c110bef4f8999b0de165fa6344b4cf24fec Song14.s3m
+  8468c26ee68902b7ec28101f37fc417071163ac673df1fc3614e09947224786c Spam001.j2l
+  7b3b278506c87c18a2ff074dee64a4bc448e6e5153dabf06143dc123a8886c7b Spam003.j2l
+  8468c26ee68902b7ec28101f37fc417071163ac673df1fc3614e09947224786c Spam201.j2l
+  a7acd6a25a41b261fef913ff6d669abb0499fddea21fa7c6600555d06440d3cc Spanish.j2s
+  b0fbecba4fd8bb4870045e400fbb6372ced203977525b71d9c913e292cce937b Tiles/j1blocks.anm
+  e38d29498aae3c223b5d2ab862dd2a6eaf142339e650490989b3262875d4b0c0 Tiles/j1candy.anm
+  62ab5009f9c77c2590713ca0868950ab32b4c2ba4427ca63eb0093bc3a230edd Tiles/j1day.anm
+  7a3b3d3bddc724fceba29723fd0e09b72fc8fbb8799dccd881c16b5776fb0a05 Tiles/j1decksta.anm
+  96d859a306b6e2b45e6bfde9126ad52f2208be95981ddf4bb2825e9491490b89 Tiles/j1evening.anm
+  4e14329a739a5837ebc7b44a463e2e6fe7ee3a5ce2ad2a7e3b9889126dab63bb Tiles/j1exoticu.anm
+  33b56ec54f0e3b6edb4cc0df1865bd5dd15794b27331604f2c9a150ba3738181 Tiles/j1ihlvndi.anm
+  ccdf9ead087a0ec1ff048674f32395127e181602db3663160c2298cfa09df39b Tiles/j1industr.anm
+  74a63cdfa51e267ccd5ae8a7b084dc2908a5ea5d1a57767b2c2ba16ef6777ddc Tiles/j1marbler.anm
+  7e34e507a5e1f84e8e3393cba2eedb45cfd35c6fe5d30eb4b049d9a1e94e81e5 Tiles/j1muckamo.anm
+  3a591c4958442a4d3eff1a9e30da8c64892b78342fb0cf214c53d04309e5df82 Tiles/j1night.anm
+  cf414982443aa4a02b5624a3bbd0c37ce7b62ef5166da28da21c081f2adc78fd Tiles/j1ranefor.anm
+  9e72fee15e902268a951338c7bd5ee1ef38efbff4ed6cc090a08c37910e9c2de Tiles/j1stonar.anm
+  509c59efc0d9b3eba5dad260e4e0ccf93cceffa0ba5039d2f0eb56630f177c8e Town1.j2l
+  bd7a33ea5e4efab95fd0a1fc3c8f45de8a49f42344b3e3038ff55b707a64cc42 Town1.j2t
+  73c5a1f202b382093c15f33e8125350e3baf26abc155bfbe50441fb2c10e8d20 Town2.j2l
+  3c16e1ffe6af0517d2b5b1630031bac871151124b0920f4df5016b987d60524f Town2.j2t
+  8c2bc4781c357e5920e7495cc0394f59b8524adcdf10f725b572e1d6678169f0 Town3.j2l
+  e3643301a8f40cb7936b9d6563d2504e83584eaf0f62a54d650486076e6a34b4 Trainer.j2l
+  06f3d5d2cac289eaf3df27d25707d5967c63c91ffc6a014df68ccffbda54489e Treasur1.j2l
+  d7593708cb51b0626e95906abe07b7f28cb656449e9d6b611b6bf3c957180d73 Treasur2.j2l
+  aa53d1abcbcac3a87c1b2cc4ff934b32150c62c28da3fd571fe2fb2bc707db1a Treasur3.j2l
+  0010bda522cb0e8e917a4f48fb9d186e71b231b59333f8ad92d96a59478cee66 Tube.j2t
+  0983273d3269393bb79e80ed32cc6065b4d5e09cfe6ad01c5caf1694480e0f47 Tube1.j2l
+  b08b8dfd5e60c213f5df357b0b9887b03b9a122bd84561426a76a19c71af57dd Tube1.j2m
+  8488bd9d6b90dcc3526a989ed180640bda32d739231ea878f4dd68c285254406 Tube2.j2l
+  0e5bee7abfcbbecaf2ce00b610bf44542f5be18ef951bfe0236ffb13f1eaa6ae Tube3.j2l
+  0372d99c00b2a36447141d88352f15fc462de5c3c894a0df29326ff1849b8943 TubeNite.j2t
+  f4ebf562c3650b3e54421b61bfa508da81bbcc2bedeae1bdbf296baeeb58c58d Tubelec.j2b
+  bd636212c3c7c3522340219b10a949d4d793b30f90ac990d8a302c532a871d4e Undrsieg.j2l
+  a54c42110af34cdf65a6dbd9e75f4d068e0702fc8cfd3e8b844d861215ae8837 Water.j2b
+  f19f20fb48e45f9c4fbfdce092063d04007f4452a841fae05b750b578d4d297f Whare.j2b
+  8a83a31a627b8670e9ede442df605fe80b8b67e8b1220a5290fbd36184b8b85e Whitechristmas.j2l
+  44eae16dad66fa7364a139211e70231edc949f93b73c9f9fb362cc882939afe4 Xmas1.j2t
+  17d826c765bfaf7f142105c1115dad6b14de9e13d240d705d46dfb5ceabebe2b Xmas2.j2t
+  97de21cb1b2ad7e00304d932598a1560fea4ac0216133b13e39d54bf53c3de12 Xmas2.s3m
+  1dd72d7d79b53a9256170df8b6e331513c3c62eea9bcfc17e1c6f00dfbb261fb Xmas3.j2t
+  3466bb5a0e2c4af8cbac97de45ec9f5f3a5e99b6835468c7067d468a0d8d89e3 j1Blocks.j2t
+  f3dd227bcb677a1a8c3dc60b6dabd8cbd06df4450f7b2a95f50a908d06b83e09 j1Candy.j2t
+  370ad7c01d4d7e6d9992504d036183a0a3c66d45fa6803216d43e9574ad3b8d9 j1Day.j2t
+  bcdf844d710569e1cb58c56b5e615687b27394b18c11384661fd5d9e2614a5ac j1Decksta.j2t
+  92feef8e4e6ad4ff19fc307df419da19f6d9f68e09ce97db928154beceb78b8a j1Evening.j2t
+  f878b1c555dbc86b2485386de2ed13d2615e7674f79b4cfe7518679cad8ebeb1 j1Exoticu.j2t
+  e1bff573c03f45ad8c60702038f172819df4b0524ad53897e0df0b2c4fc4d360 j1Ihlvndi.j2t
+  b63a5d0a5678773878352d65d5c54a032eed50324c5214ca0adfb19a62242445 j1Industrial.j2t
+  f50130e4116d6a55fd323e987942a09567693f357f302e9fc38af93dec83d0c8 j1Marbler.j2t
+  bca712a528d11da6ff6f678a23f515d9bd1d185cc0f34204802ae988b16ae10b j1Muckamo.j2t
+  47ead62839b9cc01c8283c5c37db42912ddbcd9b3010681b6549a5177fca2f4f j1Night.j2t
+  505a1a47ac523bb625f5b276ff0721c7b38cd867cdad42e28006beecd8d8c99d j1Rainforest.j2t
+  2bc7b8919a60ac046801146cf0182aa59c28a86685fd87312dd4657866568aa0 j1Stonar.j2t
+  6c7d69d30ead5495009152ba2075bd01a78b2ba840ab1f2ae1ea2237ac8726b9 J2LC_easter.j2t
+  8fa968ad89887738b103f520d3ca9c6a6d4fa9fb8c5eed84c215b7a58fb88989 J2lc_snoweaster.j2t
+  62eacded61e03958416e8331edcbbb06d21a3c1b10368ec641c0ac8a3639e420 Tiles/HAUNT1.ANM
+  0a8fa805fbb60a6275534012606839b7a72b59cc59ccab0a21ab141b8dc14386 Tiles/HAUNT1M.ANM
+  55b26383d378b450670c19963c58d2d8a2a21badb1d0cbf85aa730e3e78d8930 Tiles/TOWNHS1.ANM
+  d9246e0afe300acc4c6a64fb38aa4773a5f273712ec9a87f5a18d6b9292ded0c Tiles/TOWNHS2.ANM
+  50c9fcb1df784d22dcca6a618ceb69bb13286630e2a01c029096a2d66411b62c Tiles/XMAS1.ANM
+  d2a6113dc76ba20de3861f8749138bda9a448842f5f56d8adfcf53eec25e10d4 Tiles/XMAS1M.ANM
+  52399fa63dbabaae265468c4d272f329234bbbabf1cfe531c92a9e5a9c349669 Tiles/XMAS2.ANM
+  64376f4732347739a8b220f529eaa27e821225ea283586202105aab4c862233c Tiles/XMAS3.ANM
+  4b8c4d77da125358384be712e82de1a11b6ee7322b2adb93a1543d54550d3951 XB-Beaster.j2l
+  ffbd10e73a8bcb2a164fb836af7e1b7c6d86cd8ed8ada96ba7a4fd12927cd2ea XB-Easter-d.j2l
+  18f57cac6227f60e3c415f111665eb15d3b163e2abe81a26e2aeaf49ba0294f1 XB-Kings-ea.j2l
+  6246135e011363d62ba90d0eca87fc5efd36dd900f69935e294d2ab0f772f313 XB-Wacky-ea.j2l
+  433284a6f331a4ad20960e83c29ebc25ca15d09556341de1386caa9ed0473ef1 XC-Frightni.j2l
+  ad5f4cdb9c05d319eebead326427ab9ca1f785d35e7e947186729a7eecc0b6ed XE-Carrotiz.j2l
+  1086fe85d4fb48d37339f4ca7db133b0b91653497e70a849a006905171829e39 XE-Easter-b.j2l
+  a28bc3a11432290b557eab05a0ad0635246edee761b76b4f02814a3847266dc5 XE-Easter.j2l
+  56470fc69ca34cbe77259fd15f8808b0a3682d5924f09c2973723fc46b0424a7 XE-Easter09.j2l
+  333e5e12e0dbfe9ab317ad5a651a884d05f7a33793a418888986dff2e38506d5 XE-Easter2.j2l
+  7741e01d107211e92c5335fb967d1a0cd06329d6eac2b25fbb40fae8bdf80268 XE-elves.j2l
+  c2751a61c174b2e05fd428bcd6a4e48a3e2756e8ffa6a63141e2b13038975312 Xmas1.j2l
+  b5af249a1838f8896b8c65286a2437fb90619a79c0fdaf5a8f4b54d4b2c21efa Xmas1.j2m
+  37253f9efba26ad37482c83ca07a5478a0f7e133bf63360dc1daad860da4d5ea Xmas2.j2l
+  bf9e6e03aa79dc2cb13d356538d87572474c92458ea990649ded0113c57d52ae Xmas2.j2m
+  420259280dd90bd39be89127f3273d36657c64c061e631607c615930c000be89 Xmas3.j2l
+  7c038799f5a31bf348ed3a4e5149c3ac0d0092730227e1a1a94c1bca335b27ee Xmas3.j2m
+  6add6bdcea9f5c8372275700d4c3d0cc772d0cd78e11e5d870803aa8be186cbd Xmas99.j2e
+  ee7011a0671d57efc9e257523488ae934fdcde9e8a3b6e53850784ae6e5bddb0 Xmbattle1.j2l
+  a17b3160d61fb0dfb86b0ca3fd151f24a640c7eb83fcc77147a657c854305a27 Xmbattle2.j2l
+  4c3056a9a14fa8490433b097e3d17f7f844415af68e966955dc95786897429ba Deutsch.pdf
+  2afc51a620f3885aca0c59d13450e76151fbf1a3b72883fa03072d00af52f16e English.pdf
+  35f3bc71afd1047af55120400cf989c622552b03618c80c354e1d388f5dc46c3 Espanol.pdf
+  4609c7c48804c4933ffe2b281184188982f95613eea354aecce6646b455c7d40 Francois.pdf
+  ddf695284ceca39127ae78a3c0154d93914a8f3661e2c22412026c3ee62329bb Italiano.pdf
+  1b34417ade38bd4b52bee6aa06d92203b45232c3c1a9ce238c0d7d603768e345 Nederlnd.pdf
+
+...
