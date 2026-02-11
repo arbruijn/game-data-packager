@@ -60,7 +60,7 @@ files:
   kohan-1.2.0-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/kohan
+        path: kohan
     unpack:
       format: tar.gz
       skip: 5966
@@ -70,7 +70,7 @@ files:
   kohan-1.3.1-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/kohan
+        path: kohan
     unpack:
       format: tar.gz
       skip: 5966

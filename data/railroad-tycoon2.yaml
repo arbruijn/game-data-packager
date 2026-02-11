@@ -83,7 +83,7 @@ files:
   rt2-1.54c-unified-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/rt2
+        path: rt2
     unpack:
       format: tar.gz
       skip: 5900

@@ -110,7 +110,7 @@ files:
   civctp-1.2a-english-unified-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/civctp
+        path: civctp
     unpack:
       format: tar.gz
       skip: 5919
@@ -120,7 +120,7 @@ files:
   civctp-1.2a-french.run:
     download:
       lokigames-mirrors:
-        path: updates/civctp
+        path: civctp
     unpack:
       format: tar.gz
       skip: 5983

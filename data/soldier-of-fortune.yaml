@@ -59,7 +59,7 @@ files:
   sof-1.06a-cdrom-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/sof
+        path: sof
     unpack:
       format: tar.gz
       skip: 5900

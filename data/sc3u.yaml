@@ -76,7 +76,7 @@ files:
   sc3u-2.0a-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/sc3u
+        path: sc3u
     unpack:
       format: tar.gz
       skip: 5853

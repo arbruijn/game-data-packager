@@ -144,7 +144,7 @@ files:
   hg2-1.0b-cdrom-x86.run:
     download:
       lokigames-mirrors:
-        path: updates/hg2
+        path: hg2
     unpack:
       format: tar.gz
       skip: 5849
