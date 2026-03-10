@@ -1,19 +1,29 @@
 game-data-packager (88) UNRELEASED; urgency=medium
 
   * New games:
-    - (none)
+    - Jazz Jackrabbit 2 [Sébastien Noel]
   * New versions:
-    - (none)
+    - freespace2: add new mod-fsport-mediavps package [Sébastien Noel]
+    - quake: Add semi-official Episode 6: Dimensions of the Machine
+      [Sébastien Noel]
+    - quake: Add Arcane Dimensions mod [Sébastien Noel]
+    - morrowind: add latest GOG English and French versions
+      [Sébastien Noel]
   * Enhancements and bug fixes:
-    - (none)
+    - multiple games: Use https://updates.lokigames.com [Sébastien Noel]
+    - dune2: don't install data files to an engine specific path
+      [Sébastien Noel]
+    - quake-aopfm: Fix detection for .desktop file [Sébastien Noel]
+    - smacpack: reduce CPU usage by 50% [Sébastien Noel]
   * Debian packaging:
+    - d/copyright: Don't use # for comments [Simon McVittie]
     - Adjust formatting of previous changelog entry [Simon McVittie]
     - Standards-Version: 4.7.3; remove Priority: optional, which is now
       the default [Simon McVittie]
   * Internal changes:
     - (none)
 
- -- Simon McVittie <smcv@debian.org>  Wed, 24 Dec 2025 17:10:43 +0000
+ -- Simon McVittie <smcv@debian.org>  Tue, 10 Mar 2026 00:59:50 +0000
 
 game-data-packager (87) unstable; urgency=medium
 
