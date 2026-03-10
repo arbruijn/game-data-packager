@@ -224,7 +224,6 @@ Files: lokishim/sc3u-nptl.c
 Copyright: © 2024 Sébastien Noel <sebastien@twolife.be>
 License: Expat
 
-# ---- License text below this point -------------------------------
 
 License: FSFAP
 Include-License-Wrap: LICENSES/FSFAP.txt

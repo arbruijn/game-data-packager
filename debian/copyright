@@ -248,7 +248,6 @@ Files: lokishim/sc3u-nptl.c
 Copyright: © 2024 Sébastien Noel <sebastien@twolife.be>
 License: Expat
 
-# ---- License text below this point -------------------------------
 
 License: FSFAP
  Copying and distribution of this file, with or without modification,
