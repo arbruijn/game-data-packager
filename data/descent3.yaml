@@ -17,7 +17,9 @@ packages:
       - descent3-bin
     install:
       - assets on cd
-      - assets in data.tar.gz
+      - assets 1.0
+      - assets 1.3
+      - assets d3.hog
     optional:
       - movies/mainmenu.mve
 
@@ -39,22 +41,47 @@ files:
     unpack:
       format: tar.gz
     provides:
-      - assets in data.tar.gz
+      - assets 1.0
+      - assets 1.3
 
   setup_descent_3_1.4_(16598).exe:
     unpack:
       format: innoextract
     provides:
       - assets on cd
-      - assets in data.tar.gz
+      - assets 1.0
       - movies/mainmenu.mve
       - mercenary assets
+      - assets 1.3
+      - assets d3.hog
 
   merc.hog:
     look_for: [merc.hog, extra.hog]
   
   extra.hog:
     look_for: [extra.hog, extra1.hog]
+
+  data1.cab:
+    unpack:
+      format: unshield
+      other_parts:
+        - data1.hdr
+      groups:
+        - Core Files
+    provides:
+      - assets 1.0
+      - assets d3.hog
+
+  D3_US_1.4_Patch.exe:
+    download: https://web.archive.org/web/20260000000000if_/http://www.descent3.com/patch/D3_US_1.4_Patch.exe
+    unpack:
+      format: rtpatch
+      other_parts:
+        - d3.hog
+      filters:
+        - extra*.hog
+    provides:
+      - assets 1.3
 
 groups:
   misc:
@@ -63,14 +90,15 @@ groups:
       8065846   2aafce69125ca67a4187d0cce8c37d60 data.tar.gz
       874171608 99341a290673cc1be927002faa2edeff setup_descent_3_1.4_(16598).exe
       646700    56b41e9620fd43c70cbe7ae3c13263fa movies/mainmenu.mve
+      1990691   7017e93132b023c7236d989bbc48492e D3_US_1.4_Patch.exe
+      119334069 0805346753b6d36d0bc3f407e0f1d1dc data1.cab
+      128227    785e1a349cccc71dce5f1447d78d5e52 data1.hdr
 
-  assets in data.tar.gz:
+  assets 1.0:
     group_members: |
       # old demos are incompatible with the opensource engine
       #5087119   1ad34c88b28d2b91d0bda9b3d38ffd26 demo/Secret2.dem
 
-      476566    f85aeb616f6526abc3b69ede85b7635d extra.hog
-      278329    abd02761ac04fe9677c661d62dadc446 extra13.hog
       722       bdd253dc5767d03c698c276a6b86de23 missions/bedlam.mn3
       510       e7d8187b94f94cfac6839d6b88d0147f missions/dementia.mn3
       579       dbf2ef182886159790ca7bb38ab6742e missions/frenzy.mn3
@@ -78,9 +106,17 @@ groups:
       5059244   ead22d09da4c4656b86cb9e539c9f545 missions/training.mn3
       5611278   12da2d2b18e804a6b22b211e0ac2a2f7 ppics.hog
 
-  assets on cd:
+  assets 1.3:
+    group_members: |
+      476566    f85aeb616f6526abc3b69ede85b7635d extra.hog
+      278329    abd02761ac04fe9677c661d62dadc446 extra13.hog
+
+  assets d3.hog:
     group_members: |
       194030423 5d128368aee24846d4eedbe931db5649 d3.hog
+
+  assets on cd:
+    group_members: |
       77937559  ed02f9a93e4be4286f73de3c773fb541 missions/d3.mn3
       215599121 c0ec8a44b8ec25d7dea8a91654877f4f missions/d3_2.mn3
       4235302   701fae7b8707cd6565fe39e8264776c4 missions/d3voice1.hog
@@ -153,6 +189,8 @@ sha1sums: |
   0c5e62017e6663c80b708772274f3e1e37e0621c movies/level5.mve
   a707d6ac592501937d3f50969675401242fa2c3b movies/mainmenu.mve
   605c67c869fcf766e030b043b5c0eb03fb418bd8 ppics.hog
+  7455dbf8b711c7ac4562e86472f1401449e18f63 D3_US_1.4_Patch.exe
+  a34f8215df533f73951098b18cf927a7139ad6b8 data1.cab
 
 sha256sums: |
   a0f1cb2c1a73da828a5fd4e80d6544b63da04e177dc2b894d9e6418296bc24c6 d3.hog
@@ -195,5 +233,6 @@ sha256sums: |
   ea8166585d33cad2075ef10117996f6113d2f4fb558787967205a7bbb08178b9 movies/level5.mve
   4fe80995e6e01b0385e123b1e183abdf8d9f13cae5863f17832b9493f3956f26 movies/mainmenu.mve
   6e911c554b42a04a4ddb2ad24676a62ce7026a07ed74e54043d5bd459dea2546 ppics.hog
-
+  2f1e7f10109b654fe6a1b81118187b8ac3e542c52f70a028fbd95d63e654f0a2 D3_US_1.4_Patch.exe
+  663079a8d74245c9421009338fe69040b8814512faf091ef84c8958f4fad5b2a data1.cab
 ...
