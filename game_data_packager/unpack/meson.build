@@ -7,6 +7,7 @@ install_data(
   'auto.py',
   'd3pkg.py',
   'innoextract.py',
+  'rtpatch.py',
   'umod.py',
   install_dir : pkgdatadir / 'game_data_packager' / 'unpack',
 )

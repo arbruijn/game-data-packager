@@ -36,6 +36,7 @@ from .unpack import (TarUnpacker, ZipUnpacker)
 from .unpack.d3pkg import (D3Pkg)
 from .unpack.innoextract import (InnoSetup)
 from .unpack.umod import (Umod)
+from .unpack.rtpatch import (RTPatch)
 from .util import (
     TemporaryUmask,
     check_call,
@@ -1667,6 +1668,30 @@ class PackagingTask:
                     check_call(['chmod', '-R', '+w', tmpdir], cwd=tmpdir)
                     self.consider_file_or_dir(tmpdir, provider=provider)
 
+                elif fmt == "rtpatch":
+                    # provider (found_name) is the delta
+                    # other_parts contains only the base (unpatched) file
+                    # wanted is the patched file
+                    other_parts = provider.unpack.get('other_parts', [])
+                    filters = provider.unpack.get('filters', [])
+                    assert type(other_parts) is list
+                    assert len(other_parts) == 1
+                    basis = self.game.files[other_parts[0]]
+                    dir = os.path.join(self.get_workdir(), 'tmp')
+                    if basis.name in self.found:
+                        mkdir_p(dir)
+
+                        result = []
+                        with RTPatch(found_name) as unpacker:
+                            result = unpacker.patch(dir, filters, True)
+
+                        orig_time = os.stat(found_name).st_mtime
+                        for res in result:
+                            path = os.path.join(dir, res[0])
+                            os.utime(path, (orig_time, orig_time))
+                        #self.use_file(res[0], (wanted,), path)
+                        self.consider_file_or_dir(dir, provider=provider)
+
                 if wanted.name in self.found:
                     assert (self.file_status[wanted.name] ==
                             FillResult.COMPLETE)
@@ -3172,7 +3197,7 @@ class PackagingTask:
 
         # builtins
         if fmt in (
-            'cat', 'd3pkg', 'dos2unix', 'gzip',
+            'cat', 'd3pkg', 'dos2unix', 'gzip', 'rtpatch',
             'tar.*', 'tar.gz', 'tar.bz2', 'tar.xz',
             'umod', 'zip',
         ):
